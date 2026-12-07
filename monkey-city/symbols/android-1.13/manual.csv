@@ -1,1 +1,5 @@
 addr,name,level
+0x875690,TerrainSeeds::TerrainSeeds,documented
+0x85ad30,Perlin::Perlin,documented
+0x862130,CTerrainGenerator::Generate,documented
+0x8f1aa0,CCityManager::SetupMap,named
