@@ -6,6 +6,7 @@ Writes docs/progress/{progress.svg,badge-*.svg,progress.json}.
 
 Levels, per function, weighted by code size:
   decompiled  hand-reconstructed and verified (manual.csv level=decompiled)   1.00
+  documented  behaviour written up in docs/mechanics (manual.csv level=documented) 0.80
   named       real name known: __PRETTY_FUNCTION__ string, ctor/dtor rule,
               or manual.csv level=named                                         0.60
   located     placed in a class via vtable slot (Class::vfN)                  0.25
@@ -17,7 +18,7 @@ Usage: python3 -I tools/progress.py symbols/android-4.8 docs/progress
 import bisect, csv, json, os, re, sys
 from html import escape
 
-WEIGHT = {'decompiled': 1.0, 'named': 0.6, 'located': 0.25, 'unknown': 0.0}
+WEIGHT = {'decompiled': 1.0, 'documented': 0.8, 'named': 0.6, 'located': 0.25, 'unknown': 0.0}
 
 SUBSYSTEMS = [  # (label, regex on class name), first match wins
     ('Third-party', r'^(std|boost|json_spirit|__cxxabiv1|__gnu_cxx|__cxx|google|Json|tinyxml|png|zlib|curl|ssl|crypto|asio|fmt|rapidjson|lua|Lua)\b|^(std|boost)::|^TiXml|^sha1|^SHA|^MD5|^md5|^Crc|^ogg|^vorbis|^Ogg|^Vorbis|^FT_|^hb_|^utf8|^Botan'),
@@ -80,7 +81,7 @@ def load(build_dir):
         lvl = {'pretty_function': 'named', 'ctor_dtor': 'named', 'vtable': 'located'}.get(src, 'unknown')
         if a in manual:
             name, src = manual[a]['name'], 'manual'
-            lvl = 'decompiled' if manual[a].get('level') == 'decompiled' else 'named'
+            lvl = manual[a].get('level') if manual[a].get('level') in ('decompiled', 'documented') else 'named'
         funcs.append(dict(addr=a, size=size, name=name, src=src, level=lvl,
                           cls=class_of(name, 'pretty_function' if src == 'pretty_function' else 'plain')))
     funcs.sort(key=lambda f: f['addr'])
@@ -172,12 +173,15 @@ def main():
     lvl_b = {l: sum(f['size'] for f in scope if f['level'] == l) for l in WEIGHT}
     lvl_n = {l: sum(1 for f in scope if f['level'] == l) for l in WEIGHT}
     total_score = score_of(scope)
-    named_pct = (lvl_b['named'] + lvl_b['decompiled']) / tot_b
+    named_pct = (lvl_b['named'] + lvl_b['documented'] + lvl_b['decompiled']) / tot_b
+    documented_pct = (lvl_b['documented'] + lvl_b['decompiled']) / tot_b
     decomp_pct = lvl_b['decompiled'] / tot_b
-    nfun = lvl_n['named'] + lvl_n['decompiled']
+    nfun = lvl_n['named'] + lvl_n['documented'] + lvl_n['decompiled']
+    ndoc = lvl_n['documented'] + lvl_n['decompiled']
 
     stats = dict(build=build, functions_in_scope=len(scope), code_bytes_in_scope=tot_b,
                  score=round(total_score, 4), named_code=round(named_pct, 4),
+                 documented_code=round(documented_pct, 4), documented_functions=ndoc,
                  decompiled_code=round(decomp_pct, 4),
                  by_level={l: dict(functions=lvl_n[l], bytes=lvl_b[l]) for l in WEIGHT},
                  third_party=dict(functions=len(funcs) - len(scope),
@@ -187,6 +191,7 @@ def main():
     open(os.path.join(out, 'badge-total.svg'), 'w').write(badge('total', f'{total_score * 100:.2f}%', colour(total_score)))
     open(os.path.join(out, 'badge-named.svg'), 'w').write(badge('named code', f'{named_pct * 100:.2f}%', colour(named_pct)))
     open(os.path.join(out, 'badge-decompiled.svg'), 'w').write(badge('decompiled', f'{decomp_pct * 100:.2f}%', colour(decomp_pct)))
+    open(os.path.join(out, 'badge-documented.svg'), 'w').write(badge('documented', f'{ndoc} functions', colour(min(1, documented_pct * 20))))
     open(os.path.join(out, 'badge-functions.svg'), 'w').write(badge('functions named', f'{nfun}/{len(scope)}', colour(nfun / len(scope))))
 
     # --- treemap -------------------------------------------------------------
@@ -198,7 +203,7 @@ def main():
     svg = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H + HEAD}" viewBox="0 0 {W} {H + HEAD}" font-family="Verdana,DejaVu Sans,sans-serif">',
            f'<rect width="{W}" height="{H + HEAD}" fill="#1b1f24"/>',
            f'<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 {escape(build)}: {total_score * 100:.2f}% total, '
-           f'{named_pct * 100:.2f}% named code, {decomp_pct * 100:.2f}% decompiled, {nfun}/{len(scope)} functions</text>',
+           f'{named_pct * 100:.2f}% named code, {ndoc} functions documented, {nfun}/{len(scope)} named</text>',
            f'<rect x="0" y="{HEAD - 4}" width="{W * total_score:.1f}" height="3" fill="#2ea043"/>']
     outer = squarify([(sum(f['size'] for c in cl.values() for f in c), (sub, cl)) for sub, cl in order], 0, HEAD, W, H)
     for (sub, cl), x, y, w, h in outer:
@@ -216,7 +221,7 @@ def main():
             items.append((sum(f['size'] for _, fs in rest for f in fs), (f'{len(rest)} more classes', [f for _, fs in rest for f in fs])))
         for (c, fs), ix, iy, iw, ih in squarify(items, x + PAD, y + LAB, w - 2 * PAD, h - LAB - PAD):
             sc = score_of(fs)
-            n_named = sum(1 for f in fs if f['level'] in ('named', 'decompiled'))
+            n_named = sum(1 for f in fs if f['level'] in ('named', 'documented', 'decompiled'))
             tip = f'{c}: {sum(f["size"] for f in fs)} bytes, {len(fs)} functions, {n_named} named, score {sc * 100:.1f}%'
             svg.append(f'<rect x="{ix:.1f}" y="{iy:.1f}" width="{iw:.1f}" height="{ih:.1f}" fill="{colour(sc, oos)}" '
                        f'stroke="#1b1f24" stroke-width="1"><title>{escape(tip)}</title></rect>')
