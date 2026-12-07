@@ -10,7 +10,6 @@ import java.nio.file.*;
 import java.util.*;
 
 import ghidra.app.script.GhidraScript;
-import ghidra.app.util.NamespaceUtils;
 import ghidra.program.model.address.Address;
 import ghidra.program.model.listing.Function;
 import ghidra.program.model.symbol.Namespace;
@@ -22,6 +21,9 @@ public class ImportBTD5Symbols extends GhidraScript {
     static final String EXPECTED_SHA256 = "1bcd20a71877ab25c0a05f0bebfd0ed6addd27c224c2f4b012865f58eb98230a";
 
     private long base;
+    private int skipped;
+    /** Ghidra rejects symbol names over 2000 chars; keep ours well below that. */
+    static final int MAX_PART = 200;
     private SymbolTable st;
 
     @Override
@@ -40,6 +42,7 @@ public class ImportBTD5Symbols extends GhidraScript {
         st = currentProgram.getSymbolTable();
 
         int nf = 0, nv = 0, nt = 0, nm = 0, ng = 0;
+        skipped = 0;
 
         List<Map<String, String>> rows = readCsv(new File(folder, "functions.csv"));
         monitor.initialize(rows.size());
@@ -52,9 +55,14 @@ public class ImportBTD5Symbols extends GhidraScript {
                 if (getFunctionAt(a) == null) createFunction(a, null);
                 continue;
             }
-            if ("pretty_function".equals(src)) name(a, qualifiedName(name), name);
-            else name(a, splitPlain(name), null);
-            nf++;
+            try {
+                if ("pretty_function".equals(src)) name(a, qualifiedName(name), name);
+                else name(a, splitPlain(name), null);
+                nf++;
+            } catch (Exception e) {
+                skipped++;
+                if (skipped <= 20) printerr("skipped " + r.get("addr") + " (" + e.getMessage() + ")");
+            }
         }
 
         Set<String> seen = new HashSet<>();
@@ -74,8 +82,12 @@ public class ImportBTD5Symbols extends GhidraScript {
         File manual = new File(folder, "manual.csv");
         if (manual.exists()) {
             for (Map<String, String> r : readCsv(manual)) {
-                name(addr(r.get("addr")), splitPlain(r.get("name")), "manual: " + r.getOrDefault("level", ""));
-                nm++;
+                try {
+                    name(addr(r.get("addr")), splitPlain(r.get("name")), "manual: " + r.getOrDefault("level", ""));
+                    nm++;
+                } catch (Exception e) {
+                    printerr("manual name failed at " + r.get("addr") + ": " + e.getMessage());
+                }
             }
         }
         File gameplay = new File(folder, "gameplay.csv");
@@ -86,8 +98,8 @@ public class ImportBTD5Symbols extends GhidraScript {
                 ng++;
             }
         }
-        println(String.format("BTD5 import: %d functions named, %d vtables, %d typeinfo labels, %d manual names, %d gameplay notes",
-                nf, nv, nt, nm, ng));
+        println(String.format("BTD5 import: %d functions named (%d skipped), %d vtables, %d typeinfo labels, %d manual names, %d gameplay notes",
+                nf, skipped, nv, nt, nm, ng));
     }
 
     private Address addr(String hex) {
@@ -95,7 +107,15 @@ public class ImportBTD5Symbols extends GhidraScript {
     }
 
     private static String clean(String s) {
-        return s.replaceAll("[^A-Za-z0-9_:<>,~*&\\[\\]\\-.]", "_");
+        return shorten(s.replaceAll("[^A-Za-z0-9_:<>,~*&\\[\\]\\-.]", "_"));
+    }
+
+    /** Huge template names (2,000+ chars) exceed Ghidra's limit: keep the head, hash the rest. */
+    static String shorten(String s) {
+        if (s.length() <= MAX_PART) return s;
+        int lt = s.indexOf('<');
+        String head = lt > 0 && lt < MAX_PART - 20 ? s.substring(0, lt) : s.substring(0, MAX_PART - 20);
+        return head + "<..." + Integer.toHexString(s.hashCode()) + ">";
     }
 
     private static List<String> splitPlain(String name) {
@@ -137,10 +157,11 @@ public class ImportBTD5Symbols extends GhidraScript {
 
     private void name(Address a, List<String> parts, String plate) throws Exception {
         if (parts.isEmpty()) return;
+        // Create each level literally: a "::" inside template arguments must not split the name.
         Namespace ns = currentProgram.getGlobalNamespace();
-        if (parts.size() > 1) {
-            ns = NamespaceUtils.createNamespaceHierarchy(String.join("::", parts.subList(0, parts.size() - 1)),
-                    null, currentProgram, SourceType.ANALYSIS);
+        for (String part : parts.subList(0, parts.size() - 1)) {
+            Namespace next = st.getNamespace(part, ns);
+            ns = next != null ? next : st.createNameSpace(ns, part, SourceType.ANALYSIS);
         }
         String leaf = parts.get(parts.size() - 1);
         Function f = getFunctionAt(a);

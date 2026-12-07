@@ -2,8 +2,8 @@
 // Output is derived from the game binary: keep it local (decompiled/ is gitignored).
 // Native Java GhidraScript: no PyGhidra needed.
 // Headless: -postScript DumpDecompiled.java <outDir> <Class1,Class2,...>   (or re:<regex>)
-// Plain comma lists only on Windows: analyzeHeadless.bat runs through cmd.exe, which
-// treats | ^ & < > as operators even inside quotes.
+// Classes may be given as one comma list or as separate arguments (cmd.exe splits "A,B" into two).
+// Plain names only on Windows: cmd.exe treats | ^ & < > as operators even inside quotes.
 // @category BTD5
 
 import java.io.*;
@@ -27,7 +27,9 @@ public class DumpDecompiled extends GhidraScript {
         String filter;
         if (args.length >= 2) {
             outDir = new File(args[0]);
-            filter = args[1];
+            // cmd.exe (analyzeHeadless.bat) splits on commas as well as spaces, so
+            // "A,B,C" arrives as three arguments: treat everything after the folder as classes.
+            filter = String.join(",", java.util.Arrays.copyOfRange(args, 1, args.length));
         } else {
             outDir = askDirectory("Output folder for .c files", "Select");
             filter = askString("Classes", "Comma-separated class names, or re:<regex>", "CBloon,CBloonManager");
