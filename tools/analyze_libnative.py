@@ -378,13 +378,18 @@ def main():
         here = -vt['offset_to_top']
         for off, b in subobjects(ti):
             bname = typeinfo[b]['name'] if b in typeinfo else ''
-            m = re.match(r'CObserver<(\w+)>$', bname)
+            m = re.match(r'CObserver<(.+?) ?>$', bname)
             if off != here or not m:
                 continue
             base_vt = vt_by.get((bname, 0))
             if not base_vt:
                 continue
-            ev = re.sub(r'^[CS](?=[A-Z])', '', m.group(1))
+            ev = m.group(1)
+            # templated events, e.g. CGameNetworkEvent<(eNetworkEventType)14> -> GameNetworkEvent14
+            ev = re.sub(r'<\((\w+)\)(\d+)>$', r'\2', ev)
+            if not re.fullmatch(r'\w+', ev):
+                continue
+            ev = re.sub(r'^[CS](?=[A-Z])', '', ev)
             ev = re.sub(r'Event$', '', ev) or ev
             for slot_i, suffix in ((4, ''), (5, '_Handle')):
                 if slot_i >= len(vt['entries']) or slot_i >= len(base_vt['entries']):

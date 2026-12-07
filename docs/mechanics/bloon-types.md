@@ -98,8 +98,12 @@ When a bloon pops, its statuses are cloned onto the children (`PopBloon`, see bl
 * Camo only goes away through a `RemoveStatusEffect` task with `"Status": "Camo"`. In the data:
   `MonkeySub/MonkeySubPulse.weapon` (the Submerge and Support pulse; it also removes `Regen`),
   `IceTower/ViralFrost.weapon`, and the base `IceTower.weapon`, where it is task 4 of the freeze AoE and
-  listed in `DisabledTasks` (what enables it is not traced yet). Mortar's Signal Flare instead gives the
-  tower `CanTargetCamo` and applies a `SignalFlare` status; that status's effect is not traced yet.
+  listed in `DisabledTasks`. No Ice Tower upgrade enables it; the **Ice Fortress specialty building, tier IV**
+  does (`EnabledSubtasks [0, [0, 4], true]` plus `CanTargetCamo`), so with it every Ice Tower freeze
+  strips camo.
+* Mortar's Signal Flare gives the tower `CanTargetCamo` and applies the `SignalFlare` status. That status
+  (`CSignalFlareStatusEffect`) does one thing on apply: `CBloon::RemoveStatus(bloon, Camo)` (0x448e6c). It is
+  cloned to children on pop like any status, so their camo is stripped as they spawn.
 
 ## Regrow (`CRegenStatusEffect`, status `Regen` 0x200)
 
@@ -117,8 +121,12 @@ When a bloon pops, its statuses are cloned onto the children (`PopBloon`, see bl
 * On pop the effect is cloned into each child with the same history and the timer reset to 0. Each child
   therefore regrows independently toward the parent's type: a regrow Rainbow popped into two Zebras becomes
   two Rainbows 3 s later if left alone. **A regrow bloon's RBE can grow** this way.
-* Open: the effect also stores a cap type (+0x68, first set to the type at apply); if the bloon's type is
-  ever above it, the effect clears `CBloon+0x299`. What +0x299 controls is not traced yet.
+* **Regrown layers give no cash.** The effect also keeps a cap (+0x68): the lowest type this bloon's line has
+  reached. Whenever the status is applied (spawn, pop into children, regrow) it compares: if the bloon's type
+  is at or below the cap, the cap moves down to it; if it is above (a regrown layer), the effect clears
+  `CBloon+0x299`, the "gives cash" flag that the pop-cash code checks (economy-and-ammo.md). Children of a
+  regrown bloon are fresh bloons at or below the cap, so they pay again. A regrow farm therefore still pays
+  for the lower layers each cycle, never for the regrown ones.
 
 ## For the simulator
 

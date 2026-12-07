@@ -7,7 +7,7 @@ Formats (Android 4.8; see docs/maps.md):
   DGDATA       any JSON file may be wrapped: 'DGDATA' + hex checksum + byte cipher (read_dgdata);
                battle_knot.path and brick_wall.path are.
   <map>.path   JSON {Nodes: [{Points: [[x,y]..], Flags, SpeedMult?}], Links: [{Start, End, Flags}]}
-               node flags 1 entrance, 2 exit, 4 underground, 8 other special segment, 16 has SpeedMult;
+               node flags 1 entrance, 2 exit, 4 underground, 8 hidden (untargetable), 16 has SpeedMult;
                link flag 4 = jump between nodes (tunnels/crypts)
   <map>.map    JSON {Modifiers: [{type: pattern|random, ...}], Music, entryMarkers, reverseEntryMarkers}
   GameModeDefinitions/Maps/<map>.mode   per-map rules (reward; Over-Throne's WaterToCrucible ...)

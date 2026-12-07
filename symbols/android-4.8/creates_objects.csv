@@ -488,7 +488,7 @@ func,func_name,class,where
 0x5d41a4,CGameScreen::vf47,CDisconnectGameEvent,new
 0x5d4228,CGameScreen::OnDisconnectGame,CDisconnectGameEvent,new
 0x5d448c,CGameScreen::vf51,CFastForwardUpdated,new
-0x5d4524,CGameScreen::vf4_off848,CFastForwardUpdated,new
+0x5d4524,CGameScreen::OnGameNetworkEvent16,CFastForwardUpdated,new
 0x5d5848,CGameScreen::vf65,CLostGameEvent,new
 0x5d610c,CGameScreen::vf72,CGameNetworkEvent<(eNetworkEventType)39>,new
 0x5d90c8,,STowerLevelUpData,new
