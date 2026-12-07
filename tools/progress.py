@@ -2,18 +2,18 @@
 
 Reads symbols/<build>/functions.csv (+ optional symbols/<build>/manual.csv with
 columns addr,name,level where level is 'named' or 'decompiled').
-Writes docs/progress/{progress.svg,badge-*.svg,progress.json}.
+Writes <game>/docs/progress/{progress.svg,badge-*.svg,progress.json}.
 
 Levels, per function, weighted by code size:
   decompiled  hand-reconstructed and verified (manual.csv level=decompiled)   1.00
-  documented  behaviour written up in docs/mechanics (manual.csv level=documented) 0.80
+  documented  behaviour written up in <game>/docs/mechanics (manual.csv level=documented) 0.80
   named       real name known: __PRETTY_FUNCTION__ string, ctor/dtor rule, CObserver<E> handler,
               or manual.csv level=named                                         0.60
   located     placed in a class via vtable slot (Class::vfN)                  0.25
   unknown     only start/size known                                           0.00
 Third-party code (std, boost, json_spirit, libc++abi, ...) is out of scope, shown grey.
 
-Usage: python3 -I tools/progress.py symbols/android-4.8 docs/progress
+Usage: python3 -I tools/progress.py btd5/symbols/android-4.8 btd5/docs/progress
 """
 import bisect, csv, json, os, re, sys
 from html import escape

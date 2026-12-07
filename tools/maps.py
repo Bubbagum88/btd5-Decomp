@@ -1,6 +1,6 @@
 """Decode every BTD5 map: placement mask, path graph, map settings, per-map rules.
 
-Formats (Android 4.8; see docs/maps.md):
+Formats (Android 4.8; see btd5/docs/maps.md):
   <map>.mask   uint32 width, uint32 height, then RLE pairs (count byte, value byte) filling
                width*height/2 bytes. Each byte holds two 4-bit cells: even x = low nibble.
                Cell bits: 1 blocked, 2 path, 4 water, 8 set on every non-plain cell.

@@ -1,0 +1,26 @@
+# Bloons Monkey City (Android 1.13)
+
+Part of [btd5-Decomp](../README.md). Same engine as [BTD5](../btd5/README.md), so the shared `tools/` and
+`ghidra_scripts/` apply. Scope: the city layer and single-player battles (no player-vs-player modes).
+
+## Reference binary
+
+| | |
+|---|---|
+| Package | `com.ninjakiwi.monkeycity`, version 1.13 (versionCode 1022447), single `base.apk` (no splits, no OBB) |
+| Library | `lib/arm64-v8a/libnative.so`, 22,412,664 bytes (armv7 build also shipped) |
+| Build ID | `8f0c6c5d2277c728d8b11c73bcf85e07bd7ae09b` |
+| SHA-256 | `e2eae79330c5627b03b1dbf710eb5db8b73c8fe2f972bfbb2679360480d66b10` |
+
+Always check the hash before applying offsets or labels from this folder.
+
+## Layout (filled as work lands)
+
+| Folder | Purpose |
+|---|---|
+| `docs/` | Findings: engine comparison with BTD5, data formats, city mechanics, battle differences |
+| `symbols/android-1.13/` | Recovered names (analyzer output + `manual.csv`) |
+| `structs/` | Game structure layouts |
+
+## Status
+See [`docs/engine.md`](docs/engine.md) for the first look at the binary.
