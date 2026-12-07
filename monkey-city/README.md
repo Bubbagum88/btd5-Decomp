@@ -23,4 +23,4 @@ Always check the hash before applying offsets or labels from this folder.
 | `structs/` | Game structure layouts |
 
 ## Status
-See [`docs/engine.md`](docs/engine.md) for the first look at the binary.
+See [`docs/engine.md`](docs/engine.md) for the first look at the binary and [`docs/city-generation.md`](docs/city-generation.md) for how city maps are generated from their seed.
