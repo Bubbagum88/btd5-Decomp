@@ -1,0 +1,15 @@
+# Gameplay functions (Android 4.8)
+
+Where the game's key actions happen, found by which function **creates** each gameplay
+event object (`symbols/android-4.8/creates_objects.csv`, from `tools/analyze_libnative.py`),
+then checked by disassembly and callers. Full table with evidence and confidence:
+`symbols/android-4.8/gameplay.csv`. These are the bot's hook points.
+
+Confirmed by disassembly (high confidence): cash add / spend, event dispatch,
+`CGameScreen::ProcessGame` (per-frame game processing; fires round-ended and lost).
+
+Code-level confirmation of co-op cash gifting: `CCoopAllyInfoSlider` calls `SpendCash`.
+
+How to confirm the medium/low rows: decompile each in Ghidra, check the event's fields
+are filled from the expected object (bloon, tower, round number), and check it matches
+the td5-modloader description of its Win32 counterpart.

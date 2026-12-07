@@ -1,0 +1,1270 @@
+func,func_name,class,where
+0x3612ec,boost::exception_ptr boost::exception_detail::get_static_exception_object() [Exception = boost::exception_detail::bad_alloc_],boost::exception_detail::bad_alloc_,stack
+0x3612ec,boost::exception_ptr boost::exception_detail::get_static_exception_object() [Exception = boost::exception_detail::bad_alloc_],boost::exception_detail::bad_alloc_,stack
+0x3612ec,boost::exception_ptr boost::exception_detail::get_static_exception_object() [Exception = boost::exception_detail::bad_alloc_],boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,stack
+0x3612ec,boost::exception_ptr boost::exception_detail::get_static_exception_object() [Exception = boost::exception_detail::bad_alloc_],boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,stack
+0x3612ec,boost::exception_ptr boost::exception_detail::get_static_exception_object() [Exception = boost::exception_detail::bad_alloc_],boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,stack
+0x361610,boost::exception_ptr boost::exception_detail::get_static_exception_object() [Exception = boost::exception_detail::bad_exception_],boost::exception_detail::bad_exception_,stack
+0x361610,boost::exception_ptr boost::exception_detail::get_static_exception_object() [Exception = boost::exception_detail::bad_exception_],boost::exception_detail::bad_exception_,stack
+0x361610,boost::exception_ptr boost::exception_detail::get_static_exception_object() [Exception = boost::exception_detail::bad_exception_],boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
+0x361610,boost::exception_ptr boost::exception_detail::get_static_exception_object() [Exception = boost::exception_detail::bad_exception_],boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
+0x361610,boost::exception_ptr boost::exception_detail::get_static_exception_object() [Exception = boost::exception_detail::bad_exception_],boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
+0x361610,boost::exception_ptr boost::exception_detail::get_static_exception_object() [Exception = boost::exception_detail::bad_exception_],boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,stack
+0x361610,boost::exception_ptr boost::exception_detail::get_static_exception_object() [Exception = boost::exception_detail::bad_exception_],boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,stack
+0x361610,boost::exception_ptr boost::exception_detail::get_static_exception_object() [Exception = boost::exception_detail::bad_exception_],boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,stack
+0x36193c,,boost::detail::sp_counted_impl_p<boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_> >,new
+0x361cf4,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf2,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
+0x361cf4,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf2,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
+0x361cf4,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf2,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
+0x361e80,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf0,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
+0x361e80,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf0,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
+0x361e80,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf0,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
+0x36217c,,boost::detail::sp_counted_impl_p<boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_> >,new
+0x3623b0,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf2,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
+0x3623b0,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf2,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
+0x3623b0,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf2,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
+0x36253c,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf0,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
+0x36253c,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf0,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
+0x36253c,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf0,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
+0x36397c,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x363bfc,,boost::io::bad_format_string,stack
+0x3648a0,,boost::io::bad_format_string,stack
+0x364cf4,,boost::io::bad_format_string,stack
+0x3655dc,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::bad_format_string> >,new
+0x3655dc,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::bad_format_string> >,new
+0x3655dc,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::bad_format_string> >,new
+0x3655dc,,boost::exception_detail::error_info_injector<boost::io::bad_format_string>,stack
+0x3655dc,,boost::exception_detail::error_info_injector<boost::io::bad_format_string>,stack
+0x3655dc,,boost::io::bad_format_string,new
+0x3666c0,,boost::io::bad_format_string,stack
+0x3668f0,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::bad_format_string> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::bad_format_string> >,new
+0x3668f0,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::bad_format_string> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::bad_format_string> >,new
+0x3668f0,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::bad_format_string> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::bad_format_string> >,new
+0x3668f0,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::bad_format_string> >::vf3,boost::io::bad_format_string,new
+0x3671ec,,boost::io::too_few_args,stack
+0x36745c,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_few_args> >,new
+0x36745c,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_few_args> >,new
+0x36745c,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_few_args> >,new
+0x36745c,,boost::exception_detail::error_info_injector<boost::io::too_few_args>,stack
+0x36745c,,boost::exception_detail::error_info_injector<boost::io::too_few_args>,stack
+0x36745c,,boost::io::too_few_args,new
+0x367694,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_few_args> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_few_args> >,new
+0x367694,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_few_args> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_few_args> >,new
+0x367694,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_few_args> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_few_args> >,new
+0x367694,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_few_args> >::vf3,boost::io::too_few_args,new
+0x367c50,,boost::io::too_many_args,stack
+0x367d54,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_many_args> >,new
+0x367d54,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_many_args> >,new
+0x367d54,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_many_args> >,new
+0x367d54,,boost::exception_detail::error_info_injector<boost::io::too_many_args>,stack
+0x367d54,,boost::exception_detail::error_info_injector<boost::io::too_many_args>,stack
+0x367d54,,boost::io::too_many_args,new
+0x368780,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_many_args> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_many_args> >,new
+0x368780,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_many_args> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_many_args> >,new
+0x368780,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_many_args> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_many_args> >,new
+0x368780,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::io::too_many_args> >::vf3,boost::io::too_many_args,new
+0x368be8,"boost::io::basic_oaltstringstream<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >::allocator","boost::detail::sp_counted_impl_pd<boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >*, boost::io::basic_oaltstringstream<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >::No_Op>",new
+0x3769dc,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",new
+0x37739c,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x37b4d0,CBTD5SpecialEvents::PreferredMonkeyEvent::PreferredMonkeyEvent(const json_spirit::mObject &),CFlagStringConvertor,stack
+0x37d9e0,CBTD5SpecialEvents::MonkeyTeamEvent::MonkeyTeamEvent(const json_spirit::mObject &),CFlagStringConvertor,stack
+0x37f970,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x38494c,CBloonsTD5Game::vf5,CEveryplayInterface,new
+0x384acc,CBloonsTD5Game::vf4,CBTD5SpecialEvents,new
+0x387eb0,,CFlagStringConvertor,new
+0x38dfe8,,"boost::detail::sp_counted_impl_pd<CAssetBag*, boost::detail::sp_ms_deleter<CAssetBag> >",new
+0x38e31c,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x38f414,,CNetworkMessage,stack
+0x38f9cc,CBloonsTD5Game::vf42,CMonkeyMoneyUpdated,new
+0x391470,virtual void CBloonsTD5Game::ProductPurchased(std::string),CFakeSubPurchasedEvent,new
+0x392e64,"CBaseFactory<SWeaponInfo, CWeapon>::CBaseFactory","std::__ndk1::__shared_ptr_emplace<SFactoryData<SWeaponInfo>, std::__ndk1::allocator<SFactoryData<SWeaponInfo> > >",new
+0x3946c0,"CBaseFactory<SBloonInfo, CBloon>::CBaseFactory","std::__ndk1::__shared_ptr_emplace<SFactoryData<SBloonInfo>, std::__ndk1::allocator<SFactoryData<SBloonInfo> > >",new
+0x3959ec,"CBaseFactory<std::__ndk1::map<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, SUpgradeInfo, std::__ndk1::less<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > >, std::__ndk1::allocator<std::__ndk1::pair<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const, SUpgradeInfo> > >, std::__ndk1::map<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, SUpgradeInfo, std::__ndk1::less<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > >, std::__ndk1::allocator<std::__ndk1::pair<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const, SUpgradeInfo> > > >::allocator","std::__ndk1::__shared_ptr_emplace<SFactoryData<std::__ndk1::map<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, SUpgradeInfo, std::__ndk1::less<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > >, std::__ndk1::allocator<std::__ndk1::pair<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const, SUpgradeInfo> > > >, std::__ndk1::allocator<SFactoryData<std::__ndk1::map<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, SUpgradeInfo, std::__ndk1::less<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > >, std::__ndk1::allocator<std::__ndk1::pair<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > const, SUpgradeInfo> > > > > >",new
+0x396d10,"CBaseFactory<CSpecialtyInfo, CSpecialtyInfo>::CBaseFactory","std::__ndk1::__shared_ptr_emplace<SFactoryData<CSpecialtyInfo>, std::__ndk1::allocator<SFactoryData<CSpecialtyInfo> > >",new
+0x397694,,CTargetingFilter,new
+0x3982e4,"CBaseFactory<SLabInfo, SLabInfo>::CBaseFactory","std::__ndk1::__shared_ptr_emplace<SFactoryData<SLabInfo>, std::__ndk1::allocator<SFactoryData<SLabInfo> > >",new
+0x399610,"CBaseFactory<SBloonAbilityInfo, SBloonAbilityInfo>::CBaseFactory","std::__ndk1::__shared_ptr_emplace<SFactoryData<SBloonAbilityInfo>, std::__ndk1::allocator<SFactoryData<SBloonAbilityInfo> > >",new
+0x39baf0,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x3a1c4c,,CompoundTask,new
+0x3a1c4c,,"boost::detail::sp_counted_impl_pd<CompoundTask*, boost::detail::sp_ms_deleter<CompoundTask> >",new
+0x3a1d2c,,"boost::detail::sp_counted_impl_pd<vital_tasks::RetrieveUDIDTask*, boost::detail::sp_ms_deleter<vital_tasks::RetrieveUDIDTask> >",new
+0x3a1d2c,,vital_tasks::RetrieveUDIDTask,new
+0x3a1d2c,,vital_tasks::RetrieveUDIDTask,new
+0x3a1ee0,,"boost::detail::sp_counted_impl_pd<vital_tasks::LiNKAttributionTask*, boost::detail::sp_ms_deleter<vital_tasks::LiNKAttributionTask> >",new
+0x3a1ee0,,vital_tasks::LiNKAttributionTask,new
+0x3a2028,,"boost::detail::sp_counted_impl_pd<vital_tasks::AppleAttributionTask*, boost::detail::sp_ms_deleter<vital_tasks::AppleAttributionTask> >",new
+0x3a2028,,vital_tasks::AppleAttributionTask,new
+0x3a2ff0,vital_tasks::RetrieveUDIDTask::vf4,NKLinearTasks::CNKRetrievedUDIDEvent,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)10>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)11>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)12>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)13>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)14>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)15>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)16>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)17>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)18>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)19>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)1>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)20>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)21>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)22>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)23>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)24>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)25>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)26>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)27>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)28>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)29>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)2>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)30>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)31>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)32>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)33>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)34>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)35>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)36>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)37>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)38>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)39>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)3>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)40>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)41>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)42>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)4>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)5>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)6>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)7>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)8>,new
+0x3b022c,,CGameNetworkEvent<(eNetworkEventType)9>,new
+0x3b022c,,CNetworkMessage,stack
+0x3b022c,,LegacyNet::CGameEventNetworkMessage,stack
+0x3b022c,,SAllyFreeplayDecision,stack
+0x3b022c,,SAllyGaveMoney,stack
+0x3b022c,,SAllySentMoneyUpdate,stack
+0x3b022c,,SChangeGameMode,stack
+0x3b022c,,SChangeMap,stack
+0x3b022c,,SFastForward,stack
+0x3b022c,,SGameNetTick,stack
+0x3b022c,,SHostStartingARound,stack
+0x3b022c,,SNetworkEventData,stack
+0x3b022c,,SOpponentActivatedBloonBoost,stack
+0x3b022c,,SOpponentActivatedTowerBoost,stack
+0x3b022c,,SOpponentBuiltATower,stack
+0x3b022c,,SOpponentCollectedCollectable,stack
+0x3b022c,,SOpponentConfirmBuiltATower,stack
+0x3b022c,,SOpponentDeselectedTower,stack
+0x3b022c,,SOpponentFlightPathChanged,stack
+0x3b022c,,SOpponentMovementPositionChanged,stack
+0x3b022c,,SOpponentOverclock,stack
+0x3b022c,,SOpponentPatrolPositionChanged,stack
+0x3b022c,,SOpponentRedeploy,stack
+0x3b022c,,SOpponentRemovedBloonWave,stack
+0x3b022c,,SOpponentRoundComplete,stack
+0x3b022c,,SOpponentSelectedTower,stack
+0x3b022c,,SOpponentSentBloonWave,stack
+0x3b022c,,SOpponentSoldATower,stack
+0x3b022c,,SOpponentSyncRetrieved,stack
+0x3b022c,,SOpponentTargetPositionChanged,stack
+0x3b022c,,SOpponentTowerTargetModeChanged,stack
+0x3b022c,,SOpponentUpgradedATower,stack
+0x3b022c,,SOpponentUsedAbility,stack
+0x3b022c,,SRequestFastForward,stack
+0x3b022c,,SRequestStartRound,stack
+0x3b022c,,SSendingPlayerInfo,stack
+0x3b2e48,,CNetworkMessage,stack
+0x3b2e48,,LegacyNet::CGameEventNetworkMessage,stack
+0x3ba95c,,JSON_PropertyException,stack
+0x3bc040,"CBaseFactory<SGameRulesInfo, CGameRules>::CBaseFactory","std::__ndk1::__shared_ptr_emplace<SFactoryData<SGameRulesInfo>, std::__ndk1::allocator<SFactoryData<SGameRulesInfo> > >",new
+0x3bee84,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x3bf120,,"CBaseFactory<SGameRulesInfo, CGameRules>",stack
+0x3c1c98,"CBaseFactory<SGameSetup, SGameSetup>::CBaseFactory","std::__ndk1::__shared_ptr_emplace<SFactoryData<SGameSetup>, std::__ndk1::allocator<SFactoryData<SGameSetup> > >",new
+0x3c5b38,virtual SLabInfo *CLabFactory::Create(const json_spirit::mObject &),CTargetingFilter,stack
+0x3c5b38,virtual SLabInfo *CLabFactory::Create(const json_spirit::mObject &),CTowerTargetingFilter,stack
+0x3cad40,"CBaseFactory<std::__ndk1::vector<SRoundInfo, std::__ndk1::allocator<SRoundInfo> >, CRound>::allocator","std::__ndk1::__shared_ptr_emplace<SFactoryData<std::__ndk1::vector<SRoundInfo, std::__ndk1::allocator<SRoundInfo> > >, std::__ndk1::allocator<SFactoryData<std::__ndk1::vector<SRoundInfo, std::__ndk1::allocator<SRoundInfo> > > > >",new
+0x3cec7c,CSpecialtyFactory::vf5,CInventoryTowerRoundBonus,new
+0x3cec7c,CSpecialtyFactory::vf5,CTargetingFilter,new
+0x3cec7c,CSpecialtyFactory::vf5,CTargetingFilter,stack
+0x3d14c8,,CTargetingFilter,new
+0x3d1730,,CTargetingFilter,new
+0x3d17c4,,CTargetingFilter,new
+0x3d17c4,,CTowerTargetingFilter,new
+0x3d1a30,,CTargetingFilter,new
+0x3d2e30,CTowerFactory::CTowerFactory,CFlagStringConvertor,new
+0x3d4490,"CBaseFactory<STowerInfo, CBaseTower>::CBaseFactory","std::__ndk1::__shared_ptr_emplace<SFactoryData<STowerInfo>, std::__ndk1::allocator<SFactoryData<STowerInfo> > >",new
+0x3ddb48,,"boost::detail::thread_data<boost::_bi::bind_t<void, boost::_mfi::mf0<void, CTowerFactory>, boost::_bi::list1<boost::_bi::value<CTowerFactory*> > > >",new
+0x3dfb4c,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x3e0230,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x3e2820,,CTipPopupEvent,new
+0x3e2820,,CTowerLeveledUpEvent,new
+0x3e2820,,CTowerUnlockedEvent,new
+0x3e7510,,"boost::detail::sp_counted_impl_p<boost::detail::thread_data<boost::_bi::bind_t<void, boost::_mfi::mf0<void, CTowerFactory>, boost::_bi::list1<boost::_bi::value<CTowerFactory*> > > > >",new
+0x3ee644,,CTargetingFilter,stack
+0x3eebdc,,CEnabledSubtaskFilter,stack
+0x3eebdc,,CTargetingFilter,stack
+0x3ef814,,CEnabledSubtaskFilter,stack
+0x3ef814,,CTargetingFilter,stack
+0x4013ac,CBloonManager::vf2,CBloonSpawnedEvent,new
+0x40154c,,CBloonSpawnedEvent,new
+0x401858,,CBloonPoppedEvent,new
+0x402278,CBloonManager::vf5,CBloonEscapedEvent,new
+0x402560,,CBloonUpgradedEvent,new
+0x405f54,,CBloonvasionDayChangedEvent,new
+0x405f54,,CBloonvasionEventChangedEvent,new
+0x408c9c,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x40b784,,CBossUpdatedEvent,new
+0x4100c0,,CDailyQuestsUpdated,new
+0x410f10,,CDailyQuestRefreshRequest,new
+0x410f10,,CDailyQuestsUpdated,new
+0x410f10,,CMonkeyMoneyUpdated,new
+0x42187c,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x427040,,"CBaseFactory<SGameSetup, SGameSetup>",stack
+0x42976c,,"CBaseFactory<SGameRulesInfo, CGameRules>",stack
+0x429cc0,,CMonkeyMoneyUpdated,new
+0x429cc0,,CTokensUpdated,new
+0x4314e4,,CInventoryTowerRoundBonus,new
+0x4314e4,,CRoundBonus,new
+0x431f18,,CRoundStartedEvent,new
+0x436284,,CSpecialsLoadedEvent,new
+0x43ed64,CTowerManager::vf2,CTowerSpawnedEvent,new
+0x4403dc,CAircraftManager::vf5_shared2,CTowerRemovedEvent,new
+0x441010,,CTipPopupEvent,new
+0x441010,,CTowerUpgradedEvent,new
+0x441360,,CTowerLeveledUpEvent,new
+0x449754,,CBloonDamagedEvent,new
+0x4503dc,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x457020,,CFlagStringConvertor,new
+0x4713a8,,CMoneyUpdatedEvent,new
+0x4713f0,,CMoneyUpdatedEvent,new
+0x4a5898,,CMonkeyMoneyEarned,new
+0x4a5bbc,,CTokensUpdated,new
+0x4aca20,,CMonkeyMoneyUpdated,new
+0x4aca20,,CTokensUpdated,new
+0x4ae1c0,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",new
+0x4b3268,,CTargetingFilter,stack
+0x4b3268,,CTowerMovedEvent,new
+0x4b5b20,CObserver<CBloonUpgradedEvent>::CObserver,CObserver<CBloonEscapedEvent>,new
+0x4b5b20,CObserver<CBloonUpgradedEvent>::CObserver,CObserver<CBloonPoppedEvent>,new
+0x4b5bbc,CObserver<CBloonUpgradedEvent>::CObserver,CObserver<CBloonPoppedEvent>,new
+0x4b838c,,CTargetingFilter,stack
+0x4be310,,CTowerStatModifier,new
+0x4bef08,,CTowerRemovedManualWeaponEvent,new
+0x4c248c,CAgentItem::CAgentItem,PARTICLES::CFadeWithGrav,new
+0x4c34c8,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x4c4864,CBloonSelectionButton::~CBloonSelectionButton,CBloonSelectionButton,new
+0x4c4910,CBloonSelectionButton::~CBloonSelectionButton,CBloonSelectionButton,new
+0x4c9238,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x4d2420,CCardUpgrades::~CCardUpgrades,CCardUpgrades,new
+0x4d2530,CCardUpgrades::~CCardUpgrades,CCardUpgrades,new
+0x4d5514,,"boost::detail::sp_counted_impl_pd<CAssetBag*, boost::detail::sp_ms_deleter<CAssetBag> >",new
+0x4d7884,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x4d835c,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x4de098,,PARTICLES::CFadeWithGrav,new
+0x4eb8d8,CMapSelectItem::CMapSelectItem,PARTICLES::CFadeWithGrav,new
+0x4f82ac,CMonkeyLabItem::CMonkeyLabItem,PARTICLES::CFadeWithGrav,new
+0x4f8e74,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x4f912c,CMonkeyLabItem::~CMonkeyLabItem,CMonkeyLabItem,new
+0x4f9224,CMonkeyLabItem::~CMonkeyLabItem,CMonkeyLabItem,new
+0x4f943c,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x504e50,COdysseyPathDisplay::vf49,CPressedMapEvent,new
+0x504e9c,COdysseyPathDisplay::vf1,CPressedMapEvent,new
+0x508c38,COdysseyRewardItem::COdysseyRewardItem,PARTICLES::CFadeWithGrav,new
+0x5107d4,CRewardItem::CRewardItem,PARTICLES::CFadeWithGrav,new
+0x514b74,CSpecialtyBuilding::~CSpecialtyBuilding,CSpecialtyBuilding,new
+0x514bec,CSpecialtyBuilding::~CSpecialtyBuilding,CSpecialtyBuilding,new
+0x5157bc,CSpecialtyBuildingItem::CSpecialtyBuildingItem,PARTICLES::CFadeWithGrav,new
+0x5181f4,CSpecialtyBuildingUpgradeItem::CSpecialtyBuildingUpgradeItem,PARTICLES::CFadeWithGrav,new
+0x51f44c,CTowerInfoItem::CTowerInfoItem,PARTICLES::CFadeWithGrav,new
+0x52b598,CWinRewardItem::CWinRewardItem,PARTICLES::CFadeWithGrav,new
+0x531308,,CTowerAddedManualWeaponEvent,new
+0x53228c,CWeapon::vf13,CModifierStack,stack
+0x53228c,CWeapon::vf13,SFiredSpecialAbilityEvent,new
+0x53298c,,CGiveMoneyEvent,new
+0x53c104,,CBloonStunProjectileEvent,new
+0x53dda8,CBeeSting::vf2,CBeeSting,new
+0x53dda8,CBeeSting::vf2,CBeeSting,new
+0x53ea28,CBeeTarget::vf2,CBeeTarget,new
+0x53f4bc,CBloonChipperSuckStatusEffect::vf2,CBloonChipperSuckStatusEffect,new
+0x53ffb4,CCamoStatusEffect::vf2,CCamoStatusEffect,new
+0x540a98,CCrippleMOABEffect::vf2,CCrippleMOABEffect,new
+0x541ef4,CDamageMultiplierStatusEffect::vf2,CDamageMultiplierStatusEffect,new
+0x542a48,CDamageOverTimeStatusEffect::vf2,CDamageOverTimeStatusEffect,new
+0x543934,CDazeStatusEffect::vf2,CDazeStatusEffect,new
+0x543934,CDazeStatusEffect::vf2,CDazeStatusEffect,new
+0x544524,CFoamStatusEffect::vf2,CFoamStatusEffect,new
+0x5450ac,CFreeplayStatusEffect::vf2,CFreeplayStatusEffect,new
+0x5461b0,CGlueStatusEffect::vf2,CGlueStatusEffect,new
+0x5461b0,CGlueStatusEffect::vf2,CGlueStatusEffect,new
+0x547290,CIceStatusEffect::vf2,CIceStatusEffect,new
+0x547290,CIceStatusEffect::vf2,CIceStatusEffect,new
+0x547e14,CBossModifySpeedStatusEffect::vf2_shared2,CModifySpeedStatusEffect,new
+0x5495fc,CMoveOnCurveStatusEffect::vf2,CMoveOnCurveStatusEffect,new
+0x54a330,CMoveToPathStatusEffect::vf2,CMoveToPathStatusEffect,new
+0x54af00,CMultiLayerDamageEffect::vf2,CMultiLayerDamageEffect,new
+0x54bcf4,CNapalmStatusEffect::vf2,CNapalmStatusEffect,new
+0x54bcf4,CNapalmStatusEffect::vf2,CNapalmStatusEffect,new
+0x54caf4,CRegenStatusEffect::vf2,CRegenStatusEffect,new
+0x54f618,CShredBloon::vf2,CShredBloon,new
+0x54f8bc,CShredBloon::vf5,CBloonLeftStoreEvent,new
+0x550410,CSignalFlareStatusEffect::vf2,CSignalFlareStatusEffect,new
+0x551c98,CStunStatusEffect::vf2,CStunStatusEffect,new
+0x551c98,CStunStatusEffect::vf2,CStunStatusEffect,new
+0x5528cc,CObserver<CTowerRemovedEvent>::CObserver,CObserver<CBloonPoppedEvent>,new
+0x552938,CObserver<CTowerRemovedEvent>::CObserver,CObserver<CBloonPoppedEvent>,new
+0x552bd8,CVacStatusEffect::vf2,CVacStatusEffect,new
+0x552bd8,CVacStatusEffect::vf2,CVacStatusEffect,new
+0x552bd8,CVacStatusEffect::vf2,CVacStatusEffect,new
+0x553ba0,CViralFrostStatusEffect::vf2,CViralFrostStatusEffect,new
+0x554ae0,CWeaponStatusEffect::vf2,CWeaponStatusEffect,new
+0x55b4bc,"static IPathModifier *const CPathModifierFactory::CreatePatternedPathModifier(const json_spirit::mObject &, bool)",CPatternedPathModifier,new
+0x55ff78,CAddChildSprite::vf48,CAddChildSprite,new
+0x5605c0,CApplyDamageTask::CApplyDamageTask,CBloonTargetingFilter,new
+0x560798,CApplyDamageTask::vf48,CApplyDamageTask,new
+0x561c68,CApplyStatusEffectTask::vf48,CApplyStatusEffectTask,new
+0x561d30,CAbsoluteZeroStatusEffect::vf2,CAbsoluteZeroStatusEffect,new
+0x561d30,CAbsoluteZeroStatusEffect::vf2,CAbsoluteZeroStatusEffect,new
+0x563b58,CApplyTowerModifierTask::vf51,CTargetingFilter,stack
+0x565110,CAreaOfEffectTask::vf51,CBloonTargetingFilter,stack
+0x565110,CAreaOfEffectTask::vf51,CTargetingFilter,stack
+0x56548c,CAreaOfEffectTask::vf48,CAreaOfEffectTask,new
+0x566034,CBloonSpawnedEventWeaponTask::vf48,CBloonSpawnedEventWeaponTask,new
+0x566034,CBloonSpawnedEventWeaponTask::vf48,CBloonSpawnedEventWeaponTask,new
+0x567008,,CBloonTargetingFilter,stack
+0x567008,,CTargetingFilter,stack
+0x56931c,CChangeTerrainTask::vf48,CChangeTerrainTask,new
+0x56931c,CChangeTerrainTask::vf48,CChangeTerrainTask,new
+0x56931c,CChangeTerrainTask::vf48,CChangeTerrainTask,new
+0x56a338,CCollectCollectableTask::vf48,CCollectCollectableTask,new
+0x56bdfc,,CGiveAgentEvent,new
+0x56bdfc,,CGiveLivesEvent,new
+0x56bdfc,,CGiveMoneyEvent,new
+0x56bdfc,,CGiveMonkeyMoneyEvent,new
+0x56d0d4,CCreateTowerTask::~CCreateTowerTask,CCreateTowerTask,new
+0x56d1a0,CCreateTowerTask::~CCreateTowerTask,CCreateTowerTask,new
+0x56d838,CCreateTowerTask::vf48,CCreateTowerTask,new
+0x56d838,CCreateTowerTask::vf48,CCreateTowerTask,new
+0x56e390,CDamageSpreadTask::vf48,CDamageSpreadTask,new
+0x56e3f8,CDamageSpreadTask::vf51,CBloonTargetingFilter,stack
+0x56e3f8,CDamageSpreadTask::vf51,CTargetingFilter,stack
+0x570c68,CEffectTask::~CEffectTask,CEffectTask,new
+0x570c68,CEffectTask::~CEffectTask,CObserver<CTowerRemovedEvent>,new
+0x570d54,CEffectTask::~CEffectTask,CEffectTask,new
+0x570d54,CEffectTask::~CEffectTask,CObserver<CTowerRemovedEvent>,new
+0x570de8,CEffectTask::vf48,CEffectTask,new
+0x570de8,CEffectTask::vf48,CEffectTask,new
+0x571a6c,CEnableNextWeaponSlotTask::vf48,CEnableNextWeaponSlotTask,new
+0x572080,CEnableWeaponSlotTask::vf48,CEnableWeaponSlotTask,new
+0x572d84,CHarpoon::~CHarpoon,CHarpoon,new
+0x572dc0,CHarpoon::~CHarpoon,CHarpoon,new
+0x572e3c,CHarpoon::~CHarpoon,CHarpoon,new
+0x572e80,CHarpoon::~CHarpoon,CHarpoon,new
+0x576188,,CTargetingFilter,stack
+0x577334,COverclockTowerTask::vf51,STowerTargetScreenData,stack
+0x5775f8,COverclockTowerTask::vf48,COverclockTowerTask,new
+0x579aa4,,CEnabledSubtaskFilter,stack
+0x579aa4,,CTargetingFilter,stack
+0x57a07c,CProjectile::vf60,CBloonSparkEvent,new
+0x57b1e0,CRBELimitedProjectile::vf48,CRBELimitedProjectile,new
+0x57b1e0,CRBELimitedProjectile::vf48,CRBELimitedProjectile,new
+0x57b1e0,CRBELimitedProjectile::vf48,CRBELimitedProjectile,new
+0x57cb64,CRandomFireTask::vf48,CRandomFireTask,new
+0x57db48,CRayIntersectionTask::vf48,CRayIntersectionTask,new
+0x57e718,CRedeployTowerTask::vf51,SInGameTowerSelectionData,stack
+0x57e850,CRedeployTowerTask::vf48,CRedeployTowerTask,new
+0x57edd8,CRemoveStatusEffectTask::vf48,CRemoveStatusEffectTask,new
+0x57f984,CResetCooldownWeaponTask::vf48,CResetCooldownWeaponTask,new
+0x57f984,CResetCooldownWeaponTask::vf48,CResetCooldownWeaponTask,new
+0x57ffcc,CResetPopCountTask::vf48,CResetPopCountTask,new
+0x580548,CRestoreAmmoTask::vf48,CRestoreAmmoTask,new
+0x581530,CSacrificeTask::vf48,CSacrificeTask,new
+0x581a34,,CTowerAddedManualWeaponEvent,new
+0x584da4,CTowerBoostTask::vf48,CTowerBoostTask,new
+0x585ab8,CTrapBloonTask::vf48,CTrapBloonTask,new
+0x58b9ac,CBeeMovement::vf2,CBeeMovement,new
+0x58b9ac,CBeeMovement::vf2,CBeeMovement,new
+0x58b9ac,CBeeMovement::vf2,CBeeMovement,new
+0x58b9ac,CBeeMovement::vf2,CBeeMovement,new
+0x58cd70,CBeeSwarmMovement::vf2,CBeeSwarmMovement,new
+0x58cd70,CBeeSwarmMovement::vf2,CBeeSwarmMovement,new
+0x58cd70,CBeeSwarmMovement::vf2,CBeeSwarmMovement,new
+0x58cd70,CBeeSwarmMovement::vf2,CBeeSwarmMovement,new
+0x58d724,,CBloonTargetingFilter,stack
+0x58d724,,CTargetingFilter,stack
+0x58e5a8,CForwardMovement::vf2,CForwardMovement,new
+0x58f470,CGoToTargetMovement::vf2,CGoToTargetMovement,new
+0x59054c,CMotionCurveMovement::vf2,CMotionCurveMovement,new
+0x591780,CMoveToTouchMovement::vf2,CMoveToTouchMovement,new
+0x592534,CReturnToSenderMovement::vf2,CReturnToSenderMovement,new
+0x592534,CReturnToSenderMovement::vf2,CReturnToSenderMovement,new
+0x592534,CReturnToSenderMovement::vf2,CReturnToSenderMovement,new
+0x592534,CReturnToSenderMovement::vf2,CReturnToSenderMovement,new
+0x5936f8,CRotateAroundTowerMovement::vf2,CRotateAroundTowerMovement,new
+0x594500,CTargetMovement::vf2,CTargetMovement,new
+0x594500,CTargetMovement::vf2,CTargetMovement,new
+0x594500,CTargetMovement::vf2,CTargetMovement,new
+0x594500,CTargetMovement::vf2,CTargetMovement,new
+0x594b88,,CBloonTargetingFilter,stack
+0x594b88,,CTargetingFilter,stack
+0x59705c,,CollectibleRewardIndexUpdated,new
+0x598f28,,CPlayerCurrencyButton,new
+0x598f28,,CPlayerCurrencyButton,new
+0x599980,,CPlayerCurrencyButton,new
+0x599980,,CPlayerCurrencyButton,new
+0x59a094,,SConfirmationScreenData,stack
+0x59a094,,SShopPopUpData,stack
+0x59a488,,SBuyPopupData,stack
+0x59a488,,SShopPopUpData,stack
+0x59dd08,ScriptedScreen::~ScriptedScreen,ScriptedScreen,new
+0x59ddbc,ScriptedScreen::~ScriptedScreen,ScriptedScreen,new
+0x5a5bf0,CCoopFreeplayChoice::vf34,CFreeplayDecision,new
+0x5a5d84,,STransitionScreenData,stack
+0x5a82c0,CCoopGameOverScreen::vf4,STransitionScreenData,stack
+0x5a8428,CCoopGameOverScreen::vf34,CFreeplayDecision,new
+0x5a862c,,STransitionScreenData,stack
+0x5abd94,CCoopWinScreen::~CCoopWinScreen,CCoopWinScreen,new
+0x5abea4,CCoopWinScreen::~CCoopWinScreen,CCoopWinScreen,new
+0x5ae670,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x5b5348,CGameOverScreen::vf4,STransitionScreenData,stack
+0x5b5674,CGameOverScreen::vf34,STransitionScreenData,stack
+0x5b6238,,STransitionScreenData,stack
+0x5b6478,,STransitionScreenData,stack
+0x5b6574,,SBuyPopupData,stack
+0x5b6bd4,,SBuyPopupData,stack
+0x5b9848,CGameScreen::vf3,CPopupEvent,new
+0x5b9848,CGameScreen::vf3,CTipPopupEvent,new
+0x5be81c,,CFastForwardUpdated,new
+0x5be81c,,CPopupEvent,new
+0x5be81c,,CRoundSetEvent,new
+0x5bf6b0,,CRoundSetEvent,new
+0x5c0978,,"CBaseFactory<SGameRulesInfo, CGameRules>",stack
+0x5c1a54,,"CBaseFactory<SGameSetup, SGameSetup>",stack
+0x5c2870,,SGameHudData,stack
+0x5c2870,,SInGameBordersData,stack
+0x5c49b8,,CFastForwardUpdated,new
+0x5c4b4c,,CDisconnectGameEvent,new
+0x5c54cc,void CGameScreen::ProcessGame(),CLostGameEvent,new
+0x5c54cc,void CGameScreen::ProcessGame(),CRoundEndedEvent,new
+0x5c75a4,,CWonGameEvent,new
+0x5c7e88,,CAchievementUnlockedEvent,new
+0x5ca8bc,void CGameScreen::ProcessPopUps(),SAchievementPopupData,stack
+0x5ca8bc,void CGameScreen::ProcessPopUps(),SBloonHuntInfoScreenData,stack
+0x5ca8bc,void CGameScreen::ProcessPopUps(),SCoopGameOverScreenPacket,new
+0x5ca8bc,void CGameScreen::ProcessPopUps(),SCoopWelcomePopup,stack
+0x5ca8bc,void CGameScreen::ProcessPopUps(),SGameOverScreenPacket,new
+0x5ca8bc,void CGameScreen::ProcessPopUps(),SGenericConfirmationScreenData,stack
+0x5ca8bc,void CGameScreen::ProcessPopUps(),STipsInfo,new
+0x5ca8bc,void CGameScreen::ProcessPopUps(),STowerLevelUpBundleData,stack
+0x5ca8bc,void CGameScreen::ProcessPopUps(),STowerLevelUpData,new
+0x5ca8bc,void CGameScreen::ProcessPopUps(),STowerLevelUpData,stack
+0x5ca8bc,void CGameScreen::ProcessPopUps(),STowerUnlockScreenData,stack
+0x5ca8bc,void CGameScreen::ProcessPopUps(),STransitionScreenData,stack
+0x5ca8bc,void CGameScreen::ProcessPopUps(),SWinScreenData,stack
+0x5cc19c,,CTrackCompletedEvent,new
+0x5ce0a8,CGameScreen::vf17,CTowerPurchaseAgentEvent,new
+0x5ce354,CGameScreen::vf28,CFastForwardUpdated,new
+0x5ce354,CGameScreen::vf28,CHintEvent,new
+0x5ce354,CGameScreen::vf28,CLostGameEvent,new
+0x5cefb4,CGameScreen::vf27,CFastForwardUpdated,new
+0x5cefb4,CGameScreen::vf27,CTipPopupEvent,new
+0x5cf40c,CGameScreen::vf25,CFastForwardUpdated,new
+0x5cf40c,CGameScreen::vf25,CRankUpEvent,new
+0x5d0494,CGameScreen::vf29,SCollectedCashEvent,new
+0x5d062c,CGameScreen::vf31,SOpponentSyncRetrieved,stack
+0x5d06a4,CGameScreen::vf4,SOpponentSyncRetrieved,stack
+0x5d0cf0,CGameScreen::vf26,CLostGameEvent,new
+0x5d1644,CGameScreen::vf33,CTowerUnlockedEvent,new
+0x5d16cc,CGameScreen::vf4,CTowerUnlockedEvent,new
+0x5d175c,CGameScreen::vf34,CTowerLeveledUpEvent,new
+0x5d17b8,CGameScreen::vf4,CTowerLeveledUpEvent,new
+0x5d1814,CGameScreen::vf35,CTipPopupEvent,new
+0x5d1864,CGameScreen::vf4,CTipPopupEvent,new
+0x5d18b4,CGameScreen::vf36,CFastForwardUpdated,new
+0x5d18b4,CGameScreen::vf36,CLostGameEvent,new
+0x5d280c,CGameScreen::vf37,CWonGameEvent,new
+0x5d3820,CGameScreen::vf38,CTipPopupEvent,new
+0x5d3888,CGameScreen::vf4,CTipPopupEvent,new
+0x5d3bcc,CGameScreen::vf46,CLostGameEvent,new
+0x5d3f24,,STransitionScreenData,stack
+0x5d41a4,CGameScreen::vf47,CDisconnectGameEvent,new
+0x5d4228,CGameScreen::vf4,CDisconnectGameEvent,new
+0x5d448c,CGameScreen::vf51,CFastForwardUpdated,new
+0x5d4524,CGameScreen::vf4,CFastForwardUpdated,new
+0x5d5848,CGameScreen::vf65,CLostGameEvent,new
+0x5d610c,CGameScreen::vf72,CGameNetworkEvent<(eNetworkEventType)39>,new
+0x5d90c8,,STowerLevelUpData,new
+0x5da054,CHintsScreen::~CHintsScreen,CHintsScreen,new
+0x5da054,CHintsScreen::~CHintsScreen,CObserver<CRoundStartedEvent>,new
+0x5da0cc,CHintsScreen::~CHintsScreen,CHintsScreen,new
+0x5da0cc,CHintsScreen::~CHintsScreen,CHintsScreen,new
+0x5da0cc,CHintsScreen::~CHintsScreen,CObserver<CRoundStartedEvent>,new
+0x5da1bc,CHintsScreen::~CHintsScreen,CHintsScreen,new
+0x5da1bc,CHintsScreen::~CHintsScreen,CObserver<CRoundStartedEvent>,new
+0x5da23c,CHintsScreen::~CHintsScreen,CHintsScreen,new
+0x5da23c,CHintsScreen::~CHintsScreen,CHintsScreen,new
+0x5da23c,CHintsScreen::~CHintsScreen,CObserver<CRoundStartedEvent>,new
+0x5e42f4,virtual void CPauseScreen::Uninit(),STransitionScreenData,stack
+0x5e49ec,CPauseScreen::vf34,STransitionScreenData,stack
+0x5e576c,,SBuyPopupData,stack
+0x5e59cc,,SGenericConfirmationScreenData,stack
+0x5e5cd0,,SShopPopUpData,stack
+0x5e5dc0,,SConfirmationScreenData,stack
+0x5e9470,CTipsScreen::vf17,CTowerUnlockedEvent,new
+0x5eb820,,STowerLevelUpData,stack
+0x5ee228,,CTowerMovedEvent,new
+0x5ee480,,CTipPopupEvent,new
+0x5ee480,,SOpponentBuiltATower,stack
+0x5ef354,,CTowerPlacementDone,new
+0x5ef354,,CTowerRemovedEvent,new
+0x5ef5b0,,CTowerMovedEvent,new
+0x5ef818,"void CTowerPlacementScreen::TryPlaceTower(bool, CMapMaskModifier *const)",CTowerPlacementDone,new
+0x5ef818,"void CTowerPlacementScreen::TryPlaceTower(bool, CMapMaskModifier *const)",SManualTargetData,stack
+0x5f5958,CTowerUnlockScreen::vf3,PARTICLES::CFadeWithGrav,new
+0x5f93bc,CWinScreen::~CWinScreen,CWinScreen,new
+0x5f94ec,CWinScreen::~CWinScreen,CWinScreen,new
+0x5fd980,CWinScreen::vf34,CMissionSelectData,new
+0x5fd980,CWinScreen::vf34,COdysseyContinueData,new
+0x5fd980,CWinScreen::vf34,CSpecialMissionSelectData,new
+0x5fd980,CWinScreen::vf34,STransitionScreenData,stack
+0x6093d4,,SAlertScreenData,stack
+0x6093d4,,STransitionScreenData,stack
+0x60b1f8,CBossFightPopUp::~CBossFightPopUp,CBossFightPopUp,new
+0x60b294,CBossFightPopUp::~CBossFightPopUp,CBossFightPopUp,new
+0x60e4c4,void CBossFightPopUp::BuildGamePacket(),STransitionScreenData,stack
+0x619700,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x61a328,CChallengeSelectionScreen::vf37,SHallOfFameLeaderboardScreenData,new
+0x61a328,CChallengeSelectionScreen::vf37,SHallOfFameLeaderboardScreenData,stack
+0x61a328,CChallengeSelectionScreen::vf37,SHallOfFameScreenData,new
+0x61a328,CChallengeSelectionScreen::vf37,STransitionScreenData,stack
+0x61d448,CCoopAvailableGameScreen::~CCoopAvailableGameScreen,CCoopAvailableGameScreen,new
+0x61d4ec,CCoopAvailableGameScreen::~CCoopAvailableGameScreen,CCoopAvailableGameScreen,new
+0x61e564,CCoopEnterCodeScreen::vf3,STextInputScreenData,stack
+0x61fdf4,,utf8::invalid_code_point,new
+0x61fdf4,,utf8::invalid_utf8,new
+0x61fdf4,,utf8::not_enough_room,new
+0x620214,CCoopEnterCodeScreen::vf37,STextInputScreenData,stack
+0x62081c,,utf8::invalid_code_point,new
+0x62081c,,utf8::invalid_utf8,new
+0x62081c,,utf8::not_enough_room,new
+0x620b7c,,utf8::invalid_code_point,new
+0x6213cc,,utf8::invalid_code_point,new
+0x6213cc,,utf8::invalid_utf8,new
+0x6213cc,,utf8::not_enough_room,new
+0x6223b8,CCoopGameSelectPopup::~CCoopGameSelectPopup,CCoopGameSelectPopup,new
+0x6224c8,CCoopGameSelectPopup::~CCoopGameSelectPopup,CCoopGameSelectPopup,new
+0x622fe4,CCoopGameSelectPopup::vf34,SCoopTrackSelectData,new
+0x622fe4,CCoopGameSelectPopup::vf34,STransitionScreenData,stack
+0x623584,,SAlertScreenData,stack
+0x6258c4,void CCoopHostPrivateGameScreen::CheckMatchMaking(const GameTime &),CNetworkMessage,stack
+0x6258c4,void CCoopHostPrivateGameScreen::CheckMatchMaking(const GameTime &),LegacyNet::CGameEventNetworkMessage,stack
+0x62680c,,SConfirmationScreenData,stack
+0x626f00,,STransitionScreenData,stack
+0x627038,,SGenericConfirmationScreenData,stack
+0x6276a8,CCoopHostPrivateGameScreen::~CCoopHostPrivateGameScreen,CCoopHostPrivateGameScreen,new
+0x6276a8,CCoopHostPrivateGameScreen::~CCoopHostPrivateGameScreen,CObserver<CGameNetworkEvent<(eNetworkEventType)1> >,new
+0x627734,CCoopHostPrivateGameScreen::~CCoopHostPrivateGameScreen,CCoopHostPrivateGameScreen,new
+0x627734,CCoopHostPrivateGameScreen::~CCoopHostPrivateGameScreen,CObserver<CGameNetworkEvent<(eNetworkEventType)1> >,new
+0x6277c8,CCoopHostPrivateGameScreen::~CCoopHostPrivateGameScreen,CCoopHostPrivateGameScreen,new
+0x6277c8,CCoopHostPrivateGameScreen::~CCoopHostPrivateGameScreen,CCoopHostPrivateGameScreen,new
+0x6277c8,CCoopHostPrivateGameScreen::~CCoopHostPrivateGameScreen,CObserver<CGameNetworkEvent<(eNetworkEventType)1> >,new
+0x627858,CCoopHostPrivateGameScreen::~CCoopHostPrivateGameScreen,CCoopHostPrivateGameScreen,new
+0x627858,CCoopHostPrivateGameScreen::~CCoopHostPrivateGameScreen,CCoopHostPrivateGameScreen,new
+0x627858,CCoopHostPrivateGameScreen::~CCoopHostPrivateGameScreen,CObserver<CGameNetworkEvent<(eNetworkEventType)1> >,new
+0x629a10,void CCoopJoinGameScreen::CheckMatchMaking(const GameTime &),CNetworkMessage,stack
+0x629a10,void CCoopJoinGameScreen::CheckMatchMaking(const GameTime &),LegacyNet::CGameEventNetworkMessage,stack
+0x62aedc,,SCoopAvailableGameScreenData,stack
+0x62b7c8,,STransitionScreenData,stack
+0x62b900,,SGenericConfirmationScreenData,stack
+0x62bcc4,,SConfirmationScreenData,stack
+0x62c3e8,,SCoopEnterCodeScreenData,stack
+0x62c544,,SConfirmationScreenData,stack
+0x62fb3c,void CCoopQuickMatchScreen::CheckMatchMaking(const GameTime &),CNetworkMessage,stack
+0x62fb3c,void CCoopQuickMatchScreen::CheckMatchMaking(const GameTime &),LegacyNet::CGameEventNetworkMessage,stack
+0x631484,,STransitionScreenData,stack
+0x6315bc,,SGenericConfirmationScreenData,stack
+0x631980,,SConfirmationScreenData,stack
+0x633a68,CCurrencyRewardScreen::vf17,CMonkeyMoneyUpdated,new
+0x63adc8,CDailyChallengeScreen::vf25,CMonkeyMoneyUpdated,new
+0x63adc8,CDailyChallengeScreen::vf25,SConfirmationScreenData,stack
+0x63adc8,CDailyChallengeScreen::vf25,STransitionScreenData,stack
+0x63bfa0,,STransitionScreenData,stack
+0x63d344,,"CBaseFactory<SGameRulesInfo, CGameRules>",stack
+0x63e7d4,CDailyChallengeSelectDifficulty::~CDailyChallengeSelectDifficulty,CDailyChallengeSelectDifficulty,new
+0x63e850,CDailyChallengeSelectDifficulty::~CDailyChallengeSelectDifficulty,CDailyChallengeSelectDifficulty,new
+0x64172c,,SDailyChallengeScreenData,new
+0x64172c,,STransitionScreenData,stack
+0x642578,CDailyQuestsPopup::~CDailyQuestsPopup,CDailyQuestsPopup,new
+0x642578,CDailyQuestsPopup::~CDailyQuestsPopup,CObserver<CDailyQuestsUpdated>,new
+0x6425f0,CDailyQuestsPopup::~CDailyQuestsPopup,CDailyQuestsPopup,new
+0x6425f0,CDailyQuestsPopup::~CDailyQuestsPopup,CDailyQuestsPopup,new
+0x6425f0,CDailyQuestsPopup::~CDailyQuestsPopup,CObserver<CDailyQuestsUpdated>,new
+0x6426e0,CDailyQuestsPopup::~CDailyQuestsPopup,CDailyQuestsPopup,new
+0x6426e0,CDailyQuestsPopup::~CDailyQuestsPopup,CObserver<CDailyQuestsUpdated>,new
+0x642760,CDailyQuestsPopup::~CDailyQuestsPopup,CDailyQuestsPopup,new
+0x642760,CDailyQuestsPopup::~CDailyQuestsPopup,CDailyQuestsPopup,new
+0x642760,CDailyQuestsPopup::~CDailyQuestsPopup,CObserver<CDailyQuestsUpdated>,new
+0x646840,CDailyRewardPopup::vf5,CCheckAchievementsEvent,new
+0x6509a8,CGameModeAddonScreen::~CGameModeAddonScreen,CGameModeAddonScreen,new
+0x654040,CGameModeAddonScreen::vf34,CMonkeyMoneyUpdated,new
+0x6549f4,,STransitionScreenData,stack
+0x654ddc,,SBuyPopupData,stack
+0x6550ac,,SConfirmationScreenData,stack
+0x65537c,,"CBaseFactory<SGameRulesInfo, CGameRules>",new
+0x65537c,,"CBaseFactory<SGameRulesInfo, CGameRules>",stack
+0x6556ac,,SCoopHostPrivateGameScreenData,stack
+0x655768,,"CBaseFactory<SGameRulesInfo, CGameRules>",stack
+0x655980,,"CBaseFactory<SGameRulesInfo, CGameRules>",stack
+0x65a208,CGameModeScreen::vf34,CMonkeyMoneyUpdated,new
+0x65af88,,SBuyPopupData,stack
+0x65b2e0,,SGameModeAddonScreenPacket,stack
+0x65c440,,"CBaseFactory<SGameRulesInfo, CGameRules>",stack
+0x660a58,,SConfirmationScreenData,stack
+0x660c40,,STransitionScreenData,stack
+0x661714,,SConfirmationScreenData,stack
+0x6618fc,,SConfirmationScreenData,stack
+0x661aec,,SConfirmationScreenData,stack
+0x66206c,,SConfirmationScreenData,stack
+0x66225c,,SDailyChallengeSelectDifficultyPacket,stack
+0x662668,"virtual void CGameSelectPopup::ButtonPressed(CBaseButton *, SButtonCB &)",STransitionScreenData,stack
+0x6698b4,,SChallengeSelectionScreenData,stack
+0x66d570,CHallOfFameLeaderboardsScreen::vf37,SFriendSelectionScreenData,stack
+0x66ecf0,CHallOfFameScreen::~CHallOfFameScreen,CHallOfFameScreen,new
+0x66ed78,CHallOfFameScreen::~CHallOfFameScreen,CHallOfFameScreen,new
+0x66ed78,CHallOfFameScreen::~CHallOfFameScreen,CHallOfFameScreen,new
+0x672790,,SChallengeSelectionScreenData,stack
+0x6729c0,,STransitionScreenData,stack
+0x67361c,CHallOfFameScreen::vf36,SFriendSelectionScreenData,stack
+0x676afc,CLanguageScreen::~CLanguageScreen,CLanguageScreen,new
+0x676b80,CLanguageScreen::~CLanguageScreen,CLanguageScreen,new
+0x676c1c,CLanguageScreen::vf3,CLanguageScrollerItem,new
+0x6776a4,CLanguageScreen::vf39,STransitionScreenData,stack
+0x678ee4,CLicenseScreen::~CLicenseScreen,CLicenseScreen,new
+0x678f58,CLicenseScreen::~CLicenseScreen,CLicenseScreen,new
+0x67ce10,,SAchievementPopupData,stack
+0x67ea24,CMainMenuScreen::vf30,CTrackSelectData,new
+0x67ea24,CMainMenuScreen::vf30,SBuyPopupData,stack
+0x67ea24,CMainMenuScreen::vf30,SShopPopUpData,stack
+0x67ea24,CMainMenuScreen::vf30,STransitionScreenData,stack
+0x67ea24,CMainMenuScreen::vf30,SUpgradeShopScreenPacket,new
+0x67fd18,CMainMenuScreen::vf31_shared2,SDailyRewardPopupData,stack
+0x67fd18,CMainMenuScreen::vf31_shared2,STransitionScreenData,stack
+0x680a58,,CPromoData,stack
+0x680a58,,CTokensUpdated,new
+0x680a58,,SAlertScreenData,stack
+0x686bec,CMainMenuScreen::vf10_shared2,SGenericConfirmationScreenData,stack
+0x6873e8,CMainMenuScreen::vf37_shared2,SCurrencyRewardScreenData,stack
+0x68f20c,,SMapUnlockBundleData,stack
+0x68f678,CMissionSelectionScreen::vf25,SConfirmationScreenData,stack
+0x68f678,CMissionSelectionScreen::vf25,STransitionScreenData,stack
+0x690758,CMissionSelectionScreen::vf27,STransitionScreenData,stack
+0x697100,CMoreGamesScreen::~CMoreGamesScreen,CMoreGamesScreen,new
+0x697194,CMoreGamesScreen::~CMoreGamesScreen,CMoreGamesScreen,new
+0x6993b0,COdysseyConfirmationScreen::~COdysseyConfirmationScreen,COdysseyConfirmationScreen,new
+0x6994c0,COdysseyConfirmationScreen::~COdysseyConfirmationScreen,COdysseyConfirmationScreen,new
+0x69abc0,COdysseyPathSelectionScreen::vf3,SConfirmationScreenData,stack
+0x69cf7c,COdysseyPathSelectionScreen::vf17,SConfirmationScreenData,stack
+0x69d430,COdysseyPathSelectionScreen::vf25,SConfirmationScreenData,stack
+0x69d430,COdysseyPathSelectionScreen::vf25,STransitionScreenData,stack
+0x69dd84,,STransitionScreenData,stack
+0x69ded8,,SOdysseyConfirmationScreenData,stack
+0x69e12c,,STransitionScreenData,stack
+0x69e2c8,,STransitionScreenData,stack
+0x6a92f4,CPresentPopUp::vf17,CTowerUnlockedEvent,new
+0x6ae848,,CMonkeyMoneyUpdated,new
+0x6ae848,,CRankUpdated,new
+0x6ae848,,CTokensUpdated,new
+0x6b049c,,CRankUpdated,new
+0x6b049c,,STransitionScreenData,stack
+0x6b09d0,,SConfirmationScreenData,stack
+0x6b0d24,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",new
+0x6b4234,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x6b4cb8,,SLanguageScreenData,new
+0x6be910,,SBuyPopupData,stack
+0x6bef48,,CGiveLivesEvent,new
+0x6bf3ac,CShopPopUp::vf35,STransitionScreenData,stack
+0x6bf4b4,virtual void CShopPopUp::ProductPurchased(std::string),CMonkeyMoneyUpdated,new
+0x6bf4b4,virtual void CShopPopUp::ProductPurchased(std::string),CTokensUpdated,new
+0x6c26e0,,CTowerPurchaseAgentEvent,new
+0x6c2ae4,,CMonkeyMoneyUpdated,new
+0x6c4de8,CSpecialAgentScreen::vf4,CTipPopupEvent,new
+0x6c8208,,SConfirmationScreenData,stack
+0x6c881c,,SMapUnlockBundleData,stack
+0x6c8d48,CSpecialMissionSelectionScreen::vf25,STransitionScreenData,stack
+0x6c92b4,,STransitionScreenData,stack
+0x6cd6c0,,CMonkeyMoneyUpdated,new
+0x6cd6c0,,SSpecialityBuildingPurchasedEvent,new
+0x6cef50,,utf8::invalid_code_point,new
+0x6cef50,,utf8::invalid_utf8,new
+0x6cef50,,utf8::not_enough_room,new
+0x6d1374,,utf8::invalid_code_point,new
+0x6d1374,,utf8::invalid_utf8,new
+0x6d1374,,utf8::not_enough_room,new
+0x6d7854,CTowerInfoScreen::vf39,STransitionScreenData,stack
+0x6dc18c,CTrackCard::~CTrackCard,CTrackCard,new
+0x6dc1cc,CTrackCard::~CTrackCard,CTrackCard,new
+0x6e9db8,,CCenterDistScrollSorter,new
+0x6ef2b0,,SMapUnlockBundleData,stack
+0x6ef2b0,,SMasteryUnlockData,stack
+0x6f0f48,CTrackSelectionScreen::vf25,SAlertScreenData,stack
+0x6f0f48,CTrackSelectionScreen::vf25,STransitionScreenData,stack
+0x6f0f48,CTrackSelectionScreen::vf25,ScriptedScreenData,stack
+0x6f3e08,CTrackSelectionScreen::vf27,SGameModeScreenPacket,stack
+0x6fdba0,CUpgradeShopScreen::vf9,CMonkeyMoneyUpdated,new
+0x6ff214,CUpgradeShopScreen::vf11,STransitionScreenData,stack
+0x6ff324,virtual void CUpgradeShopScreen::ProductPurchased(std::string),CMonkeyMoneyUpdated,new
+0x6ff324,virtual void CUpgradeShopScreen::ProductPurchased(std::string),CRankUpdated,new
+0x6ff324,virtual void CUpgradeShopScreen::ProductPurchased(std::string),CTokensUpdated,new
+0x7020b8,CDGSplashScreen::vf17,SMainMenuScreenData,stack
+0x703520,CRewardedAdPopup::vf4,SAlertScreenData,stack
+0x703880,,CAdWillNotShow,new
+0x704704,,STransitionScreenData,stack
+0x706164,InviteCodeInterface::vf2,InviteCodeEvent,new
+0x7065f4,,boost::bad_function_call,stack
+0x706ef4,,boost::bad_function_call,new
+0x706ef4,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::bad_function_call> >,new
+0x706ef4,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::bad_function_call> >,new
+0x706ef4,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::bad_function_call> >,new
+0x706ef4,,boost::exception_detail::error_info_injector<boost::bad_function_call>,stack
+0x706ef4,,boost::exception_detail::error_info_injector<boost::bad_function_call>,stack
+0x707130,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::bad_function_call> >::vf3,boost::bad_function_call,new
+0x707130,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::bad_function_call> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::bad_function_call> >,new
+0x707130,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::bad_function_call> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::bad_function_call> >,new
+0x707130,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::bad_function_call> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::bad_function_call> >,new
+0x711238,CAbilitiesSelectionScreen_Phone::vf26,SSpecialAgentScreenData,stack
+0x711238,CAbilitiesSelectionScreen_Phone::vf26,STowerPlacementData,stack
+0x7114d8,CAbilitiesSelectionScreen_Phone::vf27,STowerPlacementData,stack
+0x716e04,CAbilitiesSelectionScreen_Phone5::vf26,SSpecialAgentScreenData,stack
+0x716e04,CAbilitiesSelectionScreen_Phone5::vf26,STowerPlacementData,stack
+0x71706c,CAbilitiesSelectionScreen_Phone5::vf27,STowerPlacementData,stack
+0x71bd94,CGameHudScreen_Phone::vf27,CTipPopupEvent,new
+0x71c0a0,CGameHudScreen_Phone::vf3,STowerSelectionData,stack
+0x71f9d4,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x71fc28,CGameHudScreen_Phone::vf18,STowerUpgradeData,stack
+0x720350,CGameHudScreen_Phone::vf31,SBloonSpawningData,stack
+0x720350,CGameHudScreen_Phone::vf31,SShopPopUpData,stack
+0x720350,CGameHudScreen_Phone::vf31,STowerSelectionData,stack
+0x724244,CTowerSelectionScreen_Phone::vf26,STowerInfoScreenData,stack
+0x7250e0,CTowerSelectionScreen_Phone::vf27,STowerPlacementData,stack
+0x7288b4,CTowerSelectionScreen_Phone5::vf26,STowerInfoScreenData,stack
+0x728fdc,CTowerSelectionScreen_Phone5::vf27,STowerPlacementData,stack
+0x729778,CTowerSelectionScreen_Phone5::vf29,STowerInfoScreenData,stack
+0x72a29c,CObserver<CTowerUnlockedEvent>::CObserver,CObserver<CTowerPlacementDone>,new
+0x72a310,CObserver<CTowerUnlockedEvent>::CObserver,CObserver<CTowerPlacementDone>,new
+0x72a38c,CObserver<CTowerUnlockedEvent>::CObserver,CObserver<CTowerPlacementDone>,new
+0x72a400,CObserver<CTowerUnlockedEvent>::CObserver,CObserver<CTowerPlacementDone>,new
+0x72a4c8,CObserver<CTowerUnlockedEvent>::CObserver,CObserver<CTowerPlacementDone>,new
+0x72a53c,CObserver<CTowerUnlockedEvent>::CObserver,CObserver<CTowerPlacementDone>,new
+0x730338,CTowerUpgradeScreen_Phone::vf25,CTowerSoldEvent,new
+0x731978,,SAircraftPathData,stack
+0x732074,,SManualTargetData,stack
+0x736fd8,CTowerUpgradeScreen_Phone::vf30,STransitionScreenData,stack
+0x745b2c,"virtual CBoundingGeometryBase *AABoundingBox2D::GetScaled(CVec2, CBoundingGeometryBase *)",AABoundingBox2D,new
+0x7470bc,,CAdEndedEvent,new
+0x7474a4,,CAdRewardEvent,new
+0x74e7ec,,boost::detail::nullary_function<unsigned long ()>::impl_type<boost::thread_detail::default_barrier_reseter>,new
+0x74e7ec,,"std::__ndk1::__shared_ptr_pointer<boost::detail::nullary_function<unsigned long ()>::impl_type<boost::thread_detail::default_barrier_reseter>*, std::__ndk1::default_delete<boost::detail::nullary_function<unsigned long ()>::impl_type<boost::thread_detail::default_barrier_reseter> >, std::__ndk1::allocator<boost::detail::nullary_function<unsigned long ()>::impl_type<boost::thread_detail::default_barrier_reseter> > >",new
+0x74e908,,"boost::detail::thread_data<boost::_bi::bind_t<void, void (*)(CApp*, void*), boost::_bi::list2<boost::_bi::value<CApp*>, boost::_bi::value<void*> > > >",new
+0x74f088,CApp::vf15_shared2,CEvent_ReachabilityChanged_iOSOnly,new
+0x74f6d4,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x74f918,,"std::__ndk1::__shared_ptr_emplace<CConnectionManager, std::__ndk1::allocator<CConnectionManager> >",new
+0x752448,,"boost::detail::sp_counted_impl_p<boost::detail::thread_data<boost::_bi::bind_t<void, void (*)(CApp*, void*), boost::_bi::list2<boost::_bi::value<CApp*>, boost::_bi::value<void*> > > > >",new
+0x752e8c,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x75d510,,"boost::detail::sp_counted_impl_pd<CAssetBag*, boost::detail::sp_ms_deleter<CAssetBag> >",new
+0x7600dc,"virtual CBoundingGeometryBase *BoundingCircle2D::GetScaled(CVec2, CBoundingGeometryBase *)",BoundingCircle2D,new
+0x761860,CColouredButton::~CColouredButton,CColouredQuad,new
+0x7618f0,CColouredQuad::CColouredQuad,CColouredButton,new
+0x761970,CColouredButton::vf0,CColouredButton,new
+0x761970,CColouredButton::vf0,CColouredQuad,new
+0x761970,CColouredButton::vf0,CColouredQuad,new
+0x7619f8,CColouredButton::~CColouredButton,CColouredQuad,new
+0x761a90,CColouredQuad::CColouredQuad,CColouredButton,new
+0x761b18,CColouredButton::vf1,CColouredButton,new
+0x761b18,CColouredButton::vf1,CColouredQuad,new
+0x761b18,CColouredButton::vf1,CColouredQuad,new
+0x763648,,CAnimationTimedEvent,new
+0x7637e4,,CAnimationEndedEvent,new
+0x76382c,,CAnimationLoopedEvent,new
+0x764928,CCompoundSpriteButton::~CCompoundSpriteButton,CCompoundSpriteButton,new
+0x76498c,CCompoundSpriteButton::~CCompoundSpriteButton,CCompoundSpriteButton,new
+0x766bbc,"bool CConnectionManager::FlushDelegateReceive(const tConnectionHandle, IConnectionDelegate *)",CNetworkMessage,stack
+0x76747c,,"boost::detail::thread_data<boost::_bi::bind_t<void, boost::_mfi::mf0<void, CConnectionManager>, boost::_bi::list1<boost::_bi::value<CConnectionManager*> > > >",new
+0x767b08,void CConnectionManager::_NetworkThread_RunAsyncOps(),boost::bad_function_call,stack
+0x76a684,,"boost::detail::sp_counted_impl_p<boost::detail::thread_data<boost::_bi::bind_t<void, boost::_mfi::mf0<void, CConnectionManager>, boost::_bi::list1<boost::_bi::value<CConnectionManager*> > > > >",new
+0x76b338,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x76bb30,,"std::__ndk1::__shared_ptr_emplace<CDeliveryQueue, std::__ndk1::allocator<CDeliveryQueue> >",new
+0x76c1fc,bool CConnection::FlushSend(),CNetworkMessage,stack
+0x76c4a8,CConnection::eReceiveResult CConnection::Receive(CMessageQueue &),CNetworkMessage,stack
+0x76d1b4,,CNetworkMessage,new
+0x76f9e4,,CEvent_HackDetected,new
+0x771d3c,,"std::__ndk1::__function::__func<firebase::crashlytics::Log(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::Log(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>",stack
+0x771f64,,"std::__ndk1::__function::__func<firebase::crashlytics::SetUserId(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::SetUserId(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>",stack
+0x77219c,,"std::__ndk1::__function::__func<firebase::crashlytics::SetCustomKey(char const*, char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::SetCustomKey(char const*, char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>",stack
+0x7724d4,"std::__ndk1::__function::__func<firebase::crashlytics::Log(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::Log(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>::vf2","std::__ndk1::__function::__func<firebase::crashlytics::Log(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::Log(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>",new
+0x7724fc,"std::__ndk1::__function::__func<firebase::crashlytics::Log(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::Log(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>::vf3","std::__ndk1::__function::__func<firebase::crashlytics::Log(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::Log(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>",new
+0x772560,"std::__ndk1::__function::__func<firebase::crashlytics::SetUserId(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::SetUserId(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>::vf2","std::__ndk1::__function::__func<firebase::crashlytics::SetUserId(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::SetUserId(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>",new
+0x772588,"std::__ndk1::__function::__func<firebase::crashlytics::SetUserId(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::SetUserId(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>::vf3","std::__ndk1::__function::__func<firebase::crashlytics::SetUserId(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::SetUserId(char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>",new
+0x7725ec,"std::__ndk1::__function::__func<firebase::crashlytics::SetCustomKey(char const*, char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::SetCustomKey(char const*, char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>::vf2","std::__ndk1::__function::__func<firebase::crashlytics::SetCustomKey(char const*, char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::SetCustomKey(char const*, char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>",new
+0x772618,"std::__ndk1::__function::__func<firebase::crashlytics::SetCustomKey(char const*, char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::SetCustomKey(char const*, char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>::vf3","std::__ndk1::__function::__func<firebase::crashlytics::SetCustomKey(char const*, char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}, std::__ndk1::allocator<firebase::crashlytics::SetCustomKey(char const*, char const*)::{lambda(firebase::crashlytics::detail::__crashlytics_context const*)#1}>, void (firebase::crashlytics::detail::__crashlytics_context const*)>",new
+0x7746f8,DGAnalytics_Redshift::vf6,CProcessAnalyticsQueueEvent,new
+0x77a5e4,,CNetworkMessage,new
+0x77a7e8,,CNetworkMessage,new
+0x77a848,,CNetworkMessage,stack
+0x77aadc,,CNetworkMessage,stack
+0x77adcc,,CNetworkMessage,stack
+0x77aee8,,CNetworkMessage,stack
+0x77b064,,CNetworkMessage,stack
+0x77b1f8,,CNetworkMessage,stack
+0x77d7a0,,"boost::detail::sp_counted_impl_pd<CFilePlatformData*, boost::detail::sp_ms_deleter<CFilePlatformData> >",new
+0x77f3d4,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x781f38,,CFrameworkAnalyticsEvent,new
+0x785b54,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x786020,,DroidMusicManager,new
+0x787f08,,DroidRenderLayer,new
+0x78c898,"virtual CSoundManager::s_Sound *DroidSoundManager::LoadSound(const std::string &, const std::string &)",boost::detail::sp_counted_impl_p<IFile>,new
+0x78e01c,CAudioStream::CAudioStream,CAudioChannel,new
+0x790c38,void DroidStoreInterface::UpdateSubscriptionCallback(const std::vector<DroidStoreOrder> &),CIAPSubscriptionEvent,new
+0x7910b4,,DroidStoreInterface,new
+0x791e2c,,NKModuleIAPVerification,new
+0x793b24,"virtual bool DroidStoreInterface::_BuyProduct(const SProductInfo &, const std::string &)",IAPFailPurchase,new
+0x79449c,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x797aa0,CDynamicScroller::vf50,CLocalTimer,new
+0x79b398,CBuildingName::vf63_shared2,utf8::invalid_code_point,new
+0x79b398,CBuildingName::vf63_shared2,utf8::invalid_utf8,new
+0x79b398,CBuildingName::vf63_shared2,utf8::not_enough_room,new
+0x79d81c,,"boost::detail::sp_counted_impl_pd<CXmlFontImporter*, boost::detail::sp_ms_deleter<CXmlFontImporter> >",new
+0x79f10c,,"boost::detail::sp_counted_impl_pd<CFont*, boost::detail::sp_ms_deleter<CFont> >",new
+0x79f10c,,"boost::detail::sp_counted_impl_pd<CFont*, boost::detail::sp_ms_deleter<CFont> >",stack
+0x7a1bbc,virtual void GLRenderLayer::Draw(tRenderQueue *),CVBOCreatedEvent,new
+0x7a1bbc,virtual void GLRenderLayer::Draw(tRenderQueue *),CVBODataEvent,new
+0x7a4970,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x7a5140,,CGoogleLicensing,new
+0x7a8acc,,"boost::detail::sp_counted_impl_pd<SHttpRequest*, boost::detail::sp_ms_deleter<SHttpRequest> >",new
+0x7a9cb8,,"boost::detail::thread_data<boost::_bi::bind_t<void, boost::_mfi::mf0<void, CCurlHttpRequestManager>, boost::_bi::list1<boost::_bi::value<CCurlHttpRequestManager*> > > >",new
+0x7a9e3c,,CurlRequestData,new
+0x7a9e3c,,"boost::detail::sp_counted_impl_pd<CurlRequestData*, boost::detail::sp_ms_deleter<CurlRequestData> >",new
+0x7aadc4,,"boost::detail::sp_counted_impl_p<boost::detail::thread_data<boost::_bi::bind_t<void, boost::_mfi::mf0<void, CCurlHttpRequestManager>, boost::_bi::list1<boost::_bi::value<CCurlHttpRequestManager*> > > > >",new
+0x7ab0d0,,CurlRequestData,new
+0x7ab0d0,,"boost::detail::sp_counted_impl_pd<CurlRequestData*, boost::detail::sp_ms_deleter<CurlRequestData> >",new
+0x7ac2f0,,boost::gregorian::bad_day_of_month,stack
+0x7ac484,,boost::gregorian::bad_year,stack
+0x7ac530,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_year> >,new
+0x7ac530,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_year> >,new
+0x7ac530,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_year> >,new
+0x7ac530,,boost::exception_detail::error_info_injector<boost::gregorian::bad_year>,stack
+0x7ac530,,boost::exception_detail::error_info_injector<boost::gregorian::bad_year>,stack
+0x7ac530,,boost::gregorian::bad_year,new
+0x7ac76c,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_year> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_year> >,new
+0x7ac76c,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_year> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_year> >,new
+0x7ac76c,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_year> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_year> >,new
+0x7ac76c,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_year> >::vf3,boost::gregorian::bad_year,new
+0x7acbd0,,boost::gregorian::bad_month,stack
+0x7acc7c,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_month> >,new
+0x7acc7c,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_month> >,new
+0x7acc7c,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_month> >,new
+0x7acc7c,,boost::exception_detail::error_info_injector<boost::gregorian::bad_month>,stack
+0x7acc7c,,boost::exception_detail::error_info_injector<boost::gregorian::bad_month>,stack
+0x7acc7c,,boost::gregorian::bad_month,new
+0x7aceb8,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_month> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_month> >,new
+0x7aceb8,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_month> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_month> >,new
+0x7aceb8,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_month> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_month> >,new
+0x7aceb8,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_month> >::vf3,boost::gregorian::bad_month,new
+0x7ad31c,,boost::gregorian::bad_day_of_month,stack
+0x7ad3c8,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_day_of_month> >,new
+0x7ad3c8,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_day_of_month> >,new
+0x7ad3c8,,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_day_of_month> >,new
+0x7ad3c8,,boost::exception_detail::error_info_injector<boost::gregorian::bad_day_of_month>,stack
+0x7ad3c8,,boost::exception_detail::error_info_injector<boost::gregorian::bad_day_of_month>,stack
+0x7ad3c8,,boost::gregorian::bad_day_of_month,new
+0x7ad604,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_day_of_month> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_day_of_month> >,new
+0x7ad604,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_day_of_month> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_day_of_month> >,new
+0x7ad604,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_day_of_month> >::vf3,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_day_of_month> >,new
+0x7ad604,boost::exception_detail::clone_impl<boost::exception_detail::error_info_injector<boost::gregorian::bad_day_of_month> >::vf3,boost::gregorian::bad_day_of_month,new
+0x7afe90,,C_GameController,new
+0x7b75dc,,CNetworkMessage,stack
+0x7b75dc,,LegacyNet::CLookingForGameMessage,stack
+0x7b78d4,,CNetworkMessage,stack
+0x7b7a90,,CNetworkMessage,stack
+0x7b7a90,,LegacyNet::CCreatePrivateMatchMessage,stack
+0x7b7d10,,CNetworkMessage,stack
+0x7b7d10,,LegacyNet::CInvitePlayerToMatchMessage,stack
+0x7b81e0,,CNetworkMessage,stack
+0x7b81e0,,LegacyNet::CFindInvitedGamesMessage,stack
+0x7b8484,,CNetworkMessage,stack
+0x7b8484,,LegacyNet::CLookingForGameMessage,stack
+0x7b8590,,CNetworkMessage,stack
+0x7b8590,,LegacyNet::CLatencyTestMessage,stack
+0x7b8590,,LegacyNet::CLookingForGameMessage,stack
+0x7b89ec,CLegacyMatchmakingClient_BTD5::vf8,CNetworkMessage,stack
+0x7b89ec,CLegacyMatchmakingClient_BTD5::vf8,CStringNetworkMessage,stack
+0x7b9104,CLegacyMatchmakingClient_BTD5::vf7,CNetworkMessage,stack
+0x7b9104,CLegacyMatchmakingClient_BTD5::vf7,CStringNetworkMessage,stack
+0x7b9104,CLegacyMatchmakingClient_BTD5::vf7,LegacyNet::CAcceptGameMessage,stack
+0x7b9104,CLegacyMatchmakingClient_BTD5::vf7,LegacyNet::CLatencyTestMessage,stack
+0x7b9104,CLegacyMatchmakingClient_BTD5::vf7,LegacyNet::CNotifyInvitedGamesMessage,stack
+0x7b9104,CLegacyMatchmakingClient_BTD5::vf7,LegacyNet::CRequestGameMessage,stack
+0x7bcf90,,CNetworkMessage,new
+0x7bdf3c,,"boost::detail::sp_counted_impl_pd<CNetMgrImpl*, boost::detail::sp_ms_deleter<CNetMgrImpl> >",new
+0x7c1e88,uint32_t CNetMgrImpl::CConnection::Receive(),CNetworkMessage,stack
+0x7c2ef0,,nkstd::thread_interrupted,new
+0x7c3c50,,"boost::detail::thread_data<boost::_bi::bind_t<void, boost::_mfi::mf2<void, CNetMgrImpl::CConnection, unsigned long, unsigned int>, boost::_bi::list3<boost::_bi::value<CNetMgrImpl::CConnection*>, boost::_bi::value<unsigned long>, boost::_bi::value<unsigned int> > > >",new
+0x7c7f30,,"boost::detail::sp_counted_impl_p<boost::detail::thread_data<boost::_bi::bind_t<void, boost::_mfi::mf2<void, CNetMgrImpl::CConnection, unsigned long, unsigned int>, boost::_bi::list3<boost::_bi::value<CNetMgrImpl::CConnection*>, boost::_bi::value<unsigned long>, boost::_bi::value<unsigned int> > > > >",new
+0x7c84e4,,"std::__ndk1::__shared_ptr_pointer<void*, boost::asio::detail::socket_ops::noop_deleter, std::__ndk1::allocator<void> >",new
+0x7c9f20,,"std::__ndk1::__shared_ptr_pointer<std::__ndk1::vector<boost::asio::ip::basic_resolver_entry<boost::asio::ip::tcp>, std::__ndk1::allocator<boost::asio::ip::basic_resolver_entry<boost::asio::ip::tcp> > >*, std::__ndk1::default_delete<std::__ndk1::vector<boost::asio::ip::basic_resolver_entry<boost::asio::ip::tcp>, std::__ndk1::allocator<boost::asio::ip::basic_resolver_entry<boost::asio::ip::tcp> > > >, std::__ndk1::allocator<std::__ndk1::vector<boost::asio::ip::basic_resolver_entry<boost::asio::ip::tcp>, std::__ndk1::allocator<boost::asio::ip::basic_resolver_entry<boost::asio::ip::tcp> > > > >",new
+0x7cb984,,CNetworkMessage,stack
+0x7cbb08,,CNetworkMessage,stack
+0x7cbff4,,CNetworkMessage,stack
+0x7cbff4,,LegacyNet::CLatencyTestMessage,stack
+0x7cc8b4,CLegacyNetworkQueueImpl::vf4,CNetworkMessage,stack
+0x7cc8b4,CLegacyNetworkQueueImpl::vf4,LegacyNet::CLatencyReportMessage,stack
+0x7cc8b4,CLegacyNetworkQueueImpl::vf4,LegacyNet::CLatencyTestMessage,stack
+0x7cd124,,CNetworkMessage,new
+0x7cfb60,,NKModuleStorage,new
+0x7cfd14,CLinkCloud::vf6,NKModuleStorage,new
+0x7d04b8,CLinkCloud::vf9,NKModuleUser,new
+0x7d08c0,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",new
+0x7d25b0,bool CLoc::AddLanguages(const std::string &),ticpp::NodeImp<TiXmlDocument>,stack
+0x7d2b70,"bool CLoc::LoadLanguage(const std::string &, bool)",ticpp::NodeImp<TiXmlDocument>,stack
+0x7db118,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x7dc234,bool CMessageQueue::FlushSendQueueToConnection(CConnection *),CNetworkMessage,stack
+0x7e28bc,,boost::detail::sp_counted_impl_p<NKFileClientImpl>,new
+0x7e33f0,"const bool NKFileClientImpl::Download(const std::string &, NKFileClientCallback_t, SHttpTimeoutOptions, NKResponseRenderOptions, bool)",BehaviourTree::Sequence,new
+0x7e33f0,"const bool NKFileClientImpl::Download(const std::string &, NKFileClientCallback_t, SHttpTimeoutOptions, NKResponseRenderOptions, bool)",boost::detail::sp_counted_impl_p<BehaviourTree::Composite>,new
+0x7e4094,,"boost::detail::sp_counted_impl_pd<SNKFileClientBlackboard*, boost::detail::sp_ms_deleter<SNKFileClientBlackboard> >",new
+0x7e4884,"const bool NKFileClientImpl::Download(const std::string &, const std::string &, const std::string &, bool, bool, eNKFileClientFilePermissions, NKFileClientCallback_t, bool)",BehaviourTree::Sequence,new
+0x7e4884,"const bool NKFileClientImpl::Download(const std::string &, const std::string &, const std::string &, bool, bool, eNKFileClientFilePermissions, NKFileClientCallback_t, bool)",boost::detail::sp_counted_impl_p<BehaviourTree::Composite>,new
+0x7e68d0,"const bool NKFileClientImpl::Upload(const std::string &, const std::vector<char> &, eNKFileClientFilePermissions, NKFileClientCallback_t, NKFileClientConflictCallback_t, bool, bool, uint64_t)",BehaviourTree::Conditional<BehaviourTree::ABool>,new
+0x7e68d0,"const bool NKFileClientImpl::Upload(const std::string &, const std::vector<char> &, eNKFileClientFilePermissions, NKFileClientCallback_t, NKFileClientConflictCallback_t, bool, bool, uint64_t)",boost::detail::sp_counted_impl_p<BehaviourTree::Composite>,new
+0x7ea068,BehaviourTree::Conditional<BehaviourTree::ABool>::vf5,BehaviourTree::Conditional<BehaviourTree::ABool>,new
+0x7ea82c,BehaviourTree::Decorator::vf5,BehaviourTree::Decorator,new
+0x7ea8ec,BehaviourTree::ForceState::vf5,BehaviourTree::Decorator,new
+0x7ea8ec,BehaviourTree::ForceState::vf5,BehaviourTree::ForceState,new
+0x7eaa34,BehaviourTree::Sequence::vf5,BehaviourTree::Sequence,new
+0x7eab30,BehaviourTree::Selector::vf5,BehaviourTree::Selector,new
+0x7eb1d0,BA_DownloadFileHeader::vf5,BA_DownloadFileHeader,new
+0x7eb1d0,BA_DownloadFileHeader::vf5,BA_DownloadFileHeader,new
+0x7eb210,,BA_DownloadFileHeader,new
+0x7eb210,,BA_DownloadFileHeader,new
+0x7ebb04,BA_DownloadFile::vf5,BA_DownloadFile,new
+0x7ebb04,BA_DownloadFile::vf5,BA_DownloadFile,new
+0x7ebb48,,BA_DownloadFile,new
+0x7ebb48,,BA_DownloadFile,new
+0x7ed0ec,BA_FileClientCallback::vf5,BA_FileClientCallback,new
+0x7ed184,,BA_FileClientCallback,new
+0x7ed2d8,BA_FileClientCallback::vf0,boost::bad_function_call,stack
+0x7f2550,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x7f30d8,BA_UploadFile::vf5,BA_UploadFile,new
+0x7f30d8,BA_UploadFile::vf5,BA_UploadFile,new
+0x7f311c,,BA_UploadFile,new
+0x7f311c,,BA_UploadFile,new
+0x7f4964,BA_SetAppendFileSavePath::vf5,BA_SetAppendFileSavePath,new
+0x7f49bc,,BA_SetAppendFileSavePath,new
+0x7f4b40,BA_CheckResolutionMode::vf5,BA_CheckResolutionMode,new
+0x7f4b70,,BA_CheckResolutionMode,new
+0x7f4f34,BA_ConflictedFileCallback::vf5,BA_ConflictedFileCallback,new
+0x7f4fcc,,BA_ConflictedFileCallback,new
+0x7f55f0,,boost::bad_function_call,stack
+0x7f5814,BA_ResolveConflict::vf5,BA_ResolveConflict,new
+0x7f5844,,BA_ResolveConflict,new
+0x7f6788,,SNKErrorBlackboard,new
+0x7f6788,,SNKManagerBlackboard,new
+0x7f6a54,,NKModuleUtility,new
+0x800f60,,boost::bad_function_call,stack
+0x8012f8,,HttpCallbackFunctor,new
+0x8012f8,,"std::__ndk1::__function::__func<NKModule::Request(NKEndpoints::Endpoint, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, HTTP_METHOD, boost::function3<void, NKError const*, NKMessageResponse, RequestContext>, boost::shared_ptr<boost::function_base>, long, int, long)::$_0, std::__ndk1::allocator<NKModule::Request(NKEndpoints::Endpoint, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, HTTP_METHOD, boost::function3<void, NKError const*, NKMessageResponse, RequestContext>, boost::shared_ptr<boost::function_base>, long, int, long)::$_0>, void (SHttpRequest const&)>",new
+0x8012f8,,"std::__ndk1::__shared_ptr_emplace<HttpCallbackFunctor, std::__ndk1::allocator<HttpCallbackFunctor> >",new
+0x801f18,"std::__ndk1::__function::__func<NKModule::Request(NKEndpoints::Endpoint, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, HTTP_METHOD, boost::function3<void, NKError const*, NKMessageResponse, RequestContext>, boost::shared_ptr<boost::function_base>, long, int, long)::$_0, std::__ndk1::allocator<NKModule::Request(NKEndpoints::Endpoint, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, HTTP_METHOD, boost::function3<void, NKError const*, NKMessageResponse, RequestContext>, boost::shared_ptr<boost::function_base>, long, int, long)::$_0>, void (SHttpRequest const&)>::vf2","std::__ndk1::__function::__func<NKModule::Request(NKEndpoints::Endpoint, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, HTTP_METHOD, boost::function3<void, NKError const*, NKMessageResponse, RequestContext>, boost::shared_ptr<boost::function_base>, long, int, long)::$_0, std::__ndk1::allocator<NKModule::Request(NKEndpoints::Endpoint, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, HTTP_METHOD, boost::function3<void, NKError const*, NKMessageResponse, RequestContext>, boost::shared_ptr<boost::function_base>, long, int, long)::$_0>, void (SHttpRequest const&)>",new
+0x801f40,"std::__ndk1::__function::__func<NKModule::Request(NKEndpoints::Endpoint, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, HTTP_METHOD, boost::function3<void, NKError const*, NKMessageResponse, RequestContext>, boost::shared_ptr<boost::function_base>, long, int, long)::$_0, std::__ndk1::allocator<NKModule::Request(NKEndpoints::Endpoint, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, HTTP_METHOD, boost::function3<void, NKError const*, NKMessageResponse, RequestContext>, boost::shared_ptr<boost::function_base>, long, int, long)::$_0>, void (SHttpRequest const&)>::vf3","std::__ndk1::__function::__func<NKModule::Request(NKEndpoints::Endpoint, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, HTTP_METHOD, boost::function3<void, NKError const*, NKMessageResponse, RequestContext>, boost::shared_ptr<boost::function_base>, long, int, long)::$_0, std::__ndk1::allocator<NKModule::Request(NKEndpoints::Endpoint, std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >, HTTP_METHOD, boost::function3<void, NKError const*, NKMessageResponse, RequestContext>, boost::shared_ptr<boost::function_base>, long, int, long)::$_0>, void (SHttpRequest const&)>",new
+0x802b60,,boost::bad_function_call,stack
+0x802c64,,"boost::detail::sp_counted_impl_pd<boost::function2<void, NKError const*, NKResponsePaymentVerifyAndroid>*, boost::detail::sp_ms_deleter<boost::function2<void, NKError const*, NKResponsePaymentVerifyAndroid> > >",new
+0x803a58,,"boost::detail::sp_counted_impl_pd<boost::function2<void, NKError const*, NKResponseStorageSave>*, boost::detail::sp_ms_deleter<boost::function2<void, NKError const*, NKResponseStorageSave> > >",new
+0x803d60,,boost::bad_function_call,stack
+0x803f0c,,"boost::detail::sp_counted_impl_pd<boost::function2<void, NKError const*, NKResponseStorageLoad>*, boost::detail::sp_ms_deleter<boost::function2<void, NKError const*, NKResponseStorageLoad> > >",new
+0x804214,,boost::bad_function_call,stack
+0x805dac,,boost::bad_function_call,stack
+0x805ebc,,"boost::detail::sp_counted_impl_pd<boost::function2<void, NKError const*, NKResponseUserLinkGoogleplayIds>*, boost::detail::sp_ms_deleter<boost::function2<void, NKError const*, NKResponseUserLinkGoogleplayIds> > >",new
+0x807140,,boost::bad_function_call,stack
+0x807254,,"boost::detail::sp_counted_impl_pd<boost::function2<void, NKError const*, NKResponseUtilityTime>*, boost::detail::sp_ms_deleter<boost::function2<void, NKError const*, NKResponseUtilityTime> > >",new
+0x80b8ac,,boost::detail::sp_counted_impl_p<NKSKUSettingsImpl>,new
+0x80d2b0,"void NKSKUSettingsImpl::BuildMapDownloadCallback(const bool, const std::string &, const std::string &, const NKError *, const bool, const uint32_t)",boost::detail::sp_counted_impl_p<IFile>,new
+0x80dba8,"void NKSKUSettingsImpl::FileDownloadCallback(const bool, const std::string &, const std::string &, const NKError *, const bool, const uint32_t)",NKSKUSettingsAvailableEvent,new
+0x80dba8,"void NKSKUSettingsImpl::FileDownloadCallback(const bool, const std::string &, const std::string &, const NKError *, const bool, const uint32_t)",NKSKUSettingsUpdatedEvent,new
+0x80dba8,"void NKSKUSettingsImpl::FileDownloadCallback(const bool, const std::string &, const std::string &, const NKError *, const bool, const uint32_t)",boost::bad_function_call,stack
+0x80dba8,"void NKSKUSettingsImpl::FileDownloadCallback(const bool, const std::string &, const std::string &, const NKError *, const bool, const uint32_t)",boost::detail::sp_counted_impl_p<IFile>,new
+0x80e13c,"void NKSKUSettingsImpl::ProcessCachedData(const std::string &, const std::string &)",NKSKUSettingsCacheAvailableEvent,new
+0x80e13c,"void NKSKUSettingsImpl::ProcessCachedData(const std::string &, const std::string &)",boost::detail::sp_counted_impl_p<IFile>,new
+0x80e988,"void NKSKUSettingsImpl::ProcessCachedBuildMap(const std::string &, const std::string &, bool, uint32)",boost::detail::sp_counted_impl_p<IFile>,new
+0x80f674,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x819a24,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x81cc30,,CNotificationManager,new
+0x81cd9c,,NKModulePush,new
+0x81e040,,Json::FastWriter,stack
+0x81e0ec,,boost::bad_function_call,stack
+0x81e200,,"boost::detail::sp_counted_impl_pd<boost::function2<void, NKError const*, NKResponsePushRegister>*, boost::detail::sp_ms_deleter<boost::function2<void, NKError const*, NKResponsePushRegister> > >",new
+0x81eca4,,C_NotificationsAndroid,new
+0x82836c,,CVBORenderBatch,new
+0x82aed4,CRenderableColouredObject::vf0,CRenderableColouredObject,new
+0x82aed4,CRenderableColouredObject::vf0,CRenderableColouredObject,new
+0x82af60,CRenderableColouredObject::vf1,CRenderableColouredObject,new
+0x82af60,CRenderableColouredObject::vf1,CRenderableColouredObject,new
+0x82e27c,,ActiveUiScene,new
+0x8314a0,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x83729c,CSpriteButton::~CSpriteButton,CSpriteButton,new
+0x837300,CSpriteButton::~CSpriteButton,CSpriteButton,new
+0x83d7e8,,utf8::invalid_code_point,new
+0x83d7e8,,utf8::invalid_utf8,new
+0x83d7e8,,utf8::not_enough_room,new
+0x83e040,,utf8::invalid_code_point,new
+0x83e040,,utf8::invalid_utf8,new
+0x83e040,,utf8::not_enough_room,new
+0x83e368,,utf8::invalid_code_point,new
+0x83e368,,utf8::invalid_utf8,new
+0x83e368,,utf8::not_enough_room,new
+0x83e668,,utf8::invalid_code_point,new
+0x83e668,,utf8::invalid_utf8,new
+0x83e668,,utf8::not_enough_room,new
+0x83e970,,utf8::invalid_code_point,new
+0x83e970,,utf8::invalid_utf8,new
+0x83e970,,utf8::not_enough_room,new
+0x83efd0,,utf8::invalid_code_point,new
+0x83efd0,,utf8::invalid_utf8,new
+0x83efd0,,utf8::not_enough_room,new
+0x840a3c,std::string CTextObject::ErrorAndFixIfInvalidText(std::string),utf8::invalid_code_point,new
+0x840a3c,std::string CTextObject::ErrorAndFixIfInvalidText(std::string),utf8::invalid_utf8,new
+0x840a3c,std::string CTextObject::ErrorAndFixIfInvalidText(std::string),utf8::invalid_utf8,stack
+0x840a3c,std::string CTextObject::ErrorAndFixIfInvalidText(std::string),utf8::not_enough_room,new
+0x840a3c,std::string CTextObject::ErrorAndFixIfInvalidText(std::string),utf8::not_enough_room,stack
+0x841704,CTextObject::vf59,utf8::invalid_code_point,new
+0x841704,CTextObject::vf59,utf8::invalid_utf8,new
+0x841704,CTextObject::vf59,utf8::not_enough_room,new
+0x841d1c,CBuildingName::vf60_shared3,utf8::invalid_code_point,new
+0x841d1c,CBuildingName::vf60_shared3,utf8::invalid_utf8,new
+0x841d1c,CBuildingName::vf60_shared3,utf8::not_enough_room,new
+0x842b14,,utf8::invalid_code_point,new
+0x842b14,,utf8::invalid_utf8,new
+0x842b14,,utf8::not_enough_room,new
+0x847ba4,,"boost::detail::thread_data<boost::_bi::bind_t<void, boost::_mfi::mf0<void, CTextureLoader>, boost::_bi::list1<boost::_bi::value<CTextureLoader*> > > >",new
+0x847eb0,,"boost::detail::sp_counted_impl_p<boost::detail::thread_data<boost::_bi::bind_t<void, boost::_mfi::mf0<void, CTextureLoader>, boost::_bi::list1<boost::_bi::value<CTextureLoader*> > > > >",new
+0x8480cc,,boost::detail::sp_counted_impl_p<boost::thread>,new
+0x8501d0,"bool CTextureManager::LoadTextureXMLFile(const std::string &, CFilePolicy &, bool)",ticpp::NodeImp<TiXmlDocument>,stack
+0x850460,"void CTextureManager::ParseSpriteXmlDoc(std::string &, ticpp::Document &, bool)",ticpp::NodeImp<TiXmlDocument>,stack
+0x8548cc,"void CStageLoader::LoadVersion1(CTextureManager *, const Json::Value &, const std::string &, SCompoundSprite &)",CCompoundObject,new
+0x8548cc,"void CStageLoader::LoadVersion1(CTextureManager *, const Json::Value &, const std::string &, SCompoundSprite &)",CSpriteObject,new
+0x8548cc,"void CStageLoader::LoadVersion1(CTextureManager *, const Json::Value &, const std::string &, SCompoundSprite &)",CStageObject,new
+0x8548cc,"void CStageLoader::LoadVersion1(CTextureManager *, const Json::Value &, const std::string &, SCompoundSprite &)",SKeyframe,new
+0x856a44,,CCompoundObject,new
+0x856a44,,CSpriteObject,new
+0x856a44,,CStageObject,new
+0x856a44,,SKeyframe,new
+0x85f128,void CTransitionHelper::Process(const GameTime &),CTransitionHelperEvent_TransitionEnded,new
+0x85f128,void CTransitionHelper::Process(const GameTime &),utf8::invalid_code_point,new
+0x85f128,void CTransitionHelper::Process(const GameTime &),utf8::invalid_utf8,new
+0x85f128,void CTransitionHelper::Process(const GameTime &),utf8::not_enough_room,new
+0x860650,,CNetworkMessage,stack
+0x8607d4,,CNetworkMessage,stack
+0x860aec,"virtual bool CTransitionalNetworkQueueImpl::MessageReceived(tConnectionHandle, const CNetworkMessage &)",CNetworkMessage,stack
+0x860aec,"virtual bool CTransitionalNetworkQueueImpl::MessageReceived(tConnectionHandle, const CNetworkMessage &)",LegacyNet::CLatencyTestMessage,stack
+0x860fe0,,CNetworkMessage,stack
+0x860fe0,,LegacyNet::CLatencyTestMessage,stack
+0x86387c,,boost::bad_function_call,stack
+0x863a44,,boost::bad_function_call,stack
+0x863fe4,,boost::bad_function_call,stack
+0x8646c8,,boost::bad_function_call,stack
+0x864dd8,,boost::bad_function_call,stack
+0x8652e4,,boost::bad_function_call,stack
+0x86550c,,boost::bad_function_call,stack
+0x867024,Transport::Method::TCP_BoostAsio::vf8,boost::bad_function_call,stack
+0x86e02c,,"boost::asio::deadline_timer_service<boost::posix_time::ptime, boost::asio::time_traits<boost::posix_time::ptime> >",new
+0x86eff4,"void Transport::Method::UDP_BoostAsio::_Connect_ReceiveFrom(Transport::Method::UDP_BoostAsio::SConnectionData *, const boost::system::error_code &, size_t)",boost::bad_function_call,stack
+0x86f6ac,,boost::bad_function_call,stack
+0x86fd38,"void Transport::Method::UDP_BoostAsio::_Listen_ReceiveFrom(Transport::Method::UDP_BoostAsio::SListenerData *, const boost::system::error_code &, size_t)",boost::bad_function_call,stack
+0x8706bc,,boost::bad_function_call,stack
+0x870a44,,boost::bad_function_call,stack
+0x870c6c,,boost::bad_function_call,stack
+0x870f64,,boost::bad_function_call,stack
+0x872aa0,Transport::Method::UDP_BoostAsio::vf8,boost::bad_function_call,stack
+0x87491c,,"std::__ndk1::__shared_ptr_pointer<void*, boost::asio::detail::socket_ops::noop_deleter, std::__ndk1::allocator<void> >",new
+0x8757ec,,"std::__ndk1::__shared_ptr_pointer<std::__ndk1::vector<boost::asio::ip::basic_resolver_entry<boost::asio::ip::udp>, std::__ndk1::allocator<boost::asio::ip::basic_resolver_entry<boost::asio::ip::udp> > >*, std::__ndk1::default_delete<std::__ndk1::vector<boost::asio::ip::basic_resolver_entry<boost::asio::ip::udp>, std::__ndk1::allocator<boost::asio::ip::basic_resolver_entry<boost::asio::ip::udp> > > >, std::__ndk1::allocator<std::__ndk1::vector<boost::asio::ip::basic_resolver_entry<boost::asio::ip::udp>, std::__ndk1::allocator<boost::asio::ip::basic_resolver_entry<boost::asio::ip::udp> > > > >",new
+0x87b25c,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
+0x8813b4,"virtual const boost::shared_ptr<const SFontDefinition> CXmlFontImporter::Import(IFile *const, const bool)",ticpp::NodeImp<TiXmlDocument>,stack
+0x8831e0,,"boost::detail::sp_counted_impl_pd<SFontDefinition const*, boost::detail::sp_ms_deleter<SFontDefinition const> >",new
+0x884ecc,,CUnzippedFile,new
+0x890808,,boost::detail::sp_counted_impl_p<boost::spirit::classic::impl::object_with_id_base_supply<unsigned long> >,new
+0x891570,"boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::alternative<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::spirit::classic::action<boost::spirit::classic::epsilon_parser, void (*)(std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>::vf3","boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::alternative<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::spirit::classic::action<boost::spirit::classic::epsilon_parser, void (*)(std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>",new
+0x891b3c,"boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::action<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> >, boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t> >, boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t> >, boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t> >, boost::spirit::classic::action<boost::spirit::classic::strlit<char const*>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::action<boost::spirit::classic::strlit<char const*>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::action<boost::spirit::classic::strlit<char const*>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>::vf3","boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::action<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> >, boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t> >, boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t> >, boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t> >, boost::spirit::classic::action<boost::spirit::classic::strlit<char const*>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::action<boost::spirit::classic::strlit<char const*>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::action<boost::spirit::classic::strlit<char const*>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>",new
+0x891c98,,boost::bad_function_call,stack
+0x891e60,,boost::bad_function_call,stack
+0x89244c,,boost::bad_function_call,stack
+0x89254c,"boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::sequence<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::spirit::classic::kleene_star<boost::spirit::classic::sequence<boost::spirit::classic::chlit<char>, boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t> > > >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>::vf3","boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::sequence<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::spirit::classic::kleene_star<boost::spirit::classic::sequence<boost::spirit::classic::chlit<char>, boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t> > > >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>",new
+0x892760,"boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::sequence<boost::spirit::classic::sequence<boost::spirit::classic::action<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> >, boost::spirit::classic::alternative<boost::spirit::classic::chlit<char>, boost::spirit::classic::action<boost::spirit::classic::epsilon_parser, void (*)(std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::alternative<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::spirit::classic::action<boost::spirit::classic::epsilon_parser, void (*)(std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>::vf3","boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::sequence<boost::spirit::classic::sequence<boost::spirit::classic::action<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> >, boost::spirit::classic::alternative<boost::spirit::classic::chlit<char>, boost::spirit::classic::action<boost::spirit::classic::epsilon_parser, void (*)(std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::alternative<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::spirit::classic::action<boost::spirit::classic::epsilon_parser, void (*)(std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>",new
+0x8929e8,"boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::contiguous<boost::spirit::classic::confix_parser<boost::spirit::classic::chlit<char>, boost::spirit::classic::kleene_star<boost::spirit::classic::escape_char_parser<2ul, char> >, boost::spirit::classic::chlit<char>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::non_lexeme> >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>::vf3","boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::contiguous<boost::spirit::classic::confix_parser<boost::spirit::classic::chlit<char>, boost::spirit::classic::kleene_star<boost::spirit::classic::escape_char_parser<2ul, char> >, boost::spirit::classic::chlit<char>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::non_lexeme> >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>",new
+0x893320,"boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::action<boost::spirit::classic::real_parser<double, boost::spirit::classic::strict_real_parser_policies<double> >, boost::function<void (double)> >, boost::spirit::classic::action<boost::spirit::classic::int_parser<long, 10, 1u, -1>, boost::function<void (long)> > >, boost::spirit::classic::action<boost::spirit::classic::uint_parser<unsigned long, 10, 1u, -1>, boost::function<void (unsigned long)> > >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>::vf3","boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::action<boost::spirit::classic::real_parser<double, boost::spirit::classic::strict_real_parser_policies<double> >, boost::function<void (double)> >, boost::spirit::classic::action<boost::spirit::classic::int_parser<long, 10, 1u, -1>, boost::function<void (long)> > >, boost::spirit::classic::action<boost::spirit::classic::uint_parser<unsigned long, 10, 1u, -1>, boost::function<void (unsigned long)> > >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>",new
+0x893370,,boost::bad_function_call,stack
+0x8934c0,,boost::bad_function_call,stack
+0x893590,,boost::bad_function_call,stack
+0x894050,"boost::spirit::classic::impl::grammar_helper<boost::spirit::classic::grammar<json_spirit::Json_grammer<json_spirit::Value_impl<json_spirit::Config_map<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > > >, std::__ndk1::__wrap_iter<char const*> >, boost::spirit::classic::parser_context<boost::spirit::classic::nil_t> >, json_spirit::Json_grammer<json_spirit::Value_impl<json_spirit::Config_map<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > > >, std::__ndk1::__wrap_iter<char const*> >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> > >::action_policy> > >","boost::detail::sp_counted_impl_p<boost::spirit::classic::impl::grammar_helper<boost::spirit::classic::grammar<json_spirit::Json_grammer<json_spirit::Value_impl<json_spirit::Config_map<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > > >, std::__ndk1::__wrap_iter<char const*> >, boost::spirit::classic::parser_context<boost::spirit::classic::nil_t> >, json_spirit::Json_grammer<json_spirit::Value_impl<json_spirit::Config_map<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > > >, std::__ndk1::__wrap_iter<char const*> >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> > > >",new
+0x894318,,"boost::detail::sp_counted_impl_pd<boost::thread_specific_ptr<boost::weak_ptr<boost::spirit::classic::impl::grammar_helper<boost::spirit::classic::grammar<json_spirit::Json_grammer<json_spirit::Value_impl<json_spirit::Config_map<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > > >, std::__ndk1::__wrap_iter<char const*> >, boost::spirit::classic::parser_context<boost::spirit::classic::nil_t> >, json_spirit::Json_grammer<json_spirit::Value_impl<json_spirit::Config_map<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > > >, std::__ndk1::__wrap_iter<char const*> >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> > > > >::delete_data*, boost::detail::do_heap_delete<boost::thread_specific_ptr<boost::weak_ptr<boost::spirit::classic::impl::grammar_helper<boost::spirit::classic::grammar<json_spirit::Json_grammer<json_spirit::Value_impl<json_spirit::Config_map<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > > >, std::__ndk1::__wrap_iter<char const*> >, boost::spirit::classic::parser_context<boost::spirit::classic::nil_t> >, json_spirit::Json_grammer<json_spirit::Value_impl<json_spirit::Config_map<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > > >, std::__ndk1::__wrap_iter<char const*> >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> > > > >::delete_data> >",new
+0x894318,,"boost::thread_specific_ptr<boost::weak_ptr<boost::spirit::classic::impl::grammar_helper<boost::spirit::classic::grammar<json_spirit::Json_grammer<json_spirit::Value_impl<json_spirit::Config_map<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > > >, std::__ndk1::__wrap_iter<char const*> >, boost::spirit::classic::parser_context<boost::spirit::classic::nil_t> >, json_spirit::Json_grammer<json_spirit::Value_impl<json_spirit::Config_map<std::__ndk1::basic_string<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> > > >, std::__ndk1::__wrap_iter<char const*> >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> > > > >::delete_data",new
+0x89483c,,"boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::action<boost::spirit::classic::real_parser<double, boost::spirit::classic::strict_real_parser_policies<double> >, boost::function<void (double)> >, boost::spirit::classic::action<boost::spirit::classic::int_parser<long, 10, 1u, -1>, boost::function<void (long)> > >, boost::spirit::classic::action<boost::spirit::classic::uint_parser<unsigned long, 10, 1u, -1>, boost::function<void (unsigned long)> > >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>",new
+0x89483c,,"boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::action<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> >, boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t> >, boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t> >, boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t> >, boost::spirit::classic::action<boost::spirit::classic::strlit<char const*>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::action<boost::spirit::classic::strlit<char const*>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::action<boost::spirit::classic::strlit<char const*>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>",new
+0x89483c,,"boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::alternative<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::spirit::classic::action<boost::spirit::classic::epsilon_parser, void (*)(std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>",new
+0x89483c,,"boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::contiguous<boost::spirit::classic::confix_parser<boost::spirit::classic::chlit<char>, boost::spirit::classic::kleene_star<boost::spirit::classic::escape_char_parser<2ul, char> >, boost::spirit::classic::chlit<char>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::non_lexeme> >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>",new
+0x89483c,,"boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::sequence<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::spirit::classic::kleene_star<boost::spirit::classic::sequence<boost::spirit::classic::chlit<char>, boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t> > > >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>",new
+0x89483c,,"boost::spirit::classic::impl::concrete_parser<boost::spirit::classic::sequence<boost::spirit::classic::sequence<boost::spirit::classic::action<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::function<void (std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> >, boost::spirit::classic::alternative<boost::spirit::classic::chlit<char>, boost::spirit::classic::action<boost::spirit::classic::epsilon_parser, void (*)(std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::alternative<boost::spirit::classic::rule<boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t, boost::spirit::classic::nil_t>, boost::spirit::classic::action<boost::spirit::classic::epsilon_parser, void (*)(std::__ndk1::__wrap_iter<char const*>, std::__ndk1::__wrap_iter<char const*>)> > >, boost::spirit::classic::scanner<std::__ndk1::__wrap_iter<char const*>, boost::spirit::classic::scanner_policies<boost::spirit::classic::skip_parser_iteration_policy<boost::spirit::classic::alternative<boost::spirit::classic::alternative<boost::spirit::classic::space_parser, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::alternative<boost::spirit::classic::eol_parser, boost::spirit::classic::end_parser>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::confix_parser<boost::spirit::classic::strlit<char const*>, boost::spirit::classic::kleene_star<boost::spirit::classic::anychar_parser>, boost::spirit::classic::strlit<char const*>, boost::spirit::classic::unary_parser_category, boost::spirit::classic::non_nested, boost::spirit::classic::is_lexeme> >, boost::spirit::classic::iteration_policy>, boost::spirit::classic::match_policy, boost::spirit::classic::action_policy> >, boost::spirit::classic::nil_t>",new
+0x89fb14,,PNG_In_Memory,stack
+0x8a2a44,auto NKUniqueDeviceId::retrieve_nk_udid(CEventManager *)::(anonymous class)::operator()() const,NKUniqueDeviceId::CNKUniqueDeviceIdEvent,new
+0x8b48ac,,ticpp::Element,new
+0x8b4c6c,,ticpp::Element,new
+0x8b54c0,,ticpp::Attribute,new
+0x8b706c,TiXmlElement::vf18,TiXmlElement,new
+0x8b7768,TiXmlComment::vf18,TiXmlComment,new
+0x8b7918,TiXmlText::vf18,TiXmlText,new
+0x8b7bfc,TiXmlDeclaration::vf18,TiXmlDeclaration,new
+0x8b7e78,TiXmlStylesheetReference::vf18,TiXmlStylesheetReference,new
+0x8b7fc0,TiXmlUnknown::vf18,TiXmlUnknown,new
+0x8b9228,,TiXmlUnknown,new
+0x8ba768,TiXmlElement::vf3,TiXmlAttribute,new
+0x8bc29c,TiXmlDeclaration::vf3,TiXmlAttribute,stack
+0x8bd3cc,TiXmlStylesheetReference::vf3,TiXmlAttribute,stack
+0xa69e68,,(anonymous namespace)::codecvt_error_cat,new
+0xa796dc,,boost::detail::sp_counted_impl_p<boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_> >,new
+0xa79928,,boost::detail::sp_counted_impl_p<boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_> >,new
+0xa7d284,,boost::system::(anonymous namespace)::generic_error_category,new
+0xa7d2e0,,boost::system::(anonymous namespace)::system_error_category,new
+0xa7d34c,boost::system::(anonymous namespace)::system_error_category::vf3,boost::system::(anonymous namespace)::generic_error_category,new
+0xa7d3c8,boost::system::(anonymous namespace)::system_error_category::vf4,boost::system::(anonymous namespace)::generic_error_category,new
+0xa7d3c8,boost::system::(anonymous namespace)::system_error_category::vf4,boost::system::(anonymous namespace)::system_error_category,new
+0xa7f564,,boost::system::(anonymous namespace)::generic_error_category,new
+0xa7f564,,boost::system::(anonymous namespace)::system_error_category,new
+0xa95930,,std::__ndk1::__iostream_category,new
+0xa95ea4,,std::__ndk1::__iostream_category,new
+0xa96234,,std::__ndk1::__stdinbuf<char>,new
+0xa96234,,std::__ndk1::__stdinbuf<wchar_t>,new
+0xac12c0,,std::__ndk1::__time_get_temp<char>,stack
+0xac1648,,std::__ndk1::__time_get_temp<char>,stack
+0xac19b4,,std::__ndk1::__time_get_temp<wchar_t>,stack
+0xac1cf4,,std::__ndk1::__time_get_temp<wchar_t>,stack
+0xad0934,,std::__ndk1::__generic_error_category,new
+0xad0a14,std::__ndk1::__system_error_category::vf3,std::__ndk1::__generic_error_category,new
+0xad0b10,,std::__ndk1::__system_error_category,new
+0xad13f0,,std::__ndk1::__system_error_category,new
+0xad1d08,,std::__ndk1::__future_error_category,new
+0xad1f3c,,std::__ndk1::__future_error_category,new
+0xad266c,,std::__ndk1::__future_error_category,new
+0xad3b30,,(anonymous namespace)::itanium_demangle::DotSuffix,new
+0xad4278,,(anonymous namespace)::itanium_demangle::SpecialName,new
+0xad4b0c,,(anonymous namespace)::itanium_demangle::SpecialName,new
+0xad4bb4,,(anonymous namespace)::itanium_demangle::NameType,new
+0xad5b64,,(anonymous namespace)::itanium_demangle::CtorDtorName,new
+0xad5b64,,(anonymous namespace)::itanium_demangle::ExpandedSpecialSubstitution,new
+0xad5b64,,(anonymous namespace)::itanium_demangle::NameType,new
+0xad5b64,,(anonymous namespace)::itanium_demangle::NameWithTemplateArgs,new
+0xad5b64,,(anonymous namespace)::itanium_demangle::NestedName,new
+0xad5b64,,(anonymous namespace)::itanium_demangle::StdQualifiedName,new
+0xad65e8,,(anonymous namespace)::itanium_demangle::TemplateArgumentPack,new
+0xad689c,,(anonymous namespace)::itanium_demangle::EnableIfAttr,new
+0xad692c,,(anonymous namespace)::itanium_demangle::FunctionEncoding,new
+0xad6a04,,(anonymous namespace)::itanium_demangle::SpecialName,new
+0xad6aa4,,(anonymous namespace)::itanium_demangle::SpecialName,new
+0xad6b44,,(anonymous namespace)::itanium_demangle::SpecialName,new
+0xad6be4,,(anonymous namespace)::itanium_demangle::SpecialName,new
+0xad6e60,,(anonymous namespace)::itanium_demangle::SpecialName,new
+0xad6f00,,(anonymous namespace)::itanium_demangle::CtorVtableSpecialName,new
+0xad6f98,,(anonymous namespace)::itanium_demangle::SpecialName,new
+0xad7038,,(anonymous namespace)::itanium_demangle::SpecialName,new
+0xad70d8,,(anonymous namespace)::itanium_demangle::SpecialName,new
+0xad7418,,(anonymous namespace)::itanium_demangle::SpecialSubstitution,new
+0xad77a8,,(anonymous namespace)::itanium_demangle::ParameterPack,new
+0xad77a8,,(anonymous namespace)::itanium_demangle::TemplateArgs,new
+0xad7c24,,(anonymous namespace)::itanium_demangle::NameWithTemplateArgs,new
+0xad7cbc,,(anonymous namespace)::itanium_demangle::ForwardTemplateReference,new
+0xad7cbc,,(anonymous namespace)::itanium_demangle::NameType,new
+0xad8030,,(anonymous namespace)::itanium_demangle::EnclosingExpr,new
+0xad8150,,(anonymous namespace)::itanium_demangle::AbiTagAttr,new
+0xad82cc,,(anonymous namespace)::itanium_demangle::StructuredBindingName,new
+0xad8744,,(anonymous namespace)::itanium_demangle::NameType,new
+0xad9a0c,,(anonymous namespace)::itanium_demangle::EnclosingExpr,new
+0xad9ac4,,(anonymous namespace)::itanium_demangle::FloatLiteralImpl<double>,new
+0xad9ac4,,(anonymous namespace)::itanium_demangle::FloatLiteralImpl<long double>,new
+0xada410,,(anonymous namespace)::itanium_demangle::FunctionParam,new
+0xada6f4,,(anonymous namespace)::itanium_demangle::FoldExpr,new
+0xadabc0,,(anonymous namespace)::itanium_demangle::BinaryExpr,new
+0xadac78,,(anonymous namespace)::itanium_demangle::PrefixExpr,new
+0xadad20,,(anonymous namespace)::itanium_demangle::CastExpr,new
+0xadadc8,,(anonymous namespace)::itanium_demangle::CallExpr,new
+0xadae64,,(anonymous namespace)::itanium_demangle::ConversionExpr,new
+0xadb0d4,,(anonymous namespace)::itanium_demangle::DeleteExpr,new
+0xadb184,,(anonymous namespace)::itanium_demangle::CastExpr,new
+0xadb22c,,(anonymous namespace)::itanium_demangle::GlobalQualifiedName,new
+0xadb22c,,(anonymous namespace)::itanium_demangle::NameWithTemplateArgs,new
+0xadb22c,,(anonymous namespace)::itanium_demangle::QualifiedName,new
+0xadb770,,(anonymous namespace)::itanium_demangle::MemberExpr,new
+0xadb828,,(anonymous namespace)::itanium_demangle::MemberExpr,new
+0xadb8d0,,(anonymous namespace)::itanium_demangle::ArraySubscriptExpr,new
+0xadb968,,(anonymous namespace)::itanium_demangle::BracedExpr,new
+0xadb968,,(anonymous namespace)::itanium_demangle::BracedRangeExpr,new
+0xadbb9c,,(anonymous namespace)::itanium_demangle::InitListExpr,new
+0xadbc30,,(anonymous namespace)::itanium_demangle::PostfixExpr,new
+0xadbcd8,,(anonymous namespace)::itanium_demangle::NewExpr,new
+0xadbff0,,(anonymous namespace)::itanium_demangle::EnclosingExpr,new
+0xadc0a0,,(anonymous namespace)::itanium_demangle::ConditionalExpr,new
+0xadc14c,,(anonymous namespace)::itanium_demangle::CastExpr,new
+0xadc1f4,,(anonymous namespace)::itanium_demangle::CastExpr,new
+0xadc29c,,(anonymous namespace)::itanium_demangle::ParameterPackExpansion,new
+0xadc32c,,(anonymous namespace)::itanium_demangle::EnclosingExpr,new
+0xadc3e4,,(anonymous namespace)::itanium_demangle::SizeofParamPackExpr,new
+0xadc474,,(anonymous namespace)::itanium_demangle::EnclosingExpr,new
+0xadc524,,(anonymous namespace)::itanium_demangle::NodeArrayNode,new
+0xadc5b4,,(anonymous namespace)::itanium_demangle::InitListExpr,new
+0xadc650,,(anonymous namespace)::itanium_demangle::NameType,new
+0xadc6ec,,(anonymous namespace)::itanium_demangle::ThrowExpr,new
+0xadc77c,,(anonymous namespace)::itanium_demangle::UUIDOfExpr,new
+0xadc80c,,(anonymous namespace)::itanium_demangle::IntegerLiteral,new
+0xadc968,,(anonymous namespace)::itanium_demangle::BoolExpr,new
+0xadca00,,(anonymous namespace)::itanium_demangle::StringLiteral,new
+0xadca90,,(anonymous namespace)::itanium_demangle::NameType,new
+0xadcb2c,,(anonymous namespace)::itanium_demangle::ClosureTypeName,new
+0xadcb2c,,(anonymous namespace)::itanium_demangle::NameType,new
+0xadcb2c,,(anonymous namespace)::itanium_demangle::UnnamedTypeName,new
+0xadd0e4,,(anonymous namespace)::itanium_demangle::LambdaExpr,new
+0xadd174,,(anonymous namespace)::itanium_demangle::IntegerCastExpr,new
+0xadddbc,,(anonymous namespace)::itanium_demangle::NonTypeTemplateParamDecl,new
+0xadddbc,,(anonymous namespace)::itanium_demangle::SyntheticTemplateParamName,new
+0xadddbc,,(anonymous namespace)::itanium_demangle::TemplateTemplateParamDecl,new
+0xadddbc,,(anonymous namespace)::itanium_demangle::TypeTemplateParamDecl,new
+0xade2f0,,(anonymous namespace)::itanium_demangle::NameType,new
+0xadf990,,(anonymous namespace)::itanium_demangle::ParameterPackExpansion,stack
+0xae0904,,(anonymous namespace)::itanium_demangle::NameWithTemplateArgs,new
+0xae09d4,,(anonymous namespace)::itanium_demangle::DtorName,new
+0xae09d4,,(anonymous namespace)::itanium_demangle::NameWithTemplateArgs,new
+0xae0bbc,,(anonymous namespace)::itanium_demangle::NameType,new
+0xae0d90,,(anonymous namespace)::itanium_demangle::NameType,new
+0xae0f3c,,(anonymous namespace)::itanium_demangle::ConversionOperatorType,new
+0xae0f3c,,(anonymous namespace)::itanium_demangle::NameType,new
+0xae19c0,,(anonymous namespace)::itanium_demangle::NameType,new
+0xae1a5c,,(anonymous namespace)::itanium_demangle::NameType,new
+0xae1af8,,(anonymous namespace)::itanium_demangle::ConversionOperatorType,new
+0xae1b88,,(anonymous namespace)::itanium_demangle::NameType,new
+0xae1c24,,(anonymous namespace)::itanium_demangle::LiteralOperator,new
+0xae1cb4,,(anonymous namespace)::itanium_demangle::NameType,new
+0xae1d50,,(anonymous namespace)::itanium_demangle::NameType,new
+0xae1dec,,(anonymous namespace)::itanium_demangle::NameType,new
+0xae31e4,(anonymous namespace)::itanium_demangle::SizeofParamPackExpr::vf4,(anonymous namespace)::itanium_demangle::ParameterPackExpansion,stack
+0xae3c24,,(anonymous namespace)::itanium_demangle::LocalName,new
+0xae4c98,,(anonymous namespace)::itanium_demangle::DynamicExceptionSpec,new
+0xae4c98,,(anonymous namespace)::itanium_demangle::FunctionType,new
+0xae4c98,,(anonymous namespace)::itanium_demangle::NameType,new
+0xae4c98,,(anonymous namespace)::itanium_demangle::NoexceptSpec,new
+0xae5178,(anonymous namespace)::itanium_demangle::VendorExtQualType::VendorExtQualType,(anonymous namespace)::itanium_demangle::QualType,new
+0xae5178,(anonymous namespace)::itanium_demangle::VendorExtQualType::VendorExtQualType,(anonymous namespace)::itanium_demangle::VendorExtQualType,new
+0xae5538,,(anonymous namespace)::itanium_demangle::NameType,new
+0xae55d4,,(anonymous namespace)::itanium_demangle::NameType,new
+0xae55d4,,(anonymous namespace)::itanium_demangle::VectorType,new
+0xae5898,,(anonymous namespace)::itanium_demangle::ElaboratedTypeSpefType,new
+0xae59dc,,(anonymous namespace)::itanium_demangle::PointerType,new
+0xae5a78,,(anonymous namespace)::itanium_demangle::ReferenceType,new
+0xae5b24,,(anonymous namespace)::itanium_demangle::PostfixQualifiedType,new
+0xae5bc4,,(anonymous namespace)::itanium_demangle::PostfixQualifiedType,new
+0xae6750,,(anonymous namespace)::itanium_demangle::NameType,new
+0xae67e0,,(anonymous namespace)::itanium_demangle::PixelVectorType,new
+0xae6870,,(anonymous namespace)::itanium_demangle::VectorType,new
+0xae6b80,,(anonymous namespace)::itanium_demangle::ArrayType,new
+0xae6dd8,,(anonymous namespace)::itanium_demangle::PointerToMemberType,new

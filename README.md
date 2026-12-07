@@ -61,8 +61,11 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 
 First pass (`tools/analyze_libnative.py`, no Ghidra): 22,251 functions from `.eh_frame`,
 1,357 RTTI classes, 1,675 vtables. Named: 494 from `__PRETTY_FUNCTION__` strings,
-2,125 constructors/destructors from vtable stores (rule checked 14/14 against
-string-named ctors/dtors), 5,958 more placed as `Class::vfN` vtable slots.
+1,425 constructors/destructors (vtable stored into the object the function was called on;
+rule checked 14/14 against string-named ctors/dtors), 6,188 more placed as `Class::vfN`
+vtable slots. Functions that *create* objects (e.g. fire gameplay events) are listed in
+`symbols/android-4.8/creates_objects.csv`; key gameplay functions and the bot's hook points
+are in `docs/gameplay-functions.md`.
 Prior work and what we can reuse: `docs/prior-work.md`.
 Co-op message set: `docs/coop-protocol.md`.
 
