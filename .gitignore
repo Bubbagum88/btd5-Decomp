@@ -15,3 +15,6 @@ data/
 *.rep/
 *.lock
 *.lock~
+# Python build artifacts
+__pycache__/
+*.pyc
