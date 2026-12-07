@@ -15,6 +15,9 @@
 //   timeoutN    per-function decompiler timeout in seconds (default 120). Very large functions
 //               (e.g. CGameProfile::Load, 22 KB of code) need more: re-run just the failures
 //               with their 0x offsets and timeout1800
+//   payloadN    decompiler result buffer in MB (Ghidra default 50). "Response buffer size
+//               exceeded" failures (CPlayerProfileV1::InternalLoad, 46 KB of code) need more,
+//               e.g. payload1024
 // Tokens may be comma- or space-separated. cmd.exe (analyzeHeadless.bat) splits on commas,
 // spaces, '=' and ';', and treats | ^ & < > as operators even inside quotes, hence plain words.
 // @category BTD5
@@ -59,8 +62,10 @@ public class DumpDecompiled extends GhidraScript {
         boolean all = false;
         int threads = Math.max(1, Runtime.getRuntime().availableProcessors() - 1);
         int timeout = 120;
+        int payload = 0;  // 0 = keep Ghidra's default
         for (String t : tokens) {
             if (t.equals("all")) all = true;
+            else if (t.matches("payload\\d+")) payload = Math.max(1, Integer.parseInt(t.substring(7)));
             else if (t.matches("timeout\\d+")) timeout = Math.max(1, Integer.parseInt(t.substring(7)));
             else if (t.matches("threads\\d+")) threads = Math.max(1, Integer.parseInt(t.substring(7)));
             else if (t.matches("calls\\d+")) depth = Integer.parseInt(t.substring(5));
@@ -116,6 +121,7 @@ public class DumpDecompiled extends GhidraScript {
         monitor.initialize(work.size());
         final int nThreads = Math.min(threads, Math.max(1, work.size()));
         final int decompTimeout = timeout;
+        final int decompPayload = payload;
         final List<String> failedList = Collections.synchronizedList(new ArrayList<>());
         List<Thread> pool = new ArrayList<>();
         final List<Throwable> errors = java.util.Collections.synchronizedList(new ArrayList<>());
@@ -123,7 +129,9 @@ public class DumpDecompiled extends GhidraScript {
             Thread th = new Thread(() -> {
                 DecompInterface ifc = new DecompInterface();
                 try {
-                    ifc.setOptions(new DecompileOptions());
+                    DecompileOptions opts = new DecompileOptions();
+                    if (decompPayload > 0) opts.setMaxPayloadMBytes(decompPayload);
+                    ifc.setOptions(opts);
                     ifc.openProgram(currentProgram);
                     int i;
                     while ((i = next.getAndIncrement()) < work.size() && !monitor.isCancelled()) {
@@ -177,7 +185,7 @@ public class DumpDecompiled extends GhidraScript {
                 println("DumpDecompiled: failed " + x);
                 retry.append(retry.length() == 0 ? "" : ",").append(x.split(" ")[0]);
             }
-            println("DumpDecompiled: retry with tokens " + retry + ",timeout1800");
+            println("DumpDecompiled: retry with tokens " + retry + ",timeout1800,payload1024");
         }
     }
 
