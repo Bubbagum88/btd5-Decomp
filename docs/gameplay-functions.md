@@ -13,3 +13,7 @@ Code-level confirmation of co-op cash gifting: `CCoopAllyInfoSlider` calls `Spen
 How to confirm the medium/low rows: decompile each in Ghidra, check the event's fields
 are filled from the expected object (bloon, tower, round number), and check it matches
 the td5-modloader description of its Win32 counterpart.
+
+## Decompiled mechanics
+- Bloons: `docs/mechanics/bloons.md` (update, speed, freeplay ramp, path movement, leak,
+  damage, popping, children placement). Layout: `structs/CBloon.md`.

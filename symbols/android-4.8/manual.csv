@@ -3,3 +3,12 @@ addr,name,level
 0x4713f0,Economy::SpendCash,named
 0x799920,CEventManager::Dispatch,named
 0x3b7f70,CBloonFactory::CreateInfoFromJSON,named
+0x449144,CBloon::Update,named
+0x449408,CBloon::MoveAlongPath,named
+0x449754,CBloon::TakeDamage,named
+0x449b90,CBloon::HasReachedEnd,named
+0x401858,CBloonManager::PopBloon,named
+0x4b19cc,Game::RoundSpeedBonus,named
+0x557860,CPath::GetTotalLength,named
+0x557cb8,CPath::Advance,named
+0x5578e0,CPath::SampleAtDistance,named
