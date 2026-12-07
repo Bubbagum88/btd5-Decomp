@@ -14,7 +14,8 @@ Formats (Android 4.8; see btd5/docs/maps.md):
   tracklist.json / coop_tracklist.json  difficulty and order
 
 Usage:
-  python3 -I tools/maps.py <Assets/JSON dir> <out dir> [--png]
+  python3 -I tools/maps.py <Assets/JSON dir> [<more Assets/JSON dirs> ...] <out dir> [--png]
+  (BTD5: one dir. Monkey City: one per track bundle, e.g. <bundle>/Assets/JSON for each AssetBundles/*.jet.)
 Writes <out>/maps.json (all maps) and, with --png (needs Pillow), <out>/png/<map>.png renders
 plus <out>/maps_sheet.png. Output is derived from game data: keep it out of git (data/ is ignored).
 """
@@ -100,10 +101,26 @@ def routes(nodes, links):
     return found
 
 
+def level_file(root, name, ext):
+    """BTD5 keeps each map in its own folder (LevelDefinitions/<map>/<map>.mask); Monkey City keeps
+    them flat (LevelDefinitions/<map>.mask). Return whichever exists (the per-folder path if neither)."""
+    nested = os.path.join(root, 'LevelDefinitions', name, name + ext)
+    flat = os.path.join(root, 'LevelDefinitions', name + ext)
+    return flat if not os.path.exists(nested) and os.path.exists(flat) else nested
+
+
+def level_names(root):
+    lv = os.path.join(root, 'LevelDefinitions')
+    if not os.path.isdir(lv):
+        return []
+    names = {d for d in os.listdir(lv) if os.path.isdir(os.path.join(lv, d))}
+    names |= {f[:-5] for f in os.listdir(lv) if f.endswith('.mask')}
+    return sorted(names)
+
+
 def decode(root, name):
-    lv = os.path.join(root, 'LevelDefinitions', name)
     out = {'name': name}
-    mp = os.path.join(lv, name + '.mask')
+    mp = level_file(root, name, '.mask')
     if os.path.exists(mp):
         w, h, cells = load_mask(mp)
         counts = {}
@@ -113,7 +130,7 @@ def decode(root, name):
                        'cells': {CELL_NAMES.get(k, hex(k)): v for k, v in sorted(counts.items())},
                        'land_placeable_pct': round(100 * counts.get(0, 0) / (w * h), 1),
                        'water_pct': round(100 * sum(v for k, v in counts.items() if k & 4) / (w * h), 1)}
-    pp = os.path.join(lv, name + '.path')
+    pp = level_file(root, name, '.path')
     try:
         p = load_json(pp)
         nodes, links = p['Nodes'], p['Links']
@@ -130,7 +147,7 @@ def decode(root, name):
                                               for r in rs)
     except (OSError, ValueError, KeyError):
         out['path'] = None
-    mf = os.path.join(lv, name + '.map')
+    mf = level_file(root, name, '.map')
     if os.path.exists(mf):
         m = load_json(mf)
         out['modifiers'] = m.get('Modifiers', [])
@@ -147,12 +164,12 @@ def decode(root, name):
 def render(root, info, path_png):
     from PIL import Image, ImageDraw
     name = info['name']
-    w, h, cells = load_mask(os.path.join(root, 'LevelDefinitions', name, name + '.mask'))
+    w, h, cells = load_mask(level_file(root, name, '.mask'))
     img = Image.new('RGB', (w, h))
     img.putdata([COLOURS.get(c, (255, 0, 255)) for c in cells])
     draw = ImageDraw.Draw(img)
     try:
-        p = load_json(os.path.join(root, 'LevelDefinitions', name, name + '.path'))
+        p = load_json(level_file(root, name, '.path'))
         for n in p['Nodes']:
             pts = [tuple(pt) for pt in n['Points']]
             col = (220, 30, 30) if n.get('Flags', 0) & 4 == 0 else (150, 30, 150)
@@ -169,22 +186,25 @@ def render(root, info, path_png):
 
 
 def main():
-    root, outdir = sys.argv[1], sys.argv[2]
+    args = [a for a in sys.argv[1:] if not a.startswith('--')]
+    roots, outdir = args[:-1], args[-1]      # several roots: e.g. one per Monkey City bundle
     png = '--png' in sys.argv
     os.makedirs(outdir, exist_ok=True)
     tracks = {}
-    for tl, mode in (('tracklist.json', 'single'), ('coop_tracklist.json', 'coop')):
-        p = os.path.join(root, tl)
-        if os.path.exists(p):
-            for i, t in enumerate(load_json(p).get('Tracks', [])):
-                tracks.setdefault(t[1], {})[mode] = {'difficulty': t[0], 'order': i, 'raw': t}
-    names = sorted(d for d in os.listdir(os.path.join(root, 'LevelDefinitions'))
-                   if os.path.isdir(os.path.join(root, 'LevelDefinitions', d)))
-    maps = []
-    for n in names:
-        info = decode(root, n)
-        info['tracklist'] = tracks.get(n, {})
-        maps.append(info)
+    for root in roots:
+        for tl, mode in (('tracklist.json', 'single'), ('coop_tracklist.json', 'coop')):
+            p = os.path.join(root, tl)
+            if os.path.exists(p):
+                for i, t in enumerate(load_json(p).get('Tracks', [])):
+                    tracks.setdefault(t[1], {})[mode] = {'difficulty': t[0], 'order': i, 'raw': t}
+    maps, root_of = [], {}
+    for root in roots:
+        for n in level_names(root):
+            info = decode(root, n)
+            info['tracklist'] = tracks.get(n, {})
+            info['source'] = root
+            maps.append(info)
+            root_of[n] = root
     json.dump(maps, open(os.path.join(outdir, 'maps.json'), 'w'), indent=1)
     print(f'{len(maps)} maps -> {os.path.join(outdir, "maps.json")}')
     if png:
@@ -194,7 +214,7 @@ def main():
         thumbs = []
         for info in maps:
             if 'mask' in info:
-                thumbs.append((info['name'], render(root, info, os.path.join(pdir, info['name'] + '.png'))))
+                thumbs.append((info['name'], render(root_of[info['name']], info, os.path.join(pdir, info['name'] + '.png'))))
         cols, tw, th = 10, 240, 160
         sheet = Image.new('RGB', (cols * tw, math.ceil(len(thumbs) / cols) * (th + 14)), (255, 255, 255))
         from PIL import ImageDraw
