@@ -1,8 +1,8 @@
-// Import BTD5 labels from symbols/<build>/ (functions, vtables, typeinfo, manual, gameplay)
+// Import labels from <game>/symbols/<build>/ (functions, vtables, typeinfo, manual, gameplay)
 // into the current program. Native Java GhidraScript: no PyGhidra needed.
-// Headless: -postScript ImportBTD5Symbols.java <symbols dir>
-// @category BTD5
-// @menupath Tools.BTD5.Import Symbols
+// Headless: -postScript ImportSymbols.java <game>/symbols/<build>
+// @category Bloons
+// @menupath Tools.Bloons.Import Symbols
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -16,9 +16,7 @@ import ghidra.program.model.symbol.Namespace;
 import ghidra.program.model.symbol.SourceType;
 import ghidra.program.model.symbol.SymbolTable;
 
-public class ImportBTD5Symbols extends GhidraScript {
-
-    static final String EXPECTED_SHA256 = "1bcd20a71877ab25c0a05f0bebfd0ed6addd27c224c2f4b012865f58eb98230a";
+public class ImportSymbols extends GhidraScript {
 
     private long base;
     private int skipped;
@@ -28,16 +26,24 @@ public class ImportBTD5Symbols extends GhidraScript {
 
     @Override
     protected void run() throws Exception {
-        String sha = currentProgram.getExecutableSHA256();
-        if (sha != null && !sha.equalsIgnoreCase(EXPECTED_SHA256)) {
-            if (isRunningHeadless() || !askYesNo("BTD5 import", "Program SHA-256 does not match libnative.so 4.8. Import anyway?")) {
-                printerr("Aborted: program SHA-256 is not libnative.so 4.8 (" + sha + ")");
-                return;
-            }
-        }
         String[] args = getScriptArgs();
         File folder = args.length > 0 ? new File(args[0])
                 : askDirectory("Folder with functions.csv / vtables.csv / typeinfo.csv", "Select");
+        // Each symbols folder names the binary it was made from (binary.sha256). Offsets from
+        // another build would land on the wrong code, so a mismatch stops the import.
+        File shaFile = new File(folder, "binary.sha256");
+        if (!shaFile.exists()) {
+            printerr("Aborted: " + shaFile + " is missing (one line: the SHA-256 of the libnative.so these symbols are for)");
+            return;
+        }
+        String expected = new String(java.nio.file.Files.readAllBytes(shaFile.toPath())).trim().split("\\s+")[0];
+        String sha = currentProgram.getExecutableSHA256();
+        if (sha != null && !sha.equalsIgnoreCase(expected)) {
+            if (isRunningHeadless() || !askYesNo("Symbol import", "Program SHA-256 does not match " + shaFile + ". Import anyway?")) {
+                printerr("Aborted: program SHA-256 " + sha + " does not match " + expected + " (" + shaFile + ")");
+                return;
+            }
+        }
         base = currentProgram.getImageBase().getOffset();   // ELF linked at 0; Ghidra rebases
         st = currentProgram.getSymbolTable();
 
@@ -98,7 +104,7 @@ public class ImportBTD5Symbols extends GhidraScript {
                 ng++;
             }
         }
-        println(String.format("BTD5 import: %d functions named (%d skipped), %d vtables, %d typeinfo labels, %d manual names, %d gameplay notes",
+        println(String.format("Symbol import: %d functions named (%d skipped), %d vtables, %d typeinfo labels, %d manual names, %d gameplay notes",
                 nf, skipped, nv, nt, nm, ng));
     }
 

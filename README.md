@@ -8,7 +8,7 @@ is a 1:1 (byte-matching) decomp.
 | Game | Folder | Status |
 |---|---|---|
 | Bloons TD 5 (Android 4.8) | [`btd5/`](btd5/README.md) | ![total](btd5/docs/progress/badge-total.svg) ![named code](btd5/docs/progress/badge-named.svg) ![documented](btd5/docs/progress/badge-documented.svg) |
-| Bloons Monkey City (Android) | [`monkey-city/`](monkey-city/README.md) | just started |
+| Bloons Monkey City (Android 1.13) | [`monkey-city/`](monkey-city/README.md) | ![total](monkey-city/docs/progress/badge-total.svg) ![named code](monkey-city/docs/progress/badge-named.svg) |
 
 ## Layout
 
@@ -32,5 +32,5 @@ decompiler output (all gitignored; keep them in the local `secrets/` and `decomp
 - Headless (recommended): see `ghidra_scripts/README.md` — one command imports the names and
   dumps decompiled C for classes, call trees, or everything (`all`, multi-threaded, ~6 min).
 - GUI: import `libnative.so` (from `split_config.arm64_v8a.apk`), auto-analyse, then run
-  **ImportBTD5Symbols.java** from the Script Manager with `btd5/symbols/android-4.8/` (or the Monkey City equivalent).
+  **ImportSymbols.java** from the Script Manager with `btd5/symbols/android-4.8/` (or the Monkey City equivalent).
 - Decompiler output is derived game code: it stays in `decompiled*/` (gitignored).

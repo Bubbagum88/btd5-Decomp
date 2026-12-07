@@ -2,8 +2,9 @@
 
 Java GhidraScripts: Ghidra compiles and runs them itself (no PyGhidra / Python setup).
 
-- `ImportBTD5Symbols.java <symbols dir>` — imports `<game>/symbols/<build>/` CSVs (functions, vtables,
-  typeinfo, manual names, gameplay comments). Checks the binary's SHA-256 first.
+- `ImportSymbols.java <symbols dir>` — imports `<game>/symbols/<build>/` CSVs (functions, vtables,
+  typeinfo, manual names, gameplay comments). Checks the binary's SHA-256 against that folder's
+  `binary.sha256` first and stops on a mismatch.
 - `DumpDecompiled.java <out dir> <tokens>` — decompiles a selection, one `.c` file per class:
   class names, `0x…` image offsets, and `callsN` to also include everything the selection
   calls N levels deep (std/boost skipped), `all` for every non-third-party function, and
@@ -19,7 +20,7 @@ $R = "E:\Projects\btd5-decomp-bot"
 & "$G\support\analyzeHeadless.bat" "$R\secrets\ghidra" btd5 `
    -import "$R\secrets\libnative.so" -overwrite `
    -scriptPath "$R\decomp\ghidra_scripts" `
-   -postScript ImportBTD5Symbols.java "$R\decomp\btd5\symbols\android-4.8" `
+   -postScript ImportSymbols.java "$R\decomp\btd5\symbols\android-4.8" `
    -postScript DumpDecompiled.java "$R\decomp\decompiled" "CBloon,CBloonManager,CBloonFactory,CPath,CPathManager,CProjectile,CWeapon,CBaseTower,CTowerManager,Economy,CRound,CGameScreen,CEventManager,calls2"
 ```
 
@@ -31,7 +32,7 @@ replace `-import ...` with `-process libnative.so -noanalysis`.
 ```powershell
 & "$G\support\analyzeHeadless.bat" "$R\secrets\ghidra" btd5 `
    -process libnative.so -noanalysis -scriptPath "$R\decomp\ghidra_scripts" `
-   -postScript ImportBTD5Symbols.java "$R\decomp\btd5\symbols\android-4.8" `
+   -postScript ImportSymbols.java "$R\decomp\btd5\symbols\android-4.8" `
    -postScript DumpDecompiled.java "$R\decomp\decompiled-all" all
 ```
 
@@ -52,3 +53,18 @@ Two kinds of failure, two options:
 - `process: timeout`: raise `timeoutN` (seconds). On 4.8, `CGameProfile::Load` (0x45fcd8) needs it.
 - `Response buffer size exceeded`: raise `payloadN` (MB, Ghidra default 50). On 4.8 the weapon-task
   factory (0x3ef814), `CPlayerProfileV1::InternalLoad` (0x47dbf0) and 0x48ab5c need it.
+
+## Monkey City (same scripts, its own Ghidra project)
+
+```powershell
+$G = "C:\path\to\ghidra_11.x_PUBLIC"
+$R = "E:\Projects\btd5-decomp-bot"
+& "$G\support\analyzeHeadless.bat" "$R\secrets\ghidra" monkeycity `
+   -import "$R\secrets\bmc\libnative.so" -overwrite `
+   -scriptPath "$R\decomp\ghidra_scripts" `
+   -postScript ImportSymbols.java "$R\decomp\monkey-city\symbols\android-1.13" `
+   -postScript DumpDecompiled.java "$R\monkey-city\decomp\decompiled-all" all
+```
+
+The binary is about twice BTD5's size (31,339 functions), so expect the analysis and the dump to take
+roughly twice as long. Retries work the same way (`-process libnative.so -noanalysis`).
