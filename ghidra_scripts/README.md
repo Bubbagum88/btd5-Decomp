@@ -44,7 +44,11 @@ into its own folder so the full dump is left alone:
 ```powershell
 & "$G\support\analyzeHeadless.bat" "$R\secrets\ghidra" btd5 `
    -process libnative.so -noanalysis -scriptPath "$R\decomp\ghidra_scripts" `
-   -postScript DumpDecompiled.java "$R\decomp\decompiled-retry" 0x45fcd8,timeout1800
+   -postScript DumpDecompiled.java "$R\decomp\decompiled-retry" 0x3ef814,0x47dbf0,0x48ab5c,timeout1800,payload1024
 ```
 
-On Android 4.8, `0x45fcd8` is `CGameProfile::Load` (22 KB of code, timed out at 120 s).
+Two kinds of failure, two options:
+
+- `process: timeout`: raise `timeoutN` (seconds). On 4.8, `CGameProfile::Load` (0x45fcd8) needs it.
+- `Response buffer size exceeded`: raise `payloadN` (MB, Ghidra default 50). On 4.8 the weapon-task
+  factory (0x3ef814), `CPlayerProfileV1::InternalLoad` (0x47dbf0) and 0x48ab5c need it.
