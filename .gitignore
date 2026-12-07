@@ -1,0 +1,17 @@
+# game files and secrets never go in this repo
+*.apk
+*.apks
+*.so
+*.jet
+*.exe
+*.dll
+*.dylib
+secrets/
+*.env
+.env
+data/
+# Ghidra projects (derived from the game binary)
+*.gpr
+*.rep/
+*.lock
+*.lock~
