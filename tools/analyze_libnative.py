@@ -187,16 +187,20 @@ def main():
             if not raw:
                 continue
             kind = ti_kinds[r[1]]
-            bases = []
+            bases, base_offs = [], []  # base_offs: (typeinfo addr, byte offset) of non-virtual bases
             if kind == 'si':
                 bp = rel.get(slot + 16)
-                if bp and bp[0] == 'addr': bases.append(bp[1])
+                if bp and bp[0] == 'addr': bases.append(bp[1]); base_offs.append((bp[1], 0))
             elif kind == 'vmi':
                 cnt = struct.unpack_from('<I', e.b, e.v2o(slot + 20))[0]
                 for i in range(min(cnt, 64)):
                     bp = rel.get(slot + 24 + 16 * i)
-                    if bp and bp[0] == 'addr': bases.append(bp[1])
-            typeinfo[slot] = dict(raw=raw, kind=kind, bases=bases)
+                    if bp and bp[0] == 'addr':
+                        bases.append(bp[1])
+                        of = struct.unpack_from('<q', e.b, e.v2o(slot + 32 + 16 * i))[0]
+                        if not of & 1:  # __virtual_mask: virtual base offsets live in the vtable
+                            base_offs.append((bp[1], of >> 8))
+            typeinfo[slot] = dict(raw=raw, kind=kind, bases=bases, base_offs=base_offs)
     for ti in typeinfo.values():
         ti['name'] = demangle_type(ti['raw'])
     print(f'{len(typeinfo)} typeinfo objects')
@@ -344,20 +348,89 @@ def main():
         names[f] = (guess(f, points), 'ctor_dtor'); cd += 1
     print(f'{cd} functions named as constructors/destructors from vtable stores')
 
+    parents = collections.defaultdict(set)
+    for t in typeinfo.values():
+        parents[t['name']].update(typeinfo[x]['name'] for x in t['bases'] if x in typeinfo)
+
+    def ancestors(c, seen=None):
+        seen = set() if seen is None else seen
+        for p in parents.get(c, ()):
+            if p not in seen:
+                seen.add(p); ancestors(p, seen)
+        return seen
+
+    # --- observer handlers --------------------------------------------------------
+    # Event listeners derive from CObserver<E>. Slot 4 is Notify (the base just forwards to slot 5);
+    # a class that overrides slot 4 or 5 in the vtable of its CObserver<E> subobject handles E there.
+    ti_by_name = {t['name']: a for a, t in typeinfo.items()}
+    vt_by = {(vt['cls'], -vt['offset_to_top']): vt for vt in vtables}
+
+    def subobjects(ti, off=0, seen=()):
+        yield off, ti
+        for b, o in typeinfo.get(ti, {}).get('base_offs', ()):
+            if b not in seen:
+                yield from subobjects(b, off + o, seen + (ti,))
+    obs_named = 0
+    for vt in vtables:
+        ti = ti_by_name.get(vt['cls'])
+        if ti is None or vt['cls'].startswith('CObserver<'):
+            continue
+        here = -vt['offset_to_top']
+        for off, b in subobjects(ti):
+            bname = typeinfo[b]['name'] if b in typeinfo else ''
+            m = re.match(r'CObserver<(\w+)>$', bname)
+            if off != here or not m:
+                continue
+            base_vt = vt_by.get((bname, 0))
+            if not base_vt:
+                continue
+            ev = re.sub(r'^[CS](?=[A-Z])', '', m.group(1))
+            ev = re.sub(r'Event$', '', ev) or ev
+            for slot_i, suffix in ((4, ''), (5, '_Handle')):
+                if slot_i >= len(vt['entries']) or slot_i >= len(base_vt['entries']):
+                    continue
+                f = vt['entries'][slot_i]
+                if not isinstance(f, int) or f == base_vt['entries'][slot_i]:
+                    continue
+                prev, src = names.get(f, ('', ''))
+                if src == 'pretty_function':
+                    continue
+                # shared with a subclass: the base class that defines it wins
+                if src == 'observer' and vt['cls'] not in ancestors(prev.split('::On')[0]):
+                    continue
+                obs_named += src != 'observer'
+                names[f] = (f'{vt["cls"]}::On{ev}{suffix}', 'observer')
+    print(f'{obs_named} event handlers named from CObserver<E> overrides')
+
     # --- vtable slot names (only where unnamed) -------------------------------
     owners = collections.defaultdict(list)
     for vt in vtables:
         for i, f in enumerate(vt['entries']):
             if isinstance(f, int):
-                owners[f].append((vt['cls'], i))
-    vnamed = 0
+                owners[f].append((vt['cls'], i, -vt['offset_to_top']))
+    # A function in several vtables is either inherited (one owner is a base of all the others:
+    # name it after that base) or identical code folded together by the linker across unrelated
+    # classes (keep the _sharedN tag, the owner is ambiguous).
+    vnamed = inherited = 0
     for f, own in owners.items():
         if f in names:
             continue
-        cls, i = min(own, key=lambda x: (x[1], x[0]))
-        tag = f'{cls}::vf{i}' if len({o[0] for o in own}) == 1 else f'{cls}::vf{i}_shared{len(own)}'
+        classes = {o[0] for o in own}
+        base = None
+        if len(classes) > 1:
+            roots = [c for c in classes if all(c == d or c in ancestors(d) for d in classes)]
+            base = roots[0] if len(roots) == 1 else None
+        def slot(cls, i, off):  # secondary vtables (base subobject at this+off) get an _offN suffix
+            return f'{cls}::vf{i}' + (f'_off{off}' if off else '')
+        if len(classes) == 1 or base:
+            cls, i, off = min((o for o in own if o[0] == (base or o[0])), key=lambda x: (x[2], x[1], x[0]))
+            tag = slot(cls, i, off)
+            inherited += base is not None
+        else:
+            cls, i, off = min(own, key=lambda x: (x[2], x[1], x[0]))
+            tag = slot(cls, i, off) + f'_shared{len(own)}'
         names[f] = (tag, 'vtable'); vnamed += 1
-    print(f'{vnamed} functions named from vtable slots')
+    print(f'{vnamed} functions named from vtable slots ({inherited} inherited, named after the base class)')
 
     # --- write ------------------------------------------------------------------
     def w(fn, header, rows):
