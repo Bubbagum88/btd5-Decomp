@@ -44,6 +44,11 @@ The 4.8 output is in [data-audit-android-4.8.md](data-audit-android-4.8.md).
 | 37 | **Mortar specialty level IV auto-aims** | confirmed (data) | `MortarEmplacement` IV: `TargetMode: First` |
 | 38 | **Boomerang and Engineer have Bomb Tower-sized footprints**; Tack and Ice are smaller than they look | confirmed (data) | `PlacementRadius` 10 for Boomerang, Engineer and Bomb (Bomb and Ice also have a 20×20 rect); 8 for Dart, Tack, Ice, Sniper, Ninja, Glue and Wizard |
 | 39 | **MIB makes Juggernaut's ceramic bonus also hit MOABs** | untested | |
+| 43 | **Angry Squirrel's "angry" pierce bonus does nothing** (Angry Squirrel and Pro) | confirmed (code + data) | The angry buff's Modifier has `"NumPersists": [1, 1]`, but `CTowerStatModifier::FromJSON` (0x3dbe94) reads pierce as `PoppingPower` and never reads `NumPersists`. Only the range, attack speed, camo and lead parts apply. Audit §6 |
+| 44 | **Larger Service Area doesn't enlarge where sentries spawn** | confirmed (data) | For the sentry spawner (slot 0) the upgrade edits a `Projectile` that `SpawnTurret.weapon` doesn't have. Its `RandomFire` placement range stays 130, and the super-sentry spawner (slot 5) isn't touched at all. Slots 1–3 get +65 as intended. Audit §7 |
+| 45 | **Super Range / Epic Range don't reach the temple's level-5 ice blast** | confirmed (data) | They edit a `Projectile` in slot 19 (`templeFreeze5.weapon`), which is a bare AreaOfEffect. Adds to #2 |
+| 46 | **Airburst Darts leaves an effect sprite the upgrade meant to blank** | confirmed (data) | Selects an `Effect` that `MonkeySub.weapon` doesn't have. Cosmetic |
+| 47 | **Leftover "DDT" bloon type** in six weapon filters (Bloonchipper MOAB variants, boss weapons), years before DDTs appeared in BTD6 | confirmed (data) | No `DDT.bloon` and no `DDT` string in the binary; the filter entry matches nothing |
 | 17 | **Chinook (Support Chinook) can stack towers or place them on the track** (pick a drop spot, place a tower there; or press Escape during the move) | untested | UI/state bug; needs device or Steam |
 
 ## Bloons and rounds
