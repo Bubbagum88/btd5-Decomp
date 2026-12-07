@@ -85,6 +85,25 @@ public class ImportSymbols extends GhidraScript {
             nt++;
         }
 
+        int nl = 0;
+        File layout = new File(folder, "class_layout.csv");   // tools/class_from_layout.py
+        if (layout.exists()) {
+            for (Map<String, String> r : readCsv(layout)) {
+                Address a = addr(r.get("addr"));
+                Function f = getFunctionAt(a);
+                if (f != null && f.getSymbol().getSource() != SourceType.DEFAULT) continue;   // already named
+                List<String> parts = splitPlain(r.get("class"));
+                String hex = r.get("addr").replaceFirst("^0x", "");
+                parts.add("fn_" + hex);
+                try {
+                    name(a, parts, "class from code layout: between " + r.get("left") + " and " + r.get("right"));
+                    nl++;
+                } catch (Exception e) {
+                    printerr("class layout name failed at " + r.get("addr") + ": " + e.getMessage());
+                }
+            }
+        }
+
         File manual = new File(folder, "manual.csv");
         if (manual.exists()) {
             for (Map<String, String> r : readCsv(manual)) {
@@ -104,8 +123,8 @@ public class ImportSymbols extends GhidraScript {
                 ng++;
             }
         }
-        println(String.format("Symbol import: %d functions named (%d skipped), %d vtables, %d typeinfo labels, %d manual names, %d gameplay notes",
-                nf, skipped, nv, nt, nm, ng));
+        println(String.format("Symbol import: %d functions named (%d skipped), %d placed in a class by layout, %d vtables, %d typeinfo labels, %d manual names, %d gameplay notes",
+                nf, skipped, nl, nv, nt, nm, ng));
     }
 
     private Address addr(String hex) {

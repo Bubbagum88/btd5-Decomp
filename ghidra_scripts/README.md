@@ -3,8 +3,13 @@
 Java GhidraScripts: Ghidra compiles and runs them itself (no PyGhidra / Python setup).
 
 - `ImportSymbols.java <symbols dir>` — imports `<game>/symbols/<build>/` CSVs (functions, vtables,
-  typeinfo, manual names, gameplay comments). Checks the binary's SHA-256 against that folder's
+  typeinfo, manual names, gameplay comments, and `class_layout.csv`: unnamed functions placed in a
+  class from code layout, named `<Class>::fn_<addr>` until a manual name replaces them). Checks the binary's SHA-256 against that folder's
   `binary.sha256` first and stops on a mismatch.
+- `tools/class_from_layout.py <symbols dir>` makes `class_layout.csv`: an unnamed function whose
+  nearest named neighbours are methods of the same class sits in that class's source file. The rule is
+  checked on the already-named functions first (98.9% on Monkey City, 98.7% on BTD5) and the file is
+  only written above 97%. Not usable for win-steam yet (its functions.csv has no unnamed entries).
 - `ApplyExceptionTables.java <symbols dir>` — **pre-script** (runs before analysis). Applies the C++
   exception tables from `eh_callsites.csv` (made by `tools/eh_tables.py`): function bodies cover their
   catch handlers, handlers are disassembled and marked, and Ghidra's own "GCC Exception Handlers"
