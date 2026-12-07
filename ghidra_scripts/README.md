@@ -7,7 +7,7 @@ Java GhidraScripts: Ghidra compiles and runs them itself (no PyGhidra / Python s
 - `DumpDecompiled.java <out dir> <tokens>` — decompiles a selection, one `.c` file per class:
   class names, `0x…` image offsets, and `callsN` to also include everything the selection
   calls N levels deep (std/boost skipped), `all` for every non-third-party function, and
-  `threadsN` (default: cores − 1). Callees land in `<Class>__calls.c`; unnamed global functions
+  `threadsN` (default: cores − 1) and `timeoutN` (seconds per function, default 120). Callees land in `<Class>__calls.c`; unnamed global functions
   under `all` land in `global_0xNNN00000.c` by 1 MB address range. Output is
   derived game code: write it to `decompiled/` (gitignored), never commit it.
 
@@ -34,3 +34,17 @@ replace `-import ...` with `-process libnative.so -noanalysis`.
    -postScript ImportBTD5Symbols.java "$R\decomp\symbols\android-4.8" `
    -postScript DumpDecompiled.java "$R\decomp\decompiled-all" all
 ```
+
+## Re-dump functions that timed out
+
+The full dump ends with `DumpDecompiled: failed 0x… Name` lines and a ready-made
+`retry with tokens …` line. Pass those tokens to a second run, with a longer timeout,
+into its own folder so the full dump is left alone:
+
+```powershell
+& "$G\support\analyzeHeadless.bat" "$R\secrets\ghidra" btd5 `
+   -process libnative.so -noanalysis -scriptPath "$R\decomp\ghidra_scripts" `
+   -postScript DumpDecompiled.java "$R\decomp\decompiled-retry" 0x45fcd8,timeout1800
+```
+
+On Android 4.8, `0x45fcd8` is `CGameProfile::Load` (22 KB of code, timed out at 120 s).
