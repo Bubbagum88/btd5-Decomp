@@ -8,6 +8,9 @@
 //   callsN      also dump functions called by the selection, N levels deep (e.g. calls2);
 //               std/boost/libc++ code and external thunks are skipped
 //   re:<regex>  match full function names (not usable through cmd.exe on Windows)
+//   all         every function except third-party (std/boost/libc++abi/json_spirit) and thunks;
+//               unnamed global functions go to global_0xNNN00000.c by 1 MB address range
+//   threadsN    decompile on N threads (default: CPU cores - 1)
 // Tokens may be comma- or space-separated. cmd.exe (analyzeHeadless.bat) splits on commas,
 // spaces, '=' and ';', and treats | ^ & < > as operators even inside quotes, hence plain words.
 // @category BTD5
@@ -49,8 +52,12 @@ public class DumpDecompiled extends GhidraScript {
         List<Pattern> regexes = new ArrayList<>();
         Set<Long> offsets = new HashSet<>();
         int depth = 0;
+        boolean all = false;
+        int threads = Math.max(1, Runtime.getRuntime().availableProcessors() - 1);
         for (String t : tokens) {
-            if (t.matches("calls\\d+")) depth = Integer.parseInt(t.substring(5));
+            if (t.equals("all")) all = true;
+            else if (t.matches("threads\\d+")) threads = Math.max(1, Integer.parseInt(t.substring(7)));
+            else if (t.matches("calls\\d+")) depth = Integer.parseInt(t.substring(5));
             else if (t.startsWith("re:")) regexes.add(Pattern.compile(t.substring(3)));
             else if (t.matches("0x[0-9a-fA-F]+")) offsets.add(Long.parseLong(t.substring(2), 16));
             else classes.add(t);
@@ -62,6 +69,11 @@ public class DumpDecompiled extends GhidraScript {
             String cls = classOf(f, classes);
             if (cls == null) for (Pattern p : regexes) if (p.matcher(f.getName(true)).find()) { cls = ns(f); break; }
             if (cls == null && offsets.contains(f.getEntryPoint().getOffset() - base)) cls = "selected";
+            if (cls == null && all && !f.isExternal() && !f.isThunk() && !SKIP_NS.matcher(ns(f)).find()) {
+                cls = ns(f);
+                if (cls.equals("global"))
+                    cls = String.format("global_0x%08x", (f.getEntryPoint().getOffset() - base) & ~0xFFFFFL);
+            }
             if (cls != null) group.put(f, cls);
         }
 
@@ -86,12 +98,54 @@ public class DumpDecompiled extends GhidraScript {
         for (Map.Entry<Function, String> e : group.entrySet())
             byGroup.computeIfAbsent(e.getValue(), k -> new ArrayList<>()).add(e.getKey());
 
-        DecompInterface ifc = new DecompInterface();
-        ifc.setOptions(new DecompileOptions());
-        ifc.openProgram(currentProgram);
+        // Decompile in parallel: one DecompInterface per worker thread (the decompiler process
+        // is not shared), results collected per function, then written in address order.
+        List<Function> work = new ArrayList<>(group.keySet());
+        java.util.concurrent.ConcurrentHashMap<Function, String> out = new java.util.concurrent.ConcurrentHashMap<>();
+        java.util.concurrent.atomic.AtomicInteger failed = new java.util.concurrent.atomic.AtomicInteger();
+        java.util.concurrent.atomic.AtomicInteger next = new java.util.concurrent.atomic.AtomicInteger();
+        java.util.concurrent.atomic.AtomicInteger done = new java.util.concurrent.atomic.AtomicInteger();
+        monitor.initialize(work.size());
+        final int nThreads = Math.min(threads, Math.max(1, work.size()));
+        List<Thread> pool = new ArrayList<>();
+        final List<Throwable> errors = java.util.Collections.synchronizedList(new ArrayList<>());
+        for (int t = 0; t < nThreads; t++) {
+            Thread th = new Thread(() -> {
+                DecompInterface ifc = new DecompInterface();
+                try {
+                    ifc.setOptions(new DecompileOptions());
+                    ifc.openProgram(currentProgram);
+                    int i;
+                    while ((i = next.getAndIncrement()) < work.size() && !monitor.isCancelled()) {
+                        Function f = work.get(i);
+                        StringBuilder sb = new StringBuilder();
+                        sb.append(String.format("/* %s  @ %s  (image offset 0x%x) */%n", f.getName(true), f.getEntryPoint(),
+                                f.getEntryPoint().getOffset() - base));
+                        DecompileResults res = ifc.decompileFunction(f, 120, monitor);
+                        if (res != null && res.decompileCompleted()) sb.append(res.getDecompiledFunction().getC());
+                        else {
+                            sb.append("/* decompile failed: " + (res == null ? "no result" : res.getErrorMessage()) + " */\n");
+                            failed.incrementAndGet();
+                        }
+                        out.put(f, sb.append("\n").toString());
+                        int d = done.incrementAndGet();
+                        monitor.setProgress(d);
+                        if (d % 1000 == 0) println("DumpDecompiled: " + d + " / " + work.size());
+                    }
+                } catch (Throwable e) {
+                    errors.add(e);
+                } finally {
+                    ifc.dispose();
+                }
+            }, "btd5-decompile-" + t);
+            th.start();
+            pool.add(th);
+        }
+        for (Thread th : pool) th.join();
+        if (!errors.isEmpty()) throw new Exception("decompile worker failed", errors.get(0));
+        monitor.checkCancelled();
 
-        int total = 0, failed = 0;
-        monitor.initialize(group.size());
+        int total = 0;
         for (Map.Entry<String, List<Function>> e : byGroup.entrySet()) {
             String fname = e.getKey().replaceAll("[^A-Za-z0-9_.-]", "_");
             if (fname.length() > 120) fname = fname.substring(0, 120);
@@ -99,20 +153,12 @@ public class DumpDecompiled extends GhidraScript {
                 List<Function> fs = e.getValue();
                 fs.sort(Comparator.comparingLong(f -> f.getEntryPoint().getOffset()));
                 for (Function f : fs) {
-                    monitor.checkCancelled();
-                    monitor.incrementProgress(1);
-                    w.write(String.format("/* %s  @ %s  (image offset 0x%x) */%n", f.getName(true), f.getEntryPoint(),
-                            f.getEntryPoint().getOffset() - base));
-                    DecompileResults res = ifc.decompileFunction(f, 120, monitor);
-                    if (res != null && res.decompileCompleted()) w.write(res.getDecompiledFunction().getC());
-                    else { w.write("/* decompile failed: " + (res == null ? "no result" : res.getErrorMessage()) + " */\n"); failed++; }
-                    w.write("\n");
-                    total++;
+                    String c = out.get(f);
+                    if (c != null) { w.write(c); total++; }
                 }
             }
         }
-        ifc.dispose();
-        println(String.format("DumpDecompiled: %d functions (%d failed) in %d files -> %s", total, failed, byGroup.size(), outDir));
+        println(String.format("DumpDecompiled: %d functions (%d failed) in %d files on %d threads -> %s", total, failed.get(), byGroup.size(), nThreads, outDir));
     }
 
     private static String ns(Function f) {
