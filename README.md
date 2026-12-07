@@ -67,8 +67,8 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 | Decompiled with Ghidra (full dump, local only) | 20,272 (all; 5 needed `timeout1800 payload1024`) |
 | RTTI classes / vtables | 1,357 / 1,675 |
 | Named automatically | 494 from `__PRETTY_FUNCTION__` strings, 1,425 ctors/dtors (rule checked 14/14), 165 event handlers (`CObserver<E>` overrides), 6,023 vtable slots (885 attributed to the base class that defines them) |
-| Named by hand (`manual.csv`) | 79, of which **60 documented** |
-| Score / named code | 15.02% / 18.01% |
+| Named by hand (`manual.csv`) | 86, of which **64 documented** |
+| Score / named code | 15.06% / 18.07% |
 
 ### Mechanics written up (`docs/mechanics/`)
 - **Bloons** — update, speed, freeplay speed ramp `max(1, (round−85)/115·6.6)`, path movement
@@ -87,6 +87,9 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
   on round start / tower placed; MultiFire, AreaOfEffect, ChainTasks; what `Game.save` holds.
 
 ### Other docs
+- **Maps** (`docs/maps.md`): mask/path/map file formats, mask cell bits (blocked/path/water), path graph
+  flags and spawn patterns, the Over-Throne throne boost (5× attack speed, +15% range via the Crucible
+  plinth system), and a table of all 112 maps. Decoder: `tools/maps.py` (renders with `--png`)
 - **Known game bugs** (documented, not fixed; the sim must reproduce them): `docs/known-bugs.md`,
   47 entries checked against 4.8. Re-run the data checks (8 classes: Type mismatches, duplicate keys, unparseable files, explosives without ForcePersists, keys the binary never reads, ignored modifier keys, upgrade edits that can never apply, undefined names) with `tools/audit_data.py`
   (output: `docs/data-audit-android-4.8.md`)

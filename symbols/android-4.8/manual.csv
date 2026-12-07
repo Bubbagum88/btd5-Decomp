@@ -78,3 +78,10 @@ addr,name,level
 0x387eb0,CWeaponFactory::CWeaponFactory,documented
 0x3ef814,CWeaponFactory::CreateTask,documented
 0x3f7328,CWeaponFactory::CreateMovement,documented
+0x43cf48,CTowerManager::ApplyPlinthBoost,documented
+0x456480,CMap::CanPlaceTower,documented
+0x456be4,CMap::LoadMask,named
+0x55571c,CMapMask::AnyCellInCircle,documented
+0x55c20c,CPatternedPathModifier::OnBloonSpawn,documented
+0x4b1b84,CGameRules::GetTowerPrice,named
+0x4b1c30,CGameRules::GetUpgradePrice,named

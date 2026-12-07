@@ -1,0 +1,192 @@
+# Maps — formats, cell codes, path graphs, Over-Throne
+
+Build: Android 4.8. Decoder: `python3 -I tools/maps.py <Assets/JSON> <out> [--png]` writes
+`maps.json` (every map) and optional renders. It works on derived game data, so keep the output local
+(`data/` is gitignored).
+
+## Files per map (`Assets/JSON/LevelDefinitions/<map>/`)
+
+| file | format | read by |
+|---|---|---|
+| `<map>.mask` | `uint32 width, uint32 height` (480 × 320), then RLE pairs `(count, value)` filling `w*h/2` bytes. Each byte holds **two 4-bit cells: even x = low nibble**, odd x = high nibble | `CMapMaskHelper::Load` 0x556418 → `CMapMask` at `CMap+0x40` (+0 buffer, +8 size, +0xc width, +0x10 height, +0x14/+0x18 offset, +0x20 dynamic modifiers) |
+| `<map>.path` | JSON graph `{Nodes: [{Points, Flags, SpeedMult?}], Links: [{Start, End, Flags}]}` | `CPathManager`, `CPath` (sampler 0x557cb8) |
+| `<map>.map` | JSON `{Modifiers, Music, entryMarkers, reverseEntryMarkers}` | `CMap::LoadModifiers` 0x4575b8 |
+| `<map>.props` + sprites | scenery only (sprite actors) | `CPropManager` |
+| `GameModeDefinitions/Maps/<map>.mode` | per-map rules (reward; special mechanics) | `CGameRuleFactory::Create` |
+| `tracklist.json`, `coop_tracklist.json` | `[difficulty 0–4, name, loc key, ?, ?, ?, ?]` in menu order | track select screens |
+
+Mask and path coordinates share one space (480 × 320 logical units). There's no offset between them;
+path points may lie just off screen at entrances.
+
+### Mask cells (bit flags)
+
+| bit | meaning | evidence |
+|---|---|---|
+| 1 | blocked: no towers | obstacles, track |
+| 2 | path: road items (spikes, pineapples) need it | `CMap` placement 0x456480 tests bit 2 for `CanBePlacedOnPath` towers |
+| 4 | water: land towers fail on any water cell; water towers need every cell to be water | same function, flag 4 with "any" (0x55571c) vs "all" (0x555294) tests |
+| 8 | set on every non-plain cell | |
+
+Codes that occur: `0` land, `9` obstacle, `a` open path (under tunnels), `b` track, `c` water,
+`d` water obstacle, `e`/`f` water path/track. The tests check every cell under the tower's circle.
+The circle test also consults dynamic mask modifiers (`CCircleMapMaskModifier`, `CAreaMapMaskModifier`).
+
+### Path graph
+
+* Node `Flags`: 1 entrance, 2 exit, 4 underground (the bloon's draw layer goes underground and it's
+  hidden), 8 another special segment type (not identified yet), 16 node has `SpeedMult` (bloon speed ×
+  `SpeedMult` on that segment). The flags are copied into the bloon's path state in `CPath` (bit 4 → 8,
+  bit 4|8 → 0x10, bit 16 → 0x20 + speed).
+* Link `Flags`: 1 normal join, 4 jump (crypt-to-crypt on Crypt Keeper, the Dark Dungeon gap).
+* `Modifiers` choose spawn nodes. `pattern` (56 maps) is a list per round, cycled with
+  `round % len`; within a round, successive bloons rotate through that entry's nodes
+  (`CPatternedPathModifier`, 0x55c20c). `random` (1 map) picks at random.
+
+### Units check
+
+A red bloon (BaseSpeed 70 × 9/14 = 45 units/s, see towers-and-timing §0) needs 3,484.6 / 45 = 77.4 s
+for Express Shipping's route. A video measured 1:18.37 on Easy. Both the path decoding and the speed
+scale hold.
+
+## Over-Throne (`throne_room`): the throne boost
+
+`GameModeDefinitions/Maps/throne_room.mode` is the only map rule file with mechanics:
+
+```json
+"WaterToCrucible": true, "CrucibleLimit": 1, "CrucibleRangeCheck": 20,
+"LockedTowers": ["PortableLake", "PortableLakePro", "Pontoon", "PontoonPro"]
+```
+
+* The two thrones are mask code `c` (water). `WaterToCrucible` (rules +0x3a) turns water cells into
+  Crucible-style plinths. A **land** tower may be placed there if its whole footprint is on the plinth and
+  fewer than `CrucibleLimit` (rules +0x3c) boosted towers stand within `CrucibleRangeCheck` (rules +0x40).
+* The tower gets `+0x2ee = 1` (on a plinth) and fires the boost weapon: `GenericCrucibleBoost`
+  (weapon type 0xc5) on normal maps, `CrucibleBoost` in The Crucible event (game type 7). The selection is
+  in `CTowerManager::ApplyPlinthBoost` (0x43cf48).
+* `GenericCrucibleBoost` modifier: **Cooldown × 0.2, FireDelay × 0.2 (5× attack speed), TargetRange
+  × 1.15**, priority 7 (replaces its level), duration 30,000 s. `CrucibleBoost` adds camo detection.
+* When a boosted tower leaves its plinth, `CApplyTowerModifierTask` clears the flag on it and its sub-towers.
+  Portable Lake and Pontoon are locked so players can't make new "water" plinths.
+
+Interaction worth noting for the bot: the boost multiplies cooldown by 0.2 before the tick rounding in
+towers-and-timing §3. A tower already at a 2–3 tick period gains far less than 5×.
+
+## All maps
+
+Route length = shortest entrance-to-exit route in units (bloon time = length / speed).
+Land / water = % of the 480 × 320 mask that is buildable land / water.
+
+| map | difficulty | entrances/exits | shortest route | land % | water % | path modifier | special rules |
+|---|---|---|---|---|---|---|---|
+| `3_times_around` | Beginner | 1/1 | 1693.5 | 79.8 | 8.5 |  |  |
+| `against_the_clock` | Expert | 12/12 | 697.3 | 87.4 | 0.0 | pattern |  |
+| `alpine_lake` | Beginner | 2/2 | 848.8 | 64.1 | 8.5 | pattern |  |
+| `ancient_tomb` | Intermediate | 2/2 | 1059.8 | 72.4 | 0.0 | pattern |  |
+| `archipelago` | Intermediate | 1/1 | 1042.9 | 22.2 | 77.8 |  |  |
+| `autumn_leaves` | Intermediate | 1/1 | 1582.0 | 56.5 | 0.0 |  |  |
+| `battle_knot` | Advanced | ?/? | — | 75.9 | 0.0 | pattern |  |
+| `benguela` | Expert | 3/3 | 430.9 | 11.9 | 88.1 | pattern |  |
+| `bigfoot` | Advanced | 2/2 | 659.0 | 64.9 | 2.5 | pattern |  |
+| `bloom` | Beginner | 1/1 | 1589.5 | 79.1 | 9.0 |  |  |
+| `bloon_of_clubs` | Intermediate | 1/1 | 1188.2 | 90.7 | 0.0 |  |  |
+| `bloonvasion` | — | 6/6 | 370.0 | 29.0 | 0.0 | random |  |
+| `bobsleigh_run` | Beginner | 1/1 | 1947.6 | 54.7 | 0.0 |  |  |
+| `brick_wall` | Beginner | ?/? | — | 76.8 | 2.7 |  |  |
+| `campfire` | Extreme | 3/3 | 400.8 | 60.7 | 0.0 | pattern |  |
+| `candyland` | Advanced | 4/4 | 686.5 | 55.3 | 3.6 | pattern |  |
+| `canyon` | Expert | 2/2 | 372.7 | 61.4 | 0.0 | pattern |  |
+| `carpark` | Beginner | 1/1 | 1465.2 | 37.2 | 0.0 |  |  |
+| `castle` | Expert | 2/2 | 695.4 | 68.2 | 15.8 | pattern |  |
+| `challenger_deep` | Advanced | 1/1 | 1195.1 | 13.6 | 86.4 |  |  |
+| `checkers` | Beginner | 1/1 | 1882.2 | 68.7 | 15.2 |  |  |
+| `country_road` | Intermediate | 4/4 | 951.9 | 74.1 | 1.2 | pattern |  |
+| `crop_circles` | Intermediate | 2/2 | 1024.6 | 88.4 | 0.0 | pattern |  |
+| `crypt_keeper` | Advanced | 10/10 | 392.3 | 76.6 | 2.4 | pattern |  |
+| `daffodils` | Beginner | 1/1 | 1406.1 | 79.1 | 2.0 |  |  |
+| `dancefloor` | Beginner | 1/1 | 2005.1 | 72.6 | 0.0 |  |  |
+| `dark_dungeon` | Intermediate | 1/1 | 1310.1 | 67.7 | 3.4 |  |  |
+| `day_of_the_undead` | Advanced | 1/1 | 961.7 | 84.9 | 0.0 |  |  |
+| `dock_side` | Intermediate | 1/1 | 1269.3 | 40.2 | 47.7 |  |  |
+| `dollar` | Advanced | 2/2 | 505.5 | 90.3 | 2.8 | pattern |  |
+| `double_double_crossover` | Expert | 4/4 | 608.4 | 72.4 | 3.6 | pattern |  |
+| `down_the_drain` | Expert | 4/4 | 502.1 | 75.3 | 4.4 | pattern |  |
+| `drag_strip` | Expert | 2/2 | 676.9 | 47.9 | 0.0 | pattern |  |
+| `dune_sea` | Intermediate | 2/2 | 986.6 | 62.0 | 21.8 | pattern |  |
+| `egg_hunt` | Advanced | 2/2 | 878.1 | 52.4 | 5.0 | pattern |  |
+| `express_shipping` | Beginner | 1/1 | 3484.6 | 80.4 | 0.0 |  |  |
+| `fast_track` | Intermediate | 1/1 | 1869.4 | 75.0 | 0.0 |  |  |
+| `fireworks` | Beginner | 1/1 | 2027.3 | 75.2 | 0.0 |  |  |
+| `flooded_lane` | Intermediate | 1/1 | 1686.0 | 13.8 | 77.4 |  |  |
+| `forestpath` | Expert | 2/2 | 480.9 | 57.3 | 10.6 | pattern |  |
+| `forgotten_garden` | Intermediate | 1/1 | 2437.1 | 41.1 | 3.5 |  |  |
+| `frozen_lake` | Beginner | 1/1 | 1844.3 | 80.4 | 1.3 |  |  |
+| `go_with_the_flow` | Advanced | 2/2 | 765.7 | 67.9 | 0.0 | pattern |  |
+| `grotto` | Beginner | 1/1 | 1549.2 | 75.9 | 2.1 |  |  |
+| `haunted_swamp` | co-op | 1/1 | 1394.1 | 66.9 | 2.2 |  |  |
+| `head_in_the_clouds` | Intermediate | 1/1 | 1387.6 | 63.7 | 0.0 |  |  |
+| `hearthside` | Intermediate | 1/1 | 1363.5 | 57.0 | 3.2 |  |  |
+| `hedge_maze` | Beginner | 3/3 | 2282.2 | 69.8 | 0.9 | pattern |  |
+| `ice_flow` | Intermediate | 1/1 | 1125.0 | 21.6 | 77.9 |  |  |
+| `igloos` | Advanced | 2/2 | 833.0 | 61.2 | 6.2 | pattern |  |
+| `jungle` | Intermediate | 2/2 | 972.5 | 71.2 | 0.0 | pattern |  |
+| `lava_fields` | Intermediate | 2/2 | 1400.7 | 74.3 | 0.0 | pattern |  |
+| `level_crossings` | Advanced | 3/3 | 607.9 | 59.0 | 6.1 | pattern |  |
+| `lightning_scar` | Advanced | 2/2 | 902.2 | 88.6 | 0.0 | pattern |  |
+| `lobby` | Beginner | 1/1 | 1907.5 | 80.8 | 3.9 |  |  |
+| `lonely_heart` | Intermediate | 1/1 | 1958.2 | 56.7 | 20.9 |  |  |
+| `long_range` | Advanced | 1/1 | 860.4 | 34.1 | 0.0 |  |  |
+| `main_street` | Extreme | 2/2 | 414.0 | 78.2 | 7.3 | pattern |  |
+| `maze` | Beginner | 1/1 | 1709.7 | 67.1 | 6.0 |  |  |
+| `monkey_lane` | Beginner | 1/1 | 1686.0 | 75.0 | 0.0 |  |  |
+| `monkey_town` | — | 2/2 | 804.3 | 64.9 | 0.0 | pattern |  |
+| `mosaic` | Beginner | 1/1 | 1808.3 | 81.5 | 4.3 |  |  |
+| `mount_magma` | Advanced | 4/4 | 798.9 | 78.1 | 0.0 | pattern |  |
+| `nazca_lines` | Beginner | 2/2 | 1529.3 | 66.9 | 0.0 | pattern |  |
+| `no_escape` | — | 1/0 | — | 67.9 | 4.9 |  |  |
+| `oasis` | Beginner | 1/1 | 1862.9 | 68.7 | 5.8 |  |  |
+| `one_direction` | Advanced | 1/1 | 1395.0 | 79.3 | 0.0 |  |  |
+| `patch` | Beginner | 1/1 | 1906.5 | 73.3 | 1.6 |  |  |
+| `present_delivery` | Beginner | 1/1 | 1522.2 | 69.7 | 0.0 |  |  |
+| `promontory` | Advanced | 1/1 | 1089.0 | 28.7 | 41.6 |  |  |
+| `pyramids` | Intermediate | 2/2 | 834.4 | 78.7 | 7.4 | pattern |  |
+| `rabbit_holes` | Beginner | 1/1 | 1546.0 | 74.5 | 0.0 |  |  |
+| `radioactive` | Extreme | 3/3 | 409.6 | 89.0 | 0.0 | pattern |  |
+| `rink_revenge` | Advanced | 2/2 | 813.7 | 77.9 | 3.0 | pattern |  |
+| `river_logging` | Beginner | 1/1 | 1418.5 | 42.6 | 53.3 |  |  |
+| `river_rapids` | Intermediate | 2/2 | 831.2 | 26.9 | 56.3 | pattern |  |
+| `roswell` | Beginner | 1/1 | 1658.1 | 85.8 | 0.0 |  |  |
+| `runway` | Expert | 2/2 | 684.5 | 85.3 | 0.0 | pattern |  |
+| `sandstorm` | Intermediate | 2/2 | 840.9 | 73.2 | 4.8 | pattern |  |
+| `scorched_earth` | Advanced | 3/3 | 972.7 | 76.9 | 0.0 | pattern |  |
+| `siege` | Advanced | 4/4 | 482.1 | 52.8 | 6.1 | pattern |  |
+| `six_feet` | Intermediate | 1/1 | 1023.7 | 19.7 | 0.0 | pattern |  |
+| `skull_peak` | Beginner | 1/1 | 1579.1 | 55.1 | 9.2 |  |  |
+| `slalom` | Intermediate | 1/1 | 1455.4 | 75.9 | 4.9 |  |  |
+| `snowman` | Beginner | 1/1 | 2090.7 | 70.4 | 0.0 |  |  |
+| `snowy_backyard` | Beginner | 1/1 | 1434.6 | 73.5 | 4.2 |  |  |
+| `south_coast` | co-op | 2/2 | 895.1 | 39.8 | 43.5 | pattern |  |
+| `space_truckin` | Beginner | 1/1 | 2238.0 | 16.3 | 6.4 |  |  |
+| `spidermap` | co-op | 4/4 | 415.1 | 55.9 | 0.0 | pattern |  |
+| `sprint_track` | Beginner | 1/1 | 2803.1 | 49.3 | 4.5 |  |  |
+| `stream` | Intermediate | 2/2 | 1043.1 | 70.3 | 27.8 | pattern |  |
+| `tar_pit` | Extreme | 5/5 | 347.0 | 56.1 | 5.9 | pattern |  |
+| `the_crucible` | — | 1/1 | 1228.2 | 67.6 | 3.1 |  |  |
+| `the_eye` | Advanced | 4/4 | 526.9 | 74.9 | 0.0 | pattern |  |
+| `the_great_divide` | Advanced | 2/2 | 821.0 | 56.3 | 0.0 | pattern |  |
+| `throne_room` | Intermediate | 2/2 | 936.0 | 60.4 | 1.0 | pattern | WaterToCrucible, CrucibleLimit, CrucibleRangeCheck, LockedTowers |
+| `tidal_pools` | Advanced | 1/1 | 1077.3 | 43.2 | 14.5 |  |  |
+| `toxic_waste` | Extreme | 4/4 | 483.8 | 45.1 | 5.2 | pattern |  |
+| `toyland` | Beginner | 1/1 | 1630.2 | 58.9 | 0.0 |  |  |
+| `treetops` | Expert | 2/2 | 611.3 | 37.5 | 0.0 | pattern |  |
+| `tributaries` | Expert | 5/5 | 439.8 | 70.8 | 0.0 | pattern |  |
+| `trick_or_treat` | Intermediate | 1/1 | 1362.9 | 56.6 | 8.8 |  |  |
+| `tunnels` | Expert | 1/1 | 1426.5 | 77.6 | 0.0 |  |  |
+| `u_turn` | Advanced | 2/2 | 971.5 | 71.2 | 0.0 | pattern |  |
+| `unfairshare` | co-op | 2/2 | 776.4 | 79.1 | 0.0 | pattern |  |
+| `villageshore` | Intermediate | 1/1 | 1388.5 | 64.6 | 11.3 |  |  |
+| `walk_in_the_park` | Intermediate | 2/2 | 801.1 | 69.8 | 4.3 | pattern |  |
+| `water_hazard` | Advanced | 2/2 | 1116.4 | 39.1 | 45.6 | pattern |  |
+| `wattle_trees` | Intermediate | 1/1 | 1663.8 | 62.7 | 7.2 |  |  |
+| `web` | Expert | 1/1 | 1315.2 | 25.0 | 72.3 |  |  |
+| `workshop` | Intermediate | 2/2 | 860.2 | 83.1 | 0.0 | pattern |  |
+| `z_factor` | Beginner | 2/2 | 1937.8 | 78.0 | 0.0 | pattern |  |
