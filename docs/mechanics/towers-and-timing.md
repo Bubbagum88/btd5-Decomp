@@ -194,3 +194,20 @@ So freeplay waves are random but **reproducible from the seed**. A simulator wit
 
 `CBloon::GetRBE` (0x448c40, previously named GetRank) returns SBloonInfo +0x3C. It is used both
 for Bloon Trap capacity and for freeplay wave weight, which confirms that SBloonInfo +0x3C is RBE.
+
+## 8. How upgrades are applied
+
+Upgrade files list per-path `TowerUpgrade` and `WeaponUpgrade(s)` blocks.
+
+* `TowerUpgrade.Weapons` swaps whole weapon files into slots. When that happens, the tower-upgrade
+  code (0x3e08c0) **re-applies every upgrade already bought on both paths** to the new weapon in
+  that slot, in path order. So buy order doesn't lose earlier upgrades.
+* A `WeaponUpgrade` sets weapon-level values (`Adjust` / `Replace`), then runs a `TaskUpgrade` list:
+  * `SelectByType` (every task of that type, at any depth) or `SelectByLocation` (a path of task
+    indices) chooses which tasks to edit.
+  * `Adjust` / `Replace` then edit the chosen tasks.
+  * A step with `RequiresMinUpgradeCounters [a, b]` only runs when the tower has at least `a` / `b`
+    upgrades on the two paths. Designers use this for crosspath combinations.
+* A selection that matches nothing makes the following edits no-ops (audit §7, known bugs #44–#46).
+* Values inside a `Modifier` block must be keys `CTowerStatModifier::FromJSON` knows (§4).
+  Anything else is ignored (audit §6, known bug #43).

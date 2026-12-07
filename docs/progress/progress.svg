@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 14.33% total, 17.16% named code, 56 functions documented, 2033/18675 named</text>
-<rect x="0" y="30" width="143.3" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 14.41% total, 17.26% named code, 57 functions documented, 2034/18675 named</text>
+<rect x="0" y="30" width="144.1" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="349.9" height="326.4" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
 <rect x="2.0" y="48.0" width="345.9" height="310.4" fill="#8b2b2b" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 1341532 bytes, 5723 functions, 0 named, score 0.0%</title></rect>
@@ -166,10 +166,10 @@
 <rect x="604.1" y="664.4" width="14.1" height="7.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlNode: 1360 bytes, 26 functions, 5 named, score 22.1%</title></rect>
 <rect x="618.2" y="656.5" width="5.5" height="15.5" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlUnknown: 1084 bytes, 8 functions, 0 named, score 23.0%</title></rect>
 <rect x="625.7" y="34.0" width="374.3" height="191.7" fill="#11151a" stroke="#1b1f24"/>
-<text x="629.7" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 18.0%</text>
+<text x="629.7" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 18.6%</text>
 <rect x="627.7" y="48.0" width="77.6" height="66.4" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CWeaponFactory: 66824 bytes, 50 functions, 6 named, score 10.5%</title></rect>
 <text x="630.7" y="59.0" fill="#f0f6fc" font-size="9">CWeaponFact…</text>
-<rect x="627.7" y="114.4" width="77.6" height="59.3" fill="#a35520" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 59692 bytes, 57 functions, 5 named, score 16.8%</title></rect>
+<rect x="627.7" y="114.4" width="77.6" height="59.3" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 59692 bytes, 57 functions, 6 named, score 25.5%</title></rect>
 <text x="630.7" y="125.4" fill="#f0f6fc" font-size="9">CTowerFacto…</text>
 <rect x="627.7" y="173.8" width="77.6" height="49.9" fill="#9c4923" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeScreen_Phone: 50184 bytes, 76 functions, 6 named, score 12.1%</title></rect>
 <text x="630.7" y="184.8" fill="#f0f6fc" font-size="9">CTowerUpgra…</text>

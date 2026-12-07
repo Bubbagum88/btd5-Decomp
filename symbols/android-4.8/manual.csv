@@ -74,3 +74,4 @@ addr,name,level
 0x565110,CAreaOfEffectTask::Fire,documented
 0x56784c,CChainWeaponTask::Fire,documented
 0x567a50,CChainWeaponTask::Update,documented
+0x3e08c0,CTowerFactory::ApplyUpgrade,documented

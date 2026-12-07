@@ -9,6 +9,11 @@ Checks, each a whole class of bug rather than a one-off:
   5. unread-key      key in tower/weapon/upgrade/bloon/mode data that the binary never reads:
                      not a .rodata string and not assembled from inline string chunks in any
                      decompiled function (needs the Ghidra dump; skipped if not given)
+  6. bad-modifier    key inside a "Modifier" block that CTowerStatModifier::FromJSON (0x3dbe94)
+                     does not parse, so the buff silently does nothing
+  7. dead-upgrade    upgrade TaskUpgrade selection (SelectByType / SelectByLocation) that matches
+                     no weapon that can ever be in that slot, so the edits after it are lost
+  8. unknown-name    TowerType / BloonType / StatusEffect / Bloon names that nothing defines
 
 Usage:
   python3 -I tools/audit_data.py <Assets/JSON dir> [libnative.so] [decompiled-all dir]
@@ -84,6 +89,131 @@ def covered(key, frags):
     return all(cov)
 
 
+# Keys CTowerStatModifier::FromJSON (0x3dbe94) reads, in parse order (see towers-and-timing.md §4)
+MODIFIER_KEYS = {'Cost', 'TargetRange', 'FireDelay', 'Cooldown', 'ProjectileLifetime', 'ProjectileCutOff',
+                 'StatusDuration', 'StatusSpeedScale', 'WeaponTargetingArc', 'CashPerPop', 'Damage',
+                 'MotionCurveLoops', 'FireCount', 'AbilityCooldown', 'PoppingPower', 'DoublePierceChance',
+                 'AircraftSpeed', 'ProjectileSpeed', 'TargetMode', 'CanTargetCamo', 'CanPopAllBloons',
+                 'PlacementRect', 'EnabledSubtasks', 'Display', 'BaseDisplay', 'ActiveWeapon'}
+
+
+def audit_modifiers(files):
+    out = ['', '## 6. Modifier keys the stat parser ignores', '']
+    hits = collections.defaultdict(set)
+
+    def fn(o, path, rel):
+        m = o.get('Modifier')
+        if isinstance(m, dict):
+            for k in m:
+                if k not in MODIFIER_KEYS:
+                    hits[k].add(rel)
+    for rel, d in files.items():
+        walk(d, lambda o, p, rel=rel: fn(o, p, rel))
+    out += [f'- `{k}` in ' + ', '.join(f'`{r}`' for r in sorted(v)) for k, v in sorted(hits.items())]
+    return out
+
+
+def task_types(o, acc):
+    if isinstance(o, dict):
+        if 'Type' in o:
+            acc.add(o['Type'])
+        for v in o.values():
+            task_types(v, acc)
+    elif isinstance(o, list):
+        for v in o:
+            task_types(v, acc)
+    return acc
+
+
+def task_at(w, path):
+    o = w
+    for i in path:
+        ts = o.get('Tasks', []) if isinstance(o, dict) else []
+        if i >= len(ts):
+            return None
+        o = ts[i]
+    return o
+
+
+def audit_upgrades(files):
+    out = ['', '## 7. Upgrade edits that can never apply', '',
+           'Selection matches no weapon that can be in that slot (default or swapped in by any upgrade).', '']
+    weapons = {os.path.basename(r): d for r, d in files.items() if r.endswith('.weapon')}
+    for rel, t in sorted(files.items()):
+        if not rel.startswith('TowerDefinitions') or not rel.endswith('.tower'):
+            continue
+        name = os.path.basename(rel)[:-6]
+        ups = files.get(os.path.join('UpgradeDefinitions', name + '.upgrades'))
+        if not ups:
+            continue
+        by_name = {u.get('Name'): u for u in ups.get('Upgrades', [])}
+        slots = collections.defaultdict(set)
+        for i, w in enumerate(t.get('DefaultWeapons', [])):
+            if w:
+                slots[i].add(w)
+        for u in by_name.values():
+            for sl, w in ((u.get('TowerUpgrade') or {}).get('Weapons') or {}).items():
+                if w:
+                    slots[int(sl)].add(w)
+        for pi, path in enumerate(t.get('Upgrades', [])):
+            for ti, un in enumerate(path):
+                u = by_name.get(un)
+                if not u or u.get('IsAircraftUpgrade'):
+                    continue
+                own = {int(k): w for k, w in ((u.get('TowerUpgrade') or {}).get('Weapons') or {}).items() if w}
+                x = u.get('WeaponUpgrade') or u.get('WeaponUpgrades')
+                for wu in (x if isinstance(x, list) else [x] if x else []):
+                    for sl in wu.get('SlotIndices', [wu['SlotIndex']] if 'SlotIndex' in wu else []):
+                        cands = [own[sl]] if sl in own else [c for c in slots.get(sl, ()) if c in weapons]
+                        cands = [c for c in cands if c in weapons]
+                        for op in wu.get('TaskUpgrade', []):
+                            if op.get('Operation') == 'SelectByType' and cands and \
+                                    not any(op.get('Type') in task_types(weapons[c], set()) for c in cands):
+                                out.append(f'- {name} path {pi + 1} tier {ti + 1} "{un}", slot {sl}: no `{op.get("Type")}` '
+                                           f'in {", ".join(sorted(cands))}')
+                            if op.get('Operation') == 'SelectByLocation' and cands and \
+                                    not any(task_at(weapons[c], op.get('Location', [])) is not None for c in cands):
+                                out.append(f'- {name} path {pi + 1} tier {ti + 1} "{un}", slot {sl}: '
+                                           f'no task at {op.get("Location")}')
+    return out
+
+
+def audit_names(files, so):
+    out = ['', '## 8. Names nothing defines', '']
+    towers = {d.get('TypeName') or os.path.basename(r)[:-6] for r, d in files.items()
+              if r.startswith('TowerDefinitions') and isinstance(d, dict)}
+    bloons = {d['Type'] for r, d in files.items() if r.startswith('BloonDefinitions') and isinstance(d, dict) and 'Type' in d}
+    statuses = set()
+    for d in files.values():
+        walk(d, lambda o, p: statuses.add(o['Status'])
+             if o.get('Type') == 'StatusEffect' and isinstance(o.get('Status'), str) else None)
+    bad = collections.defaultdict(set)
+
+    def fn(o, p, rel):
+        for sect in ('Include', 'Exclude'):
+            f = o.get(sect)
+            for k, vals in (f.items() if isinstance(f, dict) else ()):
+                known = {'TowerType': towers, 'BloonType': bloons, 'StatusEffect': statuses}.get(k)
+                for v in (vals if isinstance(vals, list) and known is not None else ()):
+                    if isinstance(v, str) and v not in known:
+                        bad[(k, v)].add(rel)
+        for k in ('LockedTowers', 'RelatedTower', 'TowerType', 'PlacementTowerType', 'Bloon'):
+            v = o.get(k)
+            for x in (v if isinstance(v, list) else [v]):
+                if isinstance(x, str) and x and x not in (bloons if k == 'Bloon' else towers):
+                    bad[(k, x)].add(rel)
+    for rel, d in files.items():
+        if 'SKUCache' not in rel:
+            walk(d, lambda o, p, rel=rel: fn(o, p, rel))
+    for (k, v), rels in sorted(bad.items()):
+        builtin = so is not None and (v.encode() + b'\0') in so
+        if k == 'StatusEffect' and builtin:
+            continue  # engine status (Camo, MoveOnCurve, ...) defined in code, not data
+        out.append(f'- {k} `{v}` ({len(rels)} file(s), e.g. `{sorted(rels)[0]}`)'
+                   + ('' if so is None else f'; in binary: {"yes" if builtin else "no"}'))
+    return out
+
+
 def main():
     root = sys.argv[1]
     so = open(sys.argv[2], 'rb').read() if len(sys.argv) > 2 else None
@@ -118,6 +248,8 @@ def main():
         walk(d, find)
         if hits:
             out.append(f'- `{rel}`: ' + ', '.join(f'`{h}`' for h in hits))
+
+    out += audit_modifiers(files) + audit_upgrades(files) + audit_names(files, so)
 
     if so is not None and decomp:
         out += ['', '## 5. Keys the binary never reads', '']
