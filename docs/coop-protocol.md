@@ -1,42 +1,92 @@
-# Co-op protocol (from RTTI, Android 4.8)
+# Co-op network protocol (Android 4.8)
 
-Event payload structs derived from `SNetworkEventData` (names recovered from RTTI;
-fields and wire format still to be decompiled). Many are shared with Bloons TD Battles,
-hence "Opponent" naming even in co-op.
+Sources: `NetworkMessageTranslator` (0x3b022c, `Game/Events/NetworkEvents.cpp`), `SendNetworkEvent`
+(0x3b2e48), each message struct's read (vtable slot 2) and write (slot 4) functions, and the senders in
+`CGameScreen`. Field offsets are offsets in the in-memory struct; the wire carries the same fields in the
+same order with no padding.
 
-## Strongly co-op relevant
-| Struct | Meaning (inferred from name) |
-|---|---|
-| `SHostStartingARound` | Host announces round start |
-| `SRequestStartRound` | Non-host asks host to start the round |
-| `SRequestFastForward`, `SFastForward` | Fast-forward request / apply |
-| `SGameNetTick` | Per-tick sync message → likely lockstep simulation |
-| `SOpponentSyncRetrieved` | State resync |
-| `SAllyGaveMoney`, `SAllySentMoneyUpdate` | **Cash can be sent to the partner** |
-| `SAllyFreeplayDecision` | Continue-to-freeplay vote |
-| `SSendingPlayerInfo` | Player info exchange at match start |
-| `SChangeMap`, `SChangeGameMode` | Lobby setup |
-| `SOpponentRoundComplete` | Partner finished round |
+## Model: lockstep on inputs, host-authoritative
 
-## Partner actions
-`SOpponentBuiltATower`, `SOpponentConfirmBuiltATower`, `SOpponentSoldATower`,
-`SOpponentUpgradedATower`, `SOpponentSelectedTower`, `SOpponentDeselectedTower`,
-`SOpponentTowerTargetModeChanged`, `SOpponentTargetPositionChanged`,
-`SOpponentFlightPathChanged`, `SOpponentPatrolPositionChanged`,
-`SOpponentMovementPositionChanged`, `SOpponentActivatedTowerBoost`, `SOpponentUsedAbility`,
-`SOpponentOverclock`, `SOpponentRedeploy`, `SOpponentCollectedCollectable`.
+Both phones run the full simulation. They exchange **player actions**, not bloon or tower state, and stay in
+step through shared RNG seeds and scheduled action times:
 
-## Battles-only (expected unused in co-op)
-`SOpponentSentBloonWave`, `SOpponentRemovedBloonWave`, `SOpponentActivatedBloonBoost`.
+* **Seeds:** the host starts every round. It takes a seed from `time(NULL)` and sends
+  `SHostStartingARound`; receivers seed the round generator and every tower's RNG from it (see
+  towers-and-timing.md §5). Upgrades carry a fresh per-tower seed.
+* **Scheduled actions:** a tower build is not applied on arrival. The host answers with
+  `SOpponentConfirmBuiltATower`, which carries a **game time slightly in the future** (current game time plus a
+  small lead that scales with game speed; the full formula is not transcribed yet); both sides schedule the tower to go live at that time
+  (0x53f7b4). This absorbs network latency without rolling back.
+* **Host decides speed and round start:** a client only *requests* (`SRequestStartRound`,
+  `SRequestFastForward`); the host applies it and broadcasts (`SHostStartingARound`, `SFastForward`).
+  `CGameScreen+0x6E4` = co-op game, `+0x6E0` = 0 on the host.
+* **Periodic tick (`SGameNetTick`):** only for things players move continuously (tower target points and
+  aircraft), and only for towers the local player owns (`tower+0x2F4` = local player id), only when changed.
 
-## Transport
-`CConnectionManager` (network thread, read/write/connect/listen callbacks),
-`CNetMgrImpl` (`Connect(eRealtimeProtocol, SNetworkHost, ...)`, TCP via boost::asio),
-`KIWI::DecodeNextMessage`, `CNetworkMessage`. Functions are named in
-`symbols/android-4.8/functions.csv`.
+No message carries bloon or tower state, and none is a checksum. `SOpponentSyncRetrieved` (type 9) is the
+only candidate for a resync and its role is not traced yet. For a bot this means the simulator must match the game exactly, and a bot partner that runs
+its own simulation will see the same bloons as the human only if every input and seed is applied the same way.
 
-## Answers to bot design open questions (pending confirmation in code)
-- Round start: host-authoritative (`SRequestStartRound` → `SHostStartingARound`).
-- Cash transfer between players: exists.
-- Sync: per-tick messages suggest lockstep; partner placements arrive as
-  build → confirm pairs (`SOpponentBuiltATower` / `SOpponentConfirmBuiltATower`).
+## Framing
+
+* A message is `LegacyNet::CGameEventNetworkMessage` whose payload is the struct's bytes as written by its
+  slot-4 function into a `std::stringstream` (raw little-endian `int32`, `float`, `double`, `int16`, `bool`).
+* The first `int32` is the **event type** (also stored at struct +0x08). The receiver peeks it, rewinds, and
+  lets the matching struct read itself, then posts `CGameNetworkEvent<type>` to the event manager.
+* Vectors are written as an `int32` count followed by the elements.
+
+## Event types
+
+Types 0 to 42. The ones with no struct (`SNetworkEventData` only) carry nothing but the type; their meaning
+comes from whichever screen observes them and is not mapped yet.
+
+| Type | Struct | Payload after the type (offset: size) | Meaning (where known) |
+|---|---|---|---|
+| 1 | `SSendingPlayerInfo` | +0x40:4, +0x44:1, +0x45:1, +0x48:8, +0x50:4, +0x54:4, +0x58:8, +0x60:1, +0xE0:8, +0x100:4, +0x120:4, plus strings | player profile exchanged when joining (not decoded field by field) |
+| 2 | — | — | |
+| 3 | `SOpponentSelectedTower` | +0x0C:4 tower id, +0x10:8 | partner selected a tower (UI highlight) |
+| 4 | `SOpponentDeselectedTower` | +0x0C:4 tower id | |
+| 5 | — | — | |
+| 6 | `SChangeGameMode` | +0x0C:4 mode | lobby: game mode |
+| 7 | `SChangeMap` | (type only in the fixed part) | lobby: map |
+| 8 | — | — | |
+| 9 | `SOpponentSyncRetrieved` | +0x0C:4 | |
+| 10–12 | — | — | |
+| 13 | `SRequestStartRound` | +0x0C:4 current round | client asks the host to start the next round |
+| 14 | `SHostStartingARound` | +0x0C:4 round-generator seed, +0x10:4 tower seed, +0x18:8 game time (double) | host starts the round; both sides seed |
+| 15 | `SRequestFastForward` | +0x0C:1 wants fast | client asks to toggle fast-forward |
+| 16 | `SFastForward` | +0x0C:1 fast on, +0x0D:1 | host sets speed |
+| 17 | `SOpponentRoundComplete` | +0x0C:4 | |
+| 18 | `SOpponentBuiltATower` | +0x0C:4 tower id, +0x10:8 tower type, +0x18:4, +0x1C:4, +0x20:4 (position/owner data), +0x28:8 time, then `int32` count + `int32` list | a player placed a tower |
+| 19 | `SOpponentConfirmBuiltATower` | +0x0C:4 tower id, +0x10:8 activation game time (double), +0x18:1 placement valid | host confirms; tower goes live at that time on both phones |
+| 20 | `SOpponentSoldATower` | +0x0C:4 tower id | |
+| 21 | `SOpponentUpgradedATower` | +0x0C:4 tower id, +0x10:2 path-1 level, +0x12:2 path-2 level, +0x14:4 new tower seed | |
+| 22 | `SOpponentSentBloonWave` | +0x0C:4, +0x10:4, +0x14:1, +0x15:1 | not traced |
+| 23 | `SOpponentRemovedBloonWave` | +0x0C:4 | |
+| 24–26 | — | — | |
+| 27 | `SOpponentTowerTargetModeChanged` | +0x0C:4 tower id, +0x10:4 target mode | |
+| 28 | `SOpponentFlightPathChanged` | +0x0C:4 tower id, +0x10:4 path | aircraft flight path |
+| 29 | `SOpponentUsedAbility` | +0x0C:4, +0x10:4, +0x14:1 | |
+| 30 | `SOpponentTargetPositionChanged` | +0x0C:4 tower id, +0x10:4 x, +0x14:4 y | |
+| 31 | `SOpponentMovementPositionChanged` | +0x0C:4, +0x10:4, +0x14:4 | |
+| 32 | `SOpponentPatrolPositionChanged` | +0x0C..+0x1C: five `int32`/`float` | |
+| 33 | `SOpponentRedeploy` | +0x0C..+0x18: four fields | |
+| 34 | `SOpponentOverclock` | +0x0C, +0x10, +0x14 | |
+| 35 | `SOpponentCollectedCollectable` | +0x0C, +0x10, +0x14, +0x18:1 | e.g. banana pickup |
+| 36 | `SOpponentActivatedTowerBoost` | — | |
+| 37 | `SOpponentActivatedBloonBoost` | — | |
+| 38 | `SAllyGaveMoney` | +0x10:8 amount (double) | sender pays it (`Economy::SpendCash`); the UI offers a fixed $5000 step or a typed amount |
+| 39 | `SAllySentMoneyUpdate` | +0x10:8 (double) | |
+| 40 | `SAllyFreeplayDecision` | +0x0C:4 choice | continue into freeplay or not |
+| 41 | — | — | |
+| 42 | `SGameNetTick` | +0x10:8 game time/tick, then two lists of `(int32 id, float dx, float dy)`: tower target points (relative to the tower), aircraft positions | sent only when something changed |
+
+"Tower id" is `tower+0x100`, assigned by the tower manager; both phones assign ids in the same order, so
+the same id names the same tower on both sides.
+
+## Open
+
+* The type-only events (0, 2, 5, 8, 10–12, 24–26, 41) and the remaining field meanings.
+* `SSendingPlayerInfo` field by field.
+* The transport under `CLegacyNetworkQueue` (matchmaking, relay, connection setup).
+* What happens on the receiving side for a build the host rejects (+0x18 false).

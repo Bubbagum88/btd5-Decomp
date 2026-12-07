@@ -94,3 +94,12 @@ addr,name,level
 0x402278,CBloonManager::Update,documented
 0x402560,CBloonManager::RegrowBloon,documented
 0x38b75c,CBloonFactory::CBloonFactory,documented
+0x3b022c,NetworkMessageTranslator,documented
+0x3b2e48,SendNetworkEvent,documented
+0x5ca7d0,CGameScreen::SendNetTick,documented
+0x5c49b8,CGameScreen::ToggleFastForward,documented
+0x5ca25c,CGameScreen::StartRoundOrRequest,documented
+0x5d5928,CGameScreen::SendTowerUpgraded,named
+0x4419f8,CTowerManager::CollectNetSync,documented
+0x4b976c,CBaseTower::CollectNetSync,documented
+0x4b4a48,CAircraft::CollectNetSync,documented
