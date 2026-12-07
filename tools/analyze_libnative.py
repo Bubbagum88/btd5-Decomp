@@ -1,0 +1,306 @@
+"""First-pass static analysis of BTD5's libnative.so (arm64, stripped).
+
+Recovers, without Ghidra:
+  * every function's start/size from .eh_frame FDEs
+  * RTTI typeinfo objects (class names + base classes)
+  * vtables (address point, owning class, virtual function slots)
+  * function names from __PRETTY_FUNCTION__-style strings referenced in code
+
+Outputs CSVs into symbols/ for tools/ghidra ImportLabels.
+
+Usage: python3 -I tools/analyze_libnative.py path/to/libnative.so OUTDIR
+Requires llvm-objdump (any recent LLVM) on PATH for the string-xref pass.
+"""
+import bisect, collections, csv, os, re, struct, subprocess, sys
+
+R_AARCH64_ABS64, R_AARCH64_GLOB_DAT, R_AARCH64_JUMP_SLOT, R_AARCH64_RELATIVE = 257, 1025, 1026, 1027
+
+
+class Elf:
+    def __init__(self, path):
+        self.b = open(path, 'rb').read()
+        b = self.b
+        assert b[:4] == b'\x7fELF' and b[4] == 2
+        (self.e_shoff,) = struct.unpack_from('<Q', b, 0x28)
+        shentsize, shnum, shstrndx = struct.unpack_from('<HHH', b, 0x3A)
+        self.sections = []
+        for i in range(shnum):
+            nm, typ, flags, addr, off, size, link, info, align, ent = struct.unpack_from(
+                '<IIQQQQIIQQ', b, self.e_shoff + i * shentsize)
+            self.sections.append(dict(nm=nm, type=typ, flags=flags, addr=addr, off=off, size=size,
+                                      link=link, info=info, ent=ent))
+        shstr = self.sections[shstrndx]
+        for s in self.sections:
+            s['name'] = self.cstr_off(shstr['off'] + s['nm'])
+        self.sec = {s['name']: s for s in self.sections}
+
+    def cstr_off(self, off):
+        e = self.b.index(b'\0', off)
+        return self.b[off:e].decode('latin-1')
+
+    def v2o(self, va):
+        for s in self.sections:
+            if s['type'] != 8 and s['addr'] and s['addr'] <= va < s['addr'] + s['size']:
+                return va - s['addr'] + s['off']
+        return None
+
+    def sec_of(self, va):
+        for s in self.sections:
+            if s['addr'] and s['addr'] <= va < s['addr'] + s['size']:
+                return s['name']
+        return None
+
+    def u64(self, va):
+        o = self.v2o(va)
+        return None if o is None else struct.unpack_from('<Q', self.b, o)[0]
+
+    def cstr(self, va):
+        o = self.v2o(va)
+        return None if o is None else self.cstr_off(o)
+
+    def dynsyms(self):
+        ds, st = self.sec['.dynsym'], self.sec['.dynstr']
+        out = []
+        for i in range(ds['size'] // 24):
+            nm, info, other, shndx, value, size = struct.unpack_from('<IBBHQQ', self.b, ds['off'] + i * 24)
+            out.append((self.cstr_off(st['off'] + nm), value, size, shndx))
+        return out
+
+    def relocs(self):
+        syms = self.dynsyms()
+        out = {}  # slot va -> ('addr', value) | ('sym', name, addend)
+        for name in ('.rela.dyn', '.rela.plt'):
+            s = self.sec.get(name)
+            if not s:
+                continue
+            for i in range(s['size'] // 24):
+                off, info, addend = struct.unpack_from('<QQq', self.b, s['off'] + i * 24)
+                typ, si = info & 0xffffffff, info >> 32
+                if typ == R_AARCH64_RELATIVE:
+                    out[off] = ('addr', addend)
+                elif typ in (R_AARCH64_ABS64, R_AARCH64_GLOB_DAT, R_AARCH64_JUMP_SLOT):
+                    n, val, size, shndx = syms[si]
+                    if shndx != 0 and val:
+                        out[off] = ('addr', val + addend)
+                    else:
+                        out[off] = ('sym', n, addend)
+        return out
+
+    def eh_frame_functions(self):
+        s = self.sec['.eh_frame']
+        b, base, pos, end = self.b, s['addr'], s['off'], s['off'] + s['size']
+        cies, funcs = {}, []
+
+        def uleb(p):
+            r = sh = 0
+            while True:
+                x = b[p]; p += 1
+                r |= (x & 0x7f) << sh; sh += 7
+                if not x & 0x80:
+                    return r, p
+
+        def read_enc(p, enc):
+            fmt = enc & 0x0f
+            if fmt == 0x0b: v = struct.unpack_from('<i', b, p)[0]; n = 4      # sdata4
+            elif fmt == 0x03: v = struct.unpack_from('<I', b, p)[0]; n = 4    # udata4
+            elif fmt == 0x0c: v = struct.unpack_from('<q', b, p)[0]; n = 8    # sdata8
+            elif fmt in (0x04, 0x00): v = struct.unpack_from('<Q', b, p)[0]; n = 8
+            else: raise ValueError(hex(enc))
+            if enc & 0x70 == 0x10:  # pcrel
+                v += base + (p - s['off'])
+            return v & 0xffffffffffffffff, p + n
+
+        while pos < end:
+            length = struct.unpack_from('<I', b, pos)[0]
+            if length == 0:
+                break
+            hdr = pos + 4
+            cie_id = struct.unpack_from('<I', b, hdr)[0]
+            nxt = hdr + length
+            if cie_id == 0:  # CIE
+                p = hdr + 5
+                aug_e = b.index(b'\0', p); aug = b[p:aug_e].decode(); p = aug_e + 1
+                _, p = uleb(p); p2 = p
+                while b[p2] & 0x80: p2 += 1
+                p = p2 + 1; p += 1  # data align (sleb, 1 byte typical) + ra register
+                enc = 0
+                if aug.startswith('z'):
+                    _, p = uleb(p)
+                    for ch in aug[1:]:
+                        if ch == 'R': enc = b[p]; p += 1
+                        elif ch == 'P': penc = b[p]; p += 1; _, p = read_enc(p, penc & 0x0f)
+                        elif ch == 'L': p += 1
+                cies[pos] = enc
+            else:
+                cie_pos = hdr - cie_id
+                enc = cies.get(cie_pos, 0x1b)
+                start, p = read_enc(hdr + 4, enc)
+                rng, p = read_enc(p, enc & 0x0f)
+                funcs.append((start, rng))
+            pos = nxt
+        return sorted(set(funcs))
+
+
+def demangle_type(name):
+    """Itanium RTTI name ('14CBloonsTD5Game') -> readable, via c++filt when available."""
+    try:
+        r = subprocess.run(['c++filt', '-t', name], capture_output=True, text=True)
+        out = r.stdout.strip()
+        if out and out != name:
+            return out
+    except FileNotFoundError:
+        pass
+    m = re.match(r'^(\d+)(.*)$', name)
+    return m.group(2) if m else name
+
+
+def main():
+    so, outdir = sys.argv[1], sys.argv[2]
+    os.makedirs(outdir, exist_ok=True)
+    e = Elf(so)
+    rel = e.relocs()
+    funcs = e.eh_frame_functions()
+    fstarts = [f[0] for f in funcs]
+    print(f'{len(funcs)} functions from .eh_frame, {len(rel)} relocations')
+
+    # --- RTTI typeinfo ------------------------------------------------------
+    ti_kinds = {
+        '_ZTVN10__cxxabiv117__class_type_infoE': 'class',
+        '_ZTVN10__cxxabiv120__si_class_type_infoE': 'si',
+        '_ZTVN10__cxxabiv121__vmi_class_type_infoE': 'vmi',
+    }
+    # libc++abi may be linked statically: then these vtables are local, and typeinfo
+    # objects point at (vtable + 16) via RELATIVE/ABS64 relocations.
+    local_ti = {}
+    for n, val, size, shndx in e.dynsyms():
+        if n in ti_kinds and shndx != 0 and val:
+            local_ti[val + 16] = n
+    typeinfo = {}  # addr -> dict(name, kind, bases)
+    for slot, r in rel.items():
+        if r[0] == 'addr' and r[1] in local_ti:
+            r = ('sym', local_ti[r[1]], 16)
+        if r[0] == 'sym' and r[1] in ti_kinds:
+            nm_ptr = rel.get(slot + 8)
+            if not nm_ptr or nm_ptr[0] != 'addr':
+                continue
+            raw = e.cstr(nm_ptr[1])
+            if not raw:
+                continue
+            kind = ti_kinds[r[1]]
+            bases = []
+            if kind == 'si':
+                bp = rel.get(slot + 16)
+                if bp and bp[0] == 'addr': bases.append(bp[1])
+            elif kind == 'vmi':
+                cnt = struct.unpack_from('<I', e.b, e.v2o(slot + 20))[0]
+                for i in range(min(cnt, 64)):
+                    bp = rel.get(slot + 24 + 16 * i)
+                    if bp and bp[0] == 'addr': bases.append(bp[1])
+            typeinfo[slot] = dict(raw=raw, kind=kind, bases=bases)
+    for ti in typeinfo.values():
+        ti['name'] = demangle_type(ti['raw'])
+    print(f'{len(typeinfo)} typeinfo objects')
+
+    # --- vtables --------------------------------------------------------------
+    text = e.sec['.text']; tlo, thi = text['addr'], text['addr'] + text['size']
+    vtables = []
+    for slot, r in sorted(rel.items()):
+        if r[0] != 'addr' or r[1] not in typeinfo:
+            continue
+        if e.sec_of(slot) not in ('.data.rel.ro', '.data'):
+            continue
+        ott = e.u64(slot - 8)
+        if (slot - 8) in rel or ott is None:
+            continue
+        ott = struct.unpack('<q', struct.pack('<Q', ott))[0]
+        if not (-0x10000 < ott <= 0):
+            continue
+        entries, p = [], slot + 8
+        while True:
+            rr = rel.get(p)
+            if rr and rr[0] == 'addr' and tlo <= rr[1] < thi:
+                entries.append(rr[1])
+            elif rr and rr[0] == 'sym' and rr[1] in ('__cxa_pure_virtual', '__cxa_deleted_virtual'):
+                entries.append(rr[1])
+            else:
+                break
+            p += 8
+        if not entries:
+            continue
+        vtables.append(dict(cls=typeinfo[r[1]]['name'], addr_point=slot + 8, offset_to_top=ott,
+                            entries=entries))
+    print(f'{len(vtables)} vtables')
+
+    # --- string xrefs via llvm-objdump ---------------------------------------
+    names = {}  # func start -> (name, source)
+    ro = e.sec['.rodata']; rlo, rhi = ro['addr'], ro['addr'] + ro['size']
+    sig_re = re.compile(r'^[\w:<>,\*&\s\[\]=~]*\b[\w:<>~]+::[\w~<>]+(\(.*\)).*$')
+    refs = collections.defaultdict(set)  # string addr -> set(func start)
+    od = subprocess.Popen(['llvm-objdump', '-d', '--no-show-raw-insn', '--section=.text', so],
+                          stdout=subprocess.PIPE, text=True, bufsize=1 << 20)
+    page = {}
+    line_re = re.compile(r'^\s*([0-9a-f]+):\s+(\w+)\s+(.*)$')
+    for line in od.stdout:
+        m = line_re.match(line)
+        if not m:
+            continue
+        addr, op, args = int(m.group(1), 16), m.group(2), m.group(3)
+        if op == 'adrp':
+            a = args.split(',')
+            try: page[a[0].strip()] = int(a[1].strip().split()[0], 16)
+            except ValueError: pass
+        elif op == 'add' and '#' in args:
+            a = [x.strip() for x in args.split(',')]
+            if len(a) >= 3 and a[1] in page:
+                try: tgt = page[a[1]] + int(a[2].lstrip('#').split()[0], 0)
+                except ValueError: continue
+                if rlo <= tgt < rhi:
+                    i = bisect.bisect_right(fstarts, addr) - 1
+                    if i >= 0 and addr < funcs[i][0] + funcs[i][1]:
+                        refs[tgt].add(funcs[i][0])
+                page.pop(a[0], None)
+    od.wait()
+    pretty = 0
+    for saddr, fset in refs.items():
+        st = e.cstr(saddr)
+        if not st or len(st) > 400 or '::' not in st or '(' not in st:
+            continue
+        if not sig_re.match(st) or ' ' in st.split('(')[0].split('::')[-1]:
+            continue
+        if len(fset) == 1:
+            f = next(iter(fset))
+            if f not in names:
+                names[f] = (st, 'pretty_function'); pretty += 1
+    print(f'{pretty} functions named from __PRETTY_FUNCTION__ strings')
+
+    # --- vtable slot names (only where unnamed) -------------------------------
+    owners = collections.defaultdict(list)
+    for vt in vtables:
+        for i, f in enumerate(vt['entries']):
+            if isinstance(f, int):
+                owners[f].append((vt['cls'], i))
+    vnamed = 0
+    for f, own in owners.items():
+        if f in names:
+            continue
+        cls, i = min(own, key=lambda x: (x[1], x[0]))
+        tag = f'{cls}::vf{i}' if len({o[0] for o in own}) == 1 else f'{cls}::vf{i}_shared{len(own)}'
+        names[f] = (tag, 'vtable'); vnamed += 1
+    print(f'{vnamed} functions named from vtable slots')
+
+    # --- write ------------------------------------------------------------------
+    def w(fn, header, rows):
+        with open(os.path.join(outdir, fn), 'w', newline='') as fh:
+            cw = csv.writer(fh); cw.writerow(header); cw.writerows(rows)
+    w('functions.csv', ['addr', 'size', 'name', 'source'],
+      [(hex(a), s, *names.get(a, ('', ''))) for a, s in funcs])
+    w('typeinfo.csv', ['addr', 'kind', 'name', 'bases'],
+      [(hex(a), t['kind'], t['name'], ' '.join(typeinfo[x]['name'] if x in typeinfo else hex(x) for x in t['bases']))
+       for a, t in sorted(typeinfo.items())])
+    w('vtables.csv', ['addr_point', 'offset_to_top', 'class', 'slot', 'target'],
+      [(hex(vt['addr_point']), vt['offset_to_top'], vt['cls'], i, hex(f) if isinstance(f, int) else f)
+       for vt in vtables for i, f in enumerate(vt['entries'])])
+
+
+if __name__ == '__main__':
+    main()

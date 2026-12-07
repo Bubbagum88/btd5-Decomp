@@ -34,6 +34,7 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 | `symbols/` | Recovered names: RTTI class list, function/global labels (importable) |
 | `structs/` | C/C++ headers for game structures, with offsets |
 | `ghidra_scripts/` | Scripts to apply `symbols/` and `structs/` to a Ghidra project |
+| `tools/` | Offline analysis scripts (no Ghidra needed) |
 
 ## Priorities (from the bot)
 
@@ -42,3 +43,16 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 3. Simulation: projectile movement/collision, pierce, damage, bloon children/regrow/camo/lead,
    MOAB layers, targeting, RNG, tick rate.
 4. Co-op: zone split, cash, round start, the 38 network event types, disconnect handover.
+
+## Status (2026-12-06)
+
+First pass (`tools/analyze_libnative.py`, no Ghidra): 22,251 functions from `.eh_frame`,
+1,357 RTTI classes, 1,675 vtables; 7,631 functions named (494 from
+`__PRETTY_FUNCTION__` strings, 7,137 from vtable slots as `Class::vfN`).
+Co-op message set: `docs/coop-protocol.md`.
+
+## Ghidra quick start
+1. Import `libnative.so` (from `split_config.arm64_v8a.apk`), run auto-analysis.
+2. Script Manager → add this repo's `ghidra_scripts/` → run **ImportBTD5Symbols**,
+   pick `symbols/android-4.8/`.
+3. Optional: run Ghidra's `RecoverClassesFromRTTIScript` for class structures.

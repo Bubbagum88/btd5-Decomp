@@ -1,11 +1,9 @@
 # Ghidra scripts
 
-Planned:
-- `ApplyRttiNames` — run Ghidra's `RecoverClassesFromRTTIScript`, then export the
-  recovered class/vtable names to `symbols/`.
-- `NameFromPrettyFunction` — find `__PRETTY_FUNCTION__` strings and name the
-  functions that reference them.
-- `ImportLabels` / `ExportLabels` — round-trip `symbols/*.csv` (address, name, type)
-  so work is shareable without committing a Ghidra project.
+- `ImportBTD5Symbols.py` — imports `symbols/<build>/{functions,vtables,typeinfo}.csv`
+  (from `tools/analyze_libnative.py`): creates functions, applies `Class::method` names
+  in namespaces, full signatures as plate comments, labels vtables/typeinfo. Handles
+  Ghidra's image-base shift. Checks the program SHA-256 first.
 
-Always verify the library SHA-256 (see repo README) before importing labels.
+Planned: `ExportLabels` (round-trip your manual names back to CSV so work is shareable
+without committing a Ghidra project).
