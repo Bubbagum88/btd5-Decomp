@@ -30,8 +30,9 @@ segMul = pathState.flags & 0x20 ? pathState.speedMult : 1.0   // per-segment Spe
 distance = max(?, distance + dt * ramp * speed * segMul)      // +0x320, float
 pathState = Path.Sample(path, distance)           // 0x557cb8 -> position, flags, segment
 ```
-- Underground: if `def.CanGoUnderground` and the segment is flagged underground (bit 3 / 8),
-  draw layer becomes 8 (underground) — the bloon is hidden while in a tunnel segment.
+- Underground: if `def.CanGoUnderground` and the path state has bit 0x08 (JSON node flag 4), the draw
+  layer becomes 8 (underground). Untargetable segments (state 0x08 or 0x10, JSON flags 4 and 8) are
+  covered in maps.md, "Path graph".
 - Facing: only if `def.RotateToPathDirection` (MOAB-class): angle = atan2 of path direction,
   converted to degrees + 90.
 - Leaks when `distance >= path.TotalLength` (`CBloon::HasReachedEnd` 0x449b90;

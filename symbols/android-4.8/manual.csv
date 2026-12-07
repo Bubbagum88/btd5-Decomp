@@ -103,3 +103,5 @@ addr,name,level
 0x4419f8,CTowerManager::CollectNetSync,documented
 0x4b976c,CBaseTower::CollectNetSync,documented
 0x4b4a48,CAircraft::CollectNetSync,documented
+0x448e6c,CBloon::RemoveStatus,documented
+0x58a01c,CPathNode::LoadFromJSON,documented

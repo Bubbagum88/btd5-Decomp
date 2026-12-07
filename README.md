@@ -67,8 +67,8 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 | Decompiled with Ghidra (full dump, local only) | 20,272 (all; 5 needed `timeout1800 payload1024`) |
 | RTTI classes / vtables | 1,357 / 1,675 |
 | Named automatically | 494 from `__PRETTY_FUNCTION__` strings, 1,425 ctors/dtors (rule checked 14/14), 165 event handlers (`CObserver<E>` overrides), 6,023 vtable slots (885 attributed to the base class that defines them) |
-| Named by hand (`manual.csv`) | 104, of which **80 documented** |
-| Score / named code | 15.22% / 18.26% |
+| Named by hand (`manual.csv`) | 106, of which **82 documented** |
+| Score / named code | 15.24% / 18.31% |
 
 ### Mechanics written up (`docs/mechanics/`)
 - **Bloons** — update, speed, freeplay speed ramp `max(1, (round−85)/115·6.6)`, path movement

@@ -23,8 +23,9 @@ step through shared RNG seeds and scheduled action times:
 * **Periodic tick (`SGameNetTick`):** only for things players move continuously (tower target points and
   aircraft), and only for towers the local player owns (`tower+0x2F4` = local player id), only when changed.
 
-No message carries bloon or tower state, and none is a checksum. `SOpponentSyncRetrieved` (type 9) is the
-only candidate for a resync and its role is not traced yet. For a bot this means the simulator must match the game exactly, and a bot partner that runs
+No message carries bloon or tower state, and none is a checksum. The one shared value that is synced is
+**lives**: whenever a player's lives change (`CGameScreen::OnGiveLives` and the leak handler) the new total
+goes out as type 9, and the receiver overwrites its own total with it (last writer wins). For a bot this means the simulator must match the game exactly, and a bot partner that runs
 its own simulation will see the same bloons as the human only if every input and seed is applied the same way.
 
 ## Framing
@@ -37,8 +38,14 @@ its own simulation will see the same bloons as the human only if every input and
 
 ## Event types
 
-Types 0 to 42. The ones with no struct (`SNetworkEventData` only) carry nothing but the type; their meaning
-comes from whichever screen observes them and is not mapped yet.
+Types 0 to 42. The ones with no struct (`SNetworkEventData` only) carry nothing but the type.
+
+**Handled vs dead.** Receivers are `CObserver<CGameNetworkEvent<N>>` overrides, now named by the analyzer
+(`<Class>::OnGameNetworkEvent<N>`). Types **0, 2–7, 10–12, 22–26, 36 and 37 have no observer anywhere in
+the binary**: they are sent by nothing or ignored on arrival in this build (lobby selection/map/mode,
+bloon-wave sending and the boosts are leftovers). Handled: 1 (lobby screens), 8, 9, 13–21, 27–35 and 42
+(`CGameScreen`), 14 also `CGameHudScreen_Phone`, 38, 39 and 41 (`CCoopAllyInfoSlider`), 40
+(`CDecisionObject`).
 
 | Type | Struct | Payload after the type (offset: size) | Meaning (where known) |
 |---|---|---|---|
@@ -49,14 +56,14 @@ comes from whichever screen observes them and is not mapped yet.
 | 5 | — | — | |
 | 6 | `SChangeGameMode` | +0x0C:4 mode | lobby: game mode |
 | 7 | `SChangeMap` | (type only in the fixed part) | lobby: map |
-| 8 | — | — | |
-| 9 | `SOpponentSyncRetrieved` | +0x0C:4 | |
+| 8 | — | — | sets game screen +0x538 = 1, +0x53C = 0 (no reader found) |
+| 9 | `SOpponentSyncRetrieved` | +0x0C:4 lives | **shared lives**: the sender's new lives total; the receiver overwrites its own (game +0x90) and loses the game if it is below 1 |
 | 10–12 | — | — | |
 | 13 | `SRequestStartRound` | +0x0C:4 current round | client asks the host to start the next round |
 | 14 | `SHostStartingARound` | +0x0C:4 round-generator seed, +0x10:4 tower seed, +0x18:8 game time (double) | host starts the round; both sides seed |
 | 15 | `SRequestFastForward` | +0x0C:1 wants fast | client asks to toggle fast-forward |
 | 16 | `SFastForward` | +0x0C:1 fast on, +0x0D:1 | host sets speed |
-| 17 | `SOpponentRoundComplete` | +0x0C:4 | |
+| 17 | `SOpponentRoundComplete` | +0x0C:4 round | partner's highest finished round; the HUD shows a waiting indicator while it is behind yours |
 | 18 | `SOpponentBuiltATower` | +0x0C:4 tower id, +0x10:8 tower type, +0x18:4, +0x1C:4, +0x20:4 (position/owner data), +0x28:8 time, then `int32` count + `int32` list | a player placed a tower |
 | 19 | `SOpponentConfirmBuiltATower` | +0x0C:4 tower id, +0x10:8 activation game time (double), +0x18:1 placement valid | host confirms; tower goes live at that time on both phones |
 | 20 | `SOpponentSoldATower` | +0x0C:4 tower id | |
@@ -86,7 +93,7 @@ the same id names the same tower on both sides.
 
 ## Open
 
-* The type-only events (0, 2, 5, 8, 10–12, 24–26, 41) and the remaining field meanings.
+* Type 41 (type only; the ally slider drops a pending entry) and the remaining field meanings.
 * `SSendingPlayerInfo` field by field.
 * The transport under `CLegacyNetworkQueue` (matchmaking, relay, connection setup).
 * What happens on the receiving side for a build the host rejects (+0x18 false).

@@ -52,10 +52,18 @@ The circle test also consults dynamic mask modifiers (`CCircleMapMaskModifier`, 
 
 ### Path graph
 
-* Node `Flags`: 1 entrance, 2 exit, 4 underground (the bloon's draw layer goes underground and it's
-  hidden), 8 another special segment type (not identified yet), 16 node has `SpeedMult` (bloon speed ×
-  `SpeedMult` on that segment). The flags are copied into the bloon's path state in `CPath` (bit 4 → 8,
-  bit 4|8 → 0x10, bit 16 → 0x20 + speed).
+* Node `Flags`: 1 entrance, 2 exit, 4 underground, 8 hidden, 16 node has `SpeedMult`. `CPath::Advance`
+  (0x557cb8) turns them into the bloon's path-state bits:
+
+  | JSON flag | State bit | Effect |
+  |---|---|---|
+  | 4 underground | 0x08 and 0x10 | drawn on layer 8 (under the track) and untargetable |
+  | 8 hidden | 0x10 | untargetable, drawn normally (Fast Track's two covered stretches, a Forgotten Garden segment) |
+  | 16 speed | 0x20 + `SpeedMult` | bloon speed × `SpeedMult` there (Fast Track's 2× straights) |
+
+  `CBloon::IsHidden` (0x4496e8) is `state & (0x08 | 0x10)`, but it always returns false for Golden and
+  anything above it (type ≥ 0x1000): Golden, MOAB-class and bosses can be targeted anywhere. Targeting
+  filters, ray tasks and homing movement all check it.
 * Link `Flags`: 1 normal join, 4 jump (crypt-to-crypt on Crypt Keeper, the Dark Dungeon gap).
 * `Modifiers` choose spawn nodes. `pattern` (56 maps) is a list per round, cycled with
   `round % len`; within a round, successive bloons rotate through that entry's nodes
