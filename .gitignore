@@ -18,3 +18,5 @@ data/
 # Python build artifacts
 __pycache__/
 *.pyc
+# decompiler output (derived from the game binary) stays local
+decompiled/

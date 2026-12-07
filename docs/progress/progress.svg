@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 13.77% total, 16.21% named code, 0.00% decompiled, 1798/18676 functions</text>
-<rect x="0" y="30" width="137.7" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 13.80% total, 16.29% named code, 0.00% decompiled, 1799/18676 functions</text>
+<rect x="0" y="30" width="138.0" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="348.1" height="328.0" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
 <rect x="2.0" y="48.0" width="344.1" height="312.0" fill="#8b2b2b" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 1341532 bytes, 5723 functions, 0 named, score 0.0%</title></rect>
@@ -375,7 +375,7 @@
 <rect x="803.6" y="670.9" width="0.3" height="1.1" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CAnimationEndedEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
 <rect x="803.9" y="670.9" width="0.9" height="1.1" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>3 more classes: 12 bytes, 3 functions, 0 named, score 25.0%</title></rect>
 <rect x="806.8" y="411.3" width="193.2" height="152.1" fill="#11151a" stroke="#1b1f24"/>
-<text x="810.8" y="422.3" fill="#e6edf3" font-size="10" font-weight="bold">Bloons &amp; rounds 16.5%</text>
+<text x="810.8" y="422.3" fill="#e6edf3" font-size="10" font-weight="bold">Bloons &amp; rounds 17.0%</text>
 <rect x="808.8" y="425.3" width="37.2" height="36.8" fill="#933827" stroke="#1b1f24" stroke-width="1"><title>CBloonManager: 18328 bytes, 28 functions, 2 named, score 5.5%</title></rect>
 <rect x="808.8" y="462.1" width="37.2" height="33.5" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CBossFightPopUp: 16712 bytes, 21 functions, 8 named, score 46.9%</title></rect>
 <rect x="808.8" y="495.6" width="37.2" height="33.5" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CBossAbilitiesContainer: 16704 bytes, 24 functions, 2 named, score 23.6%</title></rect>
@@ -400,7 +400,7 @@
 <rect x="942.5" y="451.0" width="19.6" height="22.0" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CRoundStartedEvent: 5780 bytes, 11 functions, 0 named, score 0.0%</title></rect>
 <rect x="962.2" y="451.0" width="18.1" height="22.0" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBloonAbility: 5344 bytes, 9 functions, 1 named, score 0.3%</title></rect>
 <rect x="980.3" y="451.0" width="17.7" height="22.0" fill="#a95e1e" stroke="#1b1f24" stroke-width="1"><title>CQuickPlayBloons: 5204 bytes, 20 functions, 2 named, score 20.4%</title></rect>
-<rect x="900.3" y="473.0" width="20.4" height="18.6" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CBloonFactory: 5084 bytes, 3 functions, 0 named, score 23.6%</title></rect>
+<rect x="900.3" y="473.0" width="20.4" height="18.6" fill="#a59b23" stroke="#1b1f24" stroke-width="1"><title>CBloonFactory: 5084 bytes, 3 functions, 1 named, score 56.7%</title></rect>
 <rect x="900.3" y="491.6" width="20.4" height="18.5" fill="#aa611e" stroke="#1b1f24" stroke-width="1"><title>*CBloonFactory: 5040 bytes, 6 functions, 1 named, score 21.6%</title></rect>
 <rect x="900.3" y="510.1" width="20.4" height="18.2" fill="#b06f1c" stroke="#1b1f24" stroke-width="1"><title>CBloonStore: 4964 bytes, 38 functions, 2 named, score 28.1%</title></rect>
 <rect x="900.3" y="528.3" width="20.4" height="16.9" fill="#9d4b23" stroke="#1b1f24" stroke-width="1"><title>CBossTrailEmitter: 4604 bytes, 13 functions, 2 named, score 12.7%</title></rect>

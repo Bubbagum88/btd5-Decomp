@@ -2,3 +2,4 @@ addr,name,level
 0x4713a8,Economy::AddCash,named
 0x4713f0,Economy::SpendCash,named
 0x799920,CEventManager::Dispatch,named
+0x3b7f70,CBloonFactory::CreateInfoFromJSON,named
