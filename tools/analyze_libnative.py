@@ -235,30 +235,40 @@ def main():
     names = {}  # func start -> (name, source)
     ro = e.sec['.rodata']; rlo, rhi = ro['addr'], ro['addr'] + ro['size']
     sig_re = re.compile(r'^[\w:<>,\*&\s\[\]=~]*\b[\w:<>~]+::[\w~<>]+(\(.*\)).*$')
-    refs = collections.defaultdict(set)  # string addr -> set(func start)
+    refs = collections.defaultdict(set)   # string addr -> set(func start)
+    vrefs = collections.defaultdict(set)  # func start -> set(vtable address point)
+    vt_points = {vt['addr_point']: vt for vt in vtables}
     od = subprocess.Popen(['llvm-objdump', '-d', '--no-show-raw-insn', '--section=.text', so],
                           stdout=subprocess.PIPE, text=True, bufsize=1 << 20)
-    page = {}
+    regs, cur_fi = {}, -1          # register -> known absolute value (adrp / add chains)
     line_re = re.compile(r'^\s*([0-9a-f]+):\s+(\w+)\s+(.*)$')
     for line in od.stdout:
         m = line_re.match(line)
         if not m:
             continue
         addr, op, args = int(m.group(1), 16), m.group(2), m.group(3)
+        fi = bisect.bisect_right(fstarts, addr) - 1
+        if fi != cur_fi:
+            regs.clear(); cur_fi = fi
+        infunc = fi >= 0 and addr < funcs[fi][0] + funcs[fi][1]
+        a = [x.strip() for x in args.split(',')]
         if op == 'adrp':
-            a = args.split(',')
-            try: page[a[0].strip()] = int(a[1].strip().split()[0], 16)
-            except ValueError: pass
-        elif op == 'add' and '#' in args:
-            a = [x.strip() for x in args.split(',')]
-            if len(a) >= 3 and a[1] in page:
-                try: tgt = page[a[1]] + int(a[2].lstrip('#').split()[0], 0)
-                except ValueError: continue
+            try: regs[a[0]] = int(a[1].split()[0], 16)
+            except (ValueError, IndexError): regs.pop(a[0], None)
+            continue
+        if op == 'add' and len(a) >= 3 and a[2].startswith('#') and a[1] in regs:
+            try: tgt = regs[a[1]] + int(a[2].lstrip('#').split()[0], 0)
+            except ValueError:
+                regs.pop(a[0], None); continue
+            regs[a[0]] = tgt
+            if infunc:
                 if rlo <= tgt < rhi:
-                    i = bisect.bisect_right(fstarts, addr) - 1
-                    if i >= 0 and addr < funcs[i][0] + funcs[i][1]:
-                        refs[tgt].add(funcs[i][0])
-                page.pop(a[0], None)
+                    refs[tgt].add(funcs[fi][0])
+                if tgt in vt_points:
+                    vrefs[funcs[fi][0]].add(tgt)
+            continue
+        if a and a[0] in regs and op not in ('str', 'stp', 'stur', 'cmp', 'cbz', 'cbnz', 'tbz', 'tbnz', 'b', 'bl', 'ret'):
+            regs.pop(a[0], None)    # destination overwritten
     od.wait()
     pretty = 0
     for saddr, fset in refs.items():
@@ -272,6 +282,43 @@ def main():
             if f not in names:
                 names[f] = (st, 'pretty_function'); pretty += 1
     print(f'{pretty} functions named from __PRETTY_FUNCTION__ strings')
+
+    # --- constructors / destructors from vtable stores ----------------------------
+    by_name = {t['name']: a for a, t in typeinfo.items()}
+    depth_cache = {}
+    def depth(ti, seen=()):
+        if ti in depth_cache: return depth_cache[ti]
+        t = typeinfo.get(ti)
+        d = 0 if not t or not t['bases'] or ti in seen else 1 + max(depth(b, seen + (ti,)) for b in t['bases'])
+        depth_cache[ti] = d; return d
+    in_vtable = collections.defaultdict(set)
+    for vt in vtables:
+        for f in vt['entries']:
+            if isinstance(f, int): in_vtable[f].add(vt['cls'])
+    def guess(f, points):
+        classes = {vt_points[p]['cls'] for p in points}
+        cls = max(classes, key=lambda c: (depth(by_name.get(c)), c))
+        simple = re.sub(r'<.*>', '', cls.split('::')[-1])
+        return f'{cls}::~{simple}' if cls in in_vtable.get(f, ()) else f'{cls}::{simple}'
+    # validate the rule against ctors/dtors whose real names came from strings
+    agree = total = 0
+    for f, points in vrefs.items():
+        if names.get(f, ('', ''))[1] != 'pretty_function':
+            continue
+        q = names[f][0].split('(')[0].split(' ')[-1]
+        parts = q.split('::')
+        if len(parts) >= 2 and parts[-1].lstrip('~') == re.sub(r'<.*>', '', parts[-2]):
+            total += 1
+            g = guess(f, points)
+            agree += (g.split('::')[-1].startswith('~') == parts[-1].startswith('~')
+                      and re.sub(r'<.*>', '', g.split('::')[-2]) == re.sub(r'<.*>', '', parts[-2]))
+    print(f'ctor/dtor rule agrees with string names on {agree}/{total} known cases')
+    cd = 0
+    for f, points in vrefs.items():
+        if f in names:
+            continue
+        names[f] = (guess(f, points), 'ctor_dtor'); cd += 1
+    print(f'{cd} functions named as constructors/destructors from vtable stores')
 
     # --- vtable slot names (only where unnamed) -------------------------------
     owners = collections.defaultdict(list)

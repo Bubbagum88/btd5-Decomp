@@ -1,5 +1,18 @@
 # btd5-Decomp
 
+## Decomp progress
+
+![total](docs/progress/badge-total.svg) ![named code](docs/progress/badge-named.svg) ![decompiled](docs/progress/badge-decompiled.svg) ![functions named](docs/progress/badge-functions.svg)
+
+![Decomp progress treemap](docs/progress/progress.svg)
+
+Area = code size; colour = progress (red: unknown, amber: located in a class, green:
+named / decompiled). Grey is third-party code (std, boost, TinyXML, …), out of scope.
+**Total** weights each function by size: decompiled 1.0, named 0.6, located 0.25.
+Regenerate with `python3 -I tools/progress.py symbols/android-4.8 docs/progress`.
+Hand-made progress goes in `symbols/android-4.8/manual.csv` (`addr,name,level`).
+
+
 Targeted decompilation of **Bloons TD 5 (multiplatform)** to support
 [BTD5-bot](https://github.com/Bubbagum88/BTD5-bot): game-state layouts and the
 functions a bot needs to read and drive the game, plus the simulation logic the bot's
@@ -47,8 +60,10 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 ## Status (2026-12-06)
 
 First pass (`tools/analyze_libnative.py`, no Ghidra): 22,251 functions from `.eh_frame`,
-1,357 RTTI classes, 1,675 vtables; 7,631 functions named (494 from
-`__PRETTY_FUNCTION__` strings, 7,137 from vtable slots as `Class::vfN`).
+1,357 RTTI classes, 1,675 vtables. Named: 494 from `__PRETTY_FUNCTION__` strings,
+2,125 constructors/destructors from vtable stores (rule checked 14/14 against
+string-named ctors/dtors), 5,958 more placed as `Class::vfN` vtable slots.
+Prior work and what we can reuse: `docs/prior-work.md`.
 Co-op message set: `docs/coop-protocol.md`.
 
 ## Ghidra quick start
