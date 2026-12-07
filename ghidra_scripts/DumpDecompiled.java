@@ -4,7 +4,8 @@
 //
 // Headless: -postScript DumpDecompiled.java <outDir> <token> [<token> ...]
 //   ClassName   dump every function in that class (nested namespaces included)
-//   0x449408    dump the function at that image offset (as in symbols/*.csv)
+//   0x449408    dump the function at that image offset (as in symbols/*.csv); analyzeHeadless
+//               hands 0x... arguments to the script as decimal, so plain decimal is accepted too
 //   callsN      also dump functions called by the selection, N levels deep (e.g. calls2);
 //               std/boost/libc++ code and external thunks are skipped
 //   re:<regex>  match full function names (not usable through cmd.exe on Windows)
@@ -65,6 +66,8 @@ public class DumpDecompiled extends GhidraScript {
             else if (t.matches("calls\\d+")) depth = Integer.parseInt(t.substring(5));
             else if (t.startsWith("re:")) regexes.add(Pattern.compile(t.substring(3)));
             else if (t.matches("0x[0-9a-fA-F]+")) offsets.add(Long.parseLong(t.substring(2), 16));
+            // analyzeHeadless converts 0x... script arguments to decimal before the script sees them
+            else if (t.matches("\\d+")) offsets.add(Long.parseLong(t));
             else classes.add(t);
         }
 
