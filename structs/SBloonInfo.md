@@ -10,7 +10,7 @@ Source: `CBloonFactory::vf5` (0x3b7f70, the `.bloon` JSON parser), read by hand 
 |---|---|---|---|---|
 | `+0x00` | `std::vector<std::string>` | `ChildBloons` | empty | list-of-strings reader 0x381f4c, `x1 = info` |
 | `+0x38` | uint32 | (type flag?) | | stored from 0x3ba95c result |
-| `+0x3C` | int | rank — probably `RBE` (short key) | | reader 0x7b3e84; used by Strong targeting and First/Last tie-breaks (`CBloon::GetRank` 0x448c40) |
+| `+0x3C` | int | RBE (confirmed: Bloon Trap capacity and freeplay wave weight use it) | | reader 0x7b3e84; used by Strong targeting and First/Last tie-breaks (`CBloon::GetRBE` 0x448c40) |
 | `+0x44` | float | targeting radius (`Radius`?) | | added to tower range in every range check (`CBloon::GetTargetRadius` 0x448c58) |
 | `+0x48` | float | `BaseSpeed` | | number reader 0x7b3d7c, `x1 = info+0x48` |
 | `+0x4C` | float | `SpeedMultiplier` | 1.0 | `str 1.0f, [info+0x4c]` before read |

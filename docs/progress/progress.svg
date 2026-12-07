@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 14.00% total, 16.57% named code, 26 functions documented, 1835/18676 named</text>
-<rect x="0" y="30" width="140.0" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 14.22% total, 16.90% named code, 46 functions documented, 1857/18676 named</text>
+<rect x="0" y="30" width="142.2" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="348.0" height="328.2" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
 <rect x="2.0" y="48.0" width="344.0" height="312.2" fill="#8b2b2b" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 1341532 bytes, 5723 functions, 0 named, score 0.0%</title></rect>
@@ -36,7 +36,7 @@
 <rect x="145.1" y="420.2" width="30.3" height="33.4" fill="#a75b1f" stroke="#1b1f24" stroke-width="1"><title>CJSONWrapper: 12660 bytes, 30 functions, 8 named, score 19.4%</title></rect>
 <rect x="175.3" y="420.2" width="29.9" height="33.4" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CAssetBag: 12520 bytes, 36 functions, 3 named, score 9.6%</title></rect>
 <rect x="205.2" y="420.2" width="28.6" height="33.4" fill="#a35421" stroke="#1b1f24" stroke-width="1"><title>CPlayServicesInterface: 11988 bytes, 100 functions, 5 named, score 16.4%</title></rect>
-<rect x="233.9" y="420.2" width="28.3" height="33.4" fill="#a05022" stroke="#1b1f24" stroke-width="1"><title>CModifierStack: 11848 bytes, 47 functions, 3 named, score 14.8%</title></rect>
+<rect x="233.9" y="420.2" width="28.3" height="33.4" fill="#ab621d" stroke="#1b1f24" stroke-width="1"><title>CModifierStack: 11848 bytes, 47 functions, 11 named, score 21.9%</title></rect>
 <rect x="262.2" y="420.2" width="28.2" height="33.4" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>DGAnalytics_Redshift: 11812 bytes, 27 functions, 4 named, score 25.4%</title></rect>
 <rect x="290.4" y="420.2" width="27.8" height="33.4" fill="#923727" stroke="#1b1f24" stroke-width="1"><title>CScissorObject: 11648 bytes, 75 functions, 2 named, score 5.1%</title></rect>
 <rect x="318.2" y="420.2" width="27.8" height="33.4" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>CUnzippedFile: 11616 bytes, 51 functions, 2 named, score 2.2%</title></rect>
@@ -75,418 +75,416 @@
 <rect x="168.5" y="587.5" width="5.4" height="84.5" fill="#903428" stroke="#1b1f24" stroke-width="1"><title>CRenderLayer: 5752 bytes, 21 functions, 3 named, score 3.7%</title></rect>
 <rect x="174.0" y="501.6" width="172.0" height="170.4" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>209 more classes: 367332 bytes, 1551 functions, 245 named, score 15.3%</title></rect>
 <text x="177.0" y="512.6" fill="#f0f6fc" font-size="9">209 more classes</text>
-<rect x="348.0" y="34.0" width="276.5" height="377.9" fill="#11151a" stroke="#1b1f24"/>
-<text x="352.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Game core 21.3%</text>
-<rect x="350.0" y="48.0" width="100.5" height="79.2" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CTrackSelectionScreen: 99024 bytes, 69 functions, 4 named, score 18.2%</title></rect>
+<rect x="348.0" y="34.0" width="276.2" height="377.7" fill="#11151a" stroke="#1b1f24"/>
+<text x="352.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Game core 21.4%</text>
+<rect x="350.0" y="48.0" width="100.4" height="79.2" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CTrackSelectionScreen: 99024 bytes, 69 functions, 4 named, score 18.2%</title></rect>
 <text x="353.0" y="59.0" fill="#f0f6fc" font-size="9">CTrackSelection…</text>
-<rect x="450.5" y="48.0" width="99.6" height="79.2" fill="#ad651c" stroke="#1b1f24" stroke-width="1"><title>CGameScreen: 98116 bytes, 322 functions, 4 named, score 23.4%</title></rect>
-<text x="453.5" y="59.0" fill="#f0f6fc" font-size="9">CGameScreen</text>
-<rect x="550.0" y="48.0" width="72.4" height="79.2" fill="#a49b24" stroke="#1b1f24" stroke-width="1"><title>CGameProfile: 71376 bytes, 12 functions, 2 named, score 57.0%</title></rect>
-<text x="553.0" y="59.0" fill="#f0f6fc" font-size="9">CGameProfi…</text>
-<rect x="350.0" y="127.2" width="69.0" height="52.0" fill="#9a4424" stroke="#1b1f24" stroke-width="1"><title>CBaseFactory: 44636 bytes, 130 functions, 25 named, score 10.3%</title></rect>
+<rect x="450.4" y="48.0" width="99.5" height="79.2" fill="#ae671c" stroke="#1b1f24" stroke-width="1"><title>CGameScreen: 98116 bytes, 322 functions, 6 named, score 24.1%</title></rect>
+<text x="453.4" y="59.0" fill="#f0f6fc" font-size="9">CGameScreen</text>
+<rect x="549.9" y="48.0" width="72.4" height="79.2" fill="#a49b24" stroke="#1b1f24" stroke-width="1"><title>CGameProfile: 71376 bytes, 12 functions, 2 named, score 57.0%</title></rect>
+<text x="552.9" y="59.0" fill="#f0f6fc" font-size="9">CGameProfi…</text>
+<rect x="350.0" y="127.2" width="66.4" height="51.4" fill="#9b4624" stroke="#1b1f24" stroke-width="1"><title>CBaseFactory: 42468 bytes, 128 functions, 25 named, score 10.8%</title></rect>
 <text x="353.0" y="138.2" fill="#f0f6fc" font-size="9">CBaseFact…</text>
-<rect x="419.0" y="127.2" width="53.9" height="52.0" fill="#a35520" stroke="#1b1f24" stroke-width="1"><title>CTextureManager: 34852 bytes, 57 functions, 8 named, score 16.7%</title></rect>
-<text x="422.0" y="138.2" fill="#f0f6fc" font-size="9">CTextur…</text>
-<rect x="472.8" y="127.2" width="52.1" height="52.0" fill="#a05022" stroke="#1b1f24" stroke-width="1"><title>CDailyChallengeScreen: 33724 bytes, 32 functions, 2 named, score 14.8%</title></rect>
-<text x="475.8" y="138.2" fill="#f0f6fc" font-size="9">CDailyC…</text>
-<rect x="524.9" y="127.2" width="51.2" height="52.0" fill="#a6591f" stroke="#1b1f24" stroke-width="1"><title>CMapSelectItem: 33160 bytes, 37 functions, 2 named, score 18.3%</title></rect>
-<text x="527.9" y="138.2" fill="#f0f6fc" font-size="9">CMapSe…</text>
-<rect x="576.2" y="127.2" width="46.3" height="52.0" fill="#ac641d" stroke="#1b1f24" stroke-width="1"><title>CGameSelectPopup: 29956 bytes, 30 functions, 2 named, score 22.9%</title></rect>
-<text x="579.2" y="138.2" fill="#f0f6fc" font-size="9">CGameS…</text>
-<rect x="350.0" y="179.2" width="42.8" height="55.0" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CBloonsTD5Game: 29300 bytes, 97 functions, 4 named, score 25.4%</title></rect>
-<rect x="350.0" y="234.2" width="42.8" height="46.0" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>COdysseyManager: 24480 bytes, 32 functions, 3 named, score 15.4%</title></rect>
-<rect x="350.0" y="280.2" width="42.8" height="43.4" fill="#b4831d" stroke="#1b1f24" stroke-width="1"><title>CGameModeAddonScreen: 23096 bytes, 26 functions, 5 named, score 37.9%</title></rect>
-<rect x="350.0" y="323.6" width="42.8" height="43.2" fill="#ab621d" stroke="#1b1f24" stroke-width="1"><title>CGameHudScreen_Phone: 22992 bytes, 49 functions, 2 named, score 22.0%</title></rect>
-<rect x="350.0" y="366.8" width="42.8" height="43.1" fill="#a75c1f" stroke="#1b1f24" stroke-width="1"><title>CGameOverScreen: 22936 bytes, 31 functions, 1 named, score 19.5%</title></rect>
-<rect x="392.8" y="179.2" width="40.2" height="41.4" fill="#a25321" stroke="#1b1f24" stroke-width="1"><title>CGameModeScreen: 20744 bytes, 27 functions, 2 named, score 16.1%</title></rect>
-<rect x="433.0" y="179.2" width="39.5" height="41.4" fill="#a95f1e" stroke="#1b1f24" stroke-width="1"><title>CSpecialMissionSelectionScreen: 20352 bytes, 38 functions, 3 named, score 20.8%</title></rect>
-<rect x="472.5" y="179.2" width="38.6" height="41.4" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CMonkeyTeamManager: 19884 bytes, 29 functions, 6 named, score 23.6%</title></rect>
-<rect x="511.1" y="179.2" width="38.4" height="41.4" fill="#933827" stroke="#1b1f24" stroke-width="1"><title>*CGameScreen: 19772 bytes, 20 functions, 1 named, score 5.5%</title></rect>
-<rect x="549.4" y="179.2" width="37.1" height="41.4" fill="#9a4624" stroke="#1b1f24" stroke-width="1"><title>COdysseyInfoPanel: 19128 bytes, 28 functions, 2 named, score 10.8%</title></rect>
-<rect x="586.5" y="179.2" width="35.9" height="41.4" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CMissionInfoPanel: 18508 bytes, 18 functions, 4 named, score 46.4%</title></rect>
-<rect x="392.8" y="220.6" width="36.1" height="40.2" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>C_GameSFXManager: 18092 bytes, 25 functions, 1 named, score 0.8%</title></rect>
-<rect x="392.8" y="260.8" width="36.1" height="38.2" fill="#933927" stroke="#1b1f24" stroke-width="1"><title>ObjectManager: 17168 bytes, 40 functions, 7 named, score 5.8%</title></rect>
-<rect x="392.8" y="299.0" width="36.1" height="37.7" fill="#ab621d" stroke="#1b1f24" stroke-width="1"><title>CMissionSelectionScreen: 16936 bytes, 33 functions, 2 named, score 21.9%</title></rect>
-<rect x="392.8" y="336.6" width="36.1" height="36.7" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CGameRewardData: 16524 bytes, 9 functions, 2 named, score 10.4%</title></rect>
-<rect x="392.8" y="373.4" width="36.1" height="36.5" fill="#ac631d" stroke="#1b1f24" stroke-width="1"><title>COdysseyPathSelectionScreen: 16428 bytes, 22 functions, 2 named, score 22.6%</title></rect>
-<rect x="428.9" y="220.6" width="33.8" height="33.7" fill="#b1721c" stroke="#1b1f24" stroke-width="1"><title>CMixNMatchManager: 14184 bytes, 24 functions, 7 named, score 29.4%</title></rect>
-<rect x="428.9" y="254.3" width="33.8" height="32.5" fill="#953c26" stroke="#1b1f24" stroke-width="1"><title>CTimerTrackerGraph: 13700 bytes, 50 functions, 4 named, score 6.9%</title></rect>
-<rect x="428.9" y="286.8" width="33.8" height="32.0" fill="#b1731c" stroke="#1b1f24" stroke-width="1"><title>CShaderManager: 13488 bytes, 32 functions, 8 named, score 29.9%</title></rect>
-<rect x="428.9" y="318.9" width="33.8" height="30.5" fill="#943b27" stroke="#1b1f24" stroke-width="1"><title>CDailyRewardsManager: 12860 bytes, 30 functions, 1 named, score 6.6%</title></rect>
-<rect x="428.9" y="349.4" width="33.8" height="30.2" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CDailyChallengeSelectDifficulty: 12732 bytes, 15 functions, 5 named, score 25.6%</title></rect>
-<rect x="428.9" y="379.6" width="33.8" height="30.2" fill="#b1721c" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestManager: 12728 bytes, 25 functions, 7 named, score 29.2%</title></rect>
-<rect x="462.7" y="220.6" width="34.6" height="29.4" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>*CGameRuleFactory: 12684 bytes, 6 functions, 2 named, score 46.8%</title></rect>
-<rect x="497.4" y="220.6" width="33.9" height="29.4" fill="#aa601e" stroke="#1b1f24" stroke-width="1"><title>CTheCrucibleManager: 12428 bytes, 27 functions, 7 named, score 21.4%</title></rect>
-<rect x="531.3" y="220.6" width="31.0" height="29.4" fill="#b06c1c" stroke="#1b1f24" stroke-width="1"><title>COdysseyResultsPanel: 11348 bytes, 14 functions, 5 named, score 26.1%</title></rect>
-<rect x="562.3" y="220.6" width="31.0" height="29.4" fill="#913628" stroke="#1b1f24" stroke-width="1"><title>CInGameBorders: 11348 bytes, 17 functions, 1 named, score 4.4%</title></rect>
-<rect x="593.3" y="220.6" width="29.2" height="29.4" fill="#8e3129" stroke="#1b1f24" stroke-width="1"><title>CMapUnlockPopup: 10684 bytes, 17 functions, 1 named, score 2.6%</title></rect>
-<rect x="462.7" y="250.0" width="29.0" height="28.6" fill="#9c4823" stroke="#1b1f24" stroke-width="1"><title>CChallengeSelectionScreen: 10324 bytes, 38 functions, 2 named, score 11.8%</title></rect>
-<rect x="491.7" y="250.0" width="27.3" height="28.6" fill="#994424" stroke="#1b1f24" stroke-width="1"><title>CGameSystemPointers: 9740 bytes, 21 functions, 2 named, score 10.0%</title></rect>
-<rect x="519.0" y="250.0" width="26.0" height="28.6" fill="#b37f1d" stroke="#1b1f24" stroke-width="1"><title>CTrackCard: 9276 bytes, 10 functions, 5 named, score 35.8%</title></rect>
-<rect x="545.0" y="250.0" width="25.9" height="28.6" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>CCurlHttpRequestManager: 9252 bytes, 21 functions, 3 named, score 39.4%</title></rect>
-<rect x="571.0" y="250.0" width="25.8" height="28.6" fill="#ae671c" stroke="#1b1f24" stroke-width="1"><title>CPropManager: 9204 bytes, 34 functions, 6 named, score 24.0%</title></rect>
-<rect x="596.8" y="250.0" width="25.7" height="28.6" fill="#994225" stroke="#1b1f24" stroke-width="1"><title>CTrackListPopup: 9160 bytes, 20 functions, 2 named, score 9.5%</title></rect>
-<rect x="462.7" y="278.7" width="24.6" height="28.8" fill="#b27a1d" stroke="#1b1f24" stroke-width="1"><title>CMoreGamesScreen: 8836 bytes, 22 functions, 6 named, score 33.4%</title></rect>
-<rect x="462.7" y="307.5" width="24.6" height="26.3" fill="#903528" stroke="#1b1f24" stroke-width="1"><title>CMap: 8056 bytes, 8 functions, 1 named, score 4.0%</title></rect>
-<rect x="462.7" y="333.7" width="24.6" height="26.0" fill="#984125" stroke="#1b1f24" stroke-width="1"><title>CEventManager: 7972 bytes, 15 functions, 2 named, score 9.0%</title></rect>
-<rect x="462.7" y="359.7" width="24.6" height="25.6" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CTrackSelectData: 7864 bytes, 12 functions, 3 named, score 3.5%</title></rect>
-<rect x="462.7" y="385.4" width="24.6" height="24.5" fill="#963f26" stroke="#1b1f24" stroke-width="1"><title>COdysseyTrackInfoScrollerItem: 7516 bytes, 17 functions, 4 named, score 8.1%</title></rect>
-<rect x="487.4" y="278.7" width="25.6" height="23.0" fill="#9b4624" stroke="#1b1f24" stroke-width="1"><title>CMoreGamesData: 7348 bytes, 14 functions, 4 named, score 11.1%</title></rect>
-<rect x="487.4" y="301.7" width="25.6" height="22.2" fill="#b2791c" stroke="#1b1f24" stroke-width="1"><title>*CGameSetupFactory: 7100 bytes, 7 functions, 2 named, score 33.1%</title></rect>
-<rect x="487.4" y="323.9" width="25.6" height="22.0" fill="#8c2e2a" stroke="#1b1f24" stroke-width="1"><title>CMusicManager: 7008 bytes, 17 functions, 2 named, score 1.2%</title></rect>
-<rect x="487.4" y="345.9" width="25.6" height="21.6" fill="#a45620" stroke="#1b1f24" stroke-width="1"><title>CChallengeScoreReceivedScreen: 6880 bytes, 15 functions, 2 named, score 17.4%</title></rect>
-<rect x="487.4" y="367.4" width="25.6" height="21.3" fill="#ab631d" stroke="#1b1f24" stroke-width="1"><title>CFontManager: 6804 bytes, 14 functions, 3 named, score 22.3%</title></rect>
-<rect x="487.4" y="388.7" width="25.6" height="21.1" fill="#a45620" stroke="#1b1f24" stroke-width="1"><title>CChallengeAchievementReceivedScreen: 6748 bytes, 15 functions, 2 named, score 17.2%</title></rect>
-<rect x="513.0" y="278.7" width="22.5" height="23.9" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>SMapUnlockBundleData: 6696 bytes, 11 functions, 2 named, score 2.2%</title></rect>
-<rect x="535.5" y="278.7" width="22.4" height="23.9" fill="#b37f1d" stroke="#1b1f24" stroke-width="1"><title>*CTextureManager: 6652 bytes, 11 functions, 3 named, score 35.9%</title></rect>
-<rect x="557.9" y="278.7" width="22.3" height="23.9" fill="#a6591f" stroke="#1b1f24" stroke-width="1"><title>CPath: 6628 bytes, 11 functions, 4 named, score 18.4%</title></rect>
-<rect x="580.2" y="278.7" width="21.2" height="23.9" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>*CGameRewardData: 6308 bytes, 10 functions, 1 named, score 15.1%</title></rect>
-<rect x="601.4" y="278.7" width="21.1" height="23.9" fill="#a75c1f" stroke="#1b1f24" stroke-width="1"><title>COdysseyRewardItem: 6280 bytes, 17 functions, 2 named, score 19.5%</title></rect>
-<rect x="513.0" y="302.6" width="13.7" height="36.5" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CMasteryUnlockPopup: 6216 bytes, 15 functions, 1 named, score 3.6%</title></rect>
-<rect x="513.0" y="339.1" width="13.7" height="35.9" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>*CBaseFactory: 6120 bytes, 20 functions, 20 named, score 60.0%</title></rect>
-<rect x="513.0" y="375.0" width="13.7" height="34.9" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>COdysseyPathDisplay: 5940 bytes, 23 functions, 2 named, score 39.4%</title></rect>
-<rect x="526.7" y="302.6" width="95.8" height="107.3" fill="#a35520" stroke="#1b1f24" stroke-width="1"><title>61 more classes: 127912 bytes, 449 functions, 102 named, score 16.8%</title></rect>
-<text x="529.7" y="313.6" fill="#f0f6fc" font-size="9">61 more classe…</text>
-<rect x="348.0" y="411.9" width="276.5" height="262.1" fill="#11151a" stroke="#1b1f24"/>
-<text x="352.0" y="422.9" fill="#e6edf3" font-size="10" font-weight="bold">Third-party</text>
-<rect x="350.0" y="425.9" width="144.8" height="246.1" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>std: 452452 bytes, 1943 functions, 34 named, score 5.2%</title></rect>
-<text x="353.0" y="436.9" fill="#f0f6fc" font-size="9">std</text>
-<rect x="494.8" y="425.9" width="127.6" height="194.2" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>boost: 314708 bytes, 1366 functions, 70 named, score 5.2%</title></rect>
-<text x="497.8" y="436.9" fill="#f0f6fc" font-size="9">boost</text>
-<rect x="494.8" y="620.1" width="47.7" height="51.9" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>sha1wrapper: 31428 bytes, 94 functions, 3 named, score 1.1%</title></rect>
-<text x="497.8" y="631.1" fill="#f0f6fc" font-size="9">sha1wr…</text>
-<rect x="542.5" y="620.1" width="28.4" height="51.9" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlDocument: 18708 bytes, 35 functions, 2 named, score 3.8%</title></rect>
-<rect x="570.9" y="620.1" width="31.8" height="24.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlElement: 9844 bytes, 23 functions, 2 named, score 13.4%</title></rect>
-<rect x="602.7" y="620.1" width="19.7" height="24.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>__cxxabiv1: 6096 bytes, 34 functions, 0 named, score 22.1%</title></rect>
-<rect x="570.9" y="644.5" width="15.3" height="27.5" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlDeclaration: 5332 bytes, 12 functions, 1 named, score 26.2%</title></rect>
-<rect x="586.2" y="644.5" width="16.7" height="18.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlStylesheetReference: 3880 bytes, 10 functions, 2 named, score 28.0%</title></rect>
-<rect x="586.2" y="662.8" width="16.7" height="9.2" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>md5wrapper: 1944 bytes, 8 functions, 3 named, score 30.2%</title></rect>
-<rect x="602.8" y="644.5" width="10.0" height="12.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlAttribute: 1564 bytes, 4 functions, 2 named, score 29.1%</title></rect>
-<rect x="612.9" y="644.5" width="9.6" height="12.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlComment: 1496 bytes, 19 functions, 0 named, score 25.0%</title></rect>
-<rect x="602.8" y="656.7" width="14.0" height="8.2" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlText: 1468 bytes, 7 functions, 0 named, score 25.0%</title></rect>
-<rect x="602.8" y="665.0" width="14.0" height="7.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlNode: 1248 bytes, 12 functions, 5 named, score 21.8%</title></rect>
-<rect x="616.9" y="656.7" width="5.6" height="15.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlUnknown: 1084 bytes, 8 functions, 0 named, score 23.0%</title></rect>
-<rect x="624.5" y="34.0" width="375.5" height="189.7" fill="#11151a" stroke="#1b1f24"/>
-<text x="628.5" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 16.4%</text>
-<rect x="626.5" y="48.0" width="60.0" height="87.9" fill="#a04f22" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 68408 bytes, 64 functions, 5 named, score 14.7%</title></rect>
-<text x="629.5" y="59.0" fill="#f0f6fc" font-size="9">CTowerFa…</text>
-<rect x="626.5" y="135.9" width="60.0" height="85.8" fill="#933927" stroke="#1b1f24" stroke-width="1"><title>CWeaponFactory: 66824 bytes, 50 functions, 5 named, score 5.9%</title></rect>
-<text x="629.5" y="146.9" fill="#f0f6fc" font-size="9">CWeaponF…</text>
-<rect x="686.5" y="48.0" width="46.4" height="83.5" fill="#9c4923" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeScreen_Phone: 50180 bytes, 75 functions, 3 named, score 11.9%</title></rect>
-<text x="689.5" y="59.0" fill="#f0f6fc" font-size="9">CTower…</text>
-<rect x="686.5" y="131.5" width="46.4" height="55.8" fill="#b58d1e" stroke="#1b1f24" stroke-width="1"><title>CUpgradeShopScreen: 33532 bytes, 75 functions, 4 named, score 43.3%</title></rect>
-<text x="689.5" y="142.5" fill="#f0f6fc" font-size="9">CUpgra…</text>
-<rect x="686.5" y="187.3" width="46.4" height="34.4" fill="#b06e1c" stroke="#1b1f24" stroke-width="1"><title>CPreferredMonkeyManager: 20680 bytes, 36 functions, 6 named, score 27.2%</title></rect>
-<text x="689.5" y="198.3" fill="#f0f6fc" font-size="9">CPrefe…</text>
-<rect x="732.9" y="48.0" width="39.7" height="40.1" fill="#923728" stroke="#1b1f24" stroke-width="1"><title>CAircraftManager: 20656 bytes, 54 functions, 3 named, score 4.9%</title></rect>
-<rect x="732.9" y="88.1" width="39.7" height="36.9" fill="#a25321" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionScreen_Phone: 19008 bytes, 40 functions, 2 named, score 16.1%</title></rect>
-<rect x="732.9" y="125.0" width="39.7" height="36.4" fill="#ab621d" stroke="#1b1f24" stroke-width="1"><title>CMonkeyLabScreen: 18764 bytes, 34 functions, 3 named, score 22.2%</title></rect>
-<rect x="732.9" y="161.4" width="39.7" height="31.6" fill="#b2771c" stroke="#1b1f24" stroke-width="1"><title>CTowerInfoItem: 16292 bytes, 18 functions, 2 named, score 32.0%</title></rect>
-<rect x="732.9" y="193.0" width="39.7" height="28.7" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>CTowerTargetingFilter: 14792 bytes, 3 functions, 1 named, score 1.1%</title></rect>
-<rect x="772.6" y="48.0" width="30.2" height="37.7" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradedEvent: 14740 bytes, 22 functions, 0 named, score 0.0%</title></rect>
-<rect x="772.6" y="85.7" width="30.2" height="36.1" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionScreen_Phone5: 14112 bytes, 24 functions, 1 named, score 18.2%</title></rect>
-<rect x="772.6" y="121.8" width="30.2" height="35.9" fill="#b37e1d" stroke="#1b1f24" stroke-width="1"><title>CSpecialAgentScreen: 14020 bytes, 36 functions, 4 named, score 35.7%</title></rect>
-<rect x="772.6" y="157.6" width="30.2" height="34.4" fill="#b1751c" stroke="#1b1f24" stroke-width="1"><title>CSpecialtiesScreen: 13436 bytes, 37 functions, 3 named, score 30.7%</title></rect>
-<rect x="772.6" y="192.0" width="30.2" height="29.7" fill="#ae671c" stroke="#1b1f24" stroke-width="1"><title>CTowerPlacementScreen: 11608 bytes, 28 functions, 3 named, score 23.9%</title></rect>
-<rect x="802.7" y="48.0" width="27.7" height="32.1" fill="#a75b1f" stroke="#1b1f24" stroke-width="1"><title>CBaseTower: 11544 bytes, 42 functions, 4 named, score 19.4%</title></rect>
-<rect x="802.7" y="80.1" width="27.7" height="30.1" fill="#b37d1d" stroke="#1b1f24" stroke-width="1"><title>CSpecialtyBuildingItem: 10808 bytes, 18 functions, 2 named, score 35.1%</title></rect>
-<rect x="802.7" y="110.2" width="27.7" height="28.7" fill="#a65a1f" stroke="#1b1f24" stroke-width="1"><title>CTowerInfoScreen: 10308 bytes, 52 functions, 2 named, score 18.7%</title></rect>
-<rect x="802.7" y="138.9" width="27.7" height="27.9" fill="#8d2f2a" stroke="#1b1f24" stroke-width="1"><title>CDamageSpreadTask: 10028 bytes, 16 functions, 1 named, score 1.6%</title></rect>
-<rect x="802.7" y="166.8" width="27.7" height="27.7" fill="#943b26" stroke="#1b1f24" stroke-width="1"><title>CAircraft: 9948 bytes, 51 functions, 2 named, score 6.7%</title></rect>
-<rect x="802.7" y="194.5" width="27.7" height="27.2" fill="#a6591f" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionButtons: 9760 bytes, 20 functions, 2 named, score 18.6%</title></rect>
-<rect x="830.5" y="48.0" width="26.2" height="28.0" fill="#b2781c" stroke="#1b1f24" stroke-width="1"><title>CProjectile: 9520 bytes, 31 functions, 8 named, score 32.5%</title></rect>
-<rect x="856.6" y="48.0" width="25.5" height="28.0" fill="#a55720" stroke="#1b1f24" stroke-width="1"><title>CInGameTowerSelectionScreen: 9280 bytes, 27 functions, 2 named, score 17.8%</title></rect>
-<rect x="882.2" y="48.0" width="23.9" height="28.0" fill="#af691c" stroke="#1b1f24" stroke-width="1"><title>CAgentItem: 8696 bytes, 16 functions, 2 named, score 24.9%</title></rect>
-<rect x="906.1" y="48.0" width="23.6" height="28.0" fill="#933927" stroke="#1b1f24" stroke-width="1"><title>CTowerLevelUpScreen: 8564 bytes, 18 functions, 1 named, score 5.8%</title></rect>
-<rect x="929.6" y="48.0" width="22.9" height="28.0" fill="#b06c1c" stroke="#1b1f24" stroke-width="1"><title>CSpecialtyFactory: 8336 bytes, 2 functions, 1 named, score 26.1%</title></rect>
-<rect x="952.6" y="48.0" width="22.8" height="28.0" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CMonkeyLabItem: 8296 bytes, 17 functions, 5 named, score 25.9%</title></rect>
-<rect x="975.4" y="48.0" width="22.6" height="28.0" fill="#b27a1d" stroke="#1b1f24" stroke-width="1"><title>CWeapon: 8228 bytes, 34 functions, 4 named, score 33.5%</title></rect>
-<rect x="830.5" y="76.0" width="24.4" height="25.9" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CTowerUnlockScreen: 8196 bytes, 19 functions, 1 named, score 15.8%</title></rect>
-<rect x="830.5" y="101.9" width="24.4" height="25.3" fill="#963f26" stroke="#1b1f24" stroke-width="1"><title>CTowerTargetScreen: 8004 bytes, 22 functions, 1 named, score 8.1%</title></rect>
-<rect x="830.5" y="127.2" width="24.4" height="24.4" fill="#ac631d" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionScreen_Base: 7720 bytes, 11 functions, 2 named, score 22.4%</title></rect>
-<rect x="830.5" y="151.6" width="24.4" height="23.8" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CWeaponTaskMovement: 7544 bytes, 24 functions, 1 named, score 0.3%</title></rect>
-<rect x="830.5" y="175.5" width="24.4" height="23.4" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeItem: 7420 bytes, 10 functions, 2 named, score 15.4%</title></rect>
-<rect x="830.5" y="198.9" width="24.4" height="22.8" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CMultiFireTask: 7204 bytes, 18 functions, 3 named, score 9.7%</title></rect>
-<rect x="854.9" y="76.0" width="25.0" height="21.2" fill="#8f3329" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeScreen: 6860 bytes, 11 functions, 1 named, score 3.3%</title></rect>
-<rect x="879.8" y="76.0" width="24.7" height="21.2" fill="#b37e1d" stroke="#1b1f24" stroke-width="1"><title>CSpecialtyBuildingUpgradeItem: 6776 bytes, 16 functions, 2 named, score 35.3%</title></rect>
-<rect x="904.5" y="76.0" width="24.4" height="21.2" fill="#b69b1f" stroke="#1b1f24" stroke-width="1"><title>*CProjectileSkinDataList: 6700 bytes, 4 functions, 2 named, score 50.5%</title></rect>
-<rect x="928.8" y="76.0" width="23.2" height="21.2" fill="#aa601e" stroke="#1b1f24" stroke-width="1"><title>CApplyTowerModifierTask: 6364 bytes, 35 functions, 3 named, score 21.2%</title></rect>
-<rect x="952.0" y="76.0" width="23.1" height="21.2" fill="#a45520" stroke="#1b1f24" stroke-width="1"><title>CSlowTowersAbility: 6348 bytes, 18 functions, 2 named, score 17.0%</title></rect>
-<rect x="975.1" y="76.0" width="22.9" height="21.2" fill="#b09b20" stroke="#1b1f24" stroke-width="1"><title>PreferredMonkeyEvent: 6300 bytes, 5 functions, 2 named, score 52.6%</title></rect>
-<rect x="854.9" y="97.2" width="21.8" height="22.0" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeInfoBox: 6220 bytes, 16 functions, 2 named, score 13.8%</title></rect>
-<rect x="854.9" y="119.2" width="21.8" height="21.4" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>SAircraftPathData: 6052 bytes, 6 functions, 0 named, score 0.0%</title></rect>
-<rect x="854.9" y="140.6" width="21.8" height="20.8" fill="#913628" stroke="#1b1f24" stroke-width="1"><title>CompoundTask: 5888 bytes, 18 functions, 2 named, score 4.4%</title></rect>
-<rect x="854.9" y="161.4" width="21.8" height="20.1" fill="#963d26" stroke="#1b1f24" stroke-width="1"><title>CFakeSubscriptionAwardScreen: 5696 bytes, 21 functions, 1 named, score 7.5%</title></rect>
-<rect x="854.9" y="181.5" width="21.8" height="20.1" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CChainWeaponTask: 5680 bytes, 17 functions, 3 named, score 15.8%</title></rect>
-<rect x="854.9" y="201.6" width="21.8" height="20.1" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CLaunchAircraftTask: 5676 bytes, 13 functions, 4 named, score 9.6%</title></rect>
-<rect x="876.7" y="97.2" width="21.2" height="20.1" fill="#9f9b25" stroke="#1b1f24" stroke-width="1"><title>CCardUpgrades: 5532 bytes, 6 functions, 5 named, score 58.7%</title></rect>
-<rect x="897.9" y="97.2" width="21.1" height="20.1" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CBossStunProjectile: 5500 bytes, 11 functions, 3 named, score 25.4%</title></rect>
-<rect x="918.9" y="97.2" width="20.4" height="20.1" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>STowerTargetScreenData: 5332 bytes, 7 functions, 0 named, score 0.0%</title></rect>
-<rect x="939.4" y="97.2" width="20.2" height="20.1" fill="#a15022" stroke="#1b1f24" stroke-width="1"><title>CAircraftPathScreen: 5276 bytes, 27 functions, 1 named, score 14.9%</title></rect>
-<rect x="959.6" y="97.2" width="19.5" height="20.1" fill="#963e26" stroke="#1b1f24" stroke-width="1"><title>CSacrificeTask: 5084 bytes, 13 functions, 3 named, score 7.7%</title></rect>
-<rect x="979.0" y="97.2" width="19.0" height="20.1" fill="#9f4e22" stroke="#1b1f24" stroke-width="1"><title>CCreateTowerTask: 4952 bytes, 17 functions, 5 named, score 14.0%</title></rect>
-<rect x="876.7" y="117.4" width="17.8" height="21.3" fill="#963e26" stroke="#1b1f24" stroke-width="1"><title>CBloonSpawnedEventWeaponTask: 4904 bytes, 23 functions, 2 named, score 7.8%</title></rect>
-<rect x="876.7" y="138.7" width="17.8" height="21.1" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CRandomFireTask: 4868 bytes, 12 functions, 1 named, score 3.4%</title></rect>
-<rect x="876.7" y="159.8" width="17.8" height="21.0" fill="#9b4724" stroke="#1b1f24" stroke-width="1"><title>CTextEffectTask: 4848 bytes, 18 functions, 3 named, score 11.3%</title></rect>
-<rect x="876.7" y="180.8" width="17.8" height="20.6" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>SSpecialityBuildingPurchasedEvent: 4756 bytes, 9 functions, 0 named, score 1.1%</title></rect>
-<rect x="876.7" y="201.5" width="17.8" height="20.2" fill="#a05022" stroke="#1b1f24" stroke-width="1"><title>CTimerFireTask: 4656 bytes, 15 functions, 4 named, score 14.8%</title></rect>
-<rect x="894.4" y="117.4" width="34.7" height="10.3" fill="#943b27" stroke="#1b1f24" stroke-width="1"><title>CGlueStatusEffect: 4648 bytes, 16 functions, 1 named, score 6.6%</title></rect>
-<rect x="929.1" y="117.4" width="34.6" height="10.3" fill="#ad651d" stroke="#1b1f24" stroke-width="1"><title>CCollectableTask: 4632 bytes, 16 functions, 6 named, score 23.3%</title></rect>
-<rect x="963.7" y="117.4" width="34.3" height="10.3" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CRBELimitedProjectile: 4596 bytes, 16 functions, 2 named, score 10.6%</title></rect>
-<rect x="894.4" y="127.7" width="103.6" height="94.0" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>70 more classes: 126204 bytes, 494 functions, 74 named, score 10.6%</title></rect>
-<text x="897.4" y="138.7" fill="#f0f6fc" font-size="9">70 more classes</text>
-<rect x="624.5" y="223.7" width="375.5" height="187.9" fill="#11151a" stroke="#1b1f24"/>
-<text x="628.5" y="234.7" fill="#e6edf3" font-size="10" font-weight="bold">UI &amp; screens 18.4%</text>
-<rect x="626.5" y="237.7" width="50.5" height="65.1" fill="#b37c1d" stroke="#1b1f24" stroke-width="1"><title>CMainMenuScreen_Phone: 42640 bytes, 64 functions, 4 named, score 34.4%</title></rect>
-<text x="629.5" y="248.7" fill="#f0f6fc" font-size="9">CMainM…</text>
-<rect x="626.5" y="302.8" width="50.5" height="58.1" fill="#b58c1e" stroke="#1b1f24" stroke-width="1"><title>CShopPopUp: 38048 bytes, 49 functions, 6 named, score 42.4%</title></rect>
-<text x="629.5" y="313.8" fill="#f0f6fc" font-size="9">CShopP…</text>
-<rect x="626.5" y="360.9" width="50.5" height="48.7" fill="#9c4923" stroke="#1b1f24" stroke-width="1"><title>CAchievementPopupScreen: 31872 bytes, 64 functions, 2 named, score 12.0%</title></rect>
-<text x="629.5" y="371.9" fill="#f0f6fc" font-size="9">CAchie…</text>
-<rect x="676.9" y="237.7" width="50.3" height="44.1" fill="#ae661c" stroke="#1b1f24" stroke-width="1"><title>CMainMenuScreen: 28736 bytes, 75 functions, 4 named, score 23.7%</title></rect>
-<text x="679.9" y="248.7" fill="#f0f6fc" font-size="9">CMainM…</text>
-<rect x="676.9" y="281.7" width="50.3" height="43.1" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>CAbilitiesSelectionScreen_Phone: 28100 bytes, 90 functions, 1 named, score 13.9%</title></rect>
-<text x="679.9" y="292.7" fill="#f0f6fc" font-size="9">CAbili…</text>
-<rect x="676.9" y="324.8" width="50.3" height="42.8" fill="#aa601e" stroke="#1b1f24" stroke-width="1"><title>CWinScreen: 27940 bytes, 23 functions, 7 named, score 21.1%</title></rect>
-<text x="679.9" y="335.8" fill="#f0f6fc" font-size="9">CWinSc…</text>
-<rect x="676.9" y="367.6" width="50.3" height="41.9" fill="#aa601e" stroke="#1b1f24" stroke-width="1"><title>CHallOfFameLeaderboardsScreen: 27348 bytes, 42 functions, 2 named, score 21.2%</title></rect>
-<text x="679.9" y="378.6" fill="#f0f6fc" font-size="9">CHallO…</text>
-<rect x="727.2" y="237.7" width="42.7" height="44.5" fill="#913628" stroke="#1b1f24" stroke-width="1"><title>CStoreInterface: 24652 bytes, 55 functions, 5 named, score 4.4%</title></rect>
-<rect x="727.2" y="282.2" width="42.7" height="42.8" fill="#943a27" stroke="#1b1f24" stroke-width="1"><title>CFriendSelectionScreen: 23692 bytes, 35 functions, 2 named, score 6.1%</title></rect>
-<rect x="727.2" y="325.0" width="42.7" height="42.6" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CColouredButton: 23560 bytes, 79 functions, 3 named, score 3.5%</title></rect>
-<rect x="727.2" y="367.6" width="42.7" height="42.0" fill="#b1741c" stroke="#1b1f24" stroke-width="1"><title>CHallOfFameScreen: 23256 bytes, 49 functions, 6 named, score 30.1%</title></rect>
-<rect x="769.8" y="237.7" width="36.3" height="45.0" fill="#ab611d" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestInfoPanel: 21228 bytes, 21 functions, 2 named, score 21.8%</title></rect>
-<rect x="769.8" y="282.7" width="36.3" height="44.2" fill="#a35520" stroke="#1b1f24" stroke-width="1"><title>CAbilitiesSelectionScreen_Phone5: 20844 bytes, 69 functions, 2 named, score 16.8%</title></rect>
-<rect x="769.8" y="326.9" width="36.3" height="42.2" fill="#974025" stroke="#1b1f24" stroke-width="1"><title>CSaveDataScreen: 19880 bytes, 35 functions, 1 named, score 8.5%</title></rect>
-<rect x="769.8" y="369.1" width="36.3" height="40.4" fill="#aa601e" stroke="#1b1f24" stroke-width="1"><title>CPauseScreen: 19060 bytes, 27 functions, 2 named, score 21.3%</title></rect>
-<rect x="806.1" y="237.7" width="36.8" height="36.3" fill="#943a27" stroke="#1b1f24" stroke-width="1"><title>CRewardedAdPopup: 17356 bytes, 49 functions, 5 named, score 6.2%</title></rect>
-<rect x="806.1" y="274.0" width="36.8" height="36.1" fill="#9e4b23" stroke="#1b1f24" stroke-width="1"><title>CTipsScreen: 17272 bytes, 22 functions, 1 named, score 13.0%</title></rect>
-<rect x="806.1" y="310.1" width="36.8" height="35.4" fill="#b58d1e" stroke="#1b1f24" stroke-width="1"><title>DroidStoreInterface: 16916 bytes, 33 functions, 13 named, score 43.0%</title></rect>
-<rect x="806.1" y="345.5" width="36.8" height="34.8" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>SDailyRewardPopupData: 16644 bytes, 7 functions, 2 named, score 0.4%</title></rect>
-<rect x="806.1" y="380.4" width="36.8" height="29.2" fill="#a45720" stroke="#1b1f24" stroke-width="1"><title>CTextInputScreen: 13944 bytes, 27 functions, 2 named, score 17.6%</title></rect>
-<rect x="843.0" y="237.7" width="34.6" height="28.7" fill="#903428" stroke="#1b1f24" stroke-width="1"><title>SBuyPopupData: 12880 bytes, 15 functions, 4 named, score 3.8%</title></rect>
-<rect x="877.6" y="237.7" width="32.0" height="28.7" fill="#963e26" stroke="#1b1f24" stroke-width="1"><title>CEarnMonkeyMoneyButton: 11916 bytes, 26 functions, 1 named, score 7.9%</title></rect>
-<rect x="909.6" y="237.7" width="31.9" height="28.7" fill="#8f3229" stroke="#1b1f24" stroke-width="1"><title>CStatsPanel: 11852 bytes, 14 functions, 3 named, score 2.9%</title></rect>
-<rect x="941.5" y="237.7" width="29.4" height="28.7" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>CBaseButton: 10940 bytes, 32 functions, 4 named, score 13.5%</title></rect>
-<rect x="970.9" y="237.7" width="27.1" height="28.7" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>CBuyPopup: 10084 bytes, 18 functions, 2 named, score 39.7%</title></rect>
-<rect x="843.0" y="266.3" width="26.1" height="29.6" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>CBuyPopupCard: 10008 bytes, 17 functions, 2 named, score 39.5%</title></rect>
-<rect x="843.0" y="295.9" width="26.1" height="29.1" fill="#b58b1e" stroke="#1b1f24" stroke-width="1"><title>CTextObject: 9844 bytes, 14 functions, 7 named, score 42.2%</title></rect>
-<rect x="843.0" y="325.0" width="26.1" height="28.8" fill="#ad651d" stroke="#1b1f24" stroke-width="1"><title>CSettingsScreen: 9756 bytes, 20 functions, 1 named, score 23.2%</title></rect>
-<rect x="843.0" y="353.8" width="26.1" height="27.9" fill="#a04f22" stroke="#1b1f24" stroke-width="1"><title>CBloonsBaseScreen: 9448 bytes, 18 functions, 7 named, score 14.4%</title></rect>
-<rect x="843.0" y="381.7" width="26.1" height="27.8" fill="#994425" stroke="#1b1f24" stroke-width="1"><title>CToggleUnlockPopup: 9412 bytes, 18 functions, 1 named, score 10.0%</title></rect>
-<rect x="869.0" y="266.3" width="26.8" height="26.8" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CLicenseScreen: 9320 bytes, 16 functions, 5 named, score 9.9%</title></rect>
-<rect x="895.8" y="266.3" width="26.8" height="26.8" fill="#963e26" stroke="#1b1f24" stroke-width="1"><title>CShopPopUpButton: 9316 bytes, 16 functions, 2 named, score 7.6%</title></rect>
-<rect x="922.6" y="266.3" width="26.4" height="26.8" fill="#ae671c" stroke="#1b1f24" stroke-width="1"><title>CDailyRewardPopup: 9208 bytes, 18 functions, 2 named, score 24.0%</title></rect>
-<rect x="949.0" y="266.3" width="24.7" height="26.8" fill="#b2781c" stroke="#1b1f24" stroke-width="1"><title>CPromoScreen: 8588 bytes, 21 functions, 3 named, score 32.3%</title></rect>
-<rect x="973.7" y="266.3" width="24.3" height="26.8" fill="#903428" stroke="#1b1f24" stroke-width="1"><title>SGenericConfirmationScreenData: 8472 bytes, 15 functions, 2 named, score 3.6%</title></rect>
-<rect x="869.0" y="293.2" width="25.9" height="24.9" fill="#b2791c" stroke="#1b1f24" stroke-width="1"><title>CShopItemCard: 8372 bytes, 17 functions, 2 named, score 32.7%</title></rect>
-<rect x="869.0" y="318.1" width="25.9" height="23.8" fill="#953c26" stroke="#1b1f24" stroke-width="1"><title>CManualTargetScreen: 8000 bytes, 25 functions, 1 named, score 6.9%</title></rect>
-<rect x="869.0" y="341.9" width="25.9" height="22.9" fill="#b2771c" stroke="#1b1f24" stroke-width="1"><title>CPopupScreenBase: 7692 bytes, 14 functions, 6 named, score 32.0%</title></rect>
-<rect x="869.0" y="364.8" width="25.9" height="22.8" fill="#973f26" stroke="#1b1f24" stroke-width="1"><title>CTransitionScreen: 7652 bytes, 14 functions, 1 named, score 8.3%</title></rect>
-<rect x="869.0" y="387.5" width="25.9" height="22.0" fill="#a35421" stroke="#1b1f24" stroke-width="1"><title>CAchievementScrollerItem: 7408 bytes, 31 functions, 2 named, score 16.5%</title></rect>
-<rect x="894.9" y="293.2" width="22.7" height="23.6" fill="#943b27" stroke="#1b1f24" stroke-width="1"><title>CBaseUnlockPopup: 6956 bytes, 21 functions, 1 named, score 6.5%</title></rect>
-<rect x="917.7" y="293.2" width="21.3" height="23.6" fill="#963d26" stroke="#1b1f24" stroke-width="1"><title>CRenderableTextureObject: 6520 bytes, 19 functions, 4 named, score 7.5%</title></rect>
-<rect x="939.0" y="293.2" width="21.0" height="23.6" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CAbilitySelectionButton: 6412 bytes, 19 functions, 3 named, score 10.4%</title></rect>
-<rect x="959.9" y="293.2" width="19.7" height="23.6" fill="#ac641d" stroke="#1b1f24" stroke-width="1"><title>CDynamicScroller: 6032 bytes, 12 functions, 2 named, score 22.9%</title></rect>
-<rect x="979.6" y="293.2" width="18.4" height="23.6" fill="#b06d1c" stroke="#1b1f24" stroke-width="1"><title>CTextureLoader: 5624 bytes, 23 functions, 4 named, score 26.9%</title></rect>
-<rect x="894.9" y="316.7" width="22.7" height="18.9" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CMainButton: 5588 bytes, 21 functions, 2 named, score 15.7%</title></rect>
-<rect x="894.9" y="335.7" width="22.7" height="18.9" fill="#b59b1f" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestsPopup: 5576 bytes, 24 functions, 9 named, score 50.8%</title></rect>
-<rect x="894.9" y="354.6" width="22.7" height="18.7" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>SLanguageScreenData: 5516 bytes, 8 functions, 0 named, score 0.0%</title></rect>
-<rect x="894.9" y="373.3" width="22.7" height="18.3" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>CBaseScrollerItem: 5404 bytes, 9 functions, 1 named, score 0.9%</title></rect>
-<rect x="894.9" y="391.6" width="22.7" height="18.0" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>STransitionScreenData: 5312 bytes, 6 functions, 0 named, score 0.0%</title></rect>
-<rect x="917.7" y="316.7" width="21.3" height="19.2" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>SCurrencyRewardScreenData: 5312 bytes, 6 functions, 0 named, score 0.0%</title></rect>
-<rect x="939.0" y="316.7" width="20.2" height="19.2" fill="#a55720" stroke="#1b1f24" stroke-width="1"><title>CHintsScreen: 5036 bytes, 23 functions, 7 named, score 17.7%</title></rect>
-<rect x="959.2" y="316.7" width="19.4" height="19.2" fill="#9c4923" stroke="#1b1f24" stroke-width="1"><title>SFriendSelectionScreenData: 4832 bytes, 12 functions, 3 named, score 11.9%</title></rect>
-<rect x="978.7" y="316.7" width="19.3" height="19.2" fill="#963f26" stroke="#1b1f24" stroke-width="1"><title>CFriendScrollerItem: 4816 bytes, 13 functions, 2 named, score 8.1%</title></rect>
-<rect x="917.7" y="335.9" width="18.8" height="19.4" fill="#9b4624" stroke="#1b1f24" stroke-width="1"><title>CGenericConfirmationScreen: 4744 bytes, 16 functions, 1 named, score 11.0%</title></rect>
-<rect x="917.7" y="355.4" width="18.8" height="19.4" fill="#9d4a23" stroke="#1b1f24" stroke-width="1"><title>CConfirmationScreen: 4728 bytes, 15 functions, 1 named, score 12.5%</title></rect>
-<rect x="917.7" y="374.7" width="18.8" height="17.7" fill="#953d26" stroke="#1b1f24" stroke-width="1"><title>CProcessingScreen: 4312 bytes, 15 functions, 2 named, score 7.3%</title></rect>
-<rect x="917.7" y="392.4" width="18.8" height="17.2" fill="#ad651d" stroke="#1b1f24" stroke-width="1"><title>GLTextureLoader: 4196 bytes, 18 functions, 4 named, score 23.0%</title></rect>
-<rect x="936.5" y="335.9" width="31.1" height="10.1" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CAlertScreen: 4080 bytes, 18 functions, 1 named, score 10.5%</title></rect>
-<rect x="967.6" y="335.9" width="30.4" height="10.1" fill="#b1711c" stroke="#1b1f24" stroke-width="1"><title>CLanguageScreen: 3996 bytes, 25 functions, 5 named, score 28.9%</title></rect>
-<rect x="936.5" y="346.0" width="61.5" height="63.5" fill="#a65a1f" stroke="#1b1f24" stroke-width="1"><title>34 more classes: 50704 bytes, 213 functions, 65 named, score 18.8%</title></rect>
-<text x="939.5" y="357.0" fill="#f0f6fc" font-size="9">34 more …</text>
-<rect x="624.5" y="411.6" width="181.3" height="262.4" fill="#11151a" stroke="#1b1f24"/>
-<text x="628.5" y="422.6" fill="#e6edf3" font-size="10" font-weight="bold">Profile, events &amp; economy 13.0%</text>
-<rect x="626.5" y="425.6" width="127.8" height="109.5" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CPlayerProfileV1: 178996 bytes, 112 functions, 2 named, score 15.8%</title></rect>
-<text x="629.5" y="436.6" fill="#f0f6fc" font-size="9">CPlayerProfileV1</text>
-<rect x="754.2" y="425.6" width="49.5" height="109.5" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CNKUniqueDeviceIdEvent: 69396 bytes, 160 functions, 2 named, score 0.1%</title></rect>
-<text x="757.2" y="436.6" fill="#f0f6fc" font-size="9">CNKUni…</text>
-<rect x="626.5" y="535.1" width="55.8" height="68.5" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CMoneyUpdatedEvent: 48912 bytes, 64 functions, 0 named, score 0.0%</title></rect>
-<text x="629.5" y="546.1" fill="#f0f6fc" font-size="9">CMoneyU…</text>
-<rect x="626.5" y="603.6" width="55.8" height="68.4" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>NKSKUSettingsUpdatedEvent: 48812 bytes, 114 functions, 0 named, score 0.2%</title></rect>
-<text x="629.5" y="614.6" fill="#f0f6fc" font-size="9">NKSKUSe…</text>
-<rect x="682.2" y="535.1" width="65.0" height="37.8" fill="#943b27" stroke="#1b1f24" stroke-width="1"><title>CSocialLeaderboard: 31480 bytes, 33 functions, 5 named, score 6.5%</title></rect>
-<text x="685.2" y="546.1" fill="#f0f6fc" font-size="9">CSocialLe…</text>
-<rect x="747.3" y="535.1" width="31.4" height="37.8" fill="#b6921e" stroke="#1b1f24" stroke-width="1"><title>SpecialTimedEventHelper: 15216 bytes, 8 functions, 4 named, score 45.6%</title></rect>
-<rect x="778.7" y="535.1" width="25.0" height="37.8" fill="#ae671c" stroke="#1b1f24" stroke-width="1"><title>CNewsFeed: 12120 bytes, 21 functions, 3 named, score 24.0%</title></rect>
-<rect x="682.2" y="572.9" width="25.8" height="35.1" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CTokensUpdated: 11616 bytes, 20 functions, 0 named, score 0.0%</title></rect>
-<rect x="682.2" y="608.0" width="25.8" height="32.1" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CMonkeyMoneyEarned: 10616 bytes, 42 functions, 0 named, score 0.0%</title></rect>
-<rect x="682.2" y="640.1" width="25.8" height="31.9" fill="#b37d1d" stroke="#1b1f24" stroke-width="1"><title>CollectibleEvent: 10532 bytes, 17 functions, 2 named, score 34.9%</title></rect>
-<rect x="708.1" y="572.9" width="28.0" height="27.2" fill="#b68f1e" stroke="#1b1f24" stroke-width="1"><title>NKSKUSettingsImpl: 9732 bytes, 10 functions, 6 named, score 44.3%</title></rect>
-<rect x="736.1" y="572.9" width="26.9" height="27.2" fill="#b58d1e" stroke="#1b1f24" stroke-width="1"><title>CDailyRewardItem: 9356 bytes, 6 functions, 1 named, score 43.3%</title></rect>
-<rect x="763.0" y="572.9" width="21.3" height="27.2" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CSpecialEvents: 7424 bytes, 14 functions, 4 named, score 25.8%</title></rect>
-<rect x="784.3" y="572.9" width="19.4" height="27.2" fill="#ad651c" stroke="#1b1f24" stroke-width="1"><title>SpecialEvent: 6760 bytes, 17 functions, 3 named, score 23.4%</title></rect>
-<rect x="708.1" y="600.1" width="19.9" height="24.8" fill="#a59b23" stroke="#1b1f24" stroke-width="1"><title>LeaderboardEvent: 6324 bytes, 4 functions, 2 named, score 56.5%</title></rect>
-<rect x="708.1" y="624.9" width="19.9" height="24.0" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CollectibleRewardIndexUpdated: 6124 bytes, 19 functions, 0 named, score 0.0%</title></rect>
-<rect x="708.1" y="648.9" width="19.9" height="23.1" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CNewsBuilding: 5876 bytes, 18 functions, 2 named, score 23.6%</title></rect>
-<rect x="728.0" y="600.1" width="22.5" height="18.8" fill="#af681c" stroke="#1b1f24" stroke-width="1"><title>CWinRewardItem: 5396 bytes, 12 functions, 2 named, score 24.3%</title></rect>
-<rect x="728.0" y="618.9" width="22.5" height="18.6" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>IAPFailPurchase: 5356 bytes, 24 functions, 2 named, score 2.3%</title></rect>
-<rect x="728.0" y="637.5" width="22.5" height="17.6" fill="#8d2f29" stroke="#1b1f24" stroke-width="1"><title>CEvent_HackDetected: 5048 bytes, 20 functions, 2 named, score 1.8%</title></rect>
-<rect x="728.0" y="655.1" width="22.5" height="16.9" fill="#8d2f29" stroke="#1b1f24" stroke-width="1"><title>CAdRewardEvent: 4852 bytes, 13 functions, 2 named, score 1.8%</title></rect>
-<rect x="750.5" y="600.1" width="19.1" height="19.1" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CFrameworkAnalyticsEvent: 4664 bytes, 17 functions, 0 named, score 0.0%</title></rect>
-<rect x="769.5" y="600.1" width="17.4" height="19.1" fill="#b2781c" stroke="#1b1f24" stroke-width="1"><title>CLinkCloud: 4244 bytes, 25 functions, 8 named, score 32.6%</title></rect>
-<rect x="786.9" y="600.1" width="16.9" height="19.1" fill="#8f3329" stroke="#1b1f24" stroke-width="1"><title>CCloudSaveSystem: 4128 bytes, 29 functions, 3 named, score 3.2%</title></rect>
-<rect x="750.5" y="619.2" width="16.1" height="19.9" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CVBOCreatedEvent: 4108 bytes, 9 functions, 0 named, score 0.0%</title></rect>
-<rect x="750.5" y="639.1" width="16.1" height="16.5" fill="#b7991e" stroke="#1b1f24" stroke-width="1"><title>MonkeyTeamEvent: 3400 bytes, 5 functions, 2 named, score 49.4%</title></rect>
-<rect x="750.5" y="655.6" width="16.1" height="16.4" fill="#923728" stroke="#1b1f24" stroke-width="1"><title>CDailyQuest: 3372 bytes, 19 functions, 1 named, score 4.8%</title></rect>
-<rect x="766.6" y="619.2" width="18.8" height="13.3" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CSpecialsLoadedEvent: 3204 bytes, 9 functions, 0 named, score 0.0%</title></rect>
-<rect x="785.4" y="619.2" width="18.3" height="13.3" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CCheckAchievementsEvent: 3116 bytes, 6 functions, 0 named, score 0.0%</title></rect>
-<rect x="766.6" y="632.5" width="13.0" height="14.9" fill="#9d9b25" stroke="#1b1f24" stroke-width="1"><title>MixNMatchEvent: 2472 bytes, 3 functions, 2 named, score 59.7%</title></rect>
-<rect x="779.6" y="632.5" width="12.3" height="14.9" fill="#b58a1d" stroke="#1b1f24" stroke-width="1"><title>CRewardItem: 2332 bytes, 8 functions, 2 named, score 41.6%</title></rect>
-<rect x="791.9" y="632.5" width="11.9" height="14.9" fill="#b1711c" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestCollectCash: 2260 bytes, 12 functions, 1 named, score 28.7%</title></rect>
-<rect x="766.6" y="647.4" width="11.9" height="14.2" fill="#b2781c" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestSpecialAbility: 2172 bytes, 13 functions, 2 named, score 32.3%</title></rect>
-<rect x="766.6" y="661.6" width="11.9" height="10.4" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>TheCrucibleEvent: 1592 bytes, 3 functions, 3 named, score 60.0%</title></rect>
-<rect x="778.5" y="647.4" width="9.5" height="12.4" fill="#af681c" stroke="#1b1f24" stroke-width="1"><title>IAPCompletePurchase: 1504 bytes, 4 functions, 3 named, score 24.6%</title></rect>
-<rect x="778.5" y="659.7" width="9.5" height="12.3" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>*CDailyRewardItem: 1496 bytes, 1 functions, 1 named, score 60.0%</title></rect>
-<rect x="788.0" y="647.4" width="8.6" height="10.9" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>IAPBeginPurchase: 1200 bytes, 5 functions, 3 named, score 25.0%</title></rect>
-<rect x="796.6" y="647.4" width="7.1" height="10.9" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CBTD5SpecialEvents: 996 bytes, 2 functions, 0 named, score 25.0%</title></rect>
-<rect x="788.0" y="658.3" width="9.2" height="8.2" fill="#b27a1d" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestEarnItem: 968 bytes, 11 functions, 1 named, score 33.4%</title></rect>
-<rect x="788.0" y="666.5" width="9.2" height="5.5" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CAnimationLoopedEvent: 648 bytes, 3 functions, 0 named, score 0.2%</title></rect>
-<rect x="797.2" y="658.3" width="6.5" height="7.3" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CTransitionHelperEvent_TransitionEnded: 612 bytes, 3 functions, 0 named, score 0.2%</title></rect>
-<rect x="797.2" y="665.6" width="2.9" height="6.4" fill="#8e3129" stroke="#1b1f24" stroke-width="1"><title>NKModuleIAPVerification: 240 bytes, 3 functions, 0 named, score 2.5%</title></rect>
-<rect x="800.2" y="665.6" width="3.6" height="1.9" fill="#a59b23" stroke="#1b1f24" stroke-width="1"><title>CAchievementUnlockedEvent: 88 bytes, 3 functions, 2 named, score 56.8%</title></rect>
-<rect x="800.2" y="667.5" width="3.6" height="1.7" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>CAnimationTimedEvent: 80 bytes, 2 functions, 2 named, score 60.0%</title></rect>
-<rect x="800.2" y="669.3" width="1.4" height="2.7" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>CProcessAnalyticsQueueEvent: 48 bytes, 2 functions, 0 named, score 2.1%</title></rect>
-<rect x="801.6" y="669.3" width="0.9" height="0.7" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CAdEndedEvent: 8 bytes, 2 functions, 0 named, score 25.0%</title></rect>
-<rect x="802.4" y="669.3" width="0.4" height="0.7" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CMonkeyMoneyUpdated: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="802.9" y="669.3" width="0.4" height="0.7" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CNKRetrievedUDIDEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="803.3" y="669.3" width="0.4" height="0.7" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestsUpdated: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="801.6" y="670.0" width="0.6" height="0.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestRefreshRequest: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="801.6" y="670.5" width="0.6" height="0.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SFiredSpecialAbilityEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="801.6" y="671.0" width="0.6" height="0.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CGiveMoneyEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="801.6" y="671.5" width="0.6" height="0.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CGiveLivesEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="802.2" y="670.0" width="0.5" height="0.6" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CGiveMonkeyMoneyEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="802.7" y="670.0" width="0.5" height="0.6" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CHintEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="803.2" y="670.0" width="0.5" height="0.6" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CRankUpEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="802.2" y="670.6" width="0.7" height="0.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SCollectedCashEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="802.2" y="671.1" width="0.7" height="0.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>InviteCodeEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="802.2" y="671.5" width="0.7" height="0.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CEvent_ReachabilityChanged_iOSOnly: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="802.9" y="670.6" width="0.9" height="0.3" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CAnimationEndedEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="802.9" y="671.0" width="0.9" height="1.0" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>3 more classes: 12 bytes, 3 functions, 0 named, score 25.0%</title></rect>
-<rect x="805.8" y="411.6" width="194.2" height="152.5" fill="#11151a" stroke="#1b1f24"/>
-<text x="809.8" y="422.6" fill="#e6edf3" font-size="10" font-weight="bold">Bloons &amp; rounds 19.5%</text>
-<rect x="807.8" y="425.6" width="38.5" height="40.5" fill="#b37d1d" stroke="#1b1f24" stroke-width="1"><title>CBloonManager: 20920 bytes, 31 functions, 11 named, score 34.9%</title></rect>
-<rect x="807.8" y="466.1" width="38.5" height="32.4" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CBossFightPopUp: 16712 bytes, 21 functions, 8 named, score 46.9%</title></rect>
-<rect x="807.8" y="498.5" width="38.5" height="32.4" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CBossAbilitiesContainer: 16704 bytes, 24 functions, 2 named, score 23.6%</title></rect>
-<rect x="807.8" y="530.8" width="38.5" height="31.2" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CBloonvasionScreen: 16120 bytes, 36 functions, 3 named, score 18.1%</title></rect>
-<rect x="846.3" y="425.6" width="30.9" height="33.9" fill="#984125" stroke="#1b1f24" stroke-width="1"><title>CAbsoluteZeroStatusEffect: 14016 bytes, 64 functions, 1 named, score 9.1%</title></rect>
-<rect x="846.3" y="459.4" width="30.9" height="27.3" fill="#a75b1f" stroke="#1b1f24" stroke-width="1"><title>CBloonvasionManager: 11284 bytes, 27 functions, 8 named, score 19.3%</title></rect>
-<rect x="846.3" y="486.7" width="30.9" height="26.5" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CBloonSpawningScreen: 10976 bytes, 22 functions, 2 named, score 15.7%</title></rect>
-<rect x="846.3" y="513.2" width="30.9" height="24.7" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CBloonHuntInfoScreen: 10228 bytes, 16 functions, 1 named, score 15.8%</title></rect>
-<rect x="846.3" y="537.9" width="30.9" height="24.1" fill="#8f3229" stroke="#1b1f24" stroke-width="1"><title>CRegenStatusEffect: 9996 bytes, 21 functions, 3 named, score 2.8%</title></rect>
-<rect x="877.2" y="425.6" width="26.5" height="25.8" fill="#923728" stroke="#1b1f24" stroke-width="1"><title>CBossTrailParticle: 9160 bytes, 23 functions, 4 named, score 4.8%</title></rect>
-<rect x="903.7" y="425.6" width="24.2" height="25.8" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBloonvasionDayChangedEvent: 8364 bytes, 18 functions, 0 named, score 0.0%</title></rect>
-<rect x="927.9" y="425.6" width="23.7" height="25.8" fill="#b27a1d" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestPopBloon: 8200 bytes, 12 functions, 3 named, score 33.5%</title></rect>
-<rect x="951.6" y="425.6" width="23.6" height="25.8" fill="#b2791c" stroke="#1b1f24" stroke-width="1"><title>CBossManager: 8148 bytes, 18 functions, 11 named, score 32.8%</title></rect>
-<rect x="975.2" y="425.6" width="22.8" height="25.8" fill="#9a4424" stroke="#1b1f24" stroke-width="1"><title>CBossModifySpeedStatusEffect: 7868 bytes, 19 functions, 3 named, score 10.3%</title></rect>
-<rect x="877.2" y="451.3" width="23.4" height="23.1" fill="#a04f22" stroke="#1b1f24" stroke-width="1"><title>CBloonSpawningScreen_Phone5: 7216 bytes, 13 functions, 1 named, score 14.3%</title></rect>
-<rect x="877.2" y="474.4" width="23.4" height="22.9" fill="#994424" stroke="#1b1f24" stroke-width="1"><title>CBloonSelectionButton: 7172 bytes, 20 functions, 5 named, score 10.1%</title></rect>
-<rect x="877.2" y="497.3" width="23.4" height="22.2" fill="#b1741c" stroke="#1b1f24" stroke-width="1"><title>CBossHealthBar: 6944 bytes, 16 functions, 2 named, score 30.2%</title></rect>
-<rect x="877.2" y="519.5" width="23.4" height="21.6" fill="#ad9b21" stroke="#1b1f24" stroke-width="1"><title>BloonHuntEvent: 6760 bytes, 9 functions, 4 named, score 53.8%</title></rect>
-<rect x="877.2" y="541.1" width="23.4" height="20.9" fill="#903428" stroke="#1b1f24" stroke-width="1"><title>CSpawnBloonAbility: 6552 bytes, 11 functions, 3 named, score 3.9%</title></rect>
-<rect x="900.5" y="451.3" width="22.2" height="22.0" fill="#a04f22" stroke="#1b1f24" stroke-width="1"><title>CBloonSpawningScreen_Phone: 6552 bytes, 16 functions, 1 named, score 14.5%</title></rect>
-<rect x="922.7" y="451.3" width="19.9" height="22.0" fill="#b58b1e" stroke="#1b1f24" stroke-width="1"><title>CBloon: 5880 bytes, 28 functions, 12 named, score 42.1%</title></rect>
-<rect x="942.7" y="451.3" width="19.6" height="22.0" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CRoundStartedEvent: 5780 bytes, 11 functions, 0 named, score 0.0%</title></rect>
-<rect x="962.3" y="451.3" width="18.1" height="22.0" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBloonAbility: 5344 bytes, 9 functions, 1 named, score 0.3%</title></rect>
-<rect x="980.4" y="451.3" width="17.6" height="22.0" fill="#a95e1e" stroke="#1b1f24" stroke-width="1"><title>CQuickPlayBloons: 5204 bytes, 20 functions, 2 named, score 20.4%</title></rect>
-<rect x="900.5" y="473.4" width="20.3" height="18.7" fill="#719d31" stroke="#1b1f24" stroke-width="1"><title>CBloonFactory: 5084 bytes, 3 functions, 1 named, score 75.7%</title></rect>
-<rect x="900.5" y="492.0" width="20.3" height="18.5" fill="#aa611e" stroke="#1b1f24" stroke-width="1"><title>*CBloonFactory: 5040 bytes, 6 functions, 1 named, score 21.6%</title></rect>
-<rect x="900.5" y="510.6" width="20.3" height="18.2" fill="#b06f1c" stroke="#1b1f24" stroke-width="1"><title>CBloonStore: 4964 bytes, 38 functions, 2 named, score 28.1%</title></rect>
-<rect x="900.5" y="528.8" width="20.3" height="16.9" fill="#9d4b23" stroke="#1b1f24" stroke-width="1"><title>CBossTrailEmitter: 4604 bytes, 13 functions, 2 named, score 12.7%</title></rect>
-<rect x="900.5" y="545.7" width="20.3" height="16.3" fill="#9b4724" stroke="#1b1f24" stroke-width="1"><title>CVacStatusEffect: 4444 bytes, 17 functions, 1 named, score 11.1%</title></rect>
-<rect x="920.8" y="473.4" width="20.0" height="16.4" fill="#9e4b23" stroke="#1b1f24" stroke-width="1"><title>CDamageMultiplierStatusEffect: 4416 bytes, 13 functions, 3 named, score 13.0%</title></rect>
-<rect x="940.9" y="473.4" width="19.6" height="16.4" fill="#b4851d" stroke="#1b1f24" stroke-width="1"><title>BossEvent: 4312 bytes, 8 functions, 2 named, score 39.3%</title></rect>
-<rect x="960.5" y="473.4" width="18.8" height="16.4" fill="#a75b1f" stroke="#1b1f24" stroke-width="1"><title>CBossAbilityCooldown: 4152 bytes, 11 functions, 3 named, score 19.4%</title></rect>
-<rect x="979.3" y="473.4" width="18.7" height="16.4" fill="#9e9b25" stroke="#1b1f24" stroke-width="1"><title>*CRoundFactory: 4120 bytes, 3 functions, 2 named, score 59.2%</title></rect>
-<rect x="920.8" y="489.8" width="16.6" height="18.4" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CBloonAbilityFactory: 4080 bytes, 1 functions, 0 named, score 25.0%</title></rect>
-<rect x="920.8" y="508.2" width="16.6" height="18.2" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CNapalmStatusEffect: 4052 bytes, 16 functions, 1 named, score 10.4%</title></rect>
-<rect x="920.8" y="526.4" width="16.6" height="18.0" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CBossShieldEmitter: 3988 bytes, 9 functions, 1 named, score 9.6%</title></rect>
-<rect x="920.8" y="544.4" width="16.6" height="17.7" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBossUpdatedEvent: 3924 bytes, 7 functions, 0 named, score 0.0%</title></rect>
-<rect x="937.4" y="489.8" width="15.7" height="18.6" fill="#984225" stroke="#1b1f24" stroke-width="1"><title>CViralFrostStatusEffect: 3908 bytes, 14 functions, 1 named, score 9.4%</title></rect>
-<rect x="953.1" y="489.8" width="15.0" height="18.6" fill="#984125" stroke="#1b1f24" stroke-width="1"><title>CStunStatusEffect: 3748 bytes, 15 functions, 1 named, score 9.0%</title></rect>
-<rect x="968.1" y="489.8" width="15.0" height="18.6" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CMoveOnCurveStatusEffect: 3732 bytes, 13 functions, 3 named, score 9.5%</title></rect>
-<rect x="983.1" y="489.8" width="14.9" height="18.6" fill="#973f26" stroke="#1b1f24" stroke-width="1"><title>CCrippleMOABEffect: 3716 bytes, 14 functions, 1 named, score 8.2%</title></rect>
-<rect x="937.4" y="508.4" width="14.4" height="18.9" fill="#8d2f29" stroke="#1b1f24" stroke-width="1"><title>CBloonWave: 3636 bytes, 8 functions, 1 named, score 1.8%</title></rect>
-<rect x="937.4" y="527.3" width="14.4" height="17.6" fill="#933827" stroke="#1b1f24" stroke-width="1"><title>CMoveToPathStatusEffect: 3392 bytes, 14 functions, 1 named, score 5.5%</title></rect>
-<rect x="937.4" y="545.0" width="14.4" height="17.1" fill="#9a4424" stroke="#1b1f24" stroke-width="1"><title>CBossIntroEmitter: 3284 bytes, 9 functions, 1 named, score 10.3%</title></rect>
-<rect x="951.8" y="508.4" width="15.5" height="14.8" fill="#913628" stroke="#1b1f24" stroke-width="1"><title>CDamageOverTimeStatusEffect: 3072 bytes, 12 functions, 1 named, score 4.6%</title></rect>
-<rect x="967.3" y="508.4" width="15.5" height="14.8" fill="#8e3129" stroke="#1b1f24" stroke-width="1"><title>SBossFightPopUpData: 3064 bytes, 8 functions, 3 named, score 2.6%</title></rect>
-<rect x="982.7" y="508.4" width="15.3" height="14.8" fill="#913528" stroke="#1b1f24" stroke-width="1"><title>CFreeplayStatusEffect: 3028 bytes, 13 functions, 1 named, score 4.2%</title></rect>
-<rect x="951.8" y="523.2" width="16.4" height="13.5" fill="#b37f1d" stroke="#1b1f24" stroke-width="1"><title>BloonvasionEvent: 2964 bytes, 7 functions, 3 named, score 36.0%</title></rect>
-<rect x="951.8" y="536.7" width="16.4" height="12.7" fill="#8e3129" stroke="#1b1f24" stroke-width="1"><title>CFoamStatusEffect: 2804 bytes, 13 functions, 1 named, score 2.4%</title></rect>
-<rect x="951.8" y="549.4" width="16.4" height="12.6" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>CCamoStatusEffect: 2784 bytes, 13 functions, 1 named, score 2.2%</title></rect>
-<rect x="968.2" y="523.2" width="15.2" height="13.6" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>CSignalFlareStatusEffect: 2768 bytes, 13 functions, 1 named, score 2.1%</title></rect>
-<rect x="983.4" y="523.2" width="14.6" height="13.6" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBloonDamagedEvent: 2648 bytes, 6 functions, 0 named, score 0.0%</title></rect>
-<rect x="968.2" y="536.8" width="15.3" height="12.6" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBloonLeftStoreEvent: 2588 bytes, 5 functions, 0 named, score 0.0%</title></rect>
-<rect x="968.2" y="549.4" width="15.3" height="12.6" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBloonSparkEvent: 2588 bytes, 5 functions, 0 named, score 0.0%</title></rect>
-<rect x="983.5" y="536.8" width="14.5" height="12.1" fill="#b1701c" stroke="#1b1f24" stroke-width="1"><title>CShredBloon: 2360 bytes, 9 functions, 3 named, score 28.3%</title></rect>
-<rect x="983.5" y="548.9" width="6.7" height="13.1" fill="#b1711c" stroke="#1b1f24" stroke-width="1"><title>CDazeStatusEffect: 1176 bytes, 12 functions, 1 named, score 29.0%</title></rect>
-<rect x="990.2" y="548.9" width="5.2" height="5.1" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>CRoundFactory: 352 bytes, 1 functions, 1 named, score 60.0%</title></rect>
-<rect x="995.4" y="548.9" width="2.6" height="5.1" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SHostStartingARound: 180 bytes, 3 functions, 0 named, score 25.0%</title></rect>
-<rect x="990.2" y="554.0" width="4.0" height="3.2" fill="#659e34" stroke="#1b1f24" stroke-width="1"><title>CBloonTargetingFilter: 172 bytes, 1 functions, 1 named, score 80.0%</title></rect>
-<rect x="994.2" y="554.0" width="3.8" height="3.2" fill="#b58b1e" stroke="#1b1f24" stroke-width="1"><title>CModifySpeedStatusEffect: 164 bytes, 6 functions, 1 named, score 42.1%</title></rect>
-<rect x="990.2" y="557.2" width="7.8" height="4.8" fill="#b58a1e" stroke="#1b1f24" stroke-width="1"><title>12 more classes: 504 bytes, 18 functions, 5 named, score 41.8%</title></rect>
-<rect x="805.8" y="564.0" width="194.2" height="110.0" fill="#11151a" stroke="#1b1f24"/>
-<text x="809.8" y="575.0" fill="#e6edf3" font-size="10" font-weight="bold">Co-op &amp; network 19.5%</text>
-<rect x="807.8" y="578.0" width="32.3" height="48.8" fill="#b06e1c" stroke="#1b1f24" stroke-width="1"><title>CConnectionManager: 22112 bytes, 52 functions, 14 named, score 27.1%</title></rect>
-<rect x="807.8" y="626.8" width="32.3" height="45.2" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>CCoopQuickMatchScreen: 20492 bytes, 31 functions, 3 named, score 15.3%</title></rect>
-<rect x="840.1" y="578.0" width="39.4" height="33.0" fill="#994425" stroke="#1b1f24" stroke-width="1"><title>CCoopWinScreen: 18244 bytes, 34 functions, 5 named, score 10.0%</title></rect>
-<rect x="840.1" y="611.1" width="39.4" height="31.9" fill="#a75c1f" stroke="#1b1f24" stroke-width="1"><title>CConnection: 17604 bytes, 35 functions, 5 named, score 19.6%</title></rect>
-<rect x="840.1" y="642.9" width="39.4" height="29.1" fill="#a95e1e" stroke="#1b1f24" stroke-width="1"><title>CCoopJoinGameScreen: 16064 bytes, 39 functions, 3 named, score 20.4%</title></rect>
-<rect x="879.4" y="578.0" width="27.6" height="34.9" fill="#ad651d" stroke="#1b1f24" stroke-width="1"><title>CCoopHostPrivateGameScreen: 13480 bytes, 33 functions, 8 named, score 23.1%</title></rect>
-<rect x="879.4" y="612.9" width="27.6" height="31.5" fill="#a95f1e" stroke="#1b1f24" stroke-width="1"><title>CCoopEnterCodeScreen: 12196 bytes, 27 functions, 2 named, score 20.8%</title></rect>
-<rect x="879.4" y="644.4" width="27.6" height="27.6" fill="#b1711c" stroke="#1b1f24" stroke-width="1"><title>CCoopWelcomePopup: 10664 bytes, 15 functions, 2 named, score 29.0%</title></rect>
-<rect x="907.0" y="578.0" width="27.7" height="25.4" fill="#b4851d" stroke="#1b1f24" stroke-width="1"><title>CCoopAllyInfoSlider: 9892 bytes, 41 functions, 2 named, score 39.1%</title></rect>
-<rect x="934.7" y="578.0" width="22.3" height="25.4" fill="#a04f22" stroke="#1b1f24" stroke-width="1"><title>CTransitionalNetworkQueueImpl: 7964 bytes, 30 functions, 3 named, score 14.7%</title></rect>
-<rect x="957.0" y="578.0" width="22.1" height="25.4" fill="#a25321" stroke="#1b1f24" stroke-width="1"><title>CCoopGameOverScreen: 7896 bytes, 23 functions, 1 named, score 16.0%</title></rect>
-<rect x="979.1" y="578.0" width="18.9" height="25.4" fill="#943b27" stroke="#1b1f24" stroke-width="1"><title>CStringNetworkMessage: 6740 bytes, 31 functions, 7 named, score 6.5%</title></rect>
-<rect x="907.0" y="603.5" width="19.4" height="24.7" fill="#9b4724" stroke="#1b1f24" stroke-width="1"><title>SGameScreenPacket: 6732 bytes, 17 functions, 2 named, score 11.1%</title></rect>
-<rect x="907.0" y="628.2" width="19.4" height="22.4" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CLegacyMatchmakingClient_BTD5: 6104 bytes, 25 functions, 3 named, score 25.3%</title></rect>
-<rect x="907.0" y="650.5" width="19.4" height="21.5" fill="#b1731c" stroke="#1b1f24" stroke-width="1"><title>CCoopAvailableGameScreen: 5856 bytes, 11 functions, 5 named, score 30.1%</title></rect>
-<rect x="926.4" y="603.5" width="22.2" height="18.6" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CCoopGameSelectPopup: 5796 bytes, 19 functions, 5 named, score 25.5%</title></rect>
-<rect x="926.4" y="622.1" width="22.2" height="17.4" fill="#9e4b23" stroke="#1b1f24" stroke-width="1"><title>CLegacyNetworkQueueImpl: 5408 bytes, 17 functions, 2 named, score 12.9%</title></rect>
-<rect x="926.4" y="639.4" width="22.2" height="16.5" fill="#9f4e22" stroke="#1b1f24" stroke-width="1"><title>IConnectionDelegate: 5140 bytes, 32 functions, 5 named, score 14.0%</title></rect>
-<rect x="926.4" y="655.9" width="22.2" height="16.1" fill="#8f3229" stroke="#1b1f24" stroke-width="1"><title>CConnectionMap: 5016 bytes, 18 functions, 1 named, score 3.2%</title></rect>
-<rect x="948.6" y="603.5" width="17.3" height="18.4" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>SGameModeAddonScreenPacket: 4460 bytes, 10 functions, 0 named, score 0.0%</title></rect>
-<rect x="965.9" y="603.5" width="17.2" height="18.4" fill="#b4831d" stroke="#1b1f24" stroke-width="1"><title>CNetMgrImpl: 4448 bytes, 7 functions, 2 named, score 38.3%</title></rect>
-<rect x="983.1" y="603.5" width="14.9" height="18.4" fill="#9c9b26" stroke="#1b1f24" stroke-width="1"><title>CNetworkConfig: 3848 bytes, 4 functions, 2 named, score 59.8%</title></rect>
-<rect x="948.6" y="621.9" width="17.1" height="16.0" fill="#8d2e2a" stroke="#1b1f24" stroke-width="1"><title>SCoopHostPrivateGameScreenData: 3836 bytes, 7 functions, 0 named, score 1.4%</title></rect>
-<rect x="965.7" y="621.9" width="16.2" height="16.0" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>SDailyChallengeSelectDifficultyPacket: 3640 bytes, 9 functions, 0 named, score 0.0%</title></rect>
-<rect x="981.9" y="621.9" width="16.1" height="16.0" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>CGameNetworkEvent: 3608 bytes, 51 functions, 0 named, score 1.2%</title></rect>
-<rect x="948.6" y="637.9" width="12.6" height="17.6" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>SCoopTrackSelectData: 3120 bytes, 7 functions, 0 named, score 0.0%</title></rect>
-<rect x="948.6" y="655.4" width="12.6" height="16.6" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CCoopFreeplayChoice: 2940 bytes, 13 functions, 1 named, score 25.7%</title></rect>
-<rect x="961.3" y="637.9" width="11.4" height="17.6" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>*CNetMgrImpl: 2800 bytes, 11 functions, 1 named, score 15.3%</title></rect>
-<rect x="961.3" y="655.4" width="11.4" height="16.6" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CNetworkMessage: 2644 bytes, 15 functions, 3 named, score 3.4%</title></rect>
-<rect x="972.6" y="637.9" width="13.6" height="8.9" fill="#b06c1c" stroke="#1b1f24" stroke-width="1"><title>CGameEventNetworkMessage: 1712 bytes, 7 functions, 4 named, score 26.1%</title></rect>
+<rect x="416.4" y="127.2" width="54.5" height="51.4" fill="#a35520" stroke="#1b1f24" stroke-width="1"><title>CTextureManager: 34852 bytes, 57 functions, 8 named, score 16.7%</title></rect>
+<text x="419.4" y="138.2" fill="#f0f6fc" font-size="9">CTextur…</text>
+<rect x="470.9" y="127.2" width="52.7" height="51.4" fill="#a05022" stroke="#1b1f24" stroke-width="1"><title>CDailyChallengeScreen: 33724 bytes, 32 functions, 2 named, score 14.8%</title></rect>
+<text x="473.9" y="138.2" fill="#f0f6fc" font-size="9">CDailyC…</text>
+<rect x="523.6" y="127.2" width="51.8" height="51.4" fill="#a6591f" stroke="#1b1f24" stroke-width="1"><title>CMapSelectItem: 33160 bytes, 37 functions, 2 named, score 18.3%</title></rect>
+<text x="526.6" y="138.2" fill="#f0f6fc" font-size="9">CMapSe…</text>
+<rect x="575.4" y="127.2" width="46.8" height="51.4" fill="#ac641d" stroke="#1b1f24" stroke-width="1"><title>CGameSelectPopup: 29956 bytes, 30 functions, 2 named, score 22.9%</title></rect>
+<text x="578.4" y="138.2" fill="#f0f6fc" font-size="9">CGameS…</text>
+<rect x="350.0" y="178.6" width="42.7" height="55.1" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CBloonsTD5Game: 29300 bytes, 97 functions, 4 named, score 25.4%</title></rect>
+<rect x="350.0" y="233.8" width="42.7" height="46.1" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>COdysseyManager: 24480 bytes, 32 functions, 3 named, score 15.4%</title></rect>
+<rect x="350.0" y="279.8" width="42.7" height="43.5" fill="#b4831d" stroke="#1b1f24" stroke-width="1"><title>CGameModeAddonScreen: 23096 bytes, 26 functions, 5 named, score 37.9%</title></rect>
+<rect x="350.0" y="323.3" width="42.7" height="43.3" fill="#ab621d" stroke="#1b1f24" stroke-width="1"><title>CGameHudScreen_Phone: 22992 bytes, 49 functions, 2 named, score 22.0%</title></rect>
+<rect x="350.0" y="366.5" width="42.7" height="43.2" fill="#a75c1f" stroke="#1b1f24" stroke-width="1"><title>CGameOverScreen: 22936 bytes, 31 functions, 1 named, score 19.5%</title></rect>
+<rect x="392.7" y="178.6" width="40.2" height="41.4" fill="#a25321" stroke="#1b1f24" stroke-width="1"><title>CGameModeScreen: 20744 bytes, 27 functions, 2 named, score 16.1%</title></rect>
+<rect x="432.9" y="178.6" width="39.5" height="41.4" fill="#a95f1e" stroke="#1b1f24" stroke-width="1"><title>CSpecialMissionSelectionScreen: 20352 bytes, 38 functions, 3 named, score 20.8%</title></rect>
+<rect x="472.4" y="178.6" width="38.6" height="41.4" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CMonkeyTeamManager: 19884 bytes, 29 functions, 6 named, score 23.6%</title></rect>
+<rect x="510.9" y="178.6" width="38.3" height="41.4" fill="#933827" stroke="#1b1f24" stroke-width="1"><title>*CGameScreen: 19772 bytes, 20 functions, 1 named, score 5.5%</title></rect>
+<rect x="549.3" y="178.6" width="37.1" height="41.4" fill="#9a4624" stroke="#1b1f24" stroke-width="1"><title>COdysseyInfoPanel: 19128 bytes, 28 functions, 2 named, score 10.8%</title></rect>
+<rect x="586.4" y="178.6" width="35.9" height="41.4" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CMissionInfoPanel: 18508 bytes, 18 functions, 4 named, score 46.4%</title></rect>
+<rect x="392.7" y="220.1" width="36.1" height="40.3" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>C_GameSFXManager: 18092 bytes, 25 functions, 1 named, score 0.8%</title></rect>
+<rect x="392.7" y="260.4" width="36.1" height="38.2" fill="#933927" stroke="#1b1f24" stroke-width="1"><title>ObjectManager: 17168 bytes, 40 functions, 7 named, score 5.8%</title></rect>
+<rect x="392.7" y="298.6" width="36.1" height="37.7" fill="#ab621d" stroke="#1b1f24" stroke-width="1"><title>CMissionSelectionScreen: 16936 bytes, 33 functions, 2 named, score 21.9%</title></rect>
+<rect x="392.7" y="336.3" width="36.1" height="36.8" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CGameRewardData: 16524 bytes, 9 functions, 2 named, score 10.4%</title></rect>
+<rect x="392.7" y="373.1" width="36.1" height="36.6" fill="#ac631d" stroke="#1b1f24" stroke-width="1"><title>COdysseyPathSelectionScreen: 16428 bytes, 22 functions, 2 named, score 22.6%</title></rect>
+<rect x="428.8" y="220.1" width="33.8" height="33.7" fill="#b1721c" stroke="#1b1f24" stroke-width="1"><title>CMixNMatchManager: 14184 bytes, 24 functions, 7 named, score 29.4%</title></rect>
+<rect x="428.8" y="253.8" width="33.8" height="32.6" fill="#953c26" stroke="#1b1f24" stroke-width="1"><title>CTimerTrackerGraph: 13700 bytes, 50 functions, 4 named, score 6.9%</title></rect>
+<rect x="428.8" y="286.4" width="33.8" height="32.1" fill="#b1731c" stroke="#1b1f24" stroke-width="1"><title>CShaderManager: 13488 bytes, 32 functions, 8 named, score 29.9%</title></rect>
+<rect x="428.8" y="318.5" width="33.8" height="30.6" fill="#943b27" stroke="#1b1f24" stroke-width="1"><title>CDailyRewardsManager: 12860 bytes, 30 functions, 1 named, score 6.6%</title></rect>
+<rect x="428.8" y="349.1" width="33.8" height="30.3" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CDailyChallengeSelectDifficulty: 12732 bytes, 15 functions, 5 named, score 25.6%</title></rect>
+<rect x="428.8" y="379.4" width="33.8" height="30.3" fill="#b1721c" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestManager: 12728 bytes, 25 functions, 7 named, score 29.2%</title></rect>
+<rect x="462.5" y="220.1" width="34.6" height="29.4" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>*CGameRuleFactory: 12684 bytes, 6 functions, 2 named, score 46.8%</title></rect>
+<rect x="497.2" y="220.1" width="33.9" height="29.4" fill="#aa601e" stroke="#1b1f24" stroke-width="1"><title>CTheCrucibleManager: 12428 bytes, 27 functions, 7 named, score 21.4%</title></rect>
+<rect x="531.1" y="220.1" width="31.0" height="29.4" fill="#b06c1c" stroke="#1b1f24" stroke-width="1"><title>COdysseyResultsPanel: 11348 bytes, 14 functions, 5 named, score 26.1%</title></rect>
+<rect x="562.1" y="220.1" width="31.0" height="29.4" fill="#913628" stroke="#1b1f24" stroke-width="1"><title>CInGameBorders: 11348 bytes, 17 functions, 1 named, score 4.4%</title></rect>
+<rect x="593.1" y="220.1" width="29.2" height="29.4" fill="#8e3129" stroke="#1b1f24" stroke-width="1"><title>CMapUnlockPopup: 10684 bytes, 17 functions, 1 named, score 2.6%</title></rect>
+<rect x="462.5" y="249.5" width="28.9" height="28.7" fill="#9c4823" stroke="#1b1f24" stroke-width="1"><title>CChallengeSelectionScreen: 10324 bytes, 38 functions, 2 named, score 11.8%</title></rect>
+<rect x="491.5" y="249.5" width="27.3" height="28.7" fill="#994424" stroke="#1b1f24" stroke-width="1"><title>CGameSystemPointers: 9740 bytes, 21 functions, 2 named, score 10.0%</title></rect>
+<rect x="518.8" y="249.5" width="26.0" height="28.7" fill="#b37f1d" stroke="#1b1f24" stroke-width="1"><title>CTrackCard: 9276 bytes, 10 functions, 5 named, score 35.8%</title></rect>
+<rect x="544.8" y="249.5" width="25.9" height="28.7" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>CCurlHttpRequestManager: 9252 bytes, 21 functions, 3 named, score 39.4%</title></rect>
+<rect x="570.8" y="249.5" width="25.8" height="28.7" fill="#ae671c" stroke="#1b1f24" stroke-width="1"><title>CPropManager: 9204 bytes, 34 functions, 6 named, score 24.0%</title></rect>
+<rect x="596.6" y="249.5" width="25.7" height="28.7" fill="#994225" stroke="#1b1f24" stroke-width="1"><title>CTrackListPopup: 9160 bytes, 20 functions, 2 named, score 9.5%</title></rect>
+<rect x="462.5" y="278.1" width="24.6" height="28.9" fill="#b27a1d" stroke="#1b1f24" stroke-width="1"><title>CMoreGamesScreen: 8836 bytes, 22 functions, 6 named, score 33.4%</title></rect>
+<rect x="462.5" y="307.0" width="24.6" height="26.3" fill="#903528" stroke="#1b1f24" stroke-width="1"><title>CMap: 8056 bytes, 8 functions, 1 named, score 4.0%</title></rect>
+<rect x="462.5" y="333.4" width="24.6" height="26.1" fill="#984125" stroke="#1b1f24" stroke-width="1"><title>CEventManager: 7972 bytes, 15 functions, 2 named, score 9.0%</title></rect>
+<rect x="462.5" y="359.4" width="24.6" height="25.7" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CTrackSelectData: 7864 bytes, 12 functions, 3 named, score 3.5%</title></rect>
+<rect x="462.5" y="385.1" width="24.6" height="24.6" fill="#963f26" stroke="#1b1f24" stroke-width="1"><title>COdysseyTrackInfoScrollerItem: 7516 bytes, 17 functions, 4 named, score 8.1%</title></rect>
+<rect x="487.1" y="278.1" width="25.6" height="23.1" fill="#9b4624" stroke="#1b1f24" stroke-width="1"><title>CMoreGamesData: 7348 bytes, 14 functions, 4 named, score 11.1%</title></rect>
+<rect x="487.1" y="301.2" width="25.6" height="22.3" fill="#b2791c" stroke="#1b1f24" stroke-width="1"><title>*CGameSetupFactory: 7100 bytes, 7 functions, 2 named, score 33.1%</title></rect>
+<rect x="487.1" y="323.5" width="25.6" height="22.0" fill="#8c2e2a" stroke="#1b1f24" stroke-width="1"><title>CMusicManager: 7008 bytes, 17 functions, 2 named, score 1.2%</title></rect>
+<rect x="487.1" y="345.5" width="25.6" height="21.6" fill="#a45620" stroke="#1b1f24" stroke-width="1"><title>CChallengeScoreReceivedScreen: 6880 bytes, 15 functions, 2 named, score 17.4%</title></rect>
+<rect x="487.1" y="367.1" width="25.6" height="21.4" fill="#ab631d" stroke="#1b1f24" stroke-width="1"><title>CFontManager: 6804 bytes, 14 functions, 3 named, score 22.3%</title></rect>
+<rect x="487.1" y="388.5" width="25.6" height="21.2" fill="#a45620" stroke="#1b1f24" stroke-width="1"><title>CChallengeAchievementReceivedScreen: 6748 bytes, 15 functions, 2 named, score 17.2%</title></rect>
+<rect x="512.7" y="278.1" width="22.5" height="23.9" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>SMapUnlockBundleData: 6696 bytes, 11 functions, 2 named, score 2.2%</title></rect>
+<rect x="535.2" y="278.1" width="22.4" height="23.9" fill="#b37f1d" stroke="#1b1f24" stroke-width="1"><title>*CTextureManager: 6652 bytes, 11 functions, 3 named, score 35.9%</title></rect>
+<rect x="557.6" y="278.1" width="22.3" height="23.9" fill="#a6591f" stroke="#1b1f24" stroke-width="1"><title>CPath: 6628 bytes, 11 functions, 4 named, score 18.4%</title></rect>
+<rect x="579.9" y="278.1" width="21.2" height="23.9" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>*CGameRewardData: 6308 bytes, 10 functions, 1 named, score 15.1%</title></rect>
+<rect x="601.1" y="278.1" width="21.1" height="23.9" fill="#a75c1f" stroke="#1b1f24" stroke-width="1"><title>COdysseyRewardItem: 6280 bytes, 17 functions, 2 named, score 19.5%</title></rect>
+<rect x="512.7" y="302.0" width="13.6" height="36.6" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CMasteryUnlockPopup: 6216 bytes, 15 functions, 1 named, score 3.6%</title></rect>
+<rect x="512.7" y="338.6" width="13.6" height="36.0" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>*CBaseFactory: 6120 bytes, 20 functions, 20 named, score 60.0%</title></rect>
+<rect x="512.7" y="374.7" width="13.6" height="35.0" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>COdysseyPathDisplay: 5940 bytes, 23 functions, 2 named, score 39.4%</title></rect>
+<rect x="526.3" y="302.0" width="95.9" height="107.7" fill="#a45520" stroke="#1b1f24" stroke-width="1"><title>61 more classes: 128500 bytes, 452 functions, 103 named, score 16.9%</title></rect>
+<text x="529.3" y="313.0" fill="#f0f6fc" font-size="9">61 more classe…</text>
+<rect x="348.0" y="411.7" width="276.2" height="262.3" fill="#11151a" stroke="#1b1f24"/>
+<text x="352.0" y="422.7" fill="#e6edf3" font-size="10" font-weight="bold">Third-party</text>
+<rect x="350.0" y="425.7" width="144.7" height="246.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>std: 452452 bytes, 1943 functions, 34 named, score 5.2%</title></rect>
+<text x="353.0" y="436.7" fill="#f0f6fc" font-size="9">std</text>
+<rect x="494.7" y="425.7" width="127.5" height="194.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>boost: 314708 bytes, 1366 functions, 70 named, score 5.2%</title></rect>
+<text x="497.7" y="436.7" fill="#f0f6fc" font-size="9">boost</text>
+<rect x="494.7" y="620.1" width="47.7" height="51.9" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>sha1wrapper: 31428 bytes, 94 functions, 3 named, score 1.1%</title></rect>
+<text x="497.7" y="631.1" fill="#f0f6fc" font-size="9">sha1wr…</text>
+<rect x="542.4" y="620.1" width="28.4" height="51.9" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlDocument: 18708 bytes, 35 functions, 2 named, score 3.8%</title></rect>
+<rect x="570.7" y="620.1" width="31.8" height="24.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlElement: 9844 bytes, 23 functions, 2 named, score 13.4%</title></rect>
+<rect x="602.6" y="620.1" width="19.7" height="24.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>__cxxabiv1: 6096 bytes, 34 functions, 0 named, score 22.1%</title></rect>
+<rect x="570.7" y="644.4" width="15.2" height="27.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlDeclaration: 5332 bytes, 12 functions, 1 named, score 26.2%</title></rect>
+<rect x="586.0" y="644.4" width="16.6" height="18.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlStylesheetReference: 3880 bytes, 10 functions, 2 named, score 28.0%</title></rect>
+<rect x="586.0" y="662.8" width="16.6" height="9.2" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>md5wrapper: 1944 bytes, 8 functions, 3 named, score 30.2%</title></rect>
+<rect x="602.6" y="644.4" width="10.0" height="12.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlAttribute: 1564 bytes, 4 functions, 2 named, score 29.1%</title></rect>
+<rect x="612.7" y="644.4" width="9.6" height="12.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlComment: 1496 bytes, 19 functions, 0 named, score 25.0%</title></rect>
+<rect x="602.6" y="656.7" width="14.0" height="8.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlText: 1468 bytes, 7 functions, 0 named, score 25.0%</title></rect>
+<rect x="602.6" y="665.0" width="14.0" height="7.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlNode: 1248 bytes, 12 functions, 5 named, score 21.8%</title></rect>
+<rect x="616.7" y="656.7" width="5.6" height="15.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlUnknown: 1084 bytes, 8 functions, 0 named, score 23.0%</title></rect>
+<rect x="624.2" y="34.0" width="375.8" height="189.4" fill="#11151a" stroke="#1b1f24"/>
+<text x="628.2" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 17.7%</text>
+<rect x="626.2" y="48.0" width="78.6" height="65.6" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CWeaponFactory: 66824 bytes, 50 functions, 6 named, score 10.5%</title></rect>
+<text x="629.2" y="59.0" fill="#f0f6fc" font-size="9">CWeaponFact…</text>
+<rect x="626.2" y="113.6" width="78.6" height="58.6" fill="#a35520" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 59692 bytes, 57 functions, 5 named, score 16.8%</title></rect>
+<text x="629.2" y="124.6" fill="#f0f6fc" font-size="9">CTowerFacto…</text>
+<rect x="626.2" y="172.2" width="78.6" height="49.3" fill="#9c4923" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeScreen_Phone: 50180 bytes, 75 functions, 3 named, score 11.9%</title></rect>
+<text x="629.2" y="183.2" fill="#f0f6fc" font-size="9">CTowerUpgra…</text>
+<rect x="704.8" y="48.0" width="41.5" height="62.3" fill="#b58d1e" stroke="#1b1f24" stroke-width="1"><title>CUpgradeShopScreen: 33532 bytes, 75 functions, 4 named, score 43.3%</title></rect>
+<rect x="704.8" y="110.3" width="41.5" height="38.4" fill="#923728" stroke="#1b1f24" stroke-width="1"><title>CAircraftManager: 20656 bytes, 54 functions, 3 named, score 4.9%</title></rect>
+<rect x="704.8" y="148.7" width="41.5" height="37.4" fill="#b06f1c" stroke="#1b1f24" stroke-width="1"><title>CPreferredMonkeyManager: 20092 bytes, 33 functions, 6 named, score 28.0%</title></rect>
+<rect x="704.8" y="186.1" width="41.5" height="35.3" fill="#a25321" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionScreen_Phone: 19008 bytes, 40 functions, 2 named, score 16.1%</title></rect>
+<rect x="746.3" y="48.0" width="35.0" height="41.4" fill="#ab621d" stroke="#1b1f24" stroke-width="1"><title>CMonkeyLabScreen: 18764 bytes, 34 functions, 3 named, score 22.2%</title></rect>
+<rect x="746.3" y="89.4" width="35.0" height="35.9" fill="#b2771c" stroke="#1b1f24" stroke-width="1"><title>CTowerInfoItem: 16292 bytes, 18 functions, 2 named, score 32.0%</title></rect>
+<rect x="746.3" y="125.3" width="35.0" height="32.6" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>CTowerTargetingFilter: 14792 bytes, 3 functions, 1 named, score 1.1%</title></rect>
+<rect x="746.3" y="157.9" width="35.0" height="32.5" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradedEvent: 14740 bytes, 22 functions, 0 named, score 0.0%</title></rect>
+<rect x="746.3" y="190.3" width="35.0" height="31.1" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionScreen_Phone5: 14112 bytes, 24 functions, 1 named, score 18.2%</title></rect>
+<rect x="781.3" y="48.0" width="32.5" height="33.2" fill="#b37e1d" stroke="#1b1f24" stroke-width="1"><title>CSpecialAgentScreen: 14020 bytes, 36 functions, 4 named, score 35.7%</title></rect>
+<rect x="781.3" y="81.2" width="32.5" height="31.9" fill="#b1751c" stroke="#1b1f24" stroke-width="1"><title>CSpecialtiesScreen: 13436 bytes, 37 functions, 3 named, score 30.7%</title></rect>
+<rect x="781.3" y="113.1" width="32.5" height="27.8" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CTowerStatModifier: 11740 bytes, 43 functions, 3 named, score 46.6%</title></rect>
+<rect x="781.3" y="140.9" width="32.5" height="27.5" fill="#ae671c" stroke="#1b1f24" stroke-width="1"><title>CTowerPlacementScreen: 11608 bytes, 28 functions, 3 named, score 23.9%</title></rect>
+<rect x="781.3" y="168.4" width="32.5" height="27.4" fill="#b37d1d" stroke="#1b1f24" stroke-width="1"><title>CBaseTower: 11544 bytes, 42 functions, 7 named, score 35.1%</title></rect>
+<rect x="781.3" y="195.8" width="32.5" height="25.6" fill="#b37d1d" stroke="#1b1f24" stroke-width="1"><title>CSpecialtyBuildingItem: 10808 bytes, 18 functions, 2 named, score 35.1%</title></rect>
+<rect x="813.8" y="48.0" width="26.2" height="30.4" fill="#a65a1f" stroke="#1b1f24" stroke-width="1"><title>CTowerInfoScreen: 10308 bytes, 52 functions, 2 named, score 18.7%</title></rect>
+<rect x="813.8" y="78.4" width="26.2" height="29.6" fill="#8d2f2a" stroke="#1b1f24" stroke-width="1"><title>CDamageSpreadTask: 10028 bytes, 16 functions, 1 named, score 1.6%</title></rect>
+<rect x="813.8" y="107.9" width="26.2" height="29.3" fill="#943b26" stroke="#1b1f24" stroke-width="1"><title>CAircraft: 9948 bytes, 51 functions, 2 named, score 6.7%</title></rect>
+<rect x="813.8" y="137.3" width="26.2" height="28.8" fill="#a6591f" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionButtons: 9760 bytes, 20 functions, 2 named, score 18.6%</title></rect>
+<rect x="813.8" y="166.0" width="26.2" height="28.1" fill="#b2781c" stroke="#1b1f24" stroke-width="1"><title>CProjectile: 9520 bytes, 31 functions, 8 named, score 32.5%</title></rect>
+<rect x="813.8" y="194.1" width="26.2" height="27.4" fill="#a55720" stroke="#1b1f24" stroke-width="1"><title>CInGameTowerSelectionScreen: 9280 bytes, 27 functions, 2 named, score 17.8%</title></rect>
+<rect x="839.9" y="48.0" width="27.3" height="24.5" fill="#af691c" stroke="#1b1f24" stroke-width="1"><title>CAgentItem: 8696 bytes, 16 functions, 2 named, score 24.9%</title></rect>
+<rect x="867.3" y="48.0" width="26.9" height="24.5" fill="#933927" stroke="#1b1f24" stroke-width="1"><title>CTowerLevelUpScreen: 8564 bytes, 18 functions, 1 named, score 5.8%</title></rect>
+<rect x="894.2" y="48.0" width="26.2" height="24.5" fill="#b06c1c" stroke="#1b1f24" stroke-width="1"><title>CSpecialtyFactory: 8336 bytes, 2 functions, 1 named, score 26.1%</title></rect>
+<rect x="920.3" y="48.0" width="26.1" height="24.5" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CMonkeyLabItem: 8296 bytes, 17 functions, 5 named, score 25.9%</title></rect>
+<rect x="946.4" y="48.0" width="25.8" height="24.5" fill="#b6901e" stroke="#1b1f24" stroke-width="1"><title>CWeapon: 8228 bytes, 34 functions, 7 named, score 44.5%</title></rect>
+<rect x="972.3" y="48.0" width="25.7" height="24.5" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CTowerUnlockScreen: 8196 bytes, 19 functions, 1 named, score 15.8%</title></rect>
+<rect x="839.9" y="72.5" width="23.2" height="26.6" fill="#963f26" stroke="#1b1f24" stroke-width="1"><title>CTowerTargetScreen: 8004 bytes, 22 functions, 1 named, score 8.1%</title></rect>
+<rect x="839.9" y="99.2" width="23.2" height="25.7" fill="#ac631d" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionScreen_Base: 7720 bytes, 11 functions, 2 named, score 22.4%</title></rect>
+<rect x="839.9" y="124.9" width="23.2" height="25.1" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CWeaponTaskMovement: 7544 bytes, 24 functions, 1 named, score 0.3%</title></rect>
+<rect x="839.9" y="150.0" width="23.2" height="24.7" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeItem: 7420 bytes, 10 functions, 2 named, score 15.4%</title></rect>
+<rect x="839.9" y="174.6" width="23.2" height="24.0" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CMultiFireTask: 7204 bytes, 18 functions, 3 named, score 9.7%</title></rect>
+<rect x="839.9" y="198.6" width="23.2" height="22.8" fill="#8f3329" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeScreen: 6860 bytes, 11 functions, 1 named, score 3.3%</title></rect>
+<rect x="863.1" y="72.5" width="23.6" height="22.1" fill="#b37e1d" stroke="#1b1f24" stroke-width="1"><title>CSpecialtyBuildingUpgradeItem: 6776 bytes, 16 functions, 2 named, score 35.3%</title></rect>
+<rect x="886.7" y="72.5" width="23.3" height="22.1" fill="#b69b1f" stroke="#1b1f24" stroke-width="1"><title>*CProjectileSkinDataList: 6700 bytes, 4 functions, 2 named, score 50.5%</title></rect>
+<rect x="910.1" y="72.5" width="22.2" height="22.1" fill="#aa601e" stroke="#1b1f24" stroke-width="1"><title>CApplyTowerModifierTask: 6364 bytes, 35 functions, 3 named, score 21.2%</title></rect>
+<rect x="932.3" y="72.5" width="22.1" height="22.1" fill="#a45520" stroke="#1b1f24" stroke-width="1"><title>CSlowTowersAbility: 6348 bytes, 18 functions, 2 named, score 17.0%</title></rect>
+<rect x="954.4" y="72.5" width="22.0" height="22.1" fill="#b09b20" stroke="#1b1f24" stroke-width="1"><title>PreferredMonkeyEvent: 6300 bytes, 5 functions, 2 named, score 52.6%</title></rect>
+<rect x="976.3" y="72.5" width="21.7" height="22.1" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeInfoBox: 6220 bytes, 16 functions, 2 named, score 13.8%</title></rect>
+<rect x="863.1" y="94.7" width="21.0" height="22.2" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>SAircraftPathData: 6052 bytes, 6 functions, 0 named, score 0.0%</title></rect>
+<rect x="863.1" y="116.9" width="21.0" height="21.6" fill="#913628" stroke="#1b1f24" stroke-width="1"><title>CompoundTask: 5888 bytes, 18 functions, 2 named, score 4.4%</title></rect>
+<rect x="863.1" y="138.5" width="21.0" height="20.9" fill="#963d26" stroke="#1b1f24" stroke-width="1"><title>CFakeSubscriptionAwardScreen: 5696 bytes, 21 functions, 1 named, score 7.5%</title></rect>
+<rect x="863.1" y="159.4" width="21.0" height="20.9" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CChainWeaponTask: 5680 bytes, 17 functions, 3 named, score 15.8%</title></rect>
+<rect x="863.1" y="180.3" width="21.0" height="20.8" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CLaunchAircraftTask: 5676 bytes, 13 functions, 4 named, score 9.6%</title></rect>
+<rect x="863.1" y="201.1" width="21.0" height="20.3" fill="#9f9b25" stroke="#1b1f24" stroke-width="1"><title>CCardUpgrades: 5532 bytes, 6 functions, 5 named, score 58.7%</title></rect>
+<rect x="884.1" y="94.7" width="20.2" height="21.0" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CBossStunProjectile: 5500 bytes, 11 functions, 3 named, score 25.4%</title></rect>
+<rect x="904.3" y="94.7" width="19.6" height="21.0" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>STowerTargetScreenData: 5332 bytes, 7 functions, 0 named, score 0.0%</title></rect>
+<rect x="923.8" y="94.7" width="19.4" height="21.0" fill="#a15022" stroke="#1b1f24" stroke-width="1"><title>CAircraftPathScreen: 5276 bytes, 27 functions, 1 named, score 14.9%</title></rect>
+<rect x="943.2" y="94.7" width="18.6" height="21.0" fill="#963e26" stroke="#1b1f24" stroke-width="1"><title>CSacrificeTask: 5084 bytes, 13 functions, 3 named, score 7.7%</title></rect>
+<rect x="961.8" y="94.7" width="18.2" height="21.0" fill="#9f4e22" stroke="#1b1f24" stroke-width="1"><title>CCreateTowerTask: 4952 bytes, 17 functions, 5 named, score 14.0%</title></rect>
+<rect x="980.0" y="94.7" width="18.0" height="21.0" fill="#963e26" stroke="#1b1f24" stroke-width="1"><title>CBloonSpawnedEventWeaponTask: 4904 bytes, 23 functions, 2 named, score 7.8%</title></rect>
+<rect x="884.1" y="115.7" width="20.7" height="18.1" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CRandomFireTask: 4868 bytes, 12 functions, 1 named, score 3.4%</title></rect>
+<rect x="884.1" y="133.8" width="20.7" height="18.0" fill="#9b4724" stroke="#1b1f24" stroke-width="1"><title>CTextEffectTask: 4848 bytes, 18 functions, 3 named, score 11.3%</title></rect>
+<rect x="884.1" y="151.9" width="20.7" height="17.7" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>SSpecialityBuildingPurchasedEvent: 4756 bytes, 9 functions, 0 named, score 1.1%</title></rect>
+<rect x="884.1" y="169.6" width="20.7" height="17.3" fill="#a05022" stroke="#1b1f24" stroke-width="1"><title>CTimerFireTask: 4656 bytes, 15 functions, 4 named, score 14.8%</title></rect>
+<rect x="884.1" y="186.9" width="20.7" height="17.3" fill="#943b27" stroke="#1b1f24" stroke-width="1"><title>CGlueStatusEffect: 4648 bytes, 16 functions, 1 named, score 6.6%</title></rect>
+<rect x="884.1" y="204.2" width="20.7" height="17.2" fill="#ad651d" stroke="#1b1f24" stroke-width="1"><title>CCollectableTask: 4632 bytes, 16 functions, 6 named, score 23.3%</title></rect>
+<rect x="904.8" y="115.7" width="93.2" height="105.7" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>70 more classes: 127776 bytes, 474 functions, 75 named, score 10.7%</title></rect>
+<text x="907.8" y="126.7" fill="#f0f6fc" font-size="9">70 more class…</text>
+<rect x="624.2" y="223.4" width="375.8" height="187.8" fill="#11151a" stroke="#1b1f24"/>
+<text x="628.2" y="234.4" fill="#e6edf3" font-size="10" font-weight="bold">UI &amp; screens 18.4%</text>
+<rect x="626.2" y="237.4" width="50.5" height="65.1" fill="#b37c1d" stroke="#1b1f24" stroke-width="1"><title>CMainMenuScreen_Phone: 42640 bytes, 64 functions, 4 named, score 34.4%</title></rect>
+<text x="629.2" y="248.4" fill="#f0f6fc" font-size="9">CMainM…</text>
+<rect x="626.2" y="302.5" width="50.5" height="58.1" fill="#b58c1e" stroke="#1b1f24" stroke-width="1"><title>CShopPopUp: 38048 bytes, 49 functions, 6 named, score 42.4%</title></rect>
+<text x="629.2" y="313.5" fill="#f0f6fc" font-size="9">CShopP…</text>
+<rect x="626.2" y="360.6" width="50.5" height="48.6" fill="#9c4923" stroke="#1b1f24" stroke-width="1"><title>CAchievementPopupScreen: 31872 bytes, 64 functions, 2 named, score 12.0%</title></rect>
+<text x="629.2" y="371.6" fill="#f0f6fc" font-size="9">CAchie…</text>
+<rect x="676.7" y="237.4" width="50.3" height="44.0" fill="#ae661c" stroke="#1b1f24" stroke-width="1"><title>CMainMenuScreen: 28736 bytes, 75 functions, 4 named, score 23.7%</title></rect>
+<text x="679.7" y="248.4" fill="#f0f6fc" font-size="9">CMainM…</text>
+<rect x="676.7" y="281.5" width="50.3" height="43.0" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>CAbilitiesSelectionScreen_Phone: 28100 bytes, 90 functions, 1 named, score 13.9%</title></rect>
+<text x="679.7" y="292.5" fill="#f0f6fc" font-size="9">CAbili…</text>
+<rect x="676.7" y="324.5" width="50.3" height="42.8" fill="#aa601e" stroke="#1b1f24" stroke-width="1"><title>CWinScreen: 27940 bytes, 23 functions, 7 named, score 21.1%</title></rect>
+<text x="679.7" y="335.5" fill="#f0f6fc" font-size="9">CWinSc…</text>
+<rect x="676.7" y="367.3" width="50.3" height="41.9" fill="#aa601e" stroke="#1b1f24" stroke-width="1"><title>CHallOfFameLeaderboardsScreen: 27348 bytes, 42 functions, 2 named, score 21.2%</title></rect>
+<text x="679.7" y="378.3" fill="#f0f6fc" font-size="9">CHallO…</text>
+<rect x="727.0" y="237.4" width="42.7" height="44.5" fill="#913628" stroke="#1b1f24" stroke-width="1"><title>CStoreInterface: 24652 bytes, 55 functions, 5 named, score 4.4%</title></rect>
+<rect x="727.0" y="281.9" width="42.7" height="42.8" fill="#943a27" stroke="#1b1f24" stroke-width="1"><title>CFriendSelectionScreen: 23692 bytes, 35 functions, 2 named, score 6.1%</title></rect>
+<rect x="727.0" y="324.7" width="42.7" height="42.5" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CColouredButton: 23560 bytes, 79 functions, 3 named, score 3.5%</title></rect>
+<rect x="727.0" y="367.2" width="42.7" height="42.0" fill="#b1741c" stroke="#1b1f24" stroke-width="1"><title>CHallOfFameScreen: 23256 bytes, 49 functions, 6 named, score 30.1%</title></rect>
+<rect x="769.7" y="237.4" width="36.3" height="45.0" fill="#ab611d" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestInfoPanel: 21228 bytes, 21 functions, 2 named, score 21.8%</title></rect>
+<rect x="769.7" y="282.5" width="36.3" height="44.2" fill="#a35520" stroke="#1b1f24" stroke-width="1"><title>CAbilitiesSelectionScreen_Phone5: 20844 bytes, 69 functions, 2 named, score 16.8%</title></rect>
+<rect x="769.7" y="326.6" width="36.3" height="42.2" fill="#974025" stroke="#1b1f24" stroke-width="1"><title>CSaveDataScreen: 19880 bytes, 35 functions, 1 named, score 8.5%</title></rect>
+<rect x="769.7" y="368.8" width="36.3" height="40.4" fill="#aa601e" stroke="#1b1f24" stroke-width="1"><title>CPauseScreen: 19060 bytes, 27 functions, 2 named, score 21.3%</title></rect>
+<rect x="806.0" y="237.4" width="36.8" height="36.3" fill="#943a27" stroke="#1b1f24" stroke-width="1"><title>CRewardedAdPopup: 17356 bytes, 49 functions, 5 named, score 6.2%</title></rect>
+<rect x="806.0" y="273.7" width="36.8" height="36.1" fill="#9e4b23" stroke="#1b1f24" stroke-width="1"><title>CTipsScreen: 17272 bytes, 22 functions, 1 named, score 13.0%</title></rect>
+<rect x="806.0" y="309.9" width="36.8" height="35.4" fill="#b58d1e" stroke="#1b1f24" stroke-width="1"><title>DroidStoreInterface: 16916 bytes, 33 functions, 13 named, score 43.0%</title></rect>
+<rect x="806.0" y="345.2" width="36.8" height="34.8" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>SDailyRewardPopupData: 16644 bytes, 7 functions, 2 named, score 0.4%</title></rect>
+<rect x="806.0" y="380.1" width="36.8" height="29.2" fill="#a45720" stroke="#1b1f24" stroke-width="1"><title>CTextInputScreen: 13944 bytes, 27 functions, 2 named, score 17.6%</title></rect>
+<rect x="842.9" y="237.4" width="34.6" height="28.6" fill="#903428" stroke="#1b1f24" stroke-width="1"><title>SBuyPopupData: 12880 bytes, 15 functions, 4 named, score 3.8%</title></rect>
+<rect x="877.5" y="237.4" width="32.1" height="28.6" fill="#963e26" stroke="#1b1f24" stroke-width="1"><title>CEarnMonkeyMoneyButton: 11916 bytes, 26 functions, 1 named, score 7.9%</title></rect>
+<rect x="909.6" y="237.4" width="31.9" height="28.6" fill="#8f3229" stroke="#1b1f24" stroke-width="1"><title>CStatsPanel: 11852 bytes, 14 functions, 3 named, score 2.9%</title></rect>
+<rect x="941.4" y="237.4" width="29.4" height="28.6" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>CBaseButton: 10940 bytes, 32 functions, 4 named, score 13.5%</title></rect>
+<rect x="970.9" y="237.4" width="27.1" height="28.6" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>CBuyPopup: 10084 bytes, 18 functions, 2 named, score 39.7%</title></rect>
+<rect x="842.9" y="266.1" width="26.1" height="29.6" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>CBuyPopupCard: 10008 bytes, 17 functions, 2 named, score 39.5%</title></rect>
+<rect x="842.9" y="295.6" width="26.1" height="29.1" fill="#b58b1e" stroke="#1b1f24" stroke-width="1"><title>CTextObject: 9844 bytes, 14 functions, 7 named, score 42.2%</title></rect>
+<rect x="842.9" y="324.7" width="26.1" height="28.8" fill="#ad651d" stroke="#1b1f24" stroke-width="1"><title>CSettingsScreen: 9756 bytes, 20 functions, 1 named, score 23.2%</title></rect>
+<rect x="842.9" y="353.5" width="26.1" height="27.9" fill="#a04f22" stroke="#1b1f24" stroke-width="1"><title>CBloonsBaseScreen: 9448 bytes, 18 functions, 7 named, score 14.4%</title></rect>
+<rect x="842.9" y="381.4" width="26.1" height="27.8" fill="#994425" stroke="#1b1f24" stroke-width="1"><title>CToggleUnlockPopup: 9412 bytes, 18 functions, 1 named, score 10.0%</title></rect>
+<rect x="869.0" y="266.1" width="26.8" height="26.8" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CLicenseScreen: 9320 bytes, 16 functions, 5 named, score 9.9%</title></rect>
+<rect x="895.7" y="266.1" width="26.8" height="26.8" fill="#963e26" stroke="#1b1f24" stroke-width="1"><title>CShopPopUpButton: 9316 bytes, 16 functions, 2 named, score 7.6%</title></rect>
+<rect x="922.5" y="266.1" width="26.5" height="26.8" fill="#ae671c" stroke="#1b1f24" stroke-width="1"><title>CDailyRewardPopup: 9208 bytes, 18 functions, 2 named, score 24.0%</title></rect>
+<rect x="949.0" y="266.1" width="24.7" height="26.8" fill="#b2781c" stroke="#1b1f24" stroke-width="1"><title>CPromoScreen: 8588 bytes, 21 functions, 3 named, score 32.3%</title></rect>
+<rect x="973.7" y="266.1" width="24.3" height="26.8" fill="#903428" stroke="#1b1f24" stroke-width="1"><title>SGenericConfirmationScreenData: 8472 bytes, 15 functions, 2 named, score 3.6%</title></rect>
+<rect x="869.0" y="292.9" width="25.9" height="24.9" fill="#b2791c" stroke="#1b1f24" stroke-width="1"><title>CShopItemCard: 8372 bytes, 17 functions, 2 named, score 32.7%</title></rect>
+<rect x="869.0" y="317.8" width="25.9" height="23.8" fill="#953c26" stroke="#1b1f24" stroke-width="1"><title>CManualTargetScreen: 8000 bytes, 25 functions, 1 named, score 6.9%</title></rect>
+<rect x="869.0" y="341.6" width="25.9" height="22.9" fill="#b2771c" stroke="#1b1f24" stroke-width="1"><title>CPopupScreenBase: 7692 bytes, 14 functions, 6 named, score 32.0%</title></rect>
+<rect x="869.0" y="364.4" width="25.9" height="22.8" fill="#973f26" stroke="#1b1f24" stroke-width="1"><title>CTransitionScreen: 7652 bytes, 14 functions, 1 named, score 8.3%</title></rect>
+<rect x="869.0" y="387.2" width="25.9" height="22.0" fill="#a35421" stroke="#1b1f24" stroke-width="1"><title>CAchievementScrollerItem: 7408 bytes, 31 functions, 2 named, score 16.5%</title></rect>
+<rect x="894.9" y="292.9" width="22.7" height="23.6" fill="#943b27" stroke="#1b1f24" stroke-width="1"><title>CBaseUnlockPopup: 6956 bytes, 21 functions, 1 named, score 6.5%</title></rect>
+<rect x="917.6" y="292.9" width="21.3" height="23.6" fill="#963d26" stroke="#1b1f24" stroke-width="1"><title>CRenderableTextureObject: 6520 bytes, 19 functions, 4 named, score 7.5%</title></rect>
+<rect x="938.9" y="292.9" width="21.0" height="23.6" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CAbilitySelectionButton: 6412 bytes, 19 functions, 3 named, score 10.4%</title></rect>
+<rect x="959.9" y="292.9" width="19.7" height="23.6" fill="#ac641d" stroke="#1b1f24" stroke-width="1"><title>CDynamicScroller: 6032 bytes, 12 functions, 2 named, score 22.9%</title></rect>
+<rect x="979.6" y="292.9" width="18.4" height="23.6" fill="#b06d1c" stroke="#1b1f24" stroke-width="1"><title>CTextureLoader: 5624 bytes, 23 functions, 4 named, score 26.9%</title></rect>
+<rect x="894.9" y="316.5" width="22.8" height="18.9" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CMainButton: 5588 bytes, 21 functions, 2 named, score 15.7%</title></rect>
+<rect x="894.9" y="335.4" width="22.8" height="18.9" fill="#b59b1f" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestsPopup: 5576 bytes, 24 functions, 9 named, score 50.8%</title></rect>
+<rect x="894.9" y="354.3" width="22.8" height="18.7" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>SLanguageScreenData: 5516 bytes, 8 functions, 0 named, score 0.0%</title></rect>
+<rect x="894.9" y="372.9" width="22.8" height="18.3" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>CBaseScrollerItem: 5404 bytes, 9 functions, 1 named, score 0.9%</title></rect>
+<rect x="894.9" y="391.2" width="22.8" height="18.0" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>STransitionScreenData: 5312 bytes, 6 functions, 0 named, score 0.0%</title></rect>
+<rect x="917.6" y="316.5" width="21.3" height="19.2" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>SCurrencyRewardScreenData: 5312 bytes, 6 functions, 0 named, score 0.0%</title></rect>
+<rect x="939.0" y="316.5" width="20.2" height="19.2" fill="#a55720" stroke="#1b1f24" stroke-width="1"><title>CHintsScreen: 5036 bytes, 23 functions, 7 named, score 17.7%</title></rect>
+<rect x="959.2" y="316.5" width="19.4" height="19.2" fill="#9c4923" stroke="#1b1f24" stroke-width="1"><title>SFriendSelectionScreenData: 4832 bytes, 12 functions, 3 named, score 11.9%</title></rect>
+<rect x="978.6" y="316.5" width="19.4" height="19.2" fill="#963f26" stroke="#1b1f24" stroke-width="1"><title>CFriendScrollerItem: 4816 bytes, 13 functions, 2 named, score 8.1%</title></rect>
+<rect x="917.6" y="335.6" width="18.8" height="19.4" fill="#9b4624" stroke="#1b1f24" stroke-width="1"><title>CGenericConfirmationScreen: 4744 bytes, 16 functions, 1 named, score 11.0%</title></rect>
+<rect x="917.6" y="355.0" width="18.8" height="19.3" fill="#9d4a23" stroke="#1b1f24" stroke-width="1"><title>CConfirmationScreen: 4728 bytes, 15 functions, 1 named, score 12.5%</title></rect>
+<rect x="917.6" y="374.4" width="18.8" height="17.6" fill="#953d26" stroke="#1b1f24" stroke-width="1"><title>CProcessingScreen: 4312 bytes, 15 functions, 2 named, score 7.3%</title></rect>
+<rect x="917.6" y="392.0" width="18.8" height="17.2" fill="#ad651d" stroke="#1b1f24" stroke-width="1"><title>GLTextureLoader: 4196 bytes, 18 functions, 4 named, score 23.0%</title></rect>
+<rect x="936.5" y="335.6" width="31.1" height="10.1" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CAlertScreen: 4080 bytes, 18 functions, 1 named, score 10.5%</title></rect>
+<rect x="967.5" y="335.6" width="30.5" height="10.1" fill="#b1711c" stroke="#1b1f24" stroke-width="1"><title>CLanguageScreen: 3996 bytes, 25 functions, 5 named, score 28.9%</title></rect>
+<rect x="936.5" y="345.7" width="61.5" height="63.5" fill="#a65a1f" stroke="#1b1f24" stroke-width="1"><title>34 more classes: 50704 bytes, 213 functions, 65 named, score 18.8%</title></rect>
+<text x="939.5" y="356.7" fill="#f0f6fc" font-size="9">34 more …</text>
+<rect x="624.2" y="411.2" width="181.1" height="262.8" fill="#11151a" stroke="#1b1f24"/>
+<text x="628.2" y="422.2" fill="#e6edf3" font-size="10" font-weight="bold">Profile, events &amp; economy 13.0%</text>
+<rect x="626.2" y="425.2" width="127.6" height="109.7" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CPlayerProfileV1: 178996 bytes, 112 functions, 2 named, score 15.8%</title></rect>
+<text x="629.2" y="436.2" fill="#f0f6fc" font-size="9">CPlayerProfileV1</text>
+<rect x="753.8" y="425.2" width="49.5" height="109.7" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CNKUniqueDeviceIdEvent: 69396 bytes, 160 functions, 2 named, score 0.1%</title></rect>
+<text x="756.8" y="436.2" fill="#f0f6fc" font-size="9">CNKUni…</text>
+<rect x="626.2" y="534.9" width="55.7" height="68.6" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CMoneyUpdatedEvent: 48912 bytes, 64 functions, 0 named, score 0.0%</title></rect>
+<text x="629.2" y="545.9" fill="#f0f6fc" font-size="9">CMoneyU…</text>
+<rect x="626.2" y="603.5" width="55.7" height="68.5" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>NKSKUSettingsUpdatedEvent: 48812 bytes, 114 functions, 0 named, score 0.2%</title></rect>
+<text x="629.2" y="614.5" fill="#f0f6fc" font-size="9">NKSKUSe…</text>
+<rect x="682.0" y="534.9" width="65.0" height="37.9" fill="#943b27" stroke="#1b1f24" stroke-width="1"><title>CSocialLeaderboard: 31480 bytes, 33 functions, 5 named, score 6.5%</title></rect>
+<text x="685.0" y="545.9" fill="#f0f6fc" font-size="9">CSocialLe…</text>
+<rect x="746.9" y="534.9" width="31.4" height="37.9" fill="#b6921e" stroke="#1b1f24" stroke-width="1"><title>SpecialTimedEventHelper: 15216 bytes, 8 functions, 4 named, score 45.6%</title></rect>
+<rect x="778.3" y="534.9" width="25.0" height="37.9" fill="#ae671c" stroke="#1b1f24" stroke-width="1"><title>CNewsFeed: 12120 bytes, 21 functions, 3 named, score 24.0%</title></rect>
+<rect x="682.0" y="572.8" width="25.8" height="35.2" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CTokensUpdated: 11616 bytes, 20 functions, 0 named, score 0.0%</title></rect>
+<rect x="682.0" y="608.0" width="25.8" height="32.2" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CMonkeyMoneyEarned: 10616 bytes, 42 functions, 0 named, score 0.0%</title></rect>
+<rect x="682.0" y="640.1" width="25.8" height="31.9" fill="#b37d1d" stroke="#1b1f24" stroke-width="1"><title>CollectibleEvent: 10532 bytes, 17 functions, 2 named, score 34.9%</title></rect>
+<rect x="707.8" y="572.8" width="27.9" height="27.2" fill="#b68f1e" stroke="#1b1f24" stroke-width="1"><title>NKSKUSettingsImpl: 9732 bytes, 10 functions, 6 named, score 44.3%</title></rect>
+<rect x="735.7" y="572.8" width="26.9" height="27.2" fill="#b58d1e" stroke="#1b1f24" stroke-width="1"><title>CDailyRewardItem: 9356 bytes, 6 functions, 1 named, score 43.3%</title></rect>
+<rect x="762.6" y="572.8" width="21.3" height="27.2" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CSpecialEvents: 7424 bytes, 14 functions, 4 named, score 25.8%</title></rect>
+<rect x="783.9" y="572.8" width="19.4" height="27.2" fill="#ad651c" stroke="#1b1f24" stroke-width="1"><title>SpecialEvent: 6760 bytes, 17 functions, 3 named, score 23.4%</title></rect>
+<rect x="707.8" y="600.0" width="19.9" height="24.8" fill="#a59b23" stroke="#1b1f24" stroke-width="1"><title>LeaderboardEvent: 6324 bytes, 4 functions, 2 named, score 56.5%</title></rect>
+<rect x="707.8" y="624.8" width="19.9" height="24.1" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CollectibleRewardIndexUpdated: 6124 bytes, 19 functions, 0 named, score 0.0%</title></rect>
+<rect x="707.8" y="648.9" width="19.9" height="23.1" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CNewsBuilding: 5876 bytes, 18 functions, 2 named, score 23.6%</title></rect>
+<rect x="727.7" y="600.0" width="22.4" height="18.8" fill="#af681c" stroke="#1b1f24" stroke-width="1"><title>CWinRewardItem: 5396 bytes, 12 functions, 2 named, score 24.3%</title></rect>
+<rect x="727.7" y="618.8" width="22.4" height="18.7" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>IAPFailPurchase: 5356 bytes, 24 functions, 2 named, score 2.3%</title></rect>
+<rect x="727.7" y="637.5" width="22.4" height="17.6" fill="#8d2f29" stroke="#1b1f24" stroke-width="1"><title>CEvent_HackDetected: 5048 bytes, 20 functions, 2 named, score 1.8%</title></rect>
+<rect x="727.7" y="655.1" width="22.4" height="16.9" fill="#8d2f29" stroke="#1b1f24" stroke-width="1"><title>CAdRewardEvent: 4852 bytes, 13 functions, 2 named, score 1.8%</title></rect>
+<rect x="750.1" y="600.0" width="19.0" height="19.1" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CFrameworkAnalyticsEvent: 4664 bytes, 17 functions, 0 named, score 0.0%</title></rect>
+<rect x="769.1" y="600.0" width="17.3" height="19.1" fill="#b2781c" stroke="#1b1f24" stroke-width="1"><title>CLinkCloud: 4244 bytes, 25 functions, 8 named, score 32.6%</title></rect>
+<rect x="786.5" y="600.0" width="16.9" height="19.1" fill="#8f3329" stroke="#1b1f24" stroke-width="1"><title>CCloudSaveSystem: 4128 bytes, 29 functions, 3 named, score 3.2%</title></rect>
+<rect x="750.1" y="619.1" width="16.1" height="20.0" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CVBOCreatedEvent: 4108 bytes, 9 functions, 0 named, score 0.0%</title></rect>
+<rect x="750.1" y="639.1" width="16.1" height="16.5" fill="#b7991e" stroke="#1b1f24" stroke-width="1"><title>MonkeyTeamEvent: 3400 bytes, 5 functions, 2 named, score 49.4%</title></rect>
+<rect x="750.1" y="655.6" width="16.1" height="16.4" fill="#923728" stroke="#1b1f24" stroke-width="1"><title>CDailyQuest: 3372 bytes, 19 functions, 1 named, score 4.8%</title></rect>
+<rect x="766.2" y="619.1" width="18.8" height="13.3" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CSpecialsLoadedEvent: 3204 bytes, 9 functions, 0 named, score 0.0%</title></rect>
+<rect x="785.0" y="619.1" width="18.3" height="13.3" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CCheckAchievementsEvent: 3116 bytes, 6 functions, 0 named, score 0.0%</title></rect>
+<rect x="766.2" y="632.5" width="13.0" height="14.9" fill="#9d9b25" stroke="#1b1f24" stroke-width="1"><title>MixNMatchEvent: 2472 bytes, 3 functions, 2 named, score 59.7%</title></rect>
+<rect x="779.2" y="632.5" width="12.3" height="14.9" fill="#b58a1d" stroke="#1b1f24" stroke-width="1"><title>CRewardItem: 2332 bytes, 8 functions, 2 named, score 41.6%</title></rect>
+<rect x="791.4" y="632.5" width="11.9" height="14.9" fill="#b1711c" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestCollectCash: 2260 bytes, 12 functions, 1 named, score 28.7%</title></rect>
+<rect x="766.2" y="647.3" width="11.9" height="14.2" fill="#b2781c" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestSpecialAbility: 2172 bytes, 13 functions, 2 named, score 32.3%</title></rect>
+<rect x="766.2" y="661.6" width="11.9" height="10.4" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>TheCrucibleEvent: 1592 bytes, 3 functions, 3 named, score 60.0%</title></rect>
+<rect x="778.1" y="647.3" width="9.5" height="12.4" fill="#af681c" stroke="#1b1f24" stroke-width="1"><title>IAPCompletePurchase: 1504 bytes, 4 functions, 3 named, score 24.6%</title></rect>
+<rect x="778.1" y="659.7" width="9.5" height="12.3" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>*CDailyRewardItem: 1496 bytes, 1 functions, 1 named, score 60.0%</title></rect>
+<rect x="787.6" y="647.3" width="8.6" height="10.9" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>IAPBeginPurchase: 1200 bytes, 5 functions, 3 named, score 25.0%</title></rect>
+<rect x="796.2" y="647.3" width="7.1" height="10.9" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CBTD5SpecialEvents: 996 bytes, 2 functions, 0 named, score 25.0%</title></rect>
+<rect x="787.6" y="658.3" width="9.2" height="8.2" fill="#b27a1d" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestEarnItem: 968 bytes, 11 functions, 1 named, score 33.4%</title></rect>
+<rect x="787.6" y="666.5" width="9.2" height="5.5" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CAnimationLoopedEvent: 648 bytes, 3 functions, 0 named, score 0.2%</title></rect>
+<rect x="796.8" y="658.3" width="6.5" height="7.4" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CTransitionHelperEvent_TransitionEnded: 612 bytes, 3 functions, 0 named, score 0.2%</title></rect>
+<rect x="796.8" y="665.6" width="2.9" height="6.4" fill="#8e3129" stroke="#1b1f24" stroke-width="1"><title>NKModuleIAPVerification: 240 bytes, 3 functions, 0 named, score 2.5%</title></rect>
+<rect x="799.7" y="665.6" width="3.6" height="1.9" fill="#a59b23" stroke="#1b1f24" stroke-width="1"><title>CAchievementUnlockedEvent: 88 bytes, 3 functions, 2 named, score 56.8%</title></rect>
+<rect x="799.7" y="667.5" width="3.6" height="1.8" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>CAnimationTimedEvent: 80 bytes, 2 functions, 2 named, score 60.0%</title></rect>
+<rect x="799.7" y="669.3" width="1.4" height="2.7" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>CProcessAnalyticsQueueEvent: 48 bytes, 2 functions, 0 named, score 2.1%</title></rect>
+<rect x="801.1" y="669.3" width="0.9" height="0.7" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CAdEndedEvent: 8 bytes, 2 functions, 0 named, score 25.0%</title></rect>
+<rect x="802.0" y="669.3" width="0.4" height="0.7" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CMonkeyMoneyUpdated: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="802.4" y="669.3" width="0.4" height="0.7" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CNKRetrievedUDIDEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="802.9" y="669.3" width="0.4" height="0.7" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestsUpdated: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="801.1" y="670.0" width="0.6" height="0.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestRefreshRequest: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="801.1" y="670.5" width="0.6" height="0.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SFiredSpecialAbilityEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="801.1" y="671.0" width="0.6" height="0.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CGiveMoneyEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="801.1" y="671.5" width="0.6" height="0.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CGiveLivesEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="801.8" y="670.0" width="0.5" height="0.6" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CGiveMonkeyMoneyEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="802.3" y="670.0" width="0.5" height="0.6" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CHintEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="802.8" y="670.0" width="0.5" height="0.6" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CRankUpEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="801.8" y="670.6" width="0.7" height="0.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SCollectedCashEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="801.8" y="671.1" width="0.7" height="0.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>InviteCodeEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="801.8" y="671.5" width="0.7" height="0.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CEvent_ReachabilityChanged_iOSOnly: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="802.4" y="670.6" width="0.9" height="0.3" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CAnimationEndedEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="802.4" y="671.0" width="0.9" height="1.0" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>3 more classes: 12 bytes, 3 functions, 0 named, score 25.0%</title></rect>
+<rect x="805.3" y="411.2" width="194.7" height="153.1" fill="#11151a" stroke="#1b1f24"/>
+<text x="809.3" y="422.2" fill="#e6edf3" font-size="10" font-weight="bold">Bloons &amp; rounds 19.8%</text>
+<rect x="807.3" y="425.2" width="38.4" height="40.7" fill="#b37d1d" stroke="#1b1f24" stroke-width="1"><title>CBloonManager: 20920 bytes, 31 functions, 11 named, score 34.9%</title></rect>
+<rect x="807.3" y="465.9" width="38.4" height="32.5" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CBossFightPopUp: 16712 bytes, 21 functions, 8 named, score 46.9%</title></rect>
+<rect x="807.3" y="498.4" width="38.4" height="32.5" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CBossAbilitiesContainer: 16704 bytes, 24 functions, 2 named, score 23.6%</title></rect>
+<rect x="807.3" y="530.9" width="38.4" height="31.4" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CBloonvasionScreen: 16120 bytes, 36 functions, 3 named, score 18.1%</title></rect>
+<rect x="845.7" y="425.2" width="30.8" height="34.0" fill="#984125" stroke="#1b1f24" stroke-width="1"><title>CAbsoluteZeroStatusEffect: 14016 bytes, 64 functions, 1 named, score 9.1%</title></rect>
+<rect x="845.7" y="459.2" width="30.8" height="27.4" fill="#a75b1f" stroke="#1b1f24" stroke-width="1"><title>CBloonvasionManager: 11284 bytes, 27 functions, 8 named, score 19.3%</title></rect>
+<rect x="845.7" y="486.6" width="30.8" height="26.6" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CBloonSpawningScreen: 10976 bytes, 22 functions, 2 named, score 15.7%</title></rect>
+<rect x="845.7" y="513.2" width="30.8" height="24.8" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CBloonHuntInfoScreen: 10228 bytes, 16 functions, 1 named, score 15.8%</title></rect>
+<rect x="845.7" y="538.0" width="30.8" height="24.3" fill="#8f3229" stroke="#1b1f24" stroke-width="1"><title>CRegenStatusEffect: 9996 bytes, 21 functions, 3 named, score 2.8%</title></rect>
+<rect x="876.5" y="425.2" width="26.7" height="25.6" fill="#923728" stroke="#1b1f24" stroke-width="1"><title>CBossTrailParticle: 9160 bytes, 23 functions, 4 named, score 4.8%</title></rect>
+<rect x="903.1" y="425.2" width="24.4" height="25.6" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBloonvasionDayChangedEvent: 8364 bytes, 18 functions, 0 named, score 0.0%</title></rect>
+<rect x="927.5" y="425.2" width="23.9" height="25.6" fill="#b27a1d" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestPopBloon: 8200 bytes, 12 functions, 3 named, score 33.5%</title></rect>
+<rect x="951.4" y="425.2" width="23.7" height="25.6" fill="#b2791c" stroke="#1b1f24" stroke-width="1"><title>CBossManager: 8148 bytes, 18 functions, 11 named, score 32.8%</title></rect>
+<rect x="975.1" y="425.2" width="22.9" height="25.6" fill="#9a4424" stroke="#1b1f24" stroke-width="1"><title>CBossModifySpeedStatusEffect: 7868 bytes, 19 functions, 3 named, score 10.3%</title></rect>
+<rect x="876.5" y="450.9" width="23.2" height="23.2" fill="#a04f22" stroke="#1b1f24" stroke-width="1"><title>CBloonSpawningScreen_Phone5: 7216 bytes, 13 functions, 1 named, score 14.3%</title></rect>
+<rect x="876.5" y="474.1" width="23.2" height="23.1" fill="#994424" stroke="#1b1f24" stroke-width="1"><title>CBloonSelectionButton: 7172 bytes, 20 functions, 5 named, score 10.1%</title></rect>
+<rect x="876.5" y="497.1" width="23.2" height="22.3" fill="#b1741c" stroke="#1b1f24" stroke-width="1"><title>CBossHealthBar: 6944 bytes, 16 functions, 2 named, score 30.2%</title></rect>
+<rect x="876.5" y="519.5" width="23.2" height="21.7" fill="#ad9b21" stroke="#1b1f24" stroke-width="1"><title>BloonHuntEvent: 6760 bytes, 9 functions, 4 named, score 53.8%</title></rect>
+<rect x="876.5" y="541.2" width="23.2" height="21.1" fill="#903428" stroke="#1b1f24" stroke-width="1"><title>CSpawnBloonAbility: 6552 bytes, 11 functions, 3 named, score 3.9%</title></rect>
+<rect x="899.7" y="450.9" width="22.4" height="21.8" fill="#a04f22" stroke="#1b1f24" stroke-width="1"><title>CBloonSpawningScreen_Phone: 6552 bytes, 16 functions, 1 named, score 14.5%</title></rect>
+<rect x="922.1" y="450.9" width="20.1" height="21.8" fill="#b58b1e" stroke="#1b1f24" stroke-width="1"><title>CBloon: 5880 bytes, 28 functions, 12 named, score 42.1%</title></rect>
+<rect x="942.2" y="450.9" width="19.8" height="21.8" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CRoundStartedEvent: 5780 bytes, 11 functions, 0 named, score 0.0%</title></rect>
+<rect x="961.9" y="450.9" width="18.3" height="21.8" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBloonAbility: 5344 bytes, 9 functions, 1 named, score 0.3%</title></rect>
+<rect x="980.2" y="450.9" width="17.8" height="21.8" fill="#a95e1e" stroke="#1b1f24" stroke-width="1"><title>CQuickPlayBloons: 5204 bytes, 20 functions, 2 named, score 20.4%</title></rect>
+<rect x="899.7" y="472.7" width="20.1" height="18.9" fill="#719d31" stroke="#1b1f24" stroke-width="1"><title>CBloonFactory: 5084 bytes, 3 functions, 1 named, score 75.7%</title></rect>
+<rect x="899.7" y="491.6" width="20.1" height="18.7" fill="#aa611e" stroke="#1b1f24" stroke-width="1"><title>*CBloonFactory: 5040 bytes, 6 functions, 1 named, score 21.6%</title></rect>
+<rect x="899.7" y="510.3" width="20.1" height="18.4" fill="#b06f1c" stroke="#1b1f24" stroke-width="1"><title>CBloonStore: 4964 bytes, 38 functions, 2 named, score 28.1%</title></rect>
+<rect x="899.7" y="528.7" width="20.1" height="17.1" fill="#9d4b23" stroke="#1b1f24" stroke-width="1"><title>CBossTrailEmitter: 4604 bytes, 13 functions, 2 named, score 12.7%</title></rect>
+<rect x="899.7" y="545.8" width="20.1" height="16.5" fill="#9b4724" stroke="#1b1f24" stroke-width="1"><title>CVacStatusEffect: 4444 bytes, 17 functions, 1 named, score 11.1%</title></rect>
+<rect x="919.8" y="472.7" width="20.3" height="16.2" fill="#9e4b23" stroke="#1b1f24" stroke-width="1"><title>CDamageMultiplierStatusEffect: 4416 bytes, 13 functions, 3 named, score 13.0%</title></rect>
+<rect x="940.1" y="472.7" width="19.8" height="16.2" fill="#b4851d" stroke="#1b1f24" stroke-width="1"><title>BossEvent: 4312 bytes, 8 functions, 2 named, score 39.3%</title></rect>
+<rect x="959.9" y="472.7" width="19.1" height="16.2" fill="#a75b1f" stroke="#1b1f24" stroke-width="1"><title>CBossAbilityCooldown: 4152 bytes, 11 functions, 3 named, score 19.4%</title></rect>
+<rect x="979.0" y="472.7" width="19.0" height="16.2" fill="#9e9b25" stroke="#1b1f24" stroke-width="1"><title>*CRoundFactory: 4120 bytes, 3 functions, 2 named, score 59.2%</title></rect>
+<rect x="919.8" y="488.9" width="16.3" height="18.7" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CBloonAbilityFactory: 4080 bytes, 1 functions, 0 named, score 25.0%</title></rect>
+<rect x="919.8" y="507.6" width="16.3" height="18.5" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CNapalmStatusEffect: 4052 bytes, 16 functions, 1 named, score 10.4%</title></rect>
+<rect x="919.8" y="526.1" width="16.3" height="18.2" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CBossShieldEmitter: 3988 bytes, 9 functions, 1 named, score 9.6%</title></rect>
+<rect x="919.8" y="544.3" width="16.3" height="17.9" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBossUpdatedEvent: 3924 bytes, 7 functions, 0 named, score 0.0%</title></rect>
+<rect x="936.1" y="488.9" width="16.0" height="18.2" fill="#984225" stroke="#1b1f24" stroke-width="1"><title>CViralFrostStatusEffect: 3908 bytes, 14 functions, 1 named, score 9.4%</title></rect>
+<rect x="952.1" y="488.9" width="15.4" height="18.2" fill="#984125" stroke="#1b1f24" stroke-width="1"><title>CStunStatusEffect: 3748 bytes, 15 functions, 1 named, score 9.0%</title></rect>
+<rect x="967.5" y="488.9" width="15.3" height="18.2" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CMoveOnCurveStatusEffect: 3732 bytes, 13 functions, 3 named, score 9.5%</title></rect>
+<rect x="982.8" y="488.9" width="15.2" height="18.2" fill="#973f26" stroke="#1b1f24" stroke-width="1"><title>CCrippleMOABEffect: 3716 bytes, 14 functions, 1 named, score 8.2%</title></rect>
+<rect x="936.1" y="507.2" width="14.0" height="19.4" fill="#8d2f29" stroke="#1b1f24" stroke-width="1"><title>CBloonWave: 3636 bytes, 8 functions, 1 named, score 1.8%</title></rect>
+<rect x="936.1" y="526.6" width="14.0" height="18.1" fill="#933827" stroke="#1b1f24" stroke-width="1"><title>CMoveToPathStatusEffect: 3392 bytes, 14 functions, 1 named, score 5.5%</title></rect>
+<rect x="936.1" y="544.7" width="14.0" height="17.6" fill="#9a4424" stroke="#1b1f24" stroke-width="1"><title>CBossIntroEmitter: 3284 bytes, 9 functions, 1 named, score 10.3%</title></rect>
+<rect x="950.1" y="507.2" width="16.1" height="14.3" fill="#913628" stroke="#1b1f24" stroke-width="1"><title>CDamageOverTimeStatusEffect: 3072 bytes, 12 functions, 1 named, score 4.6%</title></rect>
+<rect x="966.1" y="507.2" width="16.0" height="14.3" fill="#8e3129" stroke="#1b1f24" stroke-width="1"><title>SBossFightPopUpData: 3064 bytes, 8 functions, 3 named, score 2.6%</title></rect>
+<rect x="982.2" y="507.2" width="15.8" height="14.3" fill="#913528" stroke="#1b1f24" stroke-width="1"><title>CFreeplayStatusEffect: 3028 bytes, 13 functions, 1 named, score 4.2%</title></rect>
+<rect x="950.1" y="521.4" width="15.6" height="14.2" fill="#b37f1d" stroke="#1b1f24" stroke-width="1"><title>BloonvasionEvent: 2964 bytes, 7 functions, 3 named, score 36.0%</title></rect>
+<rect x="950.1" y="535.6" width="15.6" height="13.4" fill="#8e3129" stroke="#1b1f24" stroke-width="1"><title>CFoamStatusEffect: 2804 bytes, 13 functions, 1 named, score 2.4%</title></rect>
+<rect x="950.1" y="549.0" width="15.6" height="13.3" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>CCamoStatusEffect: 2784 bytes, 13 functions, 1 named, score 2.2%</title></rect>
+<rect x="965.7" y="521.4" width="16.5" height="12.5" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>CSignalFlareStatusEffect: 2768 bytes, 13 functions, 1 named, score 2.1%</title></rect>
+<rect x="982.2" y="521.4" width="15.8" height="12.5" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBloonDamagedEvent: 2648 bytes, 6 functions, 0 named, score 0.0%</title></rect>
+<rect x="965.7" y="534.0" width="13.6" height="14.2" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBloonLeftStoreEvent: 2588 bytes, 5 functions, 0 named, score 0.0%</title></rect>
+<rect x="965.7" y="548.1" width="13.6" height="14.2" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBloonSparkEvent: 2588 bytes, 5 functions, 0 named, score 0.0%</title></rect>
+<rect x="979.4" y="534.0" width="18.6" height="10.1" fill="#899c2b" stroke="#1b1f24" stroke-width="1"><title>CRoundFactory: 2520 bytes, 3 functions, 3 named, score 66.8%</title></rect>
+<rect x="979.4" y="544.0" width="9.7" height="18.2" fill="#b1701c" stroke="#1b1f24" stroke-width="1"><title>CShredBloon: 2360 bytes, 9 functions, 3 named, score 28.3%</title></rect>
+<rect x="989.0" y="544.0" width="9.0" height="9.8" fill="#b1711c" stroke="#1b1f24" stroke-width="1"><title>CDazeStatusEffect: 1176 bytes, 12 functions, 1 named, score 29.0%</title></rect>
+<rect x="989.0" y="553.8" width="3.1" height="4.3" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SHostStartingARound: 180 bytes, 3 functions, 0 named, score 25.0%</title></rect>
+<rect x="989.0" y="558.1" width="3.1" height="4.1" fill="#659e34" stroke="#1b1f24" stroke-width="1"><title>CBloonTargetingFilter: 172 bytes, 1 functions, 1 named, score 80.0%</title></rect>
+<rect x="992.1" y="553.8" width="5.9" height="2.1" fill="#b58b1e" stroke="#1b1f24" stroke-width="1"><title>CModifySpeedStatusEffect: 164 bytes, 6 functions, 1 named, score 42.1%</title></rect>
+<rect x="992.1" y="555.9" width="5.9" height="6.4" fill="#b58a1e" stroke="#1b1f24" stroke-width="1"><title>12 more classes: 504 bytes, 18 functions, 5 named, score 41.8%</title></rect>
+<rect x="805.3" y="564.3" width="194.7" height="109.7" fill="#11151a" stroke="#1b1f24"/>
+<text x="809.3" y="575.3" fill="#e6edf3" font-size="10" font-weight="bold">Co-op &amp; network 19.5%</text>
+<rect x="807.3" y="578.3" width="32.4" height="48.6" fill="#b06e1c" stroke="#1b1f24" stroke-width="1"><title>CConnectionManager: 22112 bytes, 52 functions, 14 named, score 27.1%</title></rect>
+<rect x="807.3" y="626.9" width="32.4" height="45.1" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>CCoopQuickMatchScreen: 20492 bytes, 31 functions, 3 named, score 15.3%</title></rect>
+<rect x="839.7" y="578.3" width="39.5" height="32.9" fill="#994425" stroke="#1b1f24" stroke-width="1"><title>CCoopWinScreen: 18244 bytes, 34 functions, 5 named, score 10.0%</title></rect>
+<rect x="839.7" y="611.2" width="39.5" height="31.8" fill="#a75c1f" stroke="#1b1f24" stroke-width="1"><title>CConnection: 17604 bytes, 35 functions, 5 named, score 19.6%</title></rect>
+<rect x="839.7" y="643.0" width="39.5" height="29.0" fill="#a95e1e" stroke="#1b1f24" stroke-width="1"><title>CCoopJoinGameScreen: 16064 bytes, 39 functions, 3 named, score 20.4%</title></rect>
+<rect x="879.1" y="578.3" width="27.6" height="34.8" fill="#ad651d" stroke="#1b1f24" stroke-width="1"><title>CCoopHostPrivateGameScreen: 13480 bytes, 33 functions, 8 named, score 23.1%</title></rect>
+<rect x="879.1" y="613.1" width="27.6" height="31.4" fill="#a95f1e" stroke="#1b1f24" stroke-width="1"><title>CCoopEnterCodeScreen: 12196 bytes, 27 functions, 2 named, score 20.8%</title></rect>
+<rect x="879.1" y="644.5" width="27.6" height="27.5" fill="#b1711c" stroke="#1b1f24" stroke-width="1"><title>CCoopWelcomePopup: 10664 bytes, 15 functions, 2 named, score 29.0%</title></rect>
+<rect x="906.8" y="578.3" width="27.8" height="25.4" fill="#b4851d" stroke="#1b1f24" stroke-width="1"><title>CCoopAllyInfoSlider: 9892 bytes, 41 functions, 2 named, score 39.1%</title></rect>
+<rect x="934.5" y="578.3" width="22.4" height="25.4" fill="#a04f22" stroke="#1b1f24" stroke-width="1"><title>CTransitionalNetworkQueueImpl: 7964 bytes, 30 functions, 3 named, score 14.7%</title></rect>
+<rect x="956.9" y="578.3" width="22.2" height="25.4" fill="#a25321" stroke="#1b1f24" stroke-width="1"><title>CCoopGameOverScreen: 7896 bytes, 23 functions, 1 named, score 16.0%</title></rect>
+<rect x="979.1" y="578.3" width="18.9" height="25.4" fill="#943b27" stroke="#1b1f24" stroke-width="1"><title>CStringNetworkMessage: 6740 bytes, 31 functions, 7 named, score 6.5%</title></rect>
+<rect x="906.8" y="603.7" width="19.5" height="24.6" fill="#9b4724" stroke="#1b1f24" stroke-width="1"><title>SGameScreenPacket: 6732 bytes, 17 functions, 2 named, score 11.1%</title></rect>
+<rect x="906.8" y="628.3" width="19.5" height="22.3" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CLegacyMatchmakingClient_BTD5: 6104 bytes, 25 functions, 3 named, score 25.3%</title></rect>
+<rect x="906.8" y="650.6" width="19.5" height="21.4" fill="#b1731c" stroke="#1b1f24" stroke-width="1"><title>CCoopAvailableGameScreen: 5856 bytes, 11 functions, 5 named, score 30.1%</title></rect>
+<rect x="926.2" y="603.7" width="22.3" height="18.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CCoopGameSelectPopup: 5796 bytes, 19 functions, 5 named, score 25.5%</title></rect>
+<rect x="926.2" y="622.2" width="22.3" height="17.3" fill="#9e4b23" stroke="#1b1f24" stroke-width="1"><title>CLegacyNetworkQueueImpl: 5408 bytes, 17 functions, 2 named, score 12.9%</title></rect>
+<rect x="926.2" y="639.5" width="22.3" height="16.4" fill="#9f4e22" stroke="#1b1f24" stroke-width="1"><title>IConnectionDelegate: 5140 bytes, 32 functions, 5 named, score 14.0%</title></rect>
+<rect x="926.2" y="655.9" width="22.3" height="16.1" fill="#8f3229" stroke="#1b1f24" stroke-width="1"><title>CConnectionMap: 5016 bytes, 18 functions, 1 named, score 3.2%</title></rect>
+<rect x="948.5" y="603.7" width="17.3" height="18.4" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>SGameModeAddonScreenPacket: 4460 bytes, 10 functions, 0 named, score 0.0%</title></rect>
+<rect x="965.8" y="603.7" width="17.3" height="18.4" fill="#b4831d" stroke="#1b1f24" stroke-width="1"><title>CNetMgrImpl: 4448 bytes, 7 functions, 2 named, score 38.3%</title></rect>
+<rect x="983.1" y="603.7" width="14.9" height="18.4" fill="#9c9b26" stroke="#1b1f24" stroke-width="1"><title>CNetworkConfig: 3848 bytes, 4 functions, 2 named, score 59.8%</title></rect>
+<rect x="948.5" y="622.0" width="17.1" height="15.9" fill="#8d2e2a" stroke="#1b1f24" stroke-width="1"><title>SCoopHostPrivateGameScreenData: 3836 bytes, 7 functions, 0 named, score 1.4%</title></rect>
+<rect x="965.6" y="622.0" width="16.3" height="15.9" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>SDailyChallengeSelectDifficultyPacket: 3640 bytes, 9 functions, 0 named, score 0.0%</title></rect>
+<rect x="981.9" y="622.0" width="16.1" height="15.9" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>CGameNetworkEvent: 3608 bytes, 51 functions, 0 named, score 1.2%</title></rect>
+<rect x="948.5" y="637.9" width="12.7" height="17.5" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>SCoopTrackSelectData: 3120 bytes, 7 functions, 0 named, score 0.0%</title></rect>
+<rect x="948.5" y="655.5" width="12.7" height="16.5" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CCoopFreeplayChoice: 2940 bytes, 13 functions, 1 named, score 25.7%</title></rect>
+<rect x="961.2" y="637.9" width="11.4" height="17.5" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>*CNetMgrImpl: 2800 bytes, 11 functions, 1 named, score 15.3%</title></rect>
+<rect x="961.2" y="655.5" width="11.4" height="16.5" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CNetworkMessage: 2644 bytes, 15 functions, 3 named, score 3.4%</title></rect>
+<rect x="972.6" y="637.9" width="13.7" height="8.9" fill="#b06c1c" stroke="#1b1f24" stroke-width="1"><title>CGameEventNetworkMessage: 1712 bytes, 7 functions, 4 named, score 26.1%</title></rect>
 <rect x="986.2" y="637.9" width="11.8" height="8.9" fill="#b06d1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentBuiltATower: 1476 bytes, 5 functions, 2 named, score 27.0%</title></rect>
-<rect x="972.6" y="646.8" width="8.4" height="9.1" fill="#a65a1f" stroke="#1b1f24" stroke-width="1"><title>SCoopAvailableGameScreenData: 1072 bytes, 5 functions, 2 named, score 18.8%</title></rect>
-<rect x="972.6" y="655.9" width="8.4" height="8.1" fill="#984225" stroke="#1b1f24" stroke-width="1"><title>SAllyFreeplayDecision: 952 bytes, 7 functions, 0 named, score 9.1%</title></rect>
+<rect x="972.6" y="646.9" width="8.4" height="9.1" fill="#a65a1f" stroke="#1b1f24" stroke-width="1"><title>SCoopAvailableGameScreenData: 1072 bytes, 5 functions, 2 named, score 18.8%</title></rect>
+<rect x="972.6" y="656.0" width="8.4" height="8.1" fill="#984225" stroke="#1b1f24" stroke-width="1"><title>SAllyFreeplayDecision: 952 bytes, 7 functions, 0 named, score 9.1%</title></rect>
 <rect x="972.6" y="664.1" width="8.4" height="7.9" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>KIWI: 932 bytes, 1 functions, 1 named, score 60.0%</title></rect>
-<rect x="981.0" y="646.8" width="8.5" height="6.1" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>*CLegacyNetworkQueue: 736 bytes, 3 functions, 1 named, score 10.4%</title></rect>
-<rect x="989.5" y="646.8" width="8.5" height="6.1" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentUpgradedATower: 732 bytes, 4 functions, 0 named, score 25.0%</title></rect>
-<rect x="981.0" y="652.9" width="8.8" height="5.4" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>CLegacyNetworkQueue: 668 bytes, 9 functions, 1 named, score 39.5%</title></rect>
-<rect x="989.8" y="652.9" width="8.2" height="5.4" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentSentBloonWave: 628 bytes, 4 functions, 0 named, score 25.0%</title></rect>
-<rect x="981.0" y="658.4" width="3.5" height="5.0" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentPatrolPositionChanged: 244 bytes, 3 functions, 0 named, score 25.0%</title></rect>
-<rect x="981.0" y="663.4" width="3.5" height="4.3" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentRedeploy: 212 bytes, 3 functions, 0 named, score 25.0%</title></rect>
-<rect x="981.0" y="667.7" width="3.5" height="4.3" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentCollectedCollectable: 212 bytes, 3 functions, 0 named, score 25.0%</title></rect>
-<rect x="984.5" y="658.4" width="3.7" height="3.9" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>SGameModeScreenPacket: 204 bytes, 2 functions, 2 named, score 60.0%</title></rect>
+<rect x="980.9" y="646.9" width="8.6" height="6.1" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>*CLegacyNetworkQueue: 736 bytes, 3 functions, 1 named, score 10.4%</title></rect>
+<rect x="989.5" y="646.9" width="8.5" height="6.1" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentUpgradedATower: 732 bytes, 4 functions, 0 named, score 25.0%</title></rect>
+<rect x="980.9" y="653.0" width="8.8" height="5.4" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>CLegacyNetworkQueue: 668 bytes, 9 functions, 1 named, score 39.5%</title></rect>
+<rect x="989.7" y="653.0" width="8.3" height="5.4" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentSentBloonWave: 628 bytes, 4 functions, 0 named, score 25.0%</title></rect>
+<rect x="980.9" y="658.4" width="3.5" height="5.0" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentPatrolPositionChanged: 244 bytes, 3 functions, 0 named, score 25.0%</title></rect>
+<rect x="980.9" y="663.4" width="3.5" height="4.3" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentRedeploy: 212 bytes, 3 functions, 0 named, score 25.0%</title></rect>
+<rect x="980.9" y="667.7" width="3.5" height="4.3" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentCollectedCollectable: 212 bytes, 3 functions, 0 named, score 25.0%</title></rect>
+<rect x="984.4" y="658.4" width="3.7" height="3.9" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>SGameModeScreenPacket: 204 bytes, 2 functions, 2 named, score 60.0%</title></rect>
 <rect x="988.2" y="658.4" width="3.3" height="3.9" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentConfirmBuiltATower: 180 bytes, 3 functions, 0 named, score 25.0%</title></rect>
-<rect x="991.5" y="658.4" width="3.3" height="3.9" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentUsedAbility: 180 bytes, 3 functions, 0 named, score 25.0%</title></rect>
+<rect x="991.4" y="658.4" width="3.3" height="3.9" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentUsedAbility: 180 bytes, 3 functions, 0 named, score 25.0%</title></rect>
 <rect x="994.7" y="658.4" width="3.3" height="3.9" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentTargetPositionChanged: 180 bytes, 3 functions, 0 named, score 25.0%</title></rect>
-<rect x="984.5" y="662.3" width="3.7" height="3.4" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentMovementPositionChanged: 180 bytes, 3 functions, 0 named, score 25.0%</title></rect>
-<rect x="984.5" y="665.7" width="3.7" height="3.4" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentOverclock: 180 bytes, 3 functions, 0 named, score 25.0%</title></rect>
-<rect x="984.5" y="669.2" width="3.7" height="2.8" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentSelectedTower: 148 bytes, 3 functions, 0 named, score 25.0%</title></rect>
+<rect x="984.4" y="662.3" width="3.7" height="3.4" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentMovementPositionChanged: 180 bytes, 3 functions, 0 named, score 25.0%</title></rect>
+<rect x="984.4" y="665.7" width="3.7" height="3.4" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentOverclock: 180 bytes, 3 functions, 0 named, score 25.0%</title></rect>
+<rect x="984.4" y="669.2" width="3.7" height="2.8" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentSelectedTower: 148 bytes, 3 functions, 0 named, score 25.0%</title></rect>
 <rect x="988.2" y="662.3" width="3.0" height="3.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentTowerTargetModeChanged: 148 bytes, 3 functions, 0 named, score 25.0%</title></rect>
 <rect x="988.2" y="665.8" width="3.0" height="3.5" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentFlightPathChanged: 148 bytes, 3 functions, 0 named, score 25.0%</title></rect>
 <rect x="988.2" y="669.3" width="3.0" height="2.7" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>SOpponentDeselectedTower: 116 bytes, 3 functions, 0 named, score 25.0%</title></rect>
