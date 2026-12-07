@@ -16,10 +16,13 @@ EXPECTED_SHA256 = "1bcd20a71877ab25c0a05f0bebfd0ed6addd27c224c2f4b012865f58eb982
 prog = currentProgram
 sha = prog.getExecutableSHA256()
 if sha and sha.lower() != EXPECTED_SHA256:
+    if isRunningHeadless():
+        raise Exception("Aborted: program SHA-256 is not libnative.so 4.8")
     if not askYesNo("BTD5 import", "Program SHA-256 does not match libnative.so 4.8.\nImport anyway?"):
         raise Exception("Aborted: wrong binary")
 
-folder = askDirectory("Folder with functions.csv / vtables.csv / typeinfo.csv", "Select").getAbsolutePath()
+_args = getScriptArgs()
+folder = _args[0] if _args else askDirectory("Folder with functions.csv / vtables.csv / typeinfo.csv", "Select").getAbsolutePath()
 base = prog.getImageBase().getOffset()   # ELF is linked at 0; Ghidra rebases (often 0x100000)
 st = prog.getSymbolTable()
 fm = prog.getFunctionManager()
