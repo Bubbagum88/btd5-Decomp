@@ -247,6 +247,7 @@ def main():
     od = subprocess.Popen(['llvm-objdump', '-d', '--no-show-raw-insn', '--section=.text', so],
                           stdout=subprocess.PIPE, text=True, bufsize=1 << 20)
     regs, cur_fi = {}, -1          # register -> known absolute value (adrp / add chains)
+    this_regs = {'x0'}             # set per function below; also valid for code before the first FDE
     line_re = re.compile(r'^\s*([0-9a-f]+):\s+(\w+)\s+(.*)$')
     for line in od.stdout:
         m = line_re.match(line)

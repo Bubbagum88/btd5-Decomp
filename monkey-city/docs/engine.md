@@ -12,8 +12,31 @@
   BTD5; probably an integrity/anti-tamper helper. To identify before anything runs or hooks the game.
   SHA-256 `7e294518c5af326cf6990cf8039d08130b7ed301fab28c35d9dc45ff2a37ef62`.
 
+## Analyzer pass (`symbols/android-1.13/`)
+
+| | Monkey City 1.13 | BTD5 4.8 |
+|---|---|---|
+| Functions (`.eh_frame`) | 31,339 | 22,251 |
+| RTTI classes / vtables | 2,135 / 2,857 | 1,357 / 1,675 |
+| Named from `__PRETTY_FUNCTION__` | 510 | 494 |
+| Constructors/destructors (rule checked) | 2,688 (27/27) | 1,425 (14/14) |
+| Event handlers (`CObserver<E>`) | 486 | 197 |
+| Vtable slots | 9,115 (1,526 inherited) | 6,023 (885) |
+
+**Classes:** 900 shared with BTD5, 1,235 new, 457 BTD5-only (mostly BTD5 screens and the co-op lobby).
+The new ones map the city layer:
+
+* City and tiles: `CCityScreen`, `CTile`, `CCityInputManager`, city edit mode, deadzones, friend-city visits.
+* Buildings and resources: `CBuildingDefinitionFactory`, `CResourceBuildingUpgradeDefinitionFactory`,
+  build/demolish/repair/move events, `CPlayerTaskData*` (timed tasks: building, upgrade, resource, move).
+* **Procedural terrain:** `CTerrainGenStep_*` (Grass, Hills, Forest, Jungle, Desert, Snow, Lakes, River,
+  Edges, Specials, Treasure, Difficulty, Beautify, Corrections, GroundTypes, VariantHints), so city maps are
+  generated from a seed rather than stored. Decoding this gives the bot every tile's terrain and difficulty.
+* Progression: quests, Monkey Knowledge (factory, bounties, rank up), XP and city level, crates, Bloonstones.
+* Online: Contested Territory and Monkey-vs-Monkey attack events (out of scope for the bot).
+
 ## Next
-1. Asset extraction and an index of the data (towers, bloons, buildings, tiles, quests).
-2. `tools/analyze_libnative.py` on the binary → `symbols/android-1.13/`.
-3. Full Ghidra dump (`ghidra_scripts/README.md`).
-4. Diff the battle data and code against BTD5 to list what the simulator must change.
+1. Full Ghidra dump (`ghidra_scripts/README.md`, "Monkey City").
+2. Asset extraction and an index of the data (towers, bloons, buildings, tiles, quests).
+3. Diff the battle data and code against BTD5 to list what the simulator must change.
+4. Terrain generator and tile difficulty.
