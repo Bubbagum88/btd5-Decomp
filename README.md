@@ -71,6 +71,6 @@ Co-op message set: `docs/coop-protocol.md`.
 
 ## Ghidra quick start
 1. Import `libnative.so` (from `split_config.arm64_v8a.apk`), run auto-analysis.
-2. Script Manager → add this repo's `ghidra_scripts/` → run **ImportBTD5Symbols**,
+2. Script Manager → add this repo's `ghidra_scripts/` → run **ImportBTD5Symbols.java**,
    pick `symbols/android-4.8/`.
 3. Optional: run Ghidra's `RecoverClassesFromRTTIScript` for class structures.
