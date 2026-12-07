@@ -77,6 +77,10 @@ Manual (ability) weapons use the AbilityCooldown modifier (vtable +0x48) instead
 
 ### Weapon JSON → field map (`CWeaponFactory::vf5`, 0x3ec284)
 
+`CWeaponFactory::CWeaponFactory` (0x387eb0) registers four name tables: 204 weapon `Type` names,
+35 task-type names, and two smaller ones (8 and 9 entries). A weapon's identity is the `Type` in
+its file, not the file name (see known bug #1).
+
 | key | offset | key | offset |
 |-----|--------|-----|--------|
 | TargetRange | +0x170 f | FireDelayTime | +0x174 f |
@@ -189,6 +193,13 @@ per wave:
 
 So freeplay waves are random but **reproducible from the seed**. A simulator with the same
 `minstd_rand` seed generates the same rounds.
+
+Where the seed comes from:
+
+* **Single player:** `CRoundFactory::CRoundFactory` (0x3cabe0) seeds it with `clock() % (2^31-1)`
+  (process CPU time, 0 → 1). It is not saved: `CGameProfile::Load` has no seed key, so reloading a
+  save re-rolls the coming freeplay rounds (known bug #20).
+* **Co-op:** the host sends the seed in `SHostStartingARound` (§5).
 
 ## 7. Bloon RBE
 

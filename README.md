@@ -67,8 +67,8 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 | Decompiled with Ghidra (full dump, local only) | 20,272 (5 failed) |
 | RTTI classes / vtables | 1,357 / 1,675 |
 | Named automatically | 494 from `__PRETTY_FUNCTION__` strings, 1,425 ctors/dtors (rule checked 14/14), 165 event handlers (`CObserver<E>` overrides), 6,023 vtable slots (885 attributed to the base class that defines them) |
-| Named by hand (`manual.csv`) | 76, of which **57 documented** |
-| Score / named code | 14.41% / 17.26% |
+| Named by hand (`manual.csv`) | 77, of which **58 documented** |
+| Score / named code | 14.59% / 17.48% |
 
 ### Mechanics written up (`docs/mechanics/`)
 - **Bloons** — update, speed, freeplay speed ramp `max(1, (round−85)/115·6.6)`, path movement
@@ -97,7 +97,7 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 
 ### Next
 Remaining weapon tasks (MultiFire, AreaOfEffect, status effects), other projectile movements,
-save loading (`CGameProfile::Load` needs a longer Ghidra timeout), bloon type-flag table,
+the 3 functions that need `payload1024` (weapon-task factory, profile load), bloon type-flag table,
 co-op networking.
 Toolchain for a byte-matching rebuild: Android NDK r25b (clang 14.0.6, LLD), see `docs/binary-notes.md`.
 

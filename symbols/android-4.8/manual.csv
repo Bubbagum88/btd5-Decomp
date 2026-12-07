@@ -75,3 +75,4 @@ addr,name,level
 0x56784c,CChainWeaponTask::Fire,documented
 0x567a50,CChainWeaponTask::Update,documented
 0x3e08c0,CTowerFactory::ApplyUpgrade,documented
+0x387eb0,CWeaponFactory::CWeaponFactory,documented
