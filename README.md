@@ -2,15 +2,17 @@
 
 ## Decomp progress
 
-![total](docs/progress/badge-total.svg) ![named code](docs/progress/badge-named.svg) ![decompiled](docs/progress/badge-decompiled.svg) ![functions named](docs/progress/badge-functions.svg)
+![total](docs/progress/badge-total.svg) ![named code](docs/progress/badge-named.svg) ![documented](docs/progress/badge-documented.svg) ![functions named](docs/progress/badge-functions.svg)
 
 ![Decomp progress treemap](docs/progress/progress.svg)
 
 Area = code size; colour = progress (red: unknown, amber: located in a class, green:
-named / decompiled). Grey is third-party code (std, boost, TinyXML, …), out of scope.
-**Total** weights each function by size: decompiled 1.0, named 0.6, located 0.25.
+named / documented / decompiled). Grey is third-party code (std, boost, TinyXML, …), out of scope.
+**Total** weights each function by size: decompiled 1.0 (verified reconstruction),
+documented 0.8 (behaviour written up in `docs/mechanics/`), named 0.6, located 0.25.
 Regenerate with `python3 -I tools/progress.py symbols/android-4.8 docs/progress`.
-Hand-made progress goes in `symbols/android-4.8/manual.csv` (`addr,name,level`).
+Hand-made progress goes in `symbols/android-4.8/manual.csv` (`addr,name,level`; level =
+`named`, `documented` or `decompiled`).
 
 
 Targeted decompilation of **Bloons TD 5 (multiplatform)** to support
@@ -59,18 +61,36 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 
 ## Status (2026-12-06)
 
-First pass (`tools/analyze_libnative.py`, no Ghidra): 22,251 functions from `.eh_frame`,
-1,357 RTTI classes, 1,675 vtables. Named: 494 from `__PRETTY_FUNCTION__` strings,
-1,425 constructors/destructors (vtable stored into the object the function was called on;
-rule checked 14/14 against string-named ctors/dtors), 6,188 more placed as `Class::vfN`
-vtable slots. Functions that *create* objects (e.g. fire gameplay events) are listed in
-`symbols/android-4.8/creates_objects.csv`; key gameplay functions and the bot's hook points
-are in `docs/gameplay-functions.md`.
-Prior work and what we can reuse: `docs/prior-work.md`.
-Co-op message set: `docs/coop-protocol.md`.
+| | |
+|---|---|
+| Functions (from `.eh_frame`) | 22,251 — 18,676 in scope, 3,575 third-party |
+| Decompiled with Ghidra (full dump, local only) | 20,272 (5 failed) |
+| RTTI classes / vtables | 1,357 / 1,675 |
+| Named automatically | 494 from `__PRETTY_FUNCTION__` strings, 1,425 ctors/dtors (rule checked 14/14), 6,188 vtable slots |
+| Named by hand (`manual.csv`) | 40, of which **26 documented** |
+| Score / named code | 14.00% / 16.57% |
+
+### Mechanics written up (`docs/mechanics/`)
+- **Bloons** — update, speed, freeplay speed ramp `max(1, (round−85)/115·6.6)`, path movement
+  with per-segment speed, underground, leak, damage and immunity, popping and child placement.
+- **Projectiles & collision** — forward movement (rebound, cutoff, per-update acceleration),
+  24×16 grid broad phase, circle **and swept** hit test, camo/once rules, pierce, lead/frozen block.
+- **Targeting & firing** — First/Last/Close/Strong/map-wide/cone, range measured to the bloon's
+  edge, rank tie-breaks, target filters, `Fire` with every-Nth-shot modifiers.
+
+### Other docs
+- Hook points and gameplay events: `docs/gameplay-functions.md`, `symbols/android-4.8/gameplay.csv`
+- Structures: `structs/CBloon.md`, `structs/SBloonInfo.md`, `structs/economy.md`
+- Co-op message set (from RTTI): `docs/coop-protocol.md`
+- Binary notes: `docs/binary-notes.md`; prior work and reuse rules: `docs/prior-work.md`
+
+### Next
+Tower update (cooldown / fire delay), remaining weapon tasks (MultiFire, AreaOfEffect,
+status effects), other projectile movements, rounds and spawning, co-op networking.
 
 ## Ghidra quick start
-1. Import `libnative.so` (from `split_config.arm64_v8a.apk`), run auto-analysis.
-2. Script Manager → add this repo's `ghidra_scripts/` → run **ImportBTD5Symbols.java**,
-   pick `symbols/android-4.8/`.
-3. Optional: run Ghidra's `RecoverClassesFromRTTIScript` for class structures.
+- Headless (recommended): see `ghidra_scripts/README.md` — one command imports the names and
+  dumps decompiled C for classes, call trees, or everything (`all`, multi-threaded, ~6 min).
+- GUI: import `libnative.so` (from `split_config.arm64_v8a.apk`), auto-analyse, then run
+  **ImportBTD5Symbols.java** from the Script Manager with `symbols/android-4.8/`.
+- Decompiler output is derived game code: it stays in `decompiled*/` (gitignored).
