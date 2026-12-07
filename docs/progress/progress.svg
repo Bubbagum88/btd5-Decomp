@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 15.06% total, 18.07% named code, 64 functions documented, 2044/18675 named</text>
-<rect x="0" y="30" width="150.6" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 15.07% total, 18.08% named code, 65 functions documented, 2045/18675 named</text>
+<rect x="0" y="30" width="150.7" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="349.3" height="326.9" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
 <rect x="2.0" y="48.0" width="345.3" height="310.9" fill="#8b2b2b" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 1341532 bytes, 5723 functions, 0 named, score 0.0%</title></rect>
@@ -31,7 +31,7 @@
 <rect x="69.2" y="606.6" width="38.9" height="35.1" fill="#903528" stroke="#1b1f24" stroke-width="1"><title>CTargetingFilter: 17092 bytes, 38 functions, 7 named, score 4.0%</title></rect>
 <rect x="69.2" y="641.7" width="38.9" height="30.3" fill="#b69b1f" stroke="#1b1f24" stroke-width="1"><title>DroidRenderLayer: 14756 bytes, 15 functions, 3 named, score 50.6%</title></rect>
 <rect x="108.1" y="418.0" width="32.4" height="32.5" fill="#b06e1c" stroke="#1b1f24" stroke-width="1"><title>CBaseDataList: 13180 bytes, 31 functions, 7 named, score 27.1%</title></rect>
-<rect x="140.5" y="418.0" width="31.1" height="32.5" fill="#a75b1f" stroke="#1b1f24" stroke-width="1"><title>CJSONWrapper: 12660 bytes, 30 functions, 8 named, score 19.4%</title></rect>
+<rect x="140.5" y="418.0" width="31.1" height="32.5" fill="#af691c" stroke="#1b1f24" stroke-width="1"><title>CJSONWrapper: 12660 bytes, 30 functions, 9 named, score 25.0%</title></rect>
 <rect x="171.6" y="418.0" width="30.8" height="32.5" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CAssetBag: 12520 bytes, 36 functions, 3 named, score 9.6%</title></rect>
 <rect x="202.4" y="418.0" width="30.2" height="32.5" fill="#8d2e2a" stroke="#1b1f24" stroke-width="1"><title>IAdListener: 12280 bytes, 37 functions, 3 named, score 1.6%</title></rect>
 <rect x="232.5" y="418.0" width="29.1" height="32.5" fill="#ab621d" stroke="#1b1f24" stroke-width="1"><title>CModifierStack: 11848 bytes, 47 functions, 11 named, score 21.9%</title></rect>
@@ -148,7 +148,7 @@
 <text x="530.7" y="312.8" fill="#f0f6fc" font-size="9">62 more classe…</text>
 <rect x="349.3" y="411.7" width="276.2" height="262.3" fill="#11151a" stroke="#1b1f24"/>
 <text x="353.3" y="422.7" fill="#e6edf3" font-size="10" font-weight="bold">Third-party</text>
-<rect x="351.3" y="425.7" width="144.9" height="246.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>std: 453168 bytes, 1960 functions, 34 named, score 5.3%</title></rect>
+<rect x="351.3" y="425.7" width="144.9" height="246.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>std: 453168 bytes, 1960 functions, 35 named, score 5.3%</title></rect>
 <text x="354.3" y="436.7" fill="#f0f6fc" font-size="9">std</text>
 <rect x="496.2" y="425.7" width="127.3" height="194.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>boost: 314004 bytes, 1350 functions, 70 named, score 5.2%</title></rect>
 <text x="499.2" y="436.7" fill="#f0f6fc" font-size="9">boost</text>
