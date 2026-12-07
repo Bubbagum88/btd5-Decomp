@@ -75,5 +75,5 @@ for each child:
 Children therefore spawn **behind** the parent, spread over up to 20 px each.
 
 ## Not yet decompiled
-Regrow, camo/lead specifics (by type flags), spawning (`CBloonManager::vf2` 0x4013ac),
+(Regrow, camo, type/damage/status flag tables: see `bloon-types.md`.) Spawning (`CBloonManager::vf2` 0x4013ac),
 projectile collision (`CSpatialHashing`), movement tasks, targeting filters.
