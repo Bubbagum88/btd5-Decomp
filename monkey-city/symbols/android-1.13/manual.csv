@@ -3,3 +3,9 @@ addr,name,level
 0x85ad30,Perlin::Perlin,documented
 0x862130,CTerrainGenerator::Generate,documented
 0x8f1aa0,CCityManager::SetupMap,named
+0x865dc8,CTerrainGenStep_River::Carve,ported
+0x864138,boost::make_shared<CTerrainGenStep_Grass>,named
+0x864228,boost::make_shared<CTerrainGenStep_River>,named
+0x86afd8,boost::make_shared<CRndm>,named
+0x86cd74,TerrainGrid::TerrainGrid,named
+0x86cf54,std::vector<TerrainTile>::__append,named
