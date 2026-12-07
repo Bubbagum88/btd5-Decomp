@@ -3,6 +3,22 @@
 Build: Android 4.8 `libnative.so` (Build ID b77ff25b0b85415b). Addresses are **image offsets**
 (Ghidra address − 0x100000). Source: the full Ghidra dump plus the 4.8 game data.
 
+## 0. Units: the factories rescale distances and speeds
+
+The JSON reader computes `value = json[key] × scale + adjustment[key] × adjustScale`. While
+reading certain keys the factories set `scale` (and `adjustScale`) to a constant, then reset it to 1:
+
+| scaled × 0.625 | scaled × 9/14 (0.642857) | not scaled |
+|---|---|---|
+| weapon `TargetRange` (factory and upgrades); task `Range`, `RangeFromTower`, `CutOffDistance`; movement `Speed`, `ReturnSpeed`, `TargetSpeed`, `TargetRange`, `CutOffDistance`; bloon `HitAddon` | bloon `BaseSpeed` | projectile and bloon `Radius`, tower `PlacementRadius`/`W`/`H`, times, damage, pierce, counts |
+
+So a Dart Monkey's JSON range of 100 is 62.5 world units in game. Collision radii keep their JSON size.
+Relative comparisons between two ranges still hold, but anything that mixes a range with a radius,
+a placement size or a path coordinate has to apply the scale.
+(Sources: `CWeaponFactory::vf5` 0x3ec284, `ApplyUpgrade` 0x3f8960, `CWeaponFactory::CreateTask` 0x3ef814,
+`CWeaponFactory::CreateMovement` 0x3f7328, whose 8 scaled windows were checked in the disassembly
+because Ghidra didn't resolve its jump table, and `CBloonFactory::CreateInfoFromJSON` 0x3b7f70.)
+
 ## 1. The simulation clock: fixed 60 Hz
 
 `CGameScreen::vf17` (0x5ce0a8) runs a fixed-timestep accumulator:

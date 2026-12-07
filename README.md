@@ -64,11 +64,11 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 | | |
 |---|---|
 | Functions (from `.eh_frame`) | 22,251 — 18,676 in scope, 3,575 third-party |
-| Decompiled with Ghidra (full dump, local only) | 20,272 (5 failed) |
+| Decompiled with Ghidra (full dump, local only) | 20,272 (all; 5 needed `timeout1800 payload1024`) |
 | RTTI classes / vtables | 1,357 / 1,675 |
 | Named automatically | 494 from `__PRETTY_FUNCTION__` strings, 1,425 ctors/dtors (rule checked 14/14), 165 event handlers (`CObserver<E>` overrides), 6,023 vtable slots (885 attributed to the base class that defines them) |
-| Named by hand (`manual.csv`) | 77, of which **58 documented** |
-| Score / named code | 14.59% / 17.48% |
+| Named by hand (`manual.csv`) | 86, of which **64 documented** |
+| Score / named code | 15.06% / 18.07% |
 
 ### Mechanics written up (`docs/mechanics/`)
 - **Bloons** — update, speed, freeplay speed ramp `max(1, (round−85)/115·6.6)`, path movement
@@ -77,7 +77,7 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
   24×16 grid broad phase, circle **and swept** hit test, camo/once rules, pierce, lead/frozen block.
 - **Targeting & firing** — First/Last/Close/Strong/map-wide/cone, range measured to the bloon's
   edge, RBE tie-breaks, target filters, `Fire` with every-Nth-shot modifiers.
-- **Towers & timing** (`towers-and-timing.md`): fixed 60 Hz step (fast-forward = 4 ticks/frame),
+- **Towers & timing** (`towers-and-timing.md`): **units** (JSON ranges/speeds × 0.625, bloon speed × 9/14, radii unscaled), fixed 60 Hz step (fast-forward = 4 ticks/frame),
   weapon fire cycle and its tick rounding (min. 2 ticks per shot), weapon JSON field map,
   stat-modifier stack (`add + mult·v`, ints truncated each step), `std::minstd_rand` per tower,
   co-op seed sync in `SHostStartingARound`, and the freeplay (86+) round generator.
@@ -87,6 +87,9 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
   on round start / tower placed; MultiFire, AreaOfEffect, ChainTasks; what `Game.save` holds.
 
 ### Other docs
+- **Maps** (`docs/maps.md`): mask/path/map file formats, mask cell bits (blocked/path/water), path graph
+  flags and spawn patterns, the Over-Throne throne boost (5× attack speed, +15% range via the Crucible
+  plinth system), and a table of all 112 maps. Decoder: `tools/maps.py` (renders with `--png`)
 - **Known game bugs** (documented, not fixed; the sim must reproduce them): `docs/known-bugs.md`,
   47 entries checked against 4.8. Re-run the data checks (8 classes: Type mismatches, duplicate keys, unparseable files, explosives without ForcePersists, keys the binary never reads, ignored modifier keys, upgrade edits that can never apply, undefined names) with `tools/audit_data.py`
   (output: `docs/data-audit-android-4.8.md`)
@@ -97,7 +100,7 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 
 ### Next
 Remaining weapon tasks (MultiFire, AreaOfEffect, status effects), other projectile movements,
-the 3 functions that need `payload1024` (weapon-task factory, profile load), bloon type-flag table,
+bloon type-flag table,
 co-op networking.
 Toolchain for a byte-matching rebuild: Android NDK r25b (clang 14.0.6, LLD), see `docs/binary-notes.md`.
 

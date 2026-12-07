@@ -21,10 +21,11 @@ Mode = tower targeting mode (`tower+0x1FC`), unless the weapon overrides it
 ### In-range test (all range-limited searches)
 ```
 candidate if: not popped, not paused, active,
-              dist²(bloonPos, towerPos) <= (range + bloon.def.TargetRadius)²   // def+0x44
+              dist²(bloonPos, towerPos) <= (range + bloon.def.HitAddon)²   // def+0x44, HitAddon × 0.625
               and weapon.filter.Matches(bloon)                                // 0x43920c
 ```
-Range is measured to the **edge** of the bloon (its definition radius), not its centre.
+Only MOAB-class bloons and bosses have a `HitAddon`, so towers reach them early (MOAB 45 × 0.625 = 28 units).
+Ordinary bloons are measured to their centre. `TargetRange` itself is stored × 0.625 (see towers-and-timing §0).
 Searches scan the 24×16 collision grid cells covering `pos ± range` plus a one-cell margin
 (same grid as `docs/mechanics/projectiles.md`), then the off-grid list.
 

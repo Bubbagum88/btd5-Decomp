@@ -95,11 +95,10 @@ so traps keep full value after round 50. Capacity check: see known-bugs #10.
     excludes bloon type flags 0x100 and 0x1000, probably Black and Golden (to be confirmed).
   * Radius is fixed (+0x19c), or modifier-scaled if +0x1ac is set.
   * Applies the subtasks to every bloon found, up to `MaxTargets`.
-* **ChainTasks** (`CChainWeaponTask`, 0x56784c / 0x567a50):
-  * Starts `+0x1d0` chains per fire. Each hop waits 0.05 s, and the bolt lingers 0.65 s after the last hop.
-  * `NumJumps` is never read (audit §5). Hops appear to be bounded by the task's pierce
-    (`NumPersists`), not traced fully.
-
+* **ChainTasks** (`CChainWeaponTask`, Fire 0x56784c / Update 0x567a50; parsed in `CWeaponFactory::CreateTask` 0x3ef814):
+  * Reads `NumPersists` → +0x1d0 (chains started per fire), `NumJumps` → +0x1d4 (hops per chain)
+    and `CutOffDistance` × 0.625 → +0x1d8 (maximum hop distance).
+  * Each hop waits 0.05 s, and the bolt lingers 0.65 s after the last hop.
 ## 6. Saves
 
 * `CGameProfile::Save` (0x465c08) writes `Game.save`, including:

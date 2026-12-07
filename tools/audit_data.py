@@ -16,10 +16,12 @@ Checks, each a whole class of bug rather than a one-off:
   8. unknown-name    TowerType / BloonType / StatusEffect / Bloon names that nothing defines
 
 Usage:
-  python3 -I tools/audit_data.py <Assets/JSON dir> [libnative.so] [decompiled-all dir]
+  python3 -I tools/audit_data.py <Assets/JSON dir> [libnative.so] [decompiled dir ...]
+(give the full dump and any retry dumps, e.g. decompiled-all decompiled-retry decompiled-retry2:
+a key read only by a function missing from the dump would be reported as never read)
 Prints a markdown report on stdout.
 """
-import collections, glob, json, os, re, sys
+import collections, glob, json, os, re, shutil, subprocess, sys
 
 
 def load_all(root):
@@ -53,10 +55,10 @@ def walk(o, fn, path=()):
             walk(v, fn, path + (i,))
 
 
-def inline_fragments(decomp_dir):
+def inline_fragments(decomp_dirs):
     """Per-function sets of string pieces Ghidra shows (libc++ short strings are built from immediates)."""
     funcs = []
-    for f in glob.glob(os.path.join(decomp_dir, '*.c')):
+    for f in [f for d in decomp_dirs for f in glob.glob(os.path.join(d, '*.c'))]:
         text = open(f, errors='replace').read()
         for body in re.split(r'\n/\* (?=\S+  @ )', text):
             fr = set(re.findall(r'"([^"]{2,})"', body))
@@ -65,6 +67,37 @@ def inline_fragments(decomp_dir):
                 fr.update(r.decode() for r in re.findall(rb'[\x20-\x7e]+', bytes.fromhex(h)[::-1]))
             funcs.append(fr)
     return funcs
+
+
+def machine_code_fragments(so_path):
+    """String pieces the compiler builds with mov/movk immediates (libc++ short strings), read
+    straight from the machine code with llvm-objdump, so functions Ghidra failed on are covered."""
+    if not shutil.which('llvm-objdump'):
+        return set()
+    mov = re.compile(r'^\s*[0-9a-f]+:\s+(mov|movk|movz)\s+([wx])(\d+), #(0x[0-9a-f]+|\d+)(?:, lsl #(\d+))?')
+    regs, frags = {}, set()
+
+    def flush(v, width):
+        for r in re.findall(rb'[\x20-\x7e]+', v.to_bytes(8 if width == 'x' else 4, 'little')):
+            frags.add(r.decode())
+    od = subprocess.Popen(['llvm-objdump', '-d', '--no-show-raw-insn', '--section=.text', so_path],
+                          stdout=subprocess.PIPE, text=True, errors='replace')
+    for line in od.stdout:
+        m = mov.match(line)
+        if not m:
+            continue
+        op, w, n, imm, sh = m.groups()
+        imm, sh = int(imm, 0), int(sh or 0)
+        if op in ('mov', 'movz'):
+            if n in regs:
+                flush(*regs[n])
+            regs[n] = [(imm << sh) & 0xffffffffffffffff, w]
+        else:
+            v = regs.get(n, [0, w])[0]
+            regs[n] = [(v & ~(0xffff << sh)) | (imm << sh), w]
+            flush(*regs[n])
+    od.wait()
+    return frags
 
 
 def covered(key, frags):
@@ -217,7 +250,7 @@ def audit_names(files, so):
 def main():
     root = sys.argv[1]
     so = open(sys.argv[2], 'rb').read() if len(sys.argv) > 2 else None
-    decomp = sys.argv[3] if len(sys.argv) > 3 else None
+    decomp = sys.argv[3:] or None
     files, dups, broken = load_all(root)
     out = ['# Data audit', '']
 
@@ -258,10 +291,15 @@ def main():
             if re.search(r'\.(weapon|tower|upgrades|bloon|mode)$|Specialty', rel):
                 walk(d, lambda o, p, rel=rel: [keys[k].add(rel) for k in o])
         funcs = inline_fragments(decomp)
+        mc = machine_code_fragments(sys.argv[2])
+        if not mc:
+            out.append('(llvm-objdump not found: checked against the Ghidra dump only)')
         for k in sorted(keys):
             if k.startswith('_') or k.encode() in so:
                 continue
             if any(covered(k, [x for x in fr if x in k]) for fr in funcs):
+                continue
+            if covered(k, [x for x in mc if x in k]):
                 continue
             fs = sorted(keys[k])
             out.append(f'- `{k}` ({len(fs)} file(s), e.g. `{fs[0]}`)')
