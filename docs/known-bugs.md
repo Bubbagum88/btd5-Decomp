@@ -57,7 +57,7 @@ The 4.8 output is in [data-audit-android-4.8.md](data-audit-android-4.8.md).
 |---|---|---|---|
 | 18 | **Camo Zebra is drawn at 80% size** | confirmed (data) | `zebra_bloon.json` camo overlay scale 0.8; every other bloon uses 1.0. Hitbox (radius 10) is unaffected |
 | 19 | **True freeplay (rounds 86+) is random: ceramics, MOABs, BFBs, ZOMGs** | confirmed (code) | `GenerateFreeplayRound` (0x3cb3a8), `minstd_rand` at +0xa4; see [towers-and-timing.md §6](mechanics/towers-and-timing.md) |
-| 20 | **Retrying a failed freeplay round can give a different round** | consistent | No RNG or seed key among the keys `CGameProfile::Save` writes; `CGameProfile::Load` failed to decompile (timeout), so not confirmed |
+| 20 | **Retrying a failed freeplay round can give a different round** | confirmed (code) | `CRoundFactory::CRoundFactory` (0x3cabe0) seeds the freeplay generator from `clock()`. `CGameProfile::Load` (0x45fcd8) restores the round, towers and money but no seed, so after a reload the round is re-rolled. Co-op is different: the host's seed arrives in `SHostStartingARound` |
 | 40 | **Round 24 is the lowest-RBE round** (one camo Green = 3) | confirmed (data) | Next lowest: round 1 (20), rounds 2 and 3 (30). Camo doesn't change RBE in BTD5 |
 | 41 | **ZOMG has 4,000 health** (a video says 2,000) | confirmed (data) | `ZOMG.bloon` InitialHealth 4000; RBE 16,656 = 4,000 + 4 × 3,164 |
 | 42 | **Regrow bloons on Wizard Lord's map end up on one path**; Express Shipping has blocked placement spots near a crate | untested | |

@@ -107,4 +107,8 @@ so traps keep full value after round 50. Capacity check: see known-bugs #10.
   * game data under keys like `MoneySpent`, `BankedMoney`, `DistanceTravelled`
 * No RNG or seed key is among the keys we could recover. `RandomSeed` belongs to the player
   profile (`CPlayerProfileV1::InternalLoad`).
-* `CGameProfile::Load` (0x45fcd8) timed out in the Ghidra dump. Re-decompile it with a longer timeout before relying on the details.
+* `CGameProfile::Load` (0x45fcd8; decompiled with `timeout1800`) reads:
+  * the game: `CurrentRound`, `Difficulty`, `FastTrack`, mission data, map offset, inventory,
+    time played, collectables, and Crucible / Mix-n-Match / Monkey Team / Bloon Hunt event state
+  * per tower: everything `Save` writes
+* There is no RNG or seed key, so freeplay rounds after a reload come from a fresh `clock()` seed.
