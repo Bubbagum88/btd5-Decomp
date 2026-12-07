@@ -15,5 +15,7 @@ are filled from the expected object (bloon, tower, round number), and check it m
 the td5-modloader description of its Win32 counterpart.
 
 ## Decompiled mechanics
+- Projectiles & collision: `docs/mechanics/projectiles.md` (movement, 24x16 grid broad phase,
+  circle + swept hit test, camo/once rules, pierce, lead/frozen blocking).
 - Bloons: `docs/mechanics/bloons.md` (update, speed, freeplay ramp, path movement, leak,
   damage, popping, children placement). Layout: `structs/CBloon.md`.
