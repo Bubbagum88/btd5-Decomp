@@ -5,6 +5,11 @@ Java GhidraScripts: Ghidra compiles and runs them itself (no PyGhidra / Python s
 - `ImportSymbols.java <symbols dir>` — imports `<game>/symbols/<build>/` CSVs (functions, vtables,
   typeinfo, manual names, gameplay comments). Checks the binary's SHA-256 against that folder's
   `binary.sha256` first and stops on a mismatch.
+- `ApplyExceptionTables.java <symbols dir>` — **pre-script** (runs before analysis). Applies the C++
+  exception tables from `eh_callsites.csv` (made by `tools/eh_tables.py`): function bodies cover their
+  catch handlers, handlers are disassembled and marked, and Ghidra's own "GCC Exception Handlers"
+  analyzer is switched off for that program, because it mis-decodes 4-byte (`udata4`) call-site tables
+  and reports `Failed to disassemble` / `Function body does not contain the landing pad`.
 - `DumpDecompiled.java <out dir> <tokens>` — decompiles a selection, one `.c` file per class:
   class names, `0x…` image offsets, and `callsN` to also include everything the selection
   calls N levels deep (std/boost skipped), `all` for every non-third-party function, and
@@ -62,9 +67,14 @@ $R = "E:\Projects\btd5-decomp-bot"
 & "$G\support\analyzeHeadless.bat" "$R\secrets\ghidra" monkeycity `
    -import "$R\secrets\bmc\libnative.so" -overwrite `
    -scriptPath "$R\decomp\ghidra_scripts" `
+   -preScript ApplyExceptionTables.java "$R\decomp\monkey-city\symbols\android-1.13" `
    -postScript ImportSymbols.java "$R\decomp\monkey-city\symbols\android-1.13" `
    -postScript DumpDecompiled.java "$R\monkey-city\decomp\decompiled-all" all
 ```
+
+Monkey City uses the 4-byte call-site encoding for all 7,728 of its exception tables, so without the
+pre-script Ghidra finds none of its catch handlers (and prints thousands of exception-analyzer errors).
+The same pre-script works for BTD5 (`btd5\symbols\android-4.8`), where only 173 tables are affected.
 
 The binary is about twice BTD5's size (31,339 functions), so expect the analysis and the dump to take
 roughly twice as long. Retries work the same way (`-process libnative.so -noanalysis`).
