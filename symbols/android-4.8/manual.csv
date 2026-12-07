@@ -25,3 +25,17 @@ addr,name,level
 0x448c34,CBloon::GetTypeFlag,named
 0x448c4c,CBloon::GetRadius,named
 0x560620,CApplyDamageTask::Apply,named
+0x4b881c,CBaseTower::FindTarget,named
+0x4b2e7c,CBaseTower::FindTargetFar,named
+0x3ff9fc,CBloonManager::FindFirst,named
+0x3ffe5c,CBloonManager::FindLast,named
+0x4002d0,CBloonManager::FindStrong,named
+0x4008a4,CBloonManager::FindClose,named
+0x40069c,CBloonManager::FindFirstAnywhere,named
+0x400bf4,CBloonManager::FindAllInRange,named
+0x43920c,CTargetingFilter::Matches,named
+0x4390bc,CBloonTargetingFilter::GetProperty,named
+0x448c40,CBloon::GetRank,named
+0x448c58,CBloon::GetTargetRadius,named
+0x53228c,CWeapon::Fire,named
+0x532b90,CWeapon::Clone,named
