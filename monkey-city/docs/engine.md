@@ -12,6 +12,19 @@
   BTD5; probably an integrity/anti-tamper helper. To identify before anything runs or hooks the game.
   SHA-256 `7e294518c5af326cf6990cf8039d08130b7ed301fab28c35d9dc45ff2a37ef62`.
 
+## Exception tables and Ghidra
+
+All 7,728 of Monkey City's C++ exception tables (LSDAs) encode call sites as 4-byte values (`udata4`,
+0x03), with a type table (`0x9C`). Ghidra's GCC exception analyzer mis-decodes that encoding: it computes
+landing pads inside the exception tables themselves, logs `Failed to disassemble at 011xxxxx` and
+`Function body does not contain the landing pad`, and finds none of the catch handlers. BTD5 4.8 mostly
+uses ULEB128 call sites (only 173 of 5,107 tables are 4-byte), which is why it was quiet there.
+
+`tools/eh_tables.py` parses the tables itself and checks that every landing pad lies inside its
+function: 62,966 call sites, 39,324 landing pads, all inside (spot-checked: pads start with
+`mov x20, x0`, the usual save of the exception object). `ghidra_scripts/ApplyExceptionTables.java`
+applies the result as a pre-script and turns Ghidra's analyzer off for the program.
+
 ## Analyzer pass (`symbols/android-1.13/`)
 
 | | Monkey City 1.13 | BTD5 4.8 |
