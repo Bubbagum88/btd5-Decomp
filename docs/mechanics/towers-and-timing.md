@@ -1,0 +1,196 @@
+# Towers, weapon timing, stat modifiers, RNG and freeplay rounds
+
+Build: Android 4.8 `libnative.so` (Build ID b77ff25b0b85415b). Addresses are **image offsets**
+(Ghidra address − 0x100000). Source: the full Ghidra dump plus the 4.8 game data.
+
+## 1. The simulation clock: fixed 60 Hz
+
+`CGameScreen::vf17` (0x5ce0a8) runs a fixed-timestep accumulator:
+
+```
+acc = min(acc + speed * frame_dt, 6 * step)      // step = 1/60 s (+0x7d0), speed at +0x7d8
+while acc >= step: ProcessGame(); acc -= step
+if acc < 0.001: acc = 0
+```
+
+* `step` is set to `0x3c888889` = 1/60 s when the game screen is created.
+* Fast-forward sets `speed = 4.0`: four 60 Hz ticks per rendered frame. It is **not** a bigger dt.
+* At most 6 ticks run per frame. If a frame takes longer, game time slows down instead of skipping.
+
+So every timing rule below is quantised to 1/60 s ticks, and a run is deterministic regardless
+of frame rate or fast-forward.
+
+## 2. Tower update → per-weapon update
+
+`CBaseTower::vf3` = `Update(dt)` (0x4b7da0):
+
+* Walks the weapon slots (vector at tower+0x1e0) and calls `CBaseTower::UpdateWeapon` (0x4b838c).
+* Round-robin slot mode at +0x22d.
+* Temporary towers: their lifetime accumulates in +0x180 against the limit at +0x17c, and the expired flag is +0x184.
+
+`UpdateWeapon` (0x4b838c):
+
+1. Builds the targeting filter. If the tower can't see camo, it adds the rule "status 0x400, inverted".
+2. `range = modifiers.TargetRange(weapon+0x170)`, then `FindTarget` (0x4b881c).
+3. If there is no target and `CanSpotForOtherTowers` (weapon+0x17f) is set, it borrows other towers' ranges, sorted by distance.
+4. Stores the target at weapon+0xc0 and calls `CWeapon::Update` (vtable +0x50).
+
+## 3. The weapon fire cycle (`CWeapon::Update`, 0x531474)
+
+State at weapon+0x58, timer at weapon+0x60:
+
+| state | meaning  | each tick |
+|-------|----------|-----------|
+| 2 | idle     | if it may engage: `CWeapon::TryEngage` (vf14, 0x5318fc) sets state 0, timer 0 and turns toward the target |
+| 0 | wind-up  | `timer += dt`; turn toward target; when `timer >= FireDelay` → `Fire()` (0x53228c), timer 0, state 1 |
+| 1 | cooldown | `timer += dt`; when `Cooldown - timer <= 0` → re-engage straight to state 0, else `EnterIdle` (0x531730, state 2) |
+
+Firing happens only in state 0, and the cooldown → state 0 transition uses up its own tick. So
+**no weapon can fire more often than once every 2 ticks (30 shots/s)**. The firing period in
+ticks is:
+
+```
+period = ceil(FireDelay * 60) [min 1]  +  ceil(Cooldown * 60) [min 1]      (with FireDelay = 0: 1 + ceil(Cooldown*60))
+```
+
+Worked examples:
+
+* **Ray of Doom** (Cooldown 1/30 s) fires every 3 ticks.
+* **Overclock** (×0.5 cooldown) makes Ray of Doom fire every 2 ticks.
+* **Jungle Drums** (×0.85) does nothing for it: the cooldown still rounds up to 2 ticks.
+* **Laser vs Plasma Vision:** Laser fires 2 projectiles on a 0.058 s cooldown, a 5-tick cycle,
+  so 24 projectiles/s. Plasma fires 1 projectile on a 0.0294 s cooldown, a 3-tick cycle,
+  so 20 projectiles/s.
+
+Gates checked before the state machine:
+
+* `ManuallyFired` (+0xef) and `StartsOnCooldown` (+0x16c) weapons only tick while the round is
+  running (game+0xf8 → +0x34).
+* State 1 drops to idle instead of re-engaging if any of these is true:
+  * `DisabledOnTargetModes` (+0x180) matches the tower's target mode (+0x1fc)
+  * `FiresOnRoundEnd` (+0x140) is set
+  * the weapon is manual
+  * the slot-active flag (+0x40) is clear. The tower sets it every tick from `CModifierStack::vf27`, the `EnabledSubtasks`/`ActiveWeapon` result
+  * `TryEngage` fails
+
+Manual (ability) weapons use the AbilityCooldown modifier (vtable +0x48) instead of Cooldown (+0x38).
+
+### Weapon JSON → field map (`CWeaponFactory::vf5`, 0x3ec284)
+
+| key | offset | key | offset |
+|-----|--------|-----|--------|
+| TargetRange | +0x170 f | FireDelayTime | +0x174 f |
+| CooldownTime | +0x178 f | ManuallyFired | +0xef b |
+| RequiresTargetToFire | +0xee b | RotatesToTarget | +0xed b |
+| ForwardFiring | +0xec b | TaskLimit | +0x80 i |
+| AllowFiringOnlyOnRoundStart | +0xf1 b | TotalAmmo | +0xf4 i |
+| RemainingAmmo | +0xf8 i | MaxMoney | +0x14c i |
+| InterestMultiplier | +0x154 f | MaxShots | +0x11c i |
+| DontResetAnimation | +0x10a b | DrawWhenOutOfAmmo | +0x10b b |
+| DisableSlotWhenOutOfAmmo | +0x17c b | CanTargetUnderground | +0x17d b |
+| ShowRange | +0x17e b | CanSpotForOtherTowers | +0x17f b |
+| ForceTargetWeaponOrigin | +0xd4 b | CostToFire | +0x184 i |
+| LaunchOffset | +0x10c/+0x110, angle +0x114 | CanSelfTargetCamo | +0xe1 (sets +0xe0) |
+| SelfTargetMode | +0xe8 (sets +0xe4) | TargetingArc | +0xd0 = arc × 0.5 |
+| FiresOnRoundEnd | +0x140 b | NumberOfRoundsBetweenShots | +0x144 i |
+| TargetsIndependently | +0x118 b | CanFireWithNoTargetsAndRoundInProgress | +0x119 b |
+| StartsOnCooldown | +0x16c b | DisabledOnTargetModes | +0x180 mask |
+
+`CWeapon::Fire` increments a shot counter (+0x120) and decrements `RemainingAmmo` when it is above 0.
+`ApplyUpgrade` (0x3f8960) only rewrites `TotalAmmo`. It never touches `RemainingAmmo`
+(see the Banana Research Facility entry in [known-bugs.md](../known-bugs.md)).
+
+## 4. Stat modifiers (`CModifierStack`, `CTowerStatModifier`)
+
+Every tower has a `CModifierStack` at tower+0x1a0. It is a vector of priority groups, each an
+ordered `std::map` of `CTowerStatModifier`s. Every stat is a pair `[mult, add]`, folded in order:
+
+```
+v = base
+for group in groups:           # priority order
+    for mod in group (by key): # map order
+        v = mod.add + mod.mult * v
+```
+
+Integer stats (pierce, damage, …) are **truncated to int after every modifier**, not once at the end.
+
+The JSON is parsed in `CTowerStatModifier::FromJSON` (0x3dbe94). It reads the `"Modifier": { "Cooldown": [0.5, 0], … }` blocks
+used by villages, specialty buildings, Overclock, the lab, and so on.
+
+| stack vtable | getter | stat (JSON key) | modifier offset |
+|---|---|---|---|
+| +0x20 | 0x4bc3a4 | Cost | +0x08 |
+| +0x28 | 0x4bc454 | TargetRange | +0x10 |
+| +0x30 | 0x4bc504 | FireDelay | +0x18 |
+| +0x38 | 0x4bc5b4 | Cooldown | +0x20 |
+| +0x40 | 0x4bc714 | ProjectileLifetime | +0x38 |
+| +0x48 | 0x4bc664 | AbilityCooldown | +0x30 |
+| +0x50 | | StatusDuration | +0x48 |
+| +0x58 | | StatusSpeedScale | +0x50 |
+| +0x60 | | WeaponTargetingArc | +0x80 |
+| +0x68 | | AircraftSpeed | +0x88 |
+| +0x70 | | ProjectileSpeed | +0x90 |
+| +0x78 | | CashPerPop | +0x28 |
+| +0x80 | 0x4bcc94 | PoppingPower (int) | +0x58 |
+| +0x88 | 0x4bcd50 | pierce with DoublePierceChance (int) | +0x60 |
+| +0x90 | | Damage (int) | +0x68 |
+| +0x98 | | MotionCurveLoops (int) | +0x70 |
+| +0xa0 | | FireCount (int) | +0x78 |
+| +0xa8.. | | TargetMode, CanTargetCamo, CanPopAllBloons, Display | +0x98, +0x9c/9d, +0x9e/9f, +0xb0 |
+
+Other keys:
+
+* `ProjectileCutOff` goes to +0x40.
+* `PlacementRect` goes to +0xa0..+0xac.
+* `EnabledSubtasks`, `BaseDisplay` (+0xb8) and `ActiveWeapon` are also parsed.
+
+**DoublePierceChance** (Monkey Lab "Popping Power"): for each modifier that has a chance, the code
+draws from the tower's RNG. If `rand/2^31 < chance`, the running pierce is doubled.
+
+## 5. RNG: `std::minstd_rand`
+
+`CBaseTower::NextRandom` (0x4b98c4): `state = state * 48271 mod (2^31 - 1)`.
+
+* Each tower keeps its own state at tower+0x2e8.
+* The round generator keeps one at round-factory+0xa4.
+* Seeding: `state = seed % (2^31-1)`, with 0 replaced by 1. That is `std::minstd_rand` exactly.
+
+In co-op, `CGameScreen::vf52` (0x5d45c8) handles `SHostStartingARound`:
+
+* message +0x0c seeds the round generator;
+* message +0x10 seeds **every tower** (tower+0xe8 and tower+0x2e8 both get the same value);
+* `SOpponentUpgradedATower` (+0x14) and other sync messages reseed individual towers the same way.
+
+That's how both phones stay deterministic. The host picks the seeds.
+
+## 6. Round start and freeplay generation
+
+The round-start function (0x431f18) fires `CRoundStartedEvent`:
+
+1. `effective = (round-1) * mode.roundScale + 1`.
+2. If the mode flag (+0x80) is 1, it uses generator A, `CRoundFactory::GenerateRandomRoundA` (0x3cae8c), which is driven by `round/80`.
+3. Otherwise it looks the round up by name in the mode's round lists.
+4. If no list has the round, it falls back to generator B, `CRoundFactory::GenerateFreeplayRound` (0x3cb3a8).
+
+Generator B (true freeplay, rounds past 85):
+
+```
+waves = round - 79                       if 85 <= round <= 95
+      = int(min(16 + 0.2*(round-95), 20)) otherwise
+spacing_base = max(0.425 - 0.005*(round-85), 0.2)
+per wave:
+  r     = rand * (round + 15)
+  type  = Ceramic if r < 21, MOAB if r < 61, BFB if r < 96, else ZOMG
+  count = uniform(waves, waves + 6)         # FUN_00921f4c lerp with rand
+  gap   = spacing_base * (rand + 1) * count; ZOMG: gap *= 4, count /= 3; Ceramic: gap /= 3, count *= 3
+  type is shifted up/down by the mode's difficulty steps, camo/regen from mode flags
+  wave weight = RBE(type) * count
+```
+
+So freeplay waves are random but **reproducible from the seed**. A simulator with the same
+`minstd_rand` seed generates the same rounds.
+
+## 7. Bloon RBE
+
+`CBloon::GetRBE` (0x448c40, previously named GetRank) returns SBloonInfo +0x3C. It is used both
+for Bloon Trap capacity and for freeplay wave weight, which confirms that SBloonInfo +0x3C is RBE.

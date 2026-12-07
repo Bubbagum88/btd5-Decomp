@@ -29,7 +29,7 @@ Searches scan the 24×16 collision grid cells covering `pos ± range` plus a one
 (same grid as `docs/mechanics/projectiles.md`), then the off-grid list.
 
 ### Rank
-`CBloon::GetRank` (0x448c40) = `def+0x3C` (int). Strong picks the highest; First/Last use it
+`CBloon::GetRBE` (0x448c40) = `def+0x3C` (int, the bloon's RBE). Strong picks the highest; First/Last use it
 as the tie-break. Read by the `.bloon` parser under a short key; most likely `RBE`
 (**verify** against parsed values).
 

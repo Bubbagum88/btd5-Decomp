@@ -2,6 +2,18 @@
 
 Recorded 2026-12-06.
 
+## Toolchain (for a byte-matching rebuild)
+- `.comment`: `Android (8490178, based on r450784d) clang version 14.0.6` and `Linker: LLD 14.0.6`.
+  Build 8490178 is the clang shipped in **Android NDK r25b**, which is public. Game code was compiled with it.
+- `.note.android.ident`: NDK `r25b`, build `8937393`.
+- Two older tags come from prebuilt static libraries linked in: `Android clang version 3.8.256229`
+  and `GCC: (GNU) 4.9.x 20150123`. Those functions can't be matched with r25b. Treat them as
+  third-party and leave them as data.
+- C++ runtime: libc++ (`std::__ndk1`), statically linked, with libc++abi (RTTI, exceptions).
+- A matching decomp would compile one function at a time with r25b clang++ (`-O2`/`-Os` and
+  flags still to be found, aarch64, `-fPIC`) and diff its object code against the original
+  bytes (objdiff-style).
+
 ## Symbols
 - Stripped: no `.symtab`, no debug sections.
 - 7,362 exported (`.dynsym`) definitions, almost all `std::` / `boost::` templates.

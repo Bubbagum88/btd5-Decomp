@@ -67,8 +67,8 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 | Decompiled with Ghidra (full dump, local only) | 20,272 (5 failed) |
 | RTTI classes / vtables | 1,357 / 1,675 |
 | Named automatically | 494 from `__PRETTY_FUNCTION__` strings, 1,425 ctors/dtors (rule checked 14/14), 6,188 vtable slots |
-| Named by hand (`manual.csv`) | 40, of which **26 documented** |
-| Score / named code | 14.00% / 16.57% |
+| Named by hand (`manual.csv`) | 62, of which **46 documented** |
+| Score / named code | 14.22% / 16.90% |
 
 ### Mechanics written up (`docs/mechanics/`)
 - **Bloons** — update, speed, freeplay speed ramp `max(1, (round−85)/115·6.6)`, path movement
@@ -76,17 +76,25 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 - **Projectiles & collision** — forward movement (rebound, cutoff, per-update acceleration),
   24×16 grid broad phase, circle **and swept** hit test, camo/once rules, pierce, lead/frozen block.
 - **Targeting & firing** — First/Last/Close/Strong/map-wide/cone, range measured to the bloon's
-  edge, rank tie-breaks, target filters, `Fire` with every-Nth-shot modifiers.
+  edge, RBE tie-breaks, target filters, `Fire` with every-Nth-shot modifiers.
+- **Towers & timing** (`towers-and-timing.md`): fixed 60 Hz step (fast-forward = 4 ticks/frame),
+  weapon fire cycle and its tick rounding (min. 2 ticks per shot), weapon JSON field map,
+  stat-modifier stack (`add + mult·v`, ints truncated each step), `std::minstd_rand` per tower,
+  co-op seed sync in `SHostStartingARound`, and the freeplay (86+) round generator.
 
 ### Other docs
+- **Known game bugs** (documented, not fixed; the sim must reproduce them): `docs/known-bugs.md`,
+  31 entries checked against 4.8. Re-run the data checks with `tools/audit_data.py`
+  (output: `docs/data-audit-android-4.8.md`)
 - Hook points and gameplay events: `docs/gameplay-functions.md`, `symbols/android-4.8/gameplay.csv`
 - Structures: `structs/CBloon.md`, `structs/SBloonInfo.md`, `structs/economy.md`
 - Co-op message set (from RTTI): `docs/coop-protocol.md`
 - Binary notes: `docs/binary-notes.md`; prior work and reuse rules: `docs/prior-work.md`
 
 ### Next
-Tower update (cooldown / fire delay), remaining weapon tasks (MultiFire, AreaOfEffect,
-status effects), other projectile movements, rounds and spawning, co-op networking.
+Remaining weapon tasks (MultiFire, AreaOfEffect, status effects), other projectile movements,
+pop-cash path (bug #14), save/load (bugs #20–23), round-start ammo reload, co-op networking.
+Toolchain for a byte-matching rebuild: Android NDK r25b (clang 14.0.6, LLD), see `docs/binary-notes.md`.
 
 ## Ghidra quick start
 - Headless (recommended): see `ghidra_scripts/README.md` — one command imports the names and
