@@ -87,3 +87,10 @@ addr,name,level
 0x4b1c30,CGameRules::GetUpgradePrice,named
 0x7b3110,ReadDGData,documented
 0x878bc0,NgCrc32Signed,documented
+0x37c92c,CFlagStringConvertor::RegisterCategory,documented
+0x379d78,CFlagStringConvertor::Lookup,documented
+0x3ba95c,CFlagStringConvertor::ReadFlags,named
+0x448c9c,CBloon::ApplyStatus,documented
+0x402278,CBloonManager::Update,documented
+0x402560,CBloonManager::RegrowBloon,documented
+0x38b75c,CBloonFactory::CBloonFactory,documented
