@@ -16,16 +16,16 @@ func,func_name,class,where
 0x361cf4,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf2,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
 0x361cf4,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf2,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
 0x361cf4,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf2,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
-0x361e80,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf0,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
-0x361e80,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf0,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
-0x361e80,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf0,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
+0x361e80,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf0_off48,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
+0x361e80,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf0_off48,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
+0x361e80,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>::vf0_off48,boost::exception_detail::clone_impl<boost::exception_detail::bad_alloc_>,new
 0x36217c,,boost::detail::sp_counted_impl_p<boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_> >,new
 0x3623b0,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf2,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
 0x3623b0,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf2,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
 0x3623b0,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf2,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
-0x36253c,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf0,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
-0x36253c,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf0,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
-0x36253c,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf0,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
+0x36253c,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf0_off48,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
+0x36253c,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf0_off48,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
+0x36253c,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>::vf0_off48,boost::exception_detail::clone_impl<boost::exception_detail::bad_exception_>,new
 0x36397c,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
 0x363bfc,,boost::io::bad_format_string,stack
 0x3648a0,,boost::io::bad_format_string,stack
@@ -227,7 +227,7 @@ func,func_name,class,where
 0x431f18,,CRoundStartedEvent,new
 0x436284,,CSpecialsLoadedEvent,new
 0x43ed64,CTowerManager::vf2,CTowerSpawnedEvent,new
-0x4403dc,CAircraftManager::vf5_shared2,CTowerRemovedEvent,new
+0x4403dc,CTowerManager::vf5,CTowerRemovedEvent,new
 0x441010,,CTipPopupEvent,new
 0x441010,,CTowerUpgradedEvent,new
 0x441360,,CTowerLeveledUpEvent,new
@@ -267,7 +267,7 @@ func,func_name,class,where
 0x4f9224,CMonkeyLabItem::~CMonkeyLabItem,CMonkeyLabItem,new
 0x4f943c,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
 0x504e50,COdysseyPathDisplay::vf49,CPressedMapEvent,new
-0x504e9c,COdysseyPathDisplay::vf1,CPressedMapEvent,new
+0x504e9c,COdysseyPathDisplay::vf1_off200,CPressedMapEvent,new
 0x508c38,COdysseyRewardItem::COdysseyRewardItem,PARTICLES::CFadeWithGrav,new
 0x5107d4,CRewardItem::CRewardItem,PARTICLES::CFadeWithGrav,new
 0x514b74,CSpecialtyBuilding::~CSpecialtyBuilding,CSpecialtyBuilding,new
@@ -297,7 +297,7 @@ func,func_name,class,where
 0x5461b0,CGlueStatusEffect::vf2,CGlueStatusEffect,new
 0x547290,CIceStatusEffect::vf2,CIceStatusEffect,new
 0x547290,CIceStatusEffect::vf2,CIceStatusEffect,new
-0x547e14,CBossModifySpeedStatusEffect::vf2_shared2,CModifySpeedStatusEffect,new
+0x547e14,CModifySpeedStatusEffect::vf2,CModifySpeedStatusEffect,new
 0x5495fc,CMoveOnCurveStatusEffect::vf2,CMoveOnCurveStatusEffect,new
 0x54a330,CMoveToPathStatusEffect::vf2,CMoveToPathStatusEffect,new
 0x54af00,CMultiLayerDamageEffect::vf2,CMultiLayerDamageEffect,new
@@ -470,25 +470,25 @@ func,func_name,class,where
 0x5cf40c,CGameScreen::vf25,CRankUpEvent,new
 0x5d0494,CGameScreen::vf29,SCollectedCashEvent,new
 0x5d062c,CGameScreen::vf31,SOpponentSyncRetrieved,stack
-0x5d06a4,CGameScreen::vf4,SOpponentSyncRetrieved,stack
+0x5d06a4,CGameScreen::OnGiveLives,SOpponentSyncRetrieved,stack
 0x5d0cf0,CGameScreen::vf26,CLostGameEvent,new
 0x5d1644,CGameScreen::vf33,CTowerUnlockedEvent,new
-0x5d16cc,CGameScreen::vf4,CTowerUnlockedEvent,new
+0x5d16cc,CGameScreen::OnTowerUnlocked,CTowerUnlockedEvent,new
 0x5d175c,CGameScreen::vf34,CTowerLeveledUpEvent,new
-0x5d17b8,CGameScreen::vf4,CTowerLeveledUpEvent,new
+0x5d17b8,CGameScreen::OnTowerLeveledUp,CTowerLeveledUpEvent,new
 0x5d1814,CGameScreen::vf35,CTipPopupEvent,new
-0x5d1864,CGameScreen::vf4,CTipPopupEvent,new
+0x5d1864,CGameScreen::OnTipPopup,CTipPopupEvent,new
 0x5d18b4,CGameScreen::vf36,CFastForwardUpdated,new
 0x5d18b4,CGameScreen::vf36,CLostGameEvent,new
 0x5d280c,CGameScreen::vf37,CWonGameEvent,new
 0x5d3820,CGameScreen::vf38,CTipPopupEvent,new
-0x5d3888,CGameScreen::vf4,CTipPopupEvent,new
+0x5d3888,CGameScreen::OnTowerPurchaseAgent,CTipPopupEvent,new
 0x5d3bcc,CGameScreen::vf46,CLostGameEvent,new
 0x5d3f24,,STransitionScreenData,stack
 0x5d41a4,CGameScreen::vf47,CDisconnectGameEvent,new
-0x5d4228,CGameScreen::vf4,CDisconnectGameEvent,new
+0x5d4228,CGameScreen::OnDisconnectGame,CDisconnectGameEvent,new
 0x5d448c,CGameScreen::vf51,CFastForwardUpdated,new
-0x5d4524,CGameScreen::vf4,CFastForwardUpdated,new
+0x5d4524,CGameScreen::vf4_off848,CFastForwardUpdated,new
 0x5d5848,CGameScreen::vf65,CLostGameEvent,new
 0x5d610c,CGameScreen::vf72,CGameNetworkEvent<(eNetworkEventType)39>,new
 0x5d90c8,,STowerLevelUpData,new
@@ -645,13 +645,13 @@ func,func_name,class,where
 0x67ea24,CMainMenuScreen::vf30,SShopPopUpData,stack
 0x67ea24,CMainMenuScreen::vf30,STransitionScreenData,stack
 0x67ea24,CMainMenuScreen::vf30,SUpgradeShopScreenPacket,new
-0x67fd18,CMainMenuScreen::vf31_shared2,SDailyRewardPopupData,stack
-0x67fd18,CMainMenuScreen::vf31_shared2,STransitionScreenData,stack
+0x67fd18,CMainMenuScreen::vf31,SDailyRewardPopupData,stack
+0x67fd18,CMainMenuScreen::vf31,STransitionScreenData,stack
 0x680a58,,CPromoData,stack
 0x680a58,,CTokensUpdated,new
 0x680a58,,SAlertScreenData,stack
-0x686bec,CMainMenuScreen::vf10_shared2,SGenericConfirmationScreenData,stack
-0x6873e8,CMainMenuScreen::vf37_shared2,SCurrencyRewardScreenData,stack
+0x686bec,CMainMenuScreen::vf10,SGenericConfirmationScreenData,stack
+0x6873e8,CMainMenuScreen::vf37,SCurrencyRewardScreenData,stack
 0x68f20c,,SMapUnlockBundleData,stack
 0x68f678,CMissionSelectionScreen::vf25,SConfirmationScreenData,stack
 0x68f678,CMissionSelectionScreen::vf25,STransitionScreenData,stack
@@ -763,7 +763,7 @@ func,func_name,class,where
 0x74e7ec,,boost::detail::nullary_function<unsigned long ()>::impl_type<boost::thread_detail::default_barrier_reseter>,new
 0x74e7ec,,"std::__ndk1::__shared_ptr_pointer<boost::detail::nullary_function<unsigned long ()>::impl_type<boost::thread_detail::default_barrier_reseter>*, std::__ndk1::default_delete<boost::detail::nullary_function<unsigned long ()>::impl_type<boost::thread_detail::default_barrier_reseter> >, std::__ndk1::allocator<boost::detail::nullary_function<unsigned long ()>::impl_type<boost::thread_detail::default_barrier_reseter> > >",new
 0x74e908,,"boost::detail::thread_data<boost::_bi::bind_t<void, void (*)(CApp*, void*), boost::_bi::list2<boost::_bi::value<CApp*>, boost::_bi::value<void*> > > >",new
-0x74f088,CApp::vf15_shared2,CEvent_ReachabilityChanged_iOSOnly,new
+0x74f088,CApp::vf15,CEvent_ReachabilityChanged_iOSOnly,new
 0x74f6d4,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
 0x74f918,,"std::__ndk1::__shared_ptr_emplace<CConnectionManager, std::__ndk1::allocator<CConnectionManager> >",new
 0x752448,,"boost::detail::sp_counted_impl_p<boost::detail::thread_data<boost::_bi::bind_t<void, void (*)(CApp*, void*), boost::_bi::list2<boost::_bi::value<CApp*>, boost::_bi::value<void*> > > > >",new
@@ -772,14 +772,14 @@ func,func_name,class,where
 0x7600dc,"virtual CBoundingGeometryBase *BoundingCircle2D::GetScaled(CVec2, CBoundingGeometryBase *)",BoundingCircle2D,new
 0x761860,CColouredButton::~CColouredButton,CColouredQuad,new
 0x7618f0,CColouredQuad::CColouredQuad,CColouredButton,new
-0x761970,CColouredButton::vf0,CColouredButton,new
-0x761970,CColouredButton::vf0,CColouredQuad,new
-0x761970,CColouredButton::vf0,CColouredQuad,new
+0x761970,CColouredButton::vf0_off320,CColouredButton,new
+0x761970,CColouredButton::vf0_off320,CColouredQuad,new
+0x761970,CColouredButton::vf0_off320,CColouredQuad,new
 0x7619f8,CColouredButton::~CColouredButton,CColouredQuad,new
 0x761a90,CColouredQuad::CColouredQuad,CColouredButton,new
-0x761b18,CColouredButton::vf1,CColouredButton,new
-0x761b18,CColouredButton::vf1,CColouredQuad,new
-0x761b18,CColouredButton::vf1,CColouredQuad,new
+0x761b18,CColouredButton::vf1_off320,CColouredButton,new
+0x761b18,CColouredButton::vf1_off320,CColouredQuad,new
+0x761b18,CColouredButton::vf1_off320,CColouredQuad,new
 0x763648,,CAnimationTimedEvent,new
 0x7637e4,,CAnimationEndedEvent,new
 0x76382c,,CAnimationLoopedEvent,new
@@ -827,9 +827,9 @@ func,func_name,class,where
 0x793b24,"virtual bool DroidStoreInterface::_BuyProduct(const SProductInfo &, const std::string &)",IAPFailPurchase,new
 0x79449c,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
 0x797aa0,CDynamicScroller::vf50,CLocalTimer,new
-0x79b398,CBuildingName::vf63_shared2,utf8::invalid_code_point,new
-0x79b398,CBuildingName::vf63_shared2,utf8::invalid_utf8,new
-0x79b398,CBuildingName::vf63_shared2,utf8::not_enough_room,new
+0x79b398,CExplodedTextObject::vf63,utf8::invalid_code_point,new
+0x79b398,CExplodedTextObject::vf63,utf8::invalid_utf8,new
+0x79b398,CExplodedTextObject::vf63,utf8::not_enough_room,new
 0x79d81c,,"boost::detail::sp_counted_impl_pd<CXmlFontImporter*, boost::detail::sp_ms_deleter<CXmlFontImporter> >",new
 0x79f10c,,"boost::detail::sp_counted_impl_pd<CFont*, boost::detail::sp_ms_deleter<CFont> >",new
 0x79f10c,,"boost::detail::sp_counted_impl_pd<CFont*, boost::detail::sp_ms_deleter<CFont> >",stack
@@ -1001,10 +1001,10 @@ func,func_name,class,where
 0x81e200,,"boost::detail::sp_counted_impl_pd<boost::function2<void, NKError const*, NKResponsePushRegister>*, boost::detail::sp_ms_deleter<boost::function2<void, NKError const*, NKResponsePushRegister> > >",new
 0x81eca4,,C_NotificationsAndroid,new
 0x82836c,,CVBORenderBatch,new
-0x82aed4,CRenderableColouredObject::vf0,CRenderableColouredObject,new
-0x82aed4,CRenderableColouredObject::vf0,CRenderableColouredObject,new
-0x82af60,CRenderableColouredObject::vf1,CRenderableColouredObject,new
-0x82af60,CRenderableColouredObject::vf1,CRenderableColouredObject,new
+0x82aed4,CRenderableColouredObject::vf0_off32,CRenderableColouredObject,new
+0x82aed4,CRenderableColouredObject::vf0_off32,CRenderableColouredObject,new
+0x82af60,CRenderableColouredObject::vf1_off32,CRenderableColouredObject,new
+0x82af60,CRenderableColouredObject::vf1_off32,CRenderableColouredObject,new
 0x82e27c,,ActiveUiScene,new
 0x8314a0,,"boost::io::basic_altstringbuf<char, std::__ndk1::char_traits<char>, std::__ndk1::allocator<char> >",stack
 0x83729c,CSpriteButton::~CSpriteButton,CSpriteButton,new
@@ -1035,9 +1035,9 @@ func,func_name,class,where
 0x841704,CTextObject::vf59,utf8::invalid_code_point,new
 0x841704,CTextObject::vf59,utf8::invalid_utf8,new
 0x841704,CTextObject::vf59,utf8::not_enough_room,new
-0x841d1c,CBuildingName::vf60_shared3,utf8::invalid_code_point,new
-0x841d1c,CBuildingName::vf60_shared3,utf8::invalid_utf8,new
-0x841d1c,CBuildingName::vf60_shared3,utf8::not_enough_room,new
+0x841d1c,CTextObject::vf60,utf8::invalid_code_point,new
+0x841d1c,CTextObject::vf60,utf8::invalid_utf8,new
+0x841d1c,CTextObject::vf60,utf8::not_enough_room,new
 0x842b14,,utf8::invalid_code_point,new
 0x842b14,,utf8::invalid_utf8,new
 0x842b14,,utf8::not_enough_room,new

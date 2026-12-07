@@ -66,9 +66,9 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 | Functions (from `.eh_frame`) | 22,251 — 18,676 in scope, 3,575 third-party |
 | Decompiled with Ghidra (full dump, local only) | 20,272 (5 failed) |
 | RTTI classes / vtables | 1,357 / 1,675 |
-| Named automatically | 494 from `__PRETTY_FUNCTION__` strings, 1,425 ctors/dtors (rule checked 14/14), 6,188 vtable slots |
-| Named by hand (`manual.csv`) | 62, of which **46 documented** |
-| Score / named code | 14.22% / 16.90% |
+| Named automatically | 494 from `__PRETTY_FUNCTION__` strings, 1,425 ctors/dtors (rule checked 14/14), 165 event handlers (`CObserver<E>` overrides), 6,023 vtable slots (885 attributed to the base class that defines them) |
+| Named by hand (`manual.csv`) | 75, of which **56 documented** |
+| Score / named code | 14.33% / 17.16% |
 
 ### Mechanics written up (`docs/mechanics/`)
 - **Bloons** — update, speed, freeplay speed ramp `max(1, (round−85)/115·6.6)`, path movement
@@ -81,10 +81,14 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
   weapon fire cycle and its tick rounding (min. 2 ticks per shot), weapon JSON field map,
   stat-modifier stack (`add + mult·v`, ints truncated each step), `std::minstd_rand` per tower,
   co-op seed sync in `SHostStartingARound`, and the freeplay (86+) round generator.
+- **Cash, overkill & ammo** (`economy-and-ammo.md`): pop-cash formula (round modifier, co-op ×0.5,
+  double cash), checked against community round totals (Easy/Medium exact); overkill carry-over
+  (every child gets the full excess) and whole-destroy paying RBE; Bloon Trap cash; ammo refill
+  on round start / tower placed; MultiFire, AreaOfEffect, ChainTasks; what `Game.save` holds.
 
 ### Other docs
 - **Known game bugs** (documented, not fixed; the sim must reproduce them): `docs/known-bugs.md`,
-  31 entries checked against 4.8. Re-run the data checks with `tools/audit_data.py`
+  42 entries checked against 4.8. Re-run the data checks with `tools/audit_data.py`
   (output: `docs/data-audit-android-4.8.md`)
 - Hook points and gameplay events: `docs/gameplay-functions.md`, `symbols/android-4.8/gameplay.csv`
 - Structures: `structs/CBloon.md`, `structs/SBloonInfo.md`, `structs/economy.md`
@@ -93,7 +97,8 @@ or Ghidra project databases (all gitignored; keep them in the local `secrets/`).
 
 ### Next
 Remaining weapon tasks (MultiFire, AreaOfEffect, status effects), other projectile movements,
-pop-cash path (bug #14), save/load (bugs #20–23), round-start ammo reload, co-op networking.
+save loading (`CGameProfile::Load` needs a longer Ghidra timeout), bloon type-flag table,
+co-op networking.
 Toolchain for a byte-matching rebuild: Android NDK r25b (clang 14.0.6, LLD), see `docs/binary-notes.md`.
 
 ## Ghidra quick start

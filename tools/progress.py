@@ -7,7 +7,7 @@ Writes docs/progress/{progress.svg,badge-*.svg,progress.json}.
 Levels, per function, weighted by code size:
   decompiled  hand-reconstructed and verified (manual.csv level=decompiled)   1.00
   documented  behaviour written up in docs/mechanics (manual.csv level=documented) 0.80
-  named       real name known: __PRETTY_FUNCTION__ string, ctor/dtor rule,
+  named       real name known: __PRETTY_FUNCTION__ string, ctor/dtor rule, CObserver<E> handler,
               or manual.csv level=named                                         0.60
   located     placed in a class via vtable slot (Class::vfN)                  0.25
   unknown     only start/size known                                           0.00
@@ -78,7 +78,7 @@ def load(build_dir):
     funcs = []
     for r in rows:
         a, size, name, src = int(r['addr'], 16), int(r['size']), r['name'], r['source']
-        lvl = {'pretty_function': 'named', 'ctor_dtor': 'named', 'vtable': 'located'}.get(src, 'unknown')
+        lvl = {'pretty_function': 'named', 'ctor_dtor': 'named', 'observer': 'named', 'vtable': 'located'}.get(src, 'unknown')
         if a in manual:
             name, src = manual[a]['name'], 'manual'
             lvl = manual[a].get('level') if manual[a].get('level') in ('decompiled', 'documented') else 'named'
