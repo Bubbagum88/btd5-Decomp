@@ -76,3 +76,5 @@ addr,name,level
 0x567a50,CChainWeaponTask::Update,documented
 0x3e08c0,CTowerFactory::ApplyUpgrade,documented
 0x387eb0,CWeaponFactory::CWeaponFactory,documented
+0x3ef814,CWeaponFactory::CreateTask,documented
+0x3f7328,CWeaponFactory::CreateMovement,documented

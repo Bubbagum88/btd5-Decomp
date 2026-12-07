@@ -21,7 +21,7 @@ if cutoff > 0 and travelled >= cutoff: OnCutoff(); if terminateAtCutoff: destroy
 baseSpeed *= acceleration                           // PER UPDATE, not per second
 ```
 Defaults: speed 0, acceleration 1.0, cutoff −1 (none), terminateAtCutoff true.
-JSON: `Movement { Type: "Forward", Speed, CutOffDistance }` (Dart: 805 / 161).
+JSON: `Movement { Type: "Forward", Speed, CutOffDistance }`. Both are stored × 0.625 (towers-and-timing §0).
 **Sim note:** acceleration is frame-based, so the simulator must use the game's tick.
 
 ## Broad phase — `CBloonManager::CollideProjectile` (0x402fb0)

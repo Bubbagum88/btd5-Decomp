@@ -9,7 +9,7 @@ Everything here is written as rules for the simulator; quoted constants are exac
 ```
 timeAlive += dt                                   // +0x2A8
 if bloon is paused (+0x294) -> nothing else
-speed = def.BaseSpeed * (def.SpeedMultiplier + RoundSpeedBonus(round))
+speed = def.BaseSpeed * (def.SpeedMultiplier + RoundSpeedBonus(round))   // def.BaseSpeed = JSON BaseSpeed × 9/14
 for each status effect (std::map at +0x2F8):
     effect.Update(dt)
     speed = effect.ModifySpeed(speed)             // ice/glue/etc. scale or zero it
