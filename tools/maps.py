@@ -4,6 +4,8 @@ Formats (Android 4.8; see docs/maps.md):
   <map>.mask   uint32 width, uint32 height, then RLE pairs (count byte, value byte) filling
                width*height/2 bytes. Each byte holds two 4-bit cells: even x = low nibble.
                Cell bits: 1 blocked, 2 path, 4 water, 8 set on every non-plain cell.
+  DGDATA       any JSON file may be wrapped: 'DGDATA' + hex checksum + byte cipher (read_dgdata);
+               battle_knot.path and brick_wall.path are.
   <map>.path   JSON {Nodes: [{Points: [[x,y]..], Flags, SpeedMult?}], Links: [{Start, End, Flags}]}
                node flags 1 entrance, 2 exit, 4 underground, 8 other special segment, 16 has SpeedMult;
                link flag 4 = jump between nodes (tunnels/crypts)
@@ -24,9 +26,36 @@ COLOURS = {0x0: (88, 140, 60), 0x9: (60, 60, 60), 0xa: (190, 150, 90), 0xb: (215
            0xc: (60, 120, 210), 0xd: (40, 70, 120), 0xe: (120, 170, 230), 0xf: (150, 190, 240)}
 
 
+def ng_crc(data):
+    """Checksum used by DGDATA files (image 0x878bc0). CRC-32 polynomial, start 0, no final XOR, and
+    sign-extending shifts after the first of each byte's 8 steps, so it is NOT standard CRC-32."""
+    c = 0
+    for b in data:
+        v = (c & 0xFF) ^ b
+        v = (v >> 1) ^ (0xEDB88320 if v & 1 else 0)
+        for _ in range(7):
+            s = v - (1 << 32) if v & 0x80000000 else v
+            v = ((s >> 1) & 0xFFFFFFFF) ^ (0xEDB88320 if v & 1 else 0)
+        c = (v ^ (c >> 8)) & 0xFFFFFFFF
+    return c
+
+
+def read_dgdata(raw):
+    """Undo the DGDATA wrapper (image 0x7b3110): 'DGDATA' + 8 hex digits (checksum of the plain text)
+    + CStephenEncryption ciphertext, where cipher[i] = plain[i] + 0x15 + i % 6 (mod 256).
+    Files without the 'DGDATA' magic are returned unchanged, as the game does."""
+    if len(raw) <= 13 or raw[:6] != b'DGDATA':
+        return raw
+    want = int(raw[6:14], 16)
+    plain = bytes((b - 0x15 - i % 6) & 0xFF for i, b in enumerate(raw[14:]))
+    if ng_crc(plain) != want:
+        raise ValueError(f'DGDATA checksum mismatch ({ng_crc(plain):08x} != {want:08x})')
+    return plain
+
+
 def load_json(path):
-    with open(path, encoding='utf-8-sig') as f:
-        return json.load(f)
+    with open(path, 'rb') as f:
+        return json.loads(read_dgdata(f.read()).decode('utf-8-sig'))
 
 
 def load_mask(path):
@@ -100,7 +129,7 @@ def decode(root, name):
         out['path']['route_lengths'] = sorted(round(sum(polyline_length(nodes[i]['Points']) for i in r), 1)
                                               for r in rs)
     except (OSError, ValueError, KeyError):
-        out['path'] = None   # battle_knot / brick_wall ship a different (binary) path format
+        out['path'] = None
     mf = os.path.join(lv, name + '.map')
     if os.path.exists(mf):
         m = load_json(mf)

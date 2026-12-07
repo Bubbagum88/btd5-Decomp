@@ -18,6 +18,25 @@ Build: Android 4.8. Decoder: `python3 -I tools/maps.py <Assets/JSON> <out> [--pn
 Mask and path coordinates share one space (480 × 320 logical units). There's no offset between them;
 path points may lie just off screen at entrances.
 
+### DGDATA wrapper (Battle Knot and Brick Wall paths)
+
+Any JSON file can be shipped wrapped; the loader (image 0x7b3110) unwraps it when present:
+
+| Bytes | Content |
+|---|---|
+| 0–5 | `DGDATA` |
+| 6–13 | checksum of the plain text, 8 hex digits |
+| 14– | `CStephenEncryption` ciphertext: `cipher[i] = plain[i] + 0x15 + (i mod 6)` (mod 256) |
+
+The checksum (image 0x878bc0) uses the CRC-32 polynomial 0xEDB88320, starting at 0 with no final XOR, but
+seven of the eight shifts per byte are signed (arithmetic) shifts, so the result is **not** standard CRC-32
+and `zlib.crc32` will not match. A mismatch makes the load fail. `tools/maps.py` (`read_dgdata`, `ng_crc`)
+reproduces both and checks every file.
+
+In the shipped data only `battle_knot.path` and `brick_wall.path` use it (plain JSON inside, same schema as
+the other maps). Two `SKUCache/*.json` store files also start with `DGDATA` but use a different cipher
+(their checksums do not match after this decryption); they are store data, not maps, and are not decoded here.
+
 ### Mask cells (bit flags)
 
 | bit | meaning | evidence |
@@ -84,14 +103,14 @@ Land / water = % of the 480 × 320 mask that is buildable land / water.
 | `ancient_tomb` | Intermediate | 2/2 | 1059.8 | 72.4 | 0.0 | pattern |  |
 | `archipelago` | Intermediate | 1/1 | 1042.9 | 22.2 | 77.8 |  |  |
 | `autumn_leaves` | Intermediate | 1/1 | 1582.0 | 56.5 | 0.0 |  |  |
-| `battle_knot` | Advanced | ?/? | — | 75.9 | 0.0 | pattern |  |
+| `battle_knot` | Advanced | 3/3 | 715.0 | 75.9 | 0.0 | pattern |  |
 | `benguela` | Expert | 3/3 | 430.9 | 11.9 | 88.1 | pattern |  |
 | `bigfoot` | Advanced | 2/2 | 659.0 | 64.9 | 2.5 | pattern |  |
 | `bloom` | Beginner | 1/1 | 1589.5 | 79.1 | 9.0 |  |  |
 | `bloon_of_clubs` | Intermediate | 1/1 | 1188.2 | 90.7 | 0.0 |  |  |
 | `bloonvasion` | — | 6/6 | 370.0 | 29.0 | 0.0 | random |  |
 | `bobsleigh_run` | Beginner | 1/1 | 1947.6 | 54.7 | 0.0 |  |  |
-| `brick_wall` | Beginner | ?/? | — | 76.8 | 2.7 |  |  |
+| `brick_wall` | Beginner | 1/1 | 2110.9 | 76.8 | 2.7 |  |  |
 | `campfire` | Extreme | 3/3 | 400.8 | 60.7 | 0.0 | pattern |  |
 | `candyland` | Advanced | 4/4 | 686.5 | 55.3 | 3.6 | pattern |  |
 | `canyon` | Expert | 2/2 | 372.7 | 61.4 | 0.0 | pattern |  |
