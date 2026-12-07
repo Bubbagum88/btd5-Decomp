@@ -1,6 +1,6 @@
 """Find which functions reference given strings (exact C strings in .rodata).
 
-Usage: python3 -I tools/xref_strings.py libnative.so symbols/android-4.8/functions.csv STR [STR ...]
+Usage: python3 -I tools/xref_strings.py libnative.so btd5/symbols/android-4.8/functions.csv STR [STR ...]
 Prints: string, string address, then each referencing function (addr, size, name) and the
 instruction address of the reference.
 """
