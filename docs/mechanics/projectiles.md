@@ -1,0 +1,72 @@
+# Projectiles and collision (Android 4.8) — from decompiled code
+
+Source: Ghidra decompile, 2026-12-06. Image offsets as in `symbols/android-4.8/*.csv`.
+
+## Per-frame order (projectile)
+`CProjectile::Update` (0x579dc4):
+1. `CBloonManager::CollideProjectile` (broad phase + hits, below).
+2. Movement object update (`CForwardMovement`, `CGoToTargetMovement`, …).
+3. Facing/rotation, attached sprite.
+4. Lifespan: `age += dt`; when `age > lifespan` (from its modifier stack) → terminate.
+
+## Forward movement — `CForwardMovement::Update` (0x58e768)
+```
+speed  = modifierStack.Evaluate(baseSpeed)          // upgrades/buffs
+step   = normalize(direction) * speed * dt
+pos   += step
+if rebound:                                         // off the play-area edges
+    clamp pos to playArea inset by radius; negate the matching direction component
+travelled += |step|
+if cutoff > 0 and travelled >= cutoff: OnCutoff(); if terminateAtCutoff: destroy
+baseSpeed *= acceleration                           // PER UPDATE, not per second
+```
+Defaults: speed 0, acceleration 1.0, cutoff −1 (none), terminateAtCutoff true.
+JSON: `Movement { Type: "Forward", Speed, CutOffDistance }` (Dart: 805 / 161).
+**Sim note:** acceleration is frame-based, so the simulator must use the game's tick.
+
+## Broad phase — `CBloonManager::CollideProjectile` (0x402fb0)
+- Uniform grid, **24 × 16 cells** (indices clamped to 0..23 / 0..15); cell size at
+  manager `+0x3090` (x) / `+0x3094` (y); cell list heads at `manager + 0x70 + x*0x100 + y*0x10`.
+- Cells scanned: `floor((pos − r)/cell) − 1 … floor((pos + r)/cell) + 1` on each axis
+  (one extra cell of margin), `r` = projectile radius (`+0x244`).
+- Then a second list of bloons kept outside the grid (`manager + 0x3070`).
+- Stops early when the projectile is destroyed or its pierce reaches 0.
+
+## Hit test — `CBloonManager::TestProjectileHit` (0x403268)
+Skip the bloon unless **all** hold:
+- projectile collision type ≠ 4 (none)
+- bloon not popped (`+0x298`), not paused (`+0x294`), active (`+0x295`), not hidden
+  (`CBloon::IsHidden` 0x4496e8, e.g. underground)
+- bloon not camo (status `0x400`) **or** projectile can see camo (`CProjectile::CanSeeCamo` 0x5869c8)
+- projectile not "collides only with target", or this bloon is its target (ID match)
+- `projectile.excludedStatusMask (+0x230) & bloon.statusFlags (+0x27C) == 0`
+
+Geometry: **circle–circle overlap** (`0x70c380`: projectile pos + radius vs bloon pos +
+`CBloon::GetRadius` 0x448c4c) **or swept test** (`0x70c3b4`: the segment the projectile moved
+since last frame vs the bloon circle). The swept test is continuous collision — fast
+projectiles cannot tunnel through bloons.
+
+Collision type `ONCE` (1): skip if the bloon's 20-entry hit history already has this
+projectile's ID (`CBloon::WasHitBy` 0x449af4); after the hit, non-MOAB bloons (type
+< 0x2000) record the ID. MOAB-class bloons are tracked in a list on the projectile instead.
+
+## On hit — `CProjectile::OnHitBloon` (0x57a07c)
+```
+if pierce (+0x228) == 0: return
+for each task in TasksToProcessOnCollision:
+    clone it, run it at the projectile's position/angle against this bloon
+    (Damage -> CApplyDamageTask -> CBloon::TakeDamage, AreaOfEffect, Effect, ...)
+    blocked if task is a damage task whose type is in bloon.immunityMask (+0x284) and
+    type != 0x10, for bloon types 0x100 / 0x1000 / 0x80000 (lead-like) or when the
+    bloon is frozen (status bit 1)
+pierce -= 1
+if blocked: pierce = 0, play the "clink"/spark
+if pierce < 1 and terminateOnZeroPersists: destroy
+movement.OnHit(bloon)        // e.g. return-to-sender behaviour
+```
+JSON mapping: `NumPersists` = pierce, `CollisionType` = Once/Continual/None,
+`TerminateOnZeroPersists`, `TasksToProcessOnCollision`.
+
+## Not yet decompiled
+Other movement types (GoToTarget, Target, ReturnToSender, MotionCurve, RotateAroundTower),
+targeting filters (First/Last/Strong/Close), weapon firing cadence, AreaOfEffect.
