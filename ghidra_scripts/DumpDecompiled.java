@@ -11,6 +11,9 @@
 //   all         every function except third-party (std/boost/libc++abi/json_spirit) and thunks;
 //               unnamed global functions go to global_0xNNN00000.c by 1 MB address range
 //   threadsN    decompile on N threads (default: CPU cores - 1)
+//   timeoutN    per-function decompiler timeout in seconds (default 120). Very large functions
+//               (e.g. CGameProfile::Load, 22 KB of code) need more: re-run just the failures
+//               with their 0x offsets and timeout1800
 // Tokens may be comma- or space-separated. cmd.exe (analyzeHeadless.bat) splits on commas,
 // spaces, '=' and ';', and treats | ^ & < > as operators even inside quotes, hence plain words.
 // @category BTD5
@@ -54,8 +57,10 @@ public class DumpDecompiled extends GhidraScript {
         int depth = 0;
         boolean all = false;
         int threads = Math.max(1, Runtime.getRuntime().availableProcessors() - 1);
+        int timeout = 120;
         for (String t : tokens) {
             if (t.equals("all")) all = true;
+            else if (t.matches("timeout\\d+")) timeout = Math.max(1, Integer.parseInt(t.substring(7)));
             else if (t.matches("threads\\d+")) threads = Math.max(1, Integer.parseInt(t.substring(7)));
             else if (t.matches("calls\\d+")) depth = Integer.parseInt(t.substring(5));
             else if (t.startsWith("re:")) regexes.add(Pattern.compile(t.substring(3)));
@@ -107,6 +112,8 @@ public class DumpDecompiled extends GhidraScript {
         java.util.concurrent.atomic.AtomicInteger done = new java.util.concurrent.atomic.AtomicInteger();
         monitor.initialize(work.size());
         final int nThreads = Math.min(threads, Math.max(1, work.size()));
+        final int decompTimeout = timeout;
+        final List<String> failedList = Collections.synchronizedList(new ArrayList<>());
         List<Thread> pool = new ArrayList<>();
         final List<Throwable> errors = java.util.Collections.synchronizedList(new ArrayList<>());
         for (int t = 0; t < nThreads; t++) {
@@ -121,11 +128,12 @@ public class DumpDecompiled extends GhidraScript {
                         StringBuilder sb = new StringBuilder();
                         sb.append(String.format("/* %s  @ %s  (image offset 0x%x) */%n", f.getName(true), f.getEntryPoint(),
                                 f.getEntryPoint().getOffset() - base));
-                        DecompileResults res = ifc.decompileFunction(f, 120, monitor);
+                        DecompileResults res = ifc.decompileFunction(f, decompTimeout, monitor);
                         if (res != null && res.decompileCompleted()) sb.append(res.getDecompiledFunction().getC());
                         else {
                             sb.append("/* decompile failed: " + (res == null ? "no result" : res.getErrorMessage()) + " */\n");
                             failed.incrementAndGet();
+                            failedList.add(String.format("0x%x", f.getEntryPoint().getOffset() - base) + " " + f.getName(true));
                         }
                         out.put(f, sb.append("\n").toString());
                         int d = done.incrementAndGet();
@@ -159,6 +167,15 @@ public class DumpDecompiled extends GhidraScript {
             }
         }
         println(String.format("DumpDecompiled: %d functions (%d failed) in %d files on %d threads -> %s", total, failed.get(), byGroup.size(), nThreads, outDir));
+        if (!failedList.isEmpty()) {
+            Collections.sort(failedList);
+            StringBuilder retry = new StringBuilder();
+            for (String x : failedList) {
+                println("DumpDecompiled: failed " + x);
+                retry.append(retry.length() == 0 ? "" : ",").append(x.split(" ")[0]);
+            }
+            println("DumpDecompiled: retry with tokens " + retry + ",timeout1800");
+        }
     }
 
     private static String ns(Function f) {
