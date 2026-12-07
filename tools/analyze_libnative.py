@@ -236,7 +236,9 @@ def main():
     ro = e.sec['.rodata']; rlo, rhi = ro['addr'], ro['addr'] + ro['size']
     sig_re = re.compile(r'^[\w:<>,\*&\s\[\]=~]*\b[\w:<>~]+::[\w~<>]+(\(.*\)).*$')
     refs = collections.defaultdict(set)   # string addr -> set(func start)
-    vrefs = collections.defaultdict(set)  # func start -> set(vtable address point)
+    vrefs = collections.defaultdict(set)  # func start -> vtables stored into an object (ctor/dtor)
+    stack_vt = collections.defaultdict(set)  # func start -> vtables stored onto the stack (inline objects)
+    heap_vt = collections.defaultdict(set)   # func start -> vtables stored into objects it allocated
     vt_points = {vt['addr_point']: vt for vt in vtables}
     od = subprocess.Popen(['llvm-objdump', '-d', '--no-show-raw-insn', '--section=.text', so],
                           stdout=subprocess.PIPE, text=True, bufsize=1 << 20)
@@ -250,6 +252,7 @@ def main():
         fi = bisect.bisect_right(fstarts, addr) - 1
         if fi != cur_fi:
             regs.clear(); cur_fi = fi
+            this_regs = {'x0'}           # the object a ctor/dtor was called on
         infunc = fi >= 0 and addr < funcs[fi][0] + funcs[fi][1]
         a = [x.strip() for x in args.split(',')]
         if op == 'adrp':
@@ -261,12 +264,33 @@ def main():
             except ValueError:
                 regs.pop(a[0], None); continue
             regs[a[0]] = tgt
-            if infunc:
-                if rlo <= tgt < rhi:
-                    refs[tgt].add(funcs[fi][0])
-                if tgt in vt_points:
-                    vrefs[funcs[fi][0]].add(tgt)
+            if infunc and rlo <= tgt < rhi:
+                refs[tgt].add(funcs[fi][0])
             continue
+        if op in ('str', 'stur', 'stp') and infunc and a:
+            m2 = re.search(r'\[(\w+)', args)
+            if m2:
+                base_reg = m2.group(1)
+                stored = a[:2] if op == 'stp' else a[:1]
+                for r in stored:
+                    v = regs.get(r)
+                    if v in vt_points:
+                        if base_reg == 'sp':
+                            stack_vt[funcs[fi][0]].add(v)
+                        elif base_reg in this_regs:
+                            vrefs[funcs[fi][0]].add(v)
+                        else:
+                            heap_vt[funcs[fi][0]].add(v)   # object created inside this function
+            continue
+        if op in ('bl', 'blr'):
+            this_regs -= {f'x{i}' for i in range(19)}
+            continue
+        if op == 'mov' and len(a) >= 2 and a[1] in this_regs:
+            this_regs.add(a[0]); regs.pop(a[0], None); continue
+        if a and a[0] in this_regs and op not in ('cmp', 'cbz', 'cbnz', 'tbz', 'tbnz', 'b', 'ret', 'ldr', 'ldp', 'ldur'):
+            this_regs.discard(a[0])
+        if a and op in ('ldr', 'ldp', 'ldur') and a[0] in this_regs:
+            this_regs.discard(a[0])
         if a and a[0] in regs and op not in ('str', 'stp', 'stur', 'cmp', 'cbz', 'cbnz', 'tbz', 'tbnz', 'b', 'bl', 'ret'):
             regs.pop(a[0], None)    # destination overwritten
     od.wait()
@@ -344,6 +368,9 @@ def main():
     w('typeinfo.csv', ['addr', 'kind', 'name', 'bases'],
       [(hex(a), t['kind'], t['name'], ' '.join(typeinfo[x]['name'] if x in typeinfo else hex(x) for x in t['bases']))
        for a, t in sorted(typeinfo.items())])
+    w('creates_objects.csv', ['func', 'func_name', 'class', 'where'],
+      sorted([(hex(f), names.get(f, ('', ''))[0], vt_points[p]['cls'], 'stack') for f, ps in stack_vt.items() for p in ps] +
+             [(hex(f), names.get(f, ('', ''))[0], vt_points[p]['cls'], 'new') for f, ps in heap_vt.items() for p in ps]))
     w('vtables.csv', ['addr_point', 'offset_to_top', 'class', 'slot', 'target'],
       [(hex(vt['addr_point']), vt['offset_to_top'], vt['cls'], i, hex(f) if isinstance(f, int) else f)
        for vt in vtables for i, f in enumerate(vt['entries'])])

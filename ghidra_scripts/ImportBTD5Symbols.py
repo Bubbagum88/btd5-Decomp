@@ -98,4 +98,20 @@ with open(os.path.join(folder, "typeinfo.csv")) as fh:
         st.createLabel(addr(r["addr"]), "typeinfo_%s" % BAD.sub('_', r["name"].replace("::", "__")),
                        SourceType.ANALYSIS); n_t += 1
 
+mp = os.path.join(folder, "manual.csv")
+n_m = 0
+if os.path.exists(mp):
+    with open(mp) as fh:
+        for r in csv.DictReader(fh):
+            name_at(addr(r["addr"]), [BAD.sub('_', p) for p in r["name"].split("::")],
+                    "manual: %s" % r.get("level", "")); n_m += 1
+gp = os.path.join(folder, "gameplay.csv")
+if os.path.exists(gp):
+    with open(gp) as fh:
+        for r in csv.DictReader(fh):
+            cu = listing.getCodeUnitAt(addr(r["addr"]))
+            if cu:
+                cu.setComment(CodeUnit.PRE_COMMENT, "GAMEPLAY: %s | fires %s | modloader %s | %s confidence | %s" % (
+                    r["role"], r["fires"], r["td5_modloader_equivalent"], r["confidence"], r["evidence"]))
+print("BTD5 import: %d manual names applied" % n_m)
 print("BTD5 import: %d functions named, %d vtables, %d typeinfo labels" % (n_f, n_v, n_t))
