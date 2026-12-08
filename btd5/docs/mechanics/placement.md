@@ -1,7 +1,7 @@
 # Tower definitions and placement (Android 4.8)
 
 Source: Ghidra decompile + disassembly, 2026-12-08. Image offsets.
-Ported: BTD5-bot `btd5/sim/src/{tower,placement}.rs` (circle footprints only).
+Ported: BTD5-bot `btd5/sim/src/{tower,placement}.rs` (circle and rectangle footprints; `PlacementRect` modifier fold not wired yet).
 
 ## `.tower` placement fields (`CTowerFactory::vf5` 0x3d4a9c)
 
@@ -132,7 +132,7 @@ radius. A box that leaves the mask fails both tests.
   dx, dy = p1 − p0;  fx, fy = p0 − c
   a = fmadd(dx, dx, dy*dy);  b = 2 * fmadd(fx, dx, dy*fy);  cc = fmsub(r, r, fmadd(fx, fx, fy*fy))
   disc = fmadd(b, b, (a * -4) * cc)
-  if disc < 0: false
+  if disc < 0: false            // disc = 0 (a tangent edge) still hits
   t1 = (sqrtf(disc) − b) / (a + a);  hit if 0 <= t1 <= 1
   if disc > 0: t2 = (−b − sqrtf(disc)) / (a + a);  hit if 0 <= t2 <= 1
   ```
