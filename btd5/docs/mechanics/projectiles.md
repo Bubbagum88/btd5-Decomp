@@ -403,6 +403,28 @@ Update (vf6 0x5937a4):
     if TerminateOnCompletedRevolution and !(angle < InitialAngle + 360): Destroy   // no OnCutoff
 ```
 
+## MoveToTouch — `CMoveToTouchMovement` (movement type 0x40)
+
+Bloonsday Device / Pro laser. Ctor 0x591684 (target +0x18/+0x1c = screen size / 2, integer halves),
+Clone 0x591780, factory 0x3f7cb0: `Speed` × 0.625 → +0x14. Init (vf5 0x5917c0): with a live
+projectile, finds the "GameHudScreen" and increments its +0x24c (touch capture; the dtors decrement it).
+
+Update (vf6 0x591884), when the projectile is not dead:
+```
+target(+0x18) = tower(+0xd0).touch(+0x21c)               // 8 bytes, every update
+dx = tx - x; dy = ty - y
+len = sqrtf(fmadd(dx, dx, dy*dy))                         // 0x821d80
+if len != 0: dx /= len; dy /= len
+nx = (dx*speed)*dt + x;  ny = dt*(dy*speed) + y
+if fmadd(tx - nx, dx, dy*(ty - ny)) < 0: SetPos(tx, ty)   // overshot: fcsel mi
+else:                                     SetPos(nx, ny)
+```
+Tower +0x21c is the touch point: `CBaseTower` ctor (0x4b67e8) stores `(screen w · 0.5, screen h · 0.5)`;
+the HUD writes the player's touch there and sets +0x2ec, which the co-op sync sends as
+`touch − tower position`.
+
+Port: BTD5-bot #107 (`move_to_touch.rs`, `Tower::touch`, `Sim::set_touch`).
+
 ## Destroy and terminate tasks — `CProjectile::Destroy` (vf 0x1a8, 0x57a5a8)
 ```
 if dead (+0xd8): return
