@@ -9,3 +9,8 @@ addr,name,level
 0x5ecb50,TerrainSample,named
 0x5eccc0,TerrainGrid::IsOrNextTo,ported
 0x5ecd90,TerrainGrid::IsTerrain,ported
+0x5e89e0,CTerrainGenStep_Specials::Place,ported
+0x5edef0,TerrainGrid::TilesByTerrain,ported
+0x5ecdf0,TerrainGrid::IsFree,ported
+0x5ecc60,Rect::ContainsGrown,ported
+0x84d640,_ftol,named

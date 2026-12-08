@@ -20,3 +20,4 @@ addr,name,level
 0x865b08,TerrainGrid::IsOrNextTo,ported
 0x866e68,CTerrainGenStep_Lakes::LakeShape,ported
 0x8618ac,TerrainTypeFromString,named
+0x868d34,CTerrainGenStep_Specials::Place,ported

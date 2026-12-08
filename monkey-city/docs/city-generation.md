@@ -212,6 +212,47 @@ The indices are positions in EdgeTerrain's `mob_variations`.
 
 Word 1 of every tile = low byte of one draw from a `CRndm` on sub-seed 16.
 
+### Specials (Windows 0x5eaa10)
+
+`CRndm` on sub-seed 12. Returns false (map rejected, `Generate` tries again) if any special can't be
+placed.
+
+1. Tile lists by terrain code, row by row (0x5edef0).
+2. Requests (0x18 bytes: special, list, min, max, block width, block height):
+
+| # | Special | On | Distance | Block |
+|---|---|---|---|---|
+| 0 | WattleTrees | forest | 3–20 | 1×1 |
+| 1 | TranquilGlade | heavy forest | 3–20 | 1×1 |
+| 2 | Glacier | snow | 3–20 | 1×1 |
+| 3 | Shipwreck | lake | 3–20 | 1×1 |
+| 4 | PhaseCrystal | volcano | 7–20 | 1×2 |
+| 5 | StickySapPlant | jungle | 3–20 | 1×1 |
+| 6 | ConsecratedGround | jungle | 6–20 | 3×3 |
+| 7 | MOABGraveyard | desert | 5–20 | 1×1 |
+| 8 | Caves | mountain | 3–20 | 1×1 |
+| 9 | HeliCrash | hills | 4–5 | 1×1 |
+| 10 | BloonchipperBlueprint | mountain | 4–5 | 1×1 |
+| 11 | SubmarineAlliance | lake | 4–5 | 1×1 |
+| 12 | EngineerRescue | heavy forest | 4–5 | 1×1 |
+| 13 | EventMission | grass | 3–4 | 1×1, only when `vf2`'s 3rd argument > 1 |
+
+   The special index is the definition's position in `TerrainDefinitionsSpecial.json`.
+3. Each request is pushed `quantityPerMap` times; the list is shuffled (`swap(i, draw % n)`).
+4. Placement in that order (0x5e89e0), with start distance `(int)f`, f = 3.0 + 0.5 per request so
+   far (3, 4, 4, 5, 5, …):
+   * shuffle the terrain's tile list in place (the list is shared, so shuffles accumulate);
+   * wrap the start into [min, max]; scan distances start … start+max−min−1, wrapping past max;
+   * per distance, the first listed tile without a special at exactly that distance whose
+     width × height block (anchored top-left) is inside the map and free (0x5ecdf0: not
+     river/lake/edge, no special, bits 1–2 clear, not in the village) gets the special (bits 13–16);
+   * otherwise the nearest listed tile seen with distance > min; if none, fail.
+
+`FUN_00c4d640` in the Windows build is the float-to-int conversion (`_ftol`); the Android build shows
+the start distance as `(int)(f += 0.5)`.
+
+Checked: all 23 specials of the real city are where the game shows them.
+
 ### Beautify (Windows 0x5e8d30), the last step
 
 `CRndm` on sub-seed 10, row by row. For a tile with a special (bits 13–16 ≠ 15) the special's
