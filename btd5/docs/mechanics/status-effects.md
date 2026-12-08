@@ -247,7 +247,29 @@ maxScale to 1.0, but those values are never used again. Each MoveToPath applicat
 tower RNG draws (chance and scale). ApplyStatus doesn't refresh (§2), so a bloon that is already
 being blown back can't be hit again until the effect ends.
 
+## 10. Camo/regrow removal and damage multiplier
+
+**Foam** (`CFoamStatusEffect`, 0x5444b0; Engineer Cleansing Foam puddles) and **SignalFlare**
+(`CSignalFlareStatusEffect`, 0x5503c0) both report flag **0x8000** (`GetStatusFlag`). Foam's own
+category flag 0x100000 is never the map key. `ApplyStatus` keys on `GetStatusFlag`
+(0x448cc4), so:
+
+* Foam `OnApply` (0x5444f0): `RemoveStatus(0x400)` (Camo), then `RemoveStatus(0x200)` (Regen).
+* SignalFlare `OnApply` (0x550400): `RemoveStatus(0x400)` (Camo) only.
+* Neither one has an `Update` or `OnRemove`, and neither expires. The effect stays on the bloon
+  for life and is cloned to pop children. Children get it through `ApplyStatus` (force 0) after the
+  parent's other effects in ascending-flag order. Camo 0x400 and Regen 0x200 come before 0x8000, but
+  the parent no longer has those effects.
+* The two share one key, so a bloon that has been foamed can never get a Signal Flare effect, and
+  the reverse. A Signal Flare therefore blocks a later foam from removing regrow.
+* Status immunity to 0x8000 (`+0x280`) blocks both.
+
+**DamageMultiplier** 0x10000000 (`CDamageMultiplierStatusEffect` 0x5418c4, `BossWeaken`):
+`OnApply` (0x541a0c) sets `bloon.damageMultiplier (+0x2a0) = 2.0`, which doubles every
+`TakeDamage` (damage.md). `Update` (0x541b7c): when `duration >= 0`, `remaining -= dt`. When
+`remaining <= 0`, the multiplier goes back to 1.0, and the effect expires once its particle list
+(+0x50) is empty. `OnRemove` (0x541ee0) also sets 1.0. A negative duration means it never ends.
+
 ## Not traced yet
 
-MoveOnCurve / Vac / BloonChipperSuck movement, Foam, DamageMultiplier,
-ShredBloon, BeeSting, what `NumPersists` (+0x28/+0x2c) does in general, `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
+MoveOnCurve / Vac / BloonChipperSuck movement, ShredBloon, BeeSting, what `NumPersists` (+0x28/+0x2c) does in general, `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
