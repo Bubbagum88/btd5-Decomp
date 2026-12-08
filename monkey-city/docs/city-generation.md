@@ -14,9 +14,10 @@ vector of 16-byte tiles. A new tile (0x86cf54) has word 0 = `0x1fb00` in its low
 left as allocated), word 1 left as allocated, words 2 and 3 zero. Word 0: river shape in bits 3–5, terrain
 code in bits 9–12.
 
-Terrain codes (bits 9–12), named from the step that writes each and `TerrainDefinitions.json`:
-0 grass, 1 forest, 2 heavy forest, 3 hills, 4 mountain, 5 volcano, 7 desert, 8 river, 9 jungle,
-11 lake, 13 none. A new tile holds 13, and the game's terrain getter returns −1 for it, so it never
+Terrain codes (bits 9–12) follow the game's name table (`TerrainTypeFromString`, Android 0x8618ac;
+the names sit in that order in .rodata): 0 Grass, 1 Forest, 2 HeavyForest, 3 Hills, 4 Mountain,
+5 Volcano, 6 Snow, 7 Desert, 8 River, 9 Jungle, 10 Ruins, 11 Lake, 12 Edge, 13 none. Bits 17–23
+hold the tile's difficulty; words 2 and 3 two floats set by the Difficulty step. A new tile holds 13, and the game's terrain getter returns −1 for it, so it never
 equals a real terrain. Every step writes a whole code (the compiler's mask-and-or pairs all assign
 the full 4 bits).
 
@@ -143,11 +144,55 @@ draws `d = draw & 7` and turns clockwise through the neighbour order past visite
 visited it steps onto the last one tried). Pass 2: every lake tile inside the map, outside the village
 and not on or next to a river becomes lake (11).
 
+### Snow (Windows 0x5ea590)
+
+`CRndm` on sub-seed 6. Ghidra types the locals as floats; they are ints. Draws in order:
+
+```
+x0 = village.x + side() * (10 + r % (width/2 - 10))      # r % m only if m > 0
+y0 = village.y + side() * (10 + r % (height/2 - 10))
+3 times: x_i = x0 + side() * (r % 3 + 1) ; y_i = y0 + side() * (r % 3 + 1)   # draw order: x size, x side, y size, y side
+side(): draw / 2147483646.0 < 0.5 ? +1 : -1
+```
+
+Every tile outside the village that is neither river nor next to one, with `sqrtf(dx² + dy²) <= 3`
+to any of the 4 centres, becomes snow (6).
+
+### Corrections (Windows 0x5e8f00)
+
+Walks the ring around the village (the village grown by 1) from its top-left: right, down, left, up,
+sides `w+2`, `h+2`, `w+2`, `h+2` tiles; the walk stops on each corner and starts the next side there,
+so corners are visited twice. A tile whose definition has `levelModifier != 0` (volcano 5, snow 1,
+jungle 3) or that is hills, river or lake is re-rolled with a `CRndm` on sub-seed 14:
+`{grass, forest, heavy forest, mountain, grass}[draw % 5]`. Tiles with no definition (ruins) are skipped.
+
+`CTerrainDefinition` layout (Android / Windows): type +0x8 / +0x4, special item +0xc / +0x8,
+`levelModifier` +0x10 / +0xc, ground type – / +0xac. Definitions are indexed by type code
+(`CTerrainDefinitionManager`, Android 0x85e2e8 loop).
+
+### Difficulty (Windows 0x5e9380)
+
+`CRndm` on sub-seed 15; two draws per tile, every tile row by row, village included:
+
+```
+d = Chebyshev distance to the village rectangle (0 inside)
+difficulty = TerrainDifficulty.json[d - 1] (last entry past the end), 0 inside       -> bits 17-23
+scale = max(1, (float)(difficulty * 0.1))
+word2 = roundf((2u - 1) * scale), u = (float)draw / 2^31; 0 when d == 1           (f32 bits)
+word3 = (difficulty <= 4 ? 0.5 : 1) * (float)draw / 2^31                         (f32 bits)
+```
+
+Then the **starting tile** (village.x + w, village.y), right of the village's top row: terrain grass,
+ground type from the grass definition, word2 = 0.0, word3 = −1.0, and if the grass definition has a
+`Grass1Def` variation, word3 = its index / variation count.
+
 ### Checked against a real city
 
 A Steam city save (`Profile.save`: see `monkey-city/tools/read_save.py` in the bot repo; the archive's
 password is in `secrets/bmc/bmc.env`) gave `TerrainSeed` 1767701723 with no `TerrainMods`. Every river,
-lake and desert tile in a screenshot of that city lines up with the port's output through Desert.
+lake, desert, hills, mountain, volcano and jungle tile in eight screenshots around the village lines up
+with the port's output. The one tile that differed after Desert, the starting tile, is grass in the game,
+and the port turns it into grass at the Difficulty step.
 
 Save format: ZipCrypto archive written by minizip with `crcForCrypting = 0`, so each member's password
 check byte is 0 and stock unzip tools reject the right password. Members: `Profile.data` (DGDATA →
