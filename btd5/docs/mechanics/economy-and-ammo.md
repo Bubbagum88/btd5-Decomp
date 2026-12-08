@@ -12,9 +12,10 @@ pops = whole ? RBE(bloon) : 1
 if bloon.givesCash (+0x299) and cash is enabled:
     cash = bloon.cashMult (+0x2b4) * pops * rules.CashRoundModifier(round)
     if "btd5_double_cash" (or the "$btd5_double_cash_..." SKU): cash *= 2
-    if special flag (screen+0x4d0): cash = 1.0, or for mode 0x80000: max(1, (20 - 0.5*N)/10) (N = game stat at +0x60)
-    AddCash(cash * rules.CashPerPopModifier * (co-op ? 0.5 : 1))
+    if special flag (screen+0x4d0): cash = 1.0, or for mode 0x80000: N < 10 ? 1.5 : max(1, (20 - 0.5*N)/10) (N = game stat at +0x60)
+    AddCash(((co-op ? 0.5 : 1) * (double)rules.CashPerPopModifier) * (double)cash)
 ```
+Exact float/double order: `economy-rounds.md` §4.
 
 * `CGameRules::GetCashRoundModifier` (0x4b1948) walks the sorted `CashRoundModifiers`
   list and takes the last entry with `Round <= round`. Default.mode uses ×1 up to round 50,
@@ -140,7 +141,8 @@ number of the round that just ended: round start (0x431ef8 → 0x431f18) uses `+
 from `Setup.StartRound` = 0, and `CRoundFactory::Instantiate` (0x3cc554) indexes the round list by
 that number directly (`Default.rounds` entry 0 is an empty "Round 0"). So the bonus is $100 after
 round 1 and $139 after round 40. No round modifier applies. `MoneyPerRound` is absent from the
-shipped mode files (0).
+normal mode files (0); four special missions set it (see `economy-rounds.md` §3).
+See also `economy-rounds.md` §3 for the full round-end order.
 
 Before the cash, with the **Healthy Bananas** premium (`btd5healthybananas`) and screen mode ≠ 3, every
 tower of type 0x4000 (Banana Farm) adds `path0 level (+0x190) + path1 level (+0x194) + 1` lives.
