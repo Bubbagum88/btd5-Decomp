@@ -505,7 +505,7 @@ addr,name,level
 0x58f4fc,CGoToTargetMovement::OnHit,ported
 0x58f6f8,CGoToTargetMovement::Init,ported
 0x58f750,CGoToTargetMovement::Update,ported
-0x586934,CWeaponTask::SetupChildTask,documented
+0x586934,CWeaponTask::SetupChildTask,ported
 0x578b18,CWeaponTask::NewProjectileID,named
 0x59369c,CRotateAroundTowerMovement::CRotateAroundTowerMovement,documented
 0x5936f8,CRotateAroundTowerMovement::Clone,documented

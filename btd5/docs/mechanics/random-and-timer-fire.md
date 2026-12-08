@@ -142,3 +142,12 @@ into the timer when it is absent. vf 0x198 on an AreaOfEffect subtask searches a
 right away; a Projectile subtask is fired from there.
 
 Port: BTD5-bot `btd5/sim/src/timer_fire.rs` (bot #76).
+
+## TimerFire fired on a hit (MOAB Assassin)
+MOAB Assassin's bomb (Bomb Tower ability) has a `TimerFire` child (`TimeDelay` 0.1) with an
+AreaOfEffect (range 60, 40 targets, 3 explosive + MultiLayerDamage). `CProjectile::OnHitBloon`
+(0x57a07c) treats it like any collision task: clone, `parent.vf57(clone)` (0x586934: stack, camo,
+weapon, tower), add to the task manager, `FireAt(hitBloon, parent.pos, parent.fireDir)` (vf 0x198).
+From there it behaves like a weapon-fired TimerFire: it stays at the hit position and its AoE
+searches there when the timer runs out. A TimerFire in `TasksToProcessOnTerminate` is fired the same
+way from `Destroy` (0x57a5a8). Ported in BTD5-bot (`CollisionTask::TimerFire`).
