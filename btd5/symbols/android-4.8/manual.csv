@@ -159,7 +159,7 @@ addr,name,level
 0x531f48,CWeapon::TrackTask,documented
 0x5320c8,CWeapon::UntrackTask,documented
 0x387dac,CTowerManager::CTowerManager,documented
-0x4403dc,CTowerManager::Update,documented
+0x4403dc,CTowerManager::Update,ported
 0x43ed64,CTowerManager::Add,documented
 0x440a44,CTowerManager::SortTowers,documented
 0x4428b4,CTowerManager::SortTowersImpl,documented
@@ -440,7 +440,7 @@ addr,name,level
 0x3fc7f0,CAircraftManager::BuildFlightShapes,ported
 0x4b3cb8,CAircraft::SetPathCentre,ported
 0x4b93c0,CBaseTower::InitChildren,ported
-0x4b3bb4,CAircraft::SetCustomPath,named
+0x4b3bb4,CAircraft::SetCustomPath,ported
 0x5a1738,CAircraftPathScreen::OnTap,documented
 0x4b2d4c,CAircraft::InitParts,named
 0x54aebc,CMultiLayerDamageEffect::OnApply,ported
@@ -525,3 +525,9 @@ addr,name,level
 0x572038,CEnableWeaponSlotTask::CEnableWeaponSlotTask,ported
 0x5720e8,CEnableWeaponSlotTask::Fire,ported
 0x4b7c90,CBaseTower::FindSlotOfWeapon,named
+0x5740b4,CLaunchAircraftTask::CLaunchAircraftTask,documented
+0x574310,CLaunchAircraftTask::Fire,ported
+0x574650,CLaunchAircraftTask::SetupAircraft,ported
+0x574b1c,CLaunchAircraftTask::RandomPathPoints,ported
+0x574a14,CLaunchAircraftTask::FireSubTasks,named
+0x4b3ba0,CAircraft::CustomPathLength,named
