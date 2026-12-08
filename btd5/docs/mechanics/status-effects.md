@@ -56,6 +56,12 @@ its flag cleared, and is deleted.
    pays the tower like any pop. `TakeDamage` writes +0x310 only when the damage applies.
 3. Then every effect of the parent is `Clone`d (slot 2) and applied to the child with `force = 0`, so
    child immunities apply. Regen (0x200) clones also copy `+0x6c` for the first child list entry.
+4. Back in `CBloonManager::Update` (0x402278), `PopDeadChildren` (0x4016f4) pops every child that the
+   overflow already popped (+0x298): `PopBloon` on it, remove it, collect its children; the collected
+   children go through 0x4016f4 too (recursively) and are appended after the survivors. So the overflow
+   cascades through several layers in the same tick.
+5. Then `RemoveStatus(0x800)` on each remaining child with status bit 0x800: MultiLayerDamage never
+   stays on a child.
 
 ## 3. `StatusEffect` task — `CApplyStatusEffectTask` (fire 0x5612d8)
 
