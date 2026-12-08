@@ -234,17 +234,20 @@ for Bloon Trap capacity and for freeplay wave weight, which confirms that SBloon
 
 ## 8. How upgrades are applied
 
-Upgrade files list per-path `TowerUpgrade` and `WeaponUpgrade(s)` blocks.
+Full trace: [`upgrades.md`](upgrades.md). In short:
 
 * `TowerUpgrade.Weapons` swaps whole weapon files into slots. When that happens, the tower-upgrade
   code (0x3e08c0) **re-applies every upgrade already bought on both paths** to the new weapon in
-  that slot, in path order. So buy order doesn't lose earlier upgrades.
-* A `WeaponUpgrade` sets weapon-level values (`Adjust` / `Replace`), then runs a `TaskUpgrade` list:
-  * `SelectByType` (every task of that type, at any depth) or `SelectByLocation` (a path of task
-    indices) chooses which tasks to edit.
-  * `Adjust` / `Replace` then edit the chosen tasks.
-  * A step with `RequiresMinUpgradeCounters [a, b]` only runs when the tower has at least `a` / `b`
-    upgrades on the two paths. Designers use this for crosspath combinations.
+  that slot, path 0 levels then path 1. So buy order doesn't lose earlier upgrades.
+* A `WeaponUpgrade` sets weapon-level values (`Adjust` / `Replace`) on the live weapon. Its
+  `TaskUpgrade` list is stored per path. Fired tasks come from the weapon file's tree with all path
+  0 lists applied, then all path 1 lists.
+  * `SelectByType` selects the **first** task of that type in pre-order (only one), and
+    `SelectByLocation` selects a path of child indices.
+  * `Adjust` / `Replace` then edit the selected task.
+  * A step with `RequiresMinUpgradeCounters [a, b]` runs only when the weapon has at least `a` / `b`
+    task upgrades on the two paths. A `RequiresMinUpgradeCounters` inside a weapon-level
+    `Replace`/`Adjust` is checked against the tower's upgrade levels instead.
 * A selection that matches nothing makes the following edits no-ops (audit §7, known bugs #44–#46).
 * Values inside a `Modifier` block must be keys `CTowerStatModifier::FromJSON` knows (§4).
   Anything else is ignored (audit §6, known bug #43).
