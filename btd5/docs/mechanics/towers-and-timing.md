@@ -217,7 +217,11 @@ draws from the tower's RNG. If `rand/2^31 < chance`, the running pierce is doubl
 
 `CBaseTower::NextRandom` (0x4b98c4): `state = state * 48271 mod (2^31 - 1)`.
 
-* Each tower keeps its own state at tower+0x2e8.
+* Each tower keeps its own state at tower+0x2e8. The ctor (0x4b67e8) stores the 8 bytes
+  `1 << 32` at +0x2e4, so a new tower's state is **1** until a co-op message reseeds it.
+* Draws in single player: `CRandomFireTask::Start` (one per fire), then per projectile in
+  `FireAt` order the MotionCurve `RandomDelay` (when not 0) and `HasRandomOrientation`
+  (0x579a2c, sprite angle `u·2^-31·360`); `DoublePierceChance` and MoveToPath also draw.
 * The round generator keeps one at round-factory+0xa4.
 * Seeding: `state = seed % (2^31-1)`, with 0 replaced by 1. That is `std::minstd_rand` exactly.
 

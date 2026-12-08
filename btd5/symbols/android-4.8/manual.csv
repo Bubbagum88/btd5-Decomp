@@ -11,7 +11,7 @@ addr,name,level
 0x4b19cc,Game::RoundSpeedBonus,ported
 0x557860,CPath::GetTotalLength,documented
 0x557cb8,CPath::Advance,named
-0x5578e0,CPath::SampleAtDistance,named
+0x5578e0,CPath::SampleAtDistance,ported
 0x402fb0,CBloonManager::CollideProjectile,ported
 0x403268,CBloonManager::TestProjectileHit,ported
 0x579dc4,CProjectile::Update,documented
@@ -54,7 +54,7 @@ addr,name,level
 0x4bc664,CModifierStack::GetAbilityCooldown,ported
 0x4bcc94,CModifierStack::GetPoppingPower,ported
 0x4bcd50,CModifierStack::GetPierceWithDoubleChance,ported
-0x4b98c4,CBaseTower::NextRandom,documented
+0x4b98c4,CBaseTower::NextRandom,ported
 0x3cae8c,CRoundFactory::GenerateRandomRoundA,named
 0x3cb3a8,CRoundFactory::GenerateFreeplayRound,documented
 0x431f18,RoundManager::StartRound,documented
@@ -108,7 +108,7 @@ addr,name,level
 0x587824,CSparseGraph::AddNode,ported
 0x5583c4,CPath::Build,ported
 0x5598a0,CPathManager::GetPath,ported
-0x557328,CPath::ClosestPoint,named
+0x557328,CPath::ClosestPoint,ported
 0x5575e0,CPath::ClosestPointFacing,documented
 0x52caac,CBloonWave::CBloonWave,documented
 0x52cb1c,CBloonWave::Update,ported
@@ -363,7 +363,7 @@ addr,name,level
 0x54a3d0,CMoveToPathStatusEffect::Update,documented
 0x54a464,CMoveToPathStatusEffect::OnRemove,documented
 0x448c64,CBloon::GetBaseSpeed,documented
-0x821f4c,Math::Lerp,documented
+0x821f4c,Math::Lerp,ported
 0x821d80,Math::Sqrtf,documented
 0x3bc18c,CGameRuleFactory::ApplyAdjustment,ported
 0x3c1de4,CGameSetupFactory::ApplyAdjustment,ported
@@ -395,12 +395,12 @@ addr,name,level
 0x456b70,CMap::ClampToPlayArea,documented
 0x4b3f38,CAircraft::FlyPath,documented
 0x4b4140,CAircraft::JoinPath,documented
-0x57c468,CRandomFireTask::Start,documented
-0x57cadc,CRandomFireTask::Update,documented
-0x57c33c,CRandomFireTask::RandomOffset,documented
-0x57c544,CRandomFireTask::Fire,documented
-0x559758,CPathManager::FindNearestPathPoint,documented
-0x4b7c4c,CBaseTower::SetLastPathOffset,documented
+0x57c468,CRandomFireTask::Start,ported
+0x57cadc,CRandomFireTask::Update,ported
+0x57c33c,CRandomFireTask::RandomOffset,ported
+0x57c544,CRandomFireTask::Fire,ported
+0x559758,CPathManager::FindNearestPathPoint,ported
+0x4b7c4c,CBaseTower::SetLastPathOffset,ported
 0x583f10,CTimerFireTask::Update,documented
 0x5840a0,CTimerFireTask::UpdateSprite,documented
 0x45faa0,Inventory::Add,ported
@@ -413,8 +413,8 @@ addr,name,level
 0x5cefb4,CGameScreen::OnRoundStarted,documented
 0x3cec7c,CSpecialtyFactory::Parse,documented
 0x5ef818,CTowerPlacementScreen::TryPlaceTower,ported
-0x59061c,CMotionCurveMovement::Start,documented
-0x590744,CMotionCurveMovement::Update,documented
+0x59061c,CMotionCurveMovement::Start,ported
+0x590744,CMotionCurveMovement::Update,ported
 0x704f3c,CBezierCurve::CBezierCurve,documented
 0x704ff0,CBezierCurve::BuildTable,documented
 0x704f6c,CBezierCurve::Eval,documented
@@ -423,3 +423,5 @@ addr,name,level
 0x7054c8,CBezierCurve::Scale,documented
 0x821da0,Math::Cosf,documented
 0x821d8c,Math::Sinf,documented
+0x761400,Math::ClosestPointOnSegment,ported
+0x57c2f0,CRandomFireTask::CRandomFireTask,documented

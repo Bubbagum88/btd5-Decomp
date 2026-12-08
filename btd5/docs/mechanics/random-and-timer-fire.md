@@ -86,6 +86,23 @@ The path search keeps the nearest path within distance 15 of the point, across a
 path-mode fallback uses libc `rand()`, so a replay that hits it can't be reproduced from the game
 seed.
 
+### Spike projectiles
+
+The Spike Factory's spikes (and similar) use three `Projectile` keys read by the task factory
+(0x3ef814; string refs 0x3f3764, 0x3f3d14, 0x3f3dac):
+
+* `OnlyCollidePastCutOff` (+0x28a): `OnHitBloon` returns until +0x28b is set. `OnCutoff` (vf 0x1b0,
+  0x57a49c) sets it. Forward movement calls it every frame once `travelled >= cutoff` (0x58e8fc);
+  MotionCurve calls `OnMovementEnd` every frame after the last curve. So a spike only pops after it lands.
+* `HasLimitedDuration` (+0x254) / `LimitedDuration` (+0x258, `ReadFloat`, scale 1): at the end of
+  `CProjectile::Update` (0x579f74, after the movement) `age(+0x25c) = dt + age`; when
+  `age > stack(+0x170).ProjectileLifetime(LimitedDuration)` (0x4bc714) the projectile is destroyed (vf 0x1a8).
+* `HasRandomOrientation` (+0x255): at the end of `FireAt` (0x579a2c, after the movement start) one
+  tower RNG draw sets the sprite angle to `u · 2^-31 · 360`. This is a graphic, but the draw
+  advances the tower RNG.
+
+Port: BTD5-bot `btd5/sim/src/random_fire.rs` (bot #62).
+
 ## TimerFire (`CTimerFireTask`, ctor 0x583b54)
 
 Used by Bloonchipper Supa-Vac, MOAB Assassin, Super Monkey Storm, Bloonsday Device, Radadactyl,
