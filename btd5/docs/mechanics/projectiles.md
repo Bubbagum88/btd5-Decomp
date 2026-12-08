@@ -32,6 +32,18 @@ JSON: `Movement { Type: "Forward", Speed, CutOffDistance }`. Both are stored × 
 - Then a second list of bloons kept outside the grid (`manager + 0x3070`).
 - Stops early when the projectile is destroyed or its pierce reaches 0.
 
+### Grid build — `CBloonManager::RebuildGrid` (0x402aac)
+Rebuilt every tick at the end of `CBloonManager::Update`, after pop children are appended.
+- Cell size = `(float)(screenW / 24)`, `(float)(screenH / 16)` (integer division; screen singleton
+  0x7a4e2c, world 480 × 320 → 20 × 20).
+- In bloon-list order: radius (0x448c4c) > min(cellW, cellH) → off-grid lists (+0x3070, +0x3080);
+  else cell `clamp((int)(x / cellW), 0, 23)`, `clamp((int)(y / cellH), 0, 15)` (truncation, clamp in
+  double, 0x821dc0 / 0x821ea4), appended to both grids.
+- Two parallel grids, each list then `std::list::sort`ed (stable):
+  - A (+0x70): distance along path desc, ties RBE desc (0x401164) — First/collision order;
+  - B (+0x1870): RBE desc, ties distance desc (0x401340) — Strong.
+Ported: BTD5-bot `btd5/sim/src/grid.rs`.
+
 ## Hit test — `CBloonManager::TestProjectileHit` (0x403268)
 Skip the bloon unless **all** hold:
 - projectile collision type ≠ 4 (none)
