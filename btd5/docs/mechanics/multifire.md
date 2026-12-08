@@ -43,7 +43,8 @@ angle(+0x19c) = deg(aim) + angle                     // deg 0x821f10: (x · 180)
 for shot in 0..count:
     if FireCount == 0: return
     if Offsets: launch point and angle from Offsets[shot % len]      (not ported)
-    if AcquireTarget: new target (0x576188); none → FireCount = 0, return   (not ported)
+    if AcquireTarget: target = AcquireTarget() (0x576188, below); none → FireCount = 0, return
+                      acquired.insert(target); angle = deg(wrap(atan2(normalized target − task pos)))
     for each subtask:
         t = clone; add to the weapon-task manager (systems +0xe8)
         if MarkIDForProjectiles and t is a projectile: t.ID = own ID
@@ -54,6 +55,36 @@ for shot in 0..count:
     FireCount -= 1
 ```
 
-With `ShotDelay > 0`, the remaining shots come from the task's update (vf3 0x5760bc). A timer
-`+0x1b4 += dt`, and when it reaches `ShotDelay` one more shot fires from the task's current
-position, and the timer drops by `ShotDelay`. Once `FireCount` is 0, update calls vf 0x1a8 (probably ends the task; not traced).
+### Update with `ShotDelay > 0` (vf3 0x5760bc)
+```
+if target and target.popped (+0x298): target = null
+if FireCount != 0:
+    movement.Update(dt) (+0x168, vf 0x30) if any
+    if ShotDelay > 0:
+        timer (+0x1b4) = dt + timer
+        if ShotDelay <= timer:
+            shots(task pos, dir (+0x1c0, +0x1c4), target, 1)   // 0x575c30, one shot
+            timer = timer − ShotDelay
+else: vf 0x1a8                                                  // task end
+```
+At most one delayed shot fires per tick. The leftover time carries over (`timer −= ShotDelay`,
+not reset). Shots fire from the task's position at that moment, so a moving multi-fire spreads
+them along its path.
+
+### `AcquireTarget` (0x576188)
+Each shot gets its own target: the **closest** bloon to the multi-fire task's position (vf 0x108),
+not to the tower. It uses `FindClose` (0x4008a4) with the weapon's `TargetRange` (modifier stack
+getter +0x28, so × 0.625 and modified), and a temporary `CBloonTargetingFilter`. That filter copies
+the weapon's filter (`weapon+0x190 → +0x10`) and excludes every bloon already in the task's
+`acquired` set (`std::set<CBloon*>` at +0x200; filter entry type 0x10). The filter is installed as
+the bloon manager's current filter (+0x30) and put back afterwards.
+
+* No bloon found: `FireCount = 0`, and all remaining shots are cancelled.
+* Found: it is inserted into `acquired`. The running angle (+0x19c) is set to
+  `deg(atan2(dy/len, dx/len))` (double atan2, `+ 6.2831855` if negative, deg 0x821f10), with
+  `(dx, dy) = target − task pos` and `len = sqrtf(dx² + dy²)` (skipped when 0). The subtasks fire
+  at that target. `AngleIncrement` still advances between subtasks of the same shot, but the next
+  shot sets the angle again.
+
+So with `AcquireTarget` (Rocket Storm rockets), a burst never hits the same bloon twice, and it
+stops early when it runs out of unhit bloons in range.
