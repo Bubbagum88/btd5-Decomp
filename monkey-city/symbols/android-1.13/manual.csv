@@ -37,10 +37,10 @@ addr,name,level
 0x696140,CFlagStringConvertor::RegisterCategory,named
 0xc4c3d8,std::max<float>,ported
 0x868d34,CTerrainGenStep_Specials::Place,ported
-0x76a05c,TreasureManager::TreasureManager,ported
-0x76a44c,TreasureManager::~TreasureManager,named
-0x76ba74,TreasureManager::FindItem,named
-0x76bab8,TreasureManager::PickRandomItem,named
+0x76a05c,CSpecialItemManager::CSpecialItemManager,ported
+0x76a44c,CSpecialItemManager::~CSpecialItemManager,named
+0x76ba74,CSpecialItemManager::FindItem,named
+0x76bab8,CSpecialItemManager::PickRandomItem,ported
 0x862128,CTerrainGenerator::CTerrainGenerator,documented
 0x8656b8,boost::make_shared<CTerrainGenStep_Treasure>,documented
 0x869248,CTerrainGenStep_Treasure::vf2,ported
@@ -75,6 +75,8 @@ addr,name,level
 0x86d34c,CTile::CTile,documented
 0x86c540,CTileGrid::CreateTiles,named
 0x8f324c,CTileGrid::GetTile,named
+0x76a4d0,CSpecialItemManager::LoadDefinitionData,documented
+0x861cd4,SpecialItemIdFromString,documented
 0x707df0,CBloonManager::FindFirstOnScreen,ported
 0x76cc48,CTargetingFilter::Matches,named
 0x779c6c,CBloon::GetRBE,documented
