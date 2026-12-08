@@ -264,7 +264,7 @@ Full trace: [`upgrades.md`](upgrades.md). In short:
      found), entry = `info.Upgrades[path][level]` (`SUpgradeInfo`, map lookup 0x3e5224).
    * If the entry's flag `+0x9b` is set, the steps below run on **each child tower** (`tower+0x118`,
      e.g. a carrier's planes), not on the tower itself.
-   * `+0x98` set: `TowerUpgrade` (`CTowerFactory::ApplyUpgrade` 0x3e08c0, block at `+0x38`; weapon swaps, re-applying both paths).
+   * `+0x98` set: `TowerUpgrade` (`CTowerFactory::ApplyTowerUpgrade` 0x3e08c0, see `upgrades.md`, block at `+0x38`; weapon swaps, re-applying both paths).
    * `+0x99` set: one `WeaponUpgrade` (0x3e2234, block at `+0x50`, slot −1 = all).
    * `+0x9a` set: each `WeaponUpgrades` entry (`+0x68`, stride 0x18) through 0x3e2234.
 3. `CBaseTower::IncrementPathLevel` (0x4b9418): `pathLevel[path] += 1`, then
