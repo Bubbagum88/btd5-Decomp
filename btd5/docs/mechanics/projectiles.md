@@ -88,7 +88,9 @@ Skip the bloon unless **all** hold:
 - projectile not `CollidesOnlyWithTarget` (+0x289), or it has no `FireAt` target (+0x280 null),
   or this bloon is that target (IDs at +0x1c8 equal). Users: MOAB Assassin, Bee Keeper (+Pro, Swarm),
   Bloonchipper. Ported (BTD5-bot `Projectile::target`).
-- `projectile.excludedStatusMask (+0x230) & bloon.statusFlags (+0x27C) == 0`
+- `projectile.IgnoreStatusEffect (+0x230) & bloon.statusFlags (+0x27C) == 0`. The mask is the JSON
+  `IgnoreStatusEffect` list (task factory 0x3f390c, bloon status table category 1). Glue Gunner,
+  Glue On Track and the temple glue set `["Glue"]`, so glue flies through glued bloons. Ported.
 
 Geometry: **circle–circle overlap** (`0x70c380`: projectile pos + radius vs bloon pos +
 `CBloon::GetRadius` 0x448c4c) **or swept test** (`0x70c3b4`: the segment the projectile moved
