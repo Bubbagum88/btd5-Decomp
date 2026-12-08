@@ -134,6 +134,9 @@ Gates checked before the state machine:
 `RequiresTargetToFire` (+0xee) is set, unless `CanFireWithNoTargetsAndRoundInProgress` (+0x119) and
 the round is running. Then it needs ammo: `TotalAmmo` (+0xf4) < 0 means unlimited, else
 `RemainingAmmo` (+0xf8) != 0. On success: state 0, timer 0, and the tower turns to the target.
+Both failures go to 0x531960: when `RemainingAmmo == 0` and `DisableSlotWhenOutOfAmmo` (+0x17c,
+bool) is set, the weapon's slot (found by 0x4b7c90) gets its active flag (+0x10) cleared. Rocket
+Storm's rockets use it (bot #99).
 `EnterIdle` (0x531730): timer 0, state 2.
 
 Facing (both in wind-up and `TryEngage`, when the tower `RotatesToTarget` (+0x219), the weapon is not

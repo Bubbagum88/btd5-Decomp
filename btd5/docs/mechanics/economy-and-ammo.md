@@ -140,6 +140,17 @@ Not ported yet: lives / Monkey Money / agent awards, collectable movement, magne
   * Co-op load / opponent path (0x5d526c): a type-30 task gets +0x1a8 = 1 and +0x1ac = tower
     position + offset.
   * Ported in bot #102 (`Sim::overclock_target`).
+  * As a weapon's own task, `CWeapon::Fire` fires it at once at the fire position, so the search
+    runs inside the tower update. Weapons built this way: Ice Tower, Arctic Wind, Ring of Fire,
+    Monkey Sub pulse and Radioactive, Heli Downdraft and Razor Rotors, Ninja Kiwi pushback,
+    Radadactyl planes, the temple freeze, and the abilities Absolute Zero, Glue Strike, Pop and
+    Awe, Bloon Annihilation and Ground Zero. Ported in bot #101.
+* **EnableWeaponSlot** (`CEnableWeaponSlotTask`, type 23, ctor 0x572038, Fire vf51 0x5720e8):
+  CreateTask reads `SlotIndex` (uint, +0x19c, default 0) and `Enable` (bool, +0x199, default 1).
+  On fire, the task's tower (+0xd0) slot `SlotIndex` (when below the slot count, +0x1e0 list) gets
+  its active flag (+0x10) = Enable; then Destroy (vf 0x1a8). Rocket Storm fires it with
+  `RestoreAmmo` (SlotIndex 2, Amount 5) on the rockets weapon, which turns its slot off again with
+  `DisableSlotWhenOutOfAmmo` after the fifth volley (`towers-and-timing.md`). Ported in bot #99.
 * **ChainTasks** (`CChainWeaponTask`, Fire 0x56784c / Update 0x567a50; parsed in `CWeaponFactory::CreateTask` 0x3ef814):
   * Reads `NumPersists` → +0x1d0 (chains started per fire), `NumJumps` → +0x1d4 (hops per chain)
     and `CutOffDistance` × 0.625 → +0x1d8 (maximum hop distance).
