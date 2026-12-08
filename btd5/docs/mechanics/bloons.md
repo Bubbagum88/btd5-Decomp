@@ -107,9 +107,13 @@ At most one bloon per wave per tick. Spawned bloons go to the bloon manager (`sy
 
 ## Tick order
 
-Fixed 60 Hz (`dt` = 0x3c888889). `ProcessGame` (0x5c54cc) → systems update (0x39fc80):
-`+0xE0` bloon manager (vf5 0x402278), `+0xE8`, `+0xF0`, `+0xF8` round manager (waves, 0x43142c →
-0x4ab4c4), `+0x108`, `+0x1D0` (0x4fdcd8), then 0x546c58(+0xE8). Unidentified slots still open.
+Fixed 60 Hz (`dt` = 0x3c888889). `ProcessGame` (0x5c54cc) → `CGameSystemPointers::Update` (0x39fc80):
+`+0xE0` bloon manager (vf5 0x402278), `+0xE8` weapon tasks (`CWeaponTaskManager::Update` 0x4467a8:
+projectiles), `+0xF0` towers (`CTowerManager::Update` 0x4403dc, sorted order), `+0xF8` round manager
+(waves, 0x43142c → 0x4ab4c4), `+0x108` aircraft (0x4403dc), `+0x1D0` bloon abilities
+(`BloonAbilityList::Update` 0x3fdcd8), then `CWeaponTaskManager::ClearDeadTargets` (0x446c58) on
+`+0xE8`. Full write-up: [game-loop.md](game-loop.md) (btd5-Decomp PR #51). So projectiles update
+before towers: a projectile fired in tick N first collides and moves in tick N+1.
 
 `CBloonManager` update (0x402278), per bloon in list order: if `HasReachedEnd` (from last tick's
 move) → `CBloonEscapedEvent`, remove; else `Update(dt)`; if popped (+0x298) → `PopBloon` + children;

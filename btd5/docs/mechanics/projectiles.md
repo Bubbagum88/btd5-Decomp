@@ -27,7 +27,7 @@ JSON: `Movement { Type: "Forward", Speed, CutOffDistance }`. Both are stored × 
 ## Broad phase — `CBloonManager::CollideProjectile` (0x402fb0)
 - Uniform grid, **24 × 16 cells** (indices clamped to 0..23 / 0..15); cell size at
   manager `+0x3090` (x) / `+0x3094` (y); cell list heads at `manager + 0x70 + x*0x100 + y*0x10`.
-- Cells scanned: `floor((pos − r)/cell) − 1 … floor((pos + r)/cell) + 1` on each axis
+- Cells scanned: `floor((pos − r)/cell) − 1 … floor((pos + r)/cell) + 1` on each axis (floor is `frintm`, 0x821dc0)
   (one extra cell of margin), `r` = projectile radius (`+0x244`).
 - Then a second list of bloons kept outside the grid (`manager + 0x3070`).
 - Stops early when the projectile is destroyed or its pierce reaches 0.
@@ -37,12 +37,37 @@ Rebuilt every tick at the end of `CBloonManager::Update`, after pop children are
 - Cell size = `(float)(screenW / 24)`, `(float)(screenH / 16)` (integer division; screen singleton
   0x7a4e2c, world 480 × 320 → 20 × 20).
 - In bloon-list order: radius (0x448c4c) > min(cellW, cellH) → off-grid lists (+0x3070, +0x3080);
-  else cell `clamp((int)(x / cellW), 0, 23)`, `clamp((int)(y / cellH), 0, 15)` (truncation, clamp in
-  double, 0x821dc0 / 0x821ea4), appended to both grids.
+  else cell `clamp(floor(x / cellW), 0, 23)`, `clamp(floor(y / cellH), 0, 15)` (floor = `frintm`
+  0x821dc0, clamp in double 0x821ea4), appended to both grids.
 - Two parallel grids, each list then `std::list::sort`ed (stable):
   - A (+0x70): distance along path desc, ties RBE desc (0x401164) — First/collision order;
   - B (+0x1870): RBE desc, ties distance desc (0x401340) — Strong.
 Ported: BTD5-bot `btd5/sim/src/grid.rs`.
+
+### Exact geometry (ported: BTD5-bot `btd5/sim/src/projectile.rs`)
+- Segment for the swept test: `d = prev − pos`, where `prev` (+0x264) is set in `CProjectile::Update`
+  **after** colliding and **before** moving, and to the spawn point in `FireAt`. So each tick tests last
+  tick's movement.
+- Cells: same span rule as FindFirst with `r` = projectile radius; columns outer; grid A then off-grid.
+- Circle (0x70c380): `fma(px−bx, px−bx, (py−by)²) <= (rp + rb)²`.
+- Swept (0x70c3b4, bloon radius only): `f = p − b`, `a = fma(dx,dx,dy²)`, `b = 2·fma(dx,fx,fy·dy)`,
+  `c = ff − r²` (fused), `D = fma(b, b, c·(a·−4))`; `D < 0` → miss; `s = (float)sqrt((double)D)`,
+  `hi = (s − b)/(2a)`, `lo = (−b − s)/(2a)`; requires `hi >= 0` or `hi·lo < 0`, then
+  `lo <= 1 && (hi <= 1 || lo >= 0)`.
+- Order in `TestProjectileHit`: geometry, then `Once` history check, then `OnHitBloon` (vf 0x1e0), then
+  the projectile ID goes into the bloon's 20-ring (+0x214, index +0x268, count +0x264) for type < 0x2000.
+
+### `CForwardMovement` exactly
+Init (0x58e5e8): `len = sqrt(fma(dx,dx,dy²))`, `dir /= len` if len != 0; cutoff through the modifier stack.
+Update (0x58e768): `s = stack(speed)`; `sx = (s·dirx)·dt`, `sy = dt·(s·diry)`; `pos += (sx, sy)`;
+rebound (+0x31) clamps/negates; `travelled = sqrt(fma(sx,sx,sy²)) + travelled`; if `0 < cutoff <= travelled`:
+`OnCutoff` (vf 0x1b0) and, if terminate (+0x32), destroy (vf 0x1a8); `speed *= accel` (+0x18).
+
+### Aim (`CWeapon::Fire` 0x53228c)
+Launch point = tower weapon origin (0x4b7cec: tower pos + tower offset (+0x290/+0x294) rotated by facing
++0x298), plus the weapon `LaunchOffset` rotated by `+0x114 + facing·π/180` when nonzero. Direction =
+target position − launch point; `ForwardFiring` uses `(cos, sin)` of `facing − 90°` instead.
+`FireAt` (0x5796c8) may add random spread (+0x248, width +0x24c) from the tower RNG.
 
 ## Hit test — `CBloonManager::TestProjectileHit` (0x403268)
 Skip the bloon unless **all** hold:
@@ -59,23 +84,16 @@ since last frame vs the bloon circle). The swept test is continuous collision �
 projectiles cannot tunnel through bloons.
 
 Collision type `ONCE` (1): skip if the bloon's 20-entry hit history already has this
-projectile's ID (`CBloon::WasHitBy` 0x449af4); after the hit, non-MOAB bloons (type
-< 0x2000) record the ID. MOAB-class bloons are tracked in a list on the projectile instead.
+projectile's ID, or the projectile's MOAB list has the bloon's ID or one of its MOAB-class
+ancestors (`CBloon::WasHitBy` 0x449af4 → 0x57a428); after the hit, non-MOAB bloons (type
+< 0x2000) record the ID. MOAB-class bloons are tracked in a list on the projectile instead
+(see [damage.md](damage.md)).
 
 ## On hit — `CProjectile::OnHitBloon` (0x57a07c)
-```
-if pierce (+0x228) == 0: return
-for each task in TasksToProcessOnCollision:
-    clone it, run it at the projectile's position/angle against this bloon
-    (Damage -> CApplyDamageTask -> CBloon::TakeDamage, AreaOfEffect, Effect, ...)
-    blocked if task is a damage task whose type is in bloon.immunityMask (+0x284) and
-    type != 0x10, for bloon types 0x100 / 0x1000 / 0x80000 (lead-like) or when the
-    bloon is frozen (status bit 1)
-pierce -= 1
-if blocked: pierce = 0, play the "clink"/spark
-if pierce < 1 and terminateOnZeroPersists: destroy
-movement.OnHit(bloon)        // e.g. return-to-sender behaviour
-```
+Exact pseudo-code, the immunity rules and the `Once` bookkeeping for MOAB-class bloons are in
+[damage.md](damage.md). In short: every collision task runs at once (Damage → `CBloon::TakeDamage`);
+then, only if pierce > 0, pierce − 1, set to 0 when a Damage task hit an immune Lead/Golden/Dreadbloon
+or frozen bloon with a type other than Juggernaut; destroy at pierce < 1 when `TerminateOnZeroPersists`.
 JSON mapping: `NumPersists` = pierce, `CollisionType` = Once/Continual/None,
 `TerminateOnZeroPersists`, `TasksToProcessOnCollision`.
 
@@ -83,7 +101,7 @@ JSON mapping: `NumPersists` = pierce, `CollisionType` = Once/Continual/None,
 - Object built by 0x578b2c (`CProjectile` ctor): pierce +0x228 = 0, +0x230 = 0, +0x234 = 1, +0x23c/+0x240 = 0.
 - `Radius` → +0x244 (number reader 0x37b370, not scaled). If absent: `frame+0x2c × 0.5` of the
   `GraphicName` sprite frame when there is one, else **5.0** (0x3f3bcc). Which frame field +0x2c is
-  (width?) is still open — the frame ctor is 0x837870.
+  = `|scaleY · h|` (trimmed cell height × sprite scale; frame ctor 0x837870 stores +0x28 = `|sx·w|`, +0x2c = `|sy·h|`). Dart: 20/2 = 10.
 - `NumPersists` → +0x228 (read at 0x3f3748 via 0x7b3e84 into a local, stored at 0x3f3c04).
 - Inline key strings in this function can be listed by rebuilding `mov/movk` immediates
   (Type, Name, Range, Amount, Duration, NumLoops, FireMode, NumJumps, SpinRate, Radius, Movement, …).
