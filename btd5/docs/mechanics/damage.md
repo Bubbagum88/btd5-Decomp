@@ -93,3 +93,58 @@ Consequences:
   child's 16-ring of ancestors (+0x1cc, write index +0x210 mod 16, count +0x20c saturating at 16);
   then push the parent's ancestors (slots 0..count), then the parent's projectile ring
   (slots 0..count). So a `Once` projectile that hit a MOAB never hits that MOAB's descendants.
+
+## `DamageSpread` (`CDamageSpreadTask`, task type 33)
+
+First Strike Capability (`MonkeySub/MonkeySubFirstStrike.weapon`): a collision task on the missile.
+Ctor 0x56e358 (size 0x1b0), Clone 0x56e390, factory case 0x3efa48.
+
+| Key | Offset | Reader | Default |
+|---|---|---|---|
+| `Range` | +0x19c | float, scale 0.625 | 0 |
+| `MaxTargets` | +0x1a0 | int | 0 (never read by Fire) |
+| `DamageType` | +0x1a4 | enum, category 1 | 0 |
+| `Amount` | +0x1a8 | int, used as u32: the pool | 0 |
+| `BossDamageMod` | +0x1ac | float, scale 1 | 1.0 |
+
+Fire (vf51 0x56e3f8) at `(x, y)`:
+```
+SetPos(x, y)
+filter = weapon filter (0x3eed8c → +0x10) + (camo 0x400 excluded unless CProjectile::CanSeeCamo(task))
+list = CBloonManager::FindAllInRange(x, y, Range, filter)
+std::sort(list, less 0x56e2ec)                   // 0x56e83c, libc++ classic __sort
+    less(a, b) = RBE(a) == RBE(b) ? b.distance(+0x320) < a.distance : RBE(b) < RBE(a)   // u32
+spread(list)                                     // 0x56e570
+Terminate
+```
+Spread (0x56e570):
+```
+repeat:
+    if list empty: return
+    any = false
+    for i = 0.. while pool(+0x1a8) != 0 and i < len:
+        b = list[i]
+        if !b.popped(+0x298):
+            if !b.paused(+0x294) and b.active(+0x295):
+                amt = ucvtf(pool); h = b.health(+0x29c)
+                d = (h < amt) ? h : amt                          // fcmp + fcsel mi
+                e = (h < BossDamageMod*amt) ? h : BossDamageMod*amt
+                if b.boss(+0x2ac): d = e
+                TakeDamage(b, d, DamageType, 0)
+                pool = fcvtzu(ucvtf(pool) - d)
+                if b.popped: owner tower(+0xd0).vf198(1, b)       // pop credit
+                any = true
+        elif GetTypeFlag(b) != 2 and b.children(+0x270) not empty and !paused and active:
+            c = factory.def(first child name)
+            v = c.health(+0x88) * GetBloonHealthMultiplier(c.type(+0x38), round +0x28)  // 0x4b1894
+            d = (v < ucvtf(pool)) ? v : ucvtf(pool)
+            TakeDamage(b, d, DamageType, 0)
+            ApplyStatus(b, MultiLayerDamage effect (arg 1000, +0x34 Kill = 1), force 0)
+            pool = fcvtzu(ucvtf(pool) - d)
+            any = true
+until !any
+```
+So the pool goes to the biggest bloons first, then each later pass pushes one child's health of
+overkill into every popped parent; MultiLayerDamage hands that overkill to the children on pop.
+
+Port: BTD5-bot #105 (`damage_spread.rs`). Not ported: the pop credit, bosses, paused/active.
