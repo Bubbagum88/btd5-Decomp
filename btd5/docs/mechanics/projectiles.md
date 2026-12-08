@@ -164,7 +164,9 @@ disabled children are left out (Mortar/Ice AoE child 4, Glue child 2, Dart child
 0x579aa4 builds the same filter; that it is applied to the indexed list is assumed (loop not traced).
 
 `TasksToProcessOnTerminate` (+0x1f8) runs in `Destroy` (vf 0x1a8, 0x57a5a8) unless already dead,
-when `OnlyFireTerminateTasksOnZeroPersists` (+0x238) is false or pierce is 0. `OnCutoff`
+when `OnlyFireTerminateTasksOnZeroPersists` (+0x238) is false or pierce is 0. Damage, Status and RemoveStatus terminate
+tasks fire at the projectile's FireAt target (+0x280), if it is still alive (Bloonchipper suction
+projectiles apply Suck/Shred this way). Ported: BTD5-bot #127 (`fire_terminate`). `OnCutoff`
 (vf 0x1b0, 0x57a49c) fires every enabled child when bit 2 of +0x22c is set, then sets +0x28b.
 
 In `OnHitBloon` each collision task is cloned and fired at the hit bloon from the projectile's
