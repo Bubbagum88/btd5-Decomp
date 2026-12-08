@@ -1,0 +1,173 @@
+# Tower stat modifiers and external buffs
+
+How a tower's stats get changed by things outside its own upgrades: Monkey Village style
+buffs, specialty buildings, premium upgrades and the Monkey Lab. Simulator port:
+BTD5-bot `btd5/sim/src/modifier.rs` and `external.rs`. The short stat table is also in
+[towers-and-timing.md §4](towers-and-timing.md#4-stat-modifiers-cmodifierstack-ctowerstatmodifier).
+
+## 1. `CTowerStatModifier` (0x110 bytes, vtable 0xb08af8)
+
+The ctor (0x4bb528) sets every `[mult, add]` pair to `[1, 0]`, except `DoublePierceChance`
+which is `[0, 0]`. Everything else is 0 / false / empty.
+
+| off | JSON key | kind | stack getter |
+|---|---|---|---|
+| +0x08 | `Cost` | pair | +0x20 0x4bc3a4 |
+| +0x10 | `TargetRange` | pair | +0x28 0x4bc454 |
+| +0x18 | `FireDelay` | pair | +0x30 0x4bc504 |
+| +0x20 | `Cooldown` | pair | +0x38 0x4bc5b4 |
+| +0x28 | `CashPerPop` | pair | +0x78 0x4bcbe4 |
+| +0x30 | `AbilityCooldown` | pair | +0x48 0x4bc664 |
+| +0x38 | `ProjectileLifetime` | pair | +0x40 0x4bc714 |
+| +0x40 | `ProjectileCutOff` | pair | none (no stack slot reads +0x40) |
+| +0x48 | `StatusDuration` | pair | +0x50 0x4bc874 |
+| +0x50 | `StatusSpeedScale` | pair | +0x58 0x4bc924 |
+| +0x58 | `PoppingPower` | pair, uint | +0x80 0x4bcc94 |
+| +0x60 | `DoublePierceChance` | chance (+0x64 unused) | +0x88 0x4bcd50 |
+| +0x68 | `Damage` | pair, uint | +0x90 0x4bce60 |
+| +0x70 | `MotionCurveLoops` | pair, uint | +0x98 0x4bcf1c |
+| +0x78 | `FireCount` | pair, uint in/out | +0xa0 0x4bcfd8 |
+| +0x80 | `WeaponTargetingArc` | pair | +0x60 0x4bc9d4 |
+| +0x88 | `AircraftSpeed` | pair | +0x68 0x4bca84 |
+| +0x90 | `ProjectileSpeed` | pair | +0x70 0x4bcb34 |
+| +0x98 | `TargetMode` | flag, 0 = none | +0xa8 0x4bd090 |
+| +0x9c/9d | `CanTargetCamo` `[override, value]` | bools | +0xb0 0x4bd13c |
+| +0x9e/9f | `CanPopAllBloons` `[override, value]` | bools | +0xb8 0x4bd1fc |
+| +0xa0/+0xa8 | `PlacementRect` `[[w],[h]]` | pairs | +0xe8 0x4bda84, +0xf0 0x4bdb34 |
+| +0xb0 | `Display` | sprite | +0xc0 0x4bd2bc, +0xd0 0x4bd414 |
+| +0xb8 | `BaseDisplay` | sprite | +0xc8 0x4bd368 |
+| +0xc0 | `ActiveWeapon` `[[slot, bool]]` | list | +0xd8 0x4bd4ec |
+| +0xd8 / +0xf0 | `EnabledSubtasks` `[[slot, [path], bool]]` | enabled / disabled lists | +0xe0 0x4bd764, +0xf8, +0x100 |
+| +0x108 | (the owning tower, set by vf2 when added) | | |
+
+`FromJSON` (0x3dbe94) reads the `Modifier` object of an entry, then its `TargetingFilter`
+(`Include` / `Exclude`, through 0x3ee02c). Pairs are read as doubles (0x3dd668) and stored as
+`(float)`. Unknown keys are ignored. `EnabledSubtasks` entries go through 0x4bb774: an entry
+with `true` lands in the enabled list and is removed from the disabled one, and the reverse.
+
+## 2. `CModifierStack` (tower +0x1a0)
+
+A vector of priority groups; each group is a `std::map<int, CTowerStatModifier>` (the modifier is
+embedded at map node +0x28). `AddModifier(stack, mod, group)` (0x4bc0f0):
+
+1. grow the vector to `group + 1` groups;
+2. `key = ++counter` (a global int at 0xb97b2c), so a group's order is insertion order;
+3. copy the modifier into `map[key]` (0x4be310) and call its vf2 with the stack's tower.
+
+Getters fold every group in index order and every modifier in key order:
+
+```
+float stat:  v = fmadd(v, mult, add)              (add + mult*v, one fmadd)
+uint stat:   v = (float)(uint)fmadd(v, mult, add) (fcvtzu + ucvtf after EVERY modifier)
+             return (uint)v                       (negative intermediates saturate to 0)
+TargetMode:  v = mod.TargetMode if != 0
+bool stats:  v = mod.value if mod.override
+Display:     last non-null wins; HasDisplay = v || any Display
+ActiveWeapon(slot, weapon): per modifier: slot has no weapon -> false; else first entry for slot sets v
+EnabledSubtasks(slot, path): per modifier: in disabled list -> false; elif in enabled list -> true
+```
+
+**Pierce** (+0x88, 0x4bcd50) does not use the pair. For each modifier whose chance (+0x60) is not
+0 it calls `CBaseTower::NextRandom` (0x4b98c4) on the modifier's tower (its own tower's minstd)
+and doubles `v` when `(float)r * 2^-31 < chance`. Then `v = (float)(uint)v` for every modifier.
+This is the Monkey Lab "Popping Power" upgrade.
+
+Known groups:
+
+| group | added by |
+|---|---|
+| 0 | `CTowerManager::ApplyTowerBuffs` (0x44026c): one merged buff modifier; `CTheCrucibleManager::OnTowerMoved` (0x43c5d8); `CWeapon::Fire` (0x53228c), which stack is not traced |
+| 1 | `CTowerFactory` external sources (§3–§5); 0x53912c and 0x53c3cc (not traced) |
+| task +0x318 | `CApplyTowerModifierTask` (0x562c1c) |
+
+Callers of the getters seen so far: `CWeapon::Update` (0x531474) compares
+`GetFireDelay(weapon+0x174)` in wind-up and `GetCooldown(weapon+0x178)` in cooldown
+(`GetAbilityCooldown` when weapon+0xef, the ability flag, is set). Range is
+`GetTargetRange(weapon+0x170)` (the 0.625-scaled value). Shop prices (0x4b1b84, 0x4b1c30) fold
+`GetCost` over the scaled base price.
+
+## 3. Specialty buildings (`SpecialtyDefinitions/*.json`)
+
+Each file has `Effects`, an object, so json_spirit keeps the keys sorted: `I`, `II`, `III`, `IV`,
+`X`. `X` is always last; it is the +5% price penalty on the rival tower. A tier can set
+`ReplacesPreviousTier` (effect +0x18): the tier below it is then not applied.
+
+**Active effects** (`CSpecialtyInfo::GetActiveEffects` 0x3dbbd0, info vector +0x98, result in +0xb0):
+
+```
+out = [effects[n-1]]                          # X, always
+idx = (level-1 <u n-2) ? level-1 : n-2        # unsigned compare (csel lo)
+while idx >= 0:
+    out.push(effects[idx])
+    idx += ~replaces(effects[idx])            # -1, or -2 if the tier replaces the one below
+reverse(out)                                  # e.g. level 4 Rifle Range: [I, II, IV, X]
+```
+
+Quirks: level 0 wraps to "every tier"; a file with a single effect (`SpecialtyLand.json`) reads
+`effects[level-1]` unchecked, past the vector for level > 1.
+
+**Applying** (`CTowerFactory::ApplySpecialty` 0x3d99a8, `(tower, name, level, skipEnds)`): for the
+active effects from index `skipEnds` to `n - skipEnds`, add every `TowerModifiers` entry whose
+filter matches the tower (`CTargetingFilter::Matches` 0x43920c; property 1 is the tower type
+flag, `CTowerTargetingFilter::GetProperty` 0x439168) to group 1.
+
+`CTowerFactory` calls it in two places:
+
+* **Shop prototype** (end of `CreateFromJSON` 0x3d4a9c): every name in the profile's specialty
+  list (profile +0x2e8) at **level 1, skipEnds 0**: tiers I and X, i.e. Cost x0.95 for the
+  building's tower and x1.05 for its rival. That is the only place tier I / X apply.
+* **Placed tower** (`CreateTower` 0x3d9b40): every name at its profile level (map +0x268,
+  `GetSpecialtyLevel` 0x4a762c, 0 if missing) with **skipEnds 1**, so tier I and X are dropped and
+  tiers II..IV act. The placed tower's stack is new (the ctor builds it), not copied from the
+  prototype.
+
+Tier III `InventoryBonuses` (Dart: a free Dart Monkey at game start and every 10th round;
+Spikes: one Road Spikes every round) are not tower modifiers. They are handed out by the round
+bonus code (`CInventoryTowerRoundBonus`), not traced yet.
+
+Data notes (from the shipped files): Rifle Range IV and Tack Research IV replace III, so they give
++1 damage / +1 popping power in total, not +2. Engineer III also covers the sentries; Mage IV
+covers WizardLord.
+
+## 4. Premium upgrades
+
+Only one premium touches tower stats at creation: `ApplyPremiumUpgrade` (0x3da9dc), called for
+every id in the profile's premium list (+0x2d0). If the id is exactly `btd5biggerbeacons` and the
+tower type is exactly MonkeyVillage (0x2000), it adds a default modifier with
+`TargetRange = [1.0, 104.0]` (one 8-byte store 0x42d000003f800000 to +0x10) to group 1.
+The other premiums (double cash, lives, ...) act elsewhere.
+
+## 5. Monkey Lab (`LabDefinitions/*.json`)
+
+`CLabFactory::Create` (0x3c5b38) reads `LevelGateway` (u32 list, info +0x60) and `Upgrades`
+(0x148-byte entries, +0x78). An entry with `TowerModifier` keeps it at +0x18 and sets +0x128.
+`ApplyLab` (0x3daa98), for each lab name in the profile list (+0x300) with its value
+(`GetLabValue` 0x4756a4, a float truncated with `fcvtzs`):
+
+```
+k = index of the first gateway > value (unsigned), or len(gateways)
+if k != 0 and k <= len(upgrades) and upgrades[k-1] has a TowerModifier:
+    add upgrades[k-1].modifier to group 1          # no filter: every tower
+```
+
+Tower labs: AttackSpeed (`Cooldown`), AbilityCooldown, DoublePierce (`DoublePierceChance`).
+The others carry `FactoryData` (`Setup.Money`, `Setup.Health`, `Rules.SellPriceModifier`,
+`Rules.BloonInitialHealthModifier` for MOAB/BFB/ZOMG) and change the game rules instead (not
+traced yet).
+
+## 6. Order on a placed tower and co-op
+
+`CreateTower` adds, in order: specialties (list order), premiums, labs. In co-op, a tower
+whose owner id equals the co-op struct's +0x1a8 uses the opponent's lists from that struct
+(+0x1c8 name, +0x1f0 specialty names, +0x208 levels, +0x220 premiums, +0x238 lab names,
++0x250 lab values as u32) instead of the local profile.
+
+Right after, `CreateTower` reads `GetTargetMode(tower+0x1fc)` and, when it differs, records the
+mode in a list on the factory argument (+0x138). Whether that rewrites +0x1fc is not traced.
+
+## Not verified
+
+* `ActiveWeapon` with a null slot pointer takes a vectorised path in 0x4bd4ec that is not ported.
+* The profile key names behind +0x2e8 / +0x268 / +0x2d0 / +0x300.
+* `TargetMode` in `FromJSON` is read with the flag table at factory +0x80, assumed to be the
+  target-mode table.
