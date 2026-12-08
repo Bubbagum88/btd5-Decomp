@@ -237,3 +237,22 @@ Land / water = % of the 480 × 320 mask that is buildable land / water.
 | `web` | Expert | 1/1 | 1315.2 | 25.0 | 72.3 |  |  |
 | `workshop` | Intermediate | 2/2 | 860.2 | 83.1 | 0.0 | pattern |  |
 | `z_factor` | Beginner | 2/2 | 1937.8 | 78.0 | 0.0 | pattern |  |
+## Spawn entrances — path modifiers
+
+Spawn nodes = entrance nodes (flag 1) in node order (`FUN_00559cf8` → `CPathManager+0x98`).
+`CPathManager::SetSpawnNode` (0x55a72c) stores the index (+200) and the bloon manager's spawn path
+(`+0x30b0`). `+0x30b8` is the reverse-entrance path (spawn variant 0x40154c), `+0x30c0` the boss path
+(map entry `BossSpawn`, else default), used when the bloon's +0x2ac flag is set.
+
+`.map` `Modifiers[0]` (`CPathModifierFactory`):
+- `pattern`: array of node lists, one per round, a bare number meaning a one-node list. On
+  `CRoundEndedEvent`/`CRoundSetEvent` (`OnRoundEnd` 0x55c284): list = `pattern[(eventRound + 1) mod n]`,
+  index 0. The round-set event carries start round − 1, so round r uses `pattern[r mod n]`
+  (round numbers are 1-based; `Default.rounds[0]` is empty). On every `CBloonSpawnedEvent`
+  (`CPathManager` handler 0x559b8c → vf2 0x55c20c): if the list has ≥ 2 nodes, index = (index + 1)
+  mod len, set that node. Pop children do not fire the event.
+- `random` (only bloonvasion): `CRandomisedPathModifier` (0x55cad0) = libc++ `mt19937` seeded with
+  `time(NULL)`; per spawn `uniform_int_distribution(0, n − 1)` picks the node.
+
+A new bloon gets the current spawn path, distance 0, and `MoveAlongPath(dt = 0)` to place it
+(`CBloonManager::vf2` 0x4013ac). Ported: BTD5-bot `btd5/sim/src/spawn.rs`.
