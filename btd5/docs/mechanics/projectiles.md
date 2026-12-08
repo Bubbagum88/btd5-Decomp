@@ -86,7 +86,9 @@ Skip the bloon unless **all** hold:
   (`CBloon::IsHidden` 0x4496e8, e.g. underground)
 - bloon not camo (status `0x400`) **or** projectile can see camo (`CProjectile::CanSeeCamo` 0x5869c8)
 - projectile not "collides only with target", or this bloon is its target (ID match)
-- `projectile.excludedStatusMask (+0x230) & bloon.statusFlags (+0x27C) == 0`
+- `projectile.IgnoreStatusEffect (+0x230) & bloon.statusFlags (+0x27C) == 0`. The mask is the JSON
+  `IgnoreStatusEffect` list (task factory 0x3f390c, bloon status table category 1). Glue Gunner,
+  Glue On Track and the temple glue set `["Glue"]`, so glue flies through glued bloons. Ported.
 
 Geometry: **circle–circle overlap** (`0x70c380`: projectile pos + radius vs bloon pos +
 `CBloon::GetRadius` 0x448c4c) **or swept test** (`0x70c3b4`: the segment the projectile moved
