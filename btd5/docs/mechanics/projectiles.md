@@ -109,6 +109,51 @@ JSON mapping: `NumPersists` = pierce, `CollisionType` = Once/Continual/None,
 - Inline key strings in this function can be listed by rebuilding `mov/movk` immediates
   (Type, Name, Range, Amount, Duration, NumLoops, FireMode, NumJumps, SpinRate, Radius, Movement, …).
 
+## Collision task list — `CProjectile::FireAt` (0x5796c8)
+At fire time the projectile builds its collision list (+0x290), the tasks `OnHitBloon` runs:
+```
+if TasksToProcessOnCollision (+0x1e0) is empty:
+    list = GetSubtasks(weaponFactory, projectile)          // 0x3eebdc: every enabled child
+else:
+    list = 0x579aa4(projectile, +0x1e0)                     // the listed child indices
+```
+**Most weapons have no `TasksToProcessOnCollision`** (191 of 209 shipped files), so every child
+task of their projectile runs on each hit: Damage, AreaOfEffect, MultiFire (bomb frags), Effect…
+`GetSubtasks` gathers children through a `CEnabledSubtaskFilter` built from the task's
+`DisabledTasks` (child indices) and the tower modifier stack's `EnabledSubtasks` (0x3ee370), so
+disabled children are left out (Mortar/Ice AoE child 4, Glue child 2, Dart children 1–2).
+0x579aa4 builds the same filter; that it is applied to the indexed list is assumed (loop not traced).
+
+`TasksToProcessOnTerminate` (+0x1f8) runs in `Destroy` (vf 0x1a8, 0x57a5a8) unless already dead,
+when `OnlyFireTerminateTasksOnZeroPersists` (+0x238) is false or pierce is 0. `OnCutoff`
+(vf 0x1b0, 0x57a49c) fires every enabled child when bit 2 of +0x22c is set, then sets +0x28b.
+
+In `OnHitBloon` each collision task is cloned and fired at the hit bloon from the projectile's
+position (task vf 0x198). Only `Damage` tasks (type 2) feed the lead/frozen "blocked" test.
+
+## AreaOfEffect — `CAreaOfEffectTask` (ctor 0x5650d0, factory case 0x3efb58, `Fire` 0x565110)
+| JSON | field | reader | default |
+|---|---|---|---|
+| `Range` | +0x19c | float, scale 0.625 | 0 |
+| `MaxTargets` | +0x1a8 | int | not set by the ctor (every shipped task has it) |
+| `UseRangeModifier` | +0x1ac | bool | false |
+| `CanHitLead` | +0x1ad | bool | true |
+
++0x1a0 and the lifetime +0x1a4 start at 1.5 (vf3 0x565448 counts +0x1a4 down, then destroys).
+```
+Fire(at, ..., task):
+    filter = copy of the weapon filter
+    if !CProjectile::CanSeeCamo(task) (+0x198): exclude status 0x400 (camo)
+    if !CanHitLead: exclude bloon type 0x100 (Lead) and 0x1000 (Golden)
+    range = UseRangeModifier ? task.modifiers.TargetRange(Range) (stack +0x28) : Range
+    found = CBloonManager::FindAllInRange(at, range)          // 0x400bf4, built once
+    for sub in GetSubtasks(task):                            // enabled children, in order
+        if found is empty or MaxTargets == 0: delete sub; continue
+        for i in 0..: fire sub clone at found[i] (vf 0x198)
+                      stop after min(len(found), MaxTargets) shots; negative MaxTargets = all
+```
+The direct-hit bloon is in `found` when in range, so a bomb damages it through its AoE.
+
 ## Not yet decompiled
 Other movement types (GoToTarget, Target, ReturnToSender, MotionCurve, RotateAroundTower),
-targeting filters (First/Last/Strong/Close), weapon firing cadence, AreaOfEffect.
+targeting filters (First/Last/Strong/Close), weapon firing cadence.
