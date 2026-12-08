@@ -345,7 +345,7 @@ addr,name,level
 0x879e34,Math::DirFromDegrees,ported
 0x5760bc,CMultiFireTask::Update,documented
 0x5756e0,CMultiFireTask::CMultiFireTask,documented
-0x576188,CMultiFireTask::AcquireTarget,documented
+0x576188,CMultiFireTask::AcquireTarget,ported
 0x3eebdc,CWeaponFactory::GetSubtasks,named
 0x55493c,CWeaponStatusEffect::CWeaponStatusEffect,documented
 0x554a68,CWeaponStatusEffect::OnApply,documented

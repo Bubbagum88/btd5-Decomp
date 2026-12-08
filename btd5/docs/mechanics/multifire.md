@@ -81,6 +81,10 @@ getter +0x28, so × 0.625 and modified), and a temporary `CBloonTargetingFilter`
 the weapon's filter (`weapon+0x190 → +0x10`) and excludes every bloon already in the task's
 `acquired` set (`std::set<CBloon*>` at +0x200; filter entry type 0x10). The filter is installed as
 the bloon manager's current filter (+0x30) and put back afterwards.
+**No camo rule** is added (the code between 0x576188 and the `FindClose` call 0x5762b0 never
+calls `CanSeeCamo`), and the weapon filter copy has none either (`UpdateWeapon` only adds camo to
+its own copy). So `AcquireTarget` picks camo bloons even when the tower can't see camo; whether
+the projectiles then hit them is up to their own camo check.
 
 * No bloon found: `FireCount = 0`, and all remaining shots are cancelled.
 * Found: it is inserted into `acquired`. The running angle (+0x19c) is set to
