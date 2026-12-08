@@ -14,3 +14,5 @@ addr,name,level
 0x5ecdf0,TerrainGrid::IsFree,ported
 0x5ecc60,Rect::ContainsGrown,ported
 0x84d640,_ftol,named
+0x52bea0,TreasureManager::TreasureManager,ported
+0x5eb240,CTerrainGenStep_Treasure::vf2,ported
