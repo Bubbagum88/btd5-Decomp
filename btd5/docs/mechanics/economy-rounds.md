@@ -145,7 +145,7 @@ if rm+0x28 >= 0 and RoundManager::IsRoundFinished(rm) (0x4312b4) and rm+0x34
 * With `PauseBetweenRounds` = false, the round ends as soon as spawning has finished, even with bloons
   on screen, and the next round starts in the same tick.
 * **The ended event carries the same round number as the started event** (the round that just
-  finished, 1-based). So the end-of-round bonus after round 1 is $101 (§4).
+  finished, 1-based). So the end-of-round bonus after round 1 is $100 (99 + 1, step 8 below).
 
 `CGameScreen::OnRoundEnded` (vf28, 0x5ce354) handles the event. If `screen+0x7DE` (game over) is set
 it returns at once. Otherwise, in this order:
@@ -167,8 +167,11 @@ it returns at once. Otherwise, in this order:
    bonus = (rules.MoneyPerRound + (int)((float)round + 99.0f)) << doubleCash   // scvtf, fadd s, fcvtzs
    Economy::AddCash(game, (double)bonus)
    ```
-   `doubleCash` = owns `btd5_double_cash` or the `$btd5_double_cash…` SKU. `MoneyPerRound` is 0 in every
-   shipped mode, so the bonus is `100 + round` (×2 with double cash). No round modifier applies.
+   `doubleCash` = owns `btd5_double_cash` or the `$btd5_double_cash…` SKU. The 99.0 constant is
+   `mov w8, #0x42c60000` at 0x5cea88, added to the event's round (`ldr s8, [x26, #8]`, 0x5cea08).
+   So the bonus is **`99 + round`: $100 after round 1** (×2 with double cash). No round modifier applies.
+   `MoneyPerRound` is 0 in the normal modes; four special missions set it: `mix_n_match` 75,
+   `the_crucible` 100, `short_lived` 200, `fast_upgrades` 700.
 9. Hint event for this round (when hints are on), Odyssey lives sync (`screen+0x548 == 4`).
 
 Ammo weapons have their own round handlers (`economy-and-ammo.md` §4).
