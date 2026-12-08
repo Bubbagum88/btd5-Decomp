@@ -29,7 +29,10 @@ if n != FireCount:
     FireCount = n
 movement fire (+0x168, vf 0x28) if any
 subtasks = GetSubtasks(info, task, +0x218)                  // 0x3eebdc
-if MarkIDForProjectiles: own ID = new ID (0x578b18); if the target is not MOAB-class, put it in its hit ring
+if MarkIDForProjectiles: own ID (+0x1b0) = new ID (0x578b18)
+    if target and GetTypeFlag(target) >> 13 == 0:              // not MOAB-class
+        target.hitRing[target.index(+0x268)] (+0x214) = own ID   // ring of 20
+        target.index = (index + 1) % 20; target.count(+0x264) = min(count + 1, 20)
 if target popped (+0x298): target = null
 shots(x, y, dx, dy, target, ShotDelay > 0 ? 1 : FireCount)  // 0x575c30
 ```
@@ -95,3 +98,12 @@ the projectiles then hit them is up to their own camo check.
 
 So with `AcquireTarget` (Rocket Storm rockets), a burst never hits the same bloon twice, and it
 stops early when it runs out of unhit bloons in range.
+
+## MultiFire fired on a hit (bomb frags)
+A `MultiFire` child of a projectile (Bomb Tower `FireCount` 0 until Frag Bombs sets 8, Cluster
+Bombs, MOAB Mauler, Monkey Sub, Whirlwind) runs from `CProjectile::OnHitBloon` (0x57a07c) like any
+collision task: clone, `parent.vf57(clone)` (0x586934: stack, camo, weapon, tower), add to the task
+manager, then `Fire` (vf51 0x575ab8) with the hit bloon as target, the parent's position and the
+parent's fire direction (+0x26c). With `MarkIDForProjectiles` the hit bloon (unless MOAB-class)
+gets the frag ID in its hit ring, so the frags pass through it and hit the bloons around it.
+Ported in BTD5-bot (`Sim::start_multi`).
