@@ -7,7 +7,7 @@ addr,name,level
 0x449408,CBloon::MoveAlongPath,ported
 0x449754,CBloon::TakeDamage,documented
 0x449b90,CBloon::HasReachedEnd,ported
-0x401858,CBloonManager::PopBloon,documented
+0x401858,CBloonManager::PopBloon,ported
 0x4b19cc,Game::RoundSpeedBonus,ported
 0x557860,CPath::GetTotalLength,documented
 0x557cb8,CPath::Advance,named
@@ -125,3 +125,14 @@ addr,name,level
 0x40154c,CBloonManager::SpawnReverse,named
 0x5d0cf0,CGameScreen::OnBloonEscaped,ported
 0x5b9634,CCoopManager::SendEscapedBloon,named
+0x4016f4,CBloonManager::PopDeadChildren,documented
+0x4b9f9c,CBloonFactory::CreateChildren,named
+0x449de0,CCompoundSprite::GetMinX,ported
+0x449e28,CCompoundSprite::GetMaxX,ported
+0x449ce0,CCompoundSprite::GetLocalMinX,ported
+0x763460,CCompoundSprite::RecalculateExtents,ported
+0x36cbec,CSprite::GetMinX,ported
+0x36cc7c,CSprite::GetMaxX,ported
+0x36cb4c,CSprite::SetSize,named
+0x82b8a0,CSprite::UpdateAlignmentOffset,documented
+0x762f10,CCompoundSprite::Load,documented
