@@ -69,6 +69,26 @@ The circle test also consults dynamic mask modifiers (`CCircleMapMaskModifier`, 
   `round % len`; within a round, successive bloons rotate through that entry's nodes
   (`CPatternedPathModifier`, 0x55c20c). `random` (1 map) picks at random.
 
+### Route layout and sampling
+
+* **Load** (`CSparseGraphHelper::Load` 0x589be8): node points are read as doubles, converted to
+  float and multiplied by a load scale (`[x0+0x2c]`, 1 for gameplay paths).
+  `AddNode` (0x587824) stores each point's cumulative length; `AddLink` (0x587a90) stores the gap from
+  the start node's last point to the end node's first point. Both use `sqrtf(dx·dx + dy·dy)`, compiled
+  as `fmadd(dx, dx, dy·dy)` (0x5879e4, 0x587b94).
+* **Route** (`CPathManager` 0x5598a0 → `CDepthFirstPathFinder::vf2` 0x58a950): depth-first from the
+  spawn node to an exit; every entrance in the shipped maps has exactly one route. Paths are cached per
+  spawn node.
+* **Layout** (`CPath` build, 0x5583c4): `dist[k][i] = offset + node_k.cum[i]`; after each node
+  `offset += node_k.total`, then `+= link.length`, or `+= -0.0` for a jump link (flag 4).
+* **Sampling** (`CPath::SampleAtDistance` 0x5578e0): the first point whose distance is ≥ d, and the
+  point before it (the previous node's last point when it's a node's first point, so link gaps are
+  walked), interpolated `p0 + (p1 − p0)·t`, `t = (d − d0)/(d1 − d0)`; no fused multiply-add there.
+  Past `GetTotalLength` (last distance) the bloon has leaked.
+* **No Escape** has no exit: its second node links to itself, so the route has to loop. Not decoded yet.
+
+Port: `engine/src/path.rs` in the bot repo; it reproduces every route length above.
+
 ### Units check
 
 A red bloon (BaseSpeed 70 × 9/14 = 45 units/s, see towers-and-timing §0) needs 3,484.6 / 45 = 77.4 s

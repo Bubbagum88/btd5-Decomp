@@ -105,3 +105,8 @@ addr,name,level
 0x4b4a48,CAircraft::CollectNetSync,documented
 0x448e6c,CBloon::RemoveStatus,documented
 0x58a01c,CPathNode::LoadFromJSON,documented
+0x587824,CSparseGraph::AddNode,ported
+0x5583c4,CPath::Build,ported
+0x5598a0,CPathManager::GetPath,ported
+0x557328,CPath::ClosestPoint,named
+0x5575e0,CPath::ClosestPointFacing,named
