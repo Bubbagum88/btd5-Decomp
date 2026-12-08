@@ -10,7 +10,10 @@ at the end.
 stack (first field: `float dt` from `CGameScreen+0x7D0`, = 1/60, see `bloons.md`) and calls, in order:
 
 1. `CGameSystemPointers::Update(systems, &time)` (0x39fc80), `systems = CGameScreen+0x158`
-2. 0x4574c4 (`CGameScreen+0x818`), 0x465be8 (game data, `CGameScreen+0x830`), `(CGameScreen+0x888)->vf3`
+2. `CMap::Update` (0x4574c4, `CGameScreen+0x818`; forwards to `[map+0x38]` 0x55efe4),
+   `GameData::AdvanceClock` (0x465be8, `CGameScreen+0x830`: if byte `+0x20` is set,
+   `double +0x18 += (double)dt`; this is the clock the tower manager's delayed list compares with),
+   `(CGameScreen+0x888)->vf3`
 3. then round-end / game-over checks (not covered here).
 
 Every `Update` below gets the same `&time` pointer; "dt" means its first field.

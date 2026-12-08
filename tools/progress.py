@@ -1,7 +1,8 @@
 """Render decomp progress: badges + a squarified treemap (SVG), like decomp.dev.
 
 Reads symbols/<build>/functions.csv (+ optional symbols/<build>/manual.csv with
-columns addr,name,level where level is 'named' or 'decompiled').
+columns addr,name,level where level is 'named', 'documented', 'ported' or 'decompiled';
+'ported' counts as documented).
 Writes <game>/docs/progress/{progress.svg,badge-*.svg,progress.json}.
 
 Levels, per function, weighted by code size:
@@ -81,7 +82,9 @@ def load(build_dir):
         lvl = {'pretty_function': 'named', 'ctor_dtor': 'named', 'observer': 'named', 'vtable': 'located'}.get(src, 'unknown')
         if a in manual:
             name, src = manual[a]['name'], 'manual'
-            lvl = manual[a].get('level') if manual[a].get('level') in ('decompiled', 'documented') else 'named'
+            lvl = manual[a].get('level')
+            lvl = 'documented' if lvl == 'ported' else lvl  # ported = documented and reimplemented in the sim
+            lvl = lvl if lvl in ('decompiled', 'documented') else 'named'
         funcs.append(dict(addr=a, size=size, name=name, src=src, level=lvl,
                           cls=class_of(name, 'pretty_function' if src == 'pretty_function' else 'plain')))
     funcs.sort(key=lambda f: f['addr'])
