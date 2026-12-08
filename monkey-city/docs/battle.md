@@ -108,7 +108,17 @@ if type ≥ 0x1000 and bloon[+0x2a8] == 0:
 `HealthMultiplier`: for `type ≥ 0x1000` and `round > 85`, `0.02 · (round − 85) + 1.5` up to round 115,
 then `0.05 · (round − 115) + 1.5 + 0.59999996`; then × the type's entry in the +0xd0 map. BTD5's
 function (0x4b1894) is the same with its own MOAB threshold (0x2000), which is the same set of bloons.
-What +0x2a8 means is not traced, so the MOAB-health step is not ported.
+Checked in the disassembly (0x6c1cc8..0x6c1d24): `f·h` then `h − f·h` (plain `fmul`, `fsub`); then
+`m = rules[+0x58] · rules[+0x5c]` (`ldp s0, s1, [rules, #0x58]; fmul s8, s0, s1`), `health = health · m`,
+and each key of the type's damage-state map (`SBloonInfo` +0x70) becomes `(int)(m · (float)key)`.
+The test is unsigned (`b.lo` 0x1000), so DDT (0x8000) is included.
+
+**Bloon +0x2a8 is the boss flag.** `CBloonFactory::vf5` (0x6c0704) sets it for type flags 0x10000,
+0x20000, 0x40000, 0x80000 (Bloonarius, Blastapopoulos, Vortex, Dreadbloon; 0x6c0c6c..0x6c0c9c) and the
+spawn copy carries it over (0x6c1b28). For a boss the spawn copy sets health from the profile instead:
+the float at profile +0xbd8 (0x69db80) if non-zero, else 0x70f23c(level from profile +0xbe8, type); not
+ported. So bosses skip the MOAB step. Ported: BTD5-bot `monkey-city/sim/src/battle/bloon.rs`
+(`spawn_health`, `moab_scale`, `scale_threshold`, `is_boss`).
 
 ### Spawning extras (`CBloonWave` spawn, 0x8e65a4)
 
@@ -144,5 +154,5 @@ terrain generator), in 0x84b2f8, which GenerateRounds calls. Seed and algorithm:
 ## Assumed or open
 
 * +0xd0 map = `BloonInitialHealthModifier`: from the key order only.
-* Writers of rules +0x5c and +0x60; meaning of bloon +0x2a8.
+* Writers of rules +0x5c and +0x60 (being traced with Bloon Research).
 * `ProcessGame` (0xadd3bc) tick order compared with BTD5's (0x5c54cc): see [tick-order.md](tick-order.md). Same order; no `ClearDeadTargets`; ability list at +0x218; towers have an extra bloon-proximity removal check.

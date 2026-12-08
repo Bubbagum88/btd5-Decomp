@@ -82,3 +82,5 @@ addr,name,level
 0x779c6c,CBloon::GetRBE,documented
 0x779c60,CBloon::GetTypeFlag,named
 0xae19f4,EffectLayer::SpawnTowerBreakEffect,named
+0x6c0704,CBloonFactory::Instantiate,documented
+0x6c1a48,CBloonFactory::SpawnCopy,ported
