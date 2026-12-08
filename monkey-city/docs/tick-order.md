@@ -73,9 +73,30 @@ for each tower in list +0x28: if +0x1B8: ApplyTowerBuffs
 if changed or byte +0x71: SortTowers (0x770c04)
 ```
 
-The `+0x1C8` block is new in Monkey City: a tower that a chosen bloon reaches is removed and the
-battle can be lost. Which towers set `+0x1C8` and which bloon 0x707df0 returns (it scans the bloon
-grid for a bloon with `+0xEC` ≥ 0x100 and low byte 0) were not traced.
+The `+0x1C8` block is new in Monkey City. It is the **Monkey Engineer cage**:
+`MonkeyEngineerCage.tower` is the only tower with `KillOnBloonContact: true` and
+`BloonKillRadius: 30.0`. The tower parser reads them into the template at +0x1C8 (bool reader
+0x66f7bc, at 0x6e515c) and +0x1CC (float reader 0x66e8bc, at 0x6e51ac); `CTowerFactory::vf6` copies
+both to each new tower (0x6e7fa8..0x6e7fb4). Each tick, after the cage's own update:
+
+* `b = CBloonManager::FindFirstOnScreen` (0x707df0, below). Only this one bloon is tested.
+* Contact: `(bx − tx)·(bx − tx) + (by − ty)·(by − ty) < r·r` with separate `fmul`/`fadd`
+  (0x76ec14..0x76ec4c), x/y from vf34/vf35.
+* On contact: cage +0x16B = 1 (removed; `CTowerRemovedEvent` and erase follow in the same loop
+  iteration), a break effect (0xae19f4 on `systems+0x1D0`, sprites only), and
+  `CBloon::TakeDamage(b, 25.0, 0, 0)` (0x77a6d0, `fmov s8, #25.0` at 0x76eb8c).
+* If no other tower in the list has +0x1C8 set and the vector `[systems+0x1B0]+0x180..+0x188` is
+  empty: `CLostGameEvent` (words 6, 4, 3, 3, 1). What that vector holds was not traced.
+
+**`CBloonManager::FindFirstOnScreen` (0x707df0)**, checked in the disassembly: grid A cells
+(`manager+0x70`, cell `col·0x100 + row·0x10`, 24 columns × 16 rows, column-major), then the off-grid
+list (`+0x3070`). With no best yet, take the first eligible bloon of a list; with a best, take the
+first bloon that is better and eligible, then leave that list. Better: distance (+0x310) greater, or
+equal distance and RBE (`SBloonInfo+0x3C`, 0x779c6c) greater unsigned. This is BTD5 `FindFirst`
+(0x3ff9fc) without the range test. Eligible: not popped (+0x298), bloon +0x294 == 0 (set to 1 by
+`CTrapBloonTask` and `CReturnToSenderMovement`), +0x295 != 0 (1 from the constructor; what clears it
+was not traced), and `CTargetingFilter::Matches(manager+0x30, bloon)` (0x76cc48; the filter's rules
+were not traced). Read as one `ldrh [bloon+0x294]`: `>= 0x100` and low byte 0.
 
 Offset map (BTD5 → MC): removed flag `+0x184` → `+0x16B`; buffs dirty `+0x1C8` → `+0x1B8`; stat
 modifier `+0x1A0` → `+0x198`; refcount `+0xFC` → `+0xEC`; type flag `+0x108` → `+0xF8`; children
@@ -99,4 +120,4 @@ The four flags are PortableLake, PortableLakePro, Pontoon, PontoonPro (bits 44�
 [flag-tables.md](flag-tables.md)), the same towers as BTD5's bits 28–31. Besides the end of
 `Update`, `SortTowers` runs when `+0x71` is set.
 
-Ported: BTD5-bot `monkey-city/sim/src/battle/tick.rs`.
+Ported: BTD5-bot `monkey-city/sim/src/battle/tick.rs` (sort) and `battle/cage.rs` (cage check).
