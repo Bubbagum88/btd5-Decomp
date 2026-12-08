@@ -90,7 +90,7 @@ it only on non-MOAB-class bloons.
 | MoveToPath | only if `PercentageChance >= tower.NextRandom() / 2^31` (`× 4.656613e-10`; 0x4b98c4, tower RNG); `CMoveToPathStatusEffect(0.05, 0.7, 0x23)` |
 | Stun | `CStunStatusEffect(Duration)` 0x551968 |
 | CrippleMOAB | first `RemoveStatus(0x40)` (so it **refreshes**), then `CCrippleMOABEffect(Duration × (ZOMG ? 0.35 : 1))` |
-| ViralFrost | `CViralFrostStatusEffect(NumPersists?, weapon slot 4, …)` |
+| ViralFrost | `CViralFrostStatusEffect(Duration, weapon of tower slot 4, ViralDepth)` 0x553b20 (§8) |
 | IceShards 0x100 | `CWeaponStatusEffect` (weapon slot 3) |
 | MultiLayerDamage | base effect (arg 1000, `+0x28 = +0x2c = 1000`), `+0x34 = ShredsMultipleLayers?` (+0x1cc) |
 | Permafrost 0x1000 | `CModifySpeed(SpeedScale, duration −1 = forever)` |
@@ -149,7 +149,67 @@ in the task). `Update` (0x540e58): if `duration >= 0`: `remaining -= dt; if rema
 `ModifySpeed` (0x540e1c): 0 on a boss (`bloon+0x2ac`), else unchanged (the bloon is held by
 `stopsMovement`).
 
+## 8. Weapon-carrying effects and Viral Frost
+
+### `CWeaponStatusEffect` (ctor 0x55493c)
+`(this, flag, fireMode, weapon, persistsArg, applyDelay)`. It stores flag +0x34, weapon +0x38,
+fireMode +0x40, applyDelay +0x44 and a popped-at-apply byte +0x48. The constructor already points
+the weapon at the owner bloon (`weapon+0xc0` and the flag `+0xd4`). `Fire` (slot 10, 0x554c98)
+retargets the weapon at the owner bloon and calls the weapon's fire (vtable +0x68).
+`fireMode` bits:
+
+| bit | when it fires |
+|---|---|
+| 0x1 | on apply (0x554a68), if `applyDelay` is 0 and the bloon isn't popped (with a non-zero delay it only decrements `applyDelay`) |
+| 0x2 | on remove (0x554bf0), if the bloon popped after the apply |
+| 0x4 | on remove, always |
+| 0x8 | every `Update` (0x554bb0), after the weapon's own update (weapon vtable +0x50) |
+| 0x20 | on remove, if popped after the apply and (`+0x2c == 0`, or `+0x2c == -1` and the bloon type is 2) |
+| 0x40 | expire right after the apply when `+0x2c == 1` |
+
+GlueOnTrack (weapon slot 2) and IceShards (slot 3) are plain `CWeaponStatusEffect`s.
+
+### Viral Frost (0x80) — `CViralFrostStatusEffect`
+Constructor 0x553b20: `CWeaponStatusEffect(flag 0x80, fireMode 8, weapon = tower slot 4,
+persists −1, delay 0)`, then `duration = remaining = Duration`, `depth (+0x4c) = ViralDepth`.
+Clone 0x553ba0 copies the duration, depth and source tower.
+
+`Update` (0x553c28):
+```
+remaining -= dt                       // nothing ever tests this for expiry
+if depth == 0: expired = 1; return
+if !expired: CWeaponStatusEffect::Update  →  weapon.Update(); Spread()   // fireMode 8
+```
+`Spread` (slot 10, 0x553c5c):
+```
+list = FindAllInRange(owner.pos, 10.0, bloonManager)   // 0x400bf4; + HitAddon, manager filter +0x30
+for b in list while depth != 0:
+    imm = b.statusImmunity (+0x280) & 0x81             // Ice | ViralFrost
+    behind = b.distance (+0x320) < owner.distance
+    if imm == 0x81 and behind:  depth = 0              // a fully immune bloon behind stops the chain
+    elif imm == 0 and behind:
+        for each StatusEffect task (type 3) of the slot-4 weapon:
+            Status 1 (Ice):        task.Duration = remaining
+            Status 0x80 (Viral):   task.Duration = remaining; task.ViralDepth = depth − 1
+        weapon.target = b; weapon.Fire()               // applies Ice + ViralFrost to b
+        then on b's new effects: Ice.remaining = remaining;
+                                 Viral.remaining = remaining; Viral.depth = depth − 1
+        depth = 0                                      // each carrier spreads at most once
+    // a bloon immune to only one of the two is skipped
+```
+Consequences:
+
+* Only bloons **behind** the carrier (less far along the path) within 10 units catch it.
+* The new freeze inherits the carrier's **remaining** time, not a fresh Duration. The longer a
+  carrier waits before it finds a target, the shorter the frost it passes on. A carrier that waited
+  past its own remaining time passes on a remaining ≤ 0, and that ice expires on its first update.
+* The effect does not end with time. It stays on the bloon and tries to spread every tick until it
+  spreads once (`depth = 0` → expired on the next update), until a fully immune bloon is found
+  behind it, or until the Ice ends (Ice `OnRemove` expires it, §5).
+* The chain length is `ViralDepth`: each hop passes `depth − 1`, and a depth-0 effect expires at
+  once.
+
 ## Not traced yet
 
-ViralFrost spreading, MoveToPath / MoveOnCurve / Vac / BloonChipperSuck movement, Foam, DamageMultiplier,
-ShredBloon, BeeSting, what `NumPersists` (+0x28/+0x2c) does, `FireMode` / `ApplyDelay` / `Amount` use.
+MoveToPath / MoveOnCurve / Vac / BloonChipperSuck movement, Foam, DamageMultiplier,
+ShredBloon, BeeSting, what `NumPersists` (+0x28/+0x2c) does in general, `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).

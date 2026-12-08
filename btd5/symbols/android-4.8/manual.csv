@@ -305,3 +305,12 @@ addr,name,level
 0x5756e0,CMultiFireTask::CMultiFireTask,documented
 0x576188,CMultiFireTask::AcquireTarget,named
 0x3eebdc,CWeaponFactory::GetSubtasks,named
+0x55493c,CWeaponStatusEffect::CWeaponStatusEffect,documented
+0x554a68,CWeaponStatusEffect::OnApply,documented
+0x554bf0,CWeaponStatusEffect::OnRemove,documented
+0x554bb0,CWeaponStatusEffect::Update,documented
+0x554c98,CWeaponStatusEffect::Fire,documented
+0x553b20,CViralFrostStatusEffect::CViralFrostStatusEffect,documented
+0x553ba0,CViralFrostStatusEffect::Clone,documented
+0x553c28,CViralFrostStatusEffect::Update,documented
+0x553c5c,CViralFrostStatusEffect::Spread,documented

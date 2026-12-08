@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.41% total, 19.57% named code, 255 functions documented, 2249/18712 named</text>
-<rect x="0" y="30" width="164.1" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.43% total, 19.59% named code, 264 functions documented, 2256/18712 named</text>
+<rect x="0" y="30" width="164.3" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="353.4" height="323.1" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
 <rect x="2.0" y="48.0" width="349.4" height="307.1" fill="#8b2b2b" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 1341532 bytes, 5723 functions, 0 named, score 0.0%</title></rect>
@@ -167,7 +167,7 @@
 <rect x="606.5" y="664.3" width="13.9" height="7.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlNode: 1360 bytes, 26 functions, 5 named, score 22.1%</title></rect>
 <rect x="620.4" y="656.3" width="5.4" height="15.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlUnknown: 1084 bytes, 8 functions, 0 named, score 23.0%</title></rect>
 <rect x="627.8" y="34.0" width="372.2" height="190.7" fill="#11151a" stroke="#1b1f24"/>
-<text x="631.8" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 27.2%</text>
+<text x="631.8" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 27.3%</text>
 <rect x="629.8" y="48.0" width="61.2" height="98.0" fill="#8a9c2a" stroke="#1b1f24" stroke-width="1"><title>CWeaponFactory: 77752 bytes, 43 functions, 14 named, score 66.4%</title></rect>
 <text x="632.8" y="59.0" fill="#f0f6fc" font-size="9">CWeaponF…</text>
 <rect x="629.8" y="146.0" width="61.2" height="76.8" fill="#b6911e" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 60932 bytes, 59 functions, 12 named, score 44.9%</title></rect>
@@ -233,7 +233,7 @@
 <rect x="897.9" y="113.9" width="34.0" height="10.5" fill="#ad651d" stroke="#1b1f24" stroke-width="1"><title>CCollectableTask: 4632 bytes, 16 functions, 6 named, score 23.3%</title></rect>
 <rect x="931.9" y="113.9" width="33.8" height="10.5" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CRBELimitedProjectile: 4596 bytes, 16 functions, 3 named, score 18.1%</title></rect>
 <rect x="965.7" y="113.9" width="32.3" height="10.5" fill="#943b26" stroke="#1b1f24" stroke-width="1"><title>CCollectCollectableTask: 4400 bytes, 13 functions, 3 named, score 6.7%</title></rect>
-<rect x="897.9" y="124.4" width="100.1" height="98.3" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>72 more classes: 127616 bytes, 478 functions, 99 named, score 13.7%</title></rect>
+<rect x="897.9" y="124.4" width="100.1" height="98.3" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>72 more classes: 127616 bytes, 478 functions, 103 named, score 13.9%</title></rect>
 <text x="900.9" y="135.4" fill="#f0f6fc" font-size="9">72 more classes</text>
 <rect x="627.8" y="224.7" width="217.8" height="311.2" fill="#11151a" stroke="#1b1f24"/>
 <text x="631.8" y="235.7" fill="#e6edf3" font-size="10" font-weight="bold">UI &amp; screens 19.4%</text>
@@ -373,7 +373,7 @@
 <rect x="997.5" y="532.3" width="0.5" height="0.7" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CEvent_ReachabilityChanged_iOSOnly: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
 <rect x="996.6" y="533.0" width="1.4" height="0.9" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>4 more classes: 16 bytes, 4 functions, 0 named, score 25.0%</title></rect>
 <rect x="627.8" y="535.9" width="221.7" height="138.1" fill="#11151a" stroke="#1b1f24"/>
-<text x="631.8" y="546.9" fill="#e6edf3" font-size="10" font-weight="bold">Bloons &amp; rounds 22.8%</text>
+<text x="631.8" y="546.9" fill="#e6edf3" font-size="10" font-weight="bold">Bloons &amp; rounds 22.9%</text>
 <rect x="629.8" y="549.9" width="39.4" height="31.3" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CBossFightPopUp: 16712 bytes, 21 functions, 8 named, score 46.9%</title></rect>
 <rect x="629.8" y="581.2" width="39.4" height="31.3" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CBossAbilitiesContainer: 16704 bytes, 24 functions, 2 named, score 23.6%</title></rect>
 <rect x="629.8" y="612.5" width="39.4" height="29.9" fill="#a6591f" stroke="#1b1f24" stroke-width="1"><title>CBloonvasionScreen: 15968 bytes, 30 functions, 5 named, score 18.4%</title></rect>
@@ -417,7 +417,7 @@
 <rect x="768.0" y="624.4" width="17.0" height="16.0" fill="#9e9b25" stroke="#1b1f24" stroke-width="1"><title>*CRoundFactory: 3664 bytes, 2 functions, 1 named, score 59.1%</title></rect>
 <rect x="768.0" y="640.4" width="17.0" height="15.8" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CBloonWave: 3636 bytes, 8 functions, 3 named, score 18.2%</title></rect>
 <rect x="768.0" y="656.2" width="17.0" height="15.8" fill="#933927" stroke="#1b1f24" stroke-width="1"><title>CRound: 3632 bytes, 11 functions, 4 named, score 5.7%</title></rect>
-<rect x="785.0" y="608.2" width="16.6" height="16.0" fill="#963f26" stroke="#1b1f24" stroke-width="1"><title>CViralFrostStatusEffect: 3612 bytes, 10 functions, 1 named, score 8.1%</title></rect>
+<rect x="785.0" y="608.2" width="16.6" height="16.0" fill="#ac631d" stroke="#1b1f24" stroke-width="1"><title>CViralFrostStatusEffect: 3612 bytes, 10 functions, 4 named, score 22.3%</title></rect>
 <rect x="801.6" y="608.2" width="15.6" height="16.0" fill="#933827" stroke="#1b1f24" stroke-width="1"><title>CMoveToPathStatusEffect: 3392 bytes, 14 functions, 1 named, score 5.5%</title></rect>
 <rect x="817.3" y="608.2" width="15.4" height="16.0" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>RoundManager: 3352 bytes, 8 functions, 2 named, score 13.7%</title></rect>
 <rect x="832.7" y="608.2" width="14.9" height="16.0" fill="#913628" stroke="#1b1f24" stroke-width="1"><title>CAbsoluteZeroStatusEffect: 3228 bytes, 11 functions, 1 named, score 4.4%</title></rect>
