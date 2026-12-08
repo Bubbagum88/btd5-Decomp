@@ -72,9 +72,13 @@ if OnlyTargetPathLocations:
     else: keep the last off
 elif OnlyTargetPlacementLocations:
     make a temporary tower of PlacementTowerType's first set bit (".tower", 0x3e2730)
-    clamp pos + off to the screen bounds; place the temp tower there
-    if !CMap::CanPlace (0x4563b4): up to 30 retries with a new RandomOffset
-    destroy the temp tower (CanPlace failing on all 31 still fires at the last point)
+    area = 0x5c4968(player): map +0x48 min x, +0x4c max x, +0x50 min y, +0x54 max y
+           (co-op +0x6e4: player 0 gets x in [min, mid], the other [mid, max], mid = (min+max)·0.5)
+    spot.x = (float)clamp((double)(off.x + pos.x), min x, max x)   // 0x821ea4: v<=lo→lo, then hi<=v→hi
+    spot.y = (float)clamp((double)(off.y + pos.y), min y, max y)
+    place the temp tower there (vf 0x58)
+    if !CMap::CanPlace (0x4563b4): up to 30 retries, each a new RandomOffset and a new clamp
+    off = spot − pos; destroy the temp tower (CanPlace failing on all 31 still fires at the last spot)
 for each subtask (CWeaponFactory::GetSubtasks 0x3eebdc):
     setup (task vf 0x1c8), add to the projectile manager
     if TargetIsWeaponTaskOrigin: projectile.Fire(pos + off, dir 0)
@@ -101,7 +105,7 @@ The Spike Factory's spikes (and similar) use three `Projectile` keys read by the
   tower RNG draw sets the sprite angle to `u · 2^-31 · 360`. This is a graphic, but the draw
   advances the tower RNG.
 
-Port: BTD5-bot `btd5/sim/src/random_fire.rs` (bot #62).
+Port: BTD5-bot `btd5/sim/src/random_fire.rs` (bot #62; placement spots bot #104).
 
 ## TimerFire (`CTimerFireTask`, ctor 0x583b54)
 
