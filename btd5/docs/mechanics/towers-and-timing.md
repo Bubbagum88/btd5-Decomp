@@ -190,6 +190,24 @@ its file, not the file name (see known bug #1).
 | TargetsIndependently | +0x118 b | CanFireWithNoTargetsAndRoundInProgress | +0x119 b |
 | StartsOnCooldown | +0x16c b | DisabledOnTargetModes | +0x180 mask |
 
+### Aim (+0xc8)
+
+The direction a non-`ForwardFiring` shot leaves in is the weapon's aim vector at +0xc8, not a fresh
+`target − tower`:
+
+* The ctor (`CWeapon::CWeapon` 0x530b38) sets it to `(0, −1)`; `Clone` (0x532b90) copies it.
+* `TryEngage` (0x5318fc), on the engage branch with a target (+0xc0): `aim = target.pos − tower.pos`
+  (two `fsub`s), then the RotatesToTarget turn.
+* Each wind-up tick of `CWeapon::Update` (state 0), **before** the fire-delay test: the same
+  assignment, only when +0xc0 is not null.
+* Nothing else writes it. With no target (the bloon popped or left range during the wind-up, so the
+  tower's search stored null in +0xc0) the shot fires along the **last** aim. `CWeapon::Fire`
+  passes the null target to the task's vf 0x198, which reads the aim from the weapon.
+
+So a weapon never fires a zero vector unless the target sat exactly on the tower. (BTD5-bot before
+this fix used `(0, 0)` for a lost target; those projectiles never moved, never reached their cutoff
+and stayed alive forever.)
+
 `CWeapon::Fire` increments a shot counter (+0x120) and decrements `RemainingAmmo` when it is above 0.
 `ApplyUpgrade` (0x3f8960) only rewrites `TotalAmmo`. It never touches `RemainingAmmo`
 (see the Banana Research Facility entry in [known-bugs.md](../known-bugs.md)).

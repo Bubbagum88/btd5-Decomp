@@ -595,3 +595,4 @@ addr,name,level
 0x5d06a4,CGameScreen::OnGiveLives,ported
 0x5d0744,CGameScreen::OnGiveMonkeyMoney,documented
 0x3ee370,CWeaponFactory::FoldTowerFilter,named
+0x530b38,CWeapon::CWeapon,documented
