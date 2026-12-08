@@ -121,7 +121,7 @@ addr,name,level
 0x55cbcc,CRandomisedPathModifier::OnBloonSpawn,ported
 0x55cad0,CRandomisedPathModifier::CRandomisedPathModifier,documented
 0x559b8c,CPathManager::OnBloonSpawn,documented
-0x559cf8,CPathManager::CollectSpawnNodes,named
+0x559cf8,CPathManager::CollectSpawnNodes,ported
 0x40154c,CBloonManager::SpawnReverse,named
 0x5d0cf0,CGameScreen::OnBloonEscaped,ported
 0x5b9634,CCoopManager::SendEscapedBloon,named
@@ -457,3 +457,7 @@ addr,name,level
 0x5f0d24,CWeapon::ActivateAbility,ported
 0x725c60,AbilityBar::TryActivate,documented
 0x4c93f8,AbilityBar::OnButtonPressed,documented
+0x58ac74,CDepthFirstPathFinder::Search,ported
+0x55a188,CPathManager::Load,documented
+0x5875ac,CSparseGraph::GetLink,named
+0x58a3b0,CSparseGraphHelper::JSONToLink,documented

@@ -76,9 +76,22 @@ The circle test also consults dynamic mask modifiers (`CCircleMapMaskModifier`, 
   `AddNode` (0x587824) stores each point's cumulative length; `AddLink` (0x587a90) stores the gap from
   the start node's last point to the end node's first point. Both use `sqrtf(dx·dx + dy·dy)`, compiled
   as `fmadd(dx, dx, dy·dy)` (0x5879e4, 0x587b94).
-* **Route** (`CPathManager` 0x5598a0 → `CDepthFirstPathFinder::vf2` 0x58a950): depth-first from the
-  spawn node to an exit; every entrance in the shipped maps has exactly one route. Paths are cached per
-  spawn node.
+* **Spawn nodes** (0x559cf8, from `CPathManager::Load` 0x55a188): every node with the entrance flag
+  (bit 1), in node order, goes into the list at `+0x98`. In reverse mode, the exit-flagged (bit 2) nodes
+  of a second graph that is loaded reversed (`+0x68`, list `+0xb0`) are used instead. A spawn index (map `Modifiers`, `SetSpawnNode`)
+  indexes this list. `SetSpawnNode` (0x55a72c) with an index `< 0` or `>= len` only logs
+  "Node index %d is not a registered spawn node" and keeps the current node. Six Feet's pattern
+  `[0, 1]` has one entrance, so the 1 is ignored and every bloon uses node 0.
+* **Route** (`CPathManager::GetPath` 0x5598a0, cached per spawn node in the `std::map` at +0xd0 →
+  `CDepthFirstPathFinder::FindRoute` 0x58a950 with target −1 → recursion 0x58ac74). The finder marks the node
+  visited; with target −1, a node **ends the route when it has no links, or when its first link
+  leads back to itself**. Node flags (exit) are never read. Otherwise the node's links are tried in
+  order; a link is followed only when its `Flags` bit 1 is set (`SGraphLink` = {Start, End, Flags,
+  -, DrawLayer}, `JSONToLink` 0x58a3b0; GetLink 0x5875ac returns it, +8 tested) and its end is not
+  visited; the first success records `next[node]`. The route is `start, next[start], …`. On
+  failure `GetPath` deletes the path and returns null. Every shipped link has bit 1 (flags 1 or 5),
+  no node branches, and exit nodes have no links, so this equals "follow the links to the exit"
+  except on No Escape.
 * **Layout** (`CPath` build, 0x5583c4): `dist[k][i] = offset + node_k.cum[i]`; after each node
   `offset += node_k.total`, then `+= link.length`, or `+= -0.0` for a jump link (flag 4).
 * **Sampling** (`CPath::SampleAtDistance` 0x5578e0): the first point whose distance is ≥ d, and the
@@ -97,7 +110,9 @@ The circle test also consults dynamic mask modifiers (`CCircleMapMaskModifier`, 
   path cache (`std::map` at +0xd0, keyed by spawn node, ascending), calls `ClosestPoint` with outputs
   preset to (1e8, 0), and keeps a path when its distance is strictly `< best` (best starts at r).
   Returns whether a path was found. `CRandomFireTask` calls it with r = 15, skip = true.
-* **No Escape** has no exit: its second node links to itself, so the route has to loop. Not decoded yet.
+* **No Escape** has no exit: its second node links to itself. The route finder stops there, so the
+  route is nodes [0, 1] (length 761.6). The bot sim treats the end of node 1 as a leak. Not traced: whether
+  `CPath::Advance` wraps bloons around with the 1→1 link at runtime.
 
 Port: `engine/src/path.rs` in the bot repo; it reproduces every route length above.
 
