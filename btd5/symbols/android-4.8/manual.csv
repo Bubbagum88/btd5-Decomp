@@ -544,3 +544,9 @@ addr,name,level
 0x4b77f8,CBaseTower::OnParentRemoved,ported
 0x4b718c,CBaseTower::AddPops,documented
 0x3e2730,CTowerFactory::CreateByName,documented
+0x56e358,CDamageSpreadTask::CDamageSpreadTask,documented
+0x56e390,CDamageSpreadTask::Clone,named
+0x56e3f8,CDamageSpreadTask::Fire,ported
+0x56e2ec,CDamageSpreadTask::CompareTargets,ported
+0x56e570,CDamageSpreadTask::Spread,ported
+0x56e83c,std::sort<CBloon*,DamageSpreadCompare>,documented
