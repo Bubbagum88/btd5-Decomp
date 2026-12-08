@@ -18,10 +18,13 @@ if rebound:                                         // off the play-area edges
     clamp pos to playArea inset by radius; negate the matching direction component
 travelled += |step|
 if cutoff > 0 and travelled >= cutoff: OnCutoff(); if terminateAtCutoff: destroy
-baseSpeed *= acceleration                           // PER UPDATE, not per second
+baseSpeed *= speedDecay                             // PER UPDATE, not per second
 ```
-Defaults: speed 0, acceleration 1.0, cutoff −1 (none), terminateAtCutoff true.
-JSON: `Movement { Type: "Forward", Speed, CutOffDistance }`. Both are stored × 0.625 (towers-and-timing §0).
+Defaults: speed 0, speedDecay 1.0, cutoff −1 (none), terminateAtCutoff true.
+JSON (`CreateMovement` 0x3f7328, `Forward` case 0x3f73e4): `Movement { Type: "Forward", Speed (+0x14),
+CutOffDistance (+0x1c), SpeedDecay (+0x18), KeepOnScreen, KeepOnScreenBuffer, TerminateOnCutOffEnd
+(+0x32), Direction }`. `Speed` and `CutOffDistance` are read at scale 0.625 (towers-and-timing §0).
+The field called acceleration above is `SpeedDecay`; no file uses an `Acceleration` key.
 **Sim note:** acceleration is frame-based, so the simulator must use the game's tick.
 
 ## Broad phase — `CBloonManager::CollideProjectile` (0x402fb0)
