@@ -401,7 +401,7 @@ addr,name,level
 0x57c544,CRandomFireTask::Fire,ported
 0x559758,CPathManager::FindNearestPathPoint,ported
 0x4b7c4c,CBaseTower::SetLastPathOffset,ported
-0x583f10,CTimerFireTask::Update,documented
+0x583f10,CTimerFireTask::Update,ported
 0x5840a0,CTimerFireTask::UpdateSprite,documented
 0x45faa0,Inventory::Add,ported
 0x471444,Inventory::Take,ported
@@ -453,3 +453,4 @@ addr,name,level
 0x54cbfc,CRegenStatusEffect::Update,ported
 0x54cce8,CRegenStatusEffect::OnRemove,documented
 0x3b9238,BloonFactory::ApplyStatusEffect,ported
+0x583b54,CTimerFireTask::CTimerFireTask,ported
