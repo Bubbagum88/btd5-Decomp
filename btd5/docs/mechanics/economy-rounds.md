@@ -170,7 +170,7 @@ if rm+0x28 >= 0 and RoundManager::IsRoundFinished(rm) (0x4312b4) and rm+0x34
 * With `PauseBetweenRounds` = false, the round ends as soon as spawning has finished, even with bloons
   on screen, and the next round starts in the same tick.
 * **The ended event carries the same round number as the started event** (the round that just
-  finished, 1-based). So the end-of-round bonus after round 1 is $101 (§4).
+  finished, 1-based). So the end-of-round bonus after round 1 is $100 (99 + 1, step 8 below).
 
 `CGameScreen::OnRoundEnded` (vf28, 0x5ce354) handles the event. If `screen+0x7DE` (game over) is set
 it returns at once. Otherwise, in this order:
