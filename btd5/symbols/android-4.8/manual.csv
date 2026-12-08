@@ -373,7 +373,7 @@ addr,name,level
 0x532194,CWeapon::GetLaunchPoint,documented
 0x4b8b58,CBaseTower::GetMaxWeaponRange,named
 0x4b9a34,CBaseTower::SortTowersByDistance,named
-0x4392f8,CTargetingFilter::RemoveRule,named
+0x4392f8,CTargetingFilter::RemoveRule,ported
 0x4bef08,CWeaponSlot::ClearWeapon,documented
 0x5444b0,CFoamStatusEffect::CFoamStatusEffect,ported
 0x5444f0,CFoamStatusEffect::OnApply,ported
@@ -587,3 +587,11 @@ addr,name,level
 0x53dc88,CBeeSting::CBeeSting,ported
 0x53dda8,CBeeSting::Clone,ported
 0x53de70,CBeeSting::Update,ported
+0x56bfc8,CCollectableTask::FireSubtasks,documented
+0x5683f4,CChangeSubtaskEnabledTask::Fire,ported
+0x568580,CChangeSubtaskEnabledTask::CChangeSubtaskEnabledTask,named
+0x532124,CWeapon::EnableSubtask,ported
+0x53215c,CWeapon::DisableSubtask,ported
+0x5d06a4,CGameScreen::OnGiveLives,ported
+0x5d0744,CGameScreen::OnGiveMonkeyMoney,documented
+0x3ee370,CWeaponFactory::FoldTowerFilter,named

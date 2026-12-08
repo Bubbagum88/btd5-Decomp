@@ -104,15 +104,47 @@ JSON keys: `MoneyRange`, `LivesRange`, `MonkeyMoneyRange` ([min,max]), `MoneyMul
 * **Update** (vf3, 0x56bd3c): advances the timer by dt. Once it passes `Duration` (when ≥ 0),
   `GivesCashWhenExpired` collects (no manual bonus, since the timer is past duration); otherwise
   the collectable just dies.
-* **Collect** (0x56bdfc): `mult = MoneyMultiplier`; if `BonusMultiplierForManualCollection > 0` and
-  `timer ≤ Duration`, `mult += bonus`. Cash = `(int)(mult · (float)(u32)money)`, sent as a
-  `CGiveMoneyEvent`.
+* **Collect** (0x56bdfc): `mult = MoneyMultiplier` (+0x1bc); if `BonusMultiplierForManualCollection > 0` and
+  `timer ≤ Duration`, `mult += bonus` (money only). In co-op, a collectable whose tower's player
+  (+0x2f4) is not the local player gives nothing and skips to step 3. Otherwise:
+  1. one event per non-zero amount, in order: `CGiveMoneyEvent` (`(int)(mult · (float)(u32)money)`),
+     `CGiveLivesEvent` (`(int)(LivesMultiplier · (float)(u32)lives)`, +0x1cc),
+     `CGiveMonkeyMoneyEvent` (`(int)(MonkeyMoneyMultiplier · (float)(u32)mm)`, +0x1dc);
+  2. with `AgentAward` (+0x1ee), a `CGiveAgentEvent` (Bloon Hunt);
+  3. 0x56bfc8 (`CCollectableTask::FireSubtasks`) fires the enabled subtasks (0x3eebdc) at the
+     collectable: a `TextEffect` gets the amount as its text (premium double-cash checks pick the
+     shown value); `ChangeSubtaskEnabled` runs; then the task is destroyed (vtable +0x1a8).
 * **GiveMoney handler** (`CGameScreen` vf29, 0x5d0494): only if the rules allow earning money;
   `(float)(u32)amount`, doubled under double cash, then `AddCash`. The round cash modifier is not
   applied here (section 1).
+* **GiveLives handler** (`CGameScreen::OnGiveLives`, 0x5d06a4, observer at screen +0x248):
+  unless game over (screen +0x7de) or screen +0x540/+0x544 == 3, `lives += n` (game data +0x90),
+  then the new total goes to the co-op partner (`SOpponentSyncRetrieved`, type 9).
+* **GiveMonkeyMoney handler** (`CGameScreen::OnGiveMonkeyMoney`, 0x5d0744, observer at +0x258):
+  same gates; `0x5a5898(screen+0x890, n, 1)` credits the profile. No battle state changes.
 
-Sim: BTD5-bot `btd5/sim/src/collectable.rs`, `weapon.rs` (refill/bank), `Sim::give_money`.
-Not ported yet: lives / Monkey Money / agent awards, collectable movement, magnet collection.
+### ChangeSubtaskEnabled (Vital Supplies)
+
+`CChangeSubtaskEnabledTask` (type 26; ctor 0x568580; factory case 0x3f0178 in `CreateTask`
+0x3ef814): `ToEnable` (uint array, +0x1a0) and `ToDisable` (+0x1b8).
+
+* A weapon's `CTargetingFilter` at +0x88 holds the disabled top-level tasks in its list 1
+  (+0x20/+0x28) as 24-byte rules `{depth 1, mask 1 << i, 1}`. `CWeaponFactory` vf5 (0x3ec284, at
+  0x3ed040) adds one per `DisabledTasks` index (0x53215c). `CWeaponFactory::GetWeaponTasks`
+  (0x3ee644) copies the filter, folds in the tower's modifier stack (0x3ee370 on tower +0x1a0)
+  and gathers the weapon's top-level tasks (+0xd8) through it.
+* **Fire** (vf51, 0x5683f4) on the task's weapon (+0xc8): for each `ToEnable` index,
+  `CWeapon::EnableSubtask` (0x532124) removes the first equal rule (`CTargetingFilter::RemoveRule`
+  0x4392f8); then for each `ToDisable` index, `CWeapon::DisableSubtask` (0x53215c) appends one
+  (`AddRule` 0x4393e8, duplicates allowed). Then the task is destroyed.
+* Vital Supplies (`DisabledTasks: [1]`): task 0 is a money box whose collection enables 1 and
+  disables 0; task 1 is a lives box that does the reverse. So drops alternate money, lives,
+  money, … and a box that expires uncollected changes nothing.
+
+Sim: BTD5-bot `btd5/sim/src/collectable.rs` (`Payout`, `SubtaskToggle`), `weapon.rs` (refill/bank,
+`Weapon.disabled`), `tower.rs` (`fire_tasks`), `Sim::{give_money, give_lives, monkey_money}`.
+Not ported yet: agent awards, collectable movement, magnet collection, the handlers' game-over and
+mode gates, the co-op gate.
 
 ## 5. Weapon tasks
 
