@@ -84,3 +84,10 @@ addr,name,level
 0xae19f4,EffectLayer::SpawnTowerBreakEffect,named
 0x6c0704,CBloonFactory::Instantiate,documented
 0x6c1a48,CBloonFactory::SpawnCopy,ported
+0x6d57b4,CMonkeyKnowledgeFactory::Load,ported
+0xad8f08,CGameScreen::SetupGameRules,documented
+0x859ba8,CGameRules::AddRoundEndCashBoost,ported
+0x859bb8,CGameRules::AddUpgradeCostModifier,ported
+0x859cdc,CGameRules::AddTowerCostModifier,ported
+0x87d350,UpgradeId,ported
+0x803d14,CCityProfile::GetKnowledgePoints,documented

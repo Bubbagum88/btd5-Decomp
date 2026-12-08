@@ -63,7 +63,7 @@ The rules object sits at `CGameSystemPointers` +0x1b8. Battle fields:
 | +0x14 | `SpeedModifier` | `RoundSpeedBonus` (0x859644) |
 | +0x18 | `SpeedMultiplier` | bloon speed (0x859680 returns it) |
 | +0x58 | `MOABHealthModifier` | bloon spawn (0x6c1a48), MOAB-class |
-| +0x5c, +0x60 | 1.0, 1.0 (constructor) | +0x5c: MOAB spawn health; +0x60: MOAB-class speed. **What changes them is not traced.** |
+| +0x5c, +0x60 | 1.0, 1.0 (constructor), minus Big Bloon Sabotage knowledge ([knowledge.md](knowledge.md)) | +0x5c: MOAB spawn health; +0x60: MOAB-class speed |
 | +0xd0 | a map from type flag to float | health multiplier (0x8594e8); assumed `BloonInitialHealthModifier` |
 
 ### Bloon speed (`CBloon::Update`, vtable slot 3, 0x77a148; same formula in 0x779c90)
@@ -148,11 +148,10 @@ terrain generator), in 0x84b2f8, which GenerateRounds calls. Seed and algorithm:
 
 * **Bloon research** (`City/BloonResearch.json`: FastBloons, ThermalBloons, HeavyBloonArmour,
   RubberRepair, CamoModTech, MultilayerTech …): unlocked by the player's MTL and buildings; how it modifies
-  battle bloons is not traced. Likely candidates for rules +0x5c/+0x60.
+  battle bloons is not traced. (Rules +0x5c/+0x60 are written by Monkey Knowledge, see knowledge.md.)
 * Terrain: `TerrainTowers.json` bans and favours towers per tile terrain (see city-generation.md).
 
 ## Assumed or open
 
 * +0xd0 map = `BloonInitialHealthModifier`: from the key order only.
-* Writers of rules +0x5c and +0x60 (being traced with Bloon Research).
 * `ProcessGame` (0xadd3bc) tick order compared with BTD5's (0x5c54cc): see [tick-order.md](tick-order.md). Same order; no `ClearDeadTargets`; ability list at +0x218; towers have an extra bloon-proximity removal check.
