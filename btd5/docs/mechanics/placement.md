@@ -52,7 +52,7 @@ that uses a HUD sprite's width and the mask offset.
 fx = x − mask.offX(+0x14); cx = (float)(int)fx; x0 = (int)(cx − r); if x0 < 0: return false
 fy = y − mask.offY(+0x18); cy = (float)(int)fy; y0 = (int)(cy − r); if y0 < 0: return false
 x1 = (int)(r + cx); y1 = (int)(r + cy); unless x1 < width && y1 < height: return false
-dynamic modifiers (+0x20 vector): may answer first (circle/area modifiers)
+dynamic modifiers (+0x20 vector) answer first: see terrain.md (Portable Lake, Pontoon)
 for y in y0..=y1: for x in x0..=x1:
     if fma(x − fx, x − fx, (y − fy)²) <= r² (fmadd 0x5558e4):
         any: cell(x, y) & bits → true          all: !(cell & bits) → false
@@ -104,7 +104,7 @@ x0 = (int)((float)(int)left  - offX(+0x14))     y0 = (int)((float)(int)top    - 
 x1 = (int)((float)(int)right - offX)            y1 = (int)((float)(int)bottom - offY)
 if x0 < 0 or y0 < 0: return false
 if !((uint)x1 < width(+0xc) and (uint)y1 < height(+0x10)): return false
-dynamic modifiers (+0x20 vector) may answer first
+dynamic modifiers (+0x20 vector) answer first: see terrain.md
 for y in y0..=y1: for x in x0..=x1:                       // inclusive, rows outer
     nibble = cell(x, y)                                   // 2 cells per byte, odd index = high nibble
     any: nibble & bits → true        all: !(nibble & bits) → false
