@@ -130,6 +130,27 @@ When a bloon pops, its statuses are cloned onto the children (`PopBloon`, see bl
   regrown bloon are fresh bloons at or below the cap, so they pay again. A regrow farm therefore still pays
   for the lower layers each cycle, never for the regrown ones.
 
+### Exact rules (simulator port)
+
+* Factory (`ApplyStatusEffect` 0x3b9238, used per set bit in bit order): Regen (0x200) before Camo
+  (0x400), force 0.
+* Constructor 0x54c960: cap (+0x68) = 0x8000, timer (+0x6c) = 0, interval (+0x70) = 3.0, base duration −1
+  (never expires on its own).
+* `OnApply` 0x54c9f8: `if cap < type: bloon+0x299 = 0 else cap = type`; then push the type unless the
+  history's last entry already equals it; render bit 2 on.
+* `Update` 0x54cbfc: `if !(status & 0x1600001): timer = dt + timer`; then
+  `if 0 <= interval && interval <= timer: timer -= interval; if len > 1: pop_back; bloon+0x278 = back`.
+  The pause test reads the live status bits, after any earlier effect (Ice) was removed this tick.
+* `Clone` 0x54caf4: history and cap copied, timer 0, interval 3.0. `PopBloon` gives the **first** child's
+  clone the parent's timer (`+0x6c`); the others start at 0.
+* `CBloonManager::Update` 0x402278: per bloon, after its `Update` and the popped check, `+0x278 != 0` →
+  `RegrowBloon` 0x402560: type name = `BloonType` enum entry `log2(flag)` + `.bloon`, `Instantiate` (full
+  health with the round multiplier, new ID), `CBloonUpgradedEvent`, distance (+0x320) and path (+0x318)
+  copied, position sampled, `MoveAlongPath(0)`, `+0x278 = 0`, path state +0x324..+0x35c and +0x310
+  copied, MOAB-class ancestor push, ancestor and hit rings copied, each effect `Clone`d and applied
+  (map order, force 0). The new bloon goes on the new-bloon list (appended after the walk) and the old
+  one is removed. Time alive (+0x2a8) and cash multiplier are not copied.
+
 ## For the simulator
 
 * Pop check per damage task: `if bloon.immunity & task.type: skip` (unless bypass).
