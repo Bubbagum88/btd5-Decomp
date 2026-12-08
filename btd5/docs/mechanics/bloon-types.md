@@ -95,7 +95,9 @@ When a bloon pops, its statuses are cloned onto the children (`PopBloon`, see bl
   (`CanTargetCamo` / `CanSelfTargetCamo`, `CProjectile::CanSeeCamo` 0x5869c8; see projectiles.md).
 * Children inherit camo (statuses are cloned on pop). MOAB-class bloons and bosses are immune to the `Camo`
   status, so camo MOABs cannot exist.
-* Camo only goes away through a `RemoveStatusEffect` task with `"Status": "Camo"`. In the data:
+* Camo only goes away through a `RemoveStatusEffect` task with `"Status": "Camo"` (`CRemoveStatusEffectTask`,
+  ctor 0x57ed6c; factory case 0x3f1634 reads `Status` with the enum reader 0x3ba95c, category 1, into +0x19c;
+  Fire vf51 0x57ed90 = `CBloon::RemoveStatus(bloon, mask)`). In the data:
   `MonkeySub/MonkeySubPulse.weapon` (the Submerge and Support pulse; it also removes `Regen`),
   `IceTower/ViralFrost.weapon`, and the base `IceTower.weapon`, where it is task 4 of the freeze AoE and
   listed in `DisabledTasks`. No Ice Tower upgrade enables it; the **Ice Fortress specialty building, tier IV**

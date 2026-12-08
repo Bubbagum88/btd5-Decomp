@@ -444,3 +444,6 @@ addr,name,level
 0x5a1738,CAircraftPathScreen::OnTap,documented
 0x4b2d4c,CAircraft::InitParts,named
 0x54aebc,CMultiLayerDamageEffect::OnApply,ported
+0x57ed6c,CRemoveStatusEffectTask::CRemoveStatusEffectTask,ported
+0x57ed90,CRemoveStatusEffectTask::Fire,ported
+0x57edd8,CRemoveStatusEffectTask::Clone,ported
