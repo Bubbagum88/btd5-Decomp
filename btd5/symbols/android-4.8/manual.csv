@@ -369,7 +369,7 @@ addr,name,level
 0x3c1de4,CGameSetupFactory::ApplyAdjustment,ported
 0x4b1894,CGameRules::GetBloonHealthMultiplier,ported
 0x4b1a58,CGameRules::IsLabAllowed,ported
-0x4bc7c4,CModifierStack::GetProjectileCutOff,documented
+0x4bc7c4,CModifierStack::GetProjectileCutOff,ported
 0x532194,CWeapon::GetLaunchPoint,documented
 0x4b8b58,CBaseTower::GetMaxWeaponRange,named
 0x4b9a34,CBaseTower::SortTowersByDistance,named

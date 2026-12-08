@@ -67,6 +67,11 @@ the only user of the `ProjectileCutOff` modifier).
 Update (0x58e768): `s = stack(speed)`; `sx = (s·dirx)·dt`, `sy = dt·(s·diry)`; `pos += (sx, sy)`;
 rebound (+0x31) clamps/negates; `travelled = sqrt(fma(sx,sx,sy²)) + travelled`; if `0 < cutoff <= travelled`:
 `OnCutoff` (vf 0x1b0) and, if terminate (+0x32), destroy (vf 0x1a8); `speed *= accel` (+0x18).
+The stored speed (+0x14) is never modified by the stack; `ProjectileSpeed` is applied to a copy each
+frame, so acceleration compounds on the JSON speed. Shipped sources of these three stack stats are all
+specialty buildings: Sub Construction Yard `ProjectileSpeed ×1.25`, Ninja Academy `ProjectileCutOff ×2`,
+Boomerang Dojo `MotionCurveLoops ×2` (boomerangs fly their curve twice). Pontoon Pro's area
+TowerModifier task also gives `ProjectileCutOff ×1.1`.
 
 ### Aim (`CWeapon::Fire` 0x53228c)
 Launch point = tower weapon origin (0x4b7cec: tower pos + tower offset (+0x290/+0x294) rotated by facing
