@@ -29,6 +29,20 @@ Ordinary bloons are measured to their centre. `TargetRange` itself is stored × 
 Searches scan the 24×16 collision grid cells covering `pos ± range` plus a one-cell margin
 (same grid as `docs/mechanics/projectiles.md`), then the off-grid list.
 
+### `FindFirst` exactly (0x3ff9fc)
+```
+c0 = clamp((float)(int)((x - r) / cellW) + -1.0, 0, 23)   // float add, clamp in double, then (int)
+c1 = clamp((float)(int)((x + r) / cellW) +  1.0, 0, 23)   // rows the same with y, cellH, 15
+best = none
+for col in c0..=c1: for row in r0..=r1: scan(gridA[col][row]); then scan(offGridA)
+scan(list): for b in list (sorted distance desc, RBE desc):
+    if best is none or b.distance > best.distance
+                    or (b.distance == best.distance and RBE(b) > RBE(best))   // unsigned
+        if eligible(b): best = b; break       // eligible: !popped, !paused, active, in range, filter
+in range: fma(dx, dx, dy*dy) <= (HitAddon + range)^2      // dx/dy = bloon - tower; fmadd at 0x3ffc34
+```
+Exact ties keep the first bloon found. Ported: BTD5-bot `btd5/sim/src/targeting.rs`.
+
 ### Rank
 `CBloon::GetRBE` (0x448c40) = `def+0x3C` (int, the bloon's RBE). Strong picks the highest; First/Last use it
 as the tie-break. Read by the `.bloon` parser under a short key; most likely `RBE`
