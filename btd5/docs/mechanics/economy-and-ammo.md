@@ -85,6 +85,14 @@ so traps keep full value after round 50. Capacity check: see known-bugs #10.
 * Banana drops are spread evenly over the round's spawn time. The JSON `CooldownTime` is overwritten.
 * `ApplyUpgrade` changes `TotalAmmo` but not `Remaining`, so an upgrade mid-round keeps the old
   count with the new drop type (Banana Republic → Research Facility: 13 crates).
+  Checked in 0x3f8960: the `TotalAmmo` read (string at 0x23fb98, int reader 0x376450) writes
+  only +0xf4; nothing in the function writes +0xf8 (`Remaining`) or +0x178 (the in-round
+  cooldown `OnRoundStarted` stored). This is the players' "farm glitch": a 3-2 farm upgraded to
+  4-2 right after a round starts drops 13 crates of 400 × 1.5 that round, the BRF's own count is
+  5. Upgraded between rounds, the refill uses 5. BTD5-bot reproduces it (test
+  `farm_upgraded_after_round_start_keeps_its_ammo`) and the build-order scripts use it.
+* Monkey Town (`CashPerPop` 1.5) does not raise banana or crate cash: neither collectable fire
+  (0x56bb44) nor collect (0x56bdfc) reads the tower stack's `CashPerPop` (vtable +0x78).
 
 * Round spawn length is `CRound::GetLength` (0x4ab30c): the max over waves of `start + duration`
   (`fcsel gt`, so ties keep the earlier value). Length 0 gives cooldown 0.

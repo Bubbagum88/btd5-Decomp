@@ -292,7 +292,7 @@ addr,name,level
 0x376298,JSON_PropertyReader::TryReadBool,ported
 0x376450,JSON_PropertyReader::TryReadInt,ported
 0x3dac44,CTowerFactory::CreateWeaponInSlot,named
-0x3ee644,CWeaponFactory::GetWeaponTasks,documented
+0x3ee644,CWeaponFactory::GetWeaponTasks,ported
 0x4b9190,CBaseTower::GetPlacementRect,ported
 0x4bda84,CModifierStack::GetPlacementRectDim,ported
 0x5554c4,CMapMask::AnyCellRect,ported
@@ -346,7 +346,7 @@ addr,name,level
 0x5760bc,CMultiFireTask::Update,documented
 0x5756e0,CMultiFireTask::CMultiFireTask,documented
 0x576188,CMultiFireTask::AcquireTarget,ported
-0x3eebdc,CWeaponFactory::GetSubtasks,named
+0x3eebdc,CWeaponFactory::GetSubtasks,ported
 0x55493c,CWeaponStatusEffect::CWeaponStatusEffect,documented
 0x554a68,CWeaponStatusEffect::OnApply,documented
 0x554bf0,CWeaponStatusEffect::OnRemove,documented
@@ -594,7 +594,7 @@ addr,name,level
 0x53215c,CWeapon::DisableSubtask,ported
 0x5d06a4,CGameScreen::OnGiveLives,ported
 0x5d0744,CGameScreen::OnGiveMonkeyMoney,documented
-0x3ee370,CWeaponFactory::FoldTowerFilter,named
+0x3ee370,CWeaponFactory::FoldTowerFilter,ported
 0x581488,CSacrificeTask::CSacrificeTask,documented
 0x5814b8,CSacrificeTask::~CSacrificeTask,named
 0x5814f0,CSacrificeTask::~CSacrificeTask_deleting,named

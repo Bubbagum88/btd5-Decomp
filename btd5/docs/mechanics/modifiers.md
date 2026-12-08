@@ -252,3 +252,29 @@ Spikes R Us III gives 1 Road Spikes every round.
 * The profile key names behind +0x2e8 / +0x268 / +0x2d0 / +0x300.
 * `TargetMode` in `FromJSON` is read with the flag table at factory +0x80, assumed to be the
   target-mode table.
+
+## EnabledSubtasks fold — `CWeaponFactory::FoldTowerFilter` (0x3ee370)
+
+`FoldTowerFilter(stack, filter, slot, path)` folds the tower stack's `EnabledSubtasks` into a copy
+of a weapon's or task's disabled-children filter. Callers: `GetWeaponTasks` (0x3ee644, the
+weapon's top-level tasks: stack = tower +0x1a0, slot from 0x5b7c58, empty path) and `GetSubtasks`
+(0x3eebdc, a task's children: the task's stack copy +0x170, slot +0x134, path +0x138/+0x140).
+Both copy the filter, fold, and gather, at every fire.
+
+```
+if stack.HasEnabledSubtasks() (vf31 0x4bdbe4) or stack.HasDisabledSubtasks() (vf32 0x4bdca8):
+    p = path + [0]
+    for i in 0..=19:
+        p.last = i
+        if IsSubtaskEnabled(false, slot, p):            # vf 0xe0, 0x4bd764
+            RemoveRule({depth 1, mask 1 << i, flag 1})  # 0x4392f8: re-enable child i
+        elif not IsSubtaskEnabled(true, slot, p):
+            RemoveRule({1, 1 << i, 0}); AddRule({1, 1 << i, 1})   # 0x4393e8: disable child i
+```
+
+`DisabledTasks` rules carry flag 1, so the flag-0 `RemoveRule` finds nothing in shipped data.
+Shipped users: Boomerang Dojo IV `[0, [1], true]` (the second boomerang that the weapon's
+`DisabledTasks: [1]` hides), Dart Training Facility IV `[0, [0, 1], true], [0, [0, 2], true]`,
+Ice Fortress, Engineer's Workshop, Mortar Emplacement and the other specialty tier IVs, and
+`EvilTemple.weapon`. Ported: BTD5-bot `ModifierStack::fold_disabled`, `Tower::fire_tasks`.
+Assumed: a child task's path (+0x140) is its parent's path plus its index.
