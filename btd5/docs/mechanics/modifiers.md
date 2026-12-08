@@ -19,7 +19,7 @@ which is `[0, 0]`. Everything else is 0 / false / empty.
 | +0x28 | `CashPerPop` | pair | +0x78 0x4bcbe4 |
 | +0x30 | `AbilityCooldown` | pair | +0x48 0x4bc664 |
 | +0x38 | `ProjectileLifetime` | pair | +0x40 0x4bc714 |
-| +0x40 | `ProjectileCutOff` | pair | none (no stack slot reads +0x40) |
+| +0x40 | `ProjectileCutOff` | pair | no vtable slot; non-virtual fold 0x4bc7c4 (`v = fmadd(v, mul, add)` per modifier), called only by `CForwardMovement` init 0x58e5e8 on `CutOffDistance` |
 | +0x48 | `StatusDuration` | pair | +0x50 0x4bc874 |
 | +0x50 | `StatusSpeedScale` | pair | +0x58 0x4bc924 |
 | +0x58 | `PoppingPower` | pair, uint | +0x80 0x4bcc94 |

@@ -345,7 +345,7 @@ addr,name,level
 0x879e34,Math::DirFromDegrees,ported
 0x5760bc,CMultiFireTask::Update,documented
 0x5756e0,CMultiFireTask::CMultiFireTask,documented
-0x576188,CMultiFireTask::AcquireTarget,named
+0x576188,CMultiFireTask::AcquireTarget,documented
 0x3eebdc,CWeaponFactory::GetSubtasks,named
 0x55493c,CWeaponStatusEffect::CWeaponStatusEffect,documented
 0x554a68,CWeaponStatusEffect::OnApply,documented
@@ -369,3 +369,17 @@ addr,name,level
 0x3c1de4,CGameSetupFactory::ApplyAdjustment,ported
 0x4b1894,CGameRules::GetBloonHealthMultiplier,ported
 0x4b1a58,CGameRules::IsLabAllowed,ported
+0x4bc7c4,CModifierStack::GetProjectileCutOff,documented
+0x532194,CWeapon::GetLaunchPoint,documented
+0x4b8b58,CBaseTower::GetMaxWeaponRange,named
+0x4b9a34,CBaseTower::SortTowersByDistance,named
+0x4392f8,CTargetingFilter::RemoveRule,named
+0x4bef08,CWeaponSlot::ClearWeapon,documented
+0x5444b0,CFoamStatusEffect::CFoamStatusEffect,documented
+0x5444f0,CFoamStatusEffect::OnApply,documented
+0x5503c0,CSignalFlareStatusEffect::CSignalFlareStatusEffect,documented
+0x550400,CSignalFlareStatusEffect::OnApply,documented
+0x5418c4,CDamageMultiplierStatusEffect::CDamageMultiplierStatusEffect,documented
+0x541a0c,CDamageMultiplierStatusEffect::OnApply,documented
+0x541b7c,CDamageMultiplierStatusEffect::Update,documented
+0x541ee0,CDamageMultiplierStatusEffect::OnRemove,documented
