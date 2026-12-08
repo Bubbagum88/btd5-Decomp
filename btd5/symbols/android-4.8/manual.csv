@@ -126,7 +126,6 @@ addr,name,level
 0x5d0cf0,CGameScreen::OnBloonEscaped,ported
 0x5b9634,CCoopManager::SendEscapedBloon,named
 0x4016f4,CBloonManager::PopDeadChildren,documented
-0x4b9f9c,CBloonFactory::CreateChildren,named
 0x449de0,CCompoundSprite::GetMinX,ported
 0x449e28,CCompoundSprite::GetMaxX,ported
 0x449ce0,CCompoundSprite::GetLocalMinX,ported
@@ -165,3 +164,5 @@ addr,name,level
 0x456e60,CMap::ComputePlayArea,documented
 0x456700,CMap::CanPlaceTowerRect,named
 0x3d4a9c,CTowerFactory::CreateFromJSON,documented
+0x5ce354,CGameScreen::OnRoundEnded,documented
+0x4b1174,CGameRules::CGameRules,named
