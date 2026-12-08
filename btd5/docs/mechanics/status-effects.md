@@ -218,7 +218,7 @@ Consequences:
 
 Used by the Ninja Monkey's Distraction upgrade, Whirlwind/Downdraft, Wizard Lord and Radderdactyl
 whirlwinds, Ninja Kiwi push-back, the banana-skin cannon and the temple winds. The task applies it only if
-`PercentageChance >= (float)tower.NextRandom() × 4.656613e-10` (§3). The constructor is
+`(float)(u32)tower.NextRandom() × 4.656613e-10 <= PercentageChance` (0x561610: `ucvtf`, `fmul` by 0x30000000, skipped on `b.hi`; the tower is the task's +0xd0) (§3). The constructor is
 0x54a174 `(minScale 0.05 → +0x58, maxScale 0.7 → +0x5c, removeMask 0x23 → +0x54)`, with
 `stopsMovement = 1`. Path movement stops while the effect lasts.
 
@@ -229,7 +229,7 @@ t     = (float)(u32)tower.NextRandom() * 4.656613e-10          // second draw fr
 scale = fmadd(maxScale − minScale, t, minScale)                // Lerp 0x821f4c → [0.05, 0.7)
 bloon.distance (+0x320) = scale * bloon.distance               // set at once: targeting sees the new distance
 target (+0x3c) = CPath::SampleAtDistance(path, new distance)   // 0x5578e0
-dir (+0x44) = target − start;  len = sqrtf(fmadd(dx, dx, dy*dy));  if len != 0: dir /= len
+dir (+0x44) = target − start;  len = sqrtf(fmadd(dx, dx, dy*dy));  if len != 0: dir /= len (vector fdiv)
 RemoveStatus(bloon, 0x23)                                      // 0x448e6c: Ice, Glue and Stun end
 ```
 Then, every time it is applied: it saves `bloon+0x28c` (draw layer) in +0x50, sets the layer to 2, and
@@ -243,7 +243,7 @@ SetPosition(pos)
 if fmadd(target.x − pos.x, dir.x, (target.y − pos.y) * dir.y) <= 0:  // passed the target
     SetPosition(target); expired = 1
 ```
-`OnRemove` (0x54a464) puts the draw layer back (only if the bloon wasn't popped) and clears
+The base constructor gets duration −1, so only `Update` ends the effect. `OnRemove` (0x54a464) puts the draw layer back (only if the bloon wasn't popped) and clears
 `bloon+0x296/+0x297`.
 
 `Clone` (0x54a330, for pop children) copies start, target, direction and the "set up" flag, so the
