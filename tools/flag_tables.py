@@ -8,11 +8,13 @@ an unknown name gives 0 (silently ignored). The string arrays are libc++ short s
 scattered immediate stores, so this script replays every constant store in the function
 to rebuild the stack frame, then reads the arrays.
 
-Usage: python3 -I tools/flag_tables.py <decompiled dir>   -> markdown tables on stdout
+Usage: python3 -I tools/flag_tables.py <decompiled dir> [RegisterCategory function name]
+       -> markdown tables on stdout (default function: BTD5's; Monkey City: FUN_00796140)
 """
 import glob, os, re, sys
 
-REG = 'FUN_0047c92c'
+REG = 'FUN_0047c92c'   # BTD5 Android 4.8; Monkey City Android 1.13: FUN_00796140
+ELEM = {}
 SIZES = {'byte': 1, 'char': 1, 'bool': 1, 'undefined': 1, 'undefined1': 1, 'undefined2': 2,
          'undefined3': 3, 'undefined4': 4, 'undefined5': 5, 'undefined6': 6, 'undefined7': 7,
          'undefined8': 8, 'ulong': 8, 'long': 8, 'uint': 4, 'int': 4, 'ushort': 2}
@@ -27,9 +29,10 @@ def functions(text):
 def replay(body):
     decl, pointers = {}, set()
     for t, ptr, name, arr in re.findall(r'^\s+(\w+)\s+(\*?)(\w+)(?:\s*\[(\d+)\])?;', body, re.M):
-        m = re.match(r'(?:local|[a-z]Stack)_([0-9a-f]+)$', name)
+        m = re.match(r'(?:local|[a-z]+Stack)_([0-9a-f]+)$', name)
         if m:
             decl[name] = (int(m.group(1), 16), int(arr) if arr else 8 if ptr else SIZES.get(t, 8))
+            ELEM[name] = 8 if ptr else SIZES.get(t, 8)
             if ptr:
                 pointers.add(name)
     mem = {}
@@ -42,6 +45,10 @@ def replay(body):
         if name in decl:
             off, n = decl[name]
             put(off, (int(val, 0) & ((1 << 64) - 1)).to_bytes(8, 'little')[:n])
+    for name, idx, val in re.findall(r'^\s+(\w+)\[(0x[0-9a-f]+|\d+)\] = (0x[0-9a-f]+|\d+);', body, re.M):
+        if name in decl:
+            off = decl[name][0]; e = ELEM[name]
+            put(off - int(idx, 0) * e, (int(val, 0) & ((1 << 64) - 1)).to_bytes(8, 'little')[:e])
     # CONCATnm(high, low) stores into a variable that carries only the size byte (long-form writes)
     for name, low in re.findall(r'^\s+(\w+) = CONCAT\d+\(\w+\._\d+_\d+_,(0x[0-9a-f]+|\d+)\);', body, re.M):
         if name in decl:
@@ -70,20 +77,23 @@ def tables(dump_dir):
         if REG + '(' not in text:
             continue
         for fname, image, body in functions(text):
-            calls = re.findall(REG + r'\((\w+),(\w+),&(\w+),(0x[0-9a-f]+|\d+),(\w+)\)', body)
+            calls = [(a, c, r, k, n, m) for a, c, r, k, n, m in re.findall(REG + r'\((\w+),(\w+),&?(\w+)(?: \+ (\d+))?,(0x[0-9a-f]+|\d+),(\w+)\)', body)]
             if not calls:
                 continue
             decl, mem = replay(body)
-            for _, cat, arr, cnt, mode in calls:
+            for _, cat, arr, plus, cnt, mode in calls:
                 if arr not in decl:
                     continue
-                off = decl[arr][0]
+                off = decl[arr][0] - int(plus or 0) * ELEM[arr]
                 names = [short_string(mem, off - 0x18 * i) for i in range(int(cnt, 0))]
                 out.append((fname, image, int(cat, 0), int(mode, 0), names))
     return out
 
 
 def main():
+    global REG
+    if len(sys.argv) > 2:
+        REG = sys.argv[2]
     for fname, image, cat, mode, names in tables(sys.argv[1]):
         print(f'### {fname} ({image}), category {cat}, mode {mode} '
               f'({"bit flags: 1 << index" if mode == 0 else "enum: index"})\n')
