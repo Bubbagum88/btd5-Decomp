@@ -136,3 +136,9 @@ addr,name,level
 0x36cb4c,CSprite::SetSize,named
 0x82b8a0,CSprite::UpdateAlignmentOffset,documented
 0x762f10,CCompoundSprite::Load,documented
+0x402aac,CBloonManager::RebuildGrid,ported
+0x401164,CBloonManager::CompareDistanceThenRank,ported
+0x401340,CBloonManager::CompareRankThenDistance,ported
+0x7a4e2c,CScreen::Instance,named
+0x821dc0,Math::TruncToInt,named
+0x821ea4,Math::ClampDouble,named
