@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.88% total, 20.24% named code, 358 functions documented, 2347/18712 named</text>
-<rect x="0" y="30" width="168.8" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.90% total, 20.28% named code, 368 functions documented, 2357/18712 named</text>
+<rect x="0" y="30" width="169.0" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="352.8" height="323.7" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
 <rect x="2.0" y="48.0" width="348.8" height="307.7" fill="#8b2b2b" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 1341532 bytes, 5723 functions, 0 named, score 0.0%</title></rect>
 <text x="5.0" y="59.0" fill="#f0f6fc" font-size="9">(unattributed)</text>
 <rect x="0.0" y="357.7" width="352.8" height="316.3" fill="#11151a" stroke="#1b1f24"/>
-<text x="4.0" y="368.7" fill="#e6edf3" font-size="10" font-weight="bold">Engine (NewFramework) 16.1%</text>
+<text x="4.0" y="368.7" fill="#e6edf3" font-size="10" font-weight="bold">Engine (NewFramework) 16.3%</text>
 <rect x="2.0" y="371.7" width="70.9" height="172.8" fill="#963f26" stroke="#1b1f24" stroke-width="1"><title>CObserver: 153336 bytes, 835 functions, 230 named, score 8.1%</title></rect>
 <text x="5.0" y="382.7" fill="#f0f6fc" font-size="9">CObserver</text>
 <rect x="2.0" y="544.5" width="70.9" height="39.7" fill="#923728" stroke="#1b1f24" stroke-width="1"><title>TCP_BoostAsio: 35180 bytes, 116 functions, 2 named, score 4.8%</title></rect>
@@ -61,7 +61,7 @@
 <rect x="140.8" y="526.9" width="24.8" height="25.0" fill="#8f3329" stroke="#1b1f24" stroke-width="1"><title>StyledWriter: 7764 bytes, 21 functions, 2 named, score 3.2%</title></rect>
 <rect x="140.8" y="551.8" width="24.8" height="24.7" fill="#933927" stroke="#1b1f24" stroke-width="1"><title>C_NotificationsAndroid: 7680 bytes, 27 functions, 1 named, score 5.9%</title></rect>
 <rect x="140.8" y="576.5" width="24.8" height="24.3" fill="#b7991e" stroke="#1b1f24" stroke-width="1"><title>CMessageQueue: 7540 bytes, 16 functions, 10 named, score 49.2%</title></rect>
-<rect x="140.8" y="600.8" width="24.8" height="24.0" fill="#8f3328" stroke="#1b1f24" stroke-width="1"><title>Math: 7472 bytes, 43 functions, 11 named, score 3.4%</title></rect>
+<rect x="140.8" y="600.8" width="24.8" height="24.0" fill="#903428" stroke="#1b1f24" stroke-width="1"><title>Math: 7472 bytes, 43 functions, 13 named, score 3.8%</title></rect>
 <rect x="140.8" y="624.8" width="24.8" height="23.6" fill="#b06e1c" stroke="#1b1f24" stroke-width="1"><title>CChest: 7332 bytes, 19 functions, 2 named, score 27.2%</title></rect>
 <rect x="140.8" y="648.4" width="24.8" height="23.6" fill="#943b27" stroke="#1b1f24" stroke-width="1"><title>CPoppingObject: 7324 bytes, 16 functions, 3 named, score 6.5%</title></rect>
 <rect x="165.6" y="473.5" width="24.3" height="23.0" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CJavaClass: 6972 bytes, 16 functions, 10 named, score 46.8%</title></rect>
@@ -73,8 +73,8 @@
 <rect x="307.0" y="473.5" width="22.0" height="23.0" fill="#9c4824" stroke="#1b1f24" stroke-width="1"><title>CBeeSwarmMovement: 6324 bytes, 26 functions, 4 named, score 11.6%</title></rect>
 <rect x="329.0" y="473.5" width="21.9" height="23.0" fill="#9b4724" stroke="#1b1f24" stroke-width="1"><title>BA_UploadFile: 6284 bytes, 21 functions, 0 named, score 11.2%</title></rect>
 <rect x="165.6" y="496.4" width="2.8" height="175.6" fill="#8d2e2a" stroke="#1b1f24" stroke-width="1"><title>PNG_In_Memory: 6184 bytes, 35 functions, 0 named, score 1.4%</title></rect>
-<rect x="168.4" y="496.4" width="182.4" height="175.6" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>214 more classes: 400768 bytes, 1662 functions, 280 named, score 15.8%</title></rect>
-<text x="171.4" y="507.4" fill="#f0f6fc" font-size="9">214 more classes</text>
+<rect x="168.4" y="496.4" width="182.4" height="175.6" fill="#a35321" stroke="#1b1f24" stroke-width="1"><title>215 more classes: 400768 bytes, 1662 functions, 288 named, score 16.2%</title></rect>
+<text x="171.4" y="507.4" fill="#f0f6fc" font-size="9">215 more classes</text>
 <rect x="352.8" y="34.0" width="275.9" height="381.0" fill="#11151a" stroke="#1b1f24"/>
 <text x="356.8" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Game core 24.6%</text>
 <rect x="354.8" y="48.0" width="100.0" height="83.6" fill="#b3801d" stroke="#1b1f24" stroke-width="1"><title>CGameScreen: 103976 bytes, 234 functions, 62 named, score 36.3%</title></rect>

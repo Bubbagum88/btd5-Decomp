@@ -413,3 +413,13 @@ addr,name,level
 0x5cefb4,CGameScreen::OnRoundStarted,documented
 0x3cec7c,CSpecialtyFactory::Parse,documented
 0x5ef818,CTowerPlacementScreen::TryPlaceTower,ported
+0x59061c,CMotionCurveMovement::Start,documented
+0x590744,CMotionCurveMovement::Update,documented
+0x704f3c,CBezierCurve::CBezierCurve,documented
+0x704ff0,CBezierCurve::BuildTable,documented
+0x704f6c,CBezierCurve::Eval,documented
+0x705234,CBezierCurve::Length,documented
+0x7052b4,CBezierCurve::Rotate,documented
+0x7054c8,CBezierCurve::Scale,documented
+0x821da0,Math::Cosf,documented
+0x821d8c,Math::Sinf,documented
