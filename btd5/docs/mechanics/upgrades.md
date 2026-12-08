@@ -76,7 +76,10 @@ if path > 1 or level >= max(len(Upgrades[0]), len(Upgrades[1])): return false
 name = Upgrades[path][level]                         // tower info +0xf0 + path·0x18
 up   = "<TypeName>.upgrades"[name]                   // CUpgradeFactory map (vf5 0x3e850c)
 if up.IsAircraftUpgrade:                              // +0x9b
-    for each aircraft (tower +0x118): the three steps below on the aircraft
+    for each aircraft (tower +0x118), in order (0x3de3f8), on the aircraft and not the pad:
+        if TowerUpgrade:  ApplyTowerUpgrade(aircraft, TowerUpgrade)
+        if WeaponUpgrade: ApplyWeaponUpgrade(aircraft, WeaponUpgrade, path, all slots)
+        for w in WeaponUpgrades: ApplyWeaponUpgrade(aircraft, w, path, all slots)
 else:
     if up has TowerUpgrade:   ApplyTowerUpgrade(tower, TowerUpgrade)         // 0x3e08c0
     if up has WeaponUpgrade:  ApplyWeaponUpgrade(tower, WeaponUpgrade, path, all slots)   // 0x3e2234
@@ -84,6 +87,16 @@ else:
 ```
 
 Note the level check uses the longer path's length, not `path`'s own.
+
+Aircraft details:
+- `ApplyTowerUpgrade` builds `Weapons` files from the folder of the **tower passed in** (0x3e0b74 reads its
+  +0x108 type), so a Heli upgrade loads `WeaponDefinitions/HeliPilotAircraft/<file>`.
+- `CBaseTower::IncrementPathLevel` (0x4b9418, run after the factory) sets `+0x198 = path`, bumps
+  `+0x190[path]`, sets `+0x110 = UpgradeStateBit(levels)`, clears +0x198, then **recurses into each child**
+  (+0x118) and calls 0x3db2d8 on it. So an aircraft's levels always equal the pad's, and the levels an
+  aircraft upgrade sees (`RequiresMinUpgradeCounters`) are the pad's levels before the buy.
+- The aircraft's own definition has no `Upgrades`, so the `Weapons` re-apply step below finds nothing to
+  re-apply on an aircraft (assumed: 0x3e08c0 takes the list from its tower argument's definition).
 
 `CUpgradeFactory::vf5` keeps each upgrade's `TowerUpgrade`, `WeaponUpgrade` and `WeaponUpgrades`
 as raw JSON objects with presence flags at +0x98..+0x9a and `IsAircraftUpgrade` at +0x9b.
@@ -106,8 +119,11 @@ The reader's base is the `TowerUpgrade` object.
 3. **`Replace` / `Adjust`** (reader base / adjustment): `Aircraft`, `TargetingMode` (also sets the
    available modes), `AvailableTargetModes`, `SkipFirstFrameWhenFiring`, `UseDefaultRangeCircle`,
    `DrawWeaponOnTop`, `InitialAngle`, `CanTargetCamo` (+0x218), `RotatesToTarget`,
-   `FiresWeaponsInSequence`, `DontResetAnimation`, `PlacementFiringSequence`, `FiringSequence`,
-   `AircraftSpeed`, `AvailableFlightModes`.
+   `FiresWeaponsInSequence`, `DontResetAnimation`, `PlacementFiringSequence`, `FiringSequence`.
+   Then, only if the tower is a `CAircraft` (dynamic_cast at 0x3e1a68): `AircraftSpeed` (float reader
+   0x37b370 → +0x3dc) and `AvailableFlightModes`, each name looked up in category 3 (0x379d78) and
+   **appended** to the vector at +0x408 (push_back; the vector is not cleared, so Pursuit's list
+   repeats the modes the Heli already had).
 
 So a weapon swapped in by a later upgrade (Triple Darts, Spike-O-Pult, …) keeps every earlier
 upgrade, whatever order the paths were bought in.

@@ -157,7 +157,11 @@ its position before it moves. The Heli's `HeliPilot.weapon` is `ForwardFiring` (
 with `l = sqrt(1)`, not the target vector.
 
 Port: BTD5-bot `btd5/sim/src/aircraft.rs` (bot #66): Patrol, FollowPlayer/LockInPlace, Pursuit,
-separation, step, clamp and turn. FollowPath (Ace) and RedeployTower aren't ported.
+separation, step, clamp and turn. FollowPath (Ace) and RedeployTower aren't ported. Aircraft
+upgrades (see `upgrades.md` §2): bot #67.
+
+Not traced: how the player switches flight mode (`PrevFlightMode` / `NextFlightMode` buttons in
+`CTowerUpgradeScreen_Phone`, cycling the +0x408 list).
 
 Not traced: how the Ace's shapes and scale are chosen (`AvailableFlightModes`, the path screen),
 and 0x4b2e7c / 0x4b2f34 for the drawn-segment variant.
