@@ -428,7 +428,7 @@ Port: BTD5-bot #107 (`move_to_touch.rs`, `Tower::touch`, `Sim::set_touch`).
 ## ReturnToSender — `CReturnToSenderMovement` (movement type 0x20) and `CHarpoon` (task 16)
 
 MOAB Takedown's harpoon (`"Type": "Harpoon"`) and the Bloonchipper's suction projectiles. Ctor 0x5923ac
-(+0x78 = 10.0, +0x74 = 1.0), Clone vf2 0x592534. Factory 0x3f7d30:
+(+0x78 = 10.0, +0x74 = 1.0), Clone vf2 0x592534. Factory: `CWeaponFactory::CreateMovement` (0x3f7328), the case at 0x3f7d30:
 
 | Key | Field | Read |
 |---|---|---|
@@ -490,6 +490,54 @@ search, `TestProjectileHit` and DamageSpread skip them.
 
 Port: BTD5-bot #109 (`harpoon.rs`, `Bloon::paused`). Assumed: a non-harpoon `StartOnTarget` projectile
 (Bloonchipper) runs the plain `OnHitBloon` at Init; its suction statuses are not simulated.
+
+## BeeMovement — `CBeeMovement` (movement type 0x80)
+
+Bee Keeper bees. Ctor 0x58b830, Clone 0x58b9ac. In `CreateMovement` (0x3f7328): `Speed` × 0.625 → +0x48,
+`ReturnSpeed` × 0.625 → +0x4c. State: +0x50 direction, +0x58 origin, +0x60 target, +0x68 initialised,
++0x6c state (0 seek, 1 attached, 2 return).
+
+Init (vf5 0x58be24, from `FireAt`): the first time only, subscribe to Popped/Escaped/Upgraded and
+origin = position; every time, target = the `FireAt` target, `dir = unit(fire dir)`
+(`sqrtf(fmadd(dx, dx, dy*dy))`, left as is when 0).
+
+Update (vf6 0x58bfc4), skipped when the projectile is null or dead:
+```
+s = (0, 0)
+if target == null: state = 2
+else:
+    if state == 0: dir = unit(target - pos); s = (dir * Speed) * dt        // vector fmul, then fmul by dt
+    if state == 1: projectile.SetPos(target)
+if state == 2:
+    s = ((dir.x * ReturnSpeed) * dt, (ReturnSpeed * dir.y) * dt)
+    if fmadd(dir.x, ox - px, (oy - py) * dir.y) <= 0:                  // before this move; b.hi skips
+        weapon(+0xc8).shotCount(+0x120) -= 1; projectile.Destroy
+projectile.SetPos(s + pos)
+```
+OnHit (vf3 0x58bcc8), on the target while alive: state 1, `dir = (0, 1) / sqrtf(1)`, projectile vf 0x1b0.
+vf4 (0x58bd74): target = null, `dir = unit(origin - pos)`, state 2, projectile `FireAt` target (vf 0x1c0) = null.
+
+Events: Popped (vf7 0x58ba18) / Upgraded (vf9 0x58bb50) of the target:
+```
+new = event first child / new bloon
+if new:
+    target = new
+    if projectile type (+0x118) == 0 and !(new.status & 0x20000):          // not BeeSting'd
+        projectile pierce (+0x228) = 1; SetPos(old bloon pos)
+        FireAt(old pos, dir (0,0), target new)                             // vf 0x198
+        OnHitBloon(new)                                                    // vf 0x1e0: stings it, attaches
+        ApplyStatus(new, CBeeTarget, force 0)
+        return
+vf4
+```
+Escaped (vf8 0x58bc88): vf4. A popped bloon's children inherit its BeeSting (`PopBloon` clones every
+status), so after a pop the bee normally flies home; it moves on after a regrow.
+
+`CWeapon::Fire` (0x53228c) returns at once when `MaxShots` (+0x11c) is not 0 and the shot count (+0x120) is
+at or above it, else counts the shot. The bee's return (0x58c170) is the only decrement of +0x120 in the
+binary, so the Bee Keeper keeps at most `MaxShots` bees out.
+
+Port: BTD5-bot #112 (`bee.rs`).
 
 ## Destroy and terminate tasks — `CProjectile::Destroy` (vf 0x1a8, 0x57a5a8)
 ```

@@ -560,7 +560,6 @@ addr,name,level
 0x591780,CMoveToTouchMovement::Clone,named
 0x5917c0,CMoveToTouchMovement::Init,documented
 0x591884,CMoveToTouchMovement::Update,ported
-0x3f7d30,CTaskFactory::CreateMovement_ReturnToSender,documented
 0x5923ac,CReturnToSenderMovement::CReturnToSenderMovement,documented
 0x592534,CReturnToSenderMovement::Clone,named
 0x5925d0,CReturnToSenderMovement::OnBloonPopped,documented
@@ -575,3 +574,16 @@ addr,name,level
 0x57328c,CHarpoon::OnHitBloon,documented
 0x573420,CHarpoon::FireSubtasksAtTarget,ported
 0x573540,CHarpoon::vf3,named
+0x58b830,CBeeMovement::CBeeMovement,documented
+0x58b9ac,CBeeMovement::Clone,named
+0x58ba18,CBeeMovement::OnTargetPopped,ported
+0x58bb50,CBeeMovement::OnTargetUpgraded,ported
+0x58bc88,CBeeMovement::OnTargetEscaped,ported
+0x58bcc8,CBeeMovement::OnHit,ported
+0x58bd74,CBeeMovement::LoseTarget,ported
+0x58be24,CBeeMovement::Init,ported
+0x58bfc4,CBeeMovement::Update,ported
+0x53e9e0,CBeeTarget::CBeeTarget,ported
+0x53dc88,CBeeSting::CBeeSting,ported
+0x53dda8,CBeeSting::Clone,ported
+0x53de70,CBeeSting::Update,ported

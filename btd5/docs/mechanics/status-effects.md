@@ -324,3 +324,15 @@ Port: BTD5-bot #106 (`LiveSpawnWatch`, `Sim::bloon_spawned`).
 ## Not traced yet
 
 MoveOnCurve / Vac / BloonChipperSuck movement, ShredBloon, BeeSting, what `NumPersists` (+0x28/+0x2c) does in general, `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
+
+## Bee statuses
+
+* **BeeTarget** (0x10000, `CBeeTarget` 0x53e9e0): a marker with no update that never expires. The Bee
+  Keeper's weapon fires it at its target, and its `TargetingFilter` excludes BeeTarget and BeeSting, so
+  each bee picks a fresh bloon.
+* **BeeSting** (0x20000, `CBeeSting(Duration, DamageRate)` 0x53dc88): uses the task's raw `Duration`. Update
+  (0x53de70): `remaining -= dt`, expired unless `> 0`; if `rate >= 0`: `acc += dt`, and at `acc >= rate`
+  **`acc = 0`** (not `-= rate`) and `TakeDamage(1.0, type 0, no force)`, credited to the source tower.
+  Clone (0x53dda8): duration (+0x14) into both timers, same rate, acc 0.
+
+Port: BTD5-bot #112.
