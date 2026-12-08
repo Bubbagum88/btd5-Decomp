@@ -145,4 +145,4 @@ terrain generator), in 0x84b2f8, which GenerateRounds calls. Seed and algorithm:
 
 * +0xd0 map = `BloonInitialHealthModifier`: from the key order only.
 * Writers of rules +0x5c and +0x60; meaning of bloon +0x2a8.
-* `ProcessGame` (0xadd3bc) tick order compared with BTD5's (0x5c54cc): not compared yet.
+* `ProcessGame` (0xadd3bc) tick order compared with BTD5's (0x5c54cc): see [tick-order.md](tick-order.md). Same order; no `ClearDeadTargets`; ability list at +0x218; towers have an extra bloon-proximity removal check.
