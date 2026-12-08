@@ -109,7 +109,7 @@ addr,name,level
 0xa6a738,CCityBattle::OnBattleEnd,documented
 0xa6c158,CCityBattle::ApplyReward,documented
 0x7e7f18,CCity::AddCash,documented
-0x7e781c,CCity::AddXP,named
+0x7e781c,CCity::AddXP,ported
 0x7ffd8c,CCityProfile::AddBloonstones,documented
 0x7e9dbc,CCity::AddBloontonium,documented
 0x85b420,CTerrainDefinitionBase::CTerrainDefinitionBase,documented
@@ -123,3 +123,7 @@ addr,name,level
 0x681300,ObfuscatedUInt64::Get,named
 0xc4c530,Clamp<int>,named
 0xc4c398,Clamp<float>,named
+0x7e7104,CCity::LoadRankGateway,documented
+0x7f5040,CCity::FillXP,ported
+0x7ea3f0,ObfuscatedDouble::Get,named
+0x7ea268,ObfuscatedDouble::Set,named
