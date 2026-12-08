@@ -156,6 +156,13 @@ for each task:
 ```
 "Every Nth shot" upgrades are exact: `shotCount % N == 0`, counted per weapon.
 
+### Tasks fired straight at the target
+A weapon-level `Damage` (`CApplyDamageTask::Apply` 0x560620), `StatusEffect` (`CApplyStatusEffectTask`
+vf51 0x5612d8) or `RemoveStatusEffect` (0x57ed90) acts on the weapon's target bloon (+0xC0) as soon as it is
+fired, exactly as when a projectile's collision fires it; with no target it only Destroys itself. These
+are the whole weapon of the Sniper Monkey (`Damage` + `MultiLayerDamage`), the Bee Keeper's `BeeTarget`,
+Viral Frost's spread weapon and the boss weapons. Port: BTD5-bot #110 (`FireTask::AtTarget`).
+
 ## Not yet written up
 Cooldown timer/`FireDelayTime` scheduling (tower update), `AreaOfEffect`/status-effect tasks, the
 other movement types — all present in the full dump; next passes. `MultiFire` is in
