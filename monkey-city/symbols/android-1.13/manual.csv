@@ -9,3 +9,13 @@ addr,name,level
 0x86afd8,boost::make_shared<CRndm>,named
 0x86cd74,TerrainGrid::TerrainGrid,named
 0x86cf54,std::vector<TerrainTile>::__append,named
+0x85b000,Perlin::Sample,ported
+0x85b0b8,Perlin::Noise,ported
+0x8659a0,boost::make_shared<Perlin>,named
+0x864394,boost::make_shared<CTerrainGenStep_Forest>,named
+0x864528,boost::make_shared<CTerrainGenStep_Hills>,named
+0x8646c4,boost::make_shared<CTerrainGenStep_Jungle>,named
+0x864858,boost::make_shared<CTerrainGenStep_Lakes>,named
+0x864aa8,boost::make_shared<CTerrainGenStep_Desert>,named
+0x865b08,TerrainGrid::IsOrNextTo,ported
+0x866e68,CTerrainGenStep_Lakes::LakeShape,ported
