@@ -32,7 +32,6 @@ addr,name,level
 0x4002d0,CBloonManager::FindStrong,ported
 0x4008a4,CBloonManager::FindClose,ported
 0x40069c,CBloonManager::FindFirstAnywhere,ported
-0x400bf4,CBloonManager::FindAllInRange,named
 0x43920c,CTargetingFilter::Matches,ported
 0x4390bc,CBloonTargetingFilter::GetProperty,documented
 0x448c40,CBloon::GetRBE,documented
