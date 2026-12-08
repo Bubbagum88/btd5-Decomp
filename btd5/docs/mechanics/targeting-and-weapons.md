@@ -107,12 +107,28 @@ as the tie-break. `CBloonFactory::CreateInfoFromJSON` reads it from the key `RBE
 0x454252, integer reader 0x7b3e84 into `+0x3c`).
 
 ### Target filter — `CTargetingFilter::Matches` (0x43920c)
-A list of rules, each on one bloon property from `CBloonTargetingFilter::GetProperty`
-(0x4390bc): `1` type flag, `2` status flags (`+0x27C`), `4` `+0x280`, `8` immunity mask
-(`+0x284`), `0x10` the bloon itself, `0x20` bloon ID (`+0x1C8`).
-- "equals" rules (kind 1): any match → **rejected**
-- mask rules: `(property & mask) != 0`, optionally inverted; all must pass
-These come from the weapon/tower JSON filters (camo, MOAB-only, etc.).
+Two rule lists of `{property u32 @0, value/mask u64 @8, exclude u32 @0x10}` (0x18 bytes each).
+Properties from `CBloonTargetingFilter::GetProperty` (0x4390bc): `1` type flag, `2` status flags
+(`+0x27C`), `4` status immunity (`+0x280`), `8` damage immunity (`+0x284`), `0x10` the bloon itself,
+`0x20` bloon ID (`+0x1C8`), `0x40` `IsUndergroundNonMOAB` (0x4496c8) & 1, `0x80` `IsHidden` (0x4496e8) & 1.
+- Equality list (`AddRule` 0x4393e8 mode ≠ 1, +0x08..): a rule with exclude = 1 whose property
+  **equals** its value → rejected. Checked first.
+- Mask list (mode 1, +0x20..): `(property & mask) != 0`, inverted when exclude; all must pass
+  (the loop stops at the first failure). Empty → accept.
+
+**Weapon filter** (`CWeaponFactory::Create` 0x3ec284 → targeting info +0x10): if `TargetingFilter`
+exists, `AddRulesFromJSON` (0x3ee02c) runs on `Include` (exclude 0) then `Exclude` (exclude 1). Each
+present key adds one mask rule, in this order: `TowerType` (prop 1, tower names), `BloonType` (prop 1,
+bloon types), `StatusEffect` (prop 2), `StatusImmunity` (prop 4) (both bloon statuses), `DamageImmunity`
+(prop 8, damage types). The mask comes from `ReadFlags` 0x3ba95c, which zeroes it and ORs `1 << index`
+per name. Then, unless `CanTargetUnderground` (+0x17d), two more mask rules: `{0x40, 1, exclude}` and
+`{0x80, 1, exclude}`. `ApplyUpgrade` (0x3f8960) never touches the filter. `UpdateWeapon` (0x4b838c)
+copies it and adds the camo rule (towers-and-timing.md).
+
+Shipped weapon filters: Glue Gunner / Glue Strike / temple glue (exclude Glue; include Red..Golden,
+so no MOAB-class), Radioactive sub (exclude DamageOverTime), Downdraft (exclude MoveToPath), Sabotage
+(exclude Sabotage), Bloonchipper (exclude its suck/shred statuses), Bee Keeper (exclude BeeTarget/
+BeeSting and Lead). Ported in BTD5-bot `btd5/sim/src/filter.rs`.
 
 ## Firing — `CWeapon::Fire` (0x53228c)
 ```

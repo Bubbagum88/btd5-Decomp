@@ -34,7 +34,7 @@ addr,name,level
 0x40069c,CBloonManager::FindFirstAnywhere,ported
 0x43920c,CTargetingFilter::Matches,ported
 0x400bf4,CBloonManager::FindAllInRange,ported
-0x4390bc,CBloonTargetingFilter::GetProperty,documented
+0x4390bc,CBloonTargetingFilter::GetProperty,ported
 0x448c40,CBloon::GetRBE,documented
 0x448c58,CBloon::GetTargetRadius,documented
 0x53228c,CWeapon::Fire,documented
@@ -89,7 +89,7 @@ addr,name,level
 0x878bc0,NgCrc32Signed,documented
 0x37c92c,CFlagStringConvertor::RegisterCategory,documented
 0x379d78,CFlagStringConvertor::Lookup,documented
-0x3ba95c,CFlagStringConvertor::ReadFlags,named
+0x3ba95c,CFlagStringConvertor::ReadFlags,documented
 0x448c9c,CBloon::ApplyStatus,ported
 0x402278,CBloonManager::Update,ported
 0x402560,CBloonManager::RegrowBloon,ported
@@ -328,8 +328,8 @@ addr,name,level
 0x3daa98,CTowerFactory::ApplyLab,ported
 0x3d9b40,CTowerFactory::CreateTower,documented
 0x3c5b38,CLabFactory::Create,documented
-0x3ee02c,CTargetingFilter::AddRulesFromJSON,documented
-0x4393e8,CTargetingFilter::AddRule,documented
+0x3ee02c,CTargetingFilter::AddRulesFromJSON,ported
+0x4393e8,CTargetingFilter::AddRule,ported
 0x439168,CTowerTargetingFilter::GetProperty,ported
 0x4a7864,CGameProfile::GetSpecialtyList,named
 0x4a762c,CGameProfile::GetSpecialtyLevel,named
@@ -491,3 +491,5 @@ addr,name,level
 0x5944e0,CTargetMovement::OnBloonEscaped,ported
 0x879e88,Math::AngleBetweenDeg,ported
 0x821e20,Math::FabsD,named
+0x7b3c34,JSONReader::ReadFlagsIfPresent,documented
+0x439194,CTargetingFilter::CTargetingFilter,named
