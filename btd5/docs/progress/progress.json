@@ -3,9 +3,9 @@
   "functions_in_scope": 18712,
   "code_bytes_in_scope": 6680544,
   "score": 0.1661,
-  "named_code": 0.1985,
-  "documented_code": 0.0488,
-  "documented_functions": 312,
+  "named_code": 0.1986,
+  "documented_code": 0.0489,
+  "documented_functions": 316,
   "decompiled_code": 0.0,
   "by_level": {
     "decompiled": {
@@ -13,8 +13,8 @@
       "bytes": 0
     },
     "documented": {
-      "functions": 312,
-      "bytes": 326304
+      "functions": 316,
+      "bytes": 326876
     },
     "named": {
       "functions": 1992,
@@ -25,8 +25,8 @@
       "bytes": 994104
     },
     "unknown": {
-      "functions": 11892,
-      "bytes": 4360504
+      "functions": 11888,
+      "bytes": 4359932
     }
   },
   "third_party": {
