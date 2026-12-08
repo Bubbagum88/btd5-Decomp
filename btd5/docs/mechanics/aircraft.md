@@ -1,4 +1,4 @@
-# Aircraft movement — Heli Pilot (Android 4.8)
+# Aircraft movement — Heli Pilot and Monkey Ace (Android 4.8)
 
 Addresses are image offsets. Source: `CAircraft::Update` (vf3 0x4b3240), which runs
 `CBaseTower::Update` (0x4b7da0, weapons) first and then the movement `CAircraft::Move`
@@ -87,6 +87,49 @@ point it:
   expires (`+0x184`). Otherwise the progress resets and 0x4b2f34 builds the next path.
 * Without one, it follows its parent (`+0x3d0`) and sits at the parent's position. Two attached
   parts are offset by `∓0.5 × +0x3d8` in y.
-* The variants 0x4b3f38 / 0x4b4140 (chosen by `+0x310` and `+0x31c`) are not traced.
 
-The Ace's own circuit and figure-eight paths are in those untraced functions.
+## Monkey Ace — flight path (FollowPath with a path)
+
+The Ace flies a `CPath` (`+0x310`, the chosen flight-path shape), scaled by `+0x3d8` and centred on
+`+0x32c`. Local path coordinates are `(world − centre) / scale`. `Move` picks the routine:
+
+* `+0x310` set and joined (`+0x31c`): **on-path**, 0x4b3f38;
+* `+0x310` set, not joined: **join**, 0x4b4140;
+* no path: follow the parent (above).
+
+### On the path (0x4b3f38)
+```
+d (+0x320) = d + dt * (speed(+0x3dc) / scale)          // path distance in local units
+s = CPath::SampleAtDistance(path, d)                   // 0x5578e0: direction, point
+if d > TotalLength(path):
+    if !+0x334: d = d − TotalLength; s = Sample(path, d) // loops
+    else: expired (+0x184) = 1                         // one-shot path
+dir (+0x324) = normalize(s.dir)
+SetPosition(s.point * scale + centre)                  // fmul, fadd per axis
+angle = RadToDeg(wrap(atan2(dir) [+2π if < 0])) + 90
+```
+
+### Joining the path (0x4b4140)
+```
+h      = heading = atan2(dir), + 2π if < 0             // current direction (+0x324)
+(P, D) = CPath::ClosestPointFacing(h°, 45°, path, local(pos))   // 0x5575e0: the nearest path point whose
+                                                       //   segment direction is within 45° of h
+P = P * scale + centre;  D = normalize(D)
+aD = atan2(D) (+2π if < 0), wrapped to within π of h
+aP = atan2(P − pos), wrapped to within π of h; then aD wrapped to within π of aP
+r  = |P − pos| / 75
+blend = (r > 1 or 1 − r <= 0.6) ? 0.6 : 1 − min(r, 1)
+want = aP + (aD − aP) * blend
+h = h + clamp(want − h, −0.053333335, +0.053333335)    // per TICK (not × dt): ≈ 3.2 rad/s at 60 Hz
+dir = |dir| * (cos h, sin h)
+SetPosition(pos + dir * speed * dt);  angle = RadToDeg(h) + 90
+if |P − pos|² < 1.5 and |h − want| < 0.05:
+    joined (+0x31c) = 1; d = CPath::ClosestPoint(path, local(P)) (0x557328)
+```
+The Ace aims between the line of sight to the nearest matching path point and the path's own
+direction at that point. The weight on the path's direction is 0.6 when the Ace is more than 30
+units away, and it rises linearly to 1 at the point. The turn rate is fixed per tick, so the turning circle at
+60 Hz is `speed / 3.2` units.
+
+Not traced: how the Ace's shapes and scale are chosen (`AvailableFlightModes`, the path screen),
+and 0x4b2e7c / 0x4b2f34 for the drawn-segment variant.

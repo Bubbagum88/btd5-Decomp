@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.65% total, 19.91% named code, 318 functions documented, 2310/18712 named</text>
-<rect x="0" y="30" width="166.5" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.68% total, 19.93% named code, 321 functions documented, 2312/18712 named</text>
+<rect x="0" y="30" width="166.8" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="353.7" height="322.9" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
 <rect x="2.0" y="48.0" width="349.7" height="306.9" fill="#8b2b2b" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 1341532 bytes, 5723 functions, 0 named, score 0.0%</title></rect>
@@ -129,7 +129,7 @@
 <rect x="495.1" y="252.6" width="29.0" height="25.4" fill="#994225" stroke="#1b1f24" stroke-width="1"><title>CTrackListPopup: 9160 bytes, 20 functions, 2 named, score 9.5%</title></rect>
 <rect x="524.1" y="252.6" width="28.0" height="25.4" fill="#b27a1d" stroke="#1b1f24" stroke-width="1"><title>CMoreGamesScreen: 8836 bytes, 22 functions, 6 named, score 33.4%</title></rect>
 <rect x="552.0" y="252.6" width="25.2" height="25.4" fill="#984125" stroke="#1b1f24" stroke-width="1"><title>CEventManager: 7972 bytes, 15 functions, 2 named, score 9.0%</title></rect>
-<rect x="577.3" y="252.6" width="25.2" height="25.4" fill="#b2791c" stroke="#1b1f24" stroke-width="1"><title>CPath: 7964 bytes, 13 functions, 7 named, score 33.0%</title></rect>
+<rect x="577.3" y="252.6" width="25.2" height="25.4" fill="#b37c1d" stroke="#1b1f24" stroke-width="1"><title>CPath: 7964 bytes, 13 functions, 7 named, score 34.6%</title></rect>
 <rect x="602.5" y="252.6" width="24.9" height="25.4" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CTrackSelectData: 7864 bytes, 12 functions, 3 named, score 3.5%</title></rect>
 <rect x="495.1" y="278.0" width="23.3" height="25.9" fill="#963f26" stroke="#1b1f24" stroke-width="1"><title>COdysseyTrackInfoScrollerItem: 7516 bytes, 17 functions, 4 named, score 8.1%</title></rect>
 <rect x="518.4" y="278.0" width="22.8" height="25.9" fill="#9b4624" stroke="#1b1f24" stroke-width="1"><title>CMoreGamesData: 7348 bytes, 14 functions, 4 named, score 11.1%</title></rect>
@@ -167,7 +167,7 @@
 <rect x="607.9" y="664.3" width="13.9" height="7.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlNode: 1360 bytes, 26 functions, 5 named, score 22.1%</title></rect>
 <rect x="621.9" y="656.4" width="5.5" height="15.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlUnknown: 1084 bytes, 8 functions, 0 named, score 23.0%</title></rect>
 <rect x="629.3" y="34.0" width="370.7" height="191.2" fill="#11151a" stroke="#1b1f24"/>
-<text x="633.3" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 28.3%</text>
+<text x="633.3" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 28.4%</text>
 <rect x="631.3" y="48.0" width="60.4" height="98.3" fill="#889c2b" stroke="#1b1f24" stroke-width="1"><title>CWeaponFactory: 76944 bytes, 42 functions, 14 named, score 67.1%</title></rect>
 <text x="634.3" y="59.0" fill="#f0f6fc" font-size="9">CWeaponF…</text>
 <rect x="631.3" y="146.3" width="60.4" height="76.9" fill="#b79b1f" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 60224 bytes, 58 functions, 16 named, score 50.2%</title></rect>
@@ -202,7 +202,7 @@
 <rect x="971.3" y="48.0" width="26.7" height="24.0" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CMonkeyLabItem: 8296 bytes, 17 functions, 5 named, score 25.9%</title></rect>
 <rect x="832.8" y="72.0" width="23.9" height="26.5" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CTowerUnlockScreen: 8196 bytes, 19 functions, 1 named, score 15.8%</title></rect>
 <rect x="832.8" y="98.4" width="23.9" height="25.8" fill="#974025" stroke="#1b1f24" stroke-width="1"><title>CTowerTargetScreen: 8004 bytes, 22 functions, 3 named, score 8.5%</title></rect>
-<rect x="832.8" y="124.3" width="23.9" height="25.6" fill="#b58c1e" stroke="#1b1f24" stroke-width="1"><title>CAircraft: 7944 bytes, 29 functions, 6 named, score 42.6%</title></rect>
+<rect x="832.8" y="124.3" width="23.9" height="25.6" fill="#9a9c26" stroke="#1b1f24" stroke-width="1"><title>CAircraft: 7944 bytes, 29 functions, 8 named, score 60.8%</title></rect>
 <rect x="832.8" y="149.9" width="23.9" height="24.9" fill="#ac631d" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionScreen_Base: 7720 bytes, 11 functions, 2 named, score 22.4%</title></rect>
 <rect x="832.8" y="174.8" width="23.9" height="24.4" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CWeaponTaskMovement: 7552 bytes, 26 functions, 1 named, score 0.3%</title></rect>
 <rect x="832.8" y="199.2" width="23.9" height="24.0" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeItem: 7420 bytes, 10 functions, 2 named, score 15.4%</title></rect>
