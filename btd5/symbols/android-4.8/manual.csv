@@ -141,7 +141,7 @@ addr,name,level
 0x7a4e2c,CScreen::Instance,named
 0x821dc0,Math::Floor,documented
 0x821ea4,Math::ClampDouble,ported
-0x821e80,Math::Atan2,named
+0x821e80,Math::Atan2,ported
 0x578b2c,CProjectile::CProjectile,documented
 0x37b370,JSON_PropertyReader::TryReadFloat,ported
 0x837870,CSpriteFrame::CSpriteFrame,named
@@ -480,3 +480,14 @@ addr,name,level
 0x55a188,CPathManager::Load,documented
 0x5875ac,CSparseGraph::GetLink,named
 0x58a3b0,CSparseGraphHelper::JSONToLink,documented
+0x5942a8,CTargetMovement::CTargetMovement,ported
+0x5945b4,CTargetMovement::Init,ported
+0x5947c8,CTargetMovement::Update,ported
+0x594b88,CTargetMovement::AcquireTarget,ported
+0x594574,CTargetMovement::OnHit,ported
+0x594588,CTargetMovement::DropTarget,ported
+0x594460,CTargetMovement::OnBloonPopped,ported
+0x5944a0,CTargetMovement::OnBloonUpgraded,ported
+0x5944e0,CTargetMovement::OnBloonEscaped,ported
+0x879e88,Math::AngleBetweenDeg,ported
+0x821e20,Math::FabsD,named
