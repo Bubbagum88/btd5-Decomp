@@ -395,6 +395,14 @@ addr,name,level
 0x456b70,CMap::ClampToPlayArea,documented
 0x4b3f38,CAircraft::FlyPath,documented
 0x4b4140,CAircraft::JoinPath,documented
+0x57c468,CRandomFireTask::Start,documented
+0x57cadc,CRandomFireTask::Update,documented
+0x57c33c,CRandomFireTask::RandomOffset,documented
+0x57c544,CRandomFireTask::Fire,documented
+0x559758,CPathManager::FindNearestPathPoint,documented
+0x4b7c4c,CBaseTower::SetLastPathOffset,documented
+0x583f10,CTimerFireTask::Update,documented
+0x5840a0,CTimerFireTask::UpdateSprite,documented
 0x45faa0,Inventory::Add,ported
 0x471444,Inventory::Take,ported
 0x4314e4,RoundManager::SetupRoundBonuses,ported
