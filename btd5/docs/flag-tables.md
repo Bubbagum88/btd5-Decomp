@@ -11,8 +11,11 @@ not replay) or its bytes overlap another string's stores.
 
 Categories used by the bloon parser: 0 `Type`, 1 status (`StatusImmunity`, `ApplyStatus`, `ApplyChildStatus`),
 3 `DrawLayer`, 4 `BloonAbility`. Weapon factory: 0 weapon `Type`, 1 `DamageType` / `DamageImmunity`,
-2 task `Type`, 3/4/8 task options, 5 movement `Type`, 6 effect layer, 7 terrain. Tower factory: 1 target
-modes, 3 movement modes, 5 tower `Type`.
+2 task `Type`, 3/4/8 task options, 5 movement `Type`, 6 effect layer, 7 terrain. Tower factory: 0 tower
+`TypeName` (static table from 0x3d1fdc, not listed here), 1 target modes, 3 movement modes, 4 Pro/NonPro
+class and 5 Pro/NonPro **counterpart** names (used by `GetProVersion` / `GetNonProVersion`). Category 5
+is not the type table: its bits 24–47 name the other version of each agent. See
+`mechanics/economy-rounds.md` §8.
 
 ## Bloon factory (`CBloonFactory::CBloonFactory`, 0x38b75c) and a second bloon-type user (0x38ce98)
 

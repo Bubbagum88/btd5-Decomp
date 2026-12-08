@@ -57,7 +57,7 @@ addr,name,level
 0x4b98c4,CBaseTower::NextRandom,documented
 0x3cae8c,CRoundFactory::GenerateRandomRoundA,named
 0x3cb3a8,CRoundFactory::GenerateFreeplayRound,documented
-0x431f18,Game::StartRound,named
+0x431f18,RoundManager::StartRound,documented
 0x5ce0a8,CGameScreen::UpdateFixedStep,documented
 0x5d45c8,CGameScreen::OnHostStartingARound,documented
 0x57b428,CRBELimitedProjectile::OnCollide,documented
@@ -227,3 +227,12 @@ addr,name,level
 0x4ab350,CRound::AllWavesSpawned,documented
 0x431ef8,Game::StartNextRound,documented
 0x441010,CTowerManager::UpgradeTower,documented
+0x5c0978,CGameScreen::SetupGameRules,documented
+0x3bf360,CGameRuleFactory::GetInfo,documented
+0x3bbf40,CGameRuleFactory::CGameRuleFactory,documented
+0x4ab30c,CRound::GetLength,documented
+0x5d18b4,CGameScreen::OnLostGame,documented
+0x3df134,CTowerFactory::GetProVersion,documented
+0x3df518,CTowerFactory::GetNonProVersion,documented
+0x3d1fdc,CTowerFactory_InitTypeNames,named
+0x662668,CGameSelectPopup::ButtonPressed,documented
