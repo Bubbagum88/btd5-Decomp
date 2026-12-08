@@ -92,8 +92,8 @@ so traps keep full value after round 50. Capacity check: see known-bugs #10.
   stat (modifier vtable +0xa0). When it changes, `AngleIncrement` is rescaled by
   `old × count / (new − 1)` so the spread stays the same width.
 * **AreaOfEffect** (`CAreaOfEffectTask::Fire`, 0x565110):
-  * Builds a filter: no camo unless the projectile sees camo. Unless flag +0x1ad is set, it
-    excludes bloon type flags 0x100 and 0x1000, probably Black and Golden (to be confirmed).
+  * Builds a filter: no camo unless the projectile sees camo. Unless `CanHitLead` (+0x1ad) is set, it
+    excludes bloon type flags 0x100 (Lead) and 0x1000 (Golden). Full trace in `projectiles.md`.
   * Radius is fixed (+0x19c), or modifier-scaled if +0x1ac is set.
   * Applies the subtasks to every bloon found, up to `MaxTargets`.
 * **ChainTasks** (`CChainWeaponTask`, Fire 0x56784c / Update 0x567a50; parsed in `CWeaponFactory::CreateTask` 0x3ef814):

@@ -77,3 +77,8 @@ addr,name,level
 0x8f324c,CTileGrid::GetTile,named
 0x76a4d0,CSpecialItemManager::LoadDefinitionData,documented
 0x861cd4,SpecialItemIdFromString,documented
+0x707df0,CBloonManager::FindFirstOnScreen,ported
+0x76cc48,CTargetingFilter::Matches,named
+0x779c6c,CBloon::GetRBE,documented
+0x779c60,CBloon::GetTypeFlag,named
+0xae19f4,EffectLayer::SpawnTowerBreakEffect,named
