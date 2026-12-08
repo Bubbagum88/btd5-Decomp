@@ -243,3 +243,40 @@ local path screen isn't traced), `set_follow_point` (0x4b4ba8).
 
 Not traced: how the Ace's shapes and scale are chosen (`AvailableFlightModes`, the path screen),
 and 0x4b2e7c / 0x4b2f34 for the drawn-segment variant.
+
+## LaunchAircraft (Supply Drop, Summon Phoenix)
+
+`CLaunchAircraftTask` (ctor 0x5740b4). JSON keys read: `Aircraft` (tower name), `PathIndex`,
+`MaxAircraft` (default −1 = no limit), `UseTargetPath`, `EvenlySpace`, `ResetToIdle`, `PathOrigin`,
+`Path`. The shipped files write `ResetWeaponToIdle`, which is never read, so `ResetToIdle` is false
+in 4.8 data.
+
+`Fire` (0x574310), firing tower `t`:
+```
+if MaxAircraft >= 0 and (aircraft with parent t and this name) >= MaxAircraft: return
+a = new aircraft from the Aircraft template;  a.camo = t.camo;  a.parent = t;  a.pos = t.pos
+seed = t.rng.NextRandom() mod (2^31-1);  if seed == 0: seed = 1
+a.rng.seed = (seed * 16807) mod (2^31-1)
+setup 0x574650:
+  Path present: points = 0x574b1c(Path) -> SetCustomPath(a, points)    // 0x4b3bb4
+  else:         path centre = PathOrigin, SetFlightPath(a, PathIndex, 0)
+  follow target = a.pos - (0, 15)
+add to the aircraft manager; placement fire, spawn events, refill on spawn
+if ResetToIdle: weapon timer = 0, state Idle
+```
+`0x574b1c` turns each `Path` entry (an x range and a y range) into a point:
+`x = Lerp(rx, (float)t.rng.Next() * 2^-31)`, then `y` the same way, from the **tower** RNG.
+`0x4b3ba0` returns the custom path's length.
+
+## Tower lifetime (`Duration`)
+
+`CBaseTower::Update` (0x4b7da0), after the weapons: if `Duration` (+0x17c) > 0,
+`age (+0x180) = dt + age`; `age >= Duration` sets dead (+0x184). An aircraft with
+`TerminateAtEndOfPath` (+0x334) sets dead when its custom path ends. `CTowerManager::Update`
+(0x4403dc) removes a dead tower when the walk reaches it, dispatches `CTowerRemovedEvent`,
+and removes the aircraft whose parent it was.
+
+Port (bot #103): `Sim::launch_aircraft`, `LaunchAircraftDef`, `Tower::age_tick`, `Sim::remove_dead`.
+Not ported: `UseTargetPath` (carrier), `EvenlySpace`, the task's own subtasks (0x574a14, e.g.
+ResetCooldown), aircraft +0xe8 seed, tower +0x2e4 round timer and +0x185 flag. Assumed: a dead
+aircraft is removed at its next manager turn.
