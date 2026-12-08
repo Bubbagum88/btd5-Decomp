@@ -149,7 +149,21 @@ co-op partner builds a tower (`CGameScreen::vf53` 0x5d47a8, `SOpponentBuiltATowe
 from 0x5c13d8 (call at 0x5c149c) and 0x5ee480 (call at 0x5ee7bc), and at the end of `Update` when
 something was added. **Towers
 therefore update in this order: the four special type flags first, then by ascending y (top of the
-screen first), not in placement order.** `std::sort` is not stable: towers with equal keys keep an order
+screen first), not in placement order.**
+
+The type flag at `tower+0x108` is the tower `Type` (tower factory category 5, `1 << index`; the same
+value `CTowerFactory` lookup 0x390d24 takes to find the `STowerInfo`). The comparator tests it with
+`ror(type − 0x10000000, 28) ≤ 7` and bit mask `0x8b` (0x4429d0), i.e. exactly these four 64-bit values:
+
+| flag | tower |
+|---|---|
+| 0x10000000 | PortableLakePro |
+| 0x20000000 | PortableLake |
+| 0x40000000 | PontoonPro |
+| 0x80000000 | Pontoon |
+
+So Portable Lakes and Pontoons (the water platforms other towers are placed on) always update before
+every other tower. Among them, and among all other towers, order is by `y`. `std::sort` is not stable: towers with equal keys keep an order
 that depends on the libc++ algorithm, so a bit-exact port has to use the same algorithm.
 
 `CAircraftManager` uses the same vf5; its vf2 (0x3fcff4) adds the tower and then calls 0x4b4ba8 with
@@ -199,10 +213,8 @@ With `SpeedModifier = 0` the bonus is 0 at every round.
 
 ## Open questions
 
-- How `Default.mode`, the difficulty `.mode` and the mode `.mode` are merged into one
-  `SGameRulesInfo` (CGameScreen setup 0x5c0978 calls the factory merge 0x3bc18c more than once).
-- Which tower types carry the type flags 0x10000000, 0x20000000, 0x40000000, 0x80000000 (the
-  `CTowerFactory` flag table, category 4, is not recovered yet: `flag-tables.md`).
+- ~~Rule file merging~~: answered in [money-and-rules.md](money-and-rules.md) §6.
+- ~~Sort type flags~~: answered above (Portable Lake / Pontoon, tower category 5).
 - Meaning of the `[systems+0x188]+0xF0` byte that stops wave updates, and of the delayed tower list
   (`+0x58`; it compares against game time, probably co-op).
 - `CGameRules+0` is 1.0, or 2.0 when a flag at `[[factory+0x38]+0x58]+0x2C` is clear (0x3bf074); use not

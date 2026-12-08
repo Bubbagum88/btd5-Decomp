@@ -134,7 +134,8 @@ End-of-round cash, in `CGameScreen::OnRoundEnded` (vf28, 0x5ce354), when the fla
 bonus = (rules.MoneyPerRound + (int)((float)event.round + 99.0)) << doubleCash   // doubleCash: btd5_double_cash SKU owned
 AddCash(bonus)
 ```
-`event.round` is the round field of the round-ended event (+8); whether it is the finished round's
-1-based number (giving $100 after round 1) is not traced yet. No round modifier applies.
-`MoneyPerRound` is absent from the shipped mode files (0). Ported setup values: BTD5-bot
-`btd5/sim/src/modes.rs`.
+`event.round` (+8) is `roundManager+0x28`, the 1-based number of the round just finished, so
+round 1 pays $100 and round N pays `99 + N` (traced in [money-and-rules.md](money-and-rules.md) §5).
+No round modifier applies. `MoneyPerRound` is 0 in the normal modes; four special missions set it
+(§5 there). Buy/upgrade/sell prices and the rule-file merge order: [money-and-rules.md](money-and-rules.md).
+Ported setup values: BTD5-bot `btd5/sim/src/modes.rs`.

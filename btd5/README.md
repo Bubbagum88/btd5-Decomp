@@ -71,9 +71,12 @@ Always check the hash before applying offsets or labels from this repo.
   double cash), checked against community round totals (Easy/Medium exact); overkill carry-over
   (every child gets the full excess) and whole-destroy paying RBE; Bloon Trap cash; ammo refill
   on round start / tower placed; MultiFire, AreaOfEffect, ChainTasks; what `Game.save` holds.
+- **Money & rules** (`money-and-rules.md`): tower / upgrade / sell price formulas (round-half-up to $5,
+  sell = trunc(0.8 × spent)), event discounts, end-of-round bonus `99 + N`, the 1-based round counter,
+  and how Default → Difficulty → Mode → Map → mission `.mode` files overlay each other.
 - **Game loop** (`game-loop.md`): the `CGameSystemPointers` slots and per-tick order (bloons →
   weapon tasks → towers → waves → aircraft → bloon abilities → dead-target cleanup), tower update
-  order (`std::sort` by type flag then y), `SpeedModifier` (`CGameRules+0x20`) per difficulty.
+  order (`std::sort`: Portable Lake / Pontoon first, then by y), `SpeedModifier` (`CGameRules+0x20`) per difficulty.
 
 ### Other docs
 - **Co-op protocol** (`docs/coop-protocol.md`): lockstep on player inputs with host-chosen seeds and
