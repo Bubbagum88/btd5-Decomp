@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.65% total, 19.91% named code, 328 functions documented, 2319/18712 named</text>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.65% total, 19.92% named code, 330 functions documented, 2320/18712 named</text>
 <rect x="0" y="30" width="166.5" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="352.7" height="323.7" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
@@ -213,7 +213,7 @@
 <rect x="519.3" y="568.3" width="10.3" height="35.3" fill="#ad651d" stroke="#1b1f24" stroke-width="1"><title>CCollectableTask: 4632 bytes, 16 functions, 6 named, score 23.3%</title></rect>
 <rect x="519.3" y="603.5" width="10.3" height="35.0" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CRBELimitedProjectile: 4596 bytes, 16 functions, 3 named, score 18.1%</title></rect>
 <rect x="519.3" y="638.5" width="10.3" height="33.5" fill="#943b26" stroke="#1b1f24" stroke-width="1"><title>CCollectCollectableTask: 4400 bytes, 13 functions, 3 named, score 6.7%</title></rect>
-<rect x="529.6" y="568.3" width="97.0" height="103.7" fill="#a05022" stroke="#1b1f24" stroke-width="1"><title>72 more classes: 127816 bytes, 478 functions, 106 named, score 14.7%</title></rect>
+<rect x="529.6" y="568.3" width="97.0" height="103.7" fill="#a05022" stroke="#1b1f24" stroke-width="1"><title>72 more classes: 127816 bytes, 478 functions, 107 named, score 14.8%</title></rect>
 <text x="532.6" y="579.3" fill="#f0f6fc" font-size="9">72 more classes</text>
 <rect x="628.6" y="34.0" width="371.4" height="192.0" fill="#11151a" stroke="#1b1f24"/>
 <text x="632.6" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Third-party</text>

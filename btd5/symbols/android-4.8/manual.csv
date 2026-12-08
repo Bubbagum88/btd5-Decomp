@@ -383,3 +383,5 @@ addr,name,level
 0x541a0c,CDamageMultiplierStatusEffect::OnApply,documented
 0x541b7c,CDamageMultiplierStatusEffect::Update,documented
 0x541ee0,CDamageMultiplierStatusEffect::OnRemove,documented
+0x5650d0,CAreaOfEffectTask::CAreaOfEffectTask,documented
+0x565448,CAreaOfEffectTask::Update,documented

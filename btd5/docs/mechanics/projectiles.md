@@ -111,6 +111,50 @@ JSON mapping: `NumPersists` = pierce, `CollisionType` = Once/Continual/None,
 - Inline key strings in this function can be listed by rebuilding `mov/movk` immediates
   (Type, Name, Range, Amount, Duration, NumLoops, FireMode, NumJumps, SpinRate, Radius, Movement, …).
 
+## Area of effect — `CAreaOfEffectTask` (fire vf51 0x565110)
+
+Used by 70 weapon tasks: bomb explosions, Ice Tower freezes, Monkey Village/Engineer pulses, and others.
+JSON fields:
+
+| key | field | default (ctor 0x5650d0) |
+|---|---|---|
+| `Range` | +0x19c (× 0.625, towers-and-timing §0) | 0 |
+| (unnamed) | +0x1a0 | 1.5 |
+| task lifetime | +0x1a4 | 1.5 s |
+| `MaxTargets` | +0x1a8 (int) | not set by the ctor |
+| `UseRangeModifier` | +0x1ac | false |
+| `CanHitLead` | +0x1ad | true |
+
+Fire `(x, y, dx, dy)`:
+```
+SetPosition(x, y)
+filter = copy of the task's filter (GetWeaponInfo 0x3eed8c → +0x10), as a CBloonTargetingFilter
+if !task.CanSeeCamo (+0x198, 0x5869c8):  filter.AddRule(kind 1, property 2 status, 0x400)   // no camo
+if !CanHitLead:  filter.AddRule(kind 1, property 1 type, 0x100)     // no Lead
+                 filter.AddRule(kind 1, property 1 type, 0x1000)    // and no Golden
+bloonManager.filter = &filter
+r = UseRangeModifier ? TargetRange(task stack +0x28, Range) : Range
+list = FindAllInRange(x, y, r, manager)     // 0x400bf4: grid A cells (columns outer), then off-grid;
+                                            //   in range = fmadd(dx,dx,dy²) <= (HitAddon + r)²
+bloonManager.filter = default
+subtasks = GetSubtasks(info, task)          // 0x3eebdc
+for each subtask template:
+    if MaxTargets == 0 or list is empty: delete the template, next
+    for i in 0 .. : (stops at min(len(list), MaxTargets); MaxTargets −1 = no cap)
+        t = clone(template); register; t.FireAt(x, y, dx, dy, list[i])   // vf 0x198
+    delete the template
+```
+`Update` (vf3 0x565448): `lifetime −= dt`; at `<= 0` the task ends (vf 0x1a8). The AoE fires only
+once, when it is created.
+
+* **`MaxTargets` takes the first N in grid order, not the nearest N.** Grid order is grid A cells,
+  columns then rows, each cell list sorted by distance along the path (descending). After that
+  comes the off-grid list. Bloons in a lower-left cell are hit before closer bloons in a later cell.
+* Each subtask template is applied separately, so with several subtasks (Damage, StatusEffect), the
+  first subtask is applied to every chosen bloon, then the next subtask, and so on. Each one picks
+  from the same list.
+* `CanHitLead: false` also excludes **Golden** bloons.
+
 ## Not yet decompiled
 Other movement types (GoToTarget, Target, ReturnToSender, MotionCurve, RotateAroundTower),
-targeting filters (First/Last/Strong/Close), weapon firing cadence, AreaOfEffect.
+AreaOfEffect `Operation: SelectByType` (not read by the fire code above).
