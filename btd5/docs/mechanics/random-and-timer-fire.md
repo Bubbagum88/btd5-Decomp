@@ -15,7 +15,7 @@ Bloonberry creepers, Shadow Double, Swarm, Supply Drop and Whirlwind.
 | `OnlyTargetPathLocations` | +0x1a8 | bool | false |
 | `OnlyTargetPlacementLocations` | +0x1a9 | bool | false |
 | `PlacementTowerType` | +0x1b0 | tower-type bit mask, read only if the key above is present | 0 |
-| `Range` | +0x1bc | float | 10 |
+| `Range` | +0x1bc | float, scale 0.625 (towers-and-timing §0) | 10 (unscaled) |
 | `FireFullRange` | +0x1aa | bool | false |
 | `TargetIsWeaponTaskOrigin` | +0x1b8 | bool | false |
 | `MinimumRange` | +0x1c0 | float | 0 |
@@ -48,15 +48,15 @@ reaches `<= 0` it only stores the tower's position (tower vf 0x108). The shot go
 Each call takes the next minstd values from +0x1d8 (`s = s · 16807 mod 0x7fffffff`):
 
 ```
-R     = Range − 15
+R     = Range − 15                            // Range is already × 0.625
 θ°    = Lerp(0, 359, next · 2^-31)
 r     = FireFullRange ? R : next mod (int)R      // fcvtzs, then unsigned mod
 r     = r + MinimumRange
 off   = sqrt(r² + 0) · (cos θ, sin θ)            // θ in radians: θ° · π / 180
 ```
 
-Spike Factory (Range 100): r is an integer in [0, 84]. Banana Farm (Range 120, full range): r is
-always 105.
+Spike Factory (JSON Range 100 → 62.5, R = 47.5, (int)R = 47): r is an integer in [0, 46]. Banana
+Farm (JSON Range 120 → 75, full range): r is always 60.
 
 ### Fire (0x57c544)
 

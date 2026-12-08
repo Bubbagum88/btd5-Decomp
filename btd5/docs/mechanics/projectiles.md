@@ -159,6 +159,93 @@ The direct-hit bloon is in `found` when in range, so a bomb damages it through i
 grid A cells (columns outer, rows inner), each cell's list sorted by path distance descending,
 then the off-grid list.
 
+## MotionCurve movement (`CMotionCurveMovement`, ctor 0x590298)
+
+Boomerangs (Boomerang Thrower, Glaive Ricochet), all Spike Factory spikes, MOAB Mauler, Banana Skin
+Cannon, Cleansing Foam and aircraft use it. JSON (`CreateMovement`, case 0x3f7ee0):
+
+| Key | Offset | Reader | Default |
+|---|---|---|---|
+| `Speed` | +0x44 | float, scale 0.625 | 0 |
+| `TerminateAtEndOfCurve` | +0x4c | bool | false |
+| `ScaleCurvesByDirection` | +0x4e | bool | true |
+| `RandomDelay` | +0x50 | float | 0 |
+| `AngleOffset` | +0x38 | float (radians) | 0 |
+| `Curves` | +0x18 vector, 0x40 bytes each | list of `[P0, P1, P2, P3]` cubic Béziers (0x704f3c) | empty |
+
++0x4d (rotate curves by direction) is set true by the constructor and has no key. Runtime: +0x3c/+0x40
+start position, +0x48 distance along the current curve, +0x30 curve index, +0x34 loops done,
++0x54 delay, +0x58 time waited.
+
+### Curve object (0x40 bytes)
+
+`P0` +0x0, `P3` +0x8, `P1` +0x10, `P2` +0x18, sample table +0x20 (x, y, cumLen: 12 bytes each),
+dirty flag +0x38 (starts true). The table is built on first use (0x704ff0), with 300 samples:
+
+```
+for i in 0..299:                       // t never reaches 1
+    t = i / 300; u = 1 − t
+    t2 = t·t; u2 = u·u; t3 = t·t2; u3 = u·u2
+    B = ((P1·3)·t)·u2                  // per component
+    B = fma(P0, u3, B)
+    B = fma((P2·3)·t2, u, B)
+    B = fma(P3, t3, B)
+    m  = sqrt(fma(B.x, B.x, B.y·B.y))
+    mp = sqrt(fma(prev.x, prev.x, prev.y·prev.y))      // prev starts at (0, 0)
+    cum += fabs(m − mp)                // change in DISTANCE FROM THE ORIGIN, not the chord length
+    table[i] = (B, cum); prev = B
+```
+
+* `Length` (0x705234) = `table[299].cum − table[0].cum`. A curve that circles the origin
+  (a boomerang's return arc) has a "length" much shorter than its real arc.
+* `Eval(t)` (0x704f6c): `t = max(min(t, 1), 0)`, then `table[(u64)(t · 299.0f)].B`. It is a nearest-lower
+  lookup with no interpolation.
+* `Rotate(a)` (0x7052b4): each control point, in the order P0, P1, P2, P3, goes through polar form:
+  `θ = atan2(y, x)`, plus 2π if negative, then `r = sqrt(fma(x, x, y·y))` and `(x, y) = (r·cos(θ + a), r·sin(θ + a))`.
+* `Scale(s)` (0x7054c8): multiplies every control point by s.
+
+### Start (vf5, 0x59061c)
+
+```
+base start; start = pos; projectile.SetPosition(pos)
+for each curve:
+    if +0x4d: Rotate(wrap(atan2(dir.y, dir.x)) + AngleOffset)
+    if ScaleCurvesByDirection: Scale(sqrt(fma(dir.x, dir.x, dir.y·dir.y)))
+if RandomDelay != 0: delay = RandomDelay · tower.NextRandom() · 2^-31      // one tower RNG draw
+```
+
+`dir` is not normalised, so with `ScaleCurvesByDirection` the curve's unit (1, 0) maps to `pos + dir`.
+RandomFire passes its offset as `dir` (`random-and-timer-fire.md`), so a spike's curve
+`[0,0] [0.9,0] [1,0] [1,0]` ends exactly on the chosen spot.
+
+### Update (vf6, 0x590744)
+
+```
+if no projectile or projectile+0xd8: return
+if waited < delay: waited += dt; return
+d = fma(Speed, dt, d)                                  // +0x48
+if curve < count:
+    L = Length(curve)
+    if d / L < 1:
+        p = Eval(d / L)
+        projectile.SetPosition(start.x + p.x, p.y + start.y)
+        q = Eval(fma(Speed, dt, d) / L)                // one step ahead
+        v = q − p; n = sqrt(fma(v.x, v.x, v.y·v.y)); if n != 0: v /= n
+        projectile.SetDirection(v)                     // vf 0x188
+    else: d = 0; curve += 1                            // no move this frame; overshoot dropped
+else:
+    loops += 1
+    if loops < stack.MotionCurveLoops(1):              // 0x4bcf1c, uint
+        if projectile+0x118 == 0: projectile ID (+0x1c0) = NewID()   // 0x578b18: can hit the same bloons again
+        d = 0; curve = 0
+    else:
+        projectile.OnMovementEnd()                     // vf 0x1b0
+        if TerminateAtEndOfCurve: projectile.Destroy() // vf 0x1a8
+```
+
+Each curve switch and loop restart costs one frame with no movement. Positions are absolute: start
+plus the curve point, so the tower moving later does not move the projectile.
+
 ## Not yet decompiled
-Other movement types (GoToTarget, Target, ReturnToSender, MotionCurve, RotateAroundTower),
+Other movement types (GoToTarget, Target, ReturnToSender, RotateAroundTower),
 targeting filters (First/Last/Strong/Close), weapon firing cadence.
