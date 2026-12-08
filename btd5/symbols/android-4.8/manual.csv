@@ -32,7 +32,7 @@ addr,name,level
 0x4002d0,CBloonManager::FindStrong,ported
 0x4008a4,CBloonManager::FindClose,ported
 0x40069c,CBloonManager::FindFirstAnywhere,ported
-0x400bf4,CBloonManager::FindAllInRange,named
+0x400bf4,CBloonManager::FindAllInRange,ported
 0x43920c,CTargetingFilter::Matches,documented
 0x4390bc,CBloonTargetingFilter::GetProperty,documented
 0x448c40,CBloon::GetRBE,documented
@@ -250,6 +250,10 @@ addr,name,level
 0x4719e8,CGameProfile::GetSpecialEventA,named
 0x471a48,CGameProfile::GetSpecialEventB,named
 0x5c4c6c,CBaseFactory::InstantiateFromJSON,named
+0x821eec,Math::DegToRad,documented
+0x821f34,Math::Fmodf,documented
+0x821d74,Math::Fabs,documented
+0x4bc9d4,CModifierStack::GetWeaponTargetingArc,documented
 0x550e90,CStatusEffect::CStatusEffect,documented
 0x5612d8,CApplyStatusEffectTask::Fire,documented
 0x561240,CApplyStatusEffectTask::CApplyStatusEffectTask,named

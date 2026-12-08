@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.39% total, 19.54% named code, 246 functions documented, 2240/18712 named</text>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.39% total, 19.55% named code, 251 functions documented, 2244/18712 named</text>
 <rect x="0" y="30" width="163.9" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="353.4" height="323.1" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
@@ -35,7 +35,7 @@
 <rect x="112.7" y="412.4" width="32.7" height="32.2" fill="#b06e1c" stroke="#1b1f24" stroke-width="1"><title>CBaseDataList: 13180 bytes, 31 functions, 7 named, score 27.1%</title></rect>
 <rect x="145.4" y="412.4" width="31.1" height="32.2" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CAssetBag: 12520 bytes, 36 functions, 3 named, score 9.6%</title></rect>
 <rect x="176.5" y="412.4" width="30.5" height="32.2" fill="#8d2e2a" stroke="#1b1f24" stroke-width="1"><title>IAdListener: 12280 bytes, 37 functions, 3 named, score 1.6%</title></rect>
-<rect x="207.0" y="412.4" width="29.4" height="32.2" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CModifierStack: 11848 bytes, 47 functions, 13 named, score 23.6%</title></rect>
+<rect x="207.0" y="412.4" width="29.4" height="32.2" fill="#af681c" stroke="#1b1f24" stroke-width="1"><title>CModifierStack: 11848 bytes, 47 functions, 14 named, score 24.5%</title></rect>
 <rect x="236.4" y="412.4" width="29.1" height="32.2" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>DGAnalytics_Redshift: 11732 bytes, 23 functions, 5 named, score 25.6%</title></rect>
 <rect x="265.6" y="412.4" width="28.9" height="32.2" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>CUnzippedFile: 11616 bytes, 51 functions, 2 named, score 2.2%</title></rect>
 <rect x="294.4" y="412.4" width="28.6" height="32.2" fill="#a25321" stroke="#1b1f24" stroke-width="1"><title>CPlayServicesInterface: 11524 bytes, 95 functions, 5 named, score 16.1%</title></rect>
@@ -57,11 +57,11 @@
 <rect x="303.7" y="444.6" width="23.9" height="28.8" fill="#b3801d" stroke="#1b1f24" stroke-width="1"><title>CJSONWrapper: 8604 bytes, 17 functions, 9 named, score 36.7%</title></rect>
 <rect x="327.7" y="444.6" width="23.7" height="28.8" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>CInfoBoxPopUp: 8544 bytes, 22 functions, 2 named, score 13.6%</title></rect>
 <rect x="142.2" y="473.3" width="24.8" height="27.2" fill="#b6911e" stroke="#1b1f24" stroke-width="1"><title>GLRenderLayer: 8444 bytes, 26 functions, 12 named, score 45.1%</title></rect>
-<rect x="142.2" y="500.6" width="24.8" height="26.3" fill="#b3811d" stroke="#1b1f24" stroke-width="1"><title>CFile: 8148 bytes, 24 functions, 10 named, score 36.9%</title></rect>
+<rect x="142.2" y="500.5" width="24.8" height="26.2" fill="#b3811d" stroke="#1b1f24" stroke-width="1"><title>CFile: 8148 bytes, 24 functions, 10 named, score 36.9%</title></rect>
 <rect x="142.2" y="526.8" width="24.8" height="25.0" fill="#8f3329" stroke="#1b1f24" stroke-width="1"><title>StyledWriter: 7764 bytes, 21 functions, 2 named, score 3.2%</title></rect>
-<rect x="142.2" y="551.9" width="24.8" height="24.8" fill="#933927" stroke="#1b1f24" stroke-width="1"><title>C_NotificationsAndroid: 7680 bytes, 27 functions, 1 named, score 5.9%</title></rect>
-<rect x="142.2" y="576.6" width="24.8" height="24.3" fill="#b7991e" stroke="#1b1f24" stroke-width="1"><title>CMessageQueue: 7540 bytes, 16 functions, 10 named, score 49.2%</title></rect>
-<rect x="142.2" y="600.9" width="24.8" height="23.8" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>Math: 7396 bytes, 38 functions, 6 named, score 2.2%</title></rect>
+<rect x="142.2" y="551.8" width="24.8" height="24.7" fill="#933927" stroke="#1b1f24" stroke-width="1"><title>C_NotificationsAndroid: 7680 bytes, 27 functions, 1 named, score 5.9%</title></rect>
+<rect x="142.2" y="576.5" width="24.8" height="24.3" fill="#b7991e" stroke="#1b1f24" stroke-width="1"><title>CMessageQueue: 7540 bytes, 16 functions, 10 named, score 49.2%</title></rect>
+<rect x="142.2" y="600.8" width="24.8" height="24.1" fill="#8f3229" stroke="#1b1f24" stroke-width="1"><title>Math: 7472 bytes, 43 functions, 9 named, score 3.0%</title></rect>
 <rect x="142.2" y="624.8" width="24.8" height="23.6" fill="#b06e1c" stroke="#1b1f24" stroke-width="1"><title>CChest: 7332 bytes, 19 functions, 2 named, score 27.2%</title></rect>
 <rect x="142.2" y="648.4" width="24.8" height="23.6" fill="#943b27" stroke="#1b1f24" stroke-width="1"><title>CPoppingObject: 7324 bytes, 16 functions, 3 named, score 6.5%</title></rect>
 <rect x="167.0" y="473.3" width="24.2" height="23.1" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CJavaClass: 6972 bytes, 16 functions, 10 named, score 46.8%</title></rect>
@@ -69,11 +69,11 @@
 <rect x="215.2" y="473.3" width="24.0" height="23.1" fill="#b1721c" stroke="#1b1f24" stroke-width="1"><title>CBaseFileIO: 6920 bytes, 21 functions, 5 named, score 29.6%</title></rect>
 <rect x="239.2" y="473.3" width="23.5" height="23.1" fill="#b1711c" stroke="#1b1f24" stroke-width="1"><title>CSpriteFrame: 6776 bytes, 9 functions, 1 named, score 28.6%</title></rect>
 <rect x="262.7" y="473.3" width="22.6" height="23.1" fill="#984125" stroke="#1b1f24" stroke-width="1"><title>CExplodedPoppingObject: 6512 bytes, 20 functions, 3 named, score 9.0%</title></rect>
-<rect x="285.2" y="473.3" width="22.5" height="23.1" fill="#8f3129" stroke="#1b1f24" stroke-width="1"><title>CScissorObject: 6484 bytes, 17 functions, 2 named, score 2.7%</title></rect>
+<rect x="285.3" y="473.3" width="22.5" height="23.1" fill="#8f3129" stroke="#1b1f24" stroke-width="1"><title>CScissorObject: 6484 bytes, 17 functions, 2 named, score 2.7%</title></rect>
 <rect x="307.7" y="473.3" width="21.9" height="23.1" fill="#9c4824" stroke="#1b1f24" stroke-width="1"><title>CBeeSwarmMovement: 6324 bytes, 26 functions, 4 named, score 11.6%</title></rect>
 <rect x="329.6" y="473.3" width="21.8" height="23.1" fill="#9b4724" stroke="#1b1f24" stroke-width="1"><title>BA_UploadFile: 6284 bytes, 21 functions, 0 named, score 11.2%</title></rect>
 <rect x="167.0" y="496.4" width="2.8" height="175.6" fill="#8d2e2a" stroke="#1b1f24" stroke-width="1"><title>PNG_In_Memory: 6184 bytes, 35 functions, 0 named, score 1.4%</title></rect>
-<rect x="169.8" y="496.4" width="181.6" height="175.6" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>213 more classes: 399120 bytes, 1663 functions, 275 named, score 15.6%</title></rect>
+<rect x="169.8" y="496.4" width="181.6" height="175.6" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>213 more classes: 399044 bytes, 1658 functions, 275 named, score 15.6%</title></rect>
 <text x="172.8" y="507.4" fill="#f0f6fc" font-size="9">213 more classes</text>
 <rect x="353.4" y="34.0" width="274.4" height="380.1" fill="#11151a" stroke="#1b1f24"/>
 <text x="357.4" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Game core 24.6%</text>
@@ -370,11 +370,11 @@
 <rect x="996.9" y="532.8" width="0.3" height="1.1" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CAnimationEndedEvent: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
 <rect x="997.1" y="532.8" width="0.9" height="1.1" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>3 more classes: 12 bytes, 3 functions, 0 named, score 25.0%</title></rect>
 <rect x="627.8" y="535.9" width="221.7" height="138.1" fill="#11151a" stroke="#1b1f24"/>
-<text x="631.8" y="546.9" fill="#e6edf3" font-size="10" font-weight="bold">Bloons &amp; rounds 22.7%</text>
+<text x="631.8" y="546.9" fill="#e6edf3" font-size="10" font-weight="bold">Bloons &amp; rounds 22.8%</text>
 <rect x="629.8" y="549.9" width="39.4" height="31.3" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CBossFightPopUp: 16712 bytes, 21 functions, 8 named, score 46.9%</title></rect>
 <rect x="629.8" y="581.2" width="39.4" height="31.3" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CBossAbilitiesContainer: 16704 bytes, 24 functions, 2 named, score 23.6%</title></rect>
 <rect x="629.8" y="612.5" width="39.4" height="29.9" fill="#a6591f" stroke="#1b1f24" stroke-width="1"><title>CBloonvasionScreen: 15968 bytes, 30 functions, 5 named, score 18.4%</title></rect>
-<rect x="629.8" y="642.5" width="39.4" height="29.5" fill="#899c2b" stroke="#1b1f24" stroke-width="1"><title>CBloonManager: 15748 bytes, 25 functions, 19 named, score 66.9%</title></rect>
+<rect x="629.8" y="642.5" width="39.4" height="29.5" fill="#849c2c" stroke="#1b1f24" stroke-width="1"><title>CBloonManager: 15748 bytes, 25 functions, 19 named, score 68.7%</title></rect>
 <rect x="669.3" y="549.9" width="28.8" height="38.6" fill="#789d2f" stroke="#1b1f24" stroke-width="1"><title>CBloonFactory: 15036 bytes, 9 functions, 5 named, score 73.1%</title></rect>
 <rect x="669.3" y="588.5" width="28.8" height="29.0" fill="#a75b1f" stroke="#1b1f24" stroke-width="1"><title>CBloonvasionManager: 11284 bytes, 27 functions, 8 named, score 19.3%</title></rect>
 <rect x="669.3" y="617.5" width="28.8" height="28.2" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CBloonSpawningScreen: 10976 bytes, 22 functions, 2 named, score 15.7%</title></rect>
