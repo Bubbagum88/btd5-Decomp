@@ -124,6 +124,22 @@ Not ported yet: lives / Monkey Money / agent awards, collectable movement, magne
     excludes bloon type flags 0x100 (Lead) and 0x1000 (Golden). Full trace in `projectiles.md`.
   * Radius is fixed (+0x19c), or modifier-scaled if +0x1ac is set.
   * Applies the subtasks to every bloon found, up to `MaxTargets`.
+* **OverclockTask** (`COverclockTowerTask`, type 30, ctor 0x577304, 0x1b8 bytes; no JSON fields):
+  * Fire (vf51 0x577334) finds "GameScreen" and opens "TowerTargetScreen" with the task as its
+    target (+0x1a0 = game screen); nothing else happens yet.
+  * `CTowerTargetScreen` vf18 (0x5f3e8c), on a tap: candidates from 0x5f3b98 =
+    `CTowerManager::FindTowersInCircle(tap, 65)` (0x440e48: `fma(dx,dx,dy·dy) < r²` and the
+    manager's filter +0x90) minus towers with +0xf8 set. The nearest with `d² < 4225` (strict,
+    first wins ties) is stored at screen +0x1b0, screen +0x1d0 = 1, task +0x1a8 = 1 and task
+    +0x1ac = that tower's position. With no candidate the tap does nothing.
+  * Update (vf3 0x577470): while +0x1a8 is set it sends `SOpponentOverclock` (co-op, own towers
+    only), gathers the enabled subtasks (0x3eebdc) and fires each at +0x1ac (vf 0x198 with
+    +0x1b0 as the second argument), then Destroy. The Engineer's subtasks are two
+    `TowerModifier`s with `TargetIsWeaponTaskOrigin` (range 20, 60 s: Cooldown/FireDelay ×0.5,
+    and TargetRange ×1.25 for a Monkey Village) and an `Effect`.
+  * Co-op load / opponent path (0x5d526c): a type-30 task gets +0x1a8 = 1 and +0x1ac = tower
+    position + offset.
+  * Ported in bot #102 (`Sim::overclock_target`).
   * As a weapon's own task, `CWeapon::Fire` fires it at once at the fire position, so the search
     runs inside the tower update. Weapons built this way: Ice Tower, Arctic Wind, Ring of Fire,
     Monkey Sub pulse and Radioactive, Heli Downdraft and Razor Rotors, Ninja Kiwi pushback,
