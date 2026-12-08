@@ -365,3 +365,4 @@ addr,name,level
 0x448c64,CBloon::GetBaseSpeed,documented
 0x821f4c,Math::Lerp,documented
 0x821d80,Math::Sqrtf,documented
+0x4bef08,CWeaponSlot::ClearWeapon,documented
