@@ -111,6 +111,21 @@ JSON mapping: `NumPersists` = pierce, `CollisionType` = Once/Continual/None,
 - Inline key strings in this function can be listed by rebuilding `mov/movk` immediates
   (Type, Name, Range, Amount, Duration, NumLoops, FireMode, NumJumps, SpinRate, Radius, Movement, …).
 
+## Pierce through the tower stack — `CProjectile::FireAt` (0x5796c8), start
+Before anything else `FireAt` stores the target (+0x280) and folds pierce (`NumPersists`, +0x228)
+through the projectile's modifier stack (+0x170, a copy of the firing tower's stack):
+```
+if pierce != -1 && !ForcePersists(+0x288):
+    pierce = stack.PoppingPower((float)pierce)            // 0x4bcc94, int result
+    pierce = stack.PierceWithDoubleChance((float)pierce)  // 0x4bcd50 (double chance draw)
+```
+`ForcePersists` is a bool read by the projectile factory branch. Bomb Tower, Cluster Bombs, MOAB Mauler and the Sub missiles (Ballistic, First Strike) set it, so their explosion projectile keeps its JSON pierce.
+Infinite pierce (-1) is never scaled. So a Monkey Village / Monkey Fort popping-power buff adds
+pierce to every projectile, and Damage / CashPerPop / CanPopAllBloons come from the same stack in
+the damage task (damage.md), StatusDuration / StatusSpeedScale in the status task (status-effects.md).
+Child tasks fired later (MultiFire, TimerFire, RandomFire) carry the parent task's stack; that it is
+copied at fire time and not re-read from the tower is assumed.
+
 ## Collision task list — `CProjectile::FireAt` (0x5796c8)
 At fire time the projectile builds its collision list (+0x290), the tasks `OnHitBloon` runs:
 ```
