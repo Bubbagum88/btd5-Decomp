@@ -39,10 +39,10 @@ addr,name,level
 0x448c58,CBloon::GetTargetRadius,documented
 0x53228c,CWeapon::Fire,documented
 0x532b90,CWeapon::Clone,named
-0x4b7da0,CBaseTower::Update,documented
-0x4b838c,CBaseTower::UpdateWeapon,documented
+0x4b7da0,CBaseTower::Update,ported
+0x4b838c,CBaseTower::UpdateWeapon,ported
 0x531474,CWeapon::Update,ported
-0x5318fc,CWeapon::TryEngage,documented
+0x5318fc,CWeapon::TryEngage,ported
 0x531730,CWeapon::EnterIdle,documented
 0x3ec284,CWeaponFactory::Create,documented
 0x3dbe94,CTowerStatModifier::FromJSON,ported
@@ -425,3 +425,4 @@ addr,name,level
 0x821d8c,Math::Sinf,documented
 0x761400,Math::ClosestPointOnSegment,ported
 0x57c2f0,CRandomFireTask::CRandomFireTask,documented
+0x4befc4,CWeaponSlot::GetWeapon,named
