@@ -204,7 +204,7 @@ addr,name,level
 0x465be8,GameData::AdvanceClock,documented
 0x57a428,CProjectile::HitMoabOrAncestor,ported
 0x57632c,CProjectile::RecordMoabHit,ported
-0x57a5a8,CProjectile::Destroy,documented
+0x57a5a8,CProjectile::Destroy,ported
 0x4bce60,CModifierStack::EvalDamage,ported
 0x4bd1fc,CModifierStack::CanPopAllBloons,ported
 0x4485b8,CBloon::CBloon,documented
@@ -507,3 +507,12 @@ addr,name,level
 0x58f750,CGoToTargetMovement::Update,ported
 0x586934,CWeaponTask::SetupChildTask,documented
 0x578b18,CWeaponTask::NewProjectileID,named
+0x59369c,CRotateAroundTowerMovement::CRotateAroundTowerMovement,documented
+0x5936f8,CRotateAroundTowerMovement::Clone,documented
+0x593738,CRotateAroundTowerMovement::Init,ported
+0x5937a4,CRotateAroundTowerMovement::Update,ported
+0x5804f8,CRestoreAmmoTask::CRestoreAmmoTask,documented
+0x580548,CRestoreAmmoTask::Clone,documented
+0x5805b0,CRestoreAmmoTask::Fire,ported
+0x580624,CRestoreAmmoTask::Apply,ported
+0x5808b0,BitVector::FindFirstZero,named

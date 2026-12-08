@@ -369,6 +369,64 @@ Factory (`CreateMovement` 0x3f79fc): `Speed` and `NextTargetRange` at scale 0.62
 
 Ported in BTD5-bot `btd5/sim/src/go_to_target.rs`.
 
+## RotateAroundTower — `CRotateAroundTowerMovement` (movement type 2)
+Glaive Lord's glaives (Boomerang 4/x, weapon slot 1, `TotalAmmo` 1, cooldown 0). Object 0x28 bytes:
++0x14 angle, +0x18 `Offset`, +0x1c `Speed` (deg/s), +0x20 `InitialAngle`, +0x24
+`TerminateOnCompletedRevolution`. Ctor 0x59369c, clone vf2 0x5936f8. Factory (`CreateMovement`
+0x3f7b34) reads `Offset`, `InitialAngle`, `Speed` (all at scale 1, no 0.625), then the bool.
+```
+DirFromDegrees(a) (0x879e34) = (cos r · 1, sin r · 1), r = (a / 180) · 3.1415927
+Init (vf5 0x593738):  angle = InitialAngle
+                      pos = (Offset·cos + tower.x, Offset·sin + tower.y)       // fmul, then fadd
+Update (vf6 0x5937a4):
+    if proj dead (+0xd8): forget proj; return
+    if proj.weapon (+0xc8) is null: OnCutoff (vf 0x1b0); Destroy (vf 0x1a8); return
+    angle = fma(Speed, dt, angle)
+    SetPosition(Offset·cos + tower.x, Offset·sin + tower.y)
+    if TerminateOnCompletedRevolution and !(angle < InitialAngle + 360): Destroy   // no OnCutoff
+```
+
+## Destroy and terminate tasks — `CProjectile::Destroy` (vf 0x1a8, 0x57a5a8)
+```
+if dead (+0xd8): return
+if TasksToProcessOnTerminate (+0x1f8) not empty and
+   (!OnlyFireTerminateTasksOnZeroPersists (+0x238) or pierce (+0x228) == 0):
+    for t in GetIndexedSubtasks(+0x1f8) (0x579aa4):
+        vf57(t) (0x586934 setup); add to the task manager
+        t.FireAt(target (+0x280), pos, fireDir (+0x26c))     // vf 0x198
+dead = 1
+```
+Shipped terminate tasks: AreaOfEffect (Spike Mines, darts), RestoreAmmo (Glaive Lord), MultiFire
+(Whirlwind), StatusEffect (Bloonchipper), Collectable (Bloon Trap), Effect.
+
+## RestoreAmmo — `CRestoreAmmoTask` (task type 28)
+Ctor 0x5804f8 (`SlotIndex` default 2), clone vf48 0x580548. Factory 0x3f0e24: `Proxied` → +0x199,
+`Amount` → +0x19c (int), `RoundRobin` → +0x1a0, `SlotIndex` → +0x1a4 (+0x1a1 = it was present).
+`Fire` (vf51 0x5805b0): if the task has a tower (+0xd0) and `Amount != 0`: with `Proxied` and the
+unit is a `CAircraft`, use its owner (+0x3d0); apply (0x580624); then Destroy itself.
+```
+apply(tower):                                      // slots: tower+0x1e0, weapon = 0x4befc4(slot)
+  if !SlotIndexSet:
+      k = first slot with a weapon whose active flag (+0x40) is set, else 0
+      if RoundRobin:
+          full = bitset(nslots, 0)
+          loop:
+              if Amount < 1: break
+              w = weapon(k)
+              if w.Remaining (+0xf8) < w.Total (+0xf4): w.Remaining += 1; Amount -= 1
+              else: full[k] = 1
+              if no zero bit in full (0x5808b0 find-first-zero): break
+              k = (k + 1) % nslots
+      else: weapon(k).Remaining += Amount           // no cap
+  else:
+      if nslots <= SlotIndex: return
+      w = weapon(SlotIndex); if w.Total <= w.Remaining: return
+      w.Remaining += Amount
+```
+So each Glaive Lord glaive, after one revolution, gives one ammo back to the glaive weapon (the
+boomerang slot has `TotalAmmo` −1, so it counts as full), and the weapon throws a new pair.
+Ported in BTD5-bot (`rotate.rs`, `projectile::fire_terminate`, `Sim::restore_ammo`).
+
 ## Not yet decompiled
-Other movement types (ReturnToSender, RotateAroundTower),
+Other movement types (ReturnToSender),
 targeting filters (First/Last/Strong/Close), weapon firing cadence.
