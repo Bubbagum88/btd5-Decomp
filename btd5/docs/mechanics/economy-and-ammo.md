@@ -111,3 +111,30 @@ so traps keep full value after round 50. Capacity check: see known-bugs #10.
     time played, collectables, and Crucible / Mix-n-Match / Monkey Team / Bloon Hunt event state
   * per tower: everything `Save` writes
 * There is no RNG or seed key, so freeplay rounds after a reload come from a fresh `clock()` seed.
+
+## 7. Rules fields and the end-of-round bonus
+
+`CGameRuleFactory::Create` (0x3bc1d4) fills `SGameRulesInfo`; the `CGameRules` instance
+(`systems+0x190`) holds the same fields 4 bytes further on (its constructor 0x4b1174 copies
+`info+0x1c` to `+0x20`; the boss-damage cash handler reads `CashPerPopModifier` at `+0x1c` and
+`BossDamageCash` at `+0x30`).
+
+| JSON (`Rules`) | info offset | rules offset |
+|---|---|---|
+| `PriceModifier` | +0x10 | +0x14 |
+| `SellPriceModifier` | +0x14 | +0x18 |
+| `CashPerPopModifier` | +0x18 | +0x1c |
+| `SpeedModifier` | +0x1c | +0x20 |
+| `MoneyPerRound` (int) | +0x28 | +0x2c |
+| `BossDamageCash` (int) | +0x2c | +0x30 |
+
+End-of-round cash, in `CGameScreen::OnRoundEnded` (vf28, 0x5ce354), when the flag at
+`[screen+0x820]+5` is set and the screen mode (+0x544) is not 1:
+```
+bonus = (rules.MoneyPerRound + (int)((float)event.round + 99.0)) << doubleCash   // doubleCash: btd5_double_cash SKU owned
+AddCash(bonus)
+```
+`event.round` is the round field of the round-ended event (+8); whether it is the finished round's
+1-based number (giving $100 after round 1) is not traced yet. No round modifier applies.
+`MoneyPerRound` is absent from the shipped mode files (0). Ported setup values: BTD5-bot
+`btd5/sim/src/modes.rs`.

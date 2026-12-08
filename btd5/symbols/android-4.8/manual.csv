@@ -218,3 +218,4 @@ addr,name,level
 0x456e60,CMap::ComputePlayArea,documented
 0x456700,CMap::CanPlaceTowerRect,named
 0x3d4a9c,CTowerFactory::CreateFromJSON,documented
+0x5ce354,CGameScreen::OnRoundEnded,documented
