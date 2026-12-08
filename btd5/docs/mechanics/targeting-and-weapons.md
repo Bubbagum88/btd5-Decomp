@@ -131,6 +131,6 @@ for each task:
 "Every Nth shot" upgrades are exact: `shotCount % N == 0`, counted per weapon.
 
 ## Not yet written up
-Cooldown timer/`FireDelayTime` scheduling (tower update), `MultiFire`/`RandomFire`/
-`TimerFire`/`AreaOfEffect`/status-effect tasks, the other movement types — all present in the
-full dump; next passes.
+Cooldown timer/`FireDelayTime` scheduling (tower update), `AreaOfEffect`/status-effect tasks, the
+other movement types — all present in the full dump; next passes. `MultiFire` is in
+`multifire.md`; `RandomFire` and `TimerFire` are in `random-and-timer-fire.md`.

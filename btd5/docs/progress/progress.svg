@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.73% total, 20.01% named code, 340 functions documented, 2330/18712 named</text>
-<rect x="0" y="30" width="167.3" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.76% total, 20.05% named code, 348 functions documented, 2338/18712 named</text>
+<rect x="0" y="30" width="167.6" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="352.7" height="323.7" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
 <rect x="2.0" y="48.0" width="348.7" height="307.7" fill="#8b2b2b" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 1341532 bytes, 5723 functions, 0 named, score 0.0%</title></rect>
@@ -145,10 +145,10 @@
 <rect x="518.2" y="303.7" width="36.6" height="13.1" fill="#b2791c" stroke="#1b1f24" stroke-width="1"><title>CGameRules: 5964 bytes, 17 functions, 9 named, score 32.9%</title></rect>
 <rect x="554.8" y="303.7" width="36.4" height="13.1" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>COdysseyPathDisplay: 5940 bytes, 23 functions, 2 named, score 39.4%</title></rect>
 <rect x="591.3" y="303.7" width="35.3" height="13.1" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>*CBaseFactory: 5760 bytes, 19 functions, 19 named, score 60.0%</title></rect>
-<rect x="518.2" y="316.8" width="108.4" height="96.2" fill="#a95f1e" stroke="#1b1f24" stroke-width="1"><title>63 more classes: 129752 bytes, 444 functions, 121 named, score 20.8%</title></rect>
+<rect x="518.2" y="316.8" width="108.4" height="96.2" fill="#aa5f1e" stroke="#1b1f24" stroke-width="1"><title>63 more classes: 129752 bytes, 444 functions, 122 named, score 21.0%</title></rect>
 <text x="521.2" y="327.8" fill="#f0f6fc" font-size="9">63 more classes</text>
 <rect x="352.7" y="415.0" width="275.9" height="259.0" fill="#11151a" stroke="#1b1f24"/>
-<text x="356.7" y="426.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 28.4%</text>
+<text x="356.7" y="426.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 28.7%</text>
 <rect x="354.7" y="429.0" width="60.7" height="99.8" fill="#889c2b" stroke="#1b1f24" stroke-width="1"><title>CWeaponFactory: 76944 bytes, 42 functions, 14 named, score 67.1%</title></rect>
 <text x="357.7" y="440.0" fill="#f0f6fc" font-size="9">CWeaponF…</text>
 <rect x="354.7" y="528.8" width="60.7" height="78.1" fill="#b79b1f" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 60224 bytes, 58 functions, 16 named, score 50.2%</title></rect>
@@ -158,7 +158,7 @@
 <rect x="415.4" y="429.0" width="60.9" height="43.3" fill="#b58e1e" stroke="#1b1f24" stroke-width="1"><title>CUpgradeShopScreen: 33532 bytes, 75 functions, 7 named, score 43.4%</title></rect>
 <text x="418.4" y="440.0" fill="#f0f6fc" font-size="9">CUpgrade…</text>
 <rect x="476.3" y="429.0" width="44.7" height="43.3" fill="#b06e1c" stroke="#1b1f24" stroke-width="1"><title>CTowerManager: 24640 bytes, 54 functions, 11 named, score 27.4%</title></rect>
-<rect x="521.1" y="429.0" width="37.0" height="43.3" fill="#b2771c" stroke="#1b1f24" stroke-width="1"><title>CBaseTower: 20364 bytes, 72 functions, 19 named, score 31.7%</title></rect>
+<rect x="521.1" y="429.0" width="37.0" height="43.3" fill="#b2771c" stroke="#1b1f24" stroke-width="1"><title>CBaseTower: 20364 bytes, 72 functions, 20 named, score 31.7%</title></rect>
 <rect x="558.0" y="429.0" width="34.5" height="43.3" fill="#a35321" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionScreen_Phone: 19008 bytes, 40 functions, 4 named, score 16.2%</title></rect>
 <rect x="592.6" y="429.0" width="34.1" height="43.3" fill="#ab621d" stroke="#1b1f24" stroke-width="1"><title>CMonkeyLabScreen: 18764 bytes, 34 functions, 4 named, score 22.2%</title></rect>
 <rect x="415.4" y="472.4" width="34.7" height="38.4" fill="#b27a1c" stroke="#1b1f24" stroke-width="1"><title>CPreferredMonkeyManager: 16920 bytes, 25 functions, 6 named, score 33.3%</title></rect>
@@ -205,10 +205,10 @@
 <rect x="499.3" y="632.1" width="20.0" height="20.0" fill="#963e26" stroke="#1b1f24" stroke-width="1"><title>CSacrificeTask: 5084 bytes, 13 functions, 3 named, score 7.7%</title></rect>
 <rect x="499.3" y="652.1" width="20.0" height="19.9" fill="#9c4923" stroke="#1b1f24" stroke-width="1"><title>CWeaponTask: 5044 bytes, 23 functions, 3 named, score 12.0%</title></rect>
 <rect x="519.3" y="547.2" width="18.5" height="21.1" fill="#a04e22" stroke="#1b1f24" stroke-width="1"><title>CCreateTowerTask: 4952 bytes, 17 functions, 6 named, score 14.2%</title></rect>
-<rect x="537.8" y="547.2" width="18.2" height="21.1" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CRandomFireTask: 4868 bytes, 12 functions, 1 named, score 3.4%</title></rect>
+<rect x="537.8" y="547.2" width="18.2" height="21.1" fill="#b37e1d" stroke="#1b1f24" stroke-width="1"><title>CRandomFireTask: 4868 bytes, 12 functions, 5 named, score 35.6%</title></rect>
 <rect x="556.0" y="547.2" width="18.1" height="21.1" fill="#9b4724" stroke="#1b1f24" stroke-width="1"><title>CTextEffectTask: 4848 bytes, 18 functions, 3 named, score 11.3%</title></rect>
 <rect x="574.1" y="547.2" width="17.8" height="21.1" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>SSpecialityBuildingPurchasedEvent: 4756 bytes, 9 functions, 0 named, score 1.1%</title></rect>
-<rect x="591.9" y="547.2" width="17.4" height="21.1" fill="#a05022" stroke="#1b1f24" stroke-width="1"><title>CTimerFireTask: 4656 bytes, 15 functions, 4 named, score 14.8%</title></rect>
+<rect x="591.9" y="547.2" width="17.4" height="21.1" fill="#ac631d" stroke="#1b1f24" stroke-width="1"><title>CTimerFireTask: 4656 bytes, 15 functions, 6 named, score 22.4%</title></rect>
 <rect x="609.3" y="547.2" width="17.4" height="21.1" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CGlueStatusEffect: 4648 bytes, 16 functions, 2 named, score 9.6%</title></rect>
 <rect x="519.3" y="568.3" width="10.3" height="35.3" fill="#ad651d" stroke="#1b1f24" stroke-width="1"><title>CCollectableTask: 4632 bytes, 16 functions, 6 named, score 23.3%</title></rect>
 <rect x="519.3" y="603.5" width="10.3" height="35.0" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CRBELimitedProjectile: 4596 bytes, 16 functions, 3 named, score 18.1%</title></rect>

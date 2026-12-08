@@ -1,0 +1,121 @@
+# RandomFire and TimerFire tasks (Android 4.8)
+
+Build: Android 4.8. Addresses are image offsets. Both tasks are built by the weapon task factory
+(0x3ef814): `RandomFire` at 0x3f0b40, `TimerFire` at 0x3f03a4.
+
+## RandomFire (`CRandomFireTask`, ctor 0x57c2f0)
+
+Used by Spike Factory (all spike weapons), Banana Farm, Mortar, Engineer sentries and traps,
+Bloonberry creepers, Shadow Double, Swarm, Supply Drop and Whirlwind.
+
+### Fields
+
+| Key | Offset | Reader | Default |
+|---|---|---|---|
+| `OnlyTargetPathLocations` | +0x1a8 | bool | false |
+| `OnlyTargetPlacementLocations` | +0x1a9 | bool | false |
+| `PlacementTowerType` | +0x1b0 | tower-type bit mask, read only if the key above is present | 0 |
+| `Range` | +0x1bc | float | 10 |
+| `FireFullRange` | +0x1aa | bool | false |
+| `TargetIsWeaponTaskOrigin` | +0x1b8 | bool | false |
+| `MinimumRange` | +0x1c0 | float | 0 |
+| `WaitTimeRange` | +0x1c4 min, +0x1c8 max | 2 doubles, stored only if present | 0, 0 |
+
+Runtime: +0x1cc delay left, +0x1d0/+0x1d4 tower position, +0x1d8 minstd seed, +0x1a0 target.
+
+### Start (vf51, 0x57c468)
+
+```
+u    = tower.NextRandom()                       // 0x4b98c4, one tower RNG draw
+seed = u mod 0x7fffffff; if seed == 0: seed = 1
+seed = seed · 16807 mod 0x7fffffff              // minstd, stored at +0x1d8
+delay = Lerp(WaitMin, WaitMax, seed · 2^-31)    // 0x821f4c → +0x1cc
+target = param
+if FireFullRange and OnlyTargetPathLocations: FireFullRange = false
+if delay <= 0: pos = (x, y) param; Fire()       // same frame
+```
+
+So Spike Factory (`FireFullRange: true` + path only) really uses a random radius.
+
+### Update (vf3, 0x57cadc)
+
+Skipped while +0xd8 is set. If `delay <= 0`, it fires. Otherwise `delay -= dt`, and when that
+reaches `<= 0` it only stores the tower's position (tower vf 0x108). The shot goes out on the
+**next** update, one frame late.
+
+### Random offset (0x57c33c)
+
+Each call takes the next minstd values from +0x1d8 (`s = s · 16807 mod 0x7fffffff`):
+
+```
+R     = Range − 15
+θ°    = Lerp(0, 359, next · 2^-31)
+r     = FireFullRange ? R : next mod (int)R      // fcvtzs, then unsigned mod
+r     = r + MinimumRange
+off   = sqrt(r² + 0) · (cos θ, sin θ)            // θ in radians: θ° · π / 180
+```
+
+Spike Factory (Range 100): r is an integer in [0, 84]. Banana Farm (Range 120, full range): r is
+always 105.
+
+### Fire (0x57c544)
+
+```
+off = RandomOffset()
+if OnlyTargetPathLocations:
+    try: (path, d) = CPathManager::FindNearestPathPoint(15, pos + off)   // 0x559758
+    up to 101 retries with a new RandomOffset each
+    if found: off = CPath::SampleAtDistance(path, d) − pos
+              unless the owner flag +0xef is set, tower.lastPathOffset = off   // 0x4b7c4c → +0x224/+0x228
+    else if tower.lastPathOffset.x != −1:
+              off = lastPathOffset + (rand() % 10 − 5, rand() % 10 − 5)       // libc rand(), not the game RNG
+    else: keep the last off
+elif OnlyTargetPlacementLocations:
+    make a temporary tower of PlacementTowerType's first set bit (".tower", 0x3e2730)
+    clamp pos + off to the screen bounds; place the temp tower there
+    if !CMap::CanPlace (0x4563b4): up to 30 retries with a new RandomOffset
+    destroy the temp tower (CanPlace failing on all 31 still fires at the last point)
+for each subtask (CWeaponFactory::GetSubtasks 0x3eebdc):
+    setup (task vf 0x1c8), add to the projectile manager
+    if TargetIsWeaponTaskOrigin: projectile.Fire(pos + off, dir 0)
+    else:                        projectile.Fire(pos, dir off, target)   // travels out to the spot
+task finish (vf 0x1a8)
+```
+
+The path search keeps the nearest path within distance 15 of the point, across all paths. The
+path-mode fallback uses libc `rand()`, so a replay that hits it can't be reproduced from the game
+seed.
+
+## TimerFire (`CTimerFireTask`, ctor 0x583b54)
+
+Used by Bloonchipper Supa-Vac, MOAB Assassin, Super Monkey Storm, Bloonsday Device, Radadactyl,
+Exploding Pineapple and the Pineapple Present.
+
+### Fields
+
+| Key | Offset | Reader | Default |
+|---|---|---|---|
+| `TimeDelay` | +0x1b8 | float | 1 |
+| `InitialTime` | +0x1bc (timer) | float; if absent, = `TimeDelay` | `TimeDelay` |
+| `SpriteList` | +0x1a0 | list (countdown frames) | empty |
+| `CompoundSprite` | +0x1d0 (vf58) | sprite | none |
+| `Loops` | +0x1e0 | bool | false |
+| `NumLoops` | +0x1e4, copied to +0x1e8 on clone (vf48) | int | 0 |
+
+### Update (vf3, 0x583f10)
+
+```
+timer -= dt
+if timer <= 0:
+    timer = 0
+    for each subtask: setup, add to the projectile manager,
+        projectile.Fire(task position (vf 0x108), dir (+0x1c0, +0x1c4), target +0x1c8)
+    if Loops and loopsLeft >= 1: loopsLeft -= 1; timer = TimeDelay   // overshoot dropped
+    else: finish (vf 0x1a8)
+```
+
+It fires `NumLoops + 1` times with `Loops`, or once without. The first shot comes after
+`InitialTime`. The overshoot past 0 is dropped on each reload, so over a whole run the gaps drift
+late by up to one frame each. The sprite countdown (vf55, 0x5840a0) shows frame
+`clamp(int(f(timer / TimeDelay · n)), 0, n − 1)` of `SpriteList`, where f is 0x821dc0 (a rounding
+helper, not traced).
