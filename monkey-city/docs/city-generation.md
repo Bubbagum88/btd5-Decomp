@@ -20,7 +20,7 @@ Terrain codes (bits 9–12), named from the step that writes each and `TerrainDe
 equals a real terrain. Every step writes a whole code (the compiler's mask-and-or pairs all assign
 the full 4 bits).
 
-Neighbour order (Windows 0x116c740, Android 0x16bc790), clockwise from north:
+Neighbour order (Windows 0x116c740, Android 0x15bc790), clockwise from north:
 (0,−1) (1,−1) (1,0) (1,1) (0,1) (−1,1) (−1,0) (−1,−1).
 
 The village is 3 × 3 tiles with its top-left at (width/2 − 1, height/2 − 1) = (29, 25).
