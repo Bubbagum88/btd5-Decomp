@@ -70,7 +70,7 @@ addr,name,level
 0x531160,CWeapon::OnTowerSpawned_thunk,named
 0x530ffc,CWeapon::OnRoundEnded,documented
 0x585a10,CTrapBloonTask::OnHitBloon,documented
-0x575ab8,CMultiFireTask::Fire,documented
+0x575ab8,CMultiFireTask::Fire,ported
 0x565110,CAreaOfEffectTask::Fire,documented
 0x56784c,CChainWeaponTask::Fire,documented
 0x567a50,CChainWeaponTask::Update,documented
@@ -289,3 +289,10 @@ addr,name,level
 0x376450,JSON_PropertyReader::TryReadInt,ported
 0x3dac44,CTowerFactory::CreateWeaponInSlot,named
 0x3ee644,CWeaponFactory::GetWeaponTasks,documented
+0x575c30,CMultiFireTask::FireShots,ported
+0x821f10,Math::RadToDeg,ported
+0x879e34,Math::DirFromDegrees,ported
+0x5760bc,CMultiFireTask::Update,documented
+0x5756e0,CMultiFireTask::CMultiFireTask,documented
+0x576188,CMultiFireTask::AcquireTarget,named
+0x3eebdc,CWeaponFactory::GetSubtasks,named
