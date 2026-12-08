@@ -321,9 +321,11 @@ parent through the status copy). Dispatch calls the subscribers at once.
 
 Port: BTD5-bot #106 (`LiveSpawnWatch`, `Sim::bloon_spawned`).
 
+ShredBloon, BloonChipperSuck and MoveOnCurve: see [bloonchipper.md](bloonchipper.md).
+
 ## Not traced yet
 
-MoveOnCurve / Vac / BloonChipperSuck movement, ShredBloon, BeeSting, what `NumPersists` (+0x28/+0x2c) does in general, `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
+Vac (Supa-Vac), Daze, what `NumPersists` (+0x28/+0x2c) does in general, `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
 
 ## Bee statuses
 
