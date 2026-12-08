@@ -14,6 +14,16 @@ vector of 16-byte tiles. A new tile (0x86cf54) has word 0 = `0x1fb00` in its low
 left as allocated), word 1 left as allocated, words 2 and 3 zero. Word 0: river shape in bits 3–5, terrain
 code in bits 9–12.
 
+Terrain codes (bits 9–12) follow the game's name table (`TerrainTypeFromString`, Android 0x8618ac;
+the names sit in that order in .rodata): 0 Grass, 1 Forest, 2 HeavyForest, 3 Hills, 4 Mountain,
+5 Volcano, 6 Snow, 7 Desert, 8 River, 9 Jungle, 10 Ruins, 11 Lake, 12 Edge, 13 none. Bits 17–23
+hold the tile's difficulty; words 2 and 3 two floats set by the Difficulty step. A new tile holds 13, and the game's terrain getter returns −1 for it, so it never
+equals a real terrain. Every step writes a whole code (the compiler's mask-and-or pairs all assign
+the full 4 bits).
+
+Neighbour order (Windows 0x116c740, Android 0x15bc790), clockwise from north:
+(0,−1) (1,−1) (1,0) (1,1) (0,1) (−1,1) (−1,0) (−1,−1).
+
 The village is 3 × 3 tiles with its top-left at (width/2 − 1, height/2 − 1) = (29, 25).
 
 ## Seeding (0x875690)
@@ -91,7 +101,105 @@ down, or one row above it going up, and stops when it reaches row 0 or row heigh
    (step, previous step): (−1,−1) 1/4, (−1,0) 3/5, (0,−1) 2/6, (0,+1) 5/3, (+1,0) 6/2, (+1,+1) 4/1
    (going down / going up); anything else 0.
 
-Not yet checked against a real city: that needs a save's `TerrainSeed` and its tiles.
+### Perlin noise (Android 0x85ad30 ctor, 0x85b000 sampler, 0x85b0b8 one octave; Windows 0x5e05d0,
+0x5e07c0, 0x5e0820, shuffle 0x5e0d30)
+
+* Octave i: frequency 2^i (an int), amplitude persistence^i; then every amplitude is multiplied by
+  `1/sum` (not divided by the sum).
+* Permutation: Ken Perlin's reference table (Windows 0xf8dd38). Seed 0 keeps it; otherwise an
+  inside-out Fisher–Yates with a `CRndm` on the seed: `p[0]=ref[0]; for i in 1..255: j = draw % (i+1);
+  p[i] = p[j]; p[j] = ref[i]`, then duplicated to 512 entries.
+* One octave is Ken Perlin's improved noise at (f·x, f·y, f·z): fade `((t·6−15)·t+10)·t·t·t`,
+  lerp `(b−a)·t+a`, the standard `grad` (h & 15).
+* Sampler: `x/scale_x`, `y/scale_y`, z = 48454.5; sum of octaves × amplitude; returns
+  `(int)((n·0.5+0.5)·255)`; 127 if there are no octaves.
+* **No fused multiply-add on either build**: the Android noise code has no `fmadd`/`fmsub` (checked in
+  the disassembly, 0x85b000–0x85b41c), and the Windows build uses plain SSE2 doubles, so both give
+  identical maps.
+
+Noises used: main (3 octaves, 0.5, sub-seed 1, scale 7), Forest (2, 0.5, sub-seed 4, scale 3.5),
+Jungle (3, 0.5, sub-seed 7, scale 7), Desert (2, 0.5, sub-seed 9, scale 4.5). Factories:
+`boost::make_shared<CTerrainGenStep_*>` at 0x864394 (Forest), 0x864528 (Hills), 0x8646c4 (Jungle),
+0x864858 (Lakes), 0x864aa8 (Desert).
+
+### Forest, Hills, Jungle, Desert
+
+Each walks the map row by row (y outer), skipping the village and river tiles, and samples a noise at
+the tile's (x, y):
+
+| Step | Noise | Rule |
+|---|---|---|
+| Forest (Windows 0x5e9a20) | Forest | 161+ → heavy forest, 126–160 → forest |
+| Hills (Windows 0x5e9d20) | main | 173+ → volcano, 155–172 → mountain, 148–154 → hills |
+| Jungle (Windows 0x5e9f10) | Jungle | 159+ → jungle |
+| Desert (Windows 0x5e9150) | main and Desert | also skips lakes; main < 115 **and** Desert > 149 → desert |
+
+### Lakes (Windows 0x5ea0d0)
+
+A `CRndm` on sub-seed 8 plus the main noise. Pass 1, row by row: a tile outside the village that is
+neither river nor next to one (`TerrainGrid::IsOrNextTo`, Android 0x865b08, Windows 0x5eccc0) and
+whose main sample is 69, 70, 150 or 151 starts a lake: `n = draw % 3 + 5`, then
+`LakeShape` (Android 0x866e68, Windows 0x5eba00), a self-avoiding random walk of n steps: each step
+draws `d = draw & 7` and turns clockwise through the neighbour order past visited tiles (if all 8 are
+visited it steps onto the last one tried). Pass 2: every lake tile inside the map, outside the village
+and not on or next to a river becomes lake (11).
+
+### Snow (Windows 0x5ea590)
+
+`CRndm` on sub-seed 6. Ghidra types the locals as floats; they are ints. Draws in order:
+
+```
+x0 = village.x + side() * (10 + r % (width/2 - 10))      # r % m only if m > 0
+y0 = village.y + side() * (10 + r % (height/2 - 10))
+3 times: x_i = x0 + side() * (r % 3 + 1) ; y_i = y0 + side() * (r % 3 + 1)   # draw order: x size, x side, y size, y side
+side(): draw / 2147483646.0 < 0.5 ? +1 : -1
+```
+
+Every tile outside the village that is neither river nor next to one, with `sqrtf(dx² + dy²) <= 3`
+to any of the 4 centres, becomes snow (6).
+
+### Corrections (Windows 0x5e8f00)
+
+Walks the ring around the village (the village grown by 1) from its top-left: right, down, left, up,
+sides `w+2`, `h+2`, `w+2`, `h+2` tiles; the walk stops on each corner and starts the next side there,
+so corners are visited twice. A tile whose definition has `levelModifier != 0` (volcano 5, snow 1,
+jungle 3) or that is hills, river or lake is re-rolled with a `CRndm` on sub-seed 14:
+`{grass, forest, heavy forest, mountain, grass}[draw % 5]`. Tiles with no definition (ruins) are skipped.
+
+`CTerrainDefinition` layout (Android / Windows): type +0x8 / +0x4, special item +0xc / +0x8,
+`levelModifier` +0x10 / +0xc, ground type – / +0xac. Definitions are indexed by type code
+(`CTerrainDefinitionManager`, Android 0x85e2e8 loop).
+
+### Difficulty (Windows 0x5e9380)
+
+`CRndm` on sub-seed 15; two draws per tile, every tile row by row, village included:
+
+```
+d = Chebyshev distance to the village rectangle (0 inside)
+difficulty = TerrainDifficulty.json[d - 1] (last entry past the end), 0 inside       -> bits 17-23
+scale = max(1, (float)(difficulty * 0.1))
+word2 = roundf((2u - 1) * scale), u = (float)draw / 2^31; 0 when d == 1           (f32 bits)
+word3 = (difficulty <= 4 ? 0.5 : 1) * (float)draw / 2^31                         (f32 bits)
+```
+
+Then the **starting tile** (village.x + w, village.y), right of the village's top row: terrain grass,
+ground type from the grass definition, word2 = 0.0, word3 = −1.0, and if the grass definition has a
+`Grass1Def` variation, word3 = its index / variation count.
+
+### Checked against a real city
+
+A Steam city save (`Profile.save`: see `monkey-city/tools/read_save.py` in the bot repo; the archive's
+password is in `secrets/bmc/bmc.env`) gave `TerrainSeed` 1767701723 with no `TerrainMods`. Every river,
+lake, desert, hills, mountain, volcano and jungle tile in eight screenshots around the village lines up
+with the port's output. The one tile that differed after Desert, the starting tile, is grass in the game,
+and the port turns it into grass at the Difficulty step.
+
+Save format: ZipCrypto archive written by minizip with `crcForCrypting = 0`, so each member's password
+check byte is 0 and stock unzip tools reject the right password. Members: `Profile.data` (DGDATA →
+JSON; `Cities[].TerrainSeed`, `TerrainVersion`, `TerrainMods`) and `City_N.data` (binary, magic
+`CMKN`; its stored CRC does not match the data). Steam keeps it at
+`<Steam>/userdata/<account>/1252780/local/Data/Docs/<NK id>/Profile.save`
+(`CProfileControl::SaveThread`, Android 0x7f89dc).
 
 ## Terrain data (`Assets/JSON/Terrain/`)
 

@@ -1,2 +1,11 @@
 addr,name,level
 0x5ebce0,CTerrainGenStep_River::Carve,ported
+0x5e05d0,Perlin::Perlin,ported
+0x5e0780,Perlin::~Perlin,named
+0x5e07c0,Perlin::Sample,ported
+0x5e0820,Perlin::Noise,ported
+0x5e0d30,Perlin::Shuffle,ported
+0x5eba00,CTerrainGenStep_Lakes::LakeShape,ported
+0x5ecb50,TerrainSample,named
+0x5eccc0,TerrainGrid::IsOrNextTo,ported
+0x5ecd90,TerrainGrid::IsTerrain,ported
