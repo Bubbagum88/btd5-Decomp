@@ -42,6 +42,11 @@ of frame rate or fast-forward.
 
 * Walks the weapon slots (vector at tower+0x1e0) and calls `CBaseTower::UpdateWeapon` (0x4b838c).
 * Round-robin slot mode at +0x22d.
+* Normal mode (+0x22d clear, 0x4b8024): for each slot k in order, `w = slot.weapon` (0x4befc4,
+  slot +0x08; an empty slot is skipped), `w+0x40 = IsWeaponActive(stack, slot.active(+0x10), k)`
+  (0x4bd4ec), then `UpdateWeapon(w)`. Every slot updates each tick, so e.g. the Engineer's
+  slot 0 (`SpawnTurret`, TargetRange 1) and slot 1 (`NailGun`) run side by side. A true
+  return increments tower +0x2d4.
 * Temporary towers: their lifetime accumulates in +0x180 against the limit at +0x17c, and the expired flag is +0x184.
 
 `UpdateWeapon` (0x4b838c), for slot weapon `w`:
