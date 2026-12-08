@@ -115,6 +115,40 @@ The Ace flies a `CPath` (`+0x310`, the chosen flight-path shape), scaled by `+0x
 * `+0x310` set, not joined: **join**, 0x4b4140;
 * no path: follow the parent (above).
 
+### Shapes and placement
+
+The shapes are the aircraft manager's graph (+0xf0), built once by 0x3fc7f0 in unit size. Each
+arc is 201 points 1.8° apart. The angle `a` is stepped in f32 (`a += ±1.8f`) and sampled as
+`sincos((double)(a / 180f) · π)`. Each coordinate is `(float)(v · k)` plus the arc's f32 offset:
+
+| node | arcs | shape |
+|---|---|---|
+| 0 | 90°→ −1.8: `(c/2, s/2 − ½)`; then 270°→ +1.8: `(c/2, s/2 + ½)` | vertical figure eight (through 0,0) |
+| 1 | 180°→ −1.8: `(c/2 + ½, s/2)`; then 0°→ +1.8: `(c/2 − ½, s/2)` | horizontal figure eight |
+| 2 | 0°→ +1.8: `(0.75c, 0.75s)` | circle, radius 0.75 |
+
+Each node is added with `AddNode` (0x587824). An `AddLink` with all-zero arguments is also made;
+no one-node path uses it.
+
+`DefaultFlightPath` (int → +0x318, `CTowerFactory::vf5` 0x3d4de4; the Ace's file has none → 0).
+At placement, `CBaseTower::InitChildren` (0x4b93c0; from `CGameScreen::vf53` and from
+`ApplyTowerUpgrade`) does this for each child:
+- `InitParts` (0x4b2d4c; the carrier planes' attached parts);
+- `SetPathCentre(pad.pos)` (0x4b3cb8): `+0x32c = pad.pos`, then `+0x310 = new CPath(manager
+  graph)` built from `[+0x318]`.
+
+The constructor leaves `+0x31c = 1` (joined) and `+0x320 = 0`, so a new Ace starts on its path at
+distance 0. `SetFlightPath` (0x4b3d94, the shape buttons) sets `+0x31c` from its argument. The
+upgrade screen passes 0, so the Ace joins the new shape (0x4b4140).
+
+`SetCustomPath` (0x4b3bb4) builds +0x308/+0x310 from a point list (a one-node graph of its own).
+
+`CAircraftPathScreen::OnTap` (0x5a1738) checks a tap; within 10 of something (0x4569b4) it is
+ignored. Its state +0x1f0:
+- 0 → first patrol point;
+- 1 → second point, then `SetFlightMode(Patrol)`, `patrol = [p0, p1]`, `+0x378 = 0`;
+- 2 → `SetFollowPoint`.
+
 ### On the path (0x4b3f38)
 ```
 d (+0x320) = d + dt * (speed(+0x3dc) / scale)          // path distance in local units
@@ -126,6 +160,10 @@ dir (+0x324) = normalize(s.dir)
 SetPosition(s.point * scale + centre)                  // fmul, fadd per axis
 angle = RadToDeg(wrap(atan2(dir) [+2π if < 0])) + 90
 ```
+Exact (bot #70): `d = fma(speed/scale, dt, d)`. `len = sqrtf(fma(x, x, y·y))` of the sample's raw
+direction, and the divide is skipped at 0. `atan2((double)y, (double)x)` also uses the raw direction.
+The wrap is `while < −π: += 2π; while > π: += −2π`. Then `facing = h·180/π + 90` (fmul, fdiv,
+fadd). After FlyPath, `Move` returns for mode 1: no separation, step or turn.
 
 ### Joining the path (0x4b4140)
 ```

@@ -9,7 +9,7 @@ addr,name,level
 0x449b90,CBloon::HasReachedEnd,ported
 0x401858,CBloonManager::PopBloon,ported
 0x4b19cc,Game::RoundSpeedBonus,ported
-0x557860,CPath::GetTotalLength,documented
+0x557860,CPath::GetTotalLength,ported
 0x557cb8,CPath::Advance,named
 0x5578e0,CPath::SampleAtDistance,ported
 0x402fb0,CBloonManager::CollideProjectile,ported
@@ -393,7 +393,7 @@ addr,name,level
 0x4011b4,CBloonManager::FindFirstAnywhereGridB,ported
 0x4496c8,CBloon::IsUndergroundNonMOAB,documented
 0x456b70,CMap::ClampToPlayArea,ported
-0x4b3f38,CAircraft::FlyPath,documented
+0x4b3f38,CAircraft::FlyPath,ported
 0x4b4140,CAircraft::JoinPath,documented
 0x57c468,CRandomFireTask::Start,ported
 0x57cadc,CRandomFireTask::Update,ported
@@ -437,3 +437,9 @@ addr,name,level
 0x4b5988,SPursuitInfo::Unsubscribe,named
 0x5d5038,CGameScreen::OnOpponentFlightModeChanged,documented
 0x5d5594,CGameScreen::OnOpponentPatrolChanged,documented
+0x3fc7f0,CAircraftManager::BuildFlightShapes,ported
+0x4b3cb8,CAircraft::SetPathCentre,ported
+0x4b93c0,CBaseTower::InitChildren,ported
+0x4b3bb4,CAircraft::SetCustomPath,named
+0x5a1738,CAircraftPathScreen::OnTap,documented
+0x4b2d4c,CAircraft::InitParts,named
