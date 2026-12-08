@@ -91,8 +91,36 @@ so always 0.
 * Caves: cash `200 + 25 * (int)D`, Bloonstones `5 + 0.2 * (int)D`, XP like a plain tile.
 * Other specials: fixed cash and XP (`xpDiff` 0), Bloonstones only once their item is owned.
 
+## City XP and levels
+
+`CCity::AddXP` (0x7e781c, `this` = city, XP as a float pointer). Port: BTD5-bot
+`monkey-city/sim/src/level.rs`.
+
+Tables: `ProfileDefinitions/RankGateway.json`, loaded by 0x7e7104 into city +0x110 `RankXP`, +0x128
+`RewardCash`, +0x140 `RewardBloonstones` (vectors of 32-byte obfuscated u64, 40 entries each).
+State: +0x30 level (u32), and obfuscated doubles (get 0x7ea3f0, set 0x7ea268) +0x40 total XP,
++0x60 previous target, +0x80 target; +0xa0 an obfuscated int "debt".
+
+A new city (code at 0x7e6b2c) starts at level 1, XP 0, previous target 0, target
+`(double)(float)RankXP[1]` = 100 (0x7e70c8: `ucvtf s0, x0; fcvt d0, s0`; past the table the target
+is 1e37, the float at 0xf6d620 widened, or the same value as a double at 0xf797c8).
+
+1. If the profile byte +0xc30 (city +0x8 is the profile) is 0, return false: no XP at all.
+   *Meaning of the byte not traced.*
+2. `debt = (int)((float)debt - xp)`. If `debt < 0`: `rem = (double)(-debt)`, `debt = 0`; else `rem = 0`.
+   With `debt` = 0 (the normal case) this just truncates the XP to an int. *Writer of +0xa0 not traced.*
+3. While `rem > 0`: stop if `target <= 0`; fill (0x7f5040): `add = rem` if `xp + rem <= target`,
+   else `target - xp`; `xp = add + xp`; `rem -= add`. If `target <= xp`, level up: add
+   `RewardCash[level]` to city cash (+0x1d0, `CCityCashUpdated`) and `RewardBloonstones[level]`
+   (0x7ffd8c) when `level` is inside each table, `level += 1`, `prev = target`,
+   `target = (double)(float)RankXP[level]` or 1e37.
+4. On a level change: analytics `cityLevelUp` (`new_city_level`, `city_index`) and
+   `CCityLeveledUp`; always `CRankUpdated`. Returns whether the level went up.
+
+So `RankXP[i]` is the total XP that ends level i, and leaving level i pays `RewardCash[i]` and
+`RewardBloonstones[i]` (1→2 pays 100 cash and 4 Bloonstones; `RewardCash[0]` = 300 is never paid).
+
 ## Not traced
 
 * What sets bit 0 of 0xa5b3d0's flags (replay assumed).
-* The XP routine 0x7e781c's level table walk (0x7ea3f0, 0x7f5040, 0x7ea268) and the level-up cash
-  and Bloonstones tables at city +0x110 / +0x128 / +0x140 (vectors of 32-byte entries).
+* Profile +0xc30 (gates all XP) and city +0xa0 (XP debt).
