@@ -57,7 +57,7 @@ addr,name,level
 0x4b98c4,CBaseTower::NextRandom,documented
 0x3cae8c,CRoundFactory::GenerateRandomRoundA,named
 0x3cb3a8,CRoundFactory::GenerateFreeplayRound,documented
-0x431f18,Game::StartRound,named
+0x431f18,RoundManager::StartRound,documented
 0x5ce0a8,CGameScreen::UpdateFixedStep,documented
 0x5d45c8,CGameScreen::OnHostStartingARound,documented
 0x57b428,CRBELimitedProjectile::OnCollide,documented
@@ -83,8 +83,8 @@ addr,name,level
 0x456be4,CMap::LoadMask,named
 0x55571c,CMapMask::AnyCellInCircle,ported
 0x55c20c,CPatternedPathModifier::OnBloonSpawn,ported
-0x4b1b84,CGameRules::GetTowerPrice,named
-0x4b1c30,CGameRules::GetUpgradePrice,named
+0x4b1b84,CGameRules::GetUpgradePrice,documented
+0x4b1c30,CGameRules::GetTowerPrice,documented
 0x7b3110,ReadDGData,documented
 0x878bc0,NgCrc32Signed,documented
 0x37c92c,CFlagStringConvertor::RegisterCategory,documented
@@ -219,3 +219,17 @@ addr,name,level
 0x456700,CMap::CanPlaceTowerRect,named
 0x3d4a9c,CTowerFactory::CreateFromJSON,documented
 0x5ce354,CGameScreen::OnRoundEnded,documented
+0x4b1cc8,CGameRules::GetSellPrice,documented
+0x821dec,Math::RoundHalfUp,documented
+0x5c0978,CGameScreen::SetupGameRules,documented
+0x3bf360,CGameRuleFactory::GetInfo,documented
+0x3bbf40,CGameRuleFactory::CGameRuleFactory,documented
+0x431ef8,RoundManager::StartNextRound,documented
+0x4312b4,RoundManager::IsRoundFinished,documented
+0x4ab30c,CRound::GetLength,documented
+0x4ab350,CRound::IsFinished,documented
+0x5d18b4,CGameScreen::OnLostGame,documented
+0x3df134,CTowerFactory::GetProVersion,documented
+0x3df518,CTowerFactory::GetNonProVersion,documented
+0x3d1fdc,CTowerFactory_InitTypeNames,named
+0x662668,CGameSelectPopup::ButtonPressed,documented

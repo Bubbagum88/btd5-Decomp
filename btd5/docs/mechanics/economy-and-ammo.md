@@ -12,9 +12,10 @@ pops = whole ? RBE(bloon) : 1
 if bloon.givesCash (+0x299) and cash is enabled:
     cash = bloon.cashMult (+0x2b4) * pops * rules.CashRoundModifier(round)
     if "btd5_double_cash" (or the "$btd5_double_cash_..." SKU): cash *= 2
-    if special flag (screen+0x4d0): cash = 1.0, or for mode 0x80000: max(1, (20 - 0.5*N)/10) (N = game stat at +0x60)
-    AddCash(cash * rules.CashPerPopModifier * (co-op ? 0.5 : 1))
+    if special flag (screen+0x4d0): cash = 1.0, or for mode 0x80000: N < 10 ? 1.5 : max(1, (20 - 0.5*N)/10) (N = game stat at +0x60)
+    AddCash(((co-op ? 0.5 : 1) * (double)rules.CashPerPopModifier) * (double)cash)
 ```
+Exact float/double order: `economy-rounds.md` §4.
 
 * `CGameRules::GetCashRoundModifier` (0x4b1948) walks the sorted `CashRoundModifiers`
   list and takes the last entry with `Round <= round`. Default.mode uses ×1 up to round 50,
@@ -134,7 +135,7 @@ End-of-round cash, in `CGameScreen::OnRoundEnded` (vf28, 0x5ce354), when the fla
 bonus = (rules.MoneyPerRound + (int)((float)event.round + 99.0)) << doubleCash   // doubleCash: btd5_double_cash SKU owned
 AddCash(bonus)
 ```
-`event.round` is the round field of the round-ended event (+8); whether it is the finished round's
-1-based number (giving $100 after round 1) is not traced yet. No round modifier applies.
+`event.round` is the round-ended event's `+8`, the number of the round that just finished (the same
+number its `CRoundStartedEvent` carried), so the bonus after round 1 is $101. See `economy-rounds.md` §3. No round modifier applies.
 `MoneyPerRound` is absent from the shipped mode files (0). Ported setup values: BTD5-bot
 `btd5/sim/src/modes.rs`.
