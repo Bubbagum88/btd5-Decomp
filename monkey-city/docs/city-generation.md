@@ -281,6 +281,20 @@ definition is used; otherwise river and edge tiles are skipped, and grass, snow,
 first draw once and are skipped when `draw / 2147483646.0 >= 0.699999988` (the float 0.7). Then, if the
 definition has pictures (`mob_variations`), picture = draw % count; bit 0 is set either way.
 
+### Generate and retries (Android 0x862130, `CCityManager::SetupMap` 0x8f1aa0)
+
+`SetupMap` calls `srand(startup time)` (the time is stored at app start, `CApp`), then loops
+`Generate(gen, grid, village, &seed, arg)` until it succeeds, building a new grid each time; after the
+first failure the seed is set to 0. `TerrainSeeds` (0x875690) turns seed 0 into a `rand()` draw (retried
+while 0), and `Generate` writes the seed it used into the grid's first word, which is what the save
+keeps. So a saved `TerrainSeed` always generates on the first try, and only brand-new cities depend on
+the C library's `rand()` (which differs between the Android and Windows builds).
+
+The 5th argument (`*(cityData + 0x14)`) only decides whether Specials adds the EventMission request,
+whose quantity is 0, so it never changes a map.
+
+Port speed: about 440 maps per second per thread; Perlin noise is about 85% of the time.
+
 ### Checked against a real city
 
 A Steam city save (`Profile.save`: see `monkey-city/tools/read_save.py` in the bot repo; the archive's
