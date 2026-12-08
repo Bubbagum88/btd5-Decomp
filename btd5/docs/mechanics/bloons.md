@@ -56,24 +56,43 @@ Damage type = bitmask (Sharp, Explosive, Cold, Energy, ... — names in the weap
 
 ## Popping and children — `CBloonManager::PopBloon` (0x401858)
 
+`PopBloon(parent, out children, bool noChildren)`: unless `noChildren` or overkill-carry, children
+are created from `def.ChildBloons` in order (0x4b9f9c), then `CBloonPoppedEvent` fires.
 ```
-fire CBloonPoppedEvent
-children = def.ChildBloons (already created)
-spacing = min(20, bloonWidth / 2)
-d = parent.distance - children.count * spacing
+spacing = (maxX - minX) * 0.5 ; if not (spacing < 20): spacing = 20     // 0x401998
+d = fmsub(spacing, (float)(n / 2), parent.distance)  // n/2 INTEGER (byte count >> 4)
 for each child:
-    child.distance = d ; child position = Path.Sample(path, d)        // 0x5578e0
-    child copies: path state, timeAlive, segment speed mult
-    child copies "recently hit by" histories: 16 attacker IDs (+0x1CC ring, count +0x20C)
-        and 20 entries (+0x214 ring, count +0x264)
-        -> the projectile that popped the parent can't instantly re-hit its children
-    if parent is MOAB-class (type flag >= 0x2000): parent's own ID is added to the history
-    if parent had status flag 0x800 set and health < 0:
-        child.TakeDamage(-parent.health)      // overkill carries into children
-    status effects are copied to the child
-    d += spacing
+    child.distance = d ; position = Path.SampleAtDistance(path, d) ; MoveAlongPath(0) -> max(0, d)
+    child copies: path (+0x318), path state +0x324..+0x358, timeAlive (+0x2A8)
+    MOAB-class parent (type flag >= 0x2000): parent ID added to child's 16-entry hit ring
+    child copies hit rings: 16 attacker IDs (+0x1CC, count +0x20C), 20 entries (+0x214, count +0x264)
+    status 0x800 on parent and health < 0: child.TakeDamage(-health) (overkill carry)
+    status effects copied
+    d = spacing + d
 ```
-Children therefore spawn **behind** the parent, spread over up to 20 px each.
+So children are **centred on** the parent: one child at the parent, two at parent − s and parent.
+In `CBloonManager::Update` a bloon found popped after its update is replaced; its children
+(recursively popped if already dead, 0x4016f4) are appended to the **end** of the bloon list after
+the pass, so they first move next tick.
+
+### Bloon width (sprite extents)
+
+`maxX/minX` (vslots 53/52, 0x449e28/0x449de0) = `x + scale·ext` (no FMA), where `ext` (+0x18C/+0x194)
+is copied from the prototype as `0 + scale·raw` (0x3b93d0) — so width = **scale² · raw**.
+`raw` = union of **all** actors of the bloon's compound sprite, hidden ones included
+(`CCompoundSprite` extents 0x763460, called with w1 = 0 from the loader tail 0x7633e8 because the
+prototype loads with flag bytes 1,1; start ±100000, or 0 with no actors):
+- sprite actor (`CSprite` 0x36cbec/0x36cc7c): `c = fma(off, sx, x)`, min/max = `c ∓ sign(sx)·(sx·aw/2)`
+  (fused). `sx` = actor Scale x, negated if `Flip & 1` (`Flip & 2` negates y; stage loader).
+  `aw/2` = +0x44 (0x36cb4c). `off` (+0xD8, 0x82b8a0) by Alignment x: 0 → 0 (or 0.5/screenScale with
+  pixel snapping — device dependent), 1 → +aw/2, 2 → −aw/2, 5 → `Point` x, 3/4 → error.
+- nested compound (type 2): `x + sx·(sx > 0 ? min : max)` (0x449ce0 …), its extent computed the same way.
+- widths are Low-atlas pixels: `CTextureManager::GetSpriteScale` table 0x24a980 = {1.0, 0.5, 0.5, 0.25}.
+  Duplicate cell names exist across atlases (`zebra` in InGame 20 px vs upgrades_popup 54 px); InGame wins.
+
+Regular bloons' raw width is 30 (the hidden `stock_regen_bloon`), so spacing = 15·scale²:
+Red 9.6, Blue 10.84, Green/Lead/Zebra 12.15, Yellow 13.54, Pink/Rainbow/Ceramic 15, Black/White 8.44;
+MOAB-class all 20. Ported: BTD5-bot `btd5/sim/src/sprites.rs`, `sim.rs`.
 
 ## Waves — `CBloonWave` (ctor 0x52caac, tick 0x52cb1c)
 
