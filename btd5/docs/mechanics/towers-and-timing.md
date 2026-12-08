@@ -89,6 +89,16 @@ Gates checked before the state machine:
   * the slot-active flag (+0x40) is clear. The tower sets it every tick from `CModifierStack::vf27`, the `EnabledSubtasks`/`ActiveWeapon` result
   * `TryEngage` fails
 
+`TryEngage` (0x5318fc): fails when there is no live target (none, or popped) and
+`RequiresTargetToFire` (+0xee) is set, unless `CanFireWithNoTargetsAndRoundInProgress` (+0x119) and
+the round is running. Then it needs ammo: `TotalAmmo` (+0xf4) < 0 means unlimited, else
+`RemainingAmmo` (+0xf8) != 0. On success: state 0, timer 0, and the tower turns to the target.
+`EnterIdle` (0x531730): timer 0, state 2.
+
+Facing (both in wind-up and `TryEngage`, when the tower `RotatesToTarget` (+0x219), the weapon is not
+`TargetsIndependently` (+0x118) and the mode isn't 0x40): `a = (float)atan2(dy, dx)` (double,
+0x821e80); `if a < 0: a += 6.2831855`; `angle = a * 180 / 3.1415927 + 90` (float), set via vf 0xc8.
+
 Manual (ability) weapons use the AbilityCooldown modifier (vtable +0x48) instead of Cooldown (+0x38).
 
 ### Weapon JSON → field map (`CWeaponFactory::vf5`, 0x3ec284)
