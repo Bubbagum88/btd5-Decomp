@@ -122,12 +122,12 @@ Exploding Pineapple and the Pineapple Present.
 ### Update (vf3, 0x583f10)
 
 ```
-timer -= dt
-if timer <= 0:
+timer = timer − dt                      // fsub
+if timer <= 0:                          // b.ls: NaN does not fire
     timer = 0
-    for each subtask: setup, add to the projectile manager,
-        projectile.Fire(task position (vf 0x108), dir (+0x1c0, +0x1c4), target +0x1c8)
-    if Loops and loopsLeft >= 1: loopsLeft -= 1; timer = TimeDelay   // overshoot dropped
+    for each enabled subtask (0x3eebdc): setup (vf 0x1c8), add to the task manager (+0xe8 vf 0x10),
+        subtask.vf198(task position (vf 0x108), target +0x1c8, dir (+0x1c0, +0x1c4))
+    if Loops and loopsLeft − 1 >= 0 (subs, b.lt): loopsLeft −= 1; timer = TimeDelay   // overshoot dropped
     else: finish (vf 0x1a8)
 ```
 
@@ -136,3 +136,9 @@ It fires `NumLoops + 1` times with `Loops`, or once without. The first shot come
 late by up to one frame each. The sprite countdown (vf55, 0x5840a0) shows frame
 `clamp(int(f(timer / TimeDelay · n)), 0, n − 1)` of `SpriteList`, where f is 0x821dc0 (a rounding
 helper, not traced).
+
+The factory (0x3f03a4) reads `InitialTime` with a found/not-found reader (0x37b370) and copies `TimeDelay`
+into the timer when it is absent. vf 0x198 on an AreaOfEffect subtask searches at the timer's position
+right away; a Projectile subtask is fired from there.
+
+Port: BTD5-bot `btd5/sim/src/timer_fire.rs` (bot #76).
