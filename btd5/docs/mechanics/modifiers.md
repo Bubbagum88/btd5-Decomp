@@ -76,9 +76,9 @@ Known groups:
 
 | group | added by |
 |---|---|
-| 0 | `CTowerManager::ApplyTowerBuffs` (0x44026c): one merged buff modifier; `CTheCrucibleManager::OnTowerMoved` (0x43c5d8); `CWeapon::Fire` (0x53228c), which stack is not traced |
+| 0 | `CTowerManager::ApplyTowerBuffs` (0x44026c): one merged buff modifier (`tower-buffs.md`); `CTheCrucibleManager::OnTowerMoved` (0x43c5d8); `CWeapon::Fire` (0x53228c), which stack is not traced |
 | 1 | `CTowerFactory` external sources (§3–§5); 0x53912c and 0x53c3cc (not traced) |
-| task +0x318 | `CApplyTowerModifierTask` (0x562c1c) |
+| task +0x318 | `CApplyTowerModifierTask` (0x562c1c) for `PriorityLevel > 0` (`tower-buffs.md`); `RemoveModifier` 0x4bc210, `ClearGroup` 0x4bc348 |
 
 Callers of the getters seen so far: `CWeapon::Update` (0x531474) compares
 `GetFireDelay(weapon+0x174)` in wind-up and `GetCooldown(weapon+0x178)` in cooldown
