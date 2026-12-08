@@ -65,10 +65,10 @@ addr,name,level
 0x4b1948,CGameRules::GetCashRoundModifier,ported
 0x4b198c,CGameRules::GetBloonTypeShift,named
 0x3b9f9c,CBloonFactory::CreateChildren,named
-0x530f38,CWeapon::OnRoundStarted,documented
-0x5310d4,CWeapon::OnTowerSpawned,documented
+0x530f38,CWeapon::OnRoundStarted,ported
+0x5310d4,CWeapon::OnTowerSpawned,ported
 0x531160,CWeapon::OnTowerSpawned_thunk,named
-0x530ffc,CWeapon::OnRoundEnded,documented
+0x530ffc,CWeapon::OnRoundEnded,ported
 0x585a10,CTrapBloonTask::OnHitBloon,documented
 0x575ab8,CMultiFireTask::Fire,ported
 0x565110,CAreaOfEffectTask::Fire,ported
@@ -239,7 +239,7 @@ addr,name,level
 0x5c0978,CGameScreen::SetupGameRules,ported
 0x3bf360,CGameRuleFactory::GetInfo,documented
 0x3bbf40,CGameRuleFactory::CGameRuleFactory,documented
-0x4ab30c,CRound::GetLength,documented
+0x4ab30c,CRound::GetLength,ported
 0x5d18b4,CGameScreen::OnLostGame,documented
 0x3df134,CTowerFactory::GetProVersion,documented
 0x3df518,CTowerFactory::GetNonProVersion,documented
@@ -493,3 +493,10 @@ addr,name,level
 0x821e20,Math::FabsD,named
 0x7b3c34,JSONReader::ReadFlagsIfPresent,documented
 0x439194,CTargetingFilter::CTargetingFilter,named
+0x56b3c4,CCollectableTask::CCollectableTask,documented
+0x56bb44,CCollectableTask::Fire,ported
+0x56bd3c,CCollectableTask::Update,ported
+0x56bdfc,CCollectableTask::Collect,ported
+0x532970,CWeapon::BankDeposit,ported
+0x53298c,CWeapon::BankWithdraw,ported
+0x5d0494,CGameScreen::OnGiveMoney,ported
