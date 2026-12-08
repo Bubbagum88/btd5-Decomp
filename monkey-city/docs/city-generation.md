@@ -186,6 +186,39 @@ Then the **starting tile** (village.x + w, village.y), right of the village's to
 ground type from the grass definition, word2 = 0.0, word3 = −1.0, and if the grass definition has a
 `Grass1Def` variation, word3 = its index / variation count.
 
+### GroundTypes (Windows 0x5e9c50)
+
+Every tile with a terrain that has a definition gets the definition's ground type in bits 6–8
+(−1 → 4). Ground codes, from the static name table the Android build builds in each translation
+unit (e.g. image 0x1de6a4–0x1de750, slots 0x18 apart): 0 SnowGround, 1 GrassGround, 2 DesertGround,
+3 WaterGround, 4 none.
+
+Tile word 0 so far: bit 0 picture fixed, bits 3–5 picture (variant) index (the River step keeps its
+piece shape there), bits 6–8 ground type, bits 9–12 terrain, bits 13–16 special (15 none), bits 17–23
+difficulty.
+
+### Edges (Windows 0x5e9800)
+
+Top row (y = 0, from row 1) and bottom row (y = h−1, from row h−2): terrain 12 (edge), ground type of
+the neighbouring tile, bit 0 set, and picture:
+
+* top: 2 `topEdgeWater` if the tile below is river with picture 0, 3 or 6; 1 `topEdge2` if it is
+  mountain or volcano; else 0 `topEdge1`;
+* bottom: 4 `bottomEdgeWater` if the tile above is river with picture 0, 2 or 5; else 3 `bottomEdge`.
+
+The indices are positions in EdgeTerrain's `mob_variations`.
+
+### VariantHints (Windows 0x5eb930)
+
+Word 1 of every tile = low byte of one draw from a `CRndm` on sub-seed 16.
+
+### Beautify (Windows 0x5e8d30), the last step
+
+`CRndm` on sub-seed 10, row by row. For a tile with a special (bits 13–16 ≠ 15) the special's
+definition is used; otherwise river and edge tiles are skipped, and grass, snow, desert and lake tiles
+first draw once and are skipped when `draw / 2147483646.0 >= 0.699999988` (the float 0.7). Then, if the
+definition has pictures (`mob_variations`), picture = draw % count; bit 0 is set either way.
+
 ### Checked against a real city
 
 A Steam city save (`Profile.save`: see `monkey-city/tools/read_save.py` in the bot repo; the archive's
