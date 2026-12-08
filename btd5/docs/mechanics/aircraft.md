@@ -160,8 +160,37 @@ Port: BTD5-bot `btd5/sim/src/aircraft.rs` (bot #66): Patrol, FollowPlayer/LockIn
 separation, step, clamp and turn. FollowPath (Ace) and RedeployTower aren't ported. Aircraft
 upgrades (see `upgrades.md` §2): bot #67.
 
-Not traced: how the player switches flight mode (`PrevFlightMode` / `NextFlightMode` buttons in
-`CTowerUpgradeScreen_Phone`, cycling the +0x408 list).
+## Switching flight mode
+
+`CTowerUpgradeScreen_Phone::CycleFlightMode` (0x731978, `dir` −1 for `PrevFlightMode`, +1 for
+`NextFlightMode`) acts on the pad's **first** aircraft (tower +0x118[0]):
+
+```
+if mode == FollowPath:                       // Ace: shape buttons
+    shape = wrap(+0x318 + dir, 3); SetFlightPath(a, shape, 0)        // 0x4b3d94; event 0x1c
+    return
+i = last index in AvailableFlightModes (+0x408) with entry == mode;  if none: return
+m = list[(i + dir) mod n]                    // add/subtract n loops; n = list length
+if m == Patrol: open CAircraftPathScreen (player draws the two points); mode unchanged here
+else:           SetFlightMode(a, m)          // 0x4b3e60; HUD text 0x1f2/0x1f4/0x1f5
+dispatch SOpponentFlightPathChanged {tower id, m} (co-op sync)
+```
+
+Because an upgrade appends to the list (see `upgrades.md` §3), the Heli's list after Pursuit is
+`[FP, LIP, Patrol, FP, LIP, Pursuit, Patrol]`. "Last index" means the cycle runs over the tail.
+
+`CAircraft::SetFlightMode` (0x4b3e60): `+0x2f8 = m`. Pursuit → `SPursuitInfo::Subscribe(+0x380,
+events, a)` (0x4b58b8): `+0x3b0 = 0` (no pursued bloon), `+0x3b8 = a`, subscribes three events.
+Any other mode → `SPursuitInfo::Unsubscribe` (0x4b5988). RedeployTower (0x10) → also looks up the
+tower at +0x340 and moves its +0x137 flag into +0x360.
+
+The co-op handlers show what a remote change does:
+- `CGameScreen::vf56` (0x5d5038): FollowPath → `SetFlightPath(a, e+0x10, 0)`. Otherwise
+  `patrol[0] = patrol[1] = a.pos`, `+0x378 = 0`, then `SetFlightMode(a, e+0x10)`.
+- `vf60` (0x5d5594): `patrol[k] = pad.pos + e.offset[k]` (pad = +0x3d0), `+0x378 = 0`.
+
+Port (bot #68): `Sim::cycle_flight_mode`, `set_patrol` (assumed: the vf56/vf60 effect, since the
+local path screen isn't traced), `set_follow_point` (0x4b4ba8).
 
 Not traced: how the Ace's shapes and scale are chosen (`AvailableFlightModes`, the path screen),
 and 0x4b2e7c / 0x4b2f34 for the drawn-segment variant.

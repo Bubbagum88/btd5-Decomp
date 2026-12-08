@@ -430,3 +430,10 @@ addr,name,level
 0x821dcc,Math::ClampFloat,ported
 0x361150,CBaseTower::MoveBy,documented
 0x4b3240,CAircraft::Update,ported
+0x731978,CTowerUpgradeScreen_Phone::CycleFlightMode,ported
+0x4b3e60,CAircraft::SetFlightMode,ported
+0x4b3d94,CAircraft::SetFlightPath,documented
+0x4b58b8,SPursuitInfo::Subscribe,documented
+0x4b5988,SPursuitInfo::Unsubscribe,named
+0x5d5038,CGameScreen::OnOpponentFlightModeChanged,documented
+0x5d5594,CGameScreen::OnOpponentPatrolChanged,documented
