@@ -365,3 +365,11 @@ addr,name,level
 0x448c64,CBloon::GetBaseSpeed,documented
 0x821f4c,Math::Lerp,documented
 0x821d80,Math::Sqrtf,documented
+0x5444b0,CFoamStatusEffect::CFoamStatusEffect,documented
+0x5444f0,CFoamStatusEffect::OnApply,documented
+0x5503c0,CSignalFlareStatusEffect::CSignalFlareStatusEffect,documented
+0x550400,CSignalFlareStatusEffect::OnApply,documented
+0x5418c4,CDamageMultiplierStatusEffect::CDamageMultiplierStatusEffect,documented
+0x541a0c,CDamageMultiplierStatusEffect::OnApply,documented
+0x541b7c,CDamageMultiplierStatusEffect::Update,documented
+0x541ee0,CDamageMultiplierStatusEffect::OnRemove,documented
