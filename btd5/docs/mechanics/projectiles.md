@@ -85,7 +85,9 @@ Skip the bloon unless **all** hold:
 - bloon not popped (`+0x298`), not paused (`+0x294`), active (`+0x295`), not hidden
   (`CBloon::IsHidden` 0x4496e8, e.g. underground)
 - bloon not camo (status `0x400`) **or** projectile can see camo (`CProjectile::CanSeeCamo` 0x5869c8)
-- projectile not "collides only with target", or this bloon is its target (ID match)
+- projectile not `CollidesOnlyWithTarget` (+0x289), or it has no `FireAt` target (+0x280 null),
+  or this bloon is that target (IDs at +0x1c8 equal). Users: MOAB Assassin, Bee Keeper (+Pro, Swarm),
+  Bloonchipper. Ported (BTD5-bot `Projectile::target`).
 - `projectile.excludedStatusMask (+0x230) & bloon.statusFlags (+0x27C) == 0`
 
 Geometry: **circle–circle overlap** (`0x70c380`: projectile pos + radius vs bloon pos +
