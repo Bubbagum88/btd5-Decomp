@@ -152,8 +152,7 @@ if k != 0 and k <= len(upgrades) and upgrades[k-1] has a TowerModifier:
 
 Tower labs: AttackSpeed (`Cooldown`), AbilityCooldown, DoublePierce (`DoublePierceChance`).
 The others carry `FactoryData` (`Setup.Money`, `Setup.Health`, `Rules.SellPriceModifier`,
-`Rules.BloonInitialHealthModifier` for MOAB/BFB/ZOMG) and change the game rules instead (not
-traced yet).
+`Rules.BloonInitialHealthModifier` for MOAB/BFB/ZOMG) and change the game rules instead; see §7.
 
 ## 6. Order on a placed tower and co-op
 
@@ -164,6 +163,41 @@ whose owner id equals the co-op struct's +0x1a8 uses the opponent's lists from t
 
 Right after, `CreateTower` reads `GetTargetMode(tower+0x1fc)` and, when it differs, records the
 mode in a list on the factory argument (+0x138). Whether that rewrites +0x1fc is not traced.
+
+## 7. Lab FactoryData (rules and setup)
+
+`CGameScreen::SetupGameRules` (0x5c0978) and `SetupGameSetup` (0x5c1a54) build the mode's
+rules/setup, then re-run the factory on each lab's `FactoryData` with the factory in
+*adjustment* mode (factory +0x89 = 1). `CGameRuleFactory::ApplyAdjustment` (0x3bc18c) and
+`CGameSetupFactory::ApplyAdjustment` (0x3c1de4) read each key into an adj slot and fold it:
+
+* float fields (`PriceModifier`, `SellPriceModifier`, `CashPerPopModifier`, `SpeedModifier`,
+  setup `Money`): `v = (float)fma(adj, 1.0, (double)v)`. Setup `Money` is converted through
+  float first.
+* int fields (`MoneyPerRound`, setup `Health`): `v += adj`.
+* `BloonInitialHealthModifier`: map insert-or-assign per bloon type, i.e. **replace**. This is
+  the root of known bug #15.
+
+Lab selection: a lab is applied when its level is > 0 and, for local labs only, its name is not in
+`BlockedLabUpgrades` (`CGameRules::IsLabAllowed` 0x4b1a58, list at rules +0xc0). In co-op,
+`BigBloonSabotage` (rules pass) and `BigBloonSabotage` + `StartingLives` (setup pass) use
+`max(local, opponent)` level, applied once; the opponent's other labs are applied after the
+local ones. The setup pass skips `StartingLives` when the request's game kind (+8) is 3 (meaning
+of kind 3 not traced).
+
+## 8. Bloon health multiplier
+
+`CGameRules::GetBloonHealthMultiplier` (0x4b1894), for MOAB-class types (flag test) at round r
+(systems+0xf8+0x28, the same round as the speed bonus):
+
+* r < 86: m = 1
+* 86 ≤ r < 116: `m = fmadd(r-85, 0.02f (0x3ca3d70a), 1.5f)`
+* r ≥ 116: `m = fmadd(r-115, 0.05f (0x3d4ccccd), 1.5f) + 0.6f (0x3f19999a)`
+
+then `m *= BloonInitialHealthModifier[type]` (map at rules +0xe0; missing key = 1).
+`CBloonFactory::Instantiate` (0x3b934c) applies it right after construction as
+`TakeDamage(h - m*h)` (fmul then fsub; damage type 0; ignores immunity), so m > 1 *raises* health
+through a negative hit.
 
 ## Not verified
 
