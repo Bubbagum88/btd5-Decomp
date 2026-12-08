@@ -356,3 +356,12 @@ addr,name,level
 0x553ba0,CViralFrostStatusEffect::Clone,documented
 0x553c28,CViralFrostStatusEffect::Update,documented
 0x553c5c,CViralFrostStatusEffect::Spread,documented
+0x54a174,CMoveToPathStatusEffect::CMoveToPathStatusEffect,documented
+0x54a1f4,CMoveToPathStatusEffect::OnApply,documented
+0x54a264,CMoveToPathStatusEffect::PickTarget,documented
+0x54a330,CMoveToPathStatusEffect::Clone,documented
+0x54a3d0,CMoveToPathStatusEffect::Update,documented
+0x54a464,CMoveToPathStatusEffect::OnRemove,documented
+0x448c64,CBloon::GetBaseSpeed,documented
+0x821f4c,Math::Lerp,documented
+0x821d80,Math::Sqrtf,documented
