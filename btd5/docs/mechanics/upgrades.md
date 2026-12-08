@@ -16,7 +16,58 @@ dispatch CTowerUpgradedEvent
 ```
 
 The cash check and `SpendCash` are the upgrade screen's. `UpgradeTower` itself does not check the
-3/3 path limit or the XP/rank gateways.
+path lock or the XP/rank gateways (next subsection).
+
+### Can it be bought — `CTowerUpgradeScreen_Phone::GetUpgradeStatus` (0x732fec)
+
+The screen's refresh (0x730138) asks for the status of both paths and caches them at
+`screen+0x5e0/+0x5e4`. It then sets the path buttons from those statuses (0x735e20). The
+`FirstUpgrade`/`SecondUpgrade` press handler (vf25 0x730338) doesn't check again: it calls
+`SpendCash(GetNextUpgradePrice)` and then `UpgradeTower`. When path 0 is at level 3 and the
+item's +0x150 flag is set, it shows a confirmation first. Status 0 = can buy.
+The checks run in this order, and the first one that fails sets the status:
+
+```
+GetUpgradeStatus(screen, tower, item, path):
+  if !tower or !item or path > 1:            return 4
+  if tower+0xf9:                             return 6      // flag not identified
+  level = tower.upgrades[path]               // +0x190 / +0x194
+  if level >= len(item.paths[path].upgrades) return 6      // maxed (item+0x78 + path*0x18, 8-byte entries)
+  if level == 2 and tower.upgrades[1 - path] > 2:
+                                             return 3      // PATH LOCK
+  cap = GetLockedUpgradeCap(rules, typeName, path)         // 0x4b1a0c, signed char
+  if cap != -1 and level >= cap:             return 3      // LockedUpgrades
+  if !debug "towerUpgradesIgnoreLevel" and profile+0x6f8:  // rank/XP gating on
+      e = item.paths[path].upgrades[level]   // { u32 rank, float xp }
+      if profile.rank(+0x28) < e.rank and !0x4a5ed8(profile, towerType): return 4
+      if TowerXP(profile, towerType) (0x475828) < e.xp:                  return 5
+  if !debug "towerUpgradesIgnoreMoney" and gameType(+0x544) != 3
+     and cash (double, [screen+0x598]+0x830 → +0x98) < (double)GetNextUpgradePrice(...):
+                                             return 1      // can't afford
+  return 0
+```
+
+**Path lock.** Only the `level == 2` test limits paths. The other path counts as "past 2" once it
+is at 3 or 4. So:
+
+* A path at 2 can't go to 3 while the other path is at 3 or more. This refuses 3/3.
+* A path below 2 is never refused by this test, so 4/0 → 4/1 → 4/2 is allowed.
+* At most one path goes past 2. The largest totals are 4/2 and 2/4.
+* 2/2 can go to 3/2 or 2/3, and after that only the higher path can keep going.
+
+`UpgradeTower` (0x441010) does not repeat this check. It is only enforced through the screen (and
+whatever else calls the status, not traced). A sim or bot should apply it before buying.
+
+`GetNextUpgradePrice` (0x7321e8) is
+`GetUpgradePrice(rules, tower, item.UpgradePrices[path][level])` (0x4b1b84; list at
+`item+0x48 + path*0x18`). It returns 0 past the end.
+
+`LockedUpgrades` (game-mode rules, `CGameRuleFactory` ~0x4bd4xx) is a list of
+`{ "Type": tower, "Upgrades": [a, b] }`. The two ints are stored as they are, as bytes, in the
+map at `rules+0x108` (key = tower type name). A tower that isn't in the map gets 0xff (no cap).
+With the `level >= cap` test, `[a, b]` lets path 0 reach level `a` and path 1 reach level `b`.
+That means `[1, 1]` allows 1/1, although the comment in `ExampleChallenge.mode` says it means
+0/0. Every shipped mode has an empty list.
 
 ## 2. `CTowerFactory::ApplyUpgradeLevel` (0x3de144)
 

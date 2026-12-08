@@ -33,6 +33,7 @@ addr,name,level
 0x4008a4,CBloonManager::FindClose,ported
 0x40069c,CBloonManager::FindFirstAnywhere,ported
 0x43920c,CTargetingFilter::Matches,ported
+0x400bf4,CBloonManager::FindAllInRange,ported
 0x4390bc,CBloonTargetingFilter::GetProperty,documented
 0x448c40,CBloon::GetRBE,documented
 0x448c58,CBloon::GetTargetRadius,documented
@@ -69,7 +70,7 @@ addr,name,level
 0x531160,CWeapon::OnTowerSpawned_thunk,named
 0x530ffc,CWeapon::OnRoundEnded,documented
 0x585a10,CTrapBloonTask::OnHitBloon,documented
-0x575ab8,CMultiFireTask::Fire,documented
+0x575ab8,CMultiFireTask::Fire,ported
 0x565110,CAreaOfEffectTask::Fire,documented
 0x56784c,CChainWeaponTask::Fire,documented
 0x567a50,CChainWeaponTask::Update,documented
@@ -249,6 +250,10 @@ addr,name,level
 0x4719e8,CGameProfile::GetSpecialEventA,named
 0x471a48,CGameProfile::GetSpecialEventB,named
 0x5c4c6c,CBaseFactory::InstantiateFromJSON,named
+0x821eec,Math::DegToRad,documented
+0x821f34,Math::Fmodf,documented
+0x821d74,Math::Fabs,documented
+0x4bc9d4,CModifierStack::GetWeaponTargetingArc,documented
 0x550e90,CStatusEffect::CStatusEffect,documented
 0x5612d8,CApplyStatusEffectTask::Fire,documented
 0x561240,CApplyStatusEffectTask::CApplyStatusEffectTask,named
@@ -324,3 +329,15 @@ addr,name,level
 0x4a762c,CGameProfile::GetSpecialtyLevel,named
 0x4a7934,CGameProfile::GetPremiumUpgrades,named
 0x4756a4,CGameProfile::GetLabValue,named
+0x732fec,CTowerUpgradeScreen_Phone::GetUpgradeStatus,documented
+0x7321e8,CTowerUpgradeScreen_Phone::GetNextUpgradePrice,documented
+0x4b1a0c,CGameRules::GetLockedUpgradeCap,documented
+0x475828,CPlayerProfile::GetTowerXP,named
+0x730138,CTowerUpgradeScreen_Phone::RefreshUpgradeStatus,documented
+0x575c30,CMultiFireTask::FireShots,ported
+0x821f10,Math::RadToDeg,ported
+0x879e34,Math::DirFromDegrees,ported
+0x5760bc,CMultiFireTask::Update,documented
+0x5756e0,CMultiFireTask::CMultiFireTask,documented
+0x576188,CMultiFireTask::AcquireTarget,named
+0x3eebdc,CWeaponFactory::GetSubtasks,named

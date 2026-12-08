@@ -30,6 +30,15 @@ segMul = pathState.flags & 0x20 ? pathState.speedMult : 1.0   // per-segment Spe
 distance = max(0, fma(ramp * speed * segMul, dt, distance))  // +0x320, float; ARM fmadd
 pathState = Path.Sample(path, distance)           // 0x557cb8 -> position, flags, segment
 ```
+- `segMul` reads the path state stored by the **previous** tick's `CPath::Advance` (flags +0x334,
+  SpeedMult +0x344). Advance runs after the move, so the multiplier belongs to the segment the
+  bloon was on before this tick's move (one-tick lag at a speed-node boundary).
+- Exact float order (0x449478..0x4494b8): `rate = fmul(fmul(ramp, speed), segMul)`, then
+  `fmadd(rate, dt, distance)`, then `max(0, ·)` (0x821e0c).
+- Advance's result defaults SpeedMult to 1.0 (0x3f800000). It sets bit 0x20 and copies SpeedMult
+  only for nodes with JSON flag 16. River Logging, Dark Dungeon and Level Crossings have nodes
+  without flag 16 that carry a garbage `"SpeedMult": 1.4e-45` (int 1 written as a float). Those
+  values are never used.
 - Underground: if `def.CanGoUnderground` and the path state has bit 0x08 (JSON node flag 4), the draw
   layer becomes 8 (underground). Untargetable segments (state 0x08 or 0x10, JSON flags 4 and 8) are
   covered in maps.md, "Path graph".

@@ -47,6 +47,32 @@ Note: the cell index helper 0x821dc0 is `frintm` (floor), not truncation. It dif
 truncation only when `x + r < 0` (the high side then gives cell 0, not 1); the low side is
 clamped to 0 either way. The same helper is used by `CollideProjectile` and `RebuildGrid`.
 
+### Arc (mode `0x100`) exactly — `FindAllInRange` 0x400bf4 + `FindTarget` 0x4b88d0..0x4b8b20
+`FindAllInRange(x, y, range, manager, out vector)` collects, in order, every eligible bloon of the
+grid A cells (`manager+0x70`, same cell span and helpers as First; each list walked forward), then
+of the off-grid list (`manager+0x3070`). Eligible = the usual !popped (+0x298), !paused (+0x294),
+active (+0x295), in range (`fmadd(dx, dx, dy*dy) <= (HitAddon + range)^2`, 0x400ef0/0x401058),
+then the weapon filter 0x43920c. It first counts every node in those lists to reserve the vector.
+
+`FindTarget` then picks the bloon closest in angle to the tower's facing:
+```
+facing = ((tower+0xbc) + -90.0) * 3.1415927 / 180.0     // degrees → radians, 0x821eec (fmul, fdiv)
+limit  = Modifier_WeaponTargetingArc(2 * weapon+0xd0) * 0.5   // stack vtable +0x60 (0x4bc9d4), fadd s0,s0,s0
+best = none
+for b in FindAllInRange(...):
+    a = (float)atan2((double)(b.y - y), (double)(b.x - x))   // 0x821e80
+    if !(0 <= a): a = a + 6.2831855
+    d = a - facing
+    if d > 3.1415927:       d = fmodf(d + 3.1415927, 6.2831855) + -3.1415927   // 0x821f34
+    else if d < -3.1415927: d = fmodf(d - 3.1415927, 6.2831855) +  3.1415927
+    if fabs(d) < limit: limit = fabs(d); best = b              // strict: first found wins ties
+```
+`tower+0xbc` is the facing in degrees that the weapon sets (`atan2 … * 180 / π + 90`, see
+towers-and-timing). `weapon+0xd0` is `TargetingArc × 0.5`, read (as float, radians) by the weapon
+factory 0x3ec284 only when `SelfTargetMode` is present; `SelfTargetMode` sets +0xe4 and +0xe8.
+Only `MonkeyAceStrafe` uses it (`"Arc"`, `TargetingArc` 1.1780972 = 67.5°). A bloon outside half
+the arc is never picked, so no target. Ported: BTD5-bot `targeting::find_arc`.
+
 ### `FindLast` exactly (0x3ffe5c)
 Same cells and order as First (grid A, columns outer, then the off-grid list), but each list is
 walked **backwards** (via the node's prev link), so the lowest distance / lowest RBE comes first:
