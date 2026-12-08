@@ -124,6 +124,11 @@ Not ported yet: lives / Monkey Money / agent awards, collectable movement, magne
     excludes bloon type flags 0x100 (Lead) and 0x1000 (Golden). Full trace in `projectiles.md`.
   * Radius is fixed (+0x19c), or modifier-scaled if +0x1ac is set.
   * Applies the subtasks to every bloon found, up to `MaxTargets`.
+  * As a weapon's own task, `CWeapon::Fire` fires it at once at the fire position, so the search
+    runs inside the tower update. Weapons built this way: Ice Tower, Arctic Wind, Ring of Fire,
+    Monkey Sub pulse and Radioactive, Heli Downdraft and Razor Rotors, Ninja Kiwi pushback,
+    Radadactyl planes, the temple freeze, and the abilities Absolute Zero, Glue Strike, Pop and
+    Awe, Bloon Annihilation and Ground Zero. Ported in bot #101.
 * **EnableWeaponSlot** (`CEnableWeaponSlotTask`, type 23, ctor 0x572038, Fire vf51 0x5720e8):
   CreateTask reads `SlotIndex` (uint, +0x19c, default 0) and `Enable` (bool, +0x199, default 1).
   On fire, the task's tower (+0xd0) slot `SlotIndex` (when below the slot count, +0x1e0 list) gets
