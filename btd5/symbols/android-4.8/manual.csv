@@ -227,6 +227,15 @@ addr,name,level
 0x4ab350,CRound::AllWavesSpawned,documented
 0x431ef8,Game::StartNextRound,documented
 0x441010,CTowerManager::UpgradeTower,documented
+0x3de144,CTowerFactory::ApplyUpgradeLevel,documented
+0x4b9418,CBaseTower::IncrementPathLevel,documented
+0x4bb510,Tower::UpgradeStateBit,documented
+0x3e2234,CTowerFactory::ApplyWeaponUpgrade,named
+0x3e5224,CUpgradeFactory::FindUpgrade,named
+0x4b7650,CBaseTower::RefreshWeaponSlotsEnabled,documented
+0x4b7448,CBaseTower::RefreshWeapons,named
+0x4b7320,CBaseTower::ResetActiveWeapons,documented
+0x390d24,CTowerFactory::GetInfoByType,named
 0x5c0978,CGameScreen::SetupGameRules,documented
 0x3bf360,CGameRuleFactory::GetInfo,documented
 0x3bbf40,CGameRuleFactory::CGameRuleFactory,documented
