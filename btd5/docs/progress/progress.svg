@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.72% total, 20.00% named code, 337 functions documented, 2327/18712 named</text>
-<rect x="0" y="30" width="167.2" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.73% total, 20.01% named code, 340 functions documented, 2330/18712 named</text>
+<rect x="0" y="30" width="167.3" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="352.7" height="323.7" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
 <rect x="2.0" y="48.0" width="348.7" height="307.7" fill="#8b2b2b" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 1341532 bytes, 5723 functions, 0 named, score 0.0%</title></rect>
@@ -166,7 +166,7 @@
 <rect x="415.4" y="547.8" width="34.7" height="32.0" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionScreen_Phone5: 14112 bytes, 24 functions, 3 named, score 18.2%</title></rect>
 <rect x="415.4" y="579.8" width="34.7" height="31.8" fill="#b37f1d" stroke="#1b1f24" stroke-width="1"><title>CSpecialAgentScreen: 14020 bytes, 36 functions, 6 named, score 35.7%</title></rect>
 <rect x="415.4" y="611.7" width="34.7" height="30.5" fill="#b1751c" stroke="#1b1f24" stroke-width="1"><title>CSpecialtiesScreen: 13436 bytes, 37 functions, 4 named, score 30.8%</title></rect>
-<rect x="415.4" y="642.2" width="34.7" height="29.8" fill="#b2761c" stroke="#1b1f24" stroke-width="1"><title>CProjectile: 13136 bytes, 44 functions, 13 named, score 31.4%</title></rect>
+<rect x="415.4" y="642.2" width="34.7" height="29.8" fill="#b27b1d" stroke="#1b1f24" stroke-width="1"><title>CProjectile: 13136 bytes, 44 functions, 15 named, score 34.2%</title></rect>
 <rect x="450.1" y="472.4" width="32.3" height="28.3" fill="#ae671c" stroke="#1b1f24" stroke-width="1"><title>CTowerPlacementScreen: 11608 bytes, 28 functions, 5 named, score 24.1%</title></rect>
 <rect x="482.4" y="472.4" width="30.4" height="28.3" fill="#989c27" stroke="#1b1f24" stroke-width="1"><title>CTowerStatModifier: 10916 bytes, 42 functions, 5 named, score 61.2%</title></rect>
 <rect x="512.8" y="472.4" width="30.1" height="28.3" fill="#b37d1d" stroke="#1b1f24" stroke-width="1"><title>CSpecialtyBuildingItem: 10808 bytes, 18 functions, 2 named, score 35.1%</title></rect>
@@ -213,7 +213,7 @@
 <rect x="519.3" y="568.3" width="10.3" height="35.3" fill="#ad651d" stroke="#1b1f24" stroke-width="1"><title>CCollectableTask: 4632 bytes, 16 functions, 6 named, score 23.3%</title></rect>
 <rect x="519.3" y="603.5" width="10.3" height="35.0" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CRBELimitedProjectile: 4596 bytes, 16 functions, 3 named, score 18.1%</title></rect>
 <rect x="519.3" y="638.5" width="10.3" height="33.5" fill="#943b26" stroke="#1b1f24" stroke-width="1"><title>CCollectCollectableTask: 4400 bytes, 13 functions, 3 named, score 6.7%</title></rect>
-<rect x="529.6" y="568.3" width="97.0" height="103.7" fill="#a05022" stroke="#1b1f24" stroke-width="1"><title>72 more classes: 127816 bytes, 478 functions, 106 named, score 14.7%</title></rect>
+<rect x="529.6" y="568.3" width="97.0" height="103.7" fill="#a05022" stroke="#1b1f24" stroke-width="1"><title>72 more classes: 127816 bytes, 478 functions, 107 named, score 14.8%</title></rect>
 <text x="532.6" y="579.3" fill="#f0f6fc" font-size="9">72 more classes</text>
 <rect x="628.6" y="34.0" width="371.4" height="192.0" fill="#11151a" stroke="#1b1f24"/>
 <text x="632.6" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Third-party</text>

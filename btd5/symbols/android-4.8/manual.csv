@@ -71,7 +71,7 @@ addr,name,level
 0x530ffc,CWeapon::OnRoundEnded,documented
 0x585a10,CTrapBloonTask::OnHitBloon,documented
 0x575ab8,CMultiFireTask::Fire,ported
-0x565110,CAreaOfEffectTask::Fire,documented
+0x565110,CAreaOfEffectTask::Fire,ported
 0x56784c,CChainWeaponTask::Fire,documented
 0x567a50,CChainWeaponTask::Update,documented
 0x3e08c0,CTowerFactory::ApplyTowerUpgrade,ported
@@ -383,6 +383,10 @@ addr,name,level
 0x541a0c,CDamageMultiplierStatusEffect::OnApply,documented
 0x541b7c,CDamageMultiplierStatusEffect::Update,documented
 0x541ee0,CDamageMultiplierStatusEffect::OnRemove,documented
+0x5650d0,CAreaOfEffectTask::CAreaOfEffectTask,ported
+0x579aa4,CProjectile::GetIndexedSubtasks,named
+0x57a49c,CProjectile::OnCutoff,documented
+0x565448,CAreaOfEffectTask::Update,documented
 0x4b3268,CAircraft::Move,documented
 0x4b464c,CAircraft::Separate,documented
 0x4b47ac,CAircraft::TurnToTarget,documented
