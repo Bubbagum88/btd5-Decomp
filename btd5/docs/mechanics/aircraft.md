@@ -182,6 +182,16 @@ SetPosition(pos + dir * speed * dt);  angle = RadToDeg(h) + 90
 if |P − pos|² < 1.5 and |h − want| < 0.05:
     joined (+0x31c) = 1; d = CPath::ClosestPoint(path, local(P)) (0x557328)
 ```
+Exact (bot #98): `ClosestPointFacing` starts from the first route node's point 0, its raw
+`points[1] − points[0]` and `best = |points[0] − p|²`. A point is tested only when `d² <= best`
+(b.hi skips), and `best` changes only when its segment (to the next point; the node's last point
+from the one before, normalised unless 0) passes `|a − h| < 45°` after the `+2π` and `h ± π`
+wrap. So the result is not "the nearest point in the cone" when point 0 is nearer. The blend is
+`fmadd(w, aD − aP, aP)`; the turn is `h + 0.053333335` then `fcsel mi` against `want` (and the
+mirror with `fcsel gt`). `|dir|` and `|P − pos|²` are `fma(x, x, y·y)`; the step is
+`pos + (dir · speed) · dt` (fmul, fmul, fadd). Every square length here is `fma(x, x, y·y)`.
+The button wrap at 0x7319c4 (an unsigned divide-by-3 sequence) equals `rem_euclid(shape + dir, 3)`.
+
 The Ace aims between the line of sight to the nearest matching path point and the path's own
 direction at that point. The weight on the path's direction is 0.6 when the Ace is more than 30
 units away, and it rises linearly to 1 at the point. The turn rate is fixed per tick, so the turning circle at
@@ -195,7 +205,8 @@ its position before it moves. The Heli's `HeliPilot.weapon` is `ForwardFiring` (
 with `l = sqrt(1)`, not the target vector.
 
 Port: BTD5-bot `btd5/sim/src/aircraft.rs` (bot #66): Patrol, FollowPlayer/LockInPlace, Pursuit,
-separation, step, clamp and turn. FollowPath (Ace) and RedeployTower aren't ported. Aircraft
+separation, step, clamp and turn. FollowPath on-path (bot #70) and the shape buttons + JoinPath
+(bot #98) are ported; RedeployTower isn't. Aircraft
 upgrades (see `upgrades.md` §2): bot #67.
 
 ## Switching flight mode

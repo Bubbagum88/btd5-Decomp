@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 17.20% total, 20.67% named code, 459 functions documented, 2434/18712 named</text>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 17.20% total, 20.67% named code, 461 functions documented, 2436/18712 named</text>
 <rect x="0" y="30" width="172.0" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="353.0" height="323.6" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
@@ -158,7 +158,7 @@
 <rect x="415.6" y="429.0" width="60.9" height="43.3" fill="#b58e1e" stroke="#1b1f24" stroke-width="1"><title>CUpgradeShopScreen: 33532 bytes, 75 functions, 7 named, score 43.4%</title></rect>
 <text x="418.6" y="440.0" fill="#f0f6fc" font-size="9">CUpgrade…</text>
 <rect x="476.5" y="429.0" width="44.7" height="43.3" fill="#b37d1d" stroke="#1b1f24" stroke-width="1"><title>CTowerManager: 24640 bytes, 54 functions, 14 named, score 35.0%</title></rect>
-<rect x="521.3" y="429.0" width="37.0" height="43.3" fill="#b27b1d" stroke="#1b1f24" stroke-width="1"><title>CBaseTower: 20384 bytes, 73 functions, 24 named, score 34.0%</title></rect>
+<rect x="521.3" y="429.0" width="37.0" height="43.3" fill="#b27c1d" stroke="#1b1f24" stroke-width="1"><title>CBaseTower: 20384 bytes, 73 functions, 25 named, score 34.3%</title></rect>
 <rect x="558.3" y="429.0" width="34.5" height="43.3" fill="#a35321" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionScreen_Phone: 18988 bytes, 39 functions, 4 named, score 16.3%</title></rect>
 <rect x="592.8" y="429.0" width="34.1" height="43.3" fill="#ab621d" stroke="#1b1f24" stroke-width="1"><title>CMonkeyLabScreen: 18764 bytes, 34 functions, 4 named, score 22.2%</title></rect>
 <rect x="415.6" y="472.4" width="34.7" height="38.4" fill="#b27a1c" stroke="#1b1f24" stroke-width="1"><title>CPreferredMonkeyManager: 16920 bytes, 25 functions, 6 named, score 33.3%</title></rect>
@@ -213,11 +213,11 @@
 <rect x="520.4" y="593.1" width="13.6" height="26.8" fill="#b4881d" stroke="#1b1f24" stroke-width="1"><title>CCollectableTask: 4632 bytes, 16 functions, 9 named, score 40.5%</title></rect>
 <rect x="520.4" y="619.9" width="13.6" height="26.6" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CRBELimitedProjectile: 4596 bytes, 16 functions, 3 named, score 18.1%</title></rect>
 <rect x="520.4" y="646.5" width="13.6" height="25.5" fill="#943b26" stroke="#1b1f24" stroke-width="1"><title>CCollectCollectableTask: 4400 bytes, 13 functions, 3 named, score 6.7%</title></rect>
-<rect x="534.0" y="566.2" width="92.8" height="105.8" fill="#a35321" stroke="#1b1f24" stroke-width="1"><title>72 more classes: 124784 bytes, 473 functions, 118 named, score 16.3%</title></rect>
+<rect x="534.0" y="566.2" width="92.8" height="105.8" fill="#a35421" stroke="#1b1f24" stroke-width="1"><title>72 more classes: 124784 bytes, 473 functions, 119 named, score 16.3%</title></rect>
 <text x="537.0" y="577.2" fill="#f0f6fc" font-size="9">72 more class…</text>
 <rect x="628.8" y="34.0" width="371.2" height="192.1" fill="#11151a" stroke="#1b1f24"/>
 <text x="632.8" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Third-party</text>
-<rect x="630.8" y="48.0" width="197.1" height="176.1" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>std: 449652 bytes, 1945 functions, 35 named, score 5.3%</title></rect>
+<rect x="630.8" y="48.0" width="197.1" height="176.1" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>std: 449652 bytes, 1945 functions, 36 named, score 5.3%</title></rect>
 <text x="633.8" y="59.0" fill="#f0f6fc" font-size="9">std</text>
 <rect x="827.9" y="48.0" width="170.1" height="138.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>boost: 304000 bytes, 1328 functions, 70 named, score 5.4%</title></rect>
 <text x="830.9" y="59.0" fill="#f0f6fc" font-size="9">boost</text>

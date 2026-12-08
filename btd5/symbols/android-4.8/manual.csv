@@ -109,7 +109,7 @@ addr,name,level
 0x5583c4,CPath::Build,ported
 0x5598a0,CPathManager::GetPath,ported
 0x557328,CPath::ClosestPoint,ported
-0x5575e0,CPath::ClosestPointFacing,documented
+0x5575e0,CPath::ClosestPointFacing,ported
 0x52caac,CBloonWave::CBloonWave,documented
 0x52cb1c,CBloonWave::Update,ported
 0x52cb54,CBloonWave::SpawnBloon,named
@@ -394,7 +394,7 @@ addr,name,level
 0x4496c8,CBloon::IsUndergroundNonMOAB,documented
 0x456b70,CMap::ClampToPlayArea,ported
 0x4b3f38,CAircraft::FlyPath,ported
-0x4b4140,CAircraft::JoinPath,documented
+0x4b4140,CAircraft::JoinPath,ported
 0x57c468,CRandomFireTask::Start,ported
 0x57cadc,CRandomFireTask::Update,ported
 0x57c33c,CRandomFireTask::RandomOffset,ported
@@ -421,8 +421,8 @@ addr,name,level
 0x705234,CBezierCurve::Length,documented
 0x7052b4,CBezierCurve::Rotate,documented
 0x7054c8,CBezierCurve::Scale,documented
-0x821da0,Math::Cosf,documented
-0x821d8c,Math::Sinf,documented
+0x821da0,Math::Cosf,ported
+0x821d8c,Math::Sinf,ported
 0x761400,Math::ClosestPointOnSegment,ported
 0x57c2f0,CRandomFireTask::CRandomFireTask,documented
 0x4befc4,CWeaponSlot::GetWeapon,named
@@ -432,7 +432,7 @@ addr,name,level
 0x4b3240,CAircraft::Update,ported
 0x731978,CTowerUpgradeScreen_Phone::CycleFlightMode,ported
 0x4b3e60,CAircraft::SetFlightMode,ported
-0x4b3d94,CAircraft::SetFlightPath,documented
+0x4b3d94,CAircraft::SetFlightPath,ported
 0x4b58b8,SPursuitInfo::Subscribe,documented
 0x4b5988,SPursuitInfo::Unsubscribe,named
 0x5d5038,CGameScreen::OnOpponentFlightModeChanged,documented
@@ -517,3 +517,6 @@ addr,name,level
 0x580624,CRestoreAmmoTask::Apply,ported
 0x5808b0,BitVector::FindFirstZero,named
 0x879dfc,DegreesFromDir,ported
+0x572038,CEnableWeaponSlotTask::CEnableWeaponSlotTask,ported
+0x5720e8,CEnableWeaponSlotTask::Fire,ported
+0x4b7c90,CBaseTower::FindSlotOfWeapon,named
