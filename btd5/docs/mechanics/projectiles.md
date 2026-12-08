@@ -425,6 +425,72 @@ the HUD writes the player's touch there and sets +0x2ec, which the co-op sync se
 
 Port: BTD5-bot #107 (`move_to_touch.rs`, `Tower::touch`, `Sim::set_touch`).
 
+## ReturnToSender — `CReturnToSenderMovement` (movement type 0x20) and `CHarpoon` (task 16)
+
+MOAB Takedown's harpoon (`"Type": "Harpoon"`) and the Bloonchipper's suction projectiles. Ctor 0x5923ac
+(+0x78 = 10.0, +0x74 = 1.0), Clone vf2 0x592534. Factory 0x3f7d30:
+
+| Key | Field | Read |
+|---|---|---|
+| `Speed` | +0x48 | float × 0.625 |
+| `ReturnSpeed` | +0x4c | float × 0.625 |
+| `TargetShouldFaceWeapon` | +0x70 | bool |
+| `TargetSize` | +0x74 | float × 1; present also sets +0x78 = 1.0 and +0x71 = 1 |
+| `StartOnTarget` | +0x72 | bool |
+
+State: +0x50 direction, +0x58 origin, +0x60 returning, +0x68 target bloon.
+
+Init (vf5 0x592694): subscribes to `CBloonPoppedEvent`, `CBloonUpgradedEvent`, `CBloonEscapedEvent`;
+origin = the projectile position; target = the `FireAt` target; the target's paused flag (+0x294) = 1
+(the only write of +0x294 in this class; nothing here clears it). With `StartOnTarget`: projectile SetPos
+to the bloon, projectile OnHitBloon (vf60) on it, then hook.
+
+Hook (0x5928bc):
+```
+dir = origin - pos; len = sqrtf(fmadd(dx, dx, dy*dy)); if len != 0: dir /= len
+returning = 1; bloon.drawLayer(+0x28c) = 4
+if TargetShouldFaceWeapon and bloon type flag >= 0x2000: bloon rotation = deg(atan2(dir)) (+2π if < 0) + 90   // visual
+```
+
+Update (vf6 0x5929b8), skipped when the projectile (+8) is null or dead (+0xd8):
+```
+if target == null: projectile.Destroy (vf 0x1a8); return
+if !returning: dir = unit(target - pos)                      // same fmadd/sqrtf as the hook
+v = returning ? ReturnSpeed : Speed
+s8 = (dir.x*v)*dt; s9 = dt*(v*dir.y)
+projectile.SetPos(s8 + x, s9 + y)
+if !returning:
+    d = target - newpos
+    if fmadd(dx, dx, dy*dy) <= r78^2: hook                   // b.ls
+    elif fmadd(dir.x, dx, dy*dir.y) <= 0: hook               // passed it (b.hi returns)
+    return
+bloon.SetPos(bloon + (s8, s9))
+if fmadd(ox - px, s8, s9*(oy - py)) <= 0: bloon.SetPos(origin)
+d = origin - newpos
+end = +0x71 ? fmadd(dx, dx, dy*dy) <= r74^2 : fmadd(dir.x, dx, dy*dir.y) <= 0
+if end:
+    if !StartOnTarget: projectile vf54 (0x1b0)
+    projectile.Destroy
+```
+All tests are `fcmp` + `b.hi`/`b.ls`, so NaN never hooks or ends.
+
+Observers (Popped 0x5925d0, Upgraded 0x592610, Escaped 0x592650 and their thunks vf7/vf8/vf9): when the
+event's bloon is the target, vf4 (0x592674) clears +0x68 and Destroys the projectile.
+
+`CHarpoon` (ctor 0x572b34, a `CProjectile`; task factory case 0x10 in 0x3ef814):
+- FireAt (vf51 0x573094): stores origin (+0x2a8) and target (+0x2b0); no target → Destroy.
+- OnHitBloon (vf60 0x57328c): pierce bookkeeping and the MOAB hit list only; no collision tasks.
+- Its update does not run collisions; the subtasks fire through vf54 (0x573420): every enabled subtask
+  is fired at the bloon's position with the bloon as target (MOAB Takedown: Plasma 20000, MultiLayerDamage
+  Kill, Effect).
+- vf3 0x573540: visuals.
+
+Paused bloons: `CBloon::Update` (0x449144) does nothing (no time alive, effects or movement); every target
+search, `TestProjectileHit` and DamageSpread skip them.
+
+Port: BTD5-bot #109 (`harpoon.rs`, `Bloon::paused`). Assumed: a non-harpoon `StartOnTarget` projectile
+(Bloonchipper) runs the plain `OnHitBloon` at Init; its suction statuses are not simulated.
+
 ## Destroy and terminate tasks — `CProjectile::Destroy` (vf 0x1a8, 0x57a5a8)
 ```
 if dead (+0xd8): return
@@ -467,5 +533,4 @@ boomerang slot has `TotalAmmo` −1, so it counts as full), and the weapon throw
 Ported in BTD5-bot (`rotate.rs`, `projectile::fire_terminate`, `Sim::restore_ammo`).
 
 ## Not yet decompiled
-Other movement types (ReturnToSender),
 targeting filters (First/Last/Strong/Close), weapon firing cadence.
