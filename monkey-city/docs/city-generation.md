@@ -272,7 +272,7 @@ Checked: all 23 specials of the real city are where the game shows them.
 #### Chest list (traced)
 
 The list is built into the game, the same in both builds. Its owner is a small object with no RTTI
-(our name `TreasureManager`, 0x38 bytes) that `CBloonsTD5Game` creates at start-up (Android 0x76a05c)
+(`CSpecialItemManager`, 0x38 bytes; earlier called `TreasureManager` here) that `CBloonsTD5Game` creates at start-up (Android 0x76a05c)
 and passes to `CGameSystemPointers` as its 25th argument, which stores it at **+0x198** (Android
 0x6a0a0c; destructor at 0x76a44c):
 
@@ -300,7 +300,36 @@ come out of this list, including the one at **(26, 22)**, distance 3 from the vi
 entry's type-1 chest, not a tutorial chest. (An earlier fitted list, a single type-0 entry at
 distance 4, also placed the 9 outer chests seen, but not (26, 22), and 24 chests in all.)
 
-What types 1 and 2 mean in play (which chest, which reward) is not traced yet.
+#### Chest rewards (traced)
+
+The owner object is `CSpecialItemManager` (RTTI name from `CSpecialItemManager::LoadDefinitionData`
+0x76a4d0, which fills the +0x18 table from `Assets/JSON/City/SpecialItems.json`). Each item: id at
++0x00 (`_ID` through `SpecialItemIdFromString` 0x861cd4: `1 << (index − 1)` in a start-up string table at
+0x15bc500 whose index 0 is "Invalid", 1 CityCash, 2 MagicBananaBag … 25 GoldenEggScrambler; full list in
+BTD5-bot `monkey-city/sim/src/chest.rs`), `rarity` at +0x24, `minCityIndex` at +0x2c, `hideUntilOwned`
+at +0x30, `text_type` at +0x20.
+
+When a tile with a chest is captured, the city screen calls `PickRandomItem(manager, type)` (0x76bab8)
+with `type = (code >> 1) & 3` (`ubfx w1, w8, #1, #2` at 0xa63384 and 0xa69b10; Ghidra drops the
+argument) and stores the item's id in the battle result (+0x78):
+
+* **Type 1: CityCash.** The first item with id 1; no draw.
+* **Type 2 (any type ≠ 1): a random special item.** A `CRndm` seeded with `rand()` (so not
+  reproducible from the city seed). Eligible, in table order: `minCityIndex >= currentCity`
+  (profile +0x210; `cmp w12, w11; b.lt skip`, signed), id ≠ 1, not owned (`id & city[+0x240] == 0`),
+  `rarity != −1`. Each gets `start = total`, then `total += rarity`. One draw `r`; `r %= total`
+  (unsigned) if `total >= 1`. From the last eligible item back to the first, the first with
+  `r > start` (signed) wins; if none, CityCash. So item k covers `r` in `(start_k, start_k + rarity_k]`
+  and `r = 0` gives CityCash.
+
+With the shipped JSON (all `minCityIndex` 0) the random pool in the first city is 11 items, total
+rarity 2895: MagicBananaBag 500, BlessedDart 1000, BananaReplicator 600, RevengeStick 250,
+PortableDartMonkey 50, MagicCoinPurse 200, EpicMagicCoinPurse 20, LogisticalBoots 100,
+MagicSpanner 40, DarkTempleIdol 5, BottleRocket 130. Read literally, the city-index test excludes
+every item from the second city on, so type-2 chests there give CityCash; not checked in game.
+How much cash CityCash gives was not traced.
+
+Ported: BTD5-bot `monkey-city/sim/src/chest.rs`.
 
 ### Beautify (Windows 0x5e8d30), the last step
 
