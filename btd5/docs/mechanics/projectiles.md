@@ -79,6 +79,15 @@ movement.OnHit(bloon)        // e.g. return-to-sender behaviour
 JSON mapping: `NumPersists` = pierce, `CollisionType` = Once/Continual/None,
 `TerminateOnZeroPersists`, `TasksToProcessOnCollision`.
 
+## Projectile task defaults — `CWeaponFactory::CreateTask` (0x3ef814), `Projectile` branch
+- Object built by 0x578b2c (`CProjectile` ctor): pierce +0x228 = 0, +0x230 = 0, +0x234 = 1, +0x23c/+0x240 = 0.
+- `Radius` → +0x244 (number reader 0x37b370, not scaled). If absent: `frame+0x2c × 0.5` of the
+  `GraphicName` sprite frame when there is one, else **5.0** (0x3f3bcc). Which frame field +0x2c is
+  (width?) is still open — the frame ctor is 0x837870.
+- `NumPersists` → +0x228 (read at 0x3f3748 via 0x7b3e84 into a local, stored at 0x3f3c04).
+- Inline key strings in this function can be listed by rebuilding `mov/movk` immediates
+  (Type, Name, Range, Amount, Duration, NumLoops, FireMode, NumJumps, SpinRate, Radius, Movement, …).
+
 ## Not yet decompiled
 Other movement types (GoToTarget, Target, ReturnToSender, MotionCurve, RotateAroundTower),
 targeting filters (First/Last/Strong/Close), weapon firing cadence, AreaOfEffect.

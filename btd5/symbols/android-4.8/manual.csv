@@ -143,3 +143,6 @@ addr,name,level
 0x821dc0,Math::TruncToInt,named
 0x821ea4,Math::ClampDouble,named
 0x821e80,Math::Atan2,named
+0x578b2c,CProjectile::CProjectile,documented
+0x37b370,CJSONObject::ReadFloat,named
+0x837870,CSpriteFrame::CSpriteFrame,named
