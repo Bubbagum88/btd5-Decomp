@@ -131,8 +131,8 @@ Tile battles do not use `Default.rounds`. `CRoundGeneratorV2` builds them from `
 `GenerateRounds(SMonkeyCityRoundsData, SRoundMods)` (0x848fc0), which returns the rounds as JSON. The
 XML has a rounds calculator (`RoundsBaseValue` 2, `RoundsIncrease` 1, `RoundsCap` 25, budget values …)
 and weighted themes of bloon chances. Its random draws come from a `CRndm` (Park–Miller ×16807, as the
-terrain generator), in 0x84b2f8, which GenerateRounds calls. Seed and algorithm: not traced yet; that is the
-next step for the battle sim.
+terrain generator), in 0x84b2f8, which GenerateRounds calls. Seed and algorithm: see
+[rounds.md](rounds.md) (the seed is the tile's word 1).
 
 ### City-only systems that change battles (not traced)
 
@@ -146,4 +146,3 @@ next step for the battle sim.
 * +0xd0 map = `BloonInitialHealthModifier`: from the key order only.
 * Writers of rules +0x5c and +0x60; meaning of bloon +0x2a8.
 * `ProcessGame` (0xadd3bc) tick order compared with BTD5's (0x5c54cc): see [tick-order.md](tick-order.md). Same order; no `ClearDeadTargets`; ability list at +0x218; towers have an extra bloon-proximity removal check.
-* Round generator: seed and algorithm.
