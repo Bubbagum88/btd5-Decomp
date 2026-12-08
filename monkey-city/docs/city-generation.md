@@ -69,7 +69,7 @@ apply save.(+0x18): list of (tileA, tileB) pairs, swapped after generation
 | 12 | `CTerrainGenStep_Difficulty` | seeds[15], terrain definitions |
 | 13 | `CTerrainGenStep_VariantHints` | seeds[16] |
 | 14 | `CTerrainGenStep_Specials` | seeds[12], terrain definitions |
-| 15 | `CTerrainGenStep_Treasure` | seeds[11], special-terrain definitions |
+| 15 | `CTerrainGenStep_Treasure` | seeds[11], built-in chest list |
 | 16 | `CTerrainGenStep_Beautify` | seeds[10], terrain definitions |
 
 Sub-seeds 2, 5, 13 and 17 are not passed to any step here.
@@ -255,8 +255,7 @@ Checked: all 23 specials of the real city are where the game shows them.
 
 ### Treasure (Android 0x869248, Windows 0x5eb240)
 
-`CRndm` on sub-seed 11. Reads a list of (distance, chest type) pairs from the object the generator is
-built with (`CTerrainGenerator` +8, from the 3rd argument of `FUN_00962128`; source not traced yet).
+`CRndm` on sub-seed 11. Reads a list of (distance, chest type) pairs; see **Chest list** below.
 
 1. Extend the list with (d, 2) for d from its last distance up to village.y − 2 (the last distance
    appears twice).
@@ -270,9 +269,38 @@ built with (`CTerrainGenerator` +8, from the 3rd argument of `FUN_00962128`; sou
    i, one draw picks right (`x = last + vx + w + 1 + i`) or left (`x = vx − last − 1 − i`), then up
    to 500 draws of `y = draw % (height − 2)` until a tile passes the same test; type 2 (bits 1–2 = 2).
 
-The list is fitted, not read: on the real city a single entry at distance 4 reproduces all 9 chests
-seen at distances 4–13, and no other list of up to 5 entries does. Its chest type is unknown. One
-more chest, at distance 3 next to the village, is not from this step (likely the tutorial).
+#### Chest list (traced)
+
+The list is built into the game, the same in both builds. Its owner is a small object with no RTTI
+(our name `TreasureManager`, 0x38 bytes) that `CBloonsTD5Game` creates at start-up (Android 0x76a05c)
+and passes to `CGameSystemPointers` as its 25th argument, which stores it at **+0x198** (Android
+0x6a0a0c; destructor at 0x76a44c):
+
+* +0x00: `std::vector<std::pair<int,int>>`, the chest list;
+* +0x18: `std::vector<Item*>`, a weighted item table (`FindItem(id)` 0x76ba74;
+  `PickRandomItem` 0x76bab8 draws from a fresh `CRndm` seeded with `rand()`; used by the city screen).
+
+The constructor pushes 14 (distance, type) pairs:
+
+```
+(3,1) (4,2) (5,1) (6,2) (7,1) (8,2) (9,2) (10,2) (11,2) (13,2) (15,2) (17,2) (19,2) (21,2)
+```
+
+Windows: the same 14 pairs as `mov` immediates in its constructor at 0x52bea0.
+
+Path to the step: `CCityManager::SetupMap` (0x8f1aa0) reads `*(systems + 0x198)` and the terrain
+definitions `*(systems + 0x138)` and builds the generator (`CTerrainGenerator::CTerrainGenerator`,
+0x862128: +0 definitions, +8 this object). `Generate` passes `gen + 8` to the Treasure factory
+(`boost::make_shared<CTerrainGenStep_Treasure>`, 0x8656b8), which stores the pointer at step +0x18; the
+step copies the vector at its +0.
+
+With the extension in step 1 (village.y = 25 → distances 21, 22, 23 of type 2) and 4 columns in step
+3, every map gets 21 chests if it isn't rejected. On the real city all 10 chests seen in screenshots
+come out of this list, including the one at **(26, 22)**, distance 3 from the village: it is the first
+entry's type-1 chest, not a tutorial chest. (An earlier fitted list, a single type-0 entry at
+distance 4, also placed the 9 outer chests seen, but not (26, 22), and 24 chests in all.)
+
+What types 1 and 2 mean in play (which chest, which reward) is not traced yet.
 
 ### Beautify (Windows 0x5e8d30), the last step
 
