@@ -84,23 +84,16 @@ since last frame vs the bloon circle). The swept test is continuous collision �
 projectiles cannot tunnel through bloons.
 
 Collision type `ONCE` (1): skip if the bloon's 20-entry hit history already has this
-projectile's ID (`CBloon::WasHitBy` 0x449af4); after the hit, non-MOAB bloons (type
-< 0x2000) record the ID. MOAB-class bloons are tracked in a list on the projectile instead.
+projectile's ID, or the projectile's MOAB list has the bloon's ID or one of its MOAB-class
+ancestors (`CBloon::WasHitBy` 0x449af4 → 0x57a428); after the hit, non-MOAB bloons (type
+< 0x2000) record the ID. MOAB-class bloons are tracked in a list on the projectile instead
+(see [damage.md](damage.md)).
 
 ## On hit — `CProjectile::OnHitBloon` (0x57a07c)
-```
-if pierce (+0x228) == 0: return
-for each task in TasksToProcessOnCollision:
-    clone it, run it at the projectile's position/angle against this bloon
-    (Damage -> CApplyDamageTask -> CBloon::TakeDamage, AreaOfEffect, Effect, ...)
-    blocked if task is a damage task whose type is in bloon.immunityMask (+0x284) and
-    type != 0x10, for bloon types 0x100 / 0x1000 / 0x80000 (lead-like) or when the
-    bloon is frozen (status bit 1)
-pierce -= 1
-if blocked: pierce = 0, play the "clink"/spark
-if pierce < 1 and terminateOnZeroPersists: destroy
-movement.OnHit(bloon)        // e.g. return-to-sender behaviour
-```
+Exact pseudo-code, the immunity rules and the `Once` bookkeeping for MOAB-class bloons are in
+[damage.md](damage.md). In short: every collision task runs at once (Damage → `CBloon::TakeDamage`);
+then, only if pierce > 0, pierce − 1, set to 0 when a Damage task hit an immune Lead/Golden/Dreadbloon
+or frozen bloon with a type other than Juggernaut; destroy at pierce < 1 when `TerminateOnZeroPersists`.
 JSON mapping: `NumPersists` = pierce, `CollisionType` = Once/Continual/None,
 `TerminateOnZeroPersists`, `TasksToProcessOnCollision`.
 
