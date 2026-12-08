@@ -126,7 +126,6 @@ addr,name,level
 0x5d0cf0,CGameScreen::OnBloonEscaped,ported
 0x5b9634,CCoopManager::SendEscapedBloon,named
 0x4016f4,CBloonManager::PopDeadChildren,documented
-0x4b9f9c,CBloonFactory::CreateChildren,named
 0x449de0,CCompoundSprite::GetMinX,ported
 0x449e28,CCompoundSprite::GetMaxX,ported
 0x449ce0,CCompoundSprite::GetLocalMinX,ported
