@@ -5,7 +5,7 @@
   "score": 0.1662,
   "named_code": 0.1987,
   "documented_code": 0.0491,
-  "documented_functions": 320,
+  "documented_functions": 321,
   "decompiled_code": 0.0,
   "by_level": {
     "decompiled": {
@@ -13,12 +13,12 @@
       "bytes": 0
     },
     "documented": {
-      "functions": 320,
-      "bytes": 327688
+      "functions": 321,
+      "bytes": 328108
     },
     "named": {
-      "functions": 1989,
-      "bytes": 999488
+      "functions": 1988,
+      "bytes": 999068
     },
     "located": {
       "functions": 4511,

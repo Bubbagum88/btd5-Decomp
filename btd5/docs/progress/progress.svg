@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.62% total, 19.87% named code, 320 functions documented, 2309/18712 named</text>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.62% total, 19.87% named code, 321 functions documented, 2309/18712 named</text>
 <rect x="0" y="30" width="166.2" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="353.7" height="322.9" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
@@ -167,7 +167,7 @@
 <rect x="607.9" y="664.3" width="13.9" height="7.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlNode: 1360 bytes, 26 functions, 5 named, score 22.1%</title></rect>
 <rect x="621.9" y="656.4" width="5.5" height="15.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlUnknown: 1084 bytes, 8 functions, 0 named, score 23.0%</title></rect>
 <rect x="629.3" y="34.0" width="370.7" height="191.2" fill="#11151a" stroke="#1b1f24"/>
-<text x="633.3" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 27.9%</text>
+<text x="633.3" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 28.0%</text>
 <rect x="631.3" y="48.0" width="60.4" height="98.3" fill="#889c2b" stroke="#1b1f24" stroke-width="1"><title>CWeaponFactory: 76944 bytes, 42 functions, 14 named, score 67.1%</title></rect>
 <text x="634.3" y="59.0" fill="#f0f6fc" font-size="9">CWeaponF…</text>
 <rect x="631.3" y="146.3" width="60.4" height="76.9" fill="#b79b1f" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 60224 bytes, 58 functions, 16 named, score 50.2%</title></rect>
@@ -206,7 +206,7 @@
 <rect x="832.8" y="149.9" width="23.9" height="24.9" fill="#ac631d" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionScreen_Base: 7720 bytes, 11 functions, 2 named, score 22.4%</title></rect>
 <rect x="832.8" y="174.8" width="23.9" height="24.4" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CWeaponTaskMovement: 7552 bytes, 26 functions, 1 named, score 0.3%</title></rect>
 <rect x="832.8" y="199.2" width="23.9" height="24.0" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeItem: 7420 bytes, 10 functions, 2 named, score 15.4%</title></rect>
-<rect x="856.7" y="72.0" width="24.6" height="21.8" fill="#b2771c" stroke="#1b1f24" stroke-width="1"><title>CMultiFireTask: 6932 bytes, 17 functions, 7 named, score 32.0%</title></rect>
+<rect x="856.7" y="72.0" width="24.6" height="21.8" fill="#b27a1c" stroke="#1b1f24" stroke-width="1"><title>CMultiFireTask: 6932 bytes, 17 functions, 7 named, score 33.3%</title></rect>
 <rect x="881.3" y="72.0" width="24.3" height="21.8" fill="#8f3329" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeScreen: 6860 bytes, 11 functions, 1 named, score 3.3%</title></rect>
 <rect x="905.6" y="72.0" width="24.0" height="21.8" fill="#b37e1d" stroke="#1b1f24" stroke-width="1"><title>CSpecialtyBuildingUpgradeItem: 6776 bytes, 16 functions, 2 named, score 35.3%</title></rect>
 <rect x="929.7" y="72.0" width="23.8" height="21.8" fill="#b69b1f" stroke="#1b1f24" stroke-width="1"><title>*CProjectileSkinDataList: 6700 bytes, 4 functions, 2 named, score 50.5%</title></rect>
