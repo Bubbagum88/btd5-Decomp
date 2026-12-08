@@ -248,3 +248,36 @@ Upgrade files list per-path `TowerUpgrade` and `WeaponUpgrade(s)` blocks.
 * A selection that matches nothing makes the following edits no-ops (audit §7, known bugs #44–#46).
 * Values inside a `Modifier` block must be keys `CTowerStatModifier::FromJSON` knows (§4).
   Anything else is ignored (audit §6, known bug #43).
+
+### Upgrade commit — `CTowerManager::UpgradeTower` (0x441010)
+
+`UpgradeTower(manager, tower, path, paid)` runs these steps in order:
+
+1. `level = tower.pathLevel[path]` (`tower+0x190` path 0, `+0x194` path 1), read **before** the upgrade.
+2. `CTowerFactory::ApplyUpgradeLevel` (0x3de144) with `{path, level}`. It returns 0 and does nothing if
+   `path > 1` or `level >= max(len(info.Upgrades[0]), len(info.Upgrades[1]))` (`STowerInfo+0xf0/+0x108`,
+   vectors of upgrade names; the check uses the longer path for both). Otherwise:
+   * file = `<TypeName>.upgrades` (TypeName from the factory's type-flag table, `"INVALID"` if not
+     found), entry = `info.Upgrades[path][level]` (`SUpgradeInfo`, map lookup 0x3e5224).
+   * If the entry's flag `+0x9b` is set, the steps below run on **each child tower** (`tower+0x118`,
+     e.g. a carrier's planes), not on the tower itself.
+   * `+0x98` set: `TowerUpgrade` (`CTowerFactory::ApplyUpgrade` 0x3e08c0, block at `+0x38`; weapon swaps, re-applying both paths).
+   * `+0x99` set: one `WeaponUpgrade` (0x3e2234, block at `+0x50`, slot −1 = all).
+   * `+0x9a` set: each `WeaponUpgrades` entry (`+0x68`, stride 0x18) through 0x3e2234.
+3. `CBaseTower::IncrementPathLevel` (0x4b9418): `pathLevel[path] += 1`, then
+   `tower+0x110 = 1 << (5·p0 + p1)` (0x4bb510: the upgrade-state bit used by upgrade-gated tasks and
+   sprites), recursively on every child tower (with a sprite refresh each).
+4. `CTowerFactory::UpdateSpriteGraphic` (0x3db2d8).
+5. If `paid`: `tower+0x19c += GetUpgradePrice(rules, tower, info.UpgradeCosts[path][level])`
+   (`STowerInfo + path·0x18 + 0x48`, indexed by the level read in step 1). The price is computed
+   **after** the upgrade is applied, so a Cost modifier added by this upgrade would already count.
+6. `CTowerUpgradedEvent`; then tower vf3 (save-state record with `time(NULL)`).
+7. Weapon refresh, on the tower and then on each child: 0x4b7650 (re-evaluates each weapon slot's
+   enabled flag `weapon+0x40` from the modifier stack, `CModifierStack::vf27`), 0x4b7448 (0x531308 on
+   every weapon), 0x4b7320(tower, 0) (for each active slot index in `tower+0x230`, if the weapon's
+   mask `+0x180` does not intersect `tower+0x1fc`: `weapon+0xc0 = 0` and weapon vf13 (+0x68) —
+   resets the weapon's fire state).
+8. Sound, tutorial tips, and `manager+0xd8 = max(manager+0xd8, max(p0, p1))` (highest tier seen).
+
+Buying always passes the level the tower is at, so the two paths can be bought in any order, and
+the price index is the tier being bought (level 0 → first upgrade).
