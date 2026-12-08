@@ -9,6 +9,13 @@ Given the seed and the generator below, the bot can rebuild every tile of any ci
 `CCityManager` setup (0x8f1aa0): **60 × 52 tiles** (`0x3c × 0x34`, 3,120 tiles), each split 4 × 4 into a
 **240 × 208 sub-cell** grid. Saved building positions (`OwnedTileData[].Position`) index the sub-cell grid.
 
+New grids (0x86cd74, our name `TerrainGrid`; the game has no RTTI for it) hold `width`, `height` and a
+vector of 16-byte tiles. A new tile (0x86cf54) has word 0 = `0x1fb00` in its low 24 bits (the top byte is
+left as allocated), word 1 left as allocated, words 2 and 3 zero. Word 0: river shape in bits 3–5, terrain
+code in bits 9–12.
+
+The village is 3 × 3 tiles with its top-left at (width/2 − 1, height/2 − 1) = (29, 25).
+
 ## Seeding (0x875690)
 
 `seeds[0] = TerrainSeed` (if it is 0: `rand()` until non-zero). Then a Park–Miller chain gives 17 sub-seeds:
@@ -57,6 +64,35 @@ apply save.(+0x18): list of (tileA, tileB) pairs, swapped after generation
 
 Sub-seeds 2, 5, 13 and 17 are not passed to any step here.
 
+## Steps ported so far
+
+Rust: `monkey-city/sim/src/terrain/` in the bot repo. Each step owns a `CRndm` (`boost::make_shared<CRndm>`,
+0x86afd8): initial seed, state = seed, draw counter, debug flag that prints every draw as `Rnd Num: %u`.
+
+**Grass** (0x865bfc; Windows 0x5e9bf0): clears bits 9–12 of every tile.
+
+**River** (0x865c80; Windows 0x5ea4c0), `margin` = 1 (set by its factory, 0x864228):
+
+```
+side = draw; off = draw & 3
+column = side even ? village.x - 2 - off : village.x + village.w + 1 + off
+Carve(down) then Carve(up)
+```
+
+`Carve` (0x865dc8; Windows 0x5ebce0, which decompiles far more cleanly) starts at the village's top row going
+down, or one row above it going up, and stops when it reaches row 0 or row height−1. Per row:
+
+1. Sideways step from the previous one: after −1 draw `(r & 1) − 1`, after 0 `(r % 3) − 1`, after +1 `r & 1`.
+2. Straight on with the next row (`y + 1`, in both directions) inside the village grown by `margin`:
+   turn the way it was already turning, else −1. A sideways move landing inside it: go straight.
+   The village tests are unsigned, with right/bottom bound `x + w + 2·margin` (exclusive).
+3. Landing on column 0 → column 1, or past width−2 → width−2; both count as going straight.
+4. The tile left behind gets terrain 8 (bit 12 set, bits 9–11 cleared) and a shape code from
+   (step, previous step): (−1,−1) 1/4, (−1,0) 3/5, (0,−1) 2/6, (0,+1) 5/3, (+1,0) 6/2, (+1,+1) 4/1
+   (going down / going up); anything else 0.
+
+Not yet checked against a real city: that needs a save's `TerrainSeed` and its tiles.
+
 ## Terrain data (`Assets/JSON/Terrain/`)
 
 * `TerrainDefinitions.json`: 12 terrains (Grass, Forest, HeavyForest, Hills, Mountain, Volcano, Snow, Lake,
@@ -75,5 +111,5 @@ Sub-seeds 2, 5, 13 and 17 are not passed to any step here.
 
 ## Next
 
-Port each step exactly (they are 45–572 lines of decompiled C each), the Perlin permutation shuffle and
+Port the remaining steps exactly (they are 45–572 lines of decompiled C each), the Perlin permutation shuffle and
 Android `rand()`, then check the port against a real city save's `TerrainSeed` and its tiles.
