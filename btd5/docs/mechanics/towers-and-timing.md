@@ -44,12 +44,48 @@ of frame rate or fast-forward.
 * Round-robin slot mode at +0x22d.
 * Temporary towers: their lifetime accumulates in +0x180 against the limit at +0x17c, and the expired flag is +0x184.
 
-`UpdateWeapon` (0x4b838c):
+`UpdateWeapon` (0x4b838c), for slot weapon `w`:
 
-1. Builds the targeting filter. If the tower can't see camo, it adds the rule "status 0x400, inverted".
-2. `range = modifiers.TargetRange(weapon+0x170)`, then `FindTarget` (0x4b881c).
-3. If there is no target and `CanSpotForOtherTowers` (weapon+0x17f) is set, it borrows other towers' ranges, sorted by distance.
-4. Stores the target at weapon+0xc0 and calls `CWeapon::Update` (vtable +0x50).
+```
+if !tower.placed(+0x114): return false
+if tower+0x185: w.vf 0x68 first                            (not traced)
+filter = copy of w's filter (w+0x190 → +0x10), as a CBloonTargetingFilter
+seesCamo = w.CanSelfTargetCamo set (+0xe0) ? w.CanSelfTargetCamo (+0xe1)
+                                           : CanTargetCamo(tower stack, tower+0x218)   // 0x4bd13c
+if !seesCamo: filter.AddRule(kind 1, property 2 (status +0x27c), mask 0x400)          // 0x4393e8: no Camo-status bloons
+bloonManager.filter (+0x30) = &filter
+at = tower.pos
+if w.TargetsIndependently (+0x118):
+    m = launch point (0x532194: LaunchOffset rotated by the tower angle)
+    at = (m − at) * 0.1 + at              // vector fsub, fmul, fadd (not fused): 10% toward the muzzle
+range = TargetRange(w stack +0x28, w+0x170)
+target = FindTarget(tower, w, at, range)                    // 0x4b881c
+if !target and w.CanSpotFromOtherTowers (+0x17f) and the bloon list isn't empty:
+    others = copy of the tower list, sorted by distance to this tower (0x4b9a34)
+    for o in others:
+        if o and o != tower and o.placed and !o.expired(+0x184) and o+0x138:
+            if o.type == 0x40000: o = o's first sub-tower (+0x118)[0]
+            if !seesCamo and CanTargetCamo(o): filter.RemoveRule(camo rule) (0x4392f8); borrowed = true
+            target = FindTarget(tower, w, o.pos, o.MaxWeaponRange)   // 0x4b8b58
+            if target: tower.spotter(+0x140) = o; break
+            if borrowed: filter.AddRule(camo rule) again
+bloonManager.filter = its default (+0x38)
+w.target (+0xc0) = target
+if borrowed:                         // camo seen through a spotter
+    tower+0x218 (CanTargetCamo) = 1; r = w.Update(dt) (vf 0x50); tower+0x218 = 0
+else: r = w.Update(dt)
+tower.spotter = null
+```
+
+* **Camo** is a status (0x400, bloon-types.md). A tower that can't see camo skips any bloon whose
+  status flags (+0x27c) contain 0x400. `CanSelfTargetCamo` on the weapon (Cleansing Foam) overrides
+  the tower's value both ways.
+* **Spotting** (`CanSpotFromOtherTowers`, the Monkey Sub's Advanced Intel) only runs when the
+  tower's own search found nothing. It tries other towers nearest-first and stops at the first one
+  that finds a target. It searches with that tower's position, that tower's largest weapon range
+  and this weapon's targeting mode. The spotter's camo detection is lent for that search and for the
+  weapon update. Note that during that update `tower+0x218` is set to 1 and then back to **0**,
+  not to its old value.
 
 ## 3. The weapon fire cycle (`CWeapon::Update`, 0x531474)
 
