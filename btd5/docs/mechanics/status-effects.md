@@ -48,9 +48,14 @@ for each effect:
 `CBloon::RemoveStatus(bloon, mask)` (0x448e6c): every effect whose flag is in `mask` gets `OnRemove`,
 its flag cleared, and is deleted.
 
-**Pop children** (`CBloonManager::PopBloon` 0x401858): every effect of the parent is `Clone`d (slot 2)
-and applied to each child with `force = 0`, so child immunities apply. Regen (0x200) clones also copy
-`+0x6c` for the first child list entry.
+**Pop children** (`CBloonManager::PopBloon` 0x401858):
+1. If the parent has a MultiLayerDamage effect with `Kill` and `−health > (float)RBE`: no children.
+2. For each child, when the parent has status 0x800 (byte +0x27d bit 3) and `health < 0`:
+   `child.cashMult (+0x2b4) = (float)(u32)parent.cashMult`, then
+   `child.TakeDamage(−parent.health, parent.lastDamageType (+0x310), 0)`. A child popped this way
+   pays the tower like any pop. `TakeDamage` writes +0x310 only when the damage applies.
+3. Then every effect of the parent is `Clone`d (slot 2) and applied to the child with `force = 0`, so
+   child immunities apply. Regen (0x200) clones also copy `+0x6c` for the first child list entry.
 
 ## 3. `StatusEffect` task — `CApplyStatusEffectTask` (fire 0x5612d8)
 
@@ -84,15 +89,15 @@ it only on non-MOAB-class bloons.
 | Status | effect built (constructor) |
 |---|---|
 | Ice | `CIceStatusEffect(Duration)` 0x561a1c |
-| Glue | `CGlueStatusEffect(Duration, SpeedScale, DamageRate, (int)InitialTimer)` 0x561aa0 |
+| Glue | `CGlueStatusEffect(Duration, SpeedScale, DamageRate, InitialTimer)` 0x561aa0 (all floats; `InitialTimer` goes in `s3`, no int conversion) |
 | GlueOnTrack 0x4 | `CWeaponStatusEffect` (tower weapon slot 2) |
 | Napalm | `CNapalmStatusEffect(Duration, DamageRate)` 0x54b98c |
 | MoveToPath | only if `PercentageChance >= tower.NextRandom() / 2^31` (`× 4.656613e-10`; 0x4b98c4, tower RNG); `CMoveToPathStatusEffect(0.05, 0.7, 0x23)` (§9) |
 | Stun | `CStunStatusEffect(Duration)` 0x551968 |
-| CrippleMOAB | first `RemoveStatus(0x40)` (so it **refreshes**), then `CCrippleMOABEffect(Duration × (ZOMG ? 0.35 : 1))` |
+| CrippleMOAB | first `RemoveStatus(0x40)` (so it **refreshes**), then `CCrippleMOABEffect(Duration × (ZOMG ? 0.35f : 1))` (one `fmul` by the float constant 0.35f) |
 | ViralFrost | `CViralFrostStatusEffect(Duration, weapon of tower slot 4, ViralDepth)` 0x553b20 (§8) |
 | IceShards 0x100 | `CWeaponStatusEffect` (weapon slot 3) |
-| MultiLayerDamage | base effect (arg 1000, `+0x28 = +0x2c = 1000`), `+0x34 = ShredsMultipleLayers?` (+0x1cc) |
+| MultiLayerDamage | base effect (arg 1000, `+0x28 = +0x2c = 1000`), `+0x34 = Kill` (task +0x1cc); `OnApply` 0x54aebc sets expired when `health >= 0`, so only an overkilled bloon keeps it |
 | Permafrost 0x1000 | `CModifySpeed(SpeedScale, duration −1 = forever)` |
 | Slow 0x2000 | non-boss: `CModifySpeed(SpeedScale, Duration)`; boss (`bloon+0x2ac`): `CBossModifySpeed(TargetSpeed, Duration)` |
 | Sabotage 0x4000 | non-boss and (`BloonLifetime < 0` or `bloon.timeAlive (+0x2a8) <= BloonLifetime`): `CModifySpeed(SpeedScale, Duration)` |
