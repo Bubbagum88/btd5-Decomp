@@ -80,11 +80,39 @@ so traps keep full value after round 50. Capacity check: see known-bugs #10.
 |---|---|---|
 | `OnRoundStarted` (0x530f38) | round start | if `AllowFiringOnlyOnRoundStart`: `Remaining = TotalAmmo`; **cooldown = round spawn length (game+0xf8 → +0x30) / TotalAmmo**; state = cooldown, timer 0 |
 | `OnTowerSpawned` (0x5310d4) | this tower placed while a round runs | same refill, so a newly bought farm drops its full count mid-round |
-| `OnRoundEnded` (0x530ffc) | round end | bank: `balance = min(balance * InterestMultiplier, MaxMoney)`; `FiresOnRoundEnd` weapons count `NumberOfRoundsBetweenShots`, then fire |
+| `OnRoundEnded` (0x530ffc) | round end | target cleared; bank (+0x150): `balance = min((u32)(Interest(+0x154) * (float)balance), MaxMoney(+0x14c))`; `FiresOnRoundEnd` weapons count `NumberOfRoundsBetweenShots`, then fire |
 
 * Banana drops are spread evenly over the round's spawn time. The JSON `CooldownTime` is overwritten.
 * `ApplyUpgrade` changes `TotalAmmo` but not `Remaining`, so an upgrade mid-round keeps the old
   count with the new drop type (Banana Republic → Research Facility: 13 crates).
+
+* Round spawn length is `CRound::GetLength` (0x4ab30c): the max over waves of `start + duration`
+  (`fcsel gt`, so ties keep the earlier value). Length 0 gives cooldown 0.
+* Bank: deposit 0x532970 adds to +0x150 (capped by MaxMoney); withdraw 0x53298c returns the balance
+  and zeroes it.
+
+### 4a. Collectables (`CCollectableTask`, ctor 0x56b3c4)
+
+JSON keys: `MoneyRange`, `LivesRange`, `MonkeyMoneyRange` ([min,max]), `MoneyMultiplier`,
+`LivesMultiplier`, `MonkeyMoneyMultiplier`, `AgentAward`, `Duration` (default −1 = forever),
+`CollectionRadius`, `ClickOnly`, `AllowMagnetCollection` (default true), `Bank`, `MonkeyMoneyAward`,
+`GivesCashWhenExpired`, `BonusMultiplierForManualCollection`.
+
+* **Fire** (vf51, 0x56bb44): three tower-RNG draws, in order money, lives, monkey money. Each is
+  `(int)Lerp(min, max, r · 2^-31)` with `Lerp` 0x821f4c = `fma(max − min, t, min)`. With `Bank`
+  the money is deposited into the tower's bank weapon (0x532970) and the task ends.
+* **Update** (vf3, 0x56bd3c): advances the timer by dt. Once it passes `Duration` (when ≥ 0),
+  `GivesCashWhenExpired` collects (no manual bonus, since the timer is past duration); otherwise
+  the collectable just dies.
+* **Collect** (0x56bdfc): `mult = MoneyMultiplier`; if `BonusMultiplierForManualCollection > 0` and
+  `timer ≤ Duration`, `mult += bonus`. Cash = `(int)(mult · (float)(u32)money)`, sent as a
+  `CGiveMoneyEvent`.
+* **GiveMoney handler** (`CGameScreen` vf29, 0x5d0494): only if the rules allow earning money;
+  `(float)(u32)amount`, doubled under double cash, then `AddCash`. The round cash modifier is not
+  applied here (section 1).
+
+Sim: BTD5-bot `btd5/sim/src/collectable.rs`, `weapon.rs` (refill/bank), `Sim::give_money`.
+Not ported yet: lives / Monkey Money / agent awards, collectable movement, magnet collection.
 
 ## 5. Weapon tasks
 
