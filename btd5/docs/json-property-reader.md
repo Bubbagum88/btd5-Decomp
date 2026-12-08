@@ -40,9 +40,25 @@ if neither and not +0x20: throw JSON_PropertyException
 way without scaling: `*v = json` if the base has the key, then `*v += adj` (plain integer add) if the
 adjustment has it. `JSON_PropertyReader::ReadInt` (0x7b3e84) is the wrapper the factories call.
 
+`JSON_PropertyReader::GetBool(reader, bool *v, key)` (0x381968): `*v = json` if the base has the
+key, then `*v |= adj` if the adjustment has it. An adjustment can only turn a flag on.
+
+The guarded wrappers `TryReadBool` (0x376298), `TryReadInt` (0x376450) and `TryReadFloat` (0x37b370)
+return false without touching `*v` when neither object has the key. Otherwise they clear the
+missing-keys flag around the read.
+
+The enum/flag reader (0x3ba95c) takes the names from the base, else from the adjustment, and
+**replaces** the value with their flags (`*v = 0`, then OR each name).
+
+Where the adjustment object comes from: upgrades. `CWeaponFactory::ApplyUpgrade` (0x3f8960) and the
+tower upgrade (0x3e08c0) read `Replace` as the base and `Adjust` as the adjustment. A `TaskUpgrade`
+`Adjust` step is the adjustment alone, and a `Replace` step is the base alone. See
+`mechanics/upgrades.md`.
+
 Used by the bot: `btd5/sim/src/bloons.rs` (BaseSpeed), `projectiles.md` (`NumPersists` through
 `ReadInt`).
 
 ## Open questions
 
-- Where the adjustment object comes from (non-null reader `+0x08`), and the adjustment scale used.
+- The value scale at the time of `CWeaponFactory::ApplyUpgrade` is whatever `Create` left (1.0).
+  So a `Replace` `TargetRange` would be unscaled. No shipped upgrade does that.

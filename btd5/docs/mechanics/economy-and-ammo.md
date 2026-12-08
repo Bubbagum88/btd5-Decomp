@@ -88,7 +88,7 @@ so traps keep full value after round 50. Capacity check: see known-bugs #10.
 
 ## 5. Weapon tasks
 
-* **MultiFire** (`CMultiFireTask::Fire`, 0x575ab8): the fire count comes from the `FireCount`
+* **MultiFire** (`CMultiFireTask::Fire`, 0x575ab8; full trace in `multifire.md`): the fire count comes from the `FireCount`
   stat (modifier vtable +0xa0). When it changes, `AngleIncrement` is rescaled by
   `old × count / (new − 1)` so the spread stays the same width.
 * **AreaOfEffect** (`CAreaOfEffectTask::Fire`, 0x565110):
