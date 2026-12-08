@@ -4,11 +4,11 @@ addr,name,level
 0x799920,CEventManager::Dispatch,named
 0x3b7f70,CBloonFactory::CreateInfoFromJSON,documented
 0x449144,CBloon::Update,documented
-0x449408,CBloon::MoveAlongPath,documented
+0x449408,CBloon::MoveAlongPath,ported
 0x449754,CBloon::TakeDamage,documented
-0x449b90,CBloon::HasReachedEnd,documented
+0x449b90,CBloon::HasReachedEnd,ported
 0x401858,CBloonManager::PopBloon,documented
-0x4b19cc,Game::RoundSpeedBonus,documented
+0x4b19cc,Game::RoundSpeedBonus,ported
 0x557860,CPath::GetTotalLength,documented
 0x557cb8,CPath::Advance,named
 0x5578e0,CPath::SampleAtDistance,named
@@ -110,3 +110,9 @@ addr,name,level
 0x5598a0,CPathManager::GetPath,ported
 0x557328,CPath::ClosestPoint,named
 0x5575e0,CPath::ClosestPointFacing,named
+0x52caac,CBloonWave::CBloonWave,documented
+0x52cb1c,CBloonWave::Update,ported
+0x52cb54,CBloonWave::SpawnBloon,named
+0x39fc80,CGameSystems::Update,documented
+0x5c54cc,CGameScreen::ProcessGame,named
+0x3b5040,CJSONObject::ReadNumberScaled,named

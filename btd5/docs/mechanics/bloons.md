@@ -27,7 +27,7 @@ if not frozen and not +0x296: MoveAlongPath(dt, speed)
 ramp   = max(1.0, ((round - 85) / 115) * 6.6)     // freeplay ramp: 1.0 until ~round 102,
                                                   // 2.3x at 125, 4.3x at 160, 6.6x at 200
 segMul = pathState.flags & 0x20 ? pathState.speedMult : 1.0   // per-segment SpeedMult (.path)
-distance = max(?, distance + dt * ramp * speed * segMul)      // +0x320, float
+distance = max(0, fma(ramp * speed * segMul, dt, distance))  // +0x320, float; ARM fmadd
 pathState = Path.Sample(path, distance)           // 0x557cb8 -> position, flags, segment
 ```
 - Underground: if `def.CanGoUnderground` and the path state has bit 0x08 (JSON node flag 4), the draw
@@ -75,6 +75,32 @@ for each child:
 ```
 Children therefore spawn **behind** the parent, spread over up to 20 px each.
 
+## Waves — `CBloonWave` (ctor 0x52caac, tick 0x52cb1c)
+
+From `SWaveInfo` (+8 Count, +0xc StartTime, +0x10 Duration; JSON `Default.rounds`):
+```
+interval = Duration / (float)Count
+timer    = -StartTime
+each tick: timer += dt
+           if timer >= interval: spawn one bloon (0x52cb54), timer -= interval
+```
+At most one bloon per wave per tick. Spawned bloons go to the bloon manager (`systems+0xE0`, vf2).
+
+## Tick order
+
+Fixed 60 Hz (`dt` = 0x3c888889). `ProcessGame` (0x5c54cc) → systems update (0x39fc80):
+`+0xE0` bloon manager (vf5 0x402278), `+0xE8`, `+0xF0`, `+0xF8` round manager (waves, 0x43142c →
+0x4ab4c4), `+0x108`, `+0x1D0` (0x4fdcd8), then 0x546c58(+0xE8). Unidentified slots still open.
+
+`CBloonManager` update (0x402278), per bloon in list order: if `HasReachedEnd` (from last tick's
+move) → `CBloonEscapedEvent`, remove; else `Update(dt)`; if popped (+0x298) → `PopBloon` + children;
+if +0x278 set → remove. So a bloon spawned this tick first moves next tick, from distance 0.
+
+`BaseSpeed` is read as JSON double × (double)9/14f (0x3f249249) then rounded to float (0x3b8234,
+reader 0x3b5040).
+
+Ported: BTD5-bot `btd5/sim` (`bloons.rs`, `rounds.rs`, `sim.rs`).
+
 ## Not yet decompiled
-(Regrow, camo, type/damage/status flag tables: see `bloon-types.md`.) Spawning (`CBloonManager::vf2` 0x4013ac),
+(Regrow, camo, type/damage/status flag tables: see `bloon-types.md`.) Spawn-node choice and initial bloon state (`CBloonManager::vf2` 0x4013ac),
 projectile collision (`CSpatialHashing`), movement tasks, targeting filters.
