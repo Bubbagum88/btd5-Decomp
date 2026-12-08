@@ -96,8 +96,12 @@ The reader's base is the `TowerUpgrade` object.
    slot (0x3dac44; active = `ActiveWeaponSlots[i]`, true past its end). Then every upgrade the tower
    already has is re-applied **to that slot only**: path 0 levels `0..upgrades[0]`, then path 1
    levels `0..upgrades[1]`, each upgrade's `WeaponUpgrade` and `WeaponUpgrades` (the levels passed
-   along are the current ones, which do not include the upgrade being bought). An empty name calls
-   0x4bef08 on the slot's weapon (not traced).
+   along are the current ones, which do not include the upgrade being bought). An empty name **removes the
+   slot's weapon** (`CWeaponSlot::ClearWeapon` 0x4bef08): if the weapon is manual (`+0xef`), a
+   `CTowerRemovedManualWeaponEvent` is dispatched first; then the weapon is deleted (vtable +8) and
+   the slot's weapon pointer (+0x8) is set to null. The slot then stays empty until a later upgrade
+   names a file for it. Shipped uses: Monkey Ace, Monkey Buccaneer, Spike Factory, Super Monkey and Banana
+   Farm upgrades (`"0": ""` and similar).
 2. **`EnableSlot`** (int, −1 = none) and **`EnableSlots`** (list): those slots' weapons become active.
 3. **`Replace` / `Adjust`** (reader base / adjustment): `Aircraft`, `TargetingMode` (also sets the
    available modes), `AvailableTargetModes`, `SkipFirstFrameWhenFiring`, `UseDefaultRangeCircle`,

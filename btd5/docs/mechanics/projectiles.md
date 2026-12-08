@@ -61,7 +61,9 @@ Ported: BTD5-bot `btd5/sim/src/grid.rs`.
   the projectile ID goes into the bloon's 20-ring (+0x214, index +0x268, count +0x264) for type < 0x2000.
 
 ### `CForwardMovement` exactly
-Init (0x58e5e8): `len = sqrt(fma(dx,dx,dy²))`, `dir /= len` if len != 0; cutoff through the modifier stack.
+Init (0x58e5e8): `len = sqrt(fma(dx,dx,dy²))`, `dir /= len` if len != 0; then
+`cutoff (+0x1c) = ProjectileCutOff fold(projectile stack +0x170, cutoff)` (0x4bc7c4, once per fire;
+the only user of the `ProjectileCutOff` modifier).
 Update (0x58e768): `s = stack(speed)`; `sx = (s·dirx)·dt`, `sy = dt·(s·diry)`; `pos += (sx, sy)`;
 rebound (+0x31) clamps/negates; `travelled = sqrt(fma(sx,sx,sy²)) + travelled`; if `0 < cutoff <= travelled`:
 `OnCutoff` (vf 0x1b0) and, if terminate (+0x32), destroy (vf 0x1a8); `speed *= accel` (+0x18).
