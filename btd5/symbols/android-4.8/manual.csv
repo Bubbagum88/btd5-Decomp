@@ -289,3 +289,8 @@ addr,name,level
 0x376450,JSON_PropertyReader::TryReadInt,ported
 0x3dac44,CTowerFactory::CreateWeaponInSlot,named
 0x3ee644,CWeaponFactory::GetWeaponTasks,documented
+0x732fec,CTowerUpgradeScreen_Phone::GetUpgradeStatus,documented
+0x7321e8,CTowerUpgradeScreen_Phone::GetNextUpgradePrice,documented
+0x4b1a0c,CGameRules::GetLockedUpgradeCap,documented
+0x475828,CPlayerProfile::GetTowerXP,named
+0x730138,CTowerUpgradeScreen_Phone::RefreshUpgradeStatus,documented
