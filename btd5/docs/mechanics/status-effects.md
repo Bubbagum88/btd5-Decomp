@@ -220,6 +220,20 @@ Consequences:
 * The chain length is `ViralDepth`: each hop passes `depth − 1`, and a depth-0 effect expires at
   once.
 
+Details checked for the port:
+* The effect gets the task's **raw** `Duration` (+0x1a8) and `ViralDepth` (+0x1c0) at 0x561780, not the
+  stack's `StatusDuration` that Ice uses.
+* The slot-4 weapon is not cloned (`CWeaponSlot::GetWeapon` 0x4befc4 returns the slot's own weapon), so
+  every ViralFrost from one tower shares it, and Spread's writes to its task `Duration`/`ViralDepth`
+  stay on the tower's weapon. The constructor points that weapon's target at the newest owner.
+* `CWeaponStatusEffect::Update` calls the weapon's `Update` (vf10, 0x531474). The slot is inactive
+  (`ActiveWeaponSlots` false), so the weapon stays idle and never fires by itself.
+* Spread runs inside `CBloon::Update`, before `RebuildGrid` (end of `CBloonManager::Update`), so its
+  `FindAllInRange` walks last tick's grid.
+* Clone (0x553ba0) puts the duration (+0x14), not the remaining time, into both timers of a pop child's copy.
+
+Port: BTD5-bot #111 (`status.rs` `Kind::Viral`, `Sim::viral_spread`), with weapon-level tasks at the target in #110.
+
 ## 9. Blow-back — MoveToPath (0x10), `CMoveToPathStatusEffect`
 
 Used by the Ninja Monkey's Distraction upgrade, Whirlwind/Downdraft, Wizard Lord and Radderdactyl

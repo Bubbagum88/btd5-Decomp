@@ -352,10 +352,10 @@ addr,name,level
 0x554bf0,CWeaponStatusEffect::OnRemove,documented
 0x554bb0,CWeaponStatusEffect::Update,documented
 0x554c98,CWeaponStatusEffect::Fire,documented
-0x553b20,CViralFrostStatusEffect::CViralFrostStatusEffect,documented
-0x553ba0,CViralFrostStatusEffect::Clone,documented
-0x553c28,CViralFrostStatusEffect::Update,documented
-0x553c5c,CViralFrostStatusEffect::Spread,documented
+0x553b20,CViralFrostStatusEffect::CViralFrostStatusEffect,ported
+0x553ba0,CViralFrostStatusEffect::Clone,ported
+0x553c28,CViralFrostStatusEffect::Update,ported
+0x553c5c,CViralFrostStatusEffect::Spread,ported
 0x54a174,CMoveToPathStatusEffect::CMoveToPathStatusEffect,ported
 0x54a1f4,CMoveToPathStatusEffect::OnApply,ported
 0x54a264,CMoveToPathStatusEffect::PickTarget,ported
