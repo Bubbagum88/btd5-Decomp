@@ -266,6 +266,68 @@ else:
 Each curve switch and loop restart costs one frame with no movement. Positions are absolute: start
 plus the curve point, so the tower moving later does not move the projectile.
 
+## `CTargetMovement` — homing (`"Type": "Target"`, movement type 8)
+Used by the Monkey Sub, Seeking Bolt, heli rocket arrays, MOAB Assassin and the Ninja seeking shuriken.
+Ported: BTD5-bot `btd5/sim/src/homing.rs`.
+
+Fields. The factory is `CreateMovement` 0x3f7328, case at 0x3f7744. The ctor 0x5942a8 sets the defaults:
+| JSON | field | read | default |
+|---|---|---|---|
+| `Speed` | +0x5c | float, scale 0.625 | 0 |
+| `CutOffDistance` | +0x70 | float, scale 0.625 | −1 |
+| `TurnSpeed` | +0x58 | float, **scale 0.625** (deg/s) | 0 |
+| `TargetRange` | +0x50 | float, scale 0.625 | 0 |
+| `SeekNewTarget` | +0x75 | bool | false |
+| `TargetMode` | +0x68 | flag convertor (First 1, Last 2, Close 4, Strong 8) | 1 |
+| `SeekAngle` | +0x54 | float, scale 1 (deg) | 0 |
+| `TerminateOnNoTarget` | +0x74 | bool | false |
+| `ActivateCutOffFromSpotter` | +0x76 | bool | false |
+Other state: kept target +0x48, travelled +0x6c (0), spotter position +0x78/+0x7c, spotter range² +0x80.
+
+Init (vf5 0x5945b4, from `FireAt`): `dir = d / sqrt(fma(dx,dx,dy·dy))` (if not 0). With
+`ActivateCutOffFromSpotter` and an owner tower spotter (+0xd0 → +0x140): travelled = −1, spot = spotter
+position, r² = `GetMaxWeaponRange(spotter)²`. It subscribes to the bloon Popped/Escaped/Upgraded events.
+If `FireAt` had a target and **not** `SeekNewTarget`: the target is kept when
+`fabs((double)AngleBetweenDeg(dir, target − pos)) <= (double)SeekAngle`.
+`AngleBetweenDeg` 0x879e88: normalise both (when the length is not 0), `acosf(clamp(fma(ax,bx,ay·by), −1, 1)) · 180 / π`.
+
+Update (vf6 0x5947c8):
+```
+if kept && (kept.popped || WasHitBy(kept, projectile)): kept = null
+t = kept ?: AcquireTarget()                          // 0x594b88; the result is NOT stored in +0x48
+if !t:
+    if TerminateOnNoTarget: Destroy(); return        // no move
+else:
+    max = DegToRad(TurnSpeed · dt)                   // (x·π)/180
+    want = atan2f(t.y − p.y, t.x − p.x)
+    h = (float)atan2((double)dy, (double)dx); if h < 0: h += 6.2831855
+    d = want − h; while d < −π: d += 2π; while d > π: d −= 2π
+    c = d < −max ? −max : d; c = d > max ? max : c
+    a = c + h (h computed again); wrap the same way
+    len = sqrt(fma(dx,dx,dy·dy)); dir = (len·cosf(a), len·sinf(a))
+s = stack.ProjectileSpeed(Speed) · dt               // stack +0x70
+if travelled >= 0: travelled = s + travelled
+elif ActivateCutOffFromSpotter && fma(sx−px, sx−px, (sy−py)²) <= r²: travelled = 0
+pos = dir·s + pos; SetDirection(dir)
+if 0 < cutoff && cutoff <= travelled: OnCutoff (vf 0x1b0); Destroy (vf 0x1a8)
+```
+AcquireTarget 0x594b88: `FindAllInRange(pos, TargetRange)` with the **weapon's** `TargetingFilter`
+(`GetWeaponInfo` 0x3eed8c, info+0x10), plus an Exclude on status 0x400 (camo) when the projectile cannot see camo.
+Each candidate must be not popped, not paused (+0x294), active (+0x295), not hidden, not `WasHitBy`, and
+`fabs(AngleBetweenDeg(dir, b − pos)) <= SeekAngle`. The best by mode:
+- First: max distance +0x320 (`best <= d`, start −1).
+- Last: min distance (`d <= best`, start 1e37).
+- Close: min `fma(dx,dx,dy·dy)`.
+- Strong: max `GetRBE` (unsigned, start 0).
+Ties go to the later bloon. Modes 3, 5, 6 and 7 return null.
+
+Events and hits:
+- `OnHit` (vf3 0x594574), called at the end of `OnHitBloon`: kept = null. With `ActivateCutOffFromSpotter`, travelled = 0.
+- Popped (0x594460): if the bloon is the kept one, kept = the event's first child (null for none).
+- Upgraded (0x5944a0, from regrow): kept = the new bloon.
+- Escaped (0x5944e0 → vf4 0x594588): kept = null, travelled = 0 with `ActivateCutOffFromSpotter`, and
+  Destroy with `TerminateOnNoTarget`.
+
 ## Not yet decompiled
-Other movement types (GoToTarget, Target, ReturnToSender, RotateAroundTower),
+Other movement types (GoToTarget, ReturnToSender, RotateAroundTower),
 targeting filters (First/Last/Strong/Close), weapon firing cadence.
