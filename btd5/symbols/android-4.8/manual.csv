@@ -531,3 +531,16 @@ addr,name,level
 0x574b1c,CLaunchAircraftTask::RandomPathPoints,ported
 0x574a14,CLaunchAircraftTask::FireSubTasks,named
 0x4b3ba0,CAircraft::CustomPathLength,named
+0x56d000,CCreateTowerTask::CCreateTowerTask,documented
+0x56d214,CCreateTowerTask::Fire,ported
+0x56d6d4,CCreateTowerTask::Update,ported
+0x56d6b0,CCreateTowerTask::OnTowerRemoved,ported
+0x56d690,CCreateTowerTask::vf58,documented
+0x56d750,CCreateTowerTask::FireSubtasksAtTower,documented
+0x56d838,CCreateTowerTask::Clone,named
+0x5c4968,GetPlayerPlayArea,ported
+0x43f6a4,CTowerManager::AddPending,ported
+0x4b7798,CBaseTower::SetParentTower,ported
+0x4b77f8,CBaseTower::OnParentRemoved,ported
+0x4b718c,CBaseTower::AddPops,documented
+0x3e2730,CTowerFactory::CreateByName,documented
