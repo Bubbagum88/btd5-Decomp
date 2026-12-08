@@ -1,6 +1,6 @@
 addr,name,level
-0x4713a8,Economy::AddCash,documented
-0x4713f0,Economy::SpendCash,documented
+0x4713a8,Economy::AddCash,ported
+0x4713f0,Economy::SpendCash,ported
 0x799920,CEventManager::Dispatch,named
 0x3b7f70,CBloonFactory::CreateInfoFromJSON,documented
 0x449144,CBloon::Update,documented
@@ -61,8 +61,8 @@ addr,name,level
 0x5ce0a8,CGameScreen::UpdateFixedStep,documented
 0x5d45c8,CGameScreen::OnHostStartingARound,documented
 0x57b428,CRBELimitedProjectile::OnCollide,documented
-0x5cf40c,CGameScreen::OnBloonPopped,documented
-0x4b1948,CGameRules::GetCashRoundModifier,documented
+0x5cf40c,CGameScreen::OnBloonPopped,ported
+0x4b1948,CGameRules::GetCashRoundModifier,ported
 0x4b198c,CGameRules::GetBloonTypeShift,named
 0x3b9f9c,CBloonFactory::CreateChildren,named
 0x530f38,CWeapon::OnRoundStarted,documented
@@ -83,8 +83,8 @@ addr,name,level
 0x456be4,CMap::LoadMask,named
 0x55571c,CMapMask::AnyCellInCircle,ported
 0x55c20c,CPatternedPathModifier::OnBloonSpawn,ported
-0x4b1b84,CGameRules::GetTowerPrice,named
-0x4b1c30,CGameRules::GetUpgradePrice,named
+0x4b1b84,CGameRules::GetUpgradePrice,ported
+0x4b1c30,CGameRules::GetTowerPrice,ported
 0x7b3110,ReadDGData,documented
 0x878bc0,NgCrc32Signed,documented
 0x37c92c,CFlagStringConvertor::RegisterCategory,documented
@@ -218,4 +218,12 @@ addr,name,level
 0x456e60,CMap::ComputePlayArea,documented
 0x456700,CMap::CanPlaceTowerRect,named
 0x3d4a9c,CTowerFactory::CreateFromJSON,documented
-0x5ce354,CGameScreen::OnRoundEnded,documented
+0x5ce354,CGameScreen::OnRoundEnded,ported
+0x4b1cc8,CGameRules::GetSellPrice,ported
+0x821dec,RoundHalfUp,ported
+0x470ee4,Economy::Setup,ported
+0x449718,CBloon::SetCashPerPop,ported
+0x4312b4,Game::AllWavesSpawned,documented
+0x4ab350,CRound::AllWavesSpawned,documented
+0x431ef8,Game::StartNextRound,documented
+0x441010,CTowerManager::UpgradeTower,documented

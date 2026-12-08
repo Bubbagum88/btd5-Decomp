@@ -128,13 +128,67 @@ so traps keep full value after round 50. Capacity check: see known-bugs #10.
 | `MoneyPerRound` (int) | +0x28 | +0x2c |
 | `BossDamageCash` (int) | +0x2c | +0x30 |
 
-End-of-round cash, in `CGameScreen::OnRoundEnded` (vf28, 0x5ce354), when the flag at
-`[screen+0x820]+5` is set and the screen mode (+0x544) is not 1:
+End-of-round cash, in `CGameScreen::OnRoundEnded` (vf28, 0x5ce354), when `CanEarnMoney`
+(`[screen+0x820]+5`; `screen+0x820` is the game's `CGameRules`, rules+5 = info+0) is set and the
+screen mode (+0x544) is not 1:
 ```
-bonus = (rules.MoneyPerRound + (int)((float)event.round + 99.0)) << doubleCash   // doubleCash: btd5_double_cash SKU owned
-AddCash(bonus)
+bonus = (rules.MoneyPerRound + (int)((float)event.round + 99.0f)) << doubleCash   // doubleCash: btd5_double_cash SKU owned
+AddCash((double)bonus)
 ```
-`event.round` is the round field of the round-ended event (+8); whether it is the finished round's
-1-based number (giving $100 after round 1) is not traced yet. No round modifier applies.
-`MoneyPerRound` is absent from the shipped mode files (0). Ported setup values: BTD5-bot
-`btd5/sim/src/modes.rs`.
+`event.round` (event +8) is the round object's +0x28 when the event is sent, which is the 1-based
+number of the round that just ended: round start (0x431ef8 → 0x431f18) uses `+0x28 + 1`, starting
+from `Setup.StartRound` = 0, and `CRoundFactory::Instantiate` (0x3cc554) indexes the round list by
+that number directly (`Default.rounds` entry 0 is an empty "Round 0"). So the bonus is $100 after
+round 1 and $139 after round 40. No round modifier applies. `MoneyPerRound` is absent from the
+shipped mode files (0).
+
+Before the cash, with the **Healthy Bananas** premium (`btd5healthybananas`) and screen mode ≠ 3, every
+tower of type 0x4000 (Banana Farm) adds `path0 level (+0x190) + path1 level (+0x194) + 1` lives.
+
+When the round ends (end of `CGameScreen::ProcessGame` 0x5c54cc, after the systems update): the round
+object's running flag (+0x34) is set, every wave has spawned (`Game::AllWavesSpawned` 0x4312b4 →
+0x4ab350: every wave's remaining count is 0), and either the bloon list is empty or
+`PauseBetweenRounds` (rules +6) is off. `CEventManager::Dispatch` calls the subscribers at once.
+
+Starting values: the economy setup (0x470ee4) stores `lives = Setup.Health` (+0x90, int) and
+`cash = (double)(float)Setup.Money` (+0x98).
+
+Ported: BTD5-bot `btd5/sim/src/{economy,modes,sim}.rs`.
+
+## 8. Prices and selling
+
+`RoundHalfUp` (0x821dec): `f = floor(x); x − f < 0.5 ? f : ceil(x)` (single float; Ghidra shows a
+plain `(int)` cast, the disassembly is `frintm` / `fsub` / `frintp` / `fcsel mi`).
+
+The rules object has per-tower-type discounts: type masks at +0x158 and +0x168, factors at +0x160 /
++0x170 (towers) and +0x164 / +0x174 (upgrades). A factor applies as `1 − f` when the tower's type
+(+0x108) is in the mask, else 1.
+
+`CGameRules::GetTowerPrice` (0x4b1c30; `manual.csv` previously had the two names swapped):
+```
+v = ((PriceModifier * d1) * d2) * (float)(u32)BaseCost      // BaseCost: prototype +0x38
+v = tower.modifiers.Cost(v)                                 // stack +0x1a0, vtable +0x20
+return (int)(RoundHalfUp(v / 5) * 5)                         // fcvtzs
+```
+`CGameRules::GetUpgradePrice` (0x4b1b84), called by `CTowerManager::UpgradeTower` (0x441010) with
+`UpgradePrices[path][level]` (prototype +0x48 + path·0x18, indexed by the path's current level):
+```
+v = ((PriceModifier * d1) * d2) * (float)(u32)price
+v = (float)(u32)RoundHalfUp(v)                               // fcvtzu, ucvtf
+v = tower.modifiers.Cost(v)
+return (int)(RoundHalfUp(v / 5) * 5)
+```
+So a Dart Monkey costs 170 / 200 / 215 / 240 on Easy / Medium / Hard / Impoppable (0.85, 1.0, 1.08, 1.2).
+
+Paying: `TryPlaceTower` (0x5ef818) buys when `(double)price <= cash`, stores the price in
+`tower+0x19c` and calls `SpendCash`. `UpgradeTower` (with its pay flag) adds the upgrade price to
+`+0x19c`. Selling (`CTowerUpgradeScreen_Phone::vf25` 0x730338) pays
+`CGameRules::GetSellPrice` (0x4b1cc8) `= (int)(SellPriceModifier * (float)(u32)tower+0x19c)`
+with `AddCash`, then removes the tower.
+
+Pop cash details (§1): the bloon's cash multiplier (+0x2b4) starts at 1.0 and `givesCash` (+0x299)
+at 1 (`CBloon::CBloon` 0x4485b8). Every damage task sets `+0x2b4 = stack.CashPerPop((float)(u32)+0x2b0)`
+(`CBloon::SetCashPerPop` 0x449718; +0x2b0 is 1), so a pop pays the multiplier of the last tower
+that damaged it. Pop children start at 1.0; only the carry-over branch of `PopBloon` copies
+`(float)(u32)parent+0x2b4`. The float order is `(cashMult * pops) * roundMod` (`fmul`, `fmul`),
+then `c + c` for double cash, then the double product.
