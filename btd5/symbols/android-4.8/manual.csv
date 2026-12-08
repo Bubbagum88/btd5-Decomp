@@ -216,7 +216,7 @@ addr,name,level
 0x43f294,CTowerManager::TowersOverlap,documented
 0x76122c,Collision::CircleCircleStrict,ported
 0x456e60,CMap::ComputePlayArea,documented
-0x456700,CMap::CanPlaceTowerRect,named
+0x456700,CMap::CanPlaceTowerRect,documented
 0x3d4a9c,CTowerFactory::CreateFromJSON,documented
 0x5ce354,CGameScreen::OnRoundEnded,ported
 0x4b1cc8,CGameRules::GetSellPrice,ported
@@ -289,3 +289,10 @@ addr,name,level
 0x376450,JSON_PropertyReader::TryReadInt,ported
 0x3dac44,CTowerFactory::CreateWeaponInSlot,named
 0x3ee644,CWeaponFactory::GetWeaponTasks,documented
+0x4b9190,CBaseTower::GetPlacementRect,documented
+0x4bda84,CModifierStack::GetPlacementRectDim,documented
+0x5554c4,CMapMask::AnyCellRect,documented
+0x555098,CMapMask::AllCellsRect,documented
+0x745d38,AABoundingBox2D::Intersects,documented
+0x760da8,Collision::AABBCircle,documented
+0x760f40,Collision::SegmentCircle,documented
