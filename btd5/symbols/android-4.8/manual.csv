@@ -516,3 +516,4 @@ addr,name,level
 0x5805b0,CRestoreAmmoTask::Fire,ported
 0x580624,CRestoreAmmoTask::Apply,ported
 0x5808b0,BitVector::FindFirstZero,named
+0x879dfc,DegreesFromDir,ported
