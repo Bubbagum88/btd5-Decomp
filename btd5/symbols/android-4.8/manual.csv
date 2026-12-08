@@ -10,7 +10,7 @@ addr,name,level
 0x401858,CBloonManager::PopBloon,ported
 0x4b19cc,Game::RoundSpeedBonus,ported
 0x557860,CPath::GetTotalLength,ported
-0x557cb8,CPath::Advance,named
+0x557cb8,CPath::Advance,ported
 0x5578e0,CPath::SampleAtDistance,ported
 0x402fb0,CBloonManager::CollideProjectile,ported
 0x403268,CBloonManager::TestProjectileHit,ported
@@ -20,7 +20,7 @@ addr,name,level
 0x70c380,Collision::CircleCircle,ported
 0x70c3b4,Collision::SweptCircle,ported
 0x449af4,CBloon::WasHitBy,ported
-0x4496e8,CBloon::IsHidden,named
+0x4496e8,CBloon::IsHidden,ported
 0x5869c8,CProjectile::CanSeeCamo,named
 0x448c34,CBloon::GetTypeFlag,ported
 0x448c4c,CBloon::GetRadius,named
@@ -391,7 +391,7 @@ addr,name,level
 0x4b464c,CAircraft::Separate,ported
 0x4b47ac,CAircraft::TurnToTarget,ported
 0x4011b4,CBloonManager::FindFirstAnywhereGridB,ported
-0x4496c8,CBloon::IsUndergroundNonMOAB,documented
+0x4496c8,CBloon::IsUndergroundNonMOAB,ported
 0x456b70,CMap::ClampToPlayArea,ported
 0x4b3f38,CAircraft::FlyPath,ported
 0x4b4140,CAircraft::JoinPath,ported
@@ -661,3 +661,6 @@ addr,name,level
 0x57db28,CRayIntersectionTask::Update,named
 0x57db48,CRayIntersectionTask::Clone,named
 0x821e44,Math::SqrtD,named
+0x530b38,CWeapon::CWeapon,documented
+0x558044,CPath::LocatePoints,documented
+0x58d724,CBeeSwarmMovement::FindNearestTarget,named
