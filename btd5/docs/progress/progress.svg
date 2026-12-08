@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.43% total, 19.59% named code, 264 functions documented, 2256/18712 named</text>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.43% total, 19.60% named code, 273 functions documented, 2264/18712 named</text>
 <rect x="0" y="30" width="164.3" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="353.4" height="323.1" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
@@ -61,7 +61,7 @@
 <rect x="142.2" y="526.8" width="24.8" height="25.0" fill="#8f3329" stroke="#1b1f24" stroke-width="1"><title>StyledWriter: 7764 bytes, 21 functions, 2 named, score 3.2%</title></rect>
 <rect x="142.2" y="551.8" width="24.8" height="24.7" fill="#933927" stroke="#1b1f24" stroke-width="1"><title>C_NotificationsAndroid: 7680 bytes, 27 functions, 1 named, score 5.9%</title></rect>
 <rect x="142.2" y="576.5" width="24.8" height="24.3" fill="#b7991e" stroke="#1b1f24" stroke-width="1"><title>CMessageQueue: 7540 bytes, 16 functions, 10 named, score 49.2%</title></rect>
-<rect x="142.2" y="600.8" width="24.8" height="24.1" fill="#8f3229" stroke="#1b1f24" stroke-width="1"><title>Math: 7472 bytes, 43 functions, 9 named, score 3.0%</title></rect>
+<rect x="142.2" y="600.8" width="24.8" height="24.1" fill="#8f3328" stroke="#1b1f24" stroke-width="1"><title>Math: 7472 bytes, 43 functions, 11 named, score 3.4%</title></rect>
 <rect x="142.2" y="624.8" width="24.8" height="23.6" fill="#b06e1c" stroke="#1b1f24" stroke-width="1"><title>CChest: 7332 bytes, 19 functions, 2 named, score 27.2%</title></rect>
 <rect x="142.2" y="648.4" width="24.8" height="23.6" fill="#943b27" stroke="#1b1f24" stroke-width="1"><title>CPoppingObject: 7324 bytes, 16 functions, 3 named, score 6.5%</title></rect>
 <rect x="167.0" y="473.3" width="24.2" height="23.1" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CJavaClass: 6972 bytes, 16 functions, 10 named, score 46.8%</title></rect>
@@ -373,7 +373,7 @@
 <rect x="997.5" y="532.3" width="0.5" height="0.7" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CEvent_ReachabilityChanged_iOSOnly: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
 <rect x="996.6" y="533.0" width="1.4" height="0.9" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>4 more classes: 16 bytes, 4 functions, 0 named, score 25.0%</title></rect>
 <rect x="627.8" y="535.9" width="221.7" height="138.1" fill="#11151a" stroke="#1b1f24"/>
-<text x="631.8" y="546.9" fill="#e6edf3" font-size="10" font-weight="bold">Bloons &amp; rounds 22.9%</text>
+<text x="631.8" y="546.9" fill="#e6edf3" font-size="10" font-weight="bold">Bloons &amp; rounds 23.1%</text>
 <rect x="629.8" y="549.9" width="39.4" height="31.3" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CBossFightPopUp: 16712 bytes, 21 functions, 8 named, score 46.9%</title></rect>
 <rect x="629.8" y="581.2" width="39.4" height="31.3" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CBossAbilitiesContainer: 16704 bytes, 24 functions, 2 named, score 23.6%</title></rect>
 <rect x="629.8" y="612.5" width="39.4" height="29.9" fill="#a6591f" stroke="#1b1f24" stroke-width="1"><title>CBloonvasionScreen: 15968 bytes, 30 functions, 5 named, score 18.4%</title></rect>
@@ -394,7 +394,7 @@
 <rect x="724.6" y="632.5" width="24.4" height="19.9" fill="#a04f22" stroke="#1b1f24" stroke-width="1"><title>CBloonSpawningScreen_Phone: 6552 bytes, 16 functions, 1 named, score 14.5%</title></rect>
 <rect x="724.6" y="652.4" width="24.4" height="19.6" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>BloonAbilityList: 6484 bytes, 14 functions, 8 named, score 13.7%</title></rect>
 <rect x="749.0" y="549.9" width="22.0" height="21.7" fill="#a69b23" stroke="#1b1f24" stroke-width="1"><title>BloonHuntEvent: 6468 bytes, 8 functions, 4 named, score 56.3%</title></rect>
-<rect x="771.0" y="549.9" width="20.0" height="21.7" fill="#a59b23" stroke="#1b1f24" stroke-width="1"><title>CBloon: 5880 bytes, 28 functions, 15 named, score 56.8%</title></rect>
+<rect x="771.0" y="549.9" width="20.0" height="21.7" fill="#a39b24" stroke="#1b1f24" stroke-width="1"><title>CBloon: 5880 bytes, 28 functions, 16 named, score 57.5%</title></rect>
 <rect x="791.0" y="549.9" width="19.7" height="21.7" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CRoundStartedEvent: 5780 bytes, 11 functions, 0 named, score 0.0%</title></rect>
 <rect x="810.7" y="549.9" width="18.6" height="21.7" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>Bloon: 5468 bytes, 5 functions, 1 named, score 1.0%</title></rect>
 <rect x="829.3" y="549.9" width="18.3" height="21.7" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>CStatusEffect: 5364 bytes, 14 functions, 4 named, score 2.1%</title></rect>
@@ -418,7 +418,7 @@
 <rect x="768.0" y="640.4" width="17.0" height="15.8" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CBloonWave: 3636 bytes, 8 functions, 3 named, score 18.2%</title></rect>
 <rect x="768.0" y="656.2" width="17.0" height="15.8" fill="#933927" stroke="#1b1f24" stroke-width="1"><title>CRound: 3632 bytes, 11 functions, 4 named, score 5.7%</title></rect>
 <rect x="785.0" y="608.2" width="16.6" height="16.0" fill="#ac631d" stroke="#1b1f24" stroke-width="1"><title>CViralFrostStatusEffect: 3612 bytes, 10 functions, 4 named, score 22.3%</title></rect>
-<rect x="801.6" y="608.2" width="15.6" height="16.0" fill="#933827" stroke="#1b1f24" stroke-width="1"><title>CMoveToPathStatusEffect: 3392 bytes, 14 functions, 1 named, score 5.5%</title></rect>
+<rect x="801.6" y="608.2" width="15.6" height="16.0" fill="#a6591f" stroke="#1b1f24" stroke-width="1"><title>CMoveToPathStatusEffect: 3392 bytes, 14 functions, 6 named, score 18.4%</title></rect>
 <rect x="817.3" y="608.2" width="15.4" height="16.0" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>RoundManager: 3352 bytes, 8 functions, 2 named, score 13.7%</title></rect>
 <rect x="832.7" y="608.2" width="14.9" height="16.0" fill="#913628" stroke="#1b1f24" stroke-width="1"><title>CAbsoluteZeroStatusEffect: 3228 bytes, 11 functions, 1 named, score 4.4%</title></rect>
 <rect x="785.0" y="624.3" width="14.4" height="16.3" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CBossIntroEmitter: 3192 bytes, 8 functions, 1 named, score 9.9%</title></rect>

@@ -87,7 +87,7 @@ it only on non-MOAB-class bloons.
 | Glue | `CGlueStatusEffect(Duration, SpeedScale, DamageRate, (int)InitialTimer)` 0x561aa0 |
 | GlueOnTrack 0x4 | `CWeaponStatusEffect` (tower weapon slot 2) |
 | Napalm | `CNapalmStatusEffect(Duration, DamageRate)` 0x54b98c |
-| MoveToPath | only if `PercentageChance >= tower.NextRandom() / 2^31` (`× 4.656613e-10`; 0x4b98c4, tower RNG); `CMoveToPathStatusEffect(0.05, 0.7, 0x23)` |
+| MoveToPath | only if `PercentageChance >= tower.NextRandom() / 2^31` (`× 4.656613e-10`; 0x4b98c4, tower RNG); `CMoveToPathStatusEffect(0.05, 0.7, 0x23)` (§9) |
 | Stun | `CStunStatusEffect(Duration)` 0x551968 |
 | CrippleMOAB | first `RemoveStatus(0x40)` (so it **refreshes**), then `CCrippleMOABEffect(Duration × (ZOMG ? 0.35 : 1))` |
 | ViralFrost | `CViralFrostStatusEffect(Duration, weapon of tower slot 4, ViralDepth)` 0x553b20 (§8) |
@@ -209,7 +209,45 @@ Consequences:
 * The chain length is `ViralDepth`: each hop passes `depth − 1`, and a depth-0 effect expires at
   once.
 
+## 9. Blow-back — MoveToPath (0x10), `CMoveToPathStatusEffect`
+
+Used by the Ninja Monkey's Distraction upgrade, Whirlwind/Downdraft, Wizard Lord and Radderdactyl
+whirlwinds, Ninja Kiwi push-back, the banana-skin cannon and the temple winds. The task applies it only if
+`PercentageChance >= (float)tower.NextRandom() × 4.656613e-10` (§3). The constructor is
+0x54a174 `(minScale 0.05 → +0x58, maxScale 0.7 → +0x5c, removeMask 0x23 → +0x54)`, with
+`stopsMovement = 1`. Path movement stops while the effect lasts.
+
+`OnApply` (0x54a1f4), when it is not already set up (+0x4c):
+```
+start (+0x34) = bloon.pos
+t     = (float)(u32)tower.NextRandom() * 4.656613e-10          // second draw from the tower RNG, 0x4b98c4
+scale = fmadd(maxScale − minScale, t, minScale)                // Lerp 0x821f4c → [0.05, 0.7)
+bloon.distance (+0x320) = scale * bloon.distance               // set at once: targeting sees the new distance
+target (+0x3c) = CPath::SampleAtDistance(path, new distance)   // 0x5578e0
+dir (+0x44) = target − start;  len = sqrtf(fmadd(dx, dx, dy*dy));  if len != 0: dir /= len
+RemoveStatus(bloon, 0x23)                                      // 0x448e6c: Ice, Glue and Stun end
+```
+Then, every time it is applied: it saves `bloon+0x28c` (draw layer) in +0x50, sets the layer to 2, and
+sets the position to `start`.
+
+`Update` (0x54a3d0) flies in a straight line, off the path:
+```
+v = BaseSpeed(def+0x48) * (SpeedMultiplier(def+0x4c) + RoundSpeedBonus)   // 0x448c64; without the MoveAlongPath ramp, path SpeedMult or status speed changes
+pos = pos + (dir * v) * dt            // vector fmul, fmul, fadd (not fused)
+SetPosition(pos)
+if fmadd(target.x − pos.x, dir.x, (target.y − pos.y) * dir.y) <= 0:  // passed the target
+    SetPosition(target); expired = 1
+```
+`OnRemove` (0x54a464) puts the draw layer back (only if the bloon wasn't popped) and clears
+`bloon+0x296/+0x297`.
+
+`Clone` (0x54a330, for pop children) copies start, target, direction and the "set up" flag, so the
+children keep flying to the same point without a new random draw. The clone sets minScale to 0 and
+maxScale to 1.0, but those values are never used again. Each MoveToPath application costs **two**
+tower RNG draws (chance and scale). ApplyStatus doesn't refresh (§2), so a bloon that is already
+being blown back can't be hit again until the effect ends.
+
 ## Not traced yet
 
-MoveToPath / MoveOnCurve / Vac / BloonChipperSuck movement, Foam, DamageMultiplier,
+MoveOnCurve / Vac / BloonChipperSuck movement, Foam, DamageMultiplier,
 ShredBloon, BeeSting, what `NumPersists` (+0x28/+0x2c) does in general, `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
