@@ -38,10 +38,28 @@ dx += off; dy += off                              // the same offset on both axe
 So the heli aims slightly to the lower-right of the bloon, by 9.6 to 48 units, and the offset is
 largest when it is far.
 
-### Separation (Patrol, FollowPlayer/LockInPlace, RedeployTower, Pursuit), 0x4b464c
+### Separation (FollowPlayer/LockInPlace, RedeployTower, Pursuit — not Patrol), 0x4b464c
 If the aircraft manager holds more than one aircraft, each other aircraft `o` with
 `d² = |pos − o.pos|² < 7000` (≈ 83.7 units) adds `(pos − o.pos)/|·| × 100 / |·|`. With `n` of them,
-the aircraft is shifted by `(sum / n) × 35 × dt` (vf 0x88) **before** the step below.
+the aircraft is shifted by `((sum / n) × 35) × dt` (vf 0x88 = `MoveBy` 0x361150, `pos = shift + pos`)
+**before** the step below. Exact: `d² = fma(vx, vx, vy·vy)`; per neighbour `u = v / sqrt(d²)` (kept
+as `v` when the length is 0), `sum += (u · 100) / sqrt(d²)`.
+
+**Patrol skips it**: its case (0x4b3478) jumps straight to the step at 0x4b35d8, past the call
+at 0x4b35d0. The Patrol index flip is `(i + 1) mod 2` (signed); an index other than 0/1 steers
+by (0, 0).
+
+Jump tables (read from the binary): `Move` (0x4b32b4, mode − 1): 1 → 0x4b3390 FollowPath,
+2 → 0x4b3478 Patrol, 4/8 → 0x4b32b8 point, 0x10 → 0x4b34a4 Redeploy, 0x20 → 0x4b32d8 Pursuit.
+`TurnToTarget` (0x4b47f8, mode − 2): 2 → patrol point, 4/8 → +0x338, 0x20 → the bloon (no
+offset), 0x10 → (0, 0).
+
+Pursuit details: the pick tick steers by (0, 0) (separation still runs). `FindFirstAnywhere`
+(0x4011b4) walks grid B: the off-grid list (+0x3080) keeps its first eligible bloon, then each
+of the 24 × 16 cells (columns outer) the first bloon that is better (`dist > best.dist`, or equal
+and `GetRBE` (0x448c40) higher, unsigned) and eligible; eligible = !popped (+0x298), !paused
+(+0x294), active (+0x295), filter (0x43920c). The clamp 0x821ea4 is `x > lo ? x : lo`, then
+`< hi ? : hi`, in double. The play-area clamp 0x456b70 uses the float version 0x821dcc per axis.
 
 ## Step (all modes except FollowPath)
 ```
@@ -130,6 +148,16 @@ The Ace aims between the line of sight to the nearest matching path point and th
 direction at that point. The weight on the path's direction is 0.6 when the Ace is more than 30
 units away, and it rises linearly to 1 at the point. The turn rate is fixed per tick, so the turning circle at
 60 Hz is `speed / 3.2` units.
+
+## Weapons
+
+`CAircraft::Update` (vf3 0x4b3240) runs the tower weapon walk first, so an aircraft fires from
+its position before it moves. The Heli's `HeliPilot.weapon` is `ForwardFiring` (+0xec): in
+`CWeapon::Fire` (0x532450) the direction is `r = DegToRad(facing + −90)`, `(cos r · l, sin r · l)`
+with `l = sqrt(1)`, not the target vector.
+
+Port: BTD5-bot `btd5/sim/src/aircraft.rs` (bot #66): Patrol, FollowPlayer/LockInPlace, Pursuit,
+separation, step, clamp and turn. FollowPath (Ace) and RedeployTower aren't ported.
 
 Not traced: how the Ace's shapes and scale are chosen (`AvailableFlightModes`, the path screen),
 and 0x4b2e7c / 0x4b2f34 for the drawn-segment variant.

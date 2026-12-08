@@ -140,7 +140,7 @@ addr,name,level
 0x401340,CBloonManager::CompareRankThenDistance,ported
 0x7a4e2c,CScreen::Instance,named
 0x821dc0,Math::Floor,documented
-0x821ea4,Math::ClampDouble,named
+0x821ea4,Math::ClampDouble,ported
 0x821e80,Math::Atan2,named
 0x578b2c,CProjectile::CProjectile,documented
 0x37b370,JSON_PropertyReader::TryReadFloat,ported
@@ -250,7 +250,7 @@ addr,name,level
 0x4719e8,CGameProfile::GetSpecialEventA,named
 0x471a48,CGameProfile::GetSpecialEventB,named
 0x5c4c6c,CBaseFactory::InstantiateFromJSON,named
-0x821eec,Math::DegToRad,documented
+0x821eec,Math::DegToRad,ported
 0x821f34,Math::Fmodf,documented
 0x821d74,Math::Fabs,documented
 0x4bc9d4,CModifierStack::GetWeaponTargetingArc,documented
@@ -387,12 +387,12 @@ addr,name,level
 0x579aa4,CProjectile::GetIndexedSubtasks,named
 0x57a49c,CProjectile::OnCutoff,documented
 0x565448,CAreaOfEffectTask::Update,documented
-0x4b3268,CAircraft::Move,documented
-0x4b464c,CAircraft::Separate,documented
-0x4b47ac,CAircraft::TurnToTarget,documented
-0x4011b4,CBloonManager::FindFirstAnywhereGridB,documented
+0x4b3268,CAircraft::Move,ported
+0x4b464c,CAircraft::Separate,ported
+0x4b47ac,CAircraft::TurnToTarget,ported
+0x4011b4,CBloonManager::FindFirstAnywhereGridB,ported
 0x4496c8,CBloon::IsUndergroundNonMOAB,documented
-0x456b70,CMap::ClampToPlayArea,documented
+0x456b70,CMap::ClampToPlayArea,ported
 0x4b3f38,CAircraft::FlyPath,documented
 0x4b4140,CAircraft::JoinPath,documented
 0x57c468,CRandomFireTask::Start,ported
@@ -426,3 +426,7 @@ addr,name,level
 0x761400,Math::ClosestPointOnSegment,ported
 0x57c2f0,CRandomFireTask::CRandomFireTask,documented
 0x4befc4,CWeaponSlot::GetWeapon,named
+0x4b4ba8,CAircraft::SetFollowPoint,ported
+0x821dcc,Math::ClampFloat,ported
+0x361150,CBaseTower::MoveBy,documented
+0x4b3240,CAircraft::Update,ported
