@@ -21,6 +21,10 @@ strings), in this order:
    difficulty throws "Trying to load a game with no difficulty")
 3. the mode, if any: `Modes/Apopolypse.mode`, `Modes/Deflation.mode`, `Modes/Sandbox.mode`, …
    (switch on `+0x80`)
+4. `Modes/Mastery%d.mode` when the Mastery flag (`+0xf4`) is set (number at `+0xf8`)
+5. `Maps/<map>.mode` (map name at `+0x60`)
+6. by game type (`+0x78`): 0 nothing; 1 `missions/<x>.txt`; 2 `special_missions/<x>.mode`;
+   3 `Modes/<x>.mode` (with a tower mask at `SGameSetup+0x20`)
 
 `CGameScreen::SetupGameRules` (0x5c0978) loads them with a fresh `CGameRuleFactory` (ctor 0x3bbf40:
 `+0x80` base info = null, `+0x88` copy flag = 1, `+0x89` = 0):
@@ -33,7 +37,16 @@ GetInfo -> CGameRuleFactory::Create(json)        // 0x3bc1d4
     read each key of json["Rules"] into info; a missing key keeps the value already there
 ```
 
-So **every file overlays the previous one, and the last file wins key by key**. The key readers
+So **every file overlays the previous one, and the last file wins key by key**.
+
+How the non-scalar keys combine (read in `Create`):
+* String lists (`BlockedPremiumUpgrades`, `BlockedSpecialties`, `BlockedLabUpgrades`, …; reader
+  0x37723c → 0x381f4c) are **replaced**: the vector is cleared, then refilled, when the key is present.
+* `LockedTowers` and `BloonsForcedCamo` are turned into flags and **OR'ed** into `info+0x58` /
+  `info+0x60`, so they accumulate across files.
+* `CashRoundModifiers` (only Default has it) is cleared, then refilled, when present.
+* `info+0x24` is `ConsumeMostExpensiveTowerRounds`: the key string is built with
+  `builtin_strncpy(.., "ConsumeMostExpensiveTowerRounds", 0x20)` right before the int read into `+0x24`. The key readers
 (0x376298 bool, 0x376450 int, 0x37b370 float, 0x3799ac int) return without writing when the key is
 absent. A float is read as `(float)(json × scale)` (see `json-property-reader.md`).
 
@@ -54,7 +67,9 @@ After the loop:
   `screen+0x7DF = 1`, `screen+0x7E0 = (float)t` (§6).
 
 `Setup` (Health, Money, StartRound, Inventory) goes through `CGameSetupFactory::Create` (0x3c1e2c),
-which has the same base / copy-flag code (`+0x80`, `+0x88`, `+0x89`). `Health` is an int (+0),
+which has the same base / copy-flag code (`+0x80`, `+0x88`, `+0x89`). The loop is in 0x5c1a54: the
+same list, in the same order, `base = GetInfo(name)` per file, then `AdditionalRules` if present. So
+`Setup` overlays exactly like `Rules`. `Health` is an int (+0),
 `Money` a float (+4), `StartRound` an int (+8). Shipped values: Health 150 (Default, Medium),
 200 (Easy), 100 (Hard), 1 (Impoppable); Money 650.0.
 
@@ -97,8 +112,18 @@ decoded from `Create`'s key strings.
 
 `rules+0x00` is a float set to 1.0. The tower-sale fields `rules+0x158` (tower-type mask), `+0x160`
 (tower discount), `+0x164` (upgrade discount), `+0x168` (second mask), `+0x170`, `+0x174` are copied
-from `info+0x148..+0x164`. They are overwritten by 0x5c13d8 from a sale config (mask = OR of the
-type flags of the listed tower names).
+from `info+0x148..+0x164`. They are overwritten by 0x5c13d8 from two special-event records of the
+`CGameProfile` (mask = OR of the type flags of the listed tower names):
+
+| rules | source |
+|---|---|
+| `+0x158`, `+0x160`, `+0x164` | event at `profile+0x180` (getter 0x4719e8): its tower names, `+0x70`, `+0x74` |
+| `+0x168`, `+0x170`, `+0x174` | event at `profile+0x190` (getter 0x471a48): its tower names, `+0x54`, `+0x58` |
+
+The rates are the events' percent keys × 0.01: `CBTD5SpecialEvents::MonkeyTeamEvent`
+(`monkey_discount_percent`, `monkey_upgrades_discount_percent`) and `PreferredMonkeyEvent`
+(`Preferred_Monkey_Discount_Percent`, `Preferred_Monkey_Upgrades_Discount_Percent`). Which slot is
+which event is not pinned. With no event, nothing is written.
 
 ## 2. Round start
 
@@ -168,7 +193,7 @@ it returns at once. Otherwise, in this order:
    Economy::AddCash(game, (double)bonus)
    ```
    `doubleCash` = owns `btd5_double_cash` or the `$btd5_double_cash…` SKU. The 99.0 constant is
-   `mov w8, #0x42c60000` at 0x5cea88, added to the event's round (`ldr s8, [x26, #8]`, 0x5cea08).
+   `mov w8, #0x42c60000` at 0x5cea88, and `round` is the event's `+8` (`ldr s8, [x26, #8]`, 0x5cea08).
    So the bonus is **`99 + round`: $100 after round 1** (×2 with double cash). No round modifier applies.
    `MoneyPerRound` is 0 in the normal modes; four special missions set it: `mix_n_match` 75,
    `the_crucible` 100, `short_lived` 200, `fast_upgrades` 700.
@@ -315,12 +340,9 @@ sort's exact steps (also on equal-key ties), so a port must copy the algorithm, 
 ## Open points
 
 * `game+0x78`: 1 lets the target-round win trigger, 0 doesn't (freeplay after a win?). The writer was not traced.
-* The `SGameSetup` merge loop (where `Setup` files are applied in order) and whether `RoundFiles`
-  from several files are appended or replaced: not traced. `rm+0x28` before the first round (set from
+* The `SGameSetup` merge loop is 0x5c1a54 (§1). Whether `RoundFiles` from several files are appended
+  or replaced: not traced. `rm+0x28` before the first round (set from
   `StartRound`) is not traced either.
 * `screen+0x540`, `+0x544`, `+0x548` (game kind: 3 = co-op/remote?, 4 = Odyssey, 5 = ?) are not named.
-* The info key at `+0x24` (long name) is assumed to be `ConsumeMostExpensiveTowerRounds`, from
-  Default.mode's key list and how it is used. Its bytes are built on the heap, so the decoder could
-  not read them.
 * The tower-sale defaults (`info+0x148..`) are assumed to be 0 when no sale is active (`SGameRulesInfo`
   ctor not read). With mask 0 the discount never applies, whatever the rates.
