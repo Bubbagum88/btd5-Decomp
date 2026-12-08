@@ -142,6 +142,26 @@ Facing (both in wind-up and `TryEngage`, when the tower `RotatesToTarget` (+0x21
 
 Manual (ability) weapons use the AbilityCooldown modifier (vtable +0x48) instead of Cooldown (+0x38).
 
+### Abilities (`ManuallyFired`, +0xef)
+
+* `CWeapon::Update` (0x531474) returns at once for a manual weapon (or a `StartsOnCooldown` one, +0x16c)
+  while no round is running (`[systems+0xf8]+0x34`). Cooldown uses `AbilityCooldown` (stack vtable
+  +0x48). At the end of cooldown, and in idle, a manual weapon never calls `TryEngage`: it waits.
+* Activation `CWeapon::ActivateAbility` (0x5f0d24), reached from the ability button bar
+  (`AbilityBar::OnButtonPressed` 0x4c93f8, mislabelled `CBossAbilitiesContainer::vf48` in the generated
+  names, through 0x725c60): returns 0 unless state == 2 (idle), the weapon has a target (+0xc0) or
+  `RequiresTargetToFire` (+0xee) is off, and the round is running. Then `TryEngage(target)` (vf 0x70, its
+  result ignored) and returns 1; the bar then refreshes its buttons. The weapon fires from its next
+  `Update` (wind-up against `FireDelayTime`). The bar keeps one weapon per button (+0x220..+0x238); how
+  it picks which tower's weapon is not traced.
+* `CWeapon::Clone` (0x532b90) copies state and timer from the template, then a `StartsOnCooldown` weapon is
+  put into cooldown (state 1, timer 0). The constructor leaves state 2. So an ability bought with an upgrade
+  starts its first cooldown, which only runs during rounds.
+* `CBaseTower::Update` (0x4b7da0) updates the ability weapons of its +0x1e0 list in a second loop after
+  the regular slots.
+
+Port: BTD5-bot `Weapon::activate`, `Sim::activate_ability` (bot #77).
+
 ### Weapon JSON → field map (`CWeaponFactory::vf5`, 0x3ec284)
 
 `CWeaponFactory::CWeaponFactory` (0x387eb0) registers four name tables: 204 weapon `Type` names,

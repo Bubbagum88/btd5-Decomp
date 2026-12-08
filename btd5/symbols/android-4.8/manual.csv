@@ -38,7 +38,7 @@ addr,name,level
 0x448c40,CBloon::GetRBE,documented
 0x448c58,CBloon::GetTargetRadius,documented
 0x53228c,CWeapon::Fire,documented
-0x532b90,CWeapon::Clone,named
+0x532b90,CWeapon::Clone,ported
 0x4b7da0,CBaseTower::Update,ported
 0x4b838c,CBaseTower::UpdateWeapon,ported
 0x531474,CWeapon::Update,ported
@@ -454,3 +454,6 @@ addr,name,level
 0x54cce8,CRegenStatusEffect::OnRemove,documented
 0x3b9238,BloonFactory::ApplyStatusEffect,ported
 0x583b54,CTimerFireTask::CTimerFireTask,ported
+0x5f0d24,CWeapon::ActivateAbility,ported
+0x725c60,AbilityBar::TryActivate,documented
+0x4c93f8,AbilityBar::OnButtonPressed,documented
