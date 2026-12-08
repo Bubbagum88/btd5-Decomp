@@ -86,7 +86,7 @@ the pass, so they first move next tick.
 
 ### Bloon width (sprite extents)
 
-`maxX/minX` (vslots 53/52, 0x449e28/0x449de0) = `x + scale·ext` (no FMA), where `ext` (+0x18C/+0x194)
+`maxX/minX` (vslots 53/52, 0x449e28/0x449de0; they return the whole max/min corner as a vec2 in s0/s1, and Ray of Doom uses the y part, see projectiles.md) = `x + scale·ext` (no FMA), where `ext` (+0x18C/+0x194)
 is copied from the prototype as `0 + scale·raw` (0x3b93d0) — so width = **scale² · raw**.
 `raw` = union of **all** actors of the bloon's compound sprite, hidden ones included
 (`CCompoundSprite` extents 0x763460, called with w1 = 0 from the loader tail 0x7633e8 because the

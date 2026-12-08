@@ -656,3 +656,8 @@ addr,name,level
 0x584df4,CTowerBoostTask::Fire,documented
 0x595394,CWeaponTaskMovement::CWeaponTaskMovement,documented
 0x5953bc,CWeaponTaskMovement::SetOwner,named
+0x57d5f4,CRayIntersectionTask::CRayIntersectionTask,documented
+0x57d614,CRayIntersectionTask::Fire,documented
+0x57db28,CRayIntersectionTask::Update,named
+0x57db48,CRayIntersectionTask::Clone,named
+0x821e44,Math::SqrtD,named

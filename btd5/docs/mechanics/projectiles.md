@@ -539,6 +539,46 @@ binary, so the Bee Keeper keeps at most `MaxShots` bees out.
 
 Port: BTD5-bot #112 (`bee.rs`).
 
+## RayIntersect — `CRayIntersectionTask` (Ray of Doom; task type 11, ctor 0x57d5f4)
+
+`DartlingGun/RayOfDoom.weapon`: `TargetRange 1000`, `CooldownTime 1/30`,
+`CanFireWithNoTargetsAndRoundInProgress`, one `RayIntersect` task with a `Damage` subtask (Plasma, 1).
+No JSON fields of its own. Fire (vf51 0x57d614), args `(x0, y0, dx, dy)` from `CWeapon::Fire`'s aim:
+```
+R = tower.ModifierStack.TargetRange(weapon.TargetRange +0x170)        // stack vf 0x28
+cand = CBloonManager::FindAllInRange(x0, y0, R, bloonManager, out)    // 0x400bf4, grid order
+hits = []
+for b in cand:
+    lo = b.vf 0x1a0() ; hi = b.vf 0x1a8()     // min / max corner (vec2); only .y is used
+    adj = TypeFlag(b) >= 0x2000 ? -20.0 : -3.0                         // MOAB class
+    if CBloon::IsHidden(b): continue                                    // 0x4496e8
+    R  = TargetRange again (same getter)
+    ex = x0 + dx*R ; ey = y0 + dy*R                                      // fmul, fadd
+    r  = (hi.y - lo.y) + adj                                             // the full height, used as a radius
+    fx = x0 - b.x ; fy = y0 - b.y
+    Dx = ex - x0 ; Dy = ey - y0
+    a  = fmadd(Dx, Dx, Dy*Dy)
+    c  = fmadd(fx, fx, fy*fy) ; c = fmsub(r, r, c)    // c - r*r, fused
+    h  = fmadd(fx, Dx, Dy*fy) ; bq = h + h
+    disc = fmadd(bq, bq, (a * -4.0) * c)
+    if disc < 0: continue                                                // b.mi
+    sq = (float)sqrt((double)disc)                                       // 0x821e44
+    t1 = (sq - bq) / (a + a) ; t2 = (-bq - sq) / (a + a)
+    if t1*t2 < 0 or 0 <= t1 <= 1 or 0 <= t2 <= 1: hits.push(b)
+for sub in GetSubtasks(task):                    // 0x3eebdc
+    for b in hits:                               // a fresh clone (vf 0x180) per bloon, registered with the
+        clone.Fire(x0, y0, dx, dy, b)            // task manager (systems+0xe8 vf 0x10), then fired at b
+    delete sub
+Terminate
+```
+* The ray is the segment from the tower to `R` along the aim, and it hits **every** bloon it touches, with no
+  pierce limit and no camo test of its own (eligibility is `FindAllInRange`'s: not popped, not paused, active,
+  within `R + HitAddon` of the origin, and the bloon manager's filter).
+* The "radius" is the bloon's whole on-screen height (`scale² · raw height`, the y counterpart of the width in
+  `bloons.md`) minus 3, or minus 20 for MOAB-class bloons. `t1*t2 < 0` means the origin is inside the circle.
+* Update (vf3 0x57db28) and vf55 (0x57db2c) are empty: the task ends inside `Fire`.
+* Rate: one ray every 3 ticks (`towers-and-timing.md` §3).
+
 ## Destroy and terminate tasks — `CProjectile::Destroy` (vf 0x1a8, 0x57a5a8)
 ```
 if dead (+0xd8): return
