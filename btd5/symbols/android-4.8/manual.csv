@@ -109,7 +109,7 @@ addr,name,level
 0x5583c4,CPath::Build,ported
 0x5598a0,CPathManager::GetPath,ported
 0x557328,CPath::ClosestPoint,named
-0x5575e0,CPath::ClosestPointFacing,named
+0x5575e0,CPath::ClosestPointFacing,documented
 0x52caac,CBloonWave::CBloonWave,documented
 0x52cb1c,CBloonWave::Update,ported
 0x52cb54,CBloonWave::SpawnBloon,named
@@ -383,3 +383,11 @@ addr,name,level
 0x541a0c,CDamageMultiplierStatusEffect::OnApply,documented
 0x541b7c,CDamageMultiplierStatusEffect::Update,documented
 0x541ee0,CDamageMultiplierStatusEffect::OnRemove,documented
+0x4b3268,CAircraft::Move,documented
+0x4b464c,CAircraft::Separate,documented
+0x4b47ac,CAircraft::TurnToTarget,documented
+0x4011b4,CBloonManager::FindFirstAnywhereGridB,documented
+0x4496c8,CBloon::IsUndergroundNonMOAB,documented
+0x456b70,CMap::ClampToPlayArea,documented
+0x4b3f38,CAircraft::FlyPath,documented
+0x4b4140,CAircraft::JoinPath,documented
