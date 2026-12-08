@@ -233,3 +233,8 @@ addr,name,level
 0x3df518,CTowerFactory::GetNonProVersion,documented
 0x3d1fdc,CTowerFactory_InitTypeNames,named
 0x662668,CGameSelectPopup::ButtonPressed,documented
+0x5c1a54,CGameScreen::SetupGameSetup,documented
+0x37723c,CJSONObject::ReadStringList,named
+0x4719e8,CGameProfile::GetSpecialEventA,named
+0x471a48,CGameProfile::GetSpecialEventB,named
+0x5c4c6c,CBaseFactory::InstantiateFromJSON,named
