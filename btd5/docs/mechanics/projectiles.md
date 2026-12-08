@@ -77,7 +77,7 @@ TowerModifier task also gives `ProjectileCutOff ×1.1`.
 Launch point = tower weapon origin (0x4b7cec: tower pos + tower offset (+0x290/+0x294) rotated by facing
 +0x298), plus the weapon `LaunchOffset` rotated by `+0x114 + facing·π/180` when nonzero. Direction =
 target position − launch point; `ForwardFiring` uses `(cos, sin)` of `facing − 90°` instead.
-`FireAt` (0x5796c8) may add random spread (+0x248, width +0x24c) from the tower RNG.
+`FireAt` (0x5796c8) may add random spread (+0x248, width +0x24c) from the tower RNG; see "Random spread".
 
 ## Hit test — `CBloonManager::TestProjectileHit` (0x403268)
 Skip the bloon unless **all** hold:
@@ -132,6 +132,19 @@ pierce to every projectile, and Damage / CashPerPop / CanPopAllBloons come from 
 the damage task (damage.md), StatusDuration / StatusSpeedScale in the status task (status-effects.md).
 Child tasks fired later (MultiFire, TimerFire, RandomFire) carry the parent task's stack; that it is
 copied at fire time and not re-read from the tower is assumed.
+
+## Random spread — `SpreadAngle` (`CProjectile::FireAt` 0x579814..0x5798c8)
+When the projectile has a spread (+0x248 set, width `SpreadAngle` +0x24c, read by the plain float
+reader 0x47b370), `FireAt` turns the fire direction by one draw from the **firing tower's** RNG:
+```
+a   = (atan2f(dir.y, dir.x) * 180) / 3.1415927     // DegreesFromDir 0x879dfc
+u   = (float)tower.NextRandom() / (2^31 / spread)   // CBaseTower::NextRandom 0x4b98c4, MinStd 48271
+ang = a + fma(spread, -0.5, u)                      // fmadd: uniform in [-spread/2, +spread/2)
+dir = DirFromDegrees(ang)
+```
+The turned direction is what `FireAt` stores as fireDir (+0x26c) and what the movement `Init` gets,
+so a MotionCurve restarts along it. Dartling Gun is the main user. Ported in BTD5-bot (#96).
+Assumed: scale 1 on the JSON value, and an upgrade's `SpreadAngle` replaces the base value.
 
 ## Collision task list — `CProjectile::FireAt` (0x5796c8)
 At fire time the projectile builds its collision list (+0x290), the tasks `OnHitBloon` runs:
