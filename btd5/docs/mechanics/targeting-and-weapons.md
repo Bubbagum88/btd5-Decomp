@@ -9,9 +9,9 @@ Mode = tower targeting mode (`tower+0x1FC`), unless the weapon overrides it
 | Mode | Search | Rule |
 |---|---|---|
 | `1` First | `FindFirst` 0x3ff9fc | in range; **furthest along the path** (`bloon+0x320`); tie → higher rank |
-| `2` Last | `FindLast` 0x3ffe5c | in range; least far along; tie → lower rank |
-| `4`, `0x10` Close | `FindClose` 0x4008a4 | nearest to the tower position, in range |
-| `8` Strong | `FindStrong` 0x4002d0 | highest rank; tie → furthest along. Checks a priority list (`manager+0x3080`) first, then a second grid (`manager+0x1870`) |
+| `2` Last | `FindLast` 0x3ffe5c | in range; least far along; tie → lower **or equal** rank (later find wins) |
+| `4`, `0x10` Close | `FindClose` 0x4008a4 | nearest to the tower position, in range; ties → later find wins |
+| `8` Strong | `FindStrong` 0x4002d0 | highest rank; tie → furthest along. Scans the off-grid list of grid B (`manager+0x3080`) first, then grid B cells (`manager+0x1870`) |
 | `0x20`,`0x40`,`0x80` | `FindFirstAnywhere` 0x40069c | First over the whole map, no range (infinite-range towers) |
 | `0x100` | `FindAllInRange` 0x400bf4 + angle | among bloons in range, the one with the **smallest angle from the tower's facing**, limited to half the weapon's field of view |
 
@@ -31,8 +31,8 @@ Searches scan the 24×16 collision grid cells covering `pos ± range` plus a one
 
 ### `FindFirst` exactly (0x3ff9fc)
 ```
-c0 = clamp((float)(int)((x - r) / cellW) + -1.0, 0, 23)   // float add, clamp in double, then (int)
-c1 = clamp((float)(int)((x + r) / cellW) +  1.0, 0, 23)   // rows the same with y, cellH, 15
+c0 = clamp(floor((x - r) / cellW) + -1.0, 0, 23)   // floor = frintm (0x821dc0); float add, clamp in double, then (int)
+c1 = clamp(floor((x + r) / cellW) +  1.0, 0, 23)   // rows the same with y, cellH, 15
 best = none
 for col in c0..=c1: for row in r0..=r1: scan(gridA[col][row]); then scan(offGridA)
 scan(list): for b in list (sorted distance desc, RBE desc):
@@ -43,10 +43,42 @@ in range: fma(dx, dx, dy*dy) <= (HitAddon + range)^2      // dx/dy = bloon - tow
 ```
 Exact ties keep the first bloon found. Ported: BTD5-bot `btd5/sim/src/targeting.rs`.
 
+Note: the cell index helper 0x821dc0 is `frintm` (floor), not truncation. It differs from
+truncation only when `x + r < 0` (the high side then gives cell 0, not 1); the low side is
+clamped to 0 either way. The same helper is used by `CollideProjectile` and `RebuildGrid`.
+
+### `FindLast` exactly (0x3ffe5c)
+Same cells and order as First (grid A, columns outer, then the off-grid list), but each list is
+walked **backwards** (via the node's prev link), so the lowest distance / lowest RBE comes first:
+```
+scan(list reversed):
+    if best is none or b.distance < best.distance
+                    or (b.distance == best.distance and RBE(b) <= RBE(best))   // unsigned, note <=
+        if eligible(b): best = b; break
+```
+Because of `<=`, an exact tie in a later cell replaces the best.
+
+### `FindStrong` exactly (0x4002d0)
+Grid B (sorted RBE desc, then distance desc). First the off-grid B list (`+0x3080`): the first
+eligible bloon is the best. Then the grid B cells (columns outer):
+```
+    if best is none or (RBE(b) == RBE(best) ? best.distance < b.distance : RBE(best) < RBE(b))  // unsigned
+        if eligible(b): best = b; break
+```
+
+### `FindClose` exactly (0x4008a4), also mode 0x10 AnyInRange
+Grid A cells (columns outer, lists forward), then the off-grid list; every eligible bloon:
+`d = fma(dx, dx, dy·dy)` (bloon − tower, fmadd at 0x400aec), `if d <= best_d: best = b, best_d = d`,
+`best_d` starting at 1e37 (0x7cf0bdc2). Ties go to the last bloon found.
+
+### `FindAny` (0x40069c), modes 0x20 Any, 0x40/0x80 manual
+First's scan over all 24 × 16 grid-A cells and the off-grid list, with no range test (eligible =
+not popped/paused, active, filter).
+
 ### Rank
 `CBloon::GetRBE` (0x448c40) = `def+0x3C` (int, the bloon's RBE). Strong picks the highest; First/Last use it
-as the tie-break. Read by the `.bloon` parser under a short key; most likely `RBE`
-(**verify** against parsed values).
+as the tie-break. `CBloonFactory::CreateInfoFromJSON` reads it from the key `RBE` (inline string
+0x454252, integer reader 0x7b3e84 into `+0x3c`).
 
 ### Target filter — `CTargetingFilter::Matches` (0x43920c)
 A list of rules, each on one bloon property from `CBloonTargetingFilter::GetProperty`

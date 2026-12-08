@@ -27,7 +27,7 @@ JSON: `Movement { Type: "Forward", Speed, CutOffDistance }`. Both are stored × 
 ## Broad phase — `CBloonManager::CollideProjectile` (0x402fb0)
 - Uniform grid, **24 × 16 cells** (indices clamped to 0..23 / 0..15); cell size at
   manager `+0x3090` (x) / `+0x3094` (y); cell list heads at `manager + 0x70 + x*0x100 + y*0x10`.
-- Cells scanned: `floor((pos − r)/cell) − 1 … floor((pos + r)/cell) + 1` on each axis
+- Cells scanned: `floor((pos − r)/cell) − 1 … floor((pos + r)/cell) + 1` on each axis (floor is `frintm`, 0x821dc0)
   (one extra cell of margin), `r` = projectile radius (`+0x244`).
 - Then a second list of bloons kept outside the grid (`manager + 0x3070`).
 - Stops early when the projectile is destroyed or its pierce reaches 0.
@@ -37,8 +37,8 @@ Rebuilt every tick at the end of `CBloonManager::Update`, after pop children are
 - Cell size = `(float)(screenW / 24)`, `(float)(screenH / 16)` (integer division; screen singleton
   0x7a4e2c, world 480 × 320 → 20 × 20).
 - In bloon-list order: radius (0x448c4c) > min(cellW, cellH) → off-grid lists (+0x3070, +0x3080);
-  else cell `clamp((int)(x / cellW), 0, 23)`, `clamp((int)(y / cellH), 0, 15)` (truncation, clamp in
-  double, 0x821dc0 / 0x821ea4), appended to both grids.
+  else cell `clamp(floor(x / cellW), 0, 23)`, `clamp(floor(y / cellH), 0, 15)` (floor = `frintm`
+  0x821dc0, clamp in double 0x821ea4), appended to both grids.
 - Two parallel grids, each list then `std::list::sort`ed (stable):
   - A (+0x70): distance along path desc, ties RBE desc (0x401164) — First/collision order;
   - B (+0x1870): RBE desc, ties distance desc (0x401340) — Strong.
