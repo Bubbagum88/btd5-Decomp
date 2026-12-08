@@ -517,3 +517,8 @@ addr,name,level
 0x580624,CRestoreAmmoTask::Apply,ported
 0x5808b0,BitVector::FindFirstZero,named
 0x879dfc,DegreesFromDir,ported
+0x577304,COverclockTowerTask::COverclockTowerTask,ported
+0x577334,COverclockTowerTask::Fire,ported
+0x577470,COverclockTowerTask::Update,ported
+0x5f3e8c,CTowerTargetScreen::OnTap,ported
+0x5f3b98,CTowerTargetScreen::GatherTowers,ported
