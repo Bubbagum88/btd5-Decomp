@@ -544,3 +544,9 @@ addr,name,level
 0x4b77f8,CBaseTower::OnParentRemoved,ported
 0x4b718c,CBaseTower::AddPops,documented
 0x3e2730,CTowerFactory::CreateByName,documented
+0x565f0c,CBloonSpawnedEventWeaponTask::CBloonSpawnedEventWeaponTask,documented
+0x566034,CBloonSpawnedEventWeaponTask::Clone,named
+0x5660e8,CBloonSpawnedEventWeaponTask::Fire,ported
+0x566170,CBloonSpawnedEventWeaponTask::vf58,documented
+0x566258,CBloonSpawnedEventWeaponTask::OnBloonSpawned,ported
+0x566340,CBloonSpawnedEventWeaponTask::Update,ported

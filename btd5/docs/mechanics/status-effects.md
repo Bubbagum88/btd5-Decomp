@@ -281,6 +281,32 @@ category flag 0x100000 is never the map key. `ApplyStatus` keys on `GetStatusFla
 `remaining <= 0`, the multiplier goes back to 1.0, and the effect expires once its particle list
 (+0x50) is empty. `OnRemove` (0x541ee0) also sets 1.0. A negative duration means it never ends.
 
+## 11. `BloonSpawnedEvent` task (Sabotage Supply Lines)
+
+`CBloonSpawnedEventWeaponTask`, task type 10 (ctor 0x565f0c, size 0x1d8, Clone 0x566034, factory
+case 0x3efdcc). JSON: `Duration` (+0x1b4, float). Shipped user: `NinjaMonkey/SabotageSupplyLines`
+(Duration 15, subtask StatusEffect Sabotage, `Duration` −1, `SpeedScale` 0.5).
+
+```
+Fire (vf51 0x5660e8):
+    if +0x1b0: return; +0x1b0 = 1
+    subscribe CBloonSpawnedEvent; subtasks (0x3eebdc) -> +0x1c0 list
+OnBloonSpawned (0x566258, observer at +0x1a0) and vf58 (0x566170):
+    if !dead(+0xd8) and +0x1b0:
+        b = event bloon (kept at +0x1b8 during the call)
+        if b and !b.popped(+0x298):
+            for each kept subtask: c = Clone (vf 0x180); setup (vf 0x1c8); taskManager.Add(c)
+                                   c.Fire(b.pos (vf 0x108), dir 0, target b)   // vf 0x198
+        +0x1b8 = 0
+Update (vf3 0x566340): if +0x1b0: Duration -= dt; if <= 0: Terminate     // every tick, rounds or not
+```
+`CBloonSpawnedEvent` is dispatched only by `CBloonManager::vf2` (0x4013ac, wave spawns, after `Add`,
+the start position and `MoveAlongPath(0)`) and 0x40154c (the reverse-path spawn). Pop children and
+regrows don't dispatch it, so they don't get the status from this task (they inherit it from the
+parent through the status copy). Dispatch calls the subscribers at once.
+
+Port: BTD5-bot #106 (`LiveSpawnWatch`, `Sim::bloon_spawned`).
+
 ## Not traced yet
 
 MoveOnCurve / Vac / BloonChipperSuck movement, ShredBloon, BeeSting, what `NumPersists` (+0x28/+0x2c) does in general, `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
