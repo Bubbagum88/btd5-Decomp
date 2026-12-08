@@ -500,3 +500,9 @@ addr,name,level
 0x532970,CWeapon::BankDeposit,ported
 0x53298c,CWeapon::BankWithdraw,ported
 0x5d0494,CGameScreen::OnGiveMoney,ported
+0x58f360,CGoToTargetMovement::CGoToTargetMovement,documented
+0x58f470,CGoToTargetMovement::Clone,documented
+0x58f4fc,CGoToTargetMovement::OnHit,ported
+0x58f6f8,CGoToTargetMovement::Init,ported
+0x58f750,CGoToTargetMovement::Update,ported
+0x586934,CWeaponTask::SetupChildTask,documented

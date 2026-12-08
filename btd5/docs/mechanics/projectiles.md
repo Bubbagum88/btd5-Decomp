@@ -328,6 +328,47 @@ Events and hits:
 - Escaped (0x5944e0 → vf4 0x594588): kept = null, travelled = 0 with `ActivateCutOffFromSpotter`, and
   Destroy with `TerminateOnNoTarget`.
 
+## Projectiles fired on a hit (child `Projectile` collision tasks)
+In `OnHitBloon` (0x57a07c) a child `Projectile` task is handled like any collision task: clone
+(vf 0x180), `parent.vf57(child)` (0x586934), add to the task manager, then
+`child.FireAt(hitBloon, parent.pos, parent.fireDir)` (vf 0x198). `fireDir` is +0x26c/+0x270, the
+direction `FireAt` stored when the parent was fired (as passed, not normalised; random spread
+rewrites it). vf57 copies the modifier stack (+0x170), +0x190, the weapon (+0xc8) and tower (+0xd0),
+sets camo (+0x198) = `CanTargetCamo(child stack, parent camo)` (0x4bd13c) and the manager (+0x160).
+The hit bloon is the child's `FireAt` target, so its movement `Init` gets it.
+
+## GoToTarget — `CGoToTargetMovement` (movement type 4)
+Glaive Ricochet's glaive (Boomerang 3/x). Object 0x68 bytes: +0x14 `Speed`, +0x18 `NextTargetRange`,
++0x1c/+0x20 target point, +0x24 `DestroyWhenNoTarget`, +0x28 a `CBloonTargetingFilter`, +0x60 bloon
+manager. Ctor 0x58f360 zeroes all; clone vf2 0x58f470.
+Factory (`CreateMovement` 0x3f79fc): `Speed` and `NextTargetRange` at scale 0.625, then
+`DestroyWhenNoTarget`. **No filter rules are added**, so retargeting ignores camo.
+
+- Init (vf5 0x58f6f8): with a target bloon: manager = proj+0x158 → +0xe0; point = the bloon's position.
+- OnHit (vf3 0x58f4fc, from `OnHitBloon` with the hit bloon; skipped when the projectile is dead +0xd8):
+  ```
+  FindAllInRange(proj.pos, NextTargetRange) with the movement's (empty) filter
+  best = 1e37 (0x7cf0bdc2)
+  for b in found, in order:
+      skip popped (+0x298), paused (+0x294), inactive (!+0x295), IsHidden, WasHitBy(b, proj)
+      d = fma(bx − px, bx − px, (by − py)·(by − py))
+      if d < best: best = d; pick = b                 // strict: ties keep the earlier bloon
+  pick → point = pick.pos;  none → if DestroyWhenNoTarget: proj.Destroy() (vf 0x1a8)
+  ```
+  The point is fixed: the glaive flies to where the bloon was, not after it.
+- Update (vf6 0x58f750):
+  ```
+  dx = point.x − px; dy = point.y − py; d = fma(dx, dx, dy·dy)
+  if d <= 0.001: proj.OnCutoff() (vf 0x1b0); proj.Destroy() (vf 0x1a8); return
+  len = sqrtf(d); if len != 0: dx /= len; dy /= len
+  nx = px + (dx·Speed)·dt;  ny = dt·(dy·Speed) + py
+  if fma(point.x − nx, dx, dy·(point.y − ny)) < 0: (nx, ny) = point    // overshoot
+  proj.SetPosition(nx, ny) (vf 0x58)
+  ```
+  `Speed` is not folded through the modifier stack.
+
+Ported in BTD5-bot `btd5/sim/src/go_to_target.rs`.
+
 ## Not yet decompiled
-Other movement types (GoToTarget, ReturnToSender, RotateAroundTower),
+Other movement types (ReturnToSender, RotateAroundTower),
 targeting filters (First/Last/Strong/Close), weapon firing cadence.
