@@ -33,6 +33,9 @@ if MarkIDForProjectiles: own ID = new ID (0x578b18); if the target is not MOAB-c
 if target popped (+0x298): target = null
 shots(x, y, dx, dy, target, ShotDelay > 0 ? 1 : FireCount)  // 0x575c30
 ```
+The FireCount fold is the only call of stack vf 0xa0 found (every `blr` through slot 0xa0 on a +0x170
+stack). Its only shipped source is the Sub Construction Yard specialty, `FireCount [1, 1]`. Adding one
+shot leaves the spread unchanged, since `inc · c / c = inc`. Only a multiplier changes it.
 
 ## Shot loop (0x575c30)
 
