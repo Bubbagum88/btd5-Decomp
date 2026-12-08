@@ -125,6 +125,16 @@ per name. Then, unless `CanTargetUnderground` (+0x17d), two more mask rules: `{0
 `{0x80, 1, exclude}`. `ApplyUpgrade` (0x3f8960) never touches the filter. `UpdateWeapon` (0x4b838c)
 copies it and adds the camo rule (towers-and-timing.md).
 
+**Tasks reuse it.** Projectiles and weapon tasks store the firing tower's type (+0x128) and the
+weapon key (+0x130). `CWeaponFactory::GetWeaponInfo` (0x3eed8c) looks up that weapon's targeting
+info, and these searches copy its filter (+0x10):
+- `CAreaOfEffectTask::Fire` (0x565110): + camo rule unless the task sees camo, + Lead (0x100) and
+  Golden (0x1000) exclusions unless `CanHitLead`.
+- `CTargetMovement::AcquireTarget` (0x594b88): + camo rule unless the projectile sees camo.
+- `CDamageSpreadTask` (same lookup at its fire; not traced further).
+- `CMultiFireTask::AcquireTarget` (0x576188) reads it straight from its weapon (+0xc8 → +0x190 → +0x10),
+  with no camo rule (multifire.md).
+
 Shipped weapon filters: Glue Gunner / Glue Strike / temple glue (exclude Glue; include Red..Golden,
 so no MOAB-class), Radioactive sub (exclude DamageOverTime), Downdraft (exclude MoveToPath), Sabotage
 (exclude Sabotage), Bloonchipper (exclude its suck/shred statuses), Bee Keeper (exclude BeeTarget/
