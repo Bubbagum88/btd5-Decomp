@@ -556,3 +556,7 @@ addr,name,level
 0x56e2ec,CDamageSpreadTask::CompareTargets,ported
 0x56e570,CDamageSpreadTask::Spread,ported
 0x56e83c,std::sort<CBloon*,DamageSpreadCompare>,documented
+0x591684,CMoveToTouchMovement::CMoveToTouchMovement,documented
+0x591780,CMoveToTouchMovement::Clone,named
+0x5917c0,CMoveToTouchMovement::Init,documented
+0x591884,CMoveToTouchMovement::Update,ported
