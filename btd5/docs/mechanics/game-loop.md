@@ -133,7 +133,8 @@ if changed: CTowerManager::SortTowers                      // std::sort, see bel
 `CApplyTowerModifierTask` in the weapon-task list that accepts the tower, then clears `+0x1C8`.
 
 **`Add` (vf2, 0x43ed64):** push_back on the tower vector (0x392bf4), push_back on the owned list
-(`+0x78`), 0x4b74f4(tower), dispatch `CTowerSpawnedEvent`. It does not sort.
+(`+0x78`), 0x4b74f4(tower) (`CBaseTower::OnAdded`: subscriptions, slot refresh, the placement fire of
+`tower-buffs.md`), dispatch `CTowerSpawnedEvent`. It does not sort.
 
 **Tower order — `CTowerManager::SortTowers` (0x440a44).** `std::sort` (libc++ introsort, 0x4428b4:
 n ≤ 5 sorting networks, n < 31 insertion sort 0x443a54, else introsort) of the tower vector with:

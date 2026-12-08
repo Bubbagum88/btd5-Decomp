@@ -342,9 +342,10 @@ Full trace: [`upgrades.md`](upgrades.md). In short:
 6. `CTowerUpgradedEvent`; then tower vf3 (save-state record with `time(NULL)`).
 7. Weapon refresh, on the tower and then on each child: 0x4b7650 (re-evaluates each weapon slot's
    enabled flag `weapon+0x40` from the modifier stack, `CModifierStack::vf27`), 0x4b7448 (0x531308 on
-   every weapon), 0x4b7320(tower, 0) (for each active slot index in `tower+0x230`, if the weapon's
-   mask `+0x180` does not intersect `tower+0x1fc`: `weapon+0xc0 = 0` and weapon vf13 (+0x68) —
-   resets the weapon's fire state).
+   every weapon), 0x4b7320(tower, 0) (for each slot index in `PlacementFiringSequence` (`tower+0x230`),
+   if the weapon's mask `+0x180` is 0 or does not intersect `tower+0x1fc`: `weapon+0xc0 = 0` and
+   weapon vf13 (+0x68) = `CWeapon::Fire`. This refires the placement weapons; it is how a
+   Monkey Village's buff task is restarted, see `tower-buffs.md`).
 8. Sound, tutorial tips, and `manager+0xd8 = max(manager+0xd8, max(p0, p1))` (highest tier seen).
 
 Buying always passes the level the tower is at, so the two paths can be bought in any order, and
