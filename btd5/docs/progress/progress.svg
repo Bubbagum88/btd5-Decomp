@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.64% total, 19.90% named code, 323 functions documented, 2314/18712 named</text>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.64% total, 19.91% named code, 324 functions documented, 2315/18712 named</text>
 <rect x="0" y="30" width="166.4" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="352.7" height="323.7" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
@@ -35,7 +35,7 @@
 <rect x="111.3" y="412.9" width="32.8" height="32.1" fill="#b06e1c" stroke="#1b1f24" stroke-width="1"><title>CBaseDataList: 13180 bytes, 31 functions, 7 named, score 27.1%</title></rect>
 <rect x="144.1" y="412.9" width="31.2" height="32.1" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CAssetBag: 12520 bytes, 36 functions, 3 named, score 9.6%</title></rect>
 <rect x="175.3" y="412.9" width="30.6" height="32.1" fill="#8d2e2a" stroke="#1b1f24" stroke-width="1"><title>IAdListener: 12280 bytes, 37 functions, 3 named, score 1.6%</title></rect>
-<rect x="205.9" y="412.9" width="29.5" height="32.1" fill="#b7991e" stroke="#1b1f24" stroke-width="1"><title>CModifierStack: 11848 bytes, 47 functions, 34 named, score 49.1%</title></rect>
+<rect x="205.9" y="412.9" width="29.5" height="32.1" fill="#b79b1f" stroke="#1b1f24" stroke-width="1"><title>CModifierStack: 11848 bytes, 47 functions, 35 named, score 50.2%</title></rect>
 <rect x="235.4" y="412.9" width="29.2" height="32.1" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>DGAnalytics_Redshift: 11732 bytes, 23 functions, 5 named, score 25.6%</title></rect>
 <rect x="264.6" y="412.9" width="28.9" height="32.1" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>CUnzippedFile: 11616 bytes, 51 functions, 2 named, score 2.2%</title></rect>
 <rect x="293.6" y="412.9" width="28.7" height="32.1" fill="#a25321" stroke="#1b1f24" stroke-width="1"><title>CPlayServicesInterface: 11524 bytes, 95 functions, 5 named, score 16.1%</title></rect>
