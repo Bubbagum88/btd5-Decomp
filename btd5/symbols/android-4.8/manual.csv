@@ -365,3 +365,9 @@ addr,name,level
 0x448c64,CBloon::GetBaseSpeed,documented
 0x821f4c,Math::Lerp,documented
 0x821d80,Math::Sqrtf,documented
+0x4b3268,CAircraft::Move,documented
+0x4b464c,CAircraft::Separate,documented
+0x4b47ac,CAircraft::TurnToTarget,documented
+0x4011b4,CBloonManager::FindFirstAnywhereGridB,documented
+0x4496c8,CBloon::IsUndergroundNonMOAB,documented
+0x456b70,CMap::ClampToPlayArea,documented

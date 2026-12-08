@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.61% total, 19.85% named code, 312 functions documented, 2304/18712 named</text>
-<rect x="0" y="30" width="166.1" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 16.65% total, 19.91% named code, 318 functions documented, 2310/18712 named</text>
+<rect x="0" y="30" width="166.5" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="353.7" height="322.9" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
 <rect x="2.0" y="48.0" width="349.7" height="306.9" fill="#8b2b2b" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 1341532 bytes, 5723 functions, 0 named, score 0.0%</title></rect>
@@ -114,7 +114,7 @@
 <rect x="432.5" y="289.6" width="33.5" height="31.9" fill="#939c28" stroke="#1b1f24" stroke-width="1"><title>CGameRuleFactory: 13300 bytes, 8 functions, 4 named, score 63.3%</title></rect>
 <rect x="432.5" y="321.5" width="33.5" height="30.9" fill="#943b27" stroke="#1b1f24" stroke-width="1"><title>CDailyRewardsManager: 12860 bytes, 30 functions, 1 named, score 6.6%</title></rect>
 <rect x="432.5" y="352.4" width="33.5" height="30.5" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CDailyChallengeSelectDifficulty: 12732 bytes, 15 functions, 5 named, score 25.6%</title></rect>
-<rect x="432.5" y="382.9" width="33.5" height="30.4" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CMap: 12668 bytes, 25 functions, 7 named, score 18.1%</title></rect>
+<rect x="432.5" y="382.9" width="33.5" height="30.4" fill="#a65a1f" stroke="#1b1f24" stroke-width="1"><title>CMap: 12668 bytes, 25 functions, 8 named, score 18.8%</title></rect>
 <rect x="466.0" y="224.4" width="36.0" height="28.3" fill="#b1721c" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestManager: 12652 bytes, 22 functions, 8 named, score 29.3%</title></rect>
 <rect x="502.0" y="224.4" width="32.3" height="28.3" fill="#b06c1c" stroke="#1b1f24" stroke-width="1"><title>COdysseyResultsPanel: 11348 bytes, 14 functions, 5 named, score 26.1%</title></rect>
 <rect x="534.2" y="224.4" width="32.3" height="28.3" fill="#913628" stroke="#1b1f24" stroke-width="1"><title>CInGameBorders: 11348 bytes, 17 functions, 1 named, score 4.4%</title></rect>
@@ -167,7 +167,7 @@
 <rect x="607.9" y="664.3" width="13.9" height="7.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlNode: 1360 bytes, 26 functions, 5 named, score 22.1%</title></rect>
 <rect x="621.9" y="656.4" width="5.5" height="15.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlUnknown: 1084 bytes, 8 functions, 0 named, score 23.0%</title></rect>
 <rect x="629.3" y="34.0" width="370.7" height="191.2" fill="#11151a" stroke="#1b1f24"/>
-<text x="633.3" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 27.9%</text>
+<text x="633.3" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 28.3%</text>
 <rect x="631.3" y="48.0" width="60.4" height="98.3" fill="#889c2b" stroke="#1b1f24" stroke-width="1"><title>CWeaponFactory: 76944 bytes, 42 functions, 14 named, score 67.1%</title></rect>
 <text x="634.3" y="59.0" fill="#f0f6fc" font-size="9">CWeaponF…</text>
 <rect x="631.3" y="146.3" width="60.4" height="76.9" fill="#b79b1f" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 60224 bytes, 58 functions, 16 named, score 50.2%</title></rect>
@@ -202,7 +202,7 @@
 <rect x="971.3" y="48.0" width="26.7" height="24.0" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CMonkeyLabItem: 8296 bytes, 17 functions, 5 named, score 25.9%</title></rect>
 <rect x="832.8" y="72.0" width="23.9" height="26.5" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CTowerUnlockScreen: 8196 bytes, 19 functions, 1 named, score 15.8%</title></rect>
 <rect x="832.8" y="98.4" width="23.9" height="25.8" fill="#974025" stroke="#1b1f24" stroke-width="1"><title>CTowerTargetScreen: 8004 bytes, 22 functions, 3 named, score 8.5%</title></rect>
-<rect x="832.8" y="124.3" width="23.9" height="25.6" fill="#984225" stroke="#1b1f24" stroke-width="1"><title>CAircraft: 7944 bytes, 29 functions, 3 named, score 9.4%</title></rect>
+<rect x="832.8" y="124.3" width="23.9" height="25.6" fill="#b58c1e" stroke="#1b1f24" stroke-width="1"><title>CAircraft: 7944 bytes, 29 functions, 6 named, score 42.6%</title></rect>
 <rect x="832.8" y="149.9" width="23.9" height="24.9" fill="#ac631d" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionScreen_Base: 7720 bytes, 11 functions, 2 named, score 22.4%</title></rect>
 <rect x="832.8" y="174.8" width="23.9" height="24.4" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CWeaponTaskMovement: 7552 bytes, 26 functions, 1 named, score 0.3%</title></rect>
 <rect x="832.8" y="199.2" width="23.9" height="24.0" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeItem: 7420 bytes, 10 functions, 2 named, score 15.4%</title></rect>
@@ -375,11 +375,11 @@
 <rect x="803.7" y="670.5" width="1.0" height="0.3" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CEvent_ReachabilityChanged_iOSOnly: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
 <rect x="803.7" y="670.8" width="1.0" height="1.2" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>4 more classes: 16 bytes, 4 functions, 0 named, score 25.0%</title></rect>
 <rect x="806.7" y="408.0" width="193.3" height="158.5" fill="#11151a" stroke="#1b1f24"/>
-<text x="810.7" y="419.0" fill="#e6edf3" font-size="10" font-weight="bold">Bloons &amp; rounds 23.1%</text>
+<text x="810.7" y="419.0" fill="#e6edf3" font-size="10" font-weight="bold">Bloons &amp; rounds 23.2%</text>
 <rect x="808.7" y="422.0" width="34.3" height="36.6" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CBossFightPopUp: 16712 bytes, 21 functions, 8 named, score 46.9%</title></rect>
 <rect x="808.7" y="458.6" width="34.3" height="36.5" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CBossAbilitiesContainer: 16704 bytes, 24 functions, 2 named, score 23.6%</title></rect>
 <rect x="808.7" y="495.1" width="34.3" height="34.9" fill="#a6591f" stroke="#1b1f24" stroke-width="1"><title>CBloonvasionScreen: 15968 bytes, 30 functions, 5 named, score 18.4%</title></rect>
-<rect x="808.7" y="530.0" width="34.3" height="34.5" fill="#849c2c" stroke="#1b1f24" stroke-width="1"><title>CBloonManager: 15748 bytes, 25 functions, 19 named, score 68.7%</title></rect>
+<rect x="808.7" y="530.0" width="34.3" height="34.5" fill="#7e9d2d" stroke="#1b1f24" stroke-width="1"><title>CBloonManager: 15748 bytes, 25 functions, 20 named, score 70.7%</title></rect>
 <rect x="843.0" y="422.0" width="30.3" height="37.2" fill="#789d2f" stroke="#1b1f24" stroke-width="1"><title>CBloonFactory: 15036 bytes, 9 functions, 5 named, score 73.1%</title></rect>
 <rect x="843.0" y="459.2" width="30.3" height="28.0" fill="#a75b1f" stroke="#1b1f24" stroke-width="1"><title>CBloonvasionManager: 11284 bytes, 27 functions, 8 named, score 19.3%</title></rect>
 <rect x="843.0" y="487.2" width="30.3" height="27.2" fill="#a25221" stroke="#1b1f24" stroke-width="1"><title>CBloonSpawningScreen: 10976 bytes, 22 functions, 2 named, score 15.7%</title></rect>
@@ -396,7 +396,7 @@
 <rect x="873.3" y="518.1" width="21.1" height="23.3" fill="#a04f22" stroke="#1b1f24" stroke-width="1"><title>CBloonSpawningScreen_Phone: 6552 bytes, 16 functions, 1 named, score 14.5%</title></rect>
 <rect x="873.3" y="541.4" width="21.1" height="23.1" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>BloonAbilityList: 6484 bytes, 14 functions, 8 named, score 13.7%</title></rect>
 <rect x="894.3" y="446.7" width="23.2" height="20.9" fill="#a69b23" stroke="#1b1f24" stroke-width="1"><title>BloonHuntEvent: 6468 bytes, 8 functions, 4 named, score 56.3%</title></rect>
-<rect x="917.5" y="446.7" width="21.1" height="20.9" fill="#a39b24" stroke="#1b1f24" stroke-width="1"><title>CBloon: 5880 bytes, 28 functions, 16 named, score 57.5%</title></rect>
+<rect x="917.5" y="446.7" width="21.1" height="20.9" fill="#a29b24" stroke="#1b1f24" stroke-width="1"><title>CBloon: 5880 bytes, 28 functions, 17 named, score 58.0%</title></rect>
 <rect x="938.5" y="446.7" width="20.7" height="20.9" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CRoundStartedEvent: 5780 bytes, 11 functions, 0 named, score 0.0%</title></rect>
 <rect x="959.2" y="446.7" width="19.6" height="20.9" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>Bloon: 5468 bytes, 5 functions, 1 named, score 1.0%</title></rect>
 <rect x="978.8" y="446.7" width="19.2" height="20.9" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>CStatusEffect: 5364 bytes, 14 functions, 4 named, score 2.1%</title></rect>
