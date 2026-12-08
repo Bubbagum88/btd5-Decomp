@@ -64,6 +64,28 @@ The circle test also consults dynamic mask modifiers (`CCircleMapMaskModifier`, 
   `CBloon::IsHidden` (0x4496e8) is `state & (0x08 | 0x10)`, but it always returns false for Golden and
   anything above it (type ≥ 0x1000): Golden, MOAB-class and bosses can be targeted anywhere. Targeting
   filters, ray tasks and homing movement all check it.
+
+  Details (BTD5-bot `path_state_at`, `Bloon::is_hidden`, `Bloon::is_underground`):
+  * **Which node.** `CPath::Advance` locates the pair `A → B` with 0x558044: `B` is the first point at
+    or past the distance, `A` the point before it (the previous node's last point across a link gap).
+    The flags come from **B's node**, so the gap before a flagged node already counts as that node.
+    At a single point (`A == B`: distance 0, or past the end) it is that point's node. Flag 4 sets
+    0x08, flag 4 or 8 sets 0x10, flag 16 sets 0x20 and the speed multiplier. Advance also sets 0x01
+    (route end, no onward link) and 0x04 (A and B in different nodes); those only steer the sprite.
+  * **Where it lives.** `MoveAlongPath` (0x449408) copies the result into the bloon: +0x334 (state),
+    +0x344 (speed multiplier), and the state again into **+0x360**, which is what the checks read.
+    Then it sets sprite visibility (+0x18) and the draw layer (+0x28c), which do not affect play.
+  * **Underground** (0x4496c8): `type < 0x2000` (not MOAB-class) and `+0x360 & 0x08`.
+    **Hidden** (`IsHidden`): `type <= 0xfff` and `+0x360 & 0x18`. So Golden (0x1000) in a tunnel is
+    underground but not hidden.
+  * **Who checks.** `CBloonTargetingFilter::GetProperty` (0x4390bc): property 0x40 = underground,
+    0x80 = hidden (0/1). A weapon without `CanTargetUnderground` gets the two exclude rules, so its
+    tower never picks such a bloon. Heli Pursuit (in `CAircraft::Move` 0x4b3268) builds the same two
+    exclude rules (plus camo) for `FindFirstAnywhere`. `TestProjectileHit` (0x403268) skips hidden
+    bloons for **every** projectile, whatever the weapon's `CanTargetUnderground`. `IsHidden` is also
+    checked by `CGoToTargetMovement` OnHit (0x58f4fc), `CTargetMovement::AcquireTarget` (0x594b88,
+    each mode), the Bee Swarm target pick (0x58d724) and `CRayIntersectionTask` vf51. Nothing else
+    reads 0x4496c8.
 * Link `Flags`: 1 normal join, 4 jump (crypt-to-crypt on Crypt Keeper, the Dark Dungeon gap).
 * `Modifiers` choose spawn nodes. `pattern` (56 maps) is a list per round, cycled with
   `round % len`; within a round, successive bloons rotate through that entry's nodes
