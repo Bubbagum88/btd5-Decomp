@@ -253,6 +253,27 @@ the start distance as `(int)(f += 0.5)`.
 
 Checked: all 23 specials of the real city are where the game shows them.
 
+### Treasure (Android 0x869248, Windows 0x5eb240)
+
+`CRndm` on sub-seed 11. Reads a list of (distance, chest type) pairs from the object the generator is
+built with (`CTerrainGenerator` +8, from the 3rd argument of `FUN_00962128`; source not traced yet).
+
+1. Extend the list with (d, 2) for d from its last distance up to village.y − 2 (the last distance
+   appears twice).
+2. Per entry (d, type), up to 500 tries: draw A picks top/bottom (≥ 0.5) or left/right, draw B the far
+   or near side, draw C the position: `(vx − d) + (int)(C/2147483646 · (w + 2d))` along a top/bottom
+   side at y = `vy + h − 1 + d` or `vy − d` (left/right sides likewise with x and h). Accepted when
+   the tile is not river/lake/edge (mask 0x1900 on the code), `(bits & 0x1e006) == 0x1e000` (no
+   special, no chest) and outside the village; the chest type goes in bits 1–2. 500 failures reject
+   the map.
+3. Columns beyond the last ring: `count = min(vx − last − 2, width − (last + vx + w + 1))`; for each
+   i, one draw picks right (`x = last + vx + w + 1 + i`) or left (`x = vx − last − 1 − i`), then up
+   to 500 draws of `y = draw % (height − 2)` until a tile passes the same test; type 2 (bits 1–2 = 2).
+
+The list is fitted, not read: on the real city a single entry at distance 4 reproduces all 9 chests
+seen at distances 4–13, and no other list of up to 5 entries does. Its chest type is unknown. One
+more chest, at distance 3 next to the village, is not from this step (likely the tutorial).
+
 ### Beautify (Windows 0x5e8d30), the last step
 
 `CRndm` on sub-seed 10, row by row. For a tile with a special (bits 13–16 ≠ 15) the special's
