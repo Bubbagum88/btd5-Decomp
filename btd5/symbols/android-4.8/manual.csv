@@ -92,7 +92,7 @@ addr,name,level
 0x3ba95c,CFlagStringConvertor::ReadFlags,named
 0x448c9c,CBloon::ApplyStatus,ported
 0x402278,CBloonManager::Update,ported
-0x402560,CBloonManager::RegrowBloon,documented
+0x402560,CBloonManager::RegrowBloon,ported
 0x38b75c,CBloonFactory::CBloonFactory,documented
 0x3b022c,NetworkMessageTranslator,documented
 0x3b2e48,SendNetworkEvent,documented
@@ -444,3 +444,9 @@ addr,name,level
 0x5a1738,CAircraftPathScreen::OnTap,documented
 0x4b2d4c,CAircraft::InitParts,named
 0x54aebc,CMultiLayerDamageEffect::OnApply,ported
+0x54c960,CRegenStatusEffect::CRegenStatusEffect,ported
+0x54c9f8,CRegenStatusEffect::OnApply,ported
+0x54caf4,CRegenStatusEffect::Clone,ported
+0x54cbfc,CRegenStatusEffect::Update,ported
+0x54cce8,CRegenStatusEffect::OnRemove,documented
+0x3b9238,BloonFactory::ApplyStatusEffect,ported
