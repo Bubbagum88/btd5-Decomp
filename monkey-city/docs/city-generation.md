@@ -69,7 +69,7 @@ apply save.(+0x18): list of (tileA, tileB) pairs, swapped after generation
 | 12 | `CTerrainGenStep_Difficulty` | seeds[15], terrain definitions |
 | 13 | `CTerrainGenStep_VariantHints` | seeds[16] |
 | 14 | `CTerrainGenStep_Specials` | seeds[12], terrain definitions |
-| 15 | `CTerrainGenStep_Treasure` | seeds[11], special-terrain definitions |
+| 15 | `CTerrainGenStep_Treasure` | seeds[11], built-in chest list |
 | 16 | `CTerrainGenStep_Beautify` | seeds[10], terrain definitions |
 
 Sub-seeds 2, 5, 13 and 17 are not passed to any step here.
@@ -212,12 +212,116 @@ The indices are positions in EdgeTerrain's `mob_variations`.
 
 Word 1 of every tile = low byte of one draw from a `CRndm` on sub-seed 16.
 
+### Specials (Windows 0x5eaa10)
+
+`CRndm` on sub-seed 12. Returns false (map rejected, `Generate` tries again) if any special can't be
+placed.
+
+1. Tile lists by terrain code, row by row (0x5edef0).
+2. Requests (0x18 bytes: special, list, min, max, block width, block height):
+
+| # | Special | On | Distance | Block |
+|---|---|---|---|---|
+| 0 | WattleTrees | forest | 3–20 | 1×1 |
+| 1 | TranquilGlade | heavy forest | 3–20 | 1×1 |
+| 2 | Glacier | snow | 3–20 | 1×1 |
+| 3 | Shipwreck | lake | 3–20 | 1×1 |
+| 4 | PhaseCrystal | volcano | 7–20 | 1×2 |
+| 5 | StickySapPlant | jungle | 3–20 | 1×1 |
+| 6 | ConsecratedGround | jungle | 6–20 | 3×3 |
+| 7 | MOABGraveyard | desert | 5–20 | 1×1 |
+| 8 | Caves | mountain | 3–20 | 1×1 |
+| 9 | HeliCrash | hills | 4–5 | 1×1 |
+| 10 | BloonchipperBlueprint | mountain | 4–5 | 1×1 |
+| 11 | SubmarineAlliance | lake | 4–5 | 1×1 |
+| 12 | EngineerRescue | heavy forest | 4–5 | 1×1 |
+| 13 | EventMission | grass | 3–4 | 1×1, only when `vf2`'s 3rd argument > 1 |
+
+   The special index is the definition's position in `TerrainDefinitionsSpecial.json`.
+3. Each request is pushed `quantityPerMap` times; the list is shuffled (`swap(i, draw % n)`).
+4. Placement in that order (0x5e89e0), with start distance `(int)f`, f = 3.0 + 0.5 per request so
+   far (3, 4, 4, 5, 5, …):
+   * shuffle the terrain's tile list in place (the list is shared, so shuffles accumulate);
+   * wrap the start into [min, max]; scan distances start … start+max−min−1, wrapping past max;
+   * per distance, the first listed tile without a special at exactly that distance whose
+     width × height block (anchored top-left) is inside the map and free (0x5ecdf0: not
+     river/lake/edge, no special, bits 1–2 clear, not in the village) gets the special (bits 13–16);
+   * otherwise the nearest listed tile seen with distance > min; if none, fail.
+
+`FUN_00c4d640` in the Windows build is the float-to-int conversion (`_ftol`); the Android build shows
+the start distance as `(int)(f += 0.5)`.
+
+Checked: all 23 specials of the real city are where the game shows them.
+
+### Treasure (Android 0x869248, Windows 0x5eb240)
+
+`CRndm` on sub-seed 11. Reads a list of (distance, chest type) pairs; see **Chest list** below.
+
+1. Extend the list with (d, 2) for d from its last distance up to village.y − 2 (the last distance
+   appears twice).
+2. Per entry (d, type), up to 500 tries: draw A picks top/bottom (≥ 0.5) or left/right, draw B the far
+   or near side, draw C the position: `(vx − d) + (int)(C/2147483646 · (w + 2d))` along a top/bottom
+   side at y = `vy + h − 1 + d` or `vy − d` (left/right sides likewise with x and h). Accepted when
+   the tile is not river/lake/edge (mask 0x1900 on the code), `(bits & 0x1e006) == 0x1e000` (no
+   special, no chest) and outside the village; the chest type goes in bits 1–2. 500 failures reject
+   the map.
+3. Columns beyond the last ring: `count = min(vx − last − 2, width − (last + vx + w + 1))`; for each
+   i, one draw picks right (`x = last + vx + w + 1 + i`) or left (`x = vx − last − 1 − i`), then up
+   to 500 draws of `y = draw % (height − 2)` until a tile passes the same test; type 2 (bits 1–2 = 2).
+
+#### Chest list (traced)
+
+The list is built into the game, the same in both builds. Its owner is a small object with no RTTI
+(our name `TreasureManager`, 0x38 bytes) that `CBloonsTD5Game` creates at start-up (Android 0x76a05c)
+and passes to `CGameSystemPointers` as its 25th argument, which stores it at **+0x198** (Android
+0x6a0a0c; destructor at 0x76a44c):
+
+* +0x00: `std::vector<std::pair<int,int>>`, the chest list;
+* +0x18: `std::vector<Item*>`, a weighted item table (`FindItem(id)` 0x76ba74;
+  `PickRandomItem` 0x76bab8 draws from a fresh `CRndm` seeded with `rand()`; used by the city screen).
+
+The constructor pushes 14 (distance, type) pairs:
+
+```
+(3,1) (4,2) (5,1) (6,2) (7,1) (8,2) (9,2) (10,2) (11,2) (13,2) (15,2) (17,2) (19,2) (21,2)
+```
+
+Windows: the same 14 pairs as `mov` immediates in its constructor at 0x52bea0.
+
+Path to the step: `CCityManager::SetupMap` (0x8f1aa0) reads `*(systems + 0x198)` and the terrain
+definitions `*(systems + 0x138)` and builds the generator (`CTerrainGenerator::CTerrainGenerator`,
+0x862128: +0 definitions, +8 this object). `Generate` passes `gen + 8` to the Treasure factory
+(`boost::make_shared<CTerrainGenStep_Treasure>`, 0x8656b8), which stores the pointer at step +0x18; the
+step copies the vector at its +0.
+
+With the extension in step 1 (village.y = 25 → distances 21, 22, 23 of type 2) and 4 columns in step
+3, every map gets 21 chests if it isn't rejected. On the real city all 10 chests seen in screenshots
+come out of this list, including the one at **(26, 22)**, distance 3 from the village: it is the first
+entry's type-1 chest, not a tutorial chest. (An earlier fitted list, a single type-0 entry at
+distance 4, also placed the 9 outer chests seen, but not (26, 22), and 24 chests in all.)
+
+What types 1 and 2 mean in play (which chest, which reward) is not traced yet.
+
 ### Beautify (Windows 0x5e8d30), the last step
 
 `CRndm` on sub-seed 10, row by row. For a tile with a special (bits 13–16 ≠ 15) the special's
 definition is used; otherwise river and edge tiles are skipped, and grass, snow, desert and lake tiles
 first draw once and are skipped when `draw / 2147483646.0 >= 0.699999988` (the float 0.7). Then, if the
 definition has pictures (`mob_variations`), picture = draw % count; bit 0 is set either way.
+
+### Generate and retries (Android 0x862130, `CCityManager::SetupMap` 0x8f1aa0)
+
+`SetupMap` calls `srand(startup time)` (the time is stored at app start, `CApp`), then loops
+`Generate(gen, grid, village, &seed, arg)` until it succeeds, building a new grid each time; after the
+first failure the seed is set to 0. `TerrainSeeds` (0x875690) turns seed 0 into a `rand()` draw (retried
+while 0), and `Generate` writes the seed it used into the grid's first word, which is what the save
+keeps. So a saved `TerrainSeed` always generates on the first try, and only brand-new cities depend on
+the C library's `rand()` (which differs between the Android and Windows builds).
+
+The 5th argument (`*(cityData + 0x14)`) only decides whether Specials adds the EventMission request,
+whose quantity is 0, so it never changes a map.
+
+Port speed: about 440 maps per second per thread; Perlin noise is about 85% of the time.
 
 ### Checked against a real city
 

@@ -20,3 +20,11 @@ addr,name,level
 0x865b08,TerrainGrid::IsOrNextTo,ported
 0x866e68,CTerrainGenStep_Lakes::LakeShape,ported
 0x8618ac,TerrainTypeFromString,named
+0x868d34,CTerrainGenStep_Specials::Place,ported
+0x76a05c,TreasureManager::TreasureManager,ported
+0x76a44c,TreasureManager::~TreasureManager,named
+0x76ba74,TreasureManager::FindItem,named
+0x76bab8,TreasureManager::PickRandomItem,named
+0x862128,CTerrainGenerator::CTerrainGenerator,documented
+0x8656b8,boost::make_shared<CTerrainGenStep_Treasure>,documented
+0x869248,CTerrainGenStep_Treasure::vf2,ported

@@ -27,7 +27,7 @@ JSON: `Movement { Type: "Forward", Speed, CutOffDistance }`. Both are stored × 
 ## Broad phase — `CBloonManager::CollideProjectile` (0x402fb0)
 - Uniform grid, **24 × 16 cells** (indices clamped to 0..23 / 0..15); cell size at
   manager `+0x3090` (x) / `+0x3094` (y); cell list heads at `manager + 0x70 + x*0x100 + y*0x10`.
-- Cells scanned: `floor((pos − r)/cell) − 1 … floor((pos + r)/cell) + 1` on each axis
+- Cells scanned: `floor((pos − r)/cell) − 1 … floor((pos + r)/cell) + 1` on each axis (floor is `frintm`, 0x821dc0)
   (one extra cell of margin), `r` = projectile radius (`+0x244`).
 - Then a second list of bloons kept outside the grid (`manager + 0x3070`).
 - Stops early when the projectile is destroyed or its pierce reaches 0.
@@ -37,8 +37,8 @@ Rebuilt every tick at the end of `CBloonManager::Update`, after pop children are
 - Cell size = `(float)(screenW / 24)`, `(float)(screenH / 16)` (integer division; screen singleton
   0x7a4e2c, world 480 × 320 → 20 × 20).
 - In bloon-list order: radius (0x448c4c) > min(cellW, cellH) → off-grid lists (+0x3070, +0x3080);
-  else cell `clamp((int)(x / cellW), 0, 23)`, `clamp((int)(y / cellH), 0, 15)` (truncation, clamp in
-  double, 0x821dc0 / 0x821ea4), appended to both grids.
+  else cell `clamp(floor(x / cellW), 0, 23)`, `clamp(floor(y / cellH), 0, 15)` (floor = `frintm`
+  0x821dc0, clamp in double 0x821ea4), appended to both grids.
 - Two parallel grids, each list then `std::list::sort`ed (stable):
   - A (+0x70): distance along path desc, ties RBE desc (0x401164) — First/collision order;
   - B (+0x1870): RBE desc, ties distance desc (0x401340) — Strong.
@@ -84,23 +84,16 @@ since last frame vs the bloon circle). The swept test is continuous collision �
 projectiles cannot tunnel through bloons.
 
 Collision type `ONCE` (1): skip if the bloon's 20-entry hit history already has this
-projectile's ID (`CBloon::WasHitBy` 0x449af4); after the hit, non-MOAB bloons (type
-< 0x2000) record the ID. MOAB-class bloons are tracked in a list on the projectile instead.
+projectile's ID, or the projectile's MOAB list has the bloon's ID or one of its MOAB-class
+ancestors (`CBloon::WasHitBy` 0x449af4 → 0x57a428); after the hit, non-MOAB bloons (type
+< 0x2000) record the ID. MOAB-class bloons are tracked in a list on the projectile instead
+(see [damage.md](damage.md)).
 
 ## On hit — `CProjectile::OnHitBloon` (0x57a07c)
-```
-if pierce (+0x228) == 0: return
-for each task in TasksToProcessOnCollision:
-    clone it, run it at the projectile's position/angle against this bloon
-    (Damage -> CApplyDamageTask -> CBloon::TakeDamage, AreaOfEffect, Effect, ...)
-    blocked if task is a damage task whose type is in bloon.immunityMask (+0x284) and
-    type != 0x10, for bloon types 0x100 / 0x1000 / 0x80000 (lead-like) or when the
-    bloon is frozen (status bit 1)
-pierce -= 1
-if blocked: pierce = 0, play the "clink"/spark
-if pierce < 1 and terminateOnZeroPersists: destroy
-movement.OnHit(bloon)        // e.g. return-to-sender behaviour
-```
+Exact pseudo-code, the immunity rules and the `Once` bookkeeping for MOAB-class bloons are in
+[damage.md](damage.md). In short: every collision task runs at once (Damage → `CBloon::TakeDamage`);
+then, only if pierce > 0, pierce − 1, set to 0 when a Damage task hit an immune Lead/Golden/Dreadbloon
+or frozen bloon with a type other than Juggernaut; destroy at pierce < 1 when `TerminateOnZeroPersists`.
 JSON mapping: `NumPersists` = pierce, `CollisionType` = Once/Continual/None,
 `TerminateOnZeroPersists`, `TasksToProcessOnCollision`.
 
