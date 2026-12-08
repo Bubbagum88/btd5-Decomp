@@ -12,13 +12,13 @@ addr,name,level
 0x557860,CPath::GetTotalLength,documented
 0x557cb8,CPath::Advance,named
 0x5578e0,CPath::SampleAtDistance,named
-0x402fb0,CBloonManager::CollideProjectile,documented
-0x403268,CBloonManager::TestProjectileHit,documented
+0x402fb0,CBloonManager::CollideProjectile,ported
+0x403268,CBloonManager::TestProjectileHit,ported
 0x579dc4,CProjectile::Update,documented
 0x57a07c,CProjectile::OnHitBloon,documented
-0x58e768,CForwardMovement::Update,documented
-0x70c380,Collision::CircleCircle,named
-0x70c3b4,Collision::SweptCircle,named
+0x58e768,CForwardMovement::Update,ported
+0x70c380,Collision::CircleCircle,ported
+0x70c3b4,Collision::SweptCircle,ported
 0x449af4,CBloon::WasHitBy,documented
 0x4496e8,CBloon::IsHidden,named
 0x5869c8,CProjectile::CanSeeCamo,named
@@ -146,3 +146,6 @@ addr,name,level
 0x578b2c,CProjectile::CProjectile,documented
 0x37b370,CJSONObject::ReadFloat,named
 0x837870,CSpriteFrame::CSpriteFrame,named
+0x5796c8,CProjectile::FireAt,documented
+0x58e5e8,CForwardMovement::Init,ported
+0x4b7cec,CBaseTower::GetWeaponOrigin,documented
