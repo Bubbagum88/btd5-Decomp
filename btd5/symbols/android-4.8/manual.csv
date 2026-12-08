@@ -403,3 +403,13 @@ addr,name,level
 0x4b7c4c,CBaseTower::SetLastPathOffset,documented
 0x583f10,CTimerFireTask::Update,documented
 0x5840a0,CTimerFireTask::UpdateSprite,documented
+0x45faa0,Inventory::Add,ported
+0x471444,Inventory::Take,ported
+0x4314e4,RoundManager::SetupRoundBonuses,ported
+0x43144c,RoundManager::ResetRoundBonuses,ported
+0x431e4c,RoundManager::GiveRoundBonuses,ported
+0x431c64,RoundManager::GiveFreeTowers,ported
+0x3d1300,CInventoryTowerRoundBonus::Give,ported
+0x5cefb4,CGameScreen::OnRoundStarted,documented
+0x3cec7c,CSpecialtyFactory::Parse,documented
+0x5ef818,CTowerPlacementScreen::TryPlaceTower,ported

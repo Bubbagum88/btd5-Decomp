@@ -155,6 +155,9 @@ Fire(at, ..., task):
                       stop after min(len(found), MaxTargets) shots; negative MaxTargets = all
 ```
 The direct-hit bloon is in `found` when in range, so a bomb damages it through its AoE.
+`MaxTargets` keeps the **first N in `FindAllInRange` order, not the nearest N**. That order is
+grid A cells (columns outer, rows inner), each cell's list sorted by path distance descending,
+then the off-grid list.
 
 ## Not yet decompiled
 Other movement types (GoToTarget, Target, ReturnToSender, MotionCurve, RotateAroundTower),

@@ -199,7 +199,54 @@ then `m *= BloonInitialHealthModifier[type]` (map at rules +0xe0; missing key = 
 `TakeDamage(h - m*h)` (fmul then fsub; damage type 0; ignores immunity), so m > 1 *raises* health
 through a negative hit.
 
+## 9. Inventory bonuses (free towers)
+
+`CSpecialtyFactory::vf5` (0x3cec7c) parses each `InventoryBonuses` entry: `ApplyOn` is scanned for
+`GameStart` and `EveryNthRound`; `TowerType` goes through the tower-type flag table, `TowerCount`
+is an int, and `RoundPeriod` is read only with `EveryNthRound`. The parser builds a
+`CInventoryTowerRoundBonus` (0x20 bytes: +8 systems, +0x10 type, +0x18 count) for each kind:
+`GameStart` ones are pushed to the effect's vector at +0x50; `EveryNthRound` ones go to the map at
++0x68, keyed by period, insert-or-assign. Its vf2 (0x3d1300) runs `count` times
+`Inventory::Add(systems+0x188, type)` (0x45faa0).
+
+**Inventory.** A `std::map<u64 type, int>` in game data (+0xa8). `Add` (0x45faa0) inserts 0 when the
+key is missing, then adds 1. `Take` (0x471444) returns 0 when the type is missing or its count is 0;
+otherwise it does `count -= 1` and returns 1. `TryPlaceTower` (0x5ef818) handles placement like this:
+* Screen mode 3: the tower is placed free, with +0x19c = price.
+* Otherwise it tries `Take`, then the mission free-tower check (0x4a5c1c), then the mission object's
+  +0x6f9 flag. Each of these places the tower free and leaves +0x19c unwritten (0).
+* Otherwise it compares price to cash and calls `SpendCash`.
+
+**Round manager.** `RoundManager::SetupRoundBonuses` (0x4314e4) is reached through 0x43144c, with
+`new_game` = 1 from the new-game setup (0x5be81c) and 0 from loading a save (0x5bf6b0). Per profile
+specialty, for every effect that 0x3dbbd0 returns at the profile level:
+* if `new_game`: each `GameStart` bonus gives immediately (vf at +0x10);
+* each `EveryNthRound` bonus is copied into rm+0x38 (`map<u32 period, bonus*>`), insert-or-assign.
+  Two specialties with the same period keep only the later one.
+
+With `Rules.FreeTowersSecondRound` (rules +0x39; only `special_missions/mix_n_match.mode`):
+* if `new_game`, `Add(type 2)` (DartMonkey).
+* For type bits 4 .. 1<<23, skipping 0x80000 (RoadSpikes) and 0x100000 (ExplodingPineapple), it
+  inserts `{type, count 1}` at rm+0x50[round], with round = StartRoundOffset (rules +0x34) + 2, +4, ….
+  That is 20 towers.
+
+`RoundManager::GiveRoundBonuses` (0x431e4c) is called with rm+0x28 (1-based round) from
+`CGameScreen` vf27 (0x5cefb4, the round-started handler: it also sets fast-forward, saves the
+profile and stores profile+0xa0 = round). It walks rm+0x38 in key order and gives each bonus where
+`round == (period ? round / period : 0) * period`. The division is unsigned, and period 0 only fires
+on round 0. When screen+0x5d9 is set, the new-game path also calls it for rounds 1 .. rm+0x28 − 1.
+
+`RoundManager::GiveFreeTowers` (0x431c64) is called with the round that ended, from `OnRoundEnded`
+(vf28). If the rule is on and rm+0x50 is non-empty, it does `operator[](round)`, which inserts an
+empty node when the round has none, and gives the value if it is non-null.
+
+Shipped data: Dart Training Facility III gives 1 Dart Monkey at game start and every 10th round.
+Spikes R Us III gives 1 Road Spikes every round.
+
 ## Not verified
+
+* That vf27 is registered for `CRoundStartedEvent` (inferred from its body).
+* What screen+0x5d9 is (the new-game replay flag above).
 
 * `ActiveWeapon` with a null slot pointer takes a vectorised path in 0x4bd4ec that is not ported.
 * The profile key names behind +0x2e8 / +0x268 / +0x2d0 / +0x300.
