@@ -82,7 +82,7 @@ addr,name,level
 0x456480,CMap::CanPlaceTower,documented
 0x456be4,CMap::LoadMask,named
 0x55571c,CMapMask::AnyCellInCircle,documented
-0x55c20c,CPatternedPathModifier::OnBloonSpawn,documented
+0x55c20c,CPatternedPathModifier::OnBloonSpawn,ported
 0x4b1b84,CGameRules::GetTowerPrice,named
 0x4b1c30,CGameRules::GetUpgradePrice,named
 0x7b3110,ReadDGData,documented
@@ -91,7 +91,7 @@ addr,name,level
 0x379d78,CFlagStringConvertor::Lookup,documented
 0x3ba95c,CFlagStringConvertor::ReadFlags,named
 0x448c9c,CBloon::ApplyStatus,documented
-0x402278,CBloonManager::Update,documented
+0x402278,CBloonManager::Update,ported
 0x402560,CBloonManager::RegrowBloon,documented
 0x38b75c,CBloonFactory::CBloonFactory,documented
 0x3b022c,NetworkMessageTranslator,documented
@@ -116,3 +116,10 @@ addr,name,level
 0x39fc80,CGameSystems::Update,documented
 0x5c54cc,CGameScreen::ProcessGame,named
 0x3b5040,CJSONObject::ReadNumberScaled,named
+0x55a72c,CPathManager::SetSpawnNode,ported
+0x55c284,CPatternedPathModifier::OnRoundEnd,ported
+0x55cbcc,CRandomisedPathModifier::OnBloonSpawn,ported
+0x55cad0,CRandomisedPathModifier::CRandomisedPathModifier,documented
+0x559b8c,CPathManager::OnBloonSpawn,documented
+0x559cf8,CPathManager::CollectSpawnNodes,named
+0x40154c,CBloonManager::SpawnReverse,named
