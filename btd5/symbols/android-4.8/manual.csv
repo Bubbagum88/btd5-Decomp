@@ -123,3 +123,5 @@ addr,name,level
 0x559b8c,CPathManager::OnBloonSpawn,documented
 0x559cf8,CPathManager::CollectSpawnNodes,named
 0x40154c,CBloonManager::SpawnReverse,named
+0x5d0cf0,CGameScreen::OnBloonEscaped,ported
+0x5b9634,CCoopManager::SendEscapedBloon,named

@@ -101,6 +101,13 @@ reader 0x3b5040).
 
 Ported: BTD5-bot `btd5/sim` (`bloons.rs`, `rounds.rs`, `sim.rs`).
 
+## Leaks — `CGameScreen::vf26` (0x5d0cf0, `CBloonEscapedEvent` observer)
+
+If the escaping bloon's health (+0x29c) > 0: `lives (gameData+0x90) -= RBE` (`SBloonInfo+0x3c`,
+0x448c40). Lives < 1 → set to 0 and the game-over path runs (`FUN_006ccccc` with round − 1).
+Skipped when screen mode (+0x544) is 3. Co-op (+0x6e4 set) forwards the bloon to the partner
+(`FUN_005b9634`) instead unless its type flags >> 13 are nonzero. Ported: BTD5-bot `sim.rs`.
+
 ## Not yet decompiled
 (Regrow, camo, type/damage/status flag tables: see `bloon-types.md`.) Spawn-node choice and initial bloon state (`CBloonManager::vf2` 0x4013ac),
 projectile collision (`CSpatialHashing`), movement tasks, targeting filters.
