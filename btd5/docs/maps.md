@@ -85,6 +85,18 @@ The circle test also consults dynamic mask modifiers (`CCircleMapMaskModifier`, 
   point before it (the previous node's last point when it's a node's first point, so link gaps are
   walked), interpolated `p0 + (p1 − p0)·t`, `t = (d − d0)/(d1 − d0)`; no fused multiply-add there.
   Past `GetTotalLength` (last distance) the bloon has leaked.
+* **Closest point** (`CPath::ClosestPoint` 0x557328, args: point, out distance, out route
+  distance, out segment, `skip`): every segment of the route, a node's consecutive points and its
+  last point to the next node's first. With `skip`, nodes with flags 0xc (underground/hidden) are
+  left out, and so is the cross-node segment when the link is a jump (4) or the next node has 0xc.
+  The closest point on a segment is 0x761400 (clamped: direction normalised when its length is not
+  0, `proj = fma(ux, px − ax, (py − ay)·uy)`, `< 0` gives a, `> length` gives b). A segment wins
+  when `d² = fma(dx, dx, dy·dy) <= best` (start `FLT_MAX`); then distance = `sqrt(d²)` and route
+  distance = `Lerp(dist[a], dist[b], |c − a| / |b − a|)` (`fma(b − a, t, a)`).
+* **Nearest path point** (`CPathManager::FindNearestPathPoint` 0x559758, radius r, skip): walks the
+  path cache (`std::map` at +0xd0, keyed by spawn node, ascending), calls `ClosestPoint` with outputs
+  preset to (1e8, 0), and keeps a path when its distance is strictly `< best` (best starts at r).
+  Returns whether a path was found. `CRandomFireTask` calls it with r = 15, skip = true.
 * **No Escape** has no exit: its second node links to itself, so the route has to loop. Not decoded yet.
 
 Port: `engine/src/path.rs` in the bot repo; it reproduces every route length above.
