@@ -12,8 +12,8 @@ python3 -I tools/mc_data_diff.py <btd5 4.8 Assets/JSON> <mc 1.13 Assets/JSON> [m
 Source data: the decrypted 1.13 `Assets/JSON` (owner's PC, `monkey-city/data/android-1.13`). A second
 unencrypted copy of the same build has identical content (only CRLF line endings differ).
 
-Status: **data only.** The values below are read straight from the JSON. What the new keys *do* is only
-partly traced (section 4); the Monkey City sim has no towers yet, so none of this is ported.
+Status: the values below are read straight from the JSON. Section 4 traces what the new damage, multi-fire
+and area keys do. The Monkey City sim has no towers yet, so none of this is ported.
 
 ## 1. Balance changes to BTD5 towers
 
@@ -72,27 +72,96 @@ MonkeyEngineerSentry gains `IsAgent: true`.
 Whether the MC binary still applies the BTD5 cash-per-pop round falloff from code defaults when the keys are
 missing is **not traced**.
 
-## 4. New keys: where they are read
+## 4. New keys: what they do
 
-The Monkey City task loader is the 30 KB function at **0x6f8854** (BTD5's `CreateTask` is 0x3ef814). It reads
-each key into the task info struct (`x25`) with the shared JSON readers (float 0x66e8bc, bool 0x66f7bc).
+The Monkey City task loader is the 30 KB function at **0x6f8854** (BTD5's `CreateTask` is 0x3ef814). Every
+new key below is read there into the task object itself (offsets are on the task), with the shared JSON readers
+(float 0x66e8bc, bool 0x66f7bc). All of this is traced in the decompile and checked in the disassembly for
+float order (no fused ops anywhere on these paths).
 
-| Key | Read at | Info offset | Reader | BTD5 |
-|---|---|---|---|---|
-| `AngleSpread` | 0x6faac0 | +0x18c | float | not in the binary |
-| `InitialOffset` | 0x6fab90 | +0x190 | | in BTD5 too |
-| `CeramicModifier` | 0x6fb1f4 | +0x194 | float | not in the binary |
-| `BlimpModifier` | 0x6fb1b0 | +0x198 | float | not in the binary |
-| `UsePierceModifier` | 0x6f9cd0 | +0x19d | bool | not in the binary |
-| `TowerDuration` | 0x6fc144 | +0x1a8 | float | not in the binary |
-| `TowerDuration` | 0x6ea148 | | | in the TowerModifier reader 0x6e9448 |
-| `IsBaseWeapon` | 0x6f5f74 | weapon info +0x190 | bool (0x66f7bc) | read in `CWeaponFactory::vf5` 0x6f5494; not in the BTD5 binary |
+### Weapon modifier lists
 
-Other keys new to the MC data (strings present in the MC binary, absent in BTD5): `AllowSpecialBetweenRounds`,
-`BloonKillRadius`, `DestroyParent`, `ForceAnimationOnFire`, `FractionOfStartingCash`, `GoToHUD`,
-`KillOnBloonContact`, `ShouldAnimateOnFire`, `UpgradesOnPath1/2`, `UI_Icon`.
+Monkey City tasks carry a list of tower modifiers at task **+0x168** (a vector of vectors of 0x1b0-byte
+`TowerModifier` entries, the same struct the Monkey Knowledge parser 0x6e9448 fills, see
+[knowledge.md](knowledge.md)). The weapon (task +0xc8) passes its slot index (weapon +0x50). One helper per
+stat walks every entry in order and, when the entry matches, does
 
-**Not traced (next step):** how the task code uses these fields. The names suggest `AngleSpread` replaces the
-offset/increment pair with a total spread split across `FireCount`, and `CeramicModifier`/`BlimpModifier` scale
-damage against ceramics/blimps instead of an extra typed damage task. These are guesses until the consumers
-are read; do not port from this table.
+```
+v = v * entry.mult + entry.add        // fmul then fadd, f32
+```
+
+An entry matches when bit `slot` of its slot mask (+0x150) is set **and** either it has no tower (+0x1a8 = 0)
+and bit 0 of its upgrade mask (+0x14c) is set, or bit `path1*5 + path2` of the upgrade mask is set, using that
+tower's upgrade levels (+0x178, +0x17c).
+
+| Helper | Stat (`Modifier` key) | Entry mult/add |
+|---|---|---|
+| 0x87e6a8 | range (`TargetRange`) | +0x0c / +0x10 |
+| 0x87ee8c | ceramic scale (`CeramicDamageScale` a) | +0x54 / +0x58 |
+| 0x87ef68 | ceramic damage (`CeramicDamageScale` b) | +0x5c / +0x60 |
+| 0x87f044 | MOAB scale (`MOABDamageScale`) | +0x64 / +0x68 |
+| 0x87f7f0 | max targets (`MaxTargets`) | +0x84 / +0x88 |
+| 0x87fa5c | damage (`Damage`) | +0x94 / +0x98; tests bit **0** of the slot mask, not the weapon's slot |
+| 0x87fc40 | fire count (`FireCount`) | +0xa4 / +0xa8 |
+| 0x87ff20 | `CanPopAllBloons` (+0x13a/+0x13b) | bool: OR of matching entries |
+
+With no Monkey Knowledge the list is empty and every helper returns its input.
+
+### `CApplyDamageTask` (type 2, ctor 0xa2cc74, apply = vf51 0xa2cce8)
+
+Fields: `DamageType` +0x18c, `Amount` +0x190 (u32), `CeramicModifier` +0x194 (f32, default **1.0**),
+`BlimpModifier` +0x198 (f32, default **1.0**). Apply to bloon `b`:
+
+```
+force  = CanPopAllBloons(mods)                                   // 0x87ff20
+d      = Damage(mods, weapon.carry198 + (f32)Amount)             // 0x87fa5c; carry = 0 without a weapon
+di     = (f32)(i32)d                                             // fcvtzs, scvtf
+weapon.carry198 = d - di                                         // fractional damage carries to the next hit
+if b.type == 0x800 (Ceramic, exact):   di = CeramicDamage(mods, di * CeramicScale(mods, CeramicModifier))
+if b.type >= 0x1000 (MOAB class, bosses included): di = di * MOABScale(mods, BlimpModifier)
+CBloon::TakeDamage(b, di, DamageType, force)                     // 0x77a6d0
+```
+
+So `CeramicModifier: 3` is ×3 damage to ceramics (BTD5's Spike Ball did +2 through a second `Juggernaut` damage
+task); `BlimpModifier: 4` is ×4 to every MOAB-class bloon (BTD5's MOAB-SHREDR did +3 through a `MOABMauler` task).
+The ceramic result is not truncated again before `TakeDamage`.
+
+### `CMultiFireTask` (type 1, ctor 0xa3a644, fire = vf51 0xa3ac44)
+
+Fields: `AngleSpread` +0x18c (default **−1**), `InitialOffset` +0x190, `AngleIncrement` +0x194, `FireCount`
++0x198 (u32). The loader reads `AngleIncrement`/`InitialOffset` **only when `AngleSpread` is absent**. On fire:
+
+```
+n = (u32)FireCount(mods, weapon.carry19c + (f32)FireCount)       // fcvtzu; fraction carries in weapon +0x19c
+if n != FireCount:
+    if n >= 2: AngleIncrement = (f32)FireCount * AngleIncrement / (f32)(n - 1)
+    FireCount = n
+if AngleSpread >= 0:
+    InitialOffset  = AngleSpread * -0.5
+    AngleIncrement = n == 0 ? 0 : AngleSpread / (f32)(n - 1)
+```
+
+The shots then fan from `InitialOffset` in steps of `AngleIncrement`, so `AngleSpread` is the total fan width
+(Grape Shot 90° over 4 shots = 30° steps). With `n == 1` the division is by 0.0 (increment +inf) and the single
+shot goes out at −spread/2. The data never has a one-shot `AngleSpread` unless a modifier lowers `FireCount`.
+Assumed: the fire edits a per-shot clone of the task (vf48 is a clone), so the stored `FireCount` does not compound.
+
+### `CAreaOfEffectTask` (type 5, ctor 0xa303a8, fire = vf51 0xa303f8)
+
+Fields: `Range` +0x18c, `MaxTargets` +0x198, `UseRangeModifier` +0x19c (default false), `UsePierceModifier`
++0x19d (default false), `CanHitLead` +0x19e (default true). On fire:
+
+- range = `UseRangeModifier` ? `Range(mods, Range)` (0x87e6a8) : `Range`;
+- max targets = `UsePierceModifier` ? `(i32)MaxTargets(mods, (f32)MaxTargets)` (0x87f7f0) : `MaxTargets`;
+- `CanHitLead` false adds a Lead (0x200) exclusion to the targeting filter.
+
+So `UsePierceModifier` (Mortar, Glue) and `UseRangeModifier` (Sub pulse/radioactive) only matter with a Monkey
+Knowledge modifier on the tower.
+
+### Still not traced
+
+- `TowerDuration` (+0x1a8 on the task types at loader lines for types 3/6/0xe; Summon Phoenix) and the
+  TowerModifier reader's `TowerDuration` (0x6ea148).
+- `IsBaseWeapon` (weapon info +0x190, `CWeaponFactory::vf5` 0x6f5494): no reader found yet.
+- Other new keys: `AllowSpecialBetweenRounds`, `BloonKillRadius`, `DestroyParent`, `ForceAnimationOnFire`,
+  `FractionOfStartingCash`, `GoToHUD`, `KillOnBloonContact`, `ShouldAnimateOnFire`, `UpgradesOnPath1/2`.

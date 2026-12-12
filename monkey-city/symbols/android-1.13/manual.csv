@@ -169,3 +169,17 @@ addr,name,level
 0x66e8bc,JSON_PropertyReader::TryReadFloat,documented
 0x66f7bc,JSON_PropertyReader::TryReadBool,documented
 0x6e9448,CTowerStatModifier::FromJSON,named
+0xa2cce8,CApplyDamageTask::Apply,documented
+0xa2cc74,CApplyDamageTask::CApplyDamageTask,documented
+0xa3ac44,CMultiFireTask::Fire,documented
+0xa3a644,CMultiFireTask::CMultiFireTask,documented
+0xa303f8,CAreaOfEffectTask::Fire,documented
+0xa303a8,CAreaOfEffectTask::CAreaOfEffectTask,documented
+0x87e6a8,TowerModifiers::ApplyRange,documented
+0x87ee8c,TowerModifiers::ApplyCeramicScale,documented
+0x87ef68,TowerModifiers::ApplyCeramicDamage,documented
+0x87f044,TowerModifiers::ApplyMOABScale,documented
+0x87f7f0,TowerModifiers::ApplyMaxTargets,documented
+0x87fa5c,TowerModifiers::ApplyDamage,documented
+0x87fc40,TowerModifiers::ApplyFireCount,documented
+0x87ff20,TowerModifiers::CanPopAllBloons,documented
