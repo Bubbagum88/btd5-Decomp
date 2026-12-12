@@ -680,3 +680,8 @@ addr,name,level
 0x5496a4,CMoveOnCurveStatusEffect::Update,ported
 0x54970c,CMoveOnCurveStatusEffect::OnRemove,ported
 0x5495fc,CMoveOnCurveStatusEffect::Clone,ported
+0x76f9e4,HackDetect::Report,documented
+0x414c3c,ProtectedInt::Get,documented
+0x414d44,ProtectedU64::Get,documented
+0x4cc3dc,ProtectedFloat::Get,documented
+0x4146bc,ProtectedInt::Init,documented
