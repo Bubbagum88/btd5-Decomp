@@ -165,3 +165,7 @@ addr,name,level
 0x6aae78,CBankData::SetValueForUser,named
 0x804aa0,CPlayerProfile::WriteJSON,named
 0x80b03c,CPlayerProfile::ReadJSON,named
+0x6f8854,CWeaponFactory::CreateTask,documented
+0x66e8bc,JSON_PropertyReader::TryReadFloat,documented
+0x66f7bc,JSON_PropertyReader::TryReadBool,documented
+0x6e9448,CTowerStatModifier::FromJSON,named
