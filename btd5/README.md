@@ -92,6 +92,7 @@ Always check the hash before applying offsets or labels from this repo.
 - Hook points and gameplay events: `docs/gameplay-functions.md`, `symbols/android-4.8/gameplay.csv`
 - Structures: `structs/CBloon.md`, `structs/SBloonInfo.md`, `structs/economy.md`
 - Co-op message set (from RTTI): `docs/coop-protocol.md`
+- Hack detection (protected values, no hacker flag in BTD5): `docs/hack-detection.md`
 - Binary notes: `docs/binary-notes.md`; prior work and reuse rules: `docs/prior-work.md`
 
 ### Next

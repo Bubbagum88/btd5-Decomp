@@ -152,3 +152,16 @@ addr,name,level
 0x7f5040,CCity::FillXP,ported
 0x7ea3f0,ObfuscatedDouble::Get,named
 0x7ea268,ObfuscatedDouble::Set,named
+0xb7de28,HackDetect::Report,documented
+0x804a0c,CPlayerProfile::AddHackFlags,documented
+0x804a1c,CPlayerProfile::ClearHackFlags,documented
+0x7fe564,CPlayerProfile::RequestSave,named
+0x6951d8,CBloonsTD5Game::FlagHacker,documented
+0x69530c,CBloonsTD5Game::IsHacker,documented
+0x694eac,CBloonsTD5Game::SyncHackFlagWithBank,documented
+0x6adfc8,CBankData::GetValue,named
+0x6aa76c,CBankData::SetValue,named
+0x6ae224,CBankData::GetValueForUser,named
+0x6aae78,CBankData::SetValueForUser,named
+0x804aa0,CPlayerProfile::WriteJSON,named
+0x80b03c,CPlayerProfile::ReadJSON,named

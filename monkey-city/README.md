@@ -23,4 +23,4 @@ Always check the hash before applying offsets or labels from this folder.
 | `structs/` | Game structure layouts |
 
 ## Status
-See [`docs/engine.md`](docs/engine.md) for the first look at the binary and [`docs/city-generation.md`](docs/city-generation.md) for how city maps are generated from their seed. Tile capture rewards: [`docs/rewards.md`](docs/rewards.md). Battles: [`docs/battle.md`](docs/battle.md) (differences from BTD5) and [`docs/flag-tables.md`](docs/flag-tables.md).
+See [`docs/engine.md`](docs/engine.md) for the first look at the binary and [`docs/city-generation.md`](docs/city-generation.md) for how city maps are generated from their seed. Tile capture rewards: [`docs/rewards.md`](docs/rewards.md). Battles: [`docs/battle.md`](docs/battle.md) (differences from BTD5) and [`docs/flag-tables.md`](docs/flag-tables.md). Hacker flag (`HackCheck`, server sync, Contested Territory pool): [`docs/hacker-flag.md`](docs/hacker-flag.md).
