@@ -183,3 +183,12 @@ addr,name,level
 0x87fa5c,TowerModifiers::ApplyDamage,documented
 0x87fc40,TowerModifiers::ApplyFireCount,documented
 0x87ff20,TowerModifiers::CanPopAllBloons,documented
+0x6dff84,CTowerBuildingUpgradeDefinitionFactory::Load,ported
+0x6d9518,CResourceBuildingUpgradeDefinitionFactory::Load,ported
+0x6e1700,CTowerUpgradeTierDefinition::CTowerUpgradeTierDefinition,documented
+0x7a3908,CTowerBuildingUpgradeDefinition::CTowerBuildingUpgradeDefinition,named
+0x788180,HashBuildingId,documented
+0xc7bdbc,Fnv1a32,ported
+0x66ba70,JSON_PropertyReader::ReadInt,documented
+0x66bb8c,JSON_PropertyReader::ReadString,documented
+0x673338,JSON_PropertyReader::ReadIntImpl,named
