@@ -69,8 +69,10 @@ Called with the item id after the platform confirms (`CStoreInterface::BuyProduc
 1. Non-consumable: if the profile already owns it (0x7fec1c) return; else record it (0x7fec10,
    saved as `PurchasedPrems`).
 2. Bloonstones: `value_bloonstones`, or the remote-config amount for `value_bloonstones_sku_key`
-   (`rv_bloonstones` for the free ad pack) when ≤ 0. Adds and shows a reward popup.
-3. City cash: `value_citycash` added to the current city (0x7e7f18).
+   (`rv_bloonstones` for the free ad pack) when ≤ 0. Quirk: with `value_bloonstones` ≤ 0 and no
+   sku key the code still grants **1** Bloonstone, so every building, wall and MK pack gives +1.
+   Adds via 0x7ffd8c and shows a reward popup.
+3. City cash: `value_citycash` added to the current city (0x7e7f18, no capacity cap).
 4. Monkey Knowledge packs: profile +0xb90 (`value_mk_pack`), +0xba0 (ancient), +0xbb0 (wildcard),
    obfuscated ints.
 5. Each `building_rewards` entry → building inventory (0x7fecdc(profile, hash, quantity)).
@@ -110,3 +112,10 @@ with 21600), MvM Bloontonium refill 0x9a51b8, bloon research 0x888760 (tier cost
 The shown price is the platform product's localized price string (product +0x48 from the store
 backend, 0xc795c0), set in the Play Console, not in the app. The JSON `price` is only a fallback
 label. An item without a platform product is not listed.
+
+## Steam
+The Steam build has the same `CPremiumItemsManager`. Only the ten building/path/wall packs carry
+`platform_id_steam` (`DLC_<appid>`), sold as Steam DLC (`CPremiumPurchaseConfirmationPanel`). There
+are no BTD5-style premium tower upgrades in Monkey City on either build.
+
+Ported in BTD5-bot `monkey-city/sim/src/store.rs`.
