@@ -81,3 +81,32 @@ Called with the item id after the platform confirms (`CStoreInterface::BuyProduc
   the two holiday packs also have no Google SKU, so they cannot be bought.
 - Ancient / wildcard MK packs need live events `bmc_amkp_iap` / `bmc_wmkp_iap`; all MK packs need
   city level 12.
+
+## Bloonstone sinks (not in StoreItems.json)
+
+Every Bloonstone spend goes through `CPlayerProfile::SpendBloonstones` 0x7ffe1c (37 call sites).
+Prices:
+
+| Purchase | Site | Price |
+|---|---|---|
+| Top up city cash (`TopupCityCash`) | 0xa00a74 | missing = min(request, capacity − cash) (capacity 0x721e70); stones = 0x6816f8: `missing / 40` (unsigned floor), 1 if that is 0 and missing > 0. 40 = obfuscated global 0x1573f20 set in a static init (`mov w21, #0x28`). Cash added with 0x7e7f18. |
+| Fill Bloontonium (`TopupBloontoniumPanel`) | 0x9f9524 | missing = capacity (city manager +0x240) − current (city +0x1f0); stones = `(int)(0.5f * missing)` (obfuscated float global 0x16351c0 = 0.5). No minimum. |
+| Finish a timer now (building, building upgrade, tower/bloon research) | 0x8e4e08, 0x9c60e8, … | 0x6815d8 band table, see [research.md](research.md) |
+| Supply crate before an attack / on restart | 0x9207ac, 0xaf7bdc | 5 (globals 0x16015a0, 0x1673e10) |
+| Bonus tower before an attack / on restart | 0x9207ac, 0xaf7bdc | 10 (globals 0x16015b0, 0x1673e20) |
+| Bloon Beacon on retry | 0xafcdb0 | 20 (global 0x1676820) |
+| Fight boss | 0x9447e4, 0x9450fc | 5 (global 0x160e7d0) |
+| MvM theme reroll | 0x9a7d08, 0x9b4634 | 10 (global 0x16212b0); 0x9b3a34 uses 0x16212a0 = 10 |
+| Launch fireworks | 0x950450 | 10 (immediate) |
+| Research a tier | 0x8e4e08 | tier `bloonstoneCost` (TowerUpgrades.json) |
+| Buy a building with a Bloonstone price | 0xac5da4, 0xaca568 | building definition +0x70 |
+
+The globals marked 5/10/20 are set in static initializers; the value was found by tracing the stored
+register back to its `mov` in the same init function (likely, not fully verified: the register could
+be reused in between). The 40 and 0.5 are direct. Not priced: mini-event 0x8bf804 (uses 0x78333c
+with 21600), MvM Bloontonium refill 0x9a51b8, bloon research 0x888760 (tier cost at +0x14 and skip).
+
+## Where real-money prices come from
+The shown price is the platform product's localized price string (product +0x48 from the store
+backend, 0xc795c0), set in the Play Console, not in the app. The JSON `price` is only a fallback
+label. An item without a platform product is not listed.
