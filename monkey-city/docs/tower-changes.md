@@ -34,7 +34,7 @@ and area keys do. The Monkey City sim has no towers yet, so none of this is port
 | Bloonchipper | Supa-Vac and MOAB chipper filters drop Golden. |
 | Monkey Engineer | Rank to unlock 21 → 20. Only 2 weapon slots (BTD5 had 6); the first upgrade uses `EnableSlot: 0` instead of `EnableSlots [0,5]`. Spawn Turret gets a disabled `RandomFire` (range 130) placement task. Bloon Trap loses `AllowMagnetCollection: false`. |
 | Super Monkey | Only one default weapon slot (BTD5 had 9 with `ActiveWeaponSlots`). |
-| Pontoon / Pontoon Pro | `MaxShots: 1` removed. |
+| Pontoon / Pontoon Pro | `MaxShots: 1` removed. Unreachable in MC (see note below). |
 | Banana Farm | Banana fade-out keys removed (cosmetic). |
 | 21 weapons | New `IsBaseWeapon: true` on each tower's base weapons (Dart, Tack, Ace, Boomerang, Sniper, Buccaneer, Apprentice, Mortar …). |
 
@@ -165,3 +165,9 @@ Knowledge modifier on the tower.
 - `IsBaseWeapon` (weapon info +0x190, `CWeaponFactory::vf5` 0x6f5494): no reader found yet.
 - Other new keys: `AllowSpecialBetweenRounds`, `BloonKillRadius`, `DestroyParent`, `ForceAnimationOnFire`,
   `FractionOfStartingCash`, `GoToHUD`, `KillOnBloonContact`, `ShouldAnimateOnFire`, `UpgradesOnPath1/2`.
+
+**Special Agents are dead data in MC.** Pontoon, Meerkat Spy, Tribal Turtle, Portable Lake, Bloonsday
+Device, Angry Squirrel, Super Monkey Storm and Bee Keeper (and their Pro versions) keep their `.tower`,
+`.weapon` and sprite files, and their names stay in the binary's tower-type table (strings near
+0xf651c6). No other 1.13 JSON references them (no research building, store or special item, game mode),
+except Bee Keeper in the unused `Challenges/ExampleChallenge.mode`. Their diffs above never apply in play.

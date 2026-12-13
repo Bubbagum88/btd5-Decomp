@@ -1,0 +1,15 @@
+# Compiler: clang 14.0.6. The original is Android NDK r25b clang (r450784d,
+# .comment + .note.android.ident); upstream LLVM 14.0.6 is used until the NDK
+# build is available. Each flag below is backed by a matched function, see
+# btd5/docs/matching.md.
+--target=aarch64-linux-android21
+-O3
+-fPIC
+-ffunction-sections
+-fdata-sections
+-fvisibility=hidden        # vtable refs are adrp+add, not GOT loads
+-fno-strict-aliasing       # loads are not hoisted past stores of another type
+-fomit-frame-pointer       # non-leaf functions save x30 without x29
+-fstack-protector-strong
+-funwind-tables
+-std=c++11

@@ -27,3 +27,4 @@ See [`docs/engine.md`](docs/engine.md) for the first look at the binary and [`do
 Tower, weapon and mode changes from BTD5: [`docs/tower-changes.md`](docs/tower-changes.md) (full value diff: [`docs/data-diff-android-1.13.md`](docs/data-diff-android-1.13.md)).
 City research definitions (tower upgrades bought in buildings, resource upgrades): [`docs/buildings.md`](docs/buildings.md).
 Store (StoreItems.json load, tab filter, sale offers, purchase grants): [`docs/store.md`](docs/store.md).
+Tower research rules (check, timers, Bloonstone finish price, rewarded-ad speedup): [`docs/research.md`](docs/research.md).
