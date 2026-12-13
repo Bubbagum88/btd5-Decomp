@@ -685,3 +685,7 @@ addr,name,level
 0x414d44,ProtectedU64::Get,documented
 0x4cc3dc,ProtectedFloat::Get,documented
 0x4146bc,ProtectedInt::Init,documented
+0x745b18,AABoundingBox2D::Set,documented
+0x745bf4,AABoundingBox2D::Contains,documented
+0x7d90b8,NKAssertReporter::Instance,named
+0x7d9204,NKAssertReporter::Report,named
