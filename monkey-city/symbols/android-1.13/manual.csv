@@ -192,6 +192,15 @@ addr,name,level
 0x66ba70,JSON_PropertyReader::ReadInt,documented
 0x66bb8c,JSON_PropertyReader::ReadString,documented
 0x673338,JSON_PropertyReader::ReadIntImpl,named
+0x75e640,CPremiumItemsManager::IsValidItem,named
+0x75e658,CPremiumItemsManager::GetItem,named
+0x9f1968,CStorePanel::BuildItems,documented
+0x9f2240,CStorePanel::GetMerchandiseUrl,named
+0x9f2438,CStorePanel::CreateItemTile,named
+0x75c7a0,CPremiumItemsManager::Load,documented
+0x75e8a8,CPremiumItemsManager::UnlockIap,documented
+0x75f3b8,CPremiumItemsManager::LoadLocalizedTitles,named
+0x9f6324,CStorePanel::RefreshOffers,documented
 0x8e29cc,CanResearchTowerUpgrade,ported
 0x8e4e08,OnTowerResearchButton,documented
 0x8e3a6c,CUpgradeResearchButton::Refresh,named

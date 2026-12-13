@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-1.13: 11.09% total, 13.12% named code, 151 functions documented, 3426/26844 named</text>
-<rect x="0" y="30" width="110.9" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-1.13: 11.19% total, 13.26% named code, 155 functions documented, 3433/26844 named</text>
+<rect x="0" y="30" width="111.9" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="448.4" height="640.0" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.2%</text>
 <rect x="2.0" y="48.0" width="444.4" height="624.0" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 6183800 bytes, 10326 functions, 2 named, score 0.2%</title></rect>
@@ -75,7 +75,7 @@
 <rect x="590.7" y="171.3" width="146.8" height="156.7" fill="#ae671c" stroke="#1b1f24" stroke-width="1"><title>289 more classes: 531216 bytes, 2431 functions, 529 named, score 24.1%</title></rect>
 <text x="593.7" y="182.3" fill="#f0f6fc" font-size="9">289 more classes</text>
 <rect x="739.5" y="34.0" width="260.5" height="295.9" fill="#11151a" stroke="#1b1f24"/>
-<text x="743.5" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">UI &amp; screens 18.0%</text>
+<text x="743.5" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">UI &amp; screens 18.6%</text>
 <rect x="741.5" y="48.0" width="109.9" height="57.2" fill="#a75c1f" stroke="#1b1f24" stroke-width="1"><title>CCityScreen: 145404 bytes, 308 functions, 59 named, score 19.6%</title></rect>
 <text x="744.5" y="59.0" fill="#f0f6fc" font-size="9">CCityScreen</text>
 <rect x="851.4" y="48.0" width="58.2" height="57.2" fill="#a85d1e" stroke="#1b1f24" stroke-width="1"><title>CCityHud: 76992 bytes, 198 functions, 38 named, score 20.2%</title></rect>
@@ -88,7 +88,7 @@
 <rect x="741.5" y="191.4" width="43.3" height="35.5" fill="#9c4923" stroke="#1b1f24" stroke-width="1"><title>CTileBuildingOverlay: 35504 bytes, 54 functions, 8 named, score 12.0%</title></rect>
 <rect x="741.5" y="226.9" width="43.3" height="35.1" fill="#a04e22" stroke="#1b1f24" stroke-width="1"><title>CFriendNotificationPanel: 35160 bytes, 47 functions, 5 named, score 14.2%</title></rect>
 <rect x="741.5" y="262.0" width="43.3" height="33.7" fill="#a35421" stroke="#1b1f24" stroke-width="1"><title>CCityScreenBase: 33704 bytes, 91 functions, 12 named, score 16.6%</title></rect>
-<rect x="741.5" y="295.6" width="43.3" height="32.3" fill="#a45620" stroke="#1b1f24" stroke-width="1"><title>CStorePanel: 32332 bytes, 52 functions, 4 named, score 17.3%</title></rect>
+<rect x="741.5" y="295.6" width="43.3" height="32.3" fill="#b7971e" stroke="#1b1f24" stroke-width="1"><title>CStorePanel: 32332 bytes, 52 functions, 8 named, score 48.1%</title></rect>
 <rect x="784.8" y="105.2" width="37.9" height="35.3" fill="#a75a1f" stroke="#1b1f24" stroke-width="1"><title>CBuildingGraphicStore: 30920 bytes, 43 functions, 6 named, score 18.9%</title></rect>
 <rect x="822.6" y="105.2" width="37.4" height="35.3" fill="#973f26" stroke="#1b1f24" stroke-width="1"><title>CMenuPanel: 30508 bytes, 37 functions, 4 named, score 8.3%</title></rect>
 <rect x="860.0" y="105.2" width="37.0" height="35.3" fill="#9e4c22" stroke="#1b1f24" stroke-width="1"><title>CStarterPackPanel: 30224 bytes, 46 functions, 3 named, score 13.4%</title></rect>
@@ -228,7 +228,7 @@
 <rect x="676.7" y="591.9" width="74.9" height="80.1" fill="#b2761c" stroke="#1b1f24" stroke-width="1"><title>181 more classes: 146448 bytes, 800 functions, 235 named, score 31.4%</title></rect>
 <text x="679.7" y="602.9" fill="#f0f6fc" font-size="9">181 more c…</text>
 <rect x="753.6" y="329.9" width="246.4" height="184.3" fill="#11151a" stroke="#1b1f24"/>
-<text x="757.6" y="340.9" fill="#e6edf3" font-size="10" font-weight="bold">Game core 25.8%</text>
+<text x="757.6" y="340.9" fill="#e6edf3" font-size="10" font-weight="bold">Game core 26.0%</text>
 <rect x="755.6" y="343.9" width="53.7" height="70.9" fill="#b27a1d" stroke="#1b1f24" stroke-width="1"><title>CGameScreen: 91368 bytes, 241 functions, 53 named, score 33.4%</title></rect>
 <text x="758.6" y="354.9" fill="#f0f6fc" font-size="9">CGameSc…</text>
 <rect x="755.6" y="414.8" width="53.7" height="53.7" fill="#b27b1d" stroke="#1b1f24" stroke-width="1"><title>CBaseFactory: 69164 bytes, 95 functions, 13 named, score 34.0%</title></rect>
@@ -253,7 +253,7 @@
 <rect x="971.7" y="377.4" width="26.3" height="24.5" fill="#9e9b25" stroke="#1b1f24" stroke-width="1"><title>CGameProfile: 15456 bytes, 2 functions, 1 named, score 59.1%</title></rect>
 <rect x="879.3" y="401.9" width="22.9" height="24.8" fill="#b7981e" stroke="#1b1f24" stroke-width="1"><title>*CGameRuleFactory: 13632 bytes, 4 functions, 2 named, score 48.5%</title></rect>
 <rect x="879.3" y="426.6" width="22.9" height="23.4" fill="#b1741c" stroke="#1b1f24" stroke-width="1"><title>CShaderManager: 12880 bytes, 28 functions, 7 named, score 30.4%</title></rect>
-<rect x="879.3" y="450.1" width="22.9" height="21.6" fill="#b19b20" stroke="#1b1f24" stroke-width="1"><title>CPremiumItemsManager: 11892 bytes, 20 functions, 4 named, score 52.5%</title></rect>
+<rect x="879.3" y="450.1" width="22.9" height="21.6" fill="#7c9d2e" stroke="#1b1f24" stroke-width="1"><title>CPremiumItemsManager: 11892 bytes, 20 functions, 7 named, score 71.5%</title></rect>
 <rect x="879.3" y="471.7" width="22.9" height="20.5" fill="#994225" stroke="#1b1f24" stroke-width="1"><title>CGameSystemPointers: 11268 bytes, 29 functions, 3 named, score 9.5%</title></rect>
 <rect x="879.3" y="492.2" width="22.9" height="20.1" fill="#b06e1c" stroke="#1b1f24" stroke-width="1"><title>CTutorialManager: 11052 bytes, 42 functions, 10 named, score 27.2%</title></rect>
 <rect x="902.3" y="401.9" width="20.9" height="22.0" fill="#a35421" stroke="#1b1f24" stroke-width="1"><title>CCityLeveledUpInfoPanel: 11016 bytes, 22 functions, 11 named, score 16.5%</title></rect>
