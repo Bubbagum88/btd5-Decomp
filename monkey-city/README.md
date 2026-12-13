@@ -26,3 +26,4 @@ Always check the hash before applying offsets or labels from this folder.
 See [`docs/engine.md`](docs/engine.md) for the first look at the binary and [`docs/city-generation.md`](docs/city-generation.md) for how city maps are generated from their seed. Tile capture rewards: [`docs/rewards.md`](docs/rewards.md). Battles: [`docs/battle.md`](docs/battle.md) (differences from BTD5) and [`docs/flag-tables.md`](docs/flag-tables.md). Hacker flag (`HackCheck`, server sync, Contested Territory pool): [`docs/hacker-flag.md`](docs/hacker-flag.md).
 Tower, weapon and mode changes from BTD5: [`docs/tower-changes.md`](docs/tower-changes.md) (full value diff: [`docs/data-diff-android-1.13.md`](docs/data-diff-android-1.13.md)).
 City research definitions (tower upgrades bought in buildings, resource upgrades): [`docs/buildings.md`](docs/buildings.md).
+Tower research rules (check, timers, Bloonstone finish price, rewarded-ad speedup): [`docs/research.md`](docs/research.md).
