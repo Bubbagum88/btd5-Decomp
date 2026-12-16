@@ -326,7 +326,7 @@ ShredBloon, BloonChipperSuck and MoveOnCurve: see [bloonchipper.md](bloonchipper
 
 ## Not traced yet
 
-Vac (Supa-Vac), what `NumPersists` (+0x28/+0x2c) does in general, `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
+what `NumPersists` (+0x28/+0x2c) does in general, `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
 
 ## Bee statuses
 
