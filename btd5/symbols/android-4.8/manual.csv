@@ -689,3 +689,8 @@ addr,name,level
 0x745bf4,AABoundingBox2D::Contains,documented
 0x7d90b8,NKAssertReporter::Instance,named
 0x7d9204,NKAssertReporter::Report,named
+0x5d3d98,CGameScreen::ContinueAloneAfterDisconnect,documented
+0x5c13d8,CGameScreen::SetupCoopProfile,documented
+0x5d6094,CGameScreen::OnAllySentMoneyUpdate,documented
+0x4b73fc,CBaseTower::ForEachWeapon531300,named
+0x5be108,CGameScreen::GetSkinData,documented
