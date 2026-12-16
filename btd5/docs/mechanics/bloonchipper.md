@@ -1,4 +1,4 @@
-# Bloonchipper: BloonStore, ShredBloon, Suck, MoveOnCurve
+# Bloonchipper: BloonStore, ShredBloon, Suck, MoveOnCurve, Daze
 
 Addresses are image offsets. Ported in BTD5-bot #127.
 
@@ -68,9 +68,24 @@ A marker that never expires. Removed when ShredBloon or MoveOnCurve is applied.
 * A MoveOnCurve added during the bloon's effect walk updates in the same tick (the walk goes by flag
   order, so an effect inserted mid-walk is still reached).
 
+## Daze (`CDazeStatusEffect`, flag 0x800000, ctor 0x543604)
+The base Bloonchipper weapons (`Bloonchipper`, `BloonchipperLead`, `BloonchipperMoab`) list
+`DazeEffect` (`Duration` 4.5, `NumPersists` -1) as terminate task 1, next to ShredBloon (task 0).
+* Factory case 0x800000 (in 0x5612d8): `CDazeStatusEffect(StatusDuration(Duration), ...)`; the ctor
+  calls `CModifySpeedStatusEffect(scale 0.5, duration)` (`fmov s0, #0.5` at 0x54361c), then sets
+  duration (+0x14) and remaining (+0x18) to the duration.
+* ModifySpeed (0x547e04): `scale * speed`, so a dazed bloon moves at half speed.
+* Update (0x5439fc): `remaining = remaining - dt`; expired unless `remaining > 0` (`b.hi`), the same as
+  Stun.
+* Clone (0x543934): the child's remaining is the parent's **duration** (+0x14), so each pop child
+  is dazed for the full time again. Stun's clone (0x551c98) copies the parent's remaining instead.
+  Both copy +0x28/+0x2c (persists) through 0x547e90.
+* OnApply (0x543704), OnRemove (0x543a84) and Draw (0x543918) only handle the `confused_status.json`
+  sprite.
+
 ## Tower turning
 The tower turns (vf 0xc8) only on engage and wind-up with a target (towers-and-timing.md, Aim).
 The Bloonchipper rotates only while its store rule sets RotatesToTarget.
 
 ## Not traced
-Vac (Supa-Vac), Daze, BloonchipperCollect.
+Vac (Supa-Vac), BloonchipperCollect.
