@@ -493,7 +493,7 @@ addr,name,level
 0x821e20,Math::FabsD,named
 0x7b3c34,JSONReader::ReadFlagsIfPresent,documented
 0x439194,CTargetingFilter::CTargetingFilter,named
-0x56b3c4,CCollectableTask::CCollectableTask,documented
+0x56b3c4,CCollectableTask::CCollectableTask,ported
 0x56bb44,CCollectableTask::Fire,ported
 0x56bd3c,CCollectableTask::Update,ported
 0x56bdfc,CCollectableTask::Collect,ported
@@ -698,3 +698,4 @@ addr,name,level
 0x56a854,CCollectCollectableTask::OnCollectableRemoved,documented
 0x56b948,CCollectableTask::IsClaimable,ported
 0x446cb0,CWeaponTaskManager::FindTasksInRange,ported
+0x58e538,CForwardMovement::CForwardMovement,ported

@@ -108,10 +108,17 @@ JSON keys: `MoneyRange`, `LivesRange`, `MonkeyMoneyRange` ([min,max]), `MoneyMul
 
 * **Fire** (vf51, 0x56bb44): three tower-RNG draws, in order money, lives, monkey money. Each is
   `(int)Lerp(min, max, r · 2^-31)` with `Lerp` 0x821f4c = `fma(max − min, t, min)`. With `Bank`
-  the money is deposited into the tower's bank weapon (0x532970) and the task ends.
+  the money is deposited into the tower's bank weapon (0x532970) and the task ends. Fire's
+  arguments are the position (s0, s1) and direction (s2, s3); its last step starts the movement
+  (+0x168, `CForwardMovement::Init` 0x58e5e8, see projectiles.md): a banana is thrown from the farm
+  along the RandomFire offset at `Speed · 0.625` and slows by `SpeedDecay` per frame (BananaFarm:
+  156.25 px/s, 0.95, so it travels at most `156.25 · dt / 0.05` ≈ 52 px at 60 fps), bouncing
+  inside the play area (`KeepOnScreen`).
 * **Update** (vf3, 0x56bd3c): advances the timer by dt. Once it passes `Duration` (when ≥ 0),
   `GivesCashWhenExpired` collects (no manual bonus, since the timer is past duration); otherwise
-  the collectable just dies.
+  the collectable just dies. If it did not expire this frame, the movement updates (vf 0x30) while
+  +0x1f1 is set (ctor stores `0x00010101` at +0x1f0: +0x1f0, +0x1f1, +0x1f2 = 1, +0x1f3 = 0), then
+  the sprite (+0x1a0, vf 0x18).
 * **Collect** (0x56bdfc): `mult = MoneyMultiplier` (+0x1bc); if `BonusMultiplierForManualCollection > 0` and
   `timer ≤ Duration`, `mult += bonus` (money only). In co-op, a collectable whose tower's player
   (+0x2f4) is not the local player gives nothing and skips to step 3. Otherwise:
