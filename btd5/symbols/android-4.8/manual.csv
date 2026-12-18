@@ -695,3 +695,8 @@ addr,name,level
 0x543a84,CDazeStatusEffect::OnRemove,documented
 0x547e90,CModifySpeedStatusEffect::CopyPersists,documented
 0x551c98,CStunStatusEffect::Clone,documented
+0x5d3d98,CGameScreen::ContinueAloneAfterDisconnect,documented
+0x5c13d8,CGameScreen::SetupCoopProfile,documented
+0x5d6094,CGameScreen::OnAllySentMoneyUpdate,documented
+0x4b73fc,CBaseTower::ForEachWeapon531300,named
+0x5be108,CGameScreen::GetSkinData,documented

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 17.55% total, 21.21% named code, 607 functions documented, 2564/18726 named</text>
-<rect x="0" y="30" width="175.5" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 17.58% total, 21.24% named code, 611 functions documented, 2568/18726 named</text>
+<rect x="0" y="30" width="175.8" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="354.4" height="322.2" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
 <rect x="2.0" y="48.0" width="350.4" height="306.2" fill="#8b2b2b" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 1341532 bytes, 5723 functions, 0 named, score 0.0%</title></rect>
@@ -76,77 +76,77 @@
 <rect x="167.5" y="493.7" width="185.0" height="178.3" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>223 more classes: 412556 bytes, 1700 functions, 335 named, score 18.0%</title></rect>
 <text x="170.5" y="504.7" fill="#f0f6fc" font-size="9">223 more classes</text>
 <rect x="354.4" y="34.0" width="275.7" height="379.9" fill="#11151a" stroke="#1b1f24"/>
-<text x="358.4" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Game core 25.1%</text>
-<rect x="356.4" y="48.0" width="99.9" height="83.6" fill="#b3811d" stroke="#1b1f24" stroke-width="1"><title>CGameScreen: 103976 bytes, 234 functions, 66 named, score 36.8%</title></rect>
+<text x="358.4" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Game core 25.3%</text>
+<rect x="356.4" y="48.0" width="106.0" height="86.7" fill="#b37f1d" stroke="#1b1f24" stroke-width="1"><title>CGameScreen: 114328 bytes, 248 functions, 70 named, score 36.2%</title></rect>
 <text x="359.4" y="59.0" fill="#f0f6fc" font-size="9">CGameScreen</text>
-<rect x="456.4" y="48.0" width="95.2" height="83.6" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CTrackSelectionScreen: 99024 bytes, 69 functions, 8 named, score 18.2%</title></rect>
-<text x="459.4" y="59.0" fill="#f0f6fc" font-size="9">CTrackSelectio…</text>
-<rect x="551.5" y="48.0" width="76.6" height="83.6" fill="#859c2c" stroke="#1b1f24" stroke-width="1"><title>CGameProfile: 79712 bytes, 70 functions, 8 named, score 68.4%</title></rect>
-<text x="554.5" y="59.0" fill="#f0f6fc" font-size="9">CGameProfil…</text>
-<rect x="356.4" y="131.6" width="67.3" height="51.7" fill="#9b4624" stroke="#1b1f24" stroke-width="1"><title>CBaseFactory: 43332 bytes, 129 functions, 26 named, score 10.9%</title></rect>
-<text x="359.4" y="142.6" fill="#f0f6fc" font-size="9">CBaseFact…</text>
-<rect x="423.7" y="131.6" width="54.1" height="51.7" fill="#a35520" stroke="#1b1f24" stroke-width="1"><title>CTextureManager: 34852 bytes, 57 functions, 8 named, score 16.7%</title></rect>
-<text x="426.7" y="142.6" fill="#f0f6fc" font-size="9">CTextur…</text>
-<rect x="477.9" y="131.6" width="52.3" height="51.7" fill="#a05022" stroke="#1b1f24" stroke-width="1"><title>CDailyChallengeScreen: 33648 bytes, 29 functions, 3 named, score 14.8%</title></rect>
-<text x="480.9" y="142.6" fill="#f0f6fc" font-size="9">CDailyC…</text>
-<rect x="530.1" y="131.6" width="51.5" height="51.7" fill="#a6591f" stroke="#1b1f24" stroke-width="1"><title>CMapSelectItem: 33160 bytes, 37 functions, 2 named, score 18.3%</title></rect>
-<text x="533.1" y="142.6" fill="#f0f6fc" font-size="9">CMapSe…</text>
-<rect x="581.6" y="131.6" width="46.5" height="51.7" fill="#b06d1c" stroke="#1b1f24" stroke-width="1"><title>CGameSelectPopup: 29956 bytes, 30 functions, 2 named, score 27.0%</title></rect>
-<text x="584.6" y="142.6" fill="#f0f6fc" font-size="9">CGameS…</text>
-<rect x="356.4" y="183.4" width="42.8" height="53.2" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CBloonsTD5Game: 28352 bytes, 75 functions, 10 named, score 26.0%</title></rect>
-<rect x="356.4" y="236.6" width="42.8" height="46.0" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>COdysseyManager: 24480 bytes, 32 functions, 3 named, score 15.4%</title></rect>
-<rect x="356.4" y="282.6" width="42.8" height="43.4" fill="#b4831d" stroke="#1b1f24" stroke-width="1"><title>CGameModeAddonScreen: 23096 bytes, 26 functions, 5 named, score 37.9%</title></rect>
-<rect x="356.4" y="325.9" width="42.8" height="43.1" fill="#a75c1f" stroke="#1b1f24" stroke-width="1"><title>CGameOverScreen: 22936 bytes, 31 functions, 1 named, score 19.5%</title></rect>
-<rect x="356.4" y="369.0" width="42.8" height="42.9" fill="#ab631d" stroke="#1b1f24" stroke-width="1"><title>CGameHudScreen_Phone: 22840 bytes, 43 functions, 7 named, score 22.3%</title></rect>
-<rect x="399.2" y="183.4" width="41.0" height="40.6" fill="#a25321" stroke="#1b1f24" stroke-width="1"><title>CGameModeScreen: 20744 bytes, 27 functions, 2 named, score 16.1%</title></rect>
-<rect x="399.2" y="224.0" width="41.0" height="39.8" fill="#a95f1e" stroke="#1b1f24" stroke-width="1"><title>CSpecialMissionSelectionScreen: 20352 bytes, 38 functions, 5 named, score 20.9%</title></rect>
-<rect x="399.2" y="263.8" width="41.0" height="38.9" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CMonkeyTeamManager: 19884 bytes, 29 functions, 6 named, score 23.6%</title></rect>
-<rect x="399.2" y="302.8" width="41.0" height="37.5" fill="#9a4624" stroke="#1b1f24" stroke-width="1"><title>COdysseyInfoPanel: 19128 bytes, 28 functions, 2 named, score 10.8%</title></rect>
-<rect x="399.2" y="340.2" width="41.0" height="36.2" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CMissionInfoPanel: 18508 bytes, 18 functions, 4 named, score 46.4%</title></rect>
-<rect x="399.2" y="376.4" width="41.0" height="35.4" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>C_GameSFXManager: 18092 bytes, 25 functions, 1 named, score 0.8%</title></rect>
-<rect x="440.3" y="183.4" width="39.4" height="34.5" fill="#ab621d" stroke="#1b1f24" stroke-width="1"><title>CMissionSelectionScreen: 16936 bytes, 33 functions, 4 named, score 21.9%</title></rect>
-<rect x="479.7" y="183.4" width="38.6" height="34.5" fill="#953d26" stroke="#1b1f24" stroke-width="1"><title>ObjectManager: 16588 bytes, 43 functions, 8 named, score 7.4%</title></rect>
-<rect x="518.4" y="183.4" width="38.5" height="34.5" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CGameRewardData: 16524 bytes, 9 functions, 2 named, score 10.4%</title></rect>
-<rect x="556.8" y="183.4" width="38.3" height="34.5" fill="#ac641d" stroke="#1b1f24" stroke-width="1"><title>COdysseyPathSelectionScreen: 16428 bytes, 22 functions, 3 named, score 22.8%</title></rect>
-<rect x="595.1" y="183.4" width="33.0" height="34.5" fill="#b1721c" stroke="#1b1f24" stroke-width="1"><title>CMixNMatchManager: 14184 bytes, 24 functions, 7 named, score 29.4%</title></rect>
-<rect x="440.3" y="217.9" width="32.7" height="33.6" fill="#953c26" stroke="#1b1f24" stroke-width="1"><title>CTimerTrackerGraph: 13700 bytes, 50 functions, 4 named, score 6.9%</title></rect>
-<rect x="473.0" y="217.9" width="32.2" height="33.6" fill="#b1731c" stroke="#1b1f24" stroke-width="1"><title>CShaderManager: 13488 bytes, 32 functions, 8 named, score 29.9%</title></rect>
-<rect x="505.2" y="217.9" width="31.9" height="33.6" fill="#939c28" stroke="#1b1f24" stroke-width="1"><title>CGameRuleFactory: 13372 bytes, 9 functions, 5 named, score 63.3%</title></rect>
-<rect x="537.2" y="217.9" width="30.4" height="33.6" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CDailyChallengeSelectDifficulty: 12732 bytes, 15 functions, 5 named, score 25.6%</title></rect>
-<rect x="567.6" y="217.9" width="30.3" height="33.6" fill="#a75a1f" stroke="#1b1f24" stroke-width="1"><title>CMap: 12688 bytes, 26 functions, 10 named, score 19.0%</title></rect>
-<rect x="597.9" y="217.9" width="30.2" height="33.6" fill="#b1721c" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestManager: 12652 bytes, 22 functions, 8 named, score 29.3%</title></rect>
-<rect x="440.3" y="251.5" width="27.3" height="33.4" fill="#b06c1c" stroke="#1b1f24" stroke-width="1"><title>COdysseyResultsPanel: 11348 bytes, 14 functions, 5 named, score 26.1%</title></rect>
-<rect x="440.3" y="284.9" width="27.3" height="33.4" fill="#913628" stroke="#1b1f24" stroke-width="1"><title>CInGameBorders: 11348 bytes, 17 functions, 1 named, score 4.4%</title></rect>
-<rect x="440.3" y="318.3" width="27.3" height="31.6" fill="#b06d1c" stroke="#1b1f24" stroke-width="1"><title>CTheCrucibleManager: 10716 bytes, 25 functions, 9 named, score 26.8%</title></rect>
-<rect x="440.3" y="349.9" width="27.3" height="31.5" fill="#8e3129" stroke="#1b1f24" stroke-width="1"><title>CMapUnlockPopup: 10684 bytes, 17 functions, 1 named, score 2.6%</title></rect>
-<rect x="440.3" y="381.4" width="27.3" height="30.5" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>*CGameScreen: 10352 bytes, 14 functions, 1 named, score 10.5%</title></rect>
-<rect x="467.6" y="251.5" width="28.5" height="29.0" fill="#9c4823" stroke="#1b1f24" stroke-width="1"><title>CChallengeSelectionScreen: 10288 bytes, 29 functions, 2 named, score 11.8%</title></rect>
-<rect x="467.6" y="280.5" width="28.5" height="27.4" fill="#9d4b23" stroke="#1b1f24" stroke-width="1"><title>CGameSystemPointers: 9740 bytes, 21 functions, 3 named, score 12.7%</title></rect>
-<rect x="467.6" y="307.9" width="28.5" height="26.1" fill="#b37f1d" stroke="#1b1f24" stroke-width="1"><title>CTrackCard: 9276 bytes, 10 functions, 5 named, score 35.8%</title></rect>
-<rect x="467.6" y="334.1" width="28.5" height="26.1" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>CCurlHttpRequestManager: 9252 bytes, 21 functions, 3 named, score 39.4%</title></rect>
-<rect x="467.6" y="360.1" width="28.5" height="25.9" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CPropManager: 9204 bytes, 34 functions, 10 named, score 25.2%</title></rect>
-<rect x="467.6" y="386.1" width="28.5" height="25.8" fill="#994225" stroke="#1b1f24" stroke-width="1"><title>CTrackListPopup: 9160 bytes, 20 functions, 2 named, score 9.5%</title></rect>
-<rect x="496.1" y="251.5" width="28.7" height="24.7" fill="#b27a1d" stroke="#1b1f24" stroke-width="1"><title>CMoreGamesScreen: 8836 bytes, 22 functions, 6 named, score 33.4%</title></rect>
-<rect x="524.8" y="251.5" width="25.9" height="24.7" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CDailyRewardsManager: 7980 bytes, 20 functions, 1 named, score 10.6%</title></rect>
-<rect x="550.7" y="251.5" width="25.9" height="24.7" fill="#984125" stroke="#1b1f24" stroke-width="1"><title>CEventManager: 7972 bytes, 15 functions, 2 named, score 9.0%</title></rect>
-<rect x="576.7" y="251.5" width="25.9" height="24.7" fill="#b79b1f" stroke="#1b1f24" stroke-width="1"><title>CPath: 7964 bytes, 13 functions, 8 named, score 50.1%</title></rect>
-<rect x="602.6" y="251.5" width="25.6" height="24.7" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CTrackSelectData: 7864 bytes, 12 functions, 3 named, score 3.5%</title></rect>
-<rect x="496.1" y="276.2" width="23.3" height="26.0" fill="#963f26" stroke="#1b1f24" stroke-width="1"><title>COdysseyTrackInfoScrollerItem: 7516 bytes, 17 functions, 4 named, score 8.1%</title></rect>
-<rect x="519.3" y="276.2" width="22.7" height="26.0" fill="#9b4624" stroke="#1b1f24" stroke-width="1"><title>CMoreGamesData: 7348 bytes, 14 functions, 4 named, score 11.1%</title></rect>
-<rect x="542.1" y="276.2" width="22.0" height="26.0" fill="#b2791c" stroke="#1b1f24" stroke-width="1"><title>*CGameSetupFactory: 7100 bytes, 7 functions, 2 named, score 33.1%</title></rect>
-<rect x="564.1" y="276.2" width="21.7" height="26.0" fill="#8c2e2a" stroke="#1b1f24" stroke-width="1"><title>CMusicManager: 7008 bytes, 17 functions, 2 named, score 1.2%</title></rect>
-<rect x="585.8" y="276.2" width="21.3" height="26.0" fill="#a45620" stroke="#1b1f24" stroke-width="1"><title>CChallengeScoreReceivedScreen: 6880 bytes, 15 functions, 2 named, score 17.4%</title></rect>
-<rect x="607.1" y="276.2" width="21.1" height="26.0" fill="#ab631d" stroke="#1b1f24" stroke-width="1"><title>CFontManager: 6804 bytes, 14 functions, 3 named, score 22.3%</title></rect>
-<rect x="496.1" y="302.2" width="23.9" height="22.7" fill="#a45620" stroke="#1b1f24" stroke-width="1"><title>CChallengeAchievementReceivedScreen: 6748 bytes, 15 functions, 2 named, score 17.2%</title></rect>
-<rect x="496.1" y="324.9" width="23.9" height="22.5" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>SMapUnlockBundleData: 6696 bytes, 11 functions, 2 named, score 2.2%</title></rect>
-<rect x="496.1" y="347.4" width="23.9" height="22.4" fill="#b37f1d" stroke="#1b1f24" stroke-width="1"><title>*CTextureManager: 6652 bytes, 11 functions, 3 named, score 35.9%</title></rect>
-<rect x="496.1" y="369.8" width="23.9" height="21.1" fill="#a75c1f" stroke="#1b1f24" stroke-width="1"><title>COdysseyRewardItem: 6280 bytes, 17 functions, 2 named, score 19.5%</title></rect>
-<rect x="496.1" y="390.9" width="23.9" height="20.9" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CMasteryUnlockPopup: 6216 bytes, 15 functions, 1 named, score 3.6%</title></rect>
-<rect x="519.9" y="302.2" width="36.5" height="13.1" fill="#b2791c" stroke="#1b1f24" stroke-width="1"><title>CGameRules: 5964 bytes, 17 functions, 9 named, score 32.9%</title></rect>
-<rect x="556.5" y="302.2" width="36.4" height="13.1" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>COdysseyPathDisplay: 5940 bytes, 23 functions, 2 named, score 39.4%</title></rect>
-<rect x="592.9" y="302.2" width="35.3" height="13.1" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>*CBaseFactory: 5760 bytes, 19 functions, 19 named, score 60.0%</title></rect>
-<rect x="519.9" y="315.3" width="108.2" height="96.6" fill="#ad651d" stroke="#1b1f24" stroke-width="1"><title>63 more classes: 130056 bytes, 446 functions, 134 named, score 23.2%</title></rect>
-<text x="522.9" y="326.3" fill="#f0f6fc" font-size="9">63 more classes</text>
+<rect x="462.4" y="48.0" width="91.8" height="86.7" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CTrackSelectionScreen: 99024 bytes, 69 functions, 8 named, score 18.2%</title></rect>
+<text x="465.4" y="59.0" fill="#f0f6fc" font-size="9">CTrackSelecti…</text>
+<rect x="554.2" y="48.0" width="73.9" height="86.7" fill="#859c2c" stroke="#1b1f24" stroke-width="1"><title>CGameProfile: 79712 bytes, 70 functions, 8 named, score 68.4%</title></rect>
+<text x="557.2" y="59.0" fill="#f0f6fc" font-size="9">CGameProfi…</text>
+<rect x="356.4" y="134.7" width="67.3" height="51.7" fill="#9b4624" stroke="#1b1f24" stroke-width="1"><title>CBaseFactory: 43332 bytes, 129 functions, 26 named, score 10.9%</title></rect>
+<text x="359.4" y="145.7" fill="#f0f6fc" font-size="9">CBaseFact…</text>
+<rect x="423.7" y="134.7" width="54.1" height="51.7" fill="#a35520" stroke="#1b1f24" stroke-width="1"><title>CTextureManager: 34852 bytes, 57 functions, 8 named, score 16.7%</title></rect>
+<text x="426.7" y="145.7" fill="#f0f6fc" font-size="9">CTextur…</text>
+<rect x="477.9" y="134.7" width="52.3" height="51.7" fill="#a05022" stroke="#1b1f24" stroke-width="1"><title>CDailyChallengeScreen: 33648 bytes, 29 functions, 3 named, score 14.8%</title></rect>
+<text x="480.9" y="145.7" fill="#f0f6fc" font-size="9">CDailyC…</text>
+<rect x="530.1" y="134.7" width="51.5" height="51.7" fill="#a6591f" stroke="#1b1f24" stroke-width="1"><title>CMapSelectItem: 33160 bytes, 37 functions, 2 named, score 18.3%</title></rect>
+<text x="533.1" y="145.7" fill="#f0f6fc" font-size="9">CMapSe…</text>
+<rect x="581.6" y="134.7" width="46.5" height="51.7" fill="#b06d1c" stroke="#1b1f24" stroke-width="1"><title>CGameSelectPopup: 29956 bytes, 30 functions, 2 named, score 27.0%</title></rect>
+<text x="584.6" y="145.7" fill="#f0f6fc" font-size="9">CGameS…</text>
+<rect x="356.4" y="186.4" width="43.4" height="52.5" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CBloonsTD5Game: 28352 bytes, 75 functions, 10 named, score 26.0%</title></rect>
+<rect x="356.4" y="238.9" width="43.4" height="45.3" fill="#a15121" stroke="#1b1f24" stroke-width="1"><title>COdysseyManager: 24480 bytes, 32 functions, 3 named, score 15.4%</title></rect>
+<rect x="356.4" y="284.3" width="43.4" height="42.8" fill="#b4831d" stroke="#1b1f24" stroke-width="1"><title>CGameModeAddonScreen: 23096 bytes, 26 functions, 5 named, score 37.9%</title></rect>
+<rect x="356.4" y="327.1" width="43.4" height="42.5" fill="#a75c1f" stroke="#1b1f24" stroke-width="1"><title>CGameOverScreen: 22936 bytes, 31 functions, 1 named, score 19.5%</title></rect>
+<rect x="356.4" y="369.6" width="43.4" height="42.3" fill="#ab631d" stroke="#1b1f24" stroke-width="1"><title>CGameHudScreen_Phone: 22840 bytes, 43 functions, 7 named, score 22.3%</title></rect>
+<rect x="399.8" y="186.4" width="41.6" height="40.1" fill="#a25321" stroke="#1b1f24" stroke-width="1"><title>CGameModeScreen: 20744 bytes, 27 functions, 2 named, score 16.1%</title></rect>
+<rect x="399.8" y="226.5" width="41.6" height="39.3" fill="#a95f1e" stroke="#1b1f24" stroke-width="1"><title>CSpecialMissionSelectionScreen: 20352 bytes, 38 functions, 5 named, score 20.9%</title></rect>
+<rect x="399.8" y="265.8" width="41.6" height="38.4" fill="#ad661c" stroke="#1b1f24" stroke-width="1"><title>CMonkeyTeamManager: 19884 bytes, 29 functions, 6 named, score 23.6%</title></rect>
+<rect x="399.8" y="304.2" width="41.6" height="37.0" fill="#9a4624" stroke="#1b1f24" stroke-width="1"><title>COdysseyInfoPanel: 19128 bytes, 28 functions, 2 named, score 10.8%</title></rect>
+<rect x="399.8" y="341.2" width="41.6" height="35.8" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CMissionInfoPanel: 18508 bytes, 18 functions, 4 named, score 46.4%</title></rect>
+<rect x="399.8" y="376.9" width="41.6" height="34.9" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>C_GameSFXManager: 18092 bytes, 25 functions, 1 named, score 0.8%</title></rect>
+<rect x="441.4" y="186.4" width="39.2" height="34.7" fill="#ab621d" stroke="#1b1f24" stroke-width="1"><title>CMissionSelectionScreen: 16936 bytes, 33 functions, 4 named, score 21.9%</title></rect>
+<rect x="480.6" y="186.4" width="38.4" height="34.7" fill="#953d26" stroke="#1b1f24" stroke-width="1"><title>ObjectManager: 16588 bytes, 43 functions, 8 named, score 7.4%</title></rect>
+<rect x="519.0" y="186.4" width="38.3" height="34.7" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CGameRewardData: 16524 bytes, 9 functions, 2 named, score 10.4%</title></rect>
+<rect x="557.3" y="186.4" width="38.0" height="34.7" fill="#ac641d" stroke="#1b1f24" stroke-width="1"><title>COdysseyPathSelectionScreen: 16428 bytes, 22 functions, 3 named, score 22.8%</title></rect>
+<rect x="595.3" y="186.4" width="32.8" height="34.7" fill="#b1721c" stroke="#1b1f24" stroke-width="1"><title>CMixNMatchManager: 14184 bytes, 24 functions, 7 named, score 29.4%</title></rect>
+<rect x="441.4" y="221.1" width="32.5" height="33.8" fill="#953c26" stroke="#1b1f24" stroke-width="1"><title>CTimerTrackerGraph: 13700 bytes, 50 functions, 4 named, score 6.9%</title></rect>
+<rect x="473.9" y="221.1" width="32.0" height="33.8" fill="#b1731c" stroke="#1b1f24" stroke-width="1"><title>CShaderManager: 13488 bytes, 32 functions, 8 named, score 29.9%</title></rect>
+<rect x="506.0" y="221.1" width="31.8" height="33.8" fill="#939c28" stroke="#1b1f24" stroke-width="1"><title>CGameRuleFactory: 13372 bytes, 9 functions, 5 named, score 63.3%</title></rect>
+<rect x="537.7" y="221.1" width="30.2" height="33.8" fill="#b06b1c" stroke="#1b1f24" stroke-width="1"><title>CDailyChallengeSelectDifficulty: 12732 bytes, 15 functions, 5 named, score 25.6%</title></rect>
+<rect x="568.0" y="221.1" width="30.1" height="33.8" fill="#a75a1f" stroke="#1b1f24" stroke-width="1"><title>CMap: 12688 bytes, 26 functions, 10 named, score 19.0%</title></rect>
+<rect x="598.1" y="221.1" width="30.0" height="33.8" fill="#b1721c" stroke="#1b1f24" stroke-width="1"><title>CDailyQuestManager: 12652 bytes, 22 functions, 8 named, score 29.3%</title></rect>
+<rect x="441.4" y="255.0" width="27.9" height="32.7" fill="#b06c1c" stroke="#1b1f24" stroke-width="1"><title>COdysseyResultsPanel: 11348 bytes, 14 functions, 5 named, score 26.1%</title></rect>
+<rect x="441.4" y="287.7" width="27.9" height="32.7" fill="#913628" stroke="#1b1f24" stroke-width="1"><title>CInGameBorders: 11348 bytes, 17 functions, 1 named, score 4.4%</title></rect>
+<rect x="441.4" y="320.4" width="27.9" height="30.9" fill="#b06d1c" stroke="#1b1f24" stroke-width="1"><title>CTheCrucibleManager: 10716 bytes, 25 functions, 9 named, score 26.8%</title></rect>
+<rect x="441.4" y="351.4" width="27.9" height="30.8" fill="#8e3129" stroke="#1b1f24" stroke-width="1"><title>CMapUnlockPopup: 10684 bytes, 17 functions, 1 named, score 2.6%</title></rect>
+<rect x="441.4" y="382.2" width="27.9" height="29.7" fill="#9c4823" stroke="#1b1f24" stroke-width="1"><title>CChallengeSelectionScreen: 10288 bytes, 29 functions, 2 named, score 11.8%</title></rect>
+<rect x="469.3" y="255.0" width="28.4" height="27.6" fill="#9d4b23" stroke="#1b1f24" stroke-width="1"><title>CGameSystemPointers: 9740 bytes, 21 functions, 3 named, score 12.7%</title></rect>
+<rect x="469.3" y="282.5" width="28.4" height="26.2" fill="#b37f1d" stroke="#1b1f24" stroke-width="1"><title>CTrackCard: 9276 bytes, 10 functions, 5 named, score 35.8%</title></rect>
+<rect x="469.3" y="308.8" width="28.4" height="26.2" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>CCurlHttpRequestManager: 9252 bytes, 21 functions, 3 named, score 39.4%</title></rect>
+<rect x="469.3" y="334.9" width="28.4" height="26.0" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CPropManager: 9204 bytes, 34 functions, 10 named, score 25.2%</title></rect>
+<rect x="469.3" y="361.0" width="28.4" height="25.9" fill="#994225" stroke="#1b1f24" stroke-width="1"><title>CTrackListPopup: 9160 bytes, 20 functions, 2 named, score 9.5%</title></rect>
+<rect x="469.3" y="386.9" width="28.4" height="25.0" fill="#b27a1d" stroke="#1b1f24" stroke-width="1"><title>CMoreGamesScreen: 8836 bytes, 22 functions, 6 named, score 33.4%</title></rect>
+<rect x="497.7" y="255.0" width="26.5" height="24.2" fill="#9a4524" stroke="#1b1f24" stroke-width="1"><title>CDailyRewardsManager: 7980 bytes, 20 functions, 1 named, score 10.6%</title></rect>
+<rect x="524.2" y="255.0" width="26.5" height="24.2" fill="#984125" stroke="#1b1f24" stroke-width="1"><title>CEventManager: 7972 bytes, 15 functions, 2 named, score 9.0%</title></rect>
+<rect x="550.6" y="255.0" width="26.4" height="24.2" fill="#b79b1f" stroke="#1b1f24" stroke-width="1"><title>CPath: 7964 bytes, 13 functions, 8 named, score 50.1%</title></rect>
+<rect x="577.1" y="255.0" width="26.1" height="24.2" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CTrackSelectData: 7864 bytes, 12 functions, 3 named, score 3.5%</title></rect>
+<rect x="603.2" y="255.0" width="25.0" height="24.2" fill="#963f26" stroke="#1b1f24" stroke-width="1"><title>COdysseyTrackInfoScrollerItem: 7516 bytes, 17 functions, 4 named, score 8.1%</title></rect>
+<rect x="497.7" y="279.2" width="22.9" height="25.8" fill="#9b4624" stroke="#1b1f24" stroke-width="1"><title>CMoreGamesData: 7348 bytes, 14 functions, 4 named, score 11.1%</title></rect>
+<rect x="520.6" y="279.2" width="22.1" height="25.8" fill="#b2791c" stroke="#1b1f24" stroke-width="1"><title>*CGameSetupFactory: 7100 bytes, 7 functions, 2 named, score 33.1%</title></rect>
+<rect x="542.7" y="279.2" width="21.8" height="25.8" fill="#8c2e2a" stroke="#1b1f24" stroke-width="1"><title>CMusicManager: 7008 bytes, 17 functions, 2 named, score 1.2%</title></rect>
+<rect x="564.5" y="279.2" width="21.4" height="25.8" fill="#a45620" stroke="#1b1f24" stroke-width="1"><title>CChallengeScoreReceivedScreen: 6880 bytes, 15 functions, 2 named, score 17.4%</title></rect>
+<rect x="585.9" y="279.2" width="21.2" height="25.8" fill="#ab631d" stroke="#1b1f24" stroke-width="1"><title>CFontManager: 6804 bytes, 14 functions, 3 named, score 22.3%</title></rect>
+<rect x="607.1" y="279.2" width="21.0" height="25.8" fill="#a45620" stroke="#1b1f24" stroke-width="1"><title>CChallengeAchievementReceivedScreen: 6748 bytes, 15 functions, 2 named, score 17.2%</title></rect>
+<rect x="497.7" y="305.0" width="23.9" height="22.5" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>SMapUnlockBundleData: 6696 bytes, 11 functions, 2 named, score 2.2%</title></rect>
+<rect x="497.7" y="327.5" width="23.9" height="22.4" fill="#b37f1d" stroke="#1b1f24" stroke-width="1"><title>*CTextureManager: 6652 bytes, 11 functions, 3 named, score 35.9%</title></rect>
+<rect x="497.7" y="349.8" width="23.9" height="21.1" fill="#a75c1f" stroke="#1b1f24" stroke-width="1"><title>COdysseyRewardItem: 6280 bytes, 17 functions, 2 named, score 19.5%</title></rect>
+<rect x="497.7" y="370.9" width="23.9" height="20.9" fill="#903328" stroke="#1b1f24" stroke-width="1"><title>CMasteryUnlockPopup: 6216 bytes, 15 functions, 1 named, score 3.6%</title></rect>
+<rect x="497.7" y="391.8" width="23.9" height="20.0" fill="#b2791c" stroke="#1b1f24" stroke-width="1"><title>CGameRules: 5964 bytes, 17 functions, 9 named, score 32.9%</title></rect>
+<rect x="521.6" y="305.0" width="36.4" height="13.1" fill="#b4861d" stroke="#1b1f24" stroke-width="1"><title>COdysseyPathDisplay: 5940 bytes, 23 functions, 2 named, score 39.4%</title></rect>
+<rect x="558.0" y="305.0" width="35.3" height="13.1" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>*CBaseFactory: 5760 bytes, 19 functions, 19 named, score 60.0%</title></rect>
+<rect x="593.3" y="305.0" width="34.8" height="13.1" fill="#8d3029" stroke="#1b1f24" stroke-width="1"><title>CGameHudScreen_Base: 5676 bytes, 9 functions, 1 named, score 2.0%</title></rect>
+<rect x="521.6" y="318.1" width="106.6" height="93.8" fill="#ae671c" stroke="#1b1f24" stroke-width="1"><title>62 more classes: 124380 bytes, 437 functions, 133 named, score 24.2%</title></rect>
+<text x="524.6" y="329.1" fill="#f0f6fc" font-size="9">62 more classes</text>
 <rect x="354.4" y="413.9" width="275.7" height="260.1" fill="#11151a" stroke="#1b1f24"/>
 <text x="358.4" y="424.9" fill="#e6edf3" font-size="10" font-weight="bold">Third-party</text>
 <rect x="356.4" y="427.9" width="146.5" height="244.1" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>std: 454404 bytes, 1931 functions, 37 named, score 5.5%</title></rect>
@@ -178,7 +178,7 @@
 <text x="695.6" y="140.1" fill="#f0f6fc" font-size="9">CUpgra…</text>
 <rect x="692.6" y="183.2" width="47.8" height="39.8" fill="#b37e1d" stroke="#1b1f24" stroke-width="1"><title>CTowerManager: 24640 bytes, 54 functions, 15 named, score 35.6%</title></rect>
 <text x="695.6" y="194.2" fill="#f0f6fc" font-size="9">CTower…</text>
-<rect x="740.3" y="48.0" width="40.3" height="39.1" fill="#b37f1d" stroke="#1b1f24" stroke-width="1"><title>CBaseTower: 20384 bytes, 73 functions, 30 named, score 35.7%</title></rect>
+<rect x="740.3" y="48.0" width="40.3" height="39.1" fill="#b37f1d" stroke="#1b1f24" stroke-width="1"><title>CBaseTower: 20384 bytes, 73 functions, 31 named, score 35.9%</title></rect>
 <rect x="740.3" y="87.1" width="40.3" height="36.4" fill="#a35321" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionScreen_Phone: 18988 bytes, 39 functions, 4 named, score 16.3%</title></rect>
 <rect x="740.3" y="123.5" width="40.3" height="36.0" fill="#ab621d" stroke="#1b1f24" stroke-width="1"><title>CMonkeyLabScreen: 18764 bytes, 34 functions, 4 named, score 22.2%</title></rect>
 <rect x="740.3" y="159.4" width="40.3" height="32.4" fill="#b27a1c" stroke="#1b1f24" stroke-width="1"><title>CPreferredMonkeyManager: 16920 bytes, 25 functions, 6 named, score 33.3%</title></rect>
