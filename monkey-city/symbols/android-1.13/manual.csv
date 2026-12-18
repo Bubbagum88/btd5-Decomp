@@ -168,7 +168,7 @@ addr,name,level
 0x6f8854,CWeaponFactory::CreateTask,documented
 0x66e8bc,JSON_PropertyReader::TryReadFloat,documented
 0x66f7bc,JSON_PropertyReader::TryReadBool,documented
-0x6e9448,CTowerStatModifier::FromJSON,named
+0x6e9448,CTowerStatModifier::FromJSON,documented
 0xa2cce8,CApplyDamageTask::Apply,documented
 0xa2cc74,CApplyDamageTask::CApplyDamageTask,documented
 0xa3ac44,CMultiFireTask::Fire,documented
@@ -223,3 +223,6 @@ addr,name,level
 0x8e3930,CUpgradeResearchButton::OnAdButton,documented
 0xa608d8,CCityScreen::OnTouch,named
 0xc4c380,Ceil<float>,named
+0x6eb638,CTowerStatModifier::ReadPair,documented
+0x87d368,UpgradeMaskFromMinLevel,documented
+0x87d740,CTowerStatModifier::ReadEnabledSubtasks,named
