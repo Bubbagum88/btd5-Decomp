@@ -695,3 +695,10 @@ addr,name,level
 0x543a84,CDazeStatusEffect::OnRemove,documented
 0x547e90,CModifySpeedStatusEffect::CopyPersists,documented
 0x551c98,CStunStatusEffect::Clone,documented
+0x55280c,CVacStatusEffect::CVacStatusEffect,ported
+0x552a28,CVacStatusEffect::OnApply,ported
+0x552bd8,CVacStatusEffect::Clone,ported
+0x552c7c,CVacStatusEffect::Update,ported
+0x552e90,CVacStatusEffect::OnBloonPopped,ported
+0x552fa8,CVacStatusEffect::OnTowerRemoved,ported
+0x5530e0,CVacStatusEffect::OnRemove,documented
