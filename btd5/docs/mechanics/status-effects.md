@@ -125,7 +125,8 @@ expired`):
   InitialTimer) += dt; if acc >= DamageRate: acc -= DamageRate, TakeDamage(1.0, type 0)`, and if the
   bloon popped (`+0x298`) the source tower gets a pop (`tower vf +0x198`). (Update 0x545fdc.)
 * **Stun** (0x20): `scale = 0`, so the bloon does not move. (Update 0x551d60.)
-* **Daze** (0x800000): `scale = 0.5`. (Update 0x5439fc.)
+* **Daze** (0x800000): `scale = 0.5`. (Update 0x5439fc.) Its pop children restart at the full duration;
+  see [bloonchipper.md](bloonchipper.md#daze-cdazestatuseffect-flag-0x800000-ctor-0x543604).
 
 `CBossModifySpeedStatusEffect` (Slow on a boss): `ModifySpeed` (0x548344) returns `TargetSpeed`
 (`+0x38`) while `elapsed (+0x3c) < duration (+0x14)`, else the incoming speed.
@@ -325,7 +326,7 @@ ShredBloon, BloonChipperSuck and MoveOnCurve: see [bloonchipper.md](bloonchipper
 
 ## Not traced yet
 
-Vac (Supa-Vac), Daze, what `NumPersists` (+0x28/+0x2c) does in general, `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
+Vac (Supa-Vac), what `NumPersists` (+0x28/+0x2c) does in general, `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
 
 ## Bee statuses
 

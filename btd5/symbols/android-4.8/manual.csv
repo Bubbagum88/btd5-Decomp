@@ -266,7 +266,7 @@ addr,name,level
 0x545fdc,CGlueStatusEffect::Update,ported
 0x551968,CStunStatusEffect::CStunStatusEffect,ported
 0x551d60,CStunStatusEffect::Update,documented
-0x543604,CDazeStatusEffect::CDazeStatusEffect,documented
+0x543604,CDazeStatusEffect::CDazeStatusEffect,ported
 0x561a1c,CIceStatusEffect::CIceStatusEffect,ported
 0x546cfc,CIceStatusEffect::OnApply,ported
 0x546fb8,CIceStatusEffect::Update,ported
@@ -689,6 +689,12 @@ addr,name,level
 0x745bf4,AABoundingBox2D::Contains,documented
 0x7d90b8,NKAssertReporter::Instance,named
 0x7d9204,NKAssertReporter::Report,named
+0x543704,CDazeStatusEffect::OnApply,documented
+0x543934,CDazeStatusEffect::Clone,ported
+0x5439fc,CDazeStatusEffect::Update,ported
+0x543a84,CDazeStatusEffect::OnRemove,documented
+0x547e90,CModifySpeedStatusEffect::CopyPersists,documented
+0x551c98,CStunStatusEffect::Clone,documented
 0x5d3d98,CGameScreen::ContinueAloneAfterDisconnect,documented
 0x5c13d8,CGameScreen::SetupCoopProfile,documented
 0x5d6094,CGameScreen::OnAllySentMoneyUpdate,documented
