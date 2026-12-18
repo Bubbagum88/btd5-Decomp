@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 17.56% total, 21.22% named code, 610 functions documented, 2566/18726 named</text>
-<rect x="0" y="30" width="175.6" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 17.57% total, 21.23% named code, 616 functions documented, 2572/18726 named</text>
+<rect x="0" y="30" width="175.7" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="354.4" height="322.2" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
 <rect x="2.0" y="48.0" width="350.4" height="306.2" fill="#8b2b2b" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 1341532 bytes, 5723 functions, 0 named, score 0.0%</title></rect>
@@ -375,7 +375,7 @@
 <rect x="804.7" y="670.5" width="1.0" height="0.3" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>CEvent_ReachabilityChanged_iOSOnly: 4 bytes, 1 functions, 0 named, score 25.0%</title></rect>
 <rect x="804.7" y="670.8" width="1.0" height="1.2" fill="#b06a1c" stroke="#1b1f24" stroke-width="1"><title>4 more classes: 16 bytes, 4 functions, 0 named, score 25.0%</title></rect>
 <rect x="807.7" y="408.3" width="192.3" height="157.7" fill="#11151a" stroke="#1b1f24"/>
-<text x="811.7" y="419.3" fill="#e6edf3" font-size="10" font-weight="bold">Bloons &amp; rounds 25.0%</text>
+<text x="811.7" y="419.3" fill="#e6edf3" font-size="10" font-weight="bold">Bloons &amp; rounds 25.2%</text>
 <rect x="809.7" y="422.3" width="34.0" height="36.8" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CBossFightPopUp: 16712 bytes, 21 functions, 8 named, score 46.9%</title></rect>
 <rect x="809.7" y="459.1" width="34.0" height="35.2" fill="#a6591f" stroke="#1b1f24" stroke-width="1"><title>CBloonvasionScreen: 15968 bytes, 30 functions, 5 named, score 18.4%</title></rect>
 <rect x="809.7" y="494.2" width="34.0" height="35.0" fill="#ae661c" stroke="#1b1f24" stroke-width="1"><title>CBossAbilitiesContainer: 15904 bytes, 22 functions, 2 named, score 23.7%</title></rect>
@@ -413,7 +413,7 @@
 <rect x="913.5" y="485.6" width="18.6" height="16.3" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>CNapalmStatusEffect: 4052 bytes, 16 functions, 2 named, score 13.7%</title></rect>
 <rect x="913.5" y="501.9" width="18.6" height="16.1" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CBossShieldEmitter: 3988 bytes, 9 functions, 1 named, score 9.6%</title></rect>
 <rect x="913.5" y="518.0" width="18.6" height="15.8" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBossUpdatedEvent: 3924 bytes, 7 functions, 0 named, score 0.0%</title></rect>
-<rect x="913.5" y="533.8" width="18.6" height="15.1" fill="#9a4624" stroke="#1b1f24" stroke-width="1"><title>CStunStatusEffect: 3748 bytes, 15 functions, 2 named, score 10.8%</title></rect>
+<rect x="913.5" y="533.8" width="18.6" height="15.1" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>CStunStatusEffect: 3748 bytes, 15 functions, 3 named, score 13.7%</title></rect>
 <rect x="913.5" y="548.9" width="18.6" height="15.0" fill="#ae671c" stroke="#1b1f24" stroke-width="1"><title>CMoveOnCurveStatusEffect: 3732 bytes, 13 functions, 7 named, score 23.9%</title></rect>
 <rect x="932.1" y="485.6" width="16.7" height="16.6" fill="#ab611d" stroke="#1b1f24" stroke-width="1"><title>CCrippleMOABEffect: 3716 bytes, 14 functions, 4 named, score 21.8%</title></rect>
 <rect x="948.8" y="485.6" width="16.5" height="16.6" fill="#9e9b25" stroke="#1b1f24" stroke-width="1"><title>*CRoundFactory: 3664 bytes, 2 functions, 1 named, score 59.1%</title></rect>
@@ -428,7 +428,7 @@
 <rect x="981.8" y="502.3" width="16.2" height="14.1" fill="#8e3129" stroke="#1b1f24" stroke-width="1"><title>SBossFightPopUpData: 3064 bytes, 8 functions, 3 named, score 2.6%</title></rect>
 <rect x="948.6" y="516.4" width="14.1" height="16.1" fill="#913528" stroke="#1b1f24" stroke-width="1"><title>CFreeplayStatusEffect: 3028 bytes, 13 functions, 1 named, score 4.2%</title></rect>
 <rect x="948.6" y="532.5" width="14.1" height="15.9" fill="#859c2c" stroke="#1b1f24" stroke-width="1"><title>CRoundFactory: 2976 bytes, 4 functions, 4 named, score 68.1%</title></rect>
-<rect x="948.6" y="548.4" width="14.1" height="15.6" fill="#933827" stroke="#1b1f24" stroke-width="1"><title>CModifySpeedStatusEffect: 2920 bytes, 15 functions, 4 named, score 5.5%</title></rect>
+<rect x="948.6" y="548.4" width="14.1" height="15.6" fill="#943a27" stroke="#1b1f24" stroke-width="1"><title>CModifySpeedStatusEffect: 2920 bytes, 15 functions, 5 named, score 6.1%</title></rect>
 <rect x="962.6" y="516.4" width="17.8" height="11.8" fill="#903428" stroke="#1b1f24" stroke-width="1"><title>CFoamStatusEffect: 2804 bytes, 13 functions, 2 named, score 3.6%</title></rect>
 <rect x="980.4" y="516.4" width="17.6" height="11.8" fill="#8e3029" stroke="#1b1f24" stroke-width="1"><title>CCamoStatusEffect: 2784 bytes, 13 functions, 1 named, score 2.2%</title></rect>
 <rect x="962.6" y="528.2" width="12.2" height="16.9" fill="#8e3129" stroke="#1b1f24" stroke-width="1"><title>CSignalFlareStatusEffect: 2768 bytes, 13 functions, 2 named, score 2.6%</title></rect>
@@ -436,7 +436,7 @@
 <rect x="986.6" y="528.2" width="11.4" height="16.9" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBloonLeftStoreEvent: 2588 bytes, 5 functions, 0 named, score 0.0%</title></rect>
 <rect x="962.6" y="545.2" width="10.3" height="18.8" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>CBloonSparkEvent: 2588 bytes, 5 functions, 0 named, score 0.0%</title></rect>
 <rect x="972.9" y="545.2" width="9.4" height="18.8" fill="#689d33" stroke="#1b1f24" stroke-width="1"><title>CShredBloon: 2360 bytes, 9 functions, 7 named, score 78.7%</title></rect>
-<rect x="982.4" y="545.2" width="15.6" height="18.8" fill="#b7991e" stroke="#1b1f24" stroke-width="1"><title>16 more classes: 3920 bytes, 35 functions, 9 named, score 49.3%</title></rect>
+<rect x="982.4" y="545.2" width="15.6" height="18.8" fill="#9a9c26" stroke="#1b1f24" stroke-width="1"><title>16 more classes: 3920 bytes, 35 functions, 13 named, score 60.7%</title></rect>
 <rect x="807.7" y="565.9" width="192.3" height="108.1" fill="#11151a" stroke="#1b1f24"/>
 <text x="811.7" y="576.9" fill="#e6edf3" font-size="10" font-weight="bold">Co-op &amp; network 20.0%</text>
 <rect x="809.7" y="579.9" width="32.9" height="47.8" fill="#b06e1c" stroke="#1b1f24" stroke-width="1"><title>CConnectionManager: 22112 bytes, 52 functions, 14 named, score 27.1%</title></rect>
