@@ -695,3 +695,12 @@ addr,name,level
 0x543a84,CDazeStatusEffect::OnRemove,documented
 0x547e90,CModifySpeedStatusEffect::CopyPersists,documented
 0x551c98,CStunStatusEffect::Clone,documented
+0x56a294,CCollectCollectableTask::CCollectCollectableTask,documented
+0x56a338,CCollectCollectableTask::Clone,documented
+0x56a44c,CCollectCollectableTask::Fire,ported
+0x56a500,CCollectCollectableTask::FindCollectable,ported
+0x56a5ec,CCollectCollectableTask::Update,ported
+0x56a724,CCollectCollectableTask::PullStep,ported
+0x56a854,CCollectCollectableTask::OnCollectableRemoved,documented
+0x56b948,CCollectableTask::IsClaimable,ported
+0x446cb0,CWeaponTaskManager::FindTasksInRange,ported
