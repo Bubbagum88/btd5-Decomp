@@ -72,8 +72,8 @@ addr,name,level
 0x585a10,CTrapBloonTask::Fire,ported
 0x575ab8,CMultiFireTask::Fire,ported
 0x565110,CAreaOfEffectTask::Fire,ported
-0x56784c,CChainWeaponTask::Fire,documented
-0x567a50,CChainWeaponTask::Update,documented
+0x56784c,CChainWeaponTask::Fire,ported
+0x567a50,CChainWeaponTask::Update,ported
 0x3e08c0,CTowerFactory::ApplyTowerUpgrade,ported
 0x387eb0,CWeaponFactory::CWeaponFactory,documented
 0x3ef814,CWeaponFactory::CreateTask,ported
@@ -722,3 +722,8 @@ addr,name,level
 0x579570,CProjectile::OnTowerRemoved,ported
 0x579598,CProjectile::OnTowerRemoved_thunk,documented
 0x3d8398,CTowerFactory::ReadIntListAt,named
+0x566d98,CChainWeaponTask::CChainWeaponTask,documented
+0x56746c,CChainWeaponTask::Hit,ported
+0x567008,CChainWeaponTask::Hop,ported
+0x567b80,CChainWeaponTask::Draw,documented
+0x449b34,CBloon::WasHitByID,ported

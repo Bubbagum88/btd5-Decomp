@@ -206,10 +206,42 @@ mode gates, the co-op gate.
   its active flag (+0x10) = Enable; then Destroy (vf 0x1a8). Rocket Storm fires it with
   `RestoreAmmo` (SlotIndex 2, Amount 5) on the rockets weapon, which turns its slot off again with
   `DisableSlotWhenOutOfAmmo` after the fifth volley (`towers-and-timing.md`). Ported in bot #99.
-* **ChainTasks** (`CChainWeaponTask`, Fire 0x56784c / Update 0x567a50; parsed in `CWeaponFactory::CreateTask` 0x3ef814):
-  * Reads `NumPersists` → +0x1d0 (chains started per fire), `NumJumps` → +0x1d4 (hops per chain)
-    and `CutOffDistance` × 0.625 → +0x1d8 (maximum hop distance).
-  * Each hop waits 0.05 s, and the bolt lingers 0.65 s after the last hop.
+* **ChainTasks** (`CChainWeaponTask`, task type 12, ctor 0x566d98; parsed in `CWeaponFactory::CreateTask` 0x3f2470..0x3f2578):
+  * Reads `NumPersists` → +0x1d0 and `NumJumps` → +0x1d4 (int reader 0x381c50), and
+    `CutOffDistance` × 0.625 → +0x1d8 (0x7b3d7c). The ctor zeroes all three.
+  * Fire (vf51 0x56784c), with the weapon's target bloon (none: Destroy):
+    ```
+    id (+0x1e4) = NextProjectileID()               // 0x578b18
+    subtasks (+0x218) = GetSubtasks(...)           // 0x3eebdc
+    state (+0x230) = 0; fade (+0x1f8) = 0.65
+    repeat NumPersists: Hit(target, null)
+    ```
+  * `Hit(bloon, parent)` (0x56746c):
+    ```
+    if bloon.id not in hit (+0x200 vector):
+        each subtask: clone (vf 0x180), add to the task list, Fire at bloon.pos on bloon (vf 0x198)
+        if bloon.type < 0x2000: push id into the bloon's ring (+0x214, 20 entries, count +0x264)
+        hit.push(bloon.id)
+    jumps = parent ? parent.jumps : NumJumps
+    if jumps >= 0: push_back node {timer 0, jumps, bloon.pos, bolt sprite} to the list at +0x1a0
+    ```
+  * Update (vf3 0x567a50): state 0: each node in list order, `timer = dt + timer` (float compare
+    with 0.05); above 0.05 it hops and is removed (nodes added during the walk are reached in the
+    same walk). No node left: state 1. State 1: `fade -= dt`, and Destroy at <= 0 (the bolt
+    sprite's alpha is `fade / 0.65 · 255`, vf55 0x567b80).
+  * `Hop(node)` (0x567008): with the weapon gone (+0xc8 null) Destroy. Else:
+    ```
+    found = FindAllInRange(node.pos, CutOffDistance)      // 0x400bf4; weapon filter + camo rule
+    pick = LAST bloon in found not in hit and !WasHitByID(bloon, id)   // 0x449b34
+    if pick: draw the bolt; repeat NumJumps: node.jumps -= 1; Hit(pick, node)
+    ```
+  * So each hop hits one new bloon and starts nodes with `jumps − 1 … jumps − NumJumps` (those
+    >= 0). A node with J jumps reaches 2^J bloons, and Chain Lightning (4 persists, 3 jumps) hits
+    up to 1 + 4·8 = 33 bloons per bolt, in waves 1, 4, 12, 12, 4 three ticks apart. The Energy
+    Beacon (1 persist, 0 jumps) hits only its target: its node hops and finds a bloon, but the
+    loop runs 0 times.
+  * Ported in BTD5-bot `chain.rs`.
+
 ## 6. Saves
 
 * `CGameProfile::Save` (0x465c08) writes `Game.save`, including:
