@@ -16,9 +16,10 @@ struct TerrainTile {
 class TerrainGrid {
 public:
   TerrainGrid(const unsigned &width, const unsigned &height);
-  bool IsOrNextTo(const int &x, const int &y, const int &terrain) const;
+  bool IsOrNextTo(const unsigned &x, const unsigned &y, const int &terrain) const;
 
   const TerrainTile &At(const int &x, const int &y) const { return tiles.at(y * width + x); }
+  TerrainTile &At(unsigned x, unsigned y) { return tiles.at(y * width + x); }
 
   int pad0;
   unsigned width, height;           // +0x4

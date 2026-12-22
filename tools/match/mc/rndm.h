@@ -18,6 +18,14 @@ public:
     if (log) printf("Rnd Num: %u \n", state);
     return state;
   }
+  // 0 to 1, both included.
+  double Unit() { return Next() / 2147483646.0; }
+  int Side() { return Unit() < 0.5 ? 1 : -1; }
+  unsigned Below(int n) {
+    unsigned r = Next();
+    if (n > 0) r %= n;
+    return r;
+  }
   int seed;
   unsigned state;
   int draws;
