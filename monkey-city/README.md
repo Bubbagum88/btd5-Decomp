@@ -28,3 +28,4 @@ Tower, weapon and mode changes from BTD5: [`docs/tower-changes.md`](docs/tower-c
 City research definitions (tower upgrades bought in buildings, resource upgrades): [`docs/buildings.md`](docs/buildings.md).
 Store (StoreItems.json load, tab filter, sale offers, purchase grants): [`docs/store.md`](docs/store.md).
 Tower research rules (check, timers, Bloonstone finish price, rewarded-ad speedup): [`docs/research.md`](docs/research.md).
+Byte matching (NDK r12b compiler, matched functions, library identification): [`docs/matching.md`](docs/matching.md).
