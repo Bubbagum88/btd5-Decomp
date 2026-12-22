@@ -1,8 +1,8 @@
 # City economy (Monkey City Android 1.13)
 
 What buildings cost, how many a city may own, power and storage, and the income of farms and
-Bloontonium factories. Rust: `monkey-city/sim/src/buildings.rs` in BTD5-bot. Related:
-[buildings.md](buildings.md) (upgrade files), [research.md](research.md), [rewards.md](rewards.md).
+Bloontonium factories. Rust: `buildings.rs` and `placement.rs` in BTD5-bot `monkey-city/sim/src`,
+used by the planner in `monkey-city/planner`. Related: [buildings.md](buildings.md) (upgrade files), [research.md](research.md), [rewards.md](rewards.md).
 Addresses are image offsets. "Manager" is `CCityManager`, "city" is `CCity`.
 
 ## Capturing a tile costs no cash
@@ -68,6 +68,40 @@ Returns a mask; 0 means it can be bought.
 Placing (0xac5da4, and 0xaca568 after a top-up panel) checks power, cash and Bloonstones again and
 spends them. A stored copy is placed for free, with no such checks. If the cost is above the city's cash
 capacity the game shows a capacity panel instead of the cash top-up.
+
+## Where a building can stand
+
+The placement overlay's check is 0xacab98. Positions and sizes are in cells, 4×4 to a tile, so the map is
+240×208 cells. The footprint is `mob_footprint` ("WxH", definition +0x120 / +0x124). All of these must hold:
+
+* the building touches at most `ceil(W / 4)` by `ceil(H / 4)` tiles. A 3×3 building stays inside one tile and
+  a 7×7 farm fills a 2×2 block;
+* no other object is in the way (0xacad58 → 0x8f460c). Paths and fences have their own stacking rules;
+* the city owns every tile (0xacb0ac → 0x715124);
+* no tile is in `disallowTerrain` (+0x140), by the name of its special or its terrain (0x786c44);
+* with `requiresTerrain` (+0x128), at least one tile is in that list (0x786f60). The entry `WaterEdge`
+  means a dry tile with river or lake among its 8 neighbours.
+
+The city buildings are 3×3, 4×4, 7×7 or 3×7 cells, so two of them can't share a tile.
+
+## A new city
+
+Level 1, 0 XP, **1000 cash**, 0 Bloontonium (0x7e6ac8). It owns the 3×3 village (see
+[tile-attacks.md](tile-attacks.md)) with these finished buildings, placed by 0x7b7ba0 from the village's
+top-left tile:
+
+| Tile | Building |
+|---|---|
+| (0, 0) | Windmill |
+| (1, 0), (2, 0) | Monkey Dart Hall |
+| (0, 1) | Monkey Town Hall |
+| (0, 2) | Monkey Bank |
+| (1, 1) to (2, 2) | Banana Farm |
+
+So the village is full, and the first building needs a captured tile. `Default_City.save` lists the same
+buildings one row higher (y 24..26). That file isn't valid JSON (`"TerrainSeed":,`), and the terrain
+generator's village and the real city both use y 25..27, so the simulator uses 25. *Assumed: the file is not
+what a new city starts from.*
 
 ## Building a building
 
