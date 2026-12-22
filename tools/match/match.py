@@ -19,7 +19,8 @@ name` marks a function that computes the same thing but is not byte-equal yet; i
 is listed and does not count.
 
 Usage:  match.py [--game btd5|mc] [--so lib.so] [--cc clang++] [--diff] [--syms] [src.cpp ...]
-Env:    BTD5_SO, MATCH_CC (clang++ 14.0.6); MC_SO, MC_NDK (android-ndk-r12b), MC_CC
+Env:    BTD5_SO, MATCH_CC (clang++ 14.0.6); MC_SO, MC_NDK (android-ndk-r13b),
+        MC_BOOST (unpacked boost_1_63_0), MC_CC
 """
 import argparse, os, re, subprocess, sys, tempfile, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -51,7 +52,8 @@ GAMES = {
                cc=('MC_CC', '{NDK}/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++'),
                functions='../../monkey-city/symbols/android-1.13/functions.csv'),
 }
-NDK = os.environ.get('MC_NDK', TOOLS + 'android-ndk-r12b')
+NDK = os.environ.get('MC_NDK', TOOLS + 'android-ndk-r13b')
+BOOST = os.environ.get('MC_BOOST', TOOLS + 'boost_1_63_0')
 
 
 def read_flags(name):
@@ -59,7 +61,7 @@ def read_flags(name):
     for line in open(os.path.join(HERE, name)):
         line = line.split('#', 1)[0].strip()
         if line:
-            out += line.replace('{NDK}', NDK).split()
+            out += line.replace('{NDK}', NDK).replace('{BOOST}', BOOST).split()
     return out
 
 

@@ -1,6 +1,6 @@
 #!/bin/sh
 # Build Monkey City's third-party code the way the game's copies were built, then
-# name it with libfind.py. Needs MC_NDK (android-ndk-r12b), MC_SO, and in $1 the
+# name it with libfind.py. Needs MC_NDK (android-ndk-r13b), MC_SO, and in $1 the
 # unpacked openssl-1.0.2n, boost_1_63_0 and libpng-1.6.17/zlib-1.2.8 sources.
 #   openssl  GCC 4.9, flags from the "compiler:" string in the binary
 #   boost    clang 3.8 -O2      libpng  clang 3.8 -O3
@@ -8,8 +8,8 @@ set -e
 SRC=$(cd "$1" && pwd); HERE=$(cd "$(dirname "$0")" && pwd); N=$MC_NDK; OUT=${2:-/tmp/mclibs}
 GCCROOT=$N/toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64
 SYS=$N/platforms/android-21/arch-arm64; STL=$N/sources/cxx-stl
-CC="$N/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -target aarch64-none-linux-android -gcc-toolchain $GCCROOT --sysroot=$SYS -fpic -ffunction-sections -funwind-tables -fstack-protector -w"
-CXX="-isystem $STL/llvm-libc++/libcxx/include -isystem $STL/llvm-libc++abi/libcxxabi/include -isystem $N/sources/android/support/include -std=c++11 -fvisibility=hidden -I$SRC/boost_1_63_0"
+CC="$N/toolchains/llvm/prebuilt/linux-x86_64/bin/clang -target aarch64-none-linux-android -gcc-toolchain $GCCROOT --sysroot=$SYS -fpic -ffunction-sections -funwind-tables -fstack-protector -DNDEBUG -fno-strict-aliasing -w"
+CXX="-isystem $STL/llvm-libc++/include -isystem $STL/llvm-libc++abi/include -isystem $N/sources/android/support/include -std=c++11 -fvisibility=hidden -I$SRC/boost_1_63_0"
 mkdir -p "$OUT/cxx" "$OUT/abi" "$OUT/gcc" "$OUT/boost" "$OUT/png" "$OUT/inst"
 AR=$GCCROOT/bin/aarch64-linux-android-ar
 (cd "$OUT/cxx" && "$AR" x "$STL/llvm-libc++/libs/arm64-v8a/libc++_static.a")

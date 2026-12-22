@@ -7,7 +7,7 @@
 // MATCH 0x6817e0 _ZN12CITY_FORMULA11CaptureCashERKiRKfS1_S1_S1_
 // MATCH 0x681818 _ZN12CITY_FORMULA7ProductERKiS1_
 // MATCH 0x681828 _ZN12CITY_FORMULA18CaptureBloonstonesERKiRKfS1_
-// MATCH 0x68184c _ZN12CITY_FORMULA18CaptureBloontoniumERKiRKfS1_
+// MATCH 0x68184c _ZN12CITY_FORMULA18CaptureBloontoniumERKiRKbRKfS1_
 // MATCH 0x681854 _ZN12CITY_FORMULA13SumDifficultyERKjRKfS3_
 // MATCH 0x681870 _ZN12CITY_FORMULA11CaptureTierERKmRKfS3_S3_
 // MATCH 0x6819c4 _ZN12CITY_FORMULA14CaptureTierOneERKjRKfS1_S3_
@@ -19,7 +19,7 @@
 // MATCH 0x681cdc _ZN12CITY_FORMULA10DurationMsEj
 // MATCH 0x681d08 _ZN12CITY_FORMULA5EightEv
 // MATCH 0x681d10 _ZN12CITY_FORMULA4FourEv
-#include "mc_min.h"
+#include "fixed_formulae.h"
 
 // Cash per Bloonstone, a protected value (0x1573f20).
 extern ObfuscatedUInt g_cashPerBloonstone;
@@ -69,7 +69,7 @@ int Product(const int &a, const int &b) { return b * a; }
 int CaptureBloonstones(const int &fixed, const float &perD, const int &d) {
   return (int)((float)fixed + perD * (float)d);
 }
-int CaptureBloontonium(const int &, const float &, const int &) { return 0; }
+int CaptureBloontonium(const int &, const bool &, const float &, const int &) { return 0; }
 
 float SumDifficulty(const unsigned &a, const float &b, const float &c) { return a + b + c; }
 
