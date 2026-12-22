@@ -600,11 +600,11 @@ addr,name,level
 0x5814f0,CSacrificeTask::~CSacrificeTask_deleting,named
 0x581530,CSacrificeTask::Clone,documented
 0x5815d8,CSacrificeTask::PlaceSprite,named
-0x581634,CSacrificeTask::Fire,documented
+0x581634,CSacrificeTask::Fire,ported
 0x581960,CSacrificeTask::SkipSpawnAnimation,documented
-0x581a34,CSacrificeTask::ApplySacrifice,documented
-0x581df8,CSacrificeTask::Update,documented
-0x532240,CWeapon::SetShotModifier,documented
+0x581a34,CSacrificeTask::ApplySacrifice,ported
+0x581df8,CSacrificeTask::Update,ported
+0x532240,CWeapon::SetShotModifier,ported
 0x530fc0,CWeapon::RestartCooldown,documented
 0x531380,CWeapon::GetTower,named
 0x4b7188,CBaseTower::OnWeaponCooldownRestarted,named
