@@ -108,7 +108,8 @@ is 1e37, the float at 0xf6d620 widened, or the same value as a double at 0xf797c
 1. If the profile byte +0xc30 (city +0x8 is the profile) is 0, return false: no XP at all.
    *Meaning of the byte not traced.*
 2. `debt = (int)((float)debt - xp)`. If `debt < 0`: `rem = (double)(-debt)`, `debt = 0`; else `rem = 0`.
-   With `debt` = 0 (the normal case) this just truncates the XP to an int. *Writer of +0xa0 not traced.*
+   With `debt` = 0 (the normal case) this just truncates the XP to an int. The debt grows
+   when a building is removed ([city-economy.md](city-economy.md)).
 3. While `rem > 0`: stop if `target <= 0`; fill (0x7f5040): `add = rem` if `xp + rem <= target`,
    else `target - xp`; `xp = add + xp`; `rem -= add`. If `target <= xp`, level up: add
    `RewardCash[level]` to city cash (+0x1d0, `CCityCashUpdated`) and `RewardBloonstones[level]`
@@ -123,4 +124,4 @@ So `RankXP[i]` is the total XP that ends level i, and leaving level i pays `Rewa
 ## Not traced
 
 * What sets bit 0 of 0xa5b3d0's flags (replay assumed).
-* Profile +0xc30 (gates all XP) and city +0xa0 (XP debt).
+* Profile +0xc30 (gates all XP).
