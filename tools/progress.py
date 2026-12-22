@@ -6,13 +6,14 @@ columns addr,name,level where level is 'named', 'documented', 'ported' or 'decom
 Writes <game>/docs/progress/{progress.svg,badge-*.svg,progress.json}.
 
 Levels, per function, weighted by code size:
-  decompiled  hand-reconstructed and verified (manual.csv level=decompiled)   1.00
+  decompiled  source in tools/match compiles to the same bytes (level=decompiled)  1.00
   documented  behaviour written up in <game>/docs/mechanics (manual.csv level=documented) 0.80
   named       real name known: __PRETTY_FUNCTION__ string, ctor/dtor rule, CObserver<E> handler,
               or manual.csv level=named                                         0.60
   located     placed in a class via vtable slot (Class::vfN)                  0.25
   unknown     only start/size known                                           0.00
-Third-party code (std, boost, json_spirit, libc++abi, ...) is out of scope, shown grey.
+Third-party code (std, boost, json_spirit, libc++abi, ..., and every function in the
+optional library.csv) is out of scope, shown grey.
 
 Usage: python3 -I tools/progress.py btd5/symbols/android-4.8 btd5/docs/progress
 """
@@ -76,6 +77,10 @@ def load(build_dir):
     if os.path.exists(mp):
         for r in csv.DictReader(open(mp)):
             manual[int(r['addr'], 16)] = r
+    library = set()                  # tools/match/libfind.py: identified third-party functions
+    lp = os.path.join(build_dir, 'library.csv')
+    if os.path.exists(lp):
+        library = {int(r['addr'], 16) for r in csv.DictReader(open(lp))}
     funcs = []
     for r in rows:
         a, size, name, src = int(r['addr'], 16), int(r['size']), r['name'], r['source']
@@ -103,7 +108,7 @@ def load(build_dir):
         else:
             f['cls'] = '(unattributed)'
     for f in funcs:
-        f['sub'] = subsystem(f['cls'])
+        f['sub'] = 'Third-party' if f['addr'] in library else subsystem(f['cls'])
     return funcs
 
 

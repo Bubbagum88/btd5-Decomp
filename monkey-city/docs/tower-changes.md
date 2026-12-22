@@ -13,7 +13,8 @@ Source data: the decrypted 1.13 `Assets/JSON` (owner's PC, `monkey-city/data/and
 unencrypted copy of the same build has identical content (only CRLF line endings differ).
 
 Status: the values below are read straight from the JSON. Section 4 traces what the new damage, multi-fire
-and area keys do. The Monkey City sim has no towers yet, so none of this is ported.
+and area keys do. `AngleSpread`, `CeramicModifier` and `BlimpModifier` are
+ported in BTD5-bot (`btd5/sim`); the modifier lists aren't.
 
 ## 1. Balance changes to BTD5 towers
 
@@ -69,8 +70,8 @@ MonkeyEngineerSentry gains `IsAgent: true`.
 - `RankGateway.json`: the Monkey City XP table plus `RewardCash` / `RewardBloonstones` per level (ported in
   `level.rs`, decomp #140).
 
-Whether the MC binary still applies the BTD5 cash-per-pop round falloff from code defaults when the keys are
-missing is **not traced**.
+The BTD5 falloff isn't applied from code either. Pop cash (0xae3968) has its own tiers, from `RoundGenerator.xml`:
+[battle-setup.md](battle-setup.md).
 
 ## 4. New keys: what they do
 
