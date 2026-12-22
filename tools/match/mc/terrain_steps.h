@@ -154,3 +154,28 @@ public:
   boost::shared_ptr<CRndm> random;  // +0x8
   const CTerrainDefinitionManager *definitions;  // +0x18
 };
+
+// The special tiles, in the order of TerrainDefinitionsSpecial.json.
+enum Special {
+  kWattleTrees, kTranquilGlade, kGlacier, kShipwreck, kPhaseCrystal, kStickySapPlant, kConsecratedGround,
+  kMoabGraveyard, kCaves, kHeliCrash, kBloonchipperBlueprint, kSubmarineAlliance, kEngineerRescue, kEventMission
+};
+
+// A special tile to place: on which tiles, how far from the village and how big.
+struct SpecialRequest {
+  SpecialRequest(int s, std::vector<Point> *t, int first, int last, float w, float h)
+      : special(s), tiles(t), distance(first, last), size(w, h) {}
+  int special;
+  std::vector<Point> *tiles;        // +0x8
+  Point distance;                   // +0x10, first and last
+  Vec2 size;                        // +0x18
+};
+
+class CTerrainGenStep_Specials {
+public:
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
+  bool Place(TerrainGrid &grid, const Rect &village, const int &special, std::vector<Point> &tiles,
+             const unsigned &start, const unsigned &first, const unsigned &last, const Vec2 &size);
+  boost::shared_ptr<CRndm> random;  // +0x8
+  const CTerrainDefinitionManager *definitions;  // +0x18
+};

@@ -23,6 +23,9 @@
 // MATCH 0x86837c _ZN27CTerrainGenStep_GroundTypes3RunER11TerrainGridRK4Rect
 // MATCH 0x869248 _ZN24CTerrainGenStep_Treasure3RunER11TerrainGridRK4Rect
 // MATCH 0x869a00 _ZN24CTerrainGenStep_Beautify3RunER11TerrainGridRK4Rect
+// MATCH 0x86ce00 _ZNK11TerrainGrid14TilesByTerrainEv
+// MATCH 0x868440 _ZN24CTerrainGenStep_Specials3RunER11TerrainGridRK4Rectj
+// NEAR  0x868d34 _ZN24CTerrainGenStep_Specials5PlaceER11TerrainGridRK4RectRKiRNSt6__ndk16vectorI5PointNS7_9allocatorIS9_EEEERKjSF_SF_RK4Vec2
 #include <math.h>
 #include "terrain_steps.h"
 
@@ -357,13 +360,7 @@ bool CTerrainGenStep_GroundTypes::Run(TerrainGrid &grid, const Rect &) {
   return true;
 }
 
-struct Vec2 {
-  Vec2() {}
-  Vec2(float x_, float y_) : x(x_), y(y_) {}
-  float x, y;
-};
-
-inline bool CanHoldChest(const TerrainTile &tile, const Rect &village, const unsigned &x, const unsigned &y) {
+inline bool IsFree(const TerrainTile &tile, const Rect &village, const unsigned &x, const unsigned &y) {
   switch (tile.Terrain()) {
     case kRiver:
     case kLake:
@@ -372,6 +369,114 @@ inline bool CanHoldChest(const TerrainTile &tile, const Rect &village, const uns
   }
   if (tile.Special() != -1 || tile.chest != 0) return false;
   return !village.Contains(x, y);
+}
+
+std::vector<std::vector<Point> > TerrainGrid::TilesByTerrain() const {
+  std::vector<std::vector<Point> > lists;
+  lists.resize(kNoTerrain);
+  int x = 0, y = 0;
+  for (std::vector<TerrainTile>::const_iterator tile = tiles.begin(); tile != tiles.end(); ++tile) {
+    if (tile->Terrain() != -1) lists[tile->Terrain()].push_back(Point(x, y));
+    if (++x == width) {
+      x = 0;
+      ++y;
+    }
+  }
+  return lists;
+}
+
+template <class T> inline void Shuffle(std::vector<T> &list, const boost::shared_ptr<CRndm> &random) {
+  for (unsigned i = 0; i < list.size(); ++i) std::swap(list[random->Below(list.size())], list[i]);
+}
+
+static inline bool Fits(TerrainGrid &grid, const Rect &village, const Point &at, const Vec2 &size) {
+  bool fits = true;
+  if (size.x > 1 || size.y > 1)
+    for (int j = 0; j < size.y; ++j) {
+      for (int i = 0; i < size.x; ++i) {
+        unsigned x = at.x + i, y = at.y + j;
+        if ((int)x >= (int)grid.width || (int)y >= (int)grid.height) return false;
+        const TerrainTile &tile = grid.At(x, y);
+        switch (tile.Terrain()) {
+          case kRiver:
+          case kLake:
+          case kEdge:
+            return false;
+        }
+        if (tile.Special() != -1 || tile.chest != 0) return false;
+        fits &= !village.Contains(x, y);
+        if (!fits) break;
+      }
+      if (!fits) return false;
+    }
+  return fits;
+}
+
+// Scans the distances first..last, from start and around, for a tile where the special fits. If
+// there is none, takes the nearest tile further away than first.
+bool CTerrainGenStep_Specials::Place(TerrainGrid &grid, const Rect &village, const int &special,
+                                     std::vector<Point> &tiles, const unsigned &start, const unsigned &first,
+                                     const unsigned &last, const Vec2 &size) {
+  Shuffle(tiles, random);
+  unsigned range = last - first;
+  unsigned from = start;
+  while (from < first) from += range;
+  while (from > last) from -= range;
+  unsigned nearest = 0;
+  Point nearestAt;
+  for (unsigned d = from; d < from + range; ++d) {
+    unsigned wanted = d > last ? d - range : d;
+    for (std::vector<Point>::iterator p = tiles.begin(); p != tiles.end(); ++p) {
+      TerrainTile &tile = grid.At((unsigned)p->x, (unsigned)p->y);
+      if (tile.Special() != -1) continue;
+      unsigned distance = VillageDistance(village, p->x, p->y);
+      if (distance > first && (nearest == 0 || distance < nearest)) {
+        nearest = distance;
+        nearestAt = *p;
+      }
+      if (distance == wanted && Fits(grid, village, *p, size)) {
+        tile.SetSpecial(special);
+        return true;
+      }
+    }
+  }
+  if (nearest == 0) return false;
+  grid.At((unsigned)nearestAt.x, (unsigned)nearestAt.y).SetSpecial(special);
+  return true;
+}
+
+bool CTerrainGenStep_Specials::Run(TerrainGrid &grid, const Rect &village, unsigned city) {
+  std::vector<std::vector<Point> > lists = grid.TilesByTerrain();
+  std::vector<SpecialRequest> requests;
+  requests.push_back(SpecialRequest(kWattleTrees, &lists[kForest], 3, 20, 1, 1));
+  requests.push_back(SpecialRequest(kTranquilGlade, &lists[kHeavyForest], 3, 20, 1, 1));
+  requests.push_back(SpecialRequest(kGlacier, &lists[kSnow], 3, 20, 1, 1));
+  requests.push_back(SpecialRequest(kShipwreck, &lists[kLake], 3, 20, 1, 1));
+  requests.push_back(SpecialRequest(kPhaseCrystal, &lists[kVolcano], 7, 20, 1, 2));
+  requests.push_back(SpecialRequest(kStickySapPlant, &lists[kJungle], 3, 20, 1, 1));
+  requests.push_back(SpecialRequest(kConsecratedGround, &lists[kJungle], 6, 20, 3, 3));
+  requests.push_back(SpecialRequest(kMoabGraveyard, &lists[kDesert], 5, 20, 1, 1));
+  requests.push_back(SpecialRequest(kCaves, &lists[kMountain], 3, 20, 1, 1));
+  requests.push_back(SpecialRequest(kHeliCrash, &lists[kHills], 4, 5, 1, 1));
+  requests.push_back(SpecialRequest(kBloonchipperBlueprint, &lists[kMountain], 4, 5, 1, 1));
+  requests.push_back(SpecialRequest(kSubmarineAlliance, &lists[kLake], 4, 5, 1, 1));
+  requests.push_back(SpecialRequest(kEngineerRescue, &lists[kHeavyForest], 4, 5, 1, 1));
+  if (city > 1) requests.push_back(SpecialRequest(kEventMission, &lists[kGrass], 3, 4, 1, 1));
+
+  std::vector<SpecialRequest *> order;
+  for (std::vector<SpecialRequest>::iterator r = requests.begin(); r != requests.end(); ++r) {
+    const CTerrainDefinition *definition = definitions->GetSpecial(r->special);
+    if (definition)
+      for (int i = 0; i < definition->perMap; ++i) order.push_back(&*r);
+  }
+  Shuffle(order, random);
+  float start = 3;
+  for (std::vector<SpecialRequest *>::iterator it = order.begin(); it != order.end(); ++it) {
+    SpecialRequest *r = *it;
+    start += 0.5f;
+    if (!Place(grid, village, r->special, *r->tiles, start, r->distance.x, r->distance.y, r->size)) return false;
+  }
+  return true;
 }
 
 bool CTerrainGenStep_Treasure::Run(TerrainGrid &grid, const Rect &village) {
@@ -396,7 +501,7 @@ bool CTerrainGenStep_Treasure::Run(TerrainGrid &grid, const Rect &village) {
       pos.x = column;
       unsigned x = pos.x, y = pos.y;
       TerrainTile &tile = grid.At(x, y);
-      if (CanHoldChest(tile, village, x, y)) {
+      if (IsFree(tile, village, x, y)) {
         tile.chest = chest.second;
         break;
       }
@@ -415,7 +520,7 @@ bool CTerrainGenStep_Treasure::Run(TerrainGrid &grid, const Rect &village) {
       Vec2 pos(column, (int)random->Below(grid.height - 2));
       unsigned x = pos.x, y = pos.y;
       TerrainTile &tile = grid.At(x, y);
-      if (CanHoldChest(tile, village, x, y)) {
+      if (IsFree(tile, village, x, y)) {
         tile.chest = 2;
         placed = true;
       } else if ((int)++tries >= 500) {
