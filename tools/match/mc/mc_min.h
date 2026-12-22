@@ -11,6 +11,8 @@ extern template float Clamp<float>(const float &, const float &, const float &);
 extern template int Clamp<int>(const int &, const int &, const int &);
 
 #include <stdlib.h>
+#include <time.h>
+#include <boost/random/linear_congruential.hpp>
 #include <string>
 
 void ReportTamper(const std::string &what);  // 0xb7de28
@@ -20,7 +22,17 @@ void ReportTamper(const std::string &what);  // 0xb7de28
 // visible: callers of Set only tail-call when the compiler knows that Set does
 // not keep the reference.
 template <class T> struct MaskedCopy {
-  MaskedCopy();                                // 0x672bc0 int
+  // The first value of each type fills its key table: 0x40 to 0xff, seeded with the time.
+  MaskedCopy() {
+    if (!ready) {
+      boost::random::minstd_rand random(time(0));
+      for (unsigned i = 0; i < 16; ++i)
+        for (unsigned j = 0; j < sizeof(T); ++j) kKeys[i][j] = random() % 0xc0 + 0x40;
+      key = rand() % 16;
+      ready = true;
+    }
+    Set(T());
+  }
   void Set(const T &v) {
     value = v;
     key = rand() % 16;
@@ -33,16 +45,23 @@ template <class T> struct MaskedCopy {
   }
   T value;
   unsigned char key;
+  static bool ready;
   static unsigned char kKeys[16][sizeof(T)];
 };
 
 template <class T> class Obfuscated {
 public:
-  Obfuscated() {}
+  Obfuscated() { Set(T()); }
   Obfuscated(const T &v) { Set(v); }
+  Obfuscated(const Obfuscated &o) { Set(o.Get()); }
+  Obfuscated &operator=(const Obfuscated &o) {
+    Set(o.Get());
+    return *this;
+  }
   T Get() const;
   void Set(const T &v);
   void operator=(T v) { Set(v); }
+  void operator+=(const T &v) { Set(Get() + v); }
   MaskedCopy<T> a, b;
 };
 

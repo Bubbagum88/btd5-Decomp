@@ -1,21 +1,7 @@
 // Rules for starting a tower upgrade's research. Names are ours.
-// MATCH 0x8e29cc _Z23CanResearchTowerUpgradeRK11GameSystemsPK13TowerResearchRK15UpgradeResearchPK8Buildingij
+// MATCH 0x8e29cc _Z23CanResearchTowerUpgradeRK11GameSystemsPK13TowerUpgradesRK15UpgradeResearchPK8Buildingij
 #include "buildings.h"
 #include "profile.h"
-
-struct TowerResearch {
-  unsigned long Id() const { return id; }
-  unsigned long id;
-};
-
-struct UpgradeResearch {
-  char pad0[0x18];
-  ObfuscatedInt cash;                   // +0x18
-  ObfuscatedInt bloonstones;            // +0x28
-  char pad38[0x20];
-  ObfuscatedInt minLevel;               // +0x58
-  std::vector<std::string> buildings;   // +0x68, all must be built
-};
 
 enum ResearchBlocker {
   kOwned = 1, kNeedsPreviousLevel = 2, kBuildingBusy = 4, kCityLevelTooLow = 8,
@@ -24,7 +10,7 @@ enum ResearchBlocker {
 };
 
 // Zero = the research can start.
-unsigned short CanResearchTowerUpgrade(const GameSystems &systems, const TowerResearch *tower, const UpgradeResearch &upgrade,
+unsigned short CanResearchTowerUpgrade(const GameSystems &systems, const TowerUpgrades *tower, const UpgradeResearch &upgrade,
                                  const Building *building, int level, unsigned path) {
   unsigned short out = 0;
   if (!tower) return kNoTower;

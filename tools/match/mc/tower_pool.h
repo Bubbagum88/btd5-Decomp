@@ -11,6 +11,8 @@ public:
   int GetUnavailable(const unsigned long &tower) const;
   bool Contains(const unsigned long &tower) const;
   bool Take(unsigned long tower);
+  void Give(unsigned long tower);
+  void GiveUnavailable(unsigned long tower);
 
   std::map<unsigned long, ObfuscatedUInt> available;     // +0x0
   std::map<unsigned long, ObfuscatedUInt> unavailable;   // +0x18

@@ -3,6 +3,8 @@
 #pragma once
 #include <string>
 #include <vector>
+#include <map>
+#include <boost/function.hpp>
 #include <boost/shared_ptr.hpp>
 #include <boost/unordered_map.hpp>
 #include <boost/weak_ptr.hpp>
@@ -10,12 +12,30 @@
 
 typedef unsigned BuildingId;   // FNV-1a hash of the building's name
 
+struct UpgradeResearch {
+  char pad0[0x18];
+  ObfuscatedInt cash;                   // +0x18
+  ObfuscatedInt bloonstones;            // +0x28
+  char pad38[0x10];
+  ObfuscatedInt xp;                     // +0x48
+  ObfuscatedInt minLevel;               // +0x58
+  std::vector<std::string> buildings;   // +0x68, all must be built
+};
+
+struct TowerUpgrades {
+  unsigned long Id() const { return id; }
+  unsigned long id;                     // the tower type
+  std::string name;                     // +0x8
+  const UpgradeResearch *upgrades[2][4];  // +0x20
+};
+
 struct BuildingDefinition {
   int RequirementCount() const;                 // 0x787520
   std::string GetRequirement(int i) const;      // 0x78753c
+  std::string GetTowerName(int i) const;        // 0x787410
   BuildingId id;
   char pad4[0x1c];
-  unsigned long kind;            // +0x20, one bit per kind
+  unsigned long kind;            // +0x20, one bit per kind; the tower type for tower buildings
   char pad28[0x38];
   ObfuscatedInt cash;            // +0x60
   ObfuscatedInt bloonstones;     // +0x70
@@ -25,9 +45,13 @@ struct BuildingDefinition {
   ObfuscatedInt maxCount;        // +0xd0, negative = no limit
   ObfuscatedInt levelsPerExtra;  // +0xe0
   ObfuscatedInt power;           // +0xf0
-  char pad100[0xa0];
+  char pad100[0x10];
+  ObfuscatedInt towers;          // +0x110, how many towers it gives in battles
+  char pad120[0x50];
+  std::vector<std::string> towerNames;  // +0x170, for category 1
+  char pad188[0x18];
   std::vector<int> specialItems; // +0x1a0
-  int category;                  // +0x1b8, 1 = towers are researched here
+  int category;                  // +0x1b8, 0 = gives towers, 1 = towers are researched here
 };
 
 // Why a building can't be placed. Zero = it can.
@@ -45,8 +69,9 @@ struct Building {
   BuildingId id;                 // +0x20
   char pad24[7];
   signed char level;             // +0x2b
-  struct { unsigned char tier : 4, path : 4; } research;  // +0x2c
-  unsigned char built : 1, damaged : 1, moving : 1, researching : 1, upgrading : 1;  // +0x2d
+  struct { unsigned char path : 4, tier : 4; } research;  // +0x2c
+  unsigned char built : 1, damaged : 1, moving : 1, researching : 1, upgrading : 1,
+      abducted : 1;              // +0x2d, abducted = Monkeys from Space
 };
 
 class CBuildingTimer {
@@ -62,12 +87,13 @@ public:
 
 struct TimerEntry {
   boost::shared_ptr<CBuildingTimer> timer;
-  char pad10[0x20];
+  boost::function<void()> onDone;  // +0x10
 };
 
 struct CityState {
   boost::shared_ptr<CBuildingTimer> FindTimer(const Building *b) const;
   Building *FindBuildingById(BuildingId id) const;
+  void RemoveTimer(const Building *b);
   char pad0[0x10];
   std::vector<int> ownedTiles;                         // +0x10
   char pad28[0xe8];
@@ -90,15 +116,16 @@ const BuildingId &GetSpecialBuildingId(const int &which);     // 0x7881b4
 
 // Timers of the current city. The complete functions run when a timer has ended.
 void BreakBuilding(GameSystems &systems, Building *b);              // 0x77e580
-void CompleteTimer(GameSystems &systems, const Building *b);        // 0x77c630
-void StartTowerResearch(GameSystems &systems, Building *b, int tier, int path,
+void CompleteTimer(GameSystems &systems, Building *b);        // 0x77c630
+void StartTowerResearch(GameSystems &systems, Building *b, int path, int tier,
                         unsigned long start, unsigned long end);    // 0x77fffc
 void AddTimer(GameSystems &systems, Building *b, unsigned long start, unsigned long end, bool show);  // 0x77e638
 void CompleteConstruction(GameSystems &systems, const Building *b);   // 0x77c6a8
 void CompleteRepair(GameSystems &systems, const Building *b);         // 0x77c904
 void CompleteUpgrade(GameSystems &systems, const Building *b);        // 0x77cbf8
 void CompleteMove(GameSystems &systems, const Building *b);           // 0x77cf2c
-void CompleteTowerResearch(GameSystems &systems, const Building *b);  // 0x77d248
+void CompleteTowerResearch(GameSystems &systems, Building *b);        // 0x77d248
+void SaveBuildingTimer(GameSystems &systems, Building *b, CityState *city, int why);  // 0x77d770
 
 struct CityModifiers {
   float Get(const std::string &name, const std::string &detail) const;  // 0x76bd94
@@ -116,6 +143,10 @@ public:
   int OwnsSpecialItem(int id) const;                   // 0x715b3c
   void AddPowerUsed(const Building &b);
   int GetCashCapacity() const;
+  const TowerUpgrades *FindTower(const std::string &name) const;       // 0x714128
+  const BuildingDefinition *FindDefinition(BuildingId id) const;
+  void SetBuildingLevel(BuildingId id, int level);     // 0x7180b0
+  std::map<unsigned long, BuildingId> BuildingsByTower() const;
 
   CityState *State() const { return state.lock().get(); }
   std::vector<int> &OwnedTiles() const { return state.lock()->ownedTiles; }

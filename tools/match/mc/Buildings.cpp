@@ -4,7 +4,7 @@
 // MATCH 0x7136c4 _ZNK9CityState16FindBuildingByIdEj
 // MATCH 0x77f0f8 _ZNK9CityState9FindTimerEPK8Building
 // MATCH 0x77e580 _Z13BreakBuildingR11GameSystemsP8Building
-// MATCH 0x77c630 _Z13CompleteTimerR11GameSystemsPK8Building
+// MATCH 0x77c630 _Z13CompleteTimerR11GameSystemsP8Building
 // MATCH 0x77fffc _Z18StartTowerResearchR11GameSystemsP8Buildingiimm
 // MATCH 0x7ff0d8 _ZNK7Profile22GetStoredBuildingCountEj
 #include <algorithm>
@@ -48,7 +48,7 @@ void BreakBuilding(GameSystems &systems, Building *b) {
   systems.bus->Post(new CUpdateBuildingGraphic(b));
 }
 
-void CompleteTimer(GameSystems &systems, const Building *b) {
+void CompleteTimer(GameSystems &systems, Building *b) {
   if (!b->built)
     CompleteConstruction(systems, b);
   else if (b->damaged)
@@ -63,7 +63,7 @@ void CompleteTimer(GameSystems &systems, const Building *b) {
 }
 
 // Restarting with a longer time than what is left on the building's timer is ignored.
-void StartTowerResearch(GameSystems &systems, Building *b, int tier, int path, unsigned long start,
+void StartTowerResearch(GameSystems &systems, Building *b, int path, int tier, unsigned long start,
                         unsigned long end) {
   if (b->def->category != 1) return;
   unsigned long nowMs = g_clock.nowMs;
@@ -75,8 +75,8 @@ void StartTowerResearch(GameSystems &systems, Building *b, int tier, int path, u
   }
   b->start = start;
   b->end = end;
-  b->research.tier = tier;
   b->research.path = path;
+  b->research.tier = tier;
   b->researching = 1;
   b->upgrading = 0;
   if (remaining && (long)(end - nowMs / 1000) > remaining) return;

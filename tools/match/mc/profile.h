@@ -22,6 +22,7 @@ public:
   bool SpendCash(unsigned amount);
   void AddBloontonium(unsigned amount);
   bool IsTowerUpgradeOwned(const unsigned long &tower, unsigned path, int level) const;
+  int CountUpgradesFrom(const unsigned long &tower, int level) const;
   GameSystems *systems;
   Profile *profile;
   char pad10[0x20];
