@@ -1,5 +1,6 @@
 // CTileGrid. Offsets from the disassembly, names ours.
 #pragma once
+#include "terrain_grid.h"
 #include "tile.h"
 
 class CTileGrid {

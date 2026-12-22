@@ -73,7 +73,7 @@ addr,name,level
 0x86d540,CTile::GetBattleDifficulty,decompiled
 0x681854,CITY_FORMULA::SumDifficulty,decompiled
 0x86d34c,CTile::CTile,decompiled
-0x86c540,CTileGrid::CreateTiles,named
+0x86c540,CTileGrid::CreateTiles,decompiled
 0x8f324c,CTileGrid::GetTile,decompiled
 0x76a4d0,CSpecialItemManager::LoadDefinitionData,documented
 0x861cd4,SpecialItemIdFromString,documented
@@ -600,3 +600,10 @@ addr,name,level
 0x8532b8,std::__sort4<bool (*&)(RoundTheme; RoundTheme); RoundTheme*>,decompiled
 0x853bd8,std::__sort5<bool (*&)(RoundTheme; RoundTheme); RoundTheme*>,decompiled
 0x848fac,ThemeLess,decompiled
+0x86c888,TerrainGrid::SetOverlays,decompiled
+0x872dd0,CTileSprites::Overlay,decompiled
+0x872e30,CTileSprites::Ground,decompiled
+0x872f00,CTileSprites::Terrain,decompiled
+0x872f74,CTileSprites::Special,decompiled
+0x872df8,CTileSprites::Overlay2,decompiled
+0x872f90,CTileSprites::Special2,decompiled

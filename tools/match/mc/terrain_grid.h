@@ -1,6 +1,7 @@
 // The tile grid of the terrain generator. Offsets from the disassembly, names ours.
 #pragma once
 #include <vector>
+#include <boost/shared_ptr.hpp>
 #include "mc_min.h"
 
 const int kNoTerrain = 13, kNoGround = 4, kNoSpecial = 15;
@@ -40,10 +41,18 @@ struct TerrainTile {
   TileRolls rolls;                  // +0x8
 };
 
+class CTile;
+class CTileGrid;
+class CTileSprites;
+struct TileDefinitions;
+
 class TerrainGrid {
 public:
   TerrainGrid(const unsigned &width, const unsigned &height);
   std::vector<std::vector<Point> > TilesByTerrain() const;
+  bool CreateTiles(const boost::shared_ptr<CTileGrid> &grid, const boost::shared_ptr<CTileSprites> &sprites,
+                   const TileDefinitions &definitions);
+  void SetOverlays(CTile *tile, boost::shared_ptr<CTileSprites> sprites);
   bool IsOrNextTo(const unsigned &x, const unsigned &y, const int &terrain) const;
 
   const TerrainTile &Get(const int &x, const int &y) const { return tiles.at(y * width + x); }

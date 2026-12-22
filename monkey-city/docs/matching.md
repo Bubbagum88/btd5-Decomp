@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-22: 463 functions (175.3 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-22: 471 functions (177.8 KB) match byte for byte, and 5,671
 library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
@@ -46,6 +46,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `Tile.cpp`, `TileSort.cpp`, `TileDefinition.cpp`, `TileGrid.cpp`, `OwnedTiles.cpp` | all of `CTile`: difficulty, rewards, drawing; tracks, neighbours, owned tiles |
 | `CityManager.cpp`, `Buildings.cpp`, `BuildingTimer.cpp`, `CollectionTimer.cpp`, `City.cpp`, `Currency.cpp`, `Research.cpp` | building counts and limits, build blockers, timers, farm and factory income, tower research, city XP and levels, cash and Bloonstone changes |
 | `TerrainGenerator.cpp`, `TerrainSeeds.cpp`, `Perlin.cpp` | the whole city map generator: seeds, noise, tile grid, `Generate` (8,200 bytes) and its 16 steps |
+| `CityTiles.cpp`, `TileSprites.cpp` | the generated map turned into the city's tiles, the borders between grounds, which picture a tile gets |
 | `Tower.cpp`, `TowerModifiers.cpp`, `TowerPool.cpp`, `Bloon.cpp`, `BloonWave.cpp` | order in which towers act, tower random numbers, Monkey Knowledge changes, towers left for a battle, bloon speed and hit checks, all of `CBloonWave` (bloons of a wave, their camo, regen and contested territory effects) |
 | `GameRules.cpp`, `Knowledge.cpp`, `UpgradeMask.cpp` | tower and upgrade prices in a battle, bloon health and speed scaling, knowledge ranks |
 | `AttackTilePanel.cpp`, `MVMTile.cpp` | difficulty and capture tier of an attack, when it can be skipped |
@@ -174,6 +175,9 @@ What usually decided the last differing words:
 - **`__FILE__` and `__LINE__`** in library headers end up in the code; `#line` sets them.
 - **Early returns.** `if (ok) return;` inside a `try`, with the error text in an `else`, keeps two copies of
   the destructor call; an early return for the error merges them.
+- **Order of `&&` tests** matters even when the instructions come out in the same order: it decides which
+  jumps skip a test already known to fail.
+- **`std::array`**: `rand() % list.size()` keeps the 64-bit division that `% 5` loses.
 - When a few words are left, generate variants: compiling 1,000 small sources takes about
   half a minute, and the ones that match show which choice mattered.
 
