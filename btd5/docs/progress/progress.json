@@ -5,7 +5,7 @@
   "score": 0.1763,
   "named_code": 0.2133,
   "documented_code": 0.065,
-  "documented_functions": 638,
+  "documented_functions": 639,
   "decompiled_code": 0.0,
   "by_level": {
     "decompiled": {
@@ -13,8 +13,8 @@
       "bytes": 0
     },
     "documented": {
-      "functions": 638,
-      "bytes": 433716
+      "functions": 639,
+      "bytes": 433776
     },
     "named": {
       "functions": 1949,
@@ -25,8 +25,8 @@
       "bytes": 944288
     },
     "unknown": {
-      "functions": 11782,
-      "bytes": 4307836
+      "functions": 11781,
+      "bytes": 4307776
     }
   },
   "third_party": {

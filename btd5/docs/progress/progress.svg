@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 17.63% total, 21.33% named code, 638 functions documented, 2587/18726 named</text>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 17.63% total, 21.33% named code, 639 functions documented, 2588/18726 named</text>
 <rect x="0" y="30" width="176.3" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="354.4" height="322.2" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
@@ -73,7 +73,7 @@
 <rect x="308.0" y="471.1" width="22.3" height="22.7" fill="#b58d1e" stroke="#1b1f24" stroke-width="1"><title>CBeeSwarmMovement: 6324 bytes, 26 functions, 14 named, score 42.9%</title></rect>
 <rect x="330.3" y="471.1" width="22.2" height="22.7" fill="#9b4724" stroke="#1b1f24" stroke-width="1"><title>BA_UploadFile: 6284 bytes, 21 functions, 0 named, score 11.2%</title></rect>
 <rect x="164.7" y="493.7" width="2.8" height="178.3" fill="#8d2e2a" stroke="#1b1f24" stroke-width="1"><title>PNG_In_Memory: 6184 bytes, 35 functions, 0 named, score 1.4%</title></rect>
-<rect x="167.5" y="493.7" width="185.0" height="178.3" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>223 more classes: 412556 bytes, 1700 functions, 335 named, score 18.0%</title></rect>
+<rect x="167.5" y="493.7" width="185.0" height="178.3" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>223 more classes: 412556 bytes, 1700 functions, 336 named, score 18.0%</title></rect>
 <text x="170.5" y="504.7" fill="#f0f6fc" font-size="9">223 more classes</text>
 <rect x="354.4" y="34.0" width="275.7" height="379.9" fill="#11151a" stroke="#1b1f24"/>
 <text x="358.4" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Game core 25.1%</text>
