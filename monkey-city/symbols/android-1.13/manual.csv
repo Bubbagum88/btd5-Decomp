@@ -287,3 +287,14 @@ addr,name,level
 0x8f460c,FindObjectInCells,documented
 0x7b7ba0,PlaceStartingBuildings,ported
 0x7e6ac8,CCity::Reset,documented
+0x7681a8,RoundManager::StartNextRound,documented
+0x7681e8,RoundManager::StartRound,documented
+0x767ac0,RoundManager::SetRound,documented
+0x85e018,CTile::GetTrack,ported
+0x859a08,CGameRules::GetTowerPrice,ported
+0x7f4538,AddCash,documented
+0xad80e4,CGameScreen::ResetGame,documented
+0xae1c4c,CGameScreen::OnRoundEnded,ported
+0xae3968,CGameScreen::HandleEvent(CBloonPoppedEvent),ported
+0xadcbf4,CGameScreen::ApplyAdditionalRules,documented
+0xae34a4,CGameScreen::ApplyFastForward,documented

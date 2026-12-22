@@ -69,8 +69,8 @@ MonkeyEngineerSentry gains `IsAgent: true`.
 - `RankGateway.json`: the Monkey City XP table plus `RewardCash` / `RewardBloonstones` per level (ported in
   `level.rs`, decomp #140).
 
-Whether the MC binary still applies the BTD5 cash-per-pop round falloff from code defaults when the keys are
-missing is **not traced**.
+The BTD5 falloff isn't applied from code either. Pop cash (0xae3968) has its own tiers, from `RoundGenerator.xml`:
+[battle-setup.md](battle-setup.md).
 
 ## 4. New keys: what they do
 

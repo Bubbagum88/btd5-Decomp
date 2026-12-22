@@ -7,6 +7,8 @@ Port: BTD5-bot `monkey-city/sim/src/rounds/`.
 
 ## Inputs for a plain tile (battle setup 0xa67370)
 
+The rest of the setup (track, lives, cash): [battle-setup.md](battle-setup.md).
+
 For a tile without a special (a special uses its mission's settings: difficulty +4, bloon flag +8,
 theme +0xc, round mods +0x48; not ported):
 
