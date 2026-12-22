@@ -364,7 +364,7 @@ addr,name,level
 0x54a464,CMoveToPathStatusEffect::OnRemove,documented
 0x448c64,CBloon::GetBaseSpeed,ported
 0x821f4c,Math::Lerp,ported
-0x821d80,Math::Sqrtf,documented
+0x821d80,Math::Sqrtf,ported
 0x3bc18c,CGameRuleFactory::ApplyAdjustment,ported
 0x3c1de4,CGameSetupFactory::ApplyAdjustment,ported
 0x4b1894,CGameRules::GetBloonHealthMultiplier,ported

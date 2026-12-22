@@ -88,8 +88,31 @@ ability that is also in a sequence updates twice in a tick.
 So a Flash Bomb Ninja fires its bomb a quarter as often as a side-by-side model would, and
 its shurikens wait for the bomb's cooldown. Ported in BTD5-bot `Sim::update_tower_weapons`.
 
-After either loop: the tower angle is averaged over `TargetsIndependently` weapons when
-`RotatesToTarget` (+0x219) is set (not ported yet), and when `SlotsToFireEveryNShots` (+0x2b8) is
+After either loop, the facing average (0x4b8178..0x4b82c0). Each loop sets a flag when a weapon it
+updates has `TargetsIndependently` (+0x118); the ability pass of the sequence path does not. With the
+flag and the tower's `RotatesToTarget` (+0x219):
+
+```
+sum = (0, 0); n = 0
+for k, slot in slots:
+    w = slot.weapon                                              // 0x4befc4
+    if IsWeaponActive(stack, slot.active, k) and w and !w.ManuallyFired(+0xef)
+            and w.RotatesToTarget(+0xed) and w.TargetsIndependently(+0x118)
+            and w.ShowRange(+0x17e) and w.target(+0xc0):
+        v = w.aim(+0xc8); l = fsqrt(fmadd(v.x, v.x, v.y·v.y))    // 0x821d80
+        if l != 0: v = v / l
+        sum += v; n += 1
+if n:
+    a = (float)atan2((double)(sum.y / n), (double)(sum.x / n))   // 0x821e80
+    if a < 0: a += 6.2831855
+    tower.SetAngle(a · 180 / 3.1415927 + 90)                     // vf 0xc8
+```
+
+The weapon's `RotatesToTarget` (+0xed) defaults to true: the ctor (0x530b38) stores the halfword
+0x101 at +0xed, so `RequiresTargetToFire` (+0xee) defaults to true too. Robo Monkey and
+Technological Terror face between their two arms' targets. Ported in BTD5-bot `Sim::average_facing`.
+
+When `SlotsToFireEveryNShots` (+0x2b8) is
 not empty and the counter +0x2d4 reached `NumberOfShotsToFire` (+0x2d0), the listed slots whose
 weapon is idle (state 2) get vf 0x68 and 0x530fc0, and the counter resets. That loop reads its
 slot indices from the wrong list ([known-bugs.md](../known-bugs.md) #48).
