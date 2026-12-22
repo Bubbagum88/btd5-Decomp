@@ -121,12 +121,48 @@ flag, `CTowerTargetingFilter::GetProperty` 0x439168) to group 1.
   tiers II..IV act. The placed tower's stack is new (the ctor builds it), not copied from the
   prototype.
 
+**Per-shot weapon modifiers (`WeaponSlotIndex`, `Period`).** `CSpecialtyFactory::vf5`
+(0x3cec7c) parses each `TowerModifiers` entry's `Modifier` and `TargetingFilter`, then looks for
+`WeaponSlotIndex`. Without it, the entry goes to the effect's tower-modifier list (+0x20), which is
+what `ApplySpecialty` reads. With it, `{slot u32, Period u32, modifier, filter at +0x118}` (0x150
+bytes) goes to a second list (+0x38) that `ApplySpecialty` never sees. Only 0x3db898
+`(factory, tower, name, level)` reads that list. `CreateTower` calls it at its very end
+(after `UpdateSpriteGraphic` and `SetAngle`) for every specialty, with the same owner profile
+and levels:
+
+```
+for e in GetActiveEffects(level):                 # all of them, no ends skipped
+    for m in e.weaponMods (+0x38):
+        if m.filter.Matches(tower):               # 0x43920c
+            w = tower.slots[m.slot].weapon        # 0x4befc4 on a copy of +0x1e0; no bounds check
+            if w: w.SetShotModifier(m.Period, m.modifier)   # 0x532240, map keyed by Period
+```
+
+`CWeapon::Fire` adds a shot modifier when the pre-increment shot count is a multiple of its
+Period (see [temple.md](temple.md)). The shipped entries are all on slot 0:
+
+| specialty | III | IV (replaces III) |
+|---|---|---|
+| Tack Research | PoppingPower +1, Period 2 | PoppingPower +1, Period 1 |
+| Rifle Range | Damage +1, Period 2 | Damage +1, Period 1 |
+
+So tier III helps every second shot (shots 0, 2, 4, …), not every shot, and neither tier
+touches slots other than 0. **Nothing re-applies them.** An upgrade whose `TowerUpgrade.Weapons`
+rebuilds slot 0 makes a fresh weapon (`CreateWeaponInSlot` 0x3dac44), and `SetWeapon`
+(0x4befcc) copies no shot modifiers, so the bonus is lost on that tower. Upgrades that only
+adjust the weapon (`WeaponUpgrade`) keep it. This looks unintended. A missing `Period` would be
+read from a stack slot left over from the previous entry; every shipped entry sets it.
+
+Port: BTD5-bot `TowerModifier::weapon_slot`, `SpecialtyInfo::apply_weapons` (from
+`external::apply_to_tower`). Before that port the sim put these entries on the tower stack (+1 on
+every shot of every slot).
+
 Tier III `InventoryBonuses` (Dart: a free Dart Monkey at game start and every 10th round;
 Spikes: one Road Spikes every round) are not tower modifiers. They are handed out by the round
 bonus code (`CInventoryTowerRoundBonus`), not traced yet.
 
 Data notes (from the shipped files): Rifle Range IV and Tack Research IV replace III, so they give
-+1 damage / +1 popping power in total, not +2. Engineer III also covers the sentries; Mage IV
++1 damage / +1 popping power on every slot-0 shot, not +2 (per-shot modifiers, above). Engineer III also covers the sentries; Mage IV
 covers WizardLord.
 
 ## 4. Premium upgrades
