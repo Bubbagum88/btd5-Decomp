@@ -82,6 +82,21 @@ so traps keep full value after round 50. Capacity check: see known-bugs #10.
 | `OnTowerSpawned` (0x5310d4) | this tower placed while a round runs | same refill, so a newly bought farm drops its full count mid-round |
 | `OnRoundEnded` (0x530ffc) | round end | target cleared; bank (+0x150): `balance = min((u32)(Interest(+0x154) * (float)balance), MaxMoney(+0x14c))`; `FiresOnRoundEnd` weapons count `NumberOfRoundsBetweenShots`, then fire |
 
+`FiresOnRoundEnd` in `OnRoundEnded` (0x531034):
+```
+if FiresOnRoundEnd(+0x140) and slotActive(+0x40) and state(+0x58) == 2 (idle):
+    count(+0x148) += 1
+    if NumberOfRoundsBetweenShots(+0x144) <= count (unsigned):
+        TryEngage(null)                       // vf 0x70
+        if state == 0 (wind-up): Fire() (vf 0x68); timer(+0x60) = 0; state = 1; tower notified (0x5b7c90/0x5b7188)
+        count = 0
+```
+`NumberOfRoundsBetweenShots` is read with the int reader 0x3799ac at 0x3ecbfc. The ctor (0x530b38)
+does not set +0x144, so absent means 0 (fire every round end) in practice: the Radadactyl and its
+reset-pops weapons have no key. The Bloonberry Bush Pro creepers use 3. The update never engages
+these weapons itself (`FiresOnRoundEnd` blocks idle/cooldown engagement). Ported: BTD5-bot
+`Weapon::on_round_ended`.
+
 * Banana drops are spread evenly over the round's spawn time. The JSON `CooldownTime` is overwritten.
 * `ApplyUpgrade` changes `TotalAmmo` but not `Remaining`, so an upgrade mid-round keeps the old
   count with the new drop type (Banana Republic → Research Facility: 13 crates).

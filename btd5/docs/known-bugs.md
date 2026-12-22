@@ -49,6 +49,7 @@ The 4.8 output is in [data-audit-android-4.8.md](data-audit-android-4.8.md).
 | 45 | **Super Range / Epic Range don't reach the temple's level-5 ice blast** | confirmed (data) | They edit a `Projectile` in slot 19 (`templeFreeze5.weapon`), which is a bare AreaOfEffect. Adds to #2 |
 | 46 | **Airburst Darts leaves an effect sprite the upgrade meant to blank** | confirmed (data) | Selects an `Effect` that `MonkeySub.weapon` doesn't have. Cosmetic |
 | 47 | **Leftover "DDT" bloon type** in six weapon filters (Bloonchipper MOAB variants, boss weapons), years before DDTs appeared in BTD6 | confirmed (data) | No `DDT.bloon` and no `DDT` string in the binary; the filter entry matches nothing |
+| 48 | **`SlotsToFireEveryNShots` reads the wrong list.** After `NumberOfShotsToFire` weapon shots, `CBaseTower::Update` (0x4b7da0, loop at 0x4b8340) counts entries of `SlotsToFireEveryNShots` (+0x2b8) but takes each slot index from `SlotsToFireOnBloonEscape` (+0x2a0) | confirmed (code) | `ldr x8, [x19, #0x2a0]` indexed by a counter bounded by `(+0x2c0 − +0x2b8) >> 2`. Latent: Angry Squirrel Pro, the only user, has `[1]` in both lists |
 | 17 | **Chinook (Support Chinook) can stack towers or place them on the track** (pick a drop spot, place a tower there; or press Escape during the move) | untested | UI/state bug; needs device or Steam |
 
 ## Bloons and rounds
