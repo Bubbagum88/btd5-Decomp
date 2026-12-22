@@ -22,7 +22,7 @@ Addresses are image offsets. "Manager" is `CCityManager`, "city" is `CCity`.
 
 City cash (+0x1d0) is otherwise written only by `AddCash` 0x7e7f18 and 0x7e6e30. So an attack on a tile
 is free. The only optional prices are the Bloonstone supply crate and bonus tower ([store.md](store.md)).
-*Which tiles may be attacked was not traced here.*
+Which tiles may be attacked: [tile-attacks.md](tile-attacks.md).
 
 ## Building definition fields
 
