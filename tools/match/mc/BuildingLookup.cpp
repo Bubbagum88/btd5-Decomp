@@ -1,0 +1,38 @@
+// Lookups between buildings, towers and upgrades. Names are ours.
+// MATCH 0x7155d8 _ZNK12CCityManager14FindDefinitionEj
+// MATCH 0x71df88 _ZNK12CCityManager16BuildingsByTowerEv
+// MATCH 0x787410 _ZNK18BuildingDefinition12GetTowerNameEi
+// MATCH 0x7e94bc _ZNK5CCity17CountUpgradesFromERKmi
+#include "buildings.h"
+#include "profile.h"
+
+const unsigned long kNoTower = 1;
+
+std::string BuildingDefinition::GetTowerName(int i) const {
+  if (i < 0 || i >= (int)towerNames.size()) return "NONE";
+  return towerNames[i];
+}
+
+const BuildingDefinition *CCityManager::FindDefinition(BuildingId id) const { return definitions->Find(id); }
+
+// The building that gives each tower type.
+std::map<unsigned long, BuildingId> CCityManager::BuildingsByTower() const {
+  std::map<unsigned long, BuildingId> out;
+  boost::unordered_map<BuildingId, BuildingDefinition>::const_iterator it = definitions->map.begin();
+  for (; it != definitions->map.end(); ++it) {
+    unsigned long kind = it->second.kind;
+    BuildingId id = it->second.id;
+    if (kind != kNoTower) out[kind] = id;
+  }
+  return out;
+}
+
+// On how many paths the city owns the upgrades up to this level.
+int CCity::CountUpgradesFrom(const unsigned long &tower, int level) const {
+  std::map<unsigned long, std::vector<int> >::const_iterator it = ownedUpgrades.find(tower);
+  int n = 0;
+  if (it != ownedUpgrades.end())
+    for (unsigned i = 0; i < it->second.size(); ++i)
+      if (it->second[i] >= level) ++n;
+  return n;
+}

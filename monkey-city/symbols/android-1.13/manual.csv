@@ -1,38 +1,38 @@
 addr,name,level
-0x875690,TerrainSeeds::TerrainSeeds,documented
+0x875690,TerrainSeeds::TerrainSeeds,decompiled
 0x85ad30,Perlin::Perlin,documented
-0x862130,CTerrainGenerator::Generate,documented
+0x862130,CTerrainGenerator::Generate,decompiled
 0x8f1aa0,CCityManager::SetupMap,named
-0x865dc8,CTerrainGenStep_River::Carve,ported
-0x864138,boost::make_shared<CTerrainGenStep_Grass>,named
-0x864228,boost::make_shared<CTerrainGenStep_River>,named
-0x86afd8,boost::make_shared<CRndm>,named
-0x86cd74,TerrainGrid::TerrainGrid,named
-0x86cf54,std::vector<TerrainTile>::__append,named
-0x85b000,Perlin::Sample,ported
-0x85b0b8,Perlin::Noise,ported
-0x8659a0,boost::make_shared<Perlin>,named
-0x864394,boost::make_shared<CTerrainGenStep_Forest>,named
-0x864528,boost::make_shared<CTerrainGenStep_Hills>,named
-0x8646c4,boost::make_shared<CTerrainGenStep_Jungle>,named
-0x864858,boost::make_shared<CTerrainGenStep_Lakes>,named
-0x864aa8,boost::make_shared<CTerrainGenStep_Desert>,named
-0x865b08,TerrainGrid::IsOrNextTo,ported
-0x866e68,CTerrainGenStep_Lakes::LakeShape,ported
-0x8618ac,TerrainTypeFromString,named
+0x865dc8,CTerrainGenStep_River::Carve,decompiled
+0x864138,boost::make_shared<CTerrainGenStep_Grass>,decompiled
+0x864228,boost::make_shared<CTerrainGenStep_River>,decompiled
+0x86afd8,boost::make_shared<CRndm>,decompiled
+0x86cd74,TerrainGrid::TerrainGrid,decompiled
+0x86cf54,std::vector<TerrainTile>::__append,decompiled
+0x85b000,Perlin::Sample,decompiled
+0x85b0b8,Perlin::Noise,decompiled
+0x8659a0,boost::make_shared<Perlin>,decompiled
+0x864394,boost::make_shared<CTerrainGenStep_Forest>,decompiled
+0x864528,boost::make_shared<CTerrainGenStep_Hills>,decompiled
+0x8646c4,boost::make_shared<CTerrainGenStep_Jungle>,decompiled
+0x864858,boost::make_shared<CTerrainGenStep_Lakes>,decompiled
+0x864aa8,boost::make_shared<CTerrainGenStep_Desert>,decompiled
+0x865b08,TerrainGrid::IsOrNextTo,decompiled
+0x866e68,CTerrainGenStep_Lakes::LakeShape,decompiled
+0x8618ac,TerrainTypeFromString,decompiled
 0x77a3e8,CBloon::MoveAlongPath,ported
 0x77a6d0,CBloon::TakeDamage,ported
-0x77ab10,CBloon::WasHitBy,documented
-0x779c90,CBloon::GetSpeed,documented
+0x77ab10,CBloon::WasHitBy,decompiled
+0x779c90,CBloon::GetSpeed,decompiled
 0x8589e4,CGameRules::CGameRules,documented
-0x859644,CGameRules::RoundSpeedBonus,ported
-0x859680,CGameRules::GetSpeedMultiplier,ported
-0x8594e8,CGameRules::BloonHealthMultiplier,ported
-0x8e655c,CBloonWave::Update,ported
-0x8e65a4,CBloonWave::SpawnBloon,documented
-0x8e6540,CBloonWave::Reset,named
-0x87c06c,CBaseTower::NextRandom,documented
-0x676464,ObfuscatedInt::Get,documented
+0x859644,CGameRules::RoundSpeedBonus,decompiled
+0x859680,CGameRules::GetSpeedMultiplier,decompiled
+0x8594e8,CGameRules::BloonHealthMultiplier,decompiled
+0x8e655c,CBloonWave::Update,decompiled
+0x8e65a4,CBloonWave::SpawnBloon,decompiled
+0x8e6540,CBloonWave::Reset,decompiled
+0x87c06c,CBaseTower::NextRandom,decompiled
+0x676464,ObfuscatedInt::Get,decompiled
 0xadd3bc,CGameScreen::ProcessGame,named
 0x696140,CFlagStringConvertor::RegisterCategory,named
 0xc4c3d8,std::max<float>,ported
@@ -40,103 +40,103 @@ addr,name,level
 0x76a05c,CSpecialItemManager::CSpecialItemManager,ported
 0x76a44c,CSpecialItemManager::~CSpecialItemManager,named
 0x76ba74,CSpecialItemManager::FindItem,named
-0x76bab8,CSpecialItemManager::PickRandomItem,ported
+0x76bab8,CSpecialItemManager::PickRandomItem,decompiled
 0x862128,CTerrainGenerator::CTerrainGenerator,documented
-0x8656b8,boost::make_shared<CTerrainGenStep_Treasure>,documented
-0x869248,CTerrainGenStep_Treasure::vf2,ported
+0x8656b8,boost::make_shared<CTerrainGenStep_Treasure>,decompiled
+0x869248,CTerrainGenStep_Treasure::vf2,decompiled
 0x6a1b08,CGameSystemPointers::Update,documented
 0x7097cc,CBloonManager::Update,documented
 0x775a58,CWeaponTaskManager::Update,documented
 0x76e8a0,CTowerManager::Update,documented
 0x76dfd4,CTowerManager::DeleteReleasedTowers,documented
 0x76e738,CTowerManager::ApplyTowerBuffs,documented
-0x76eee8,CTowerManager::SortTowers,ported
-0x770c04,CTowerManager::SortTowersImpl,ported
-0x767e1c,RoundManager::Update,documented
+0x76eee8,CTowerManager::SortTowers,decompiled
+0x770c04,CTowerManager::SortTowersImpl,decompiled
+0x767e1c,RoundManager::Update,decompiled
 0x705cf0,BloonAbilityList::Update,documented
 0x705df0,BloonAbilityList::RemoveForBloon,named
 0x7f3a34,GameData::AdvanceClock,documented
 0x878770,CBaseTower::Release,documented
-0x77ab94,CBloon::HasReachedEnd,documented
-0x848fc0,CRoundGeneratorV2::GenerateRounds,ported
+0x77ab94,CBloon::HasReachedEnd,decompiled
+0x848fc0,CRoundGeneratorV2::GenerateRounds,decompiled
 0x8443fc,CRoundGeneratorV2::ParseGeneratorXML,documented
-0x84b1a8,CRoundGeneratorV2::RoundBudgets,ported
+0x84b1a8,CRoundGeneratorV2::RoundBudgets,decompiled
 0x84b2f8,CRoundGeneratorV2::GenerateRound,ported
-0x84d724,CRoundGeneratorV2::AffordableBloons,ported
-0x84d814,CRoundGeneratorV2::GroupLessByBloon,ported
-0x84d828,CRoundGeneratorV2::SpreadMOABs,ported
-0x84da5c,std::vector<SRoundGroup>::insert,named
-0x856b28,std::__sort<SRoundGroup>,ported
-0x843e4c,CRoundGeneratorV2::PickTheme,ported
-0x843f58,CRoundGeneratorV2::RoundCount,ported
+0x84d724,CRoundGeneratorV2::AffordableBloons,decompiled
+0x84d814,CRoundGeneratorV2::GroupLessByBloon,decompiled
+0x84d828,CRoundGeneratorV2::SpreadMOABs,decompiled
+0x84da5c,std::vector<SRoundGroup>::insert,decompiled
+0x856b28,std::__sort<SRoundGroup>,decompiled
+0x843e4c,CRoundGeneratorV2::PickTheme,decompiled
+0x843f58,CRoundGeneratorV2::RoundCount,decompiled
 0xa67370,CCityBattle::SetupTileBattle,documented
-0x86d540,CTile::GetBattleDifficulty,ported
-0x681854,CITY_FORMULA::SumDifficulty,ported
-0x86d34c,CTile::CTile,documented
-0x86c540,CTileGrid::CreateTiles,named
-0x8f324c,CTileGrid::GetTile,named
+0x86d540,CTile::GetBattleDifficulty,decompiled
+0x681854,CITY_FORMULA::SumDifficulty,decompiled
+0x86d34c,CTile::CTile,decompiled
+0x86c540,CTileGrid::CreateTiles,decompiled
+0x8f324c,CTileGrid::GetTile,decompiled
 0x76a4d0,CSpecialItemManager::LoadDefinitionData,documented
 0x861cd4,SpecialItemIdFromString,documented
 0x707df0,CBloonManager::FindFirstOnScreen,ported
 0x76cc48,CTargetingFilter::Matches,named
-0x779c6c,CBloon::GetRBE,documented
-0x779c60,CBloon::GetTypeFlag,named
+0x779c6c,CBloon::GetRBE,decompiled
+0x779c60,CBloon::GetTypeFlag,decompiled
 0xae19f4,EffectLayer::SpawnTowerBreakEffect,named
 0x6c0704,CBloonFactory::Instantiate,documented
 0x6c1a48,CBloonFactory::SpawnCopy,ported
 0x6d57b4,CMonkeyKnowledgeFactory::Load,ported
 0xad8f08,CGameScreen::SetupGameRules,documented
-0x859ba8,CGameRules::AddRoundEndCashBoost,ported
-0x859bb8,CGameRules::AddUpgradeCostModifier,ported
-0x859cdc,CGameRules::AddTowerCostModifier,ported
-0x87d350,UpgradeId,ported
-0x803d14,CCityProfile::GetKnowledgePoints,documented
+0x859ba8,CGameRules::AddRoundEndCashBoost,decompiled
+0x859bb8,CGameRules::AddUpgradeCostModifier,decompiled
+0x859cdc,CGameRules::AddTowerCostModifier,decompiled
+0x87d350,UpgradeId,decompiled
+0x803d14,CCityProfile::GetKnowledgeRank,decompiled
 0x6c4ebc,CBuildingDefinitionFactory::Load,documented
 0x6c8e6c,CBuildingDefinition::CBuildingDefinition(copy),named
 0x7877b8,ParseBuildingCategory,documented
 0x2a2db8,_INIT_BuildingCategoryNames,documented
-0xa69660,BuildTowerPool,ported
-0x843550,CTowerPool::Clear,ported
-0x8429b8,CTowerPool::GetAvailable,ported
-0x842a24,CTowerPool::GetUnavailable,ported
-0x842a90,CTowerPool::Contains,ported
-0x842b5c,CTowerPool::Take,ported
-0x8431a0,CTowerPool::Give,ported
-0x842cec,CTowerPool::GiveUnavailable,ported
+0xa69660,BuildTowerPool,decompiled
+0x843550,CTowerPool::Clear,decompiled
+0x8429b8,CTowerPool::GetAvailable,decompiled
+0x842a24,CTowerPool::GetUnavailable,decompiled
+0x842a90,CTowerPool::Contains,decompiled
+0x842b5c,CTowerPool::Take,decompiled
+0x8431a0,CTowerPool::Give,decompiled
+0x842cec,CTowerPool::GiveUnavailable,decompiled
 0x7ef5a4,CTowerInventory::GetFreeTowers,documented
 0x7f469c,CTowerInventory::TakeFreeTower,documented
 0xb013d0,CTowerPlacementScreen::ConsumeTowerSlot,ported
 0xb07394,CTowerPlacementScreen::GetTowerButtonState,documented
 0xb07558,CTowerPlacementScreen::CanPlaceTower,ported
 0xb032c4,CTowerPlacementScreen::TryPlaceTower,documented
-0x7136c4,CCity::FindBuildingById,named
-0x7881b4,GetSpecialBuildingId,documented
-0x77c6a8,Building::FinishConstruction,named
-0x77e580,Building::Break,named
+0x7136c4,CCity::FindBuildingById,decompiled
+0x7881b4,GetSpecialBuildingId,decompiled
+0x77c6a8,Building::FinishConstruction,decompiled
+0x77e580,Building::Break,decompiled
 0x77fc50,Building::StartUpgrade,named
 0x780364,Building::CancelUpgrade,named
 0x5340d8,_INIT_361,named
 0x67e860,STileReward::BuildForTile,ported
 0x67ecdc,STileReward::STileReward,named
-0x86d45c,CTile::GetCaptureCash,ported
-0x86d5a4,CTile::GetCaptureXP,ported
-0x86d794,CTile::GetCaptureBloonstones,ported
-0x86d840,CTile::GetCaptureBloontonium,ported
-0x86d890,CTile::GetCaptureSpecialItem,ported
-0x86d72c,CTile::GetTrackDifficulty,ported
-0x681870,CITY_FORMULA::CaptureTier,ported
-0x68173c,CITY_FORMULA::CaptureXP,ported
-0x6817e0,CITY_FORMULA::CaptureCash,ported
-0x681828,CITY_FORMULA::CaptureBloonstones,ported
-0x68184c,CITY_FORMULA::CaptureBloontonium,ported
+0x86d45c,CTile::GetCaptureCash,decompiled
+0x86d5a4,CTile::GetCaptureXP,decompiled
+0x86d794,CTile::GetCaptureBloonstones,decompiled
+0x86d840,CTile::GetCaptureBloontonium,decompiled
+0x86d890,CTile::GetCaptureSpecialItem,decompiled
+0x86d72c,CTile::GetTrackDifficulty,decompiled
+0x681870,CITY_FORMULA::CaptureTier,decompiled
+0x68173c,CITY_FORMULA::CaptureXP,decompiled
+0x6817e0,CITY_FORMULA::CaptureCash,decompiled
+0x681828,CITY_FORMULA::CaptureBloonstones,decompiled
+0x68184c,CITY_FORMULA::CaptureBloontonium,decompiled
 0x86bd94,CSpecialItemManager::GetCityEffectTotal,documented
 0xa5b3d0,CCityBattle::PrepareTileBattle,documented
 0xa6a738,CCityBattle::OnBattleEnd,documented
-0xa6c158,CCityBattle::ApplyReward,documented
-0x7e7f18,CCity::AddCash,documented
-0x7e781c,CCity::AddXP,ported
-0x7ffd8c,CCityProfile::AddBloonstones,documented
-0x7e9dbc,CCity::AddBloontonium,documented
+0xa6c158,CCityBattle::ApplyReward,decompiled
+0x7e7f18,CCity::AddCash,decompiled
+0x7e781c,CCity::AddXP,decompiled
+0x7ffd8c,CCityProfile::AddBloonstones,decompiled
+0x7e9dbc,CCity::AddBloontonium,decompiled
 0x85b420,CTerrainDefinitionBase::CTerrainDefinitionBase,documented
 0x85c2ac,CTerrainDefinition::CTerrainDefinition,named
 0x85c130,CSpecialTerrainDefinition::CSpecialTerrainDefinition,named
@@ -144,14 +144,14 @@ addr,name,level
 0x85ecf8,CTerrainDefinitionManager::LoadSpecialDefinitionData,documented
 0x860948,CTerrainDefinitionManager::LoadTrackDifficulty,documented
 0x85bcd4,CTerrainDefinitionBase::SetTrackDifficulty,documented
-0x6814c0,ObfuscatedUInt::Get,named
-0x681300,ObfuscatedUInt64::Get,named
+0x6814c0,ObfuscatedUInt::Get,decompiled
+0x681300,ObfuscatedUInt64::Get,decompiled
 0xc4c530,Clamp<int>,named
 0xc4c398,Clamp<float>,named
 0x7e7104,CCity::LoadRankGateway,documented
-0x7f5040,CCity::FillXP,ported
-0x7ea3f0,ObfuscatedDouble::Get,named
-0x7ea268,ObfuscatedDouble::Set,named
+0x7f5040,CCity::FillXP,decompiled
+0x7ea3f0,ObfuscatedDouble::Get,decompiled
+0x7ea268,ObfuscatedDouble::Set,decompiled
 0xb7de28,HackDetect::Report,documented
 0x804a0c,CPlayerProfile::AddHackFlags,documented
 0x804a1c,CPlayerProfile::ClearHackFlags,documented
@@ -167,7 +167,7 @@ addr,name,level
 0x80b03c,CPlayerProfile::ReadJSON,named
 0x6f8854,CWeaponFactory::CreateTask,documented
 0x66e8bc,JSON_PropertyReader::TryReadFloat,documented
-0x66f7bc,JSON_PropertyReader::TryReadBool,documented
+0x66f7bc,JSON_PropertyReader::TryReadBool,decompiled
 0x6e9448,CTowerStatModifier::FromJSON,documented
 0xa2cce8,CApplyDamageTask::Apply,documented
 0xa2cc74,CApplyDamageTask::CApplyDamageTask,documented
@@ -176,22 +176,22 @@ addr,name,level
 0xa303f8,CAreaOfEffectTask::Fire,documented
 0xa303a8,CAreaOfEffectTask::CAreaOfEffectTask,documented
 0x87e6a8,TowerModifiers::ApplyRange,documented
-0x87ee8c,TowerModifiers::ApplyCeramicScale,documented
-0x87ef68,TowerModifiers::ApplyCeramicDamage,documented
+0x87ee8c,TowerModifiers::ApplyCeramicScale,decompiled
+0x87ef68,TowerModifiers::ApplyCeramicDamage,decompiled
 0x87f044,TowerModifiers::ApplyMOABScale,documented
 0x87f7f0,TowerModifiers::ApplyMaxTargets,documented
 0x87fa5c,TowerModifiers::ApplyDamage,documented
 0x87fc40,TowerModifiers::ApplyFireCount,documented
-0x87ff20,TowerModifiers::CanPopAllBloons,documented
+0x87ff20,TowerModifiers::CanPopAllBloons,decompiled
 0x6dff84,CTowerBuildingUpgradeDefinitionFactory::Load,ported
 0x6d9518,CResourceBuildingUpgradeDefinitionFactory::Load,ported
 0x6e1700,CTowerUpgradeTierDefinition::CTowerUpgradeTierDefinition,documented
 0x7a3908,CTowerBuildingUpgradeDefinition::CTowerBuildingUpgradeDefinition,named
-0x788180,HashBuildingId,documented
-0xc7bdbc,Fnv1a32,ported
-0x66ba70,JSON_PropertyReader::ReadInt,documented
-0x66bb8c,JSON_PropertyReader::ReadString,documented
-0x673338,JSON_PropertyReader::ReadIntImpl,named
+0x788180,HashBuildingId,decompiled
+0xc7bdbc,Fnv1a32,decompiled
+0x66ba70,JSON_PropertyReader::ReadInt,decompiled
+0x66bb8c,JSON_PropertyReader::ReadString,decompiled
+0x673338,JSON_PropertyReader::ReadIntImpl,decompiled
 0x75e640,CPremiumItemsManager::IsValidItem,named
 0x75e658,CPremiumItemsManager::GetItem,named
 0x9f1968,CStorePanel::BuildItems,documented
@@ -201,28 +201,409 @@ addr,name,level
 0x75e8a8,CPremiumItemsManager::UnlockIap,documented
 0x75f3b8,CPremiumItemsManager::LoadLocalizedTitles,named
 0x9f6324,CStorePanel::RefreshOffers,documented
-0x8e29cc,CanResearchTowerUpgrade,ported
+0x8e29cc,CanResearchTowerUpgrade,decompiled
 0x8e4e08,OnTowerResearchButton,documented
 0x8e3a6c,CUpgradeResearchButton::Refresh,named
-0x7e9630,CCity::IsTowerUpgradeOwned,ported
-0x715648,CCityManager::CountBuiltBuildings,ported
-0x721e70,CCityManager::GetCashCapacity,ported
-0x7e9f5c,CCity::SpendCash,documented
+0x7e9630,CCity::IsTowerUpgradeOwned,decompiled
+0x715648,CCityManager::CountBuiltBuildings,decompiled
+0x721e70,CCityManager::GetCashCapacity,decompiled
+0x7e9f5c,CCity::SpendCash,decompiled
 0x7ffe1c,CPlayerProfile::SpendBloonstones,named
 0x6815d8,GetBloonstoneSkipCost,ported
-0x77fffc,CCityManager::StartTowerResearch,ported
-0x77d248,CCityManager::CompleteTowerResearch,ported
-0x77c630,CCityManager::CompleteBuildingTimer,documented
+0x77fffc,CCityManager::StartTowerResearch,decompiled
+0x77d248,CCityManager::CompleteTowerResearch,decompiled
+0x77c630,CCityManager::CompleteBuildingTimer,decompiled
 0xa04684,CUpgradeBuildingInfoPanel::OnTowerUpgradeStarted,ported
 0x6a487c,AdRewards::get_ad_reward_timer_reduction,documented
 0x6a86c8,C_AdHandler::OnAdReward,ported
-0x77f0f8,CCityManager::FindBuildingTimer,named
-0x89e234,CBuildingTimer::GetRemaining,ported
-0x89df54,CBuildingTimer::Reset,named
+0x77f0f8,CCityManager::FindBuildingTimer,decompiled
+0x89e234,CBuildingTimer::GetRemaining,decompiled
+0x89df54,CBuildingTimer::Reset,decompiled
 0x6a7a70,C_AdHandler::ShowAd,documented
 0x8e3930,CUpgradeResearchButton::OnAdButton,documented
-0xa608d8,CCityScreen::OnTouch,named
+0xa608d8,CCityScreen::OnTouch,documented
 0xc4c380,Ceil<float>,named
 0x6eb638,CTowerStatModifier::ReadPair,documented
-0x87d368,UpgradeMaskFromMinLevel,documented
+0x87d368,UpgradeMaskFromMinLevel,decompiled
 0x87d740,CTowerStatModifier::ReadEnabledSubtasks,named
+0x6816f8,CITY_FORMULA::BloonstonesToCash,decompiled
+0x681818,CITY_FORMULA::Product,decompiled
+0x6819c4,CITY_FORMULA::CaptureTierOne,decompiled
+0x681b9c,CITY_FORMULA::GetFlagA,decompiled
+0x681ba8,CITY_FORMULA::SetFlagA,decompiled
+0x681bb8,CITY_FORMULA::GetFlagB,decompiled
+0x681bc4,CITY_FORMULA::SetFlagB,decompiled
+0x681cdc,CITY_FORMULA::DurationMs,decompiled
+0x681d08,CITY_FORMULA::Eight,decompiled
+0x681d10,CITY_FORMULA::Four,decompiled
+0x681b14,CITY_FORMULA::DifficultyForTier,decompiled
+0x7157b0,CCityManager::MaxAllowed,decompiled
+0x715364,CCityManager::GetBuildBlockers,decompiled
+0x715928,CCityManager::CountBuildings,decompiled
+0x715b3c,CCityManager::CountMissionTiles,documented
+0x719050,CCityManager::AddBuildingEffects,ported
+0x71894c,CCityManager::RemoveBuildingEffects,documented
+0x718f34,CCityManager::AddPowerUsed,decompiled
+0x71a2d4,CCityManager::PlaceBuilding,documented
+0x71a9d0,CCityManager::CountBananaBarns,decompiled
+0x7194d0,CCityManager::FinishResourceUpgrade,ported
+0x71ac10,CCityManager::BreakBuildingsForDamage,documented
+0x71b444,CCityManager::RemoveBuilding,documented
+0x7ff0d8,CPlayerProfile::GetStoredBuildingCount,decompiled
+0x8a808c,CCollectionTimer::ComputeAmount,decompiled
+0x8a79dc,CCollectionTimer::GetPending,decompiled
+0x8a7ad4,CCollectionTimer::CollectCash,decompiled
+0x8a7834,CCollectionTimer::Collect,decompiled
+0x8a7c88,CCollectionTimer::KeepRest,decompiled
+0x8a856c,CCollectionTimer::Update,documented
+0x8a76d4,CCollectionTimer::Reset,decompiled
+0x6822b8,CITY_FORMULA::BloontoniumMade,decompiled
+0x8ec278,create_building,documented
+0x9dc004,CResourceBuildingInfoPanel::StartUpgradeAfterTopup,documented
+0xa70450,CCityScreen::OnBuildingDemolishComplete,ported
+0x77cf2c,Building::FinishUpgrade,decompiled
+0xaca568,PlaceBuildingAfterTopup,documented
+0x8f3638,CTileGrid::HasOwnedNeighbour,decompiled
+0x8f3974,CTileGrid::RevealAroundOwned,documented
+0x8f3c3c,CTileGrid::RevealAroundTile,documented
+0xa5d8dc,CCityScreen::OnTileTapped,documented
+0xa5d134,CCityScreen::OnTileHover,documented
+0x715124,CCityManager::OwnsTile,decompiled
+0x714f30,CCityManager::AddOwnedTile,decompiled
+0x706790,CBloonBeaconManager::GetBeaconTile,documented
+0x7456f8,CMVMManager::FindTileAttack,documented
+0x71bb4c,CCityManager::GetTilesAroundCity,documented
+0x71c19c,CCityManager::GetMapBorderTiles,documented
+0x71ca84,CompareTileDifficulty,decompiled
+0x921e54,CAttackTileInfoPanel::CanSkipBattle,decompiled
+0x921ff8,CAttackTileInfoPanel::HasUsableTower,documented
+0xa69908,CCityScreen::StartOrSkipBattle,decompiled
+0xa5d4ac,CCityScreen::ShowTilePin,documented
+0x7f4538,BattleBank::AddMoney,decompiled
+0x859690,CGameRules::GetUpgradeCap,decompiled
+0x8596d8,CGameRules::IsUpgradeUnlocked,decompiled
+0x85984c,CGameRules::GetUpgradePrice,decompiled
+0x859a08,CGameRules::GetTowerPrice,decompiled
+0xb0a810,GetNextUpgradePrice,decompiled
+0x803d34,Profile::RankForPoints,decompiled
+0x69db80,Obfuscated<float>::Get,decompiled
+0x683370,Obfuscated<unsigned long>::Set,decompiled
+0x767ac0,RoundManager::SetRound,decompiled
+0x767c14,RoundManager::AddName,decompiled
+0x7681a8,RoundManager::NextRound,decompiled
+0x84386c,CRoundSpawner::GetDuration,decompiled
+0x85e018,TileDefinitions::GetTrack,decompiled
+0x87d480,HasUpgrade,decompiled
+0x865bfc,CTerrainGenStep_Grass::Run,decompiled
+0x865c80,CTerrainGenStep_River::Run,decompiled
+0x771604,std::__sort3<ActsFirst&; Tower**>,decompiled
+0x7719b0,std::__sort4<ActsFirst&; Tower**>,decompiled
+0x771c64,std::__sort5<ActsFirst&; Tower**>,decompiled
+0x771fe4,std::__insertion_sort_3<ActsFirst&; Tower**>,decompiled
+0x772214,std::__insertion_sort_incomplete<ActsFirst&; Tower**>,decompiled
+0x87fd38,TowerModifiers::SelfTargetMode,decompiled
+0x87fe08,TowerModifiers::CanTargetCamo,decompiled
+0x85afac,Perlin::~Perlin,decompiled
+0x869cb8,CTerrainGenStep_River::~CTerrainGenStep_River,decompiled
+0x869d3c,CTerrainGenStep_River::~CTerrainGenStep_River,decompiled
+0x869dc8,CTerrainGenStep_Forest::~CTerrainGenStep_Forest,decompiled
+0x869e4c,CTerrainGenStep_Forest::~CTerrainGenStep_Forest,decompiled
+0x869ed8,CTerrainGenStep_Hills::~CTerrainGenStep_Hills,decompiled
+0x869f5c,CTerrainGenStep_Hills::~CTerrainGenStep_Hills,decompiled
+0x869fe8,CTerrainGenStep_Jungle::~CTerrainGenStep_Jungle,decompiled
+0x86a06c,CTerrainGenStep_Jungle::~CTerrainGenStep_Jungle,decompiled
+0x86a0f8,CTerrainGenStep_Lakes::~CTerrainGenStep_Lakes,decompiled
+0x86a1dc,CTerrainGenStep_Lakes::~CTerrainGenStep_Lakes,decompiled
+0x86a2c4,CTerrainGenStep_Desert::~CTerrainGenStep_Desert,decompiled
+0x86a3a8,CTerrainGenStep_Desert::~CTerrainGenStep_Desert,decompiled
+0x86a490,CTerrainGenStep_Snow::~CTerrainGenStep_Snow,decompiled
+0x86a514,CTerrainGenStep_Snow::~CTerrainGenStep_Snow,decompiled
+0x86a5a0,CTerrainGenStep_Edges::~CTerrainGenStep_Edges,decompiled
+0x86a5a4,CTerrainGenStep_Corrections::~CTerrainGenStep_Corrections,decompiled
+0x86a628,CTerrainGenStep_Corrections::~CTerrainGenStep_Corrections,decompiled
+0x86a6b4,CTerrainGenStep_GroundTypes::~CTerrainGenStep_GroundTypes,decompiled
+0x86a6b8,CTerrainGenStep_Difficulty::~CTerrainGenStep_Difficulty,decompiled
+0x86a73c,CTerrainGenStep_Difficulty::~CTerrainGenStep_Difficulty,decompiled
+0x86a7c8,CTerrainGenStep_VariantHints::~CTerrainGenStep_VariantHints,decompiled
+0x86a84c,CTerrainGenStep_VariantHints::~CTerrainGenStep_VariantHints,decompiled
+0x86a8d8,CTerrainGenStep_Specials::~CTerrainGenStep_Specials,decompiled
+0x86a95c,CTerrainGenStep_Specials::~CTerrainGenStep_Specials,decompiled
+0x86a9e8,CTerrainGenStep_Treasure::~CTerrainGenStep_Treasure,decompiled
+0x86aa6c,CTerrainGenStep_Treasure::~CTerrainGenStep_Treasure,decompiled
+0x86aaf8,CTerrainGenStep_Beautify::~CTerrainGenStep_Beautify,decompiled
+0x86ab7c,CTerrainGenStep_Beautify::~CTerrainGenStep_Beautify,decompiled
+0x86ac0c,CTerrainGenStep_Grass::~CTerrainGenStep_Grass,decompiled
+0x864d8c,boost::make_shared<CTerrainGenStep_Snow>,decompiled
+0x864ef4,boost::make_shared<CTerrainGenStep_Corrections>,decompiled
+0x865068,boost::make_shared<CTerrainGenStep_GroundTypes>,decompiled
+0x865168,boost::make_shared<CTerrainGenStep_Edges>,decompiled
+0x865268,boost::make_shared<CTerrainGenStep_Difficulty>,decompiled
+0x8653dc,boost::make_shared<CTerrainGenStep_VariantHints>,decompiled
+0x865544,boost::make_shared<CTerrainGenStep_Specials>,decompiled
+0x86582c,boost::make_shared<CTerrainGenStep_Beautify>,decompiled
+0x86ac10,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Grass*; boost::detail::sp_ms_deleter<CTerrainGenStep_Grass>>::~sp_counted_impl_pd,decompiled
+0x86ac58,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Grass*; boost::detail::sp_ms_deleter<CTerrainGenStep_Grass>>::~sp_counted_impl_pd,decompiled
+0x86aca0,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Grass*; boost::detail::sp_ms_deleter<CTerrainGenStep_Grass>>::dispose,decompiled
+0x86acd8,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Grass*; boost::detail::sp_ms_deleter<CTerrainGenStep_Grass>>::get_deleter,decompiled
+0x86acf4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Grass*; boost::detail::sp_ms_deleter<CTerrainGenStep_Grass>>::get_untyped_deleter,decompiled
+0x86aeec,boost::detail::sp_counted_impl_pd<CTerrainGenStep_River*; boost::detail::sp_ms_deleter<CTerrainGenStep_River>>::~sp_counted_impl_pd,decompiled
+0x86af34,boost::detail::sp_counted_impl_pd<CTerrainGenStep_River*; boost::detail::sp_ms_deleter<CTerrainGenStep_River>>::~sp_counted_impl_pd,decompiled
+0x86af7c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_River*; boost::detail::sp_ms_deleter<CTerrainGenStep_River>>::dispose,decompiled
+0x86afb4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_River*; boost::detail::sp_ms_deleter<CTerrainGenStep_River>>::get_deleter,decompiled
+0x86afd0,boost::detail::sp_counted_impl_pd<CTerrainGenStep_River*; boost::detail::sp_ms_deleter<CTerrainGenStep_River>>::get_untyped_deleter,decompiled
+0x86b0d0,boost::detail::sp_counted_impl_pd<CRndm*; boost::detail::sp_ms_deleter<CRndm>>::~sp_counted_impl_pd,decompiled
+0x86b0f0,boost::detail::sp_counted_impl_pd<CRndm*; boost::detail::sp_ms_deleter<CRndm>>::~sp_counted_impl_pd,decompiled
+0x86b104,boost::detail::sp_counted_impl_pd<CRndm*; boost::detail::sp_ms_deleter<CRndm>>::dispose,decompiled
+0x86b114,boost::detail::sp_counted_impl_pd<CRndm*; boost::detail::sp_ms_deleter<CRndm>>::get_deleter,decompiled
+0x86b130,boost::detail::sp_counted_impl_pd<CRndm*; boost::detail::sp_ms_deleter<CRndm>>::get_untyped_deleter,decompiled
+0x86b138,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Forest*; boost::detail::sp_ms_deleter<CTerrainGenStep_Forest>>::~sp_counted_impl_pd,decompiled
+0x86b180,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Forest*; boost::detail::sp_ms_deleter<CTerrainGenStep_Forest>>::~sp_counted_impl_pd,decompiled
+0x86b1c8,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Forest*; boost::detail::sp_ms_deleter<CTerrainGenStep_Forest>>::dispose,decompiled
+0x86b200,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Forest*; boost::detail::sp_ms_deleter<CTerrainGenStep_Forest>>::get_deleter,decompiled
+0x86b21c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Forest*; boost::detail::sp_ms_deleter<CTerrainGenStep_Forest>>::get_untyped_deleter,decompiled
+0x86b224,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Hills*; boost::detail::sp_ms_deleter<CTerrainGenStep_Hills>>::~sp_counted_impl_pd,decompiled
+0x86b26c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Hills*; boost::detail::sp_ms_deleter<CTerrainGenStep_Hills>>::~sp_counted_impl_pd,decompiled
+0x86b2b4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Hills*; boost::detail::sp_ms_deleter<CTerrainGenStep_Hills>>::dispose,decompiled
+0x86b2ec,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Hills*; boost::detail::sp_ms_deleter<CTerrainGenStep_Hills>>::get_deleter,decompiled
+0x86b308,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Hills*; boost::detail::sp_ms_deleter<CTerrainGenStep_Hills>>::get_untyped_deleter,decompiled
+0x86b310,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Jungle*; boost::detail::sp_ms_deleter<CTerrainGenStep_Jungle>>::~sp_counted_impl_pd,decompiled
+0x86b358,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Jungle*; boost::detail::sp_ms_deleter<CTerrainGenStep_Jungle>>::~sp_counted_impl_pd,decompiled
+0x86b3a0,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Jungle*; boost::detail::sp_ms_deleter<CTerrainGenStep_Jungle>>::dispose,decompiled
+0x86b3d8,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Jungle*; boost::detail::sp_ms_deleter<CTerrainGenStep_Jungle>>::get_deleter,decompiled
+0x86b3f4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Jungle*; boost::detail::sp_ms_deleter<CTerrainGenStep_Jungle>>::get_untyped_deleter,decompiled
+0x86b3fc,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Lakes*; boost::detail::sp_ms_deleter<CTerrainGenStep_Lakes>>::~sp_counted_impl_pd,decompiled
+0x86b444,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Lakes*; boost::detail::sp_ms_deleter<CTerrainGenStep_Lakes>>::~sp_counted_impl_pd,decompiled
+0x86b48c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Lakes*; boost::detail::sp_ms_deleter<CTerrainGenStep_Lakes>>::dispose,decompiled
+0x86b4c4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Lakes*; boost::detail::sp_ms_deleter<CTerrainGenStep_Lakes>>::get_deleter,decompiled
+0x86b4e0,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Lakes*; boost::detail::sp_ms_deleter<CTerrainGenStep_Lakes>>::get_untyped_deleter,decompiled
+0x86b4e8,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Desert*; boost::detail::sp_ms_deleter<CTerrainGenStep_Desert>>::~sp_counted_impl_pd,decompiled
+0x86b530,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Desert*; boost::detail::sp_ms_deleter<CTerrainGenStep_Desert>>::~sp_counted_impl_pd,decompiled
+0x86b578,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Desert*; boost::detail::sp_ms_deleter<CTerrainGenStep_Desert>>::dispose,decompiled
+0x86b5b0,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Desert*; boost::detail::sp_ms_deleter<CTerrainGenStep_Desert>>::get_deleter,decompiled
+0x86b5cc,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Desert*; boost::detail::sp_ms_deleter<CTerrainGenStep_Desert>>::get_untyped_deleter,decompiled
+0x86b5d4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Snow*; boost::detail::sp_ms_deleter<CTerrainGenStep_Snow>>::~sp_counted_impl_pd,decompiled
+0x86b61c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Snow*; boost::detail::sp_ms_deleter<CTerrainGenStep_Snow>>::~sp_counted_impl_pd,decompiled
+0x86b664,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Snow*; boost::detail::sp_ms_deleter<CTerrainGenStep_Snow>>::dispose,decompiled
+0x86b69c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Snow*; boost::detail::sp_ms_deleter<CTerrainGenStep_Snow>>::get_deleter,decompiled
+0x86b6b8,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Snow*; boost::detail::sp_ms_deleter<CTerrainGenStep_Snow>>::get_untyped_deleter,decompiled
+0x86b6c0,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Corrections*; boost::detail::sp_ms_deleter<CTerrainGenStep_Corrections>>::~sp_counted_impl_pd,decompiled
+0x86b708,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Corrections*; boost::detail::sp_ms_deleter<CTerrainGenStep_Corrections>>::~sp_counted_impl_pd,decompiled
+0x86b750,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Corrections*; boost::detail::sp_ms_deleter<CTerrainGenStep_Corrections>>::dispose,decompiled
+0x86b788,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Corrections*; boost::detail::sp_ms_deleter<CTerrainGenStep_Corrections>>::get_deleter,decompiled
+0x86b7a4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Corrections*; boost::detail::sp_ms_deleter<CTerrainGenStep_Corrections>>::get_untyped_deleter,decompiled
+0x86b7ac,boost::detail::sp_counted_impl_pd<CTerrainGenStep_GroundTypes*; boost::detail::sp_ms_deleter<CTerrainGenStep_GroundTypes>>::~sp_counted_impl_pd,decompiled
+0x86b7f4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_GroundTypes*; boost::detail::sp_ms_deleter<CTerrainGenStep_GroundTypes>>::~sp_counted_impl_pd,decompiled
+0x86b83c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_GroundTypes*; boost::detail::sp_ms_deleter<CTerrainGenStep_GroundTypes>>::dispose,decompiled
+0x86b874,boost::detail::sp_counted_impl_pd<CTerrainGenStep_GroundTypes*; boost::detail::sp_ms_deleter<CTerrainGenStep_GroundTypes>>::get_deleter,decompiled
+0x86b890,boost::detail::sp_counted_impl_pd<CTerrainGenStep_GroundTypes*; boost::detail::sp_ms_deleter<CTerrainGenStep_GroundTypes>>::get_untyped_deleter,decompiled
+0x86b898,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Edges*; boost::detail::sp_ms_deleter<CTerrainGenStep_Edges>>::~sp_counted_impl_pd,decompiled
+0x86b8e0,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Edges*; boost::detail::sp_ms_deleter<CTerrainGenStep_Edges>>::~sp_counted_impl_pd,decompiled
+0x86b928,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Edges*; boost::detail::sp_ms_deleter<CTerrainGenStep_Edges>>::dispose,decompiled
+0x86b960,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Edges*; boost::detail::sp_ms_deleter<CTerrainGenStep_Edges>>::get_deleter,decompiled
+0x86b97c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Edges*; boost::detail::sp_ms_deleter<CTerrainGenStep_Edges>>::get_untyped_deleter,decompiled
+0x86b984,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Difficulty*; boost::detail::sp_ms_deleter<CTerrainGenStep_Difficulty>>::~sp_counted_impl_pd,decompiled
+0x86b9cc,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Difficulty*; boost::detail::sp_ms_deleter<CTerrainGenStep_Difficulty>>::~sp_counted_impl_pd,decompiled
+0x86ba14,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Difficulty*; boost::detail::sp_ms_deleter<CTerrainGenStep_Difficulty>>::dispose,decompiled
+0x86ba4c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Difficulty*; boost::detail::sp_ms_deleter<CTerrainGenStep_Difficulty>>::get_deleter,decompiled
+0x86ba68,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Difficulty*; boost::detail::sp_ms_deleter<CTerrainGenStep_Difficulty>>::get_untyped_deleter,decompiled
+0x86ba70,boost::detail::sp_counted_impl_pd<CTerrainGenStep_VariantHints*; boost::detail::sp_ms_deleter<CTerrainGenStep_VariantHints>>::~sp_counted_impl_pd,decompiled
+0x86bab8,boost::detail::sp_counted_impl_pd<CTerrainGenStep_VariantHints*; boost::detail::sp_ms_deleter<CTerrainGenStep_VariantHints>>::~sp_counted_impl_pd,decompiled
+0x86bb00,boost::detail::sp_counted_impl_pd<CTerrainGenStep_VariantHints*; boost::detail::sp_ms_deleter<CTerrainGenStep_VariantHints>>::dispose,decompiled
+0x86bb38,boost::detail::sp_counted_impl_pd<CTerrainGenStep_VariantHints*; boost::detail::sp_ms_deleter<CTerrainGenStep_VariantHints>>::get_deleter,decompiled
+0x86bb54,boost::detail::sp_counted_impl_pd<CTerrainGenStep_VariantHints*; boost::detail::sp_ms_deleter<CTerrainGenStep_VariantHints>>::get_untyped_deleter,decompiled
+0x86bb5c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Specials*; boost::detail::sp_ms_deleter<CTerrainGenStep_Specials>>::~sp_counted_impl_pd,decompiled
+0x86bba4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Specials*; boost::detail::sp_ms_deleter<CTerrainGenStep_Specials>>::~sp_counted_impl_pd,decompiled
+0x86bbec,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Specials*; boost::detail::sp_ms_deleter<CTerrainGenStep_Specials>>::dispose,decompiled
+0x86bc24,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Specials*; boost::detail::sp_ms_deleter<CTerrainGenStep_Specials>>::get_deleter,decompiled
+0x86bc40,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Specials*; boost::detail::sp_ms_deleter<CTerrainGenStep_Specials>>::get_untyped_deleter,decompiled
+0x86bc48,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Treasure*; boost::detail::sp_ms_deleter<CTerrainGenStep_Treasure>>::~sp_counted_impl_pd,decompiled
+0x86bc90,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Treasure*; boost::detail::sp_ms_deleter<CTerrainGenStep_Treasure>>::~sp_counted_impl_pd,decompiled
+0x86bcd8,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Treasure*; boost::detail::sp_ms_deleter<CTerrainGenStep_Treasure>>::dispose,decompiled
+0x86bd10,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Treasure*; boost::detail::sp_ms_deleter<CTerrainGenStep_Treasure>>::get_deleter,decompiled
+0x86bd2c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Treasure*; boost::detail::sp_ms_deleter<CTerrainGenStep_Treasure>>::get_untyped_deleter,decompiled
+0x86bd34,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Beautify*; boost::detail::sp_ms_deleter<CTerrainGenStep_Beautify>>::~sp_counted_impl_pd,decompiled
+0x86bd7c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Beautify*; boost::detail::sp_ms_deleter<CTerrainGenStep_Beautify>>::~sp_counted_impl_pd,decompiled
+0x86bdc4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Beautify*; boost::detail::sp_ms_deleter<CTerrainGenStep_Beautify>>::dispose,decompiled
+0x86bdfc,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Beautify*; boost::detail::sp_ms_deleter<CTerrainGenStep_Beautify>>::get_deleter,decompiled
+0x86be18,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Beautify*; boost::detail::sp_ms_deleter<CTerrainGenStep_Beautify>>::get_untyped_deleter,decompiled
+0x86be20,boost::detail::sp_counted_impl_pd<Perlin*; boost::detail::sp_ms_deleter<Perlin>>::~sp_counted_impl_pd,decompiled
+0x86be60,boost::detail::sp_counted_impl_pd<Perlin*; boost::detail::sp_ms_deleter<Perlin>>::~sp_counted_impl_pd,decompiled
+0x86bea0,boost::detail::sp_counted_impl_pd<Perlin*; boost::detail::sp_ms_deleter<Perlin>>::dispose,decompiled
+0x86bed0,boost::detail::sp_counted_impl_pd<Perlin*; boost::detail::sp_ms_deleter<Perlin>>::get_deleter,decompiled
+0x86beec,boost::detail::sp_counted_impl_pd<Perlin*; boost::detail::sp_ms_deleter<Perlin>>::get_untyped_deleter,decompiled
+0x866228,CTerrainGenStep_Forest::Run,decompiled
+0x86646c,CTerrainGenStep_Hills::Run,decompiled
+0x8666d4,CTerrainGenStep_Jungle::Run,decompiled
+0x867188,CTerrainGenStep_Desert::Run,decompiled
+0x8674c0,CTerrainGenStep_Snow::Run,decompiled
+0x86690c,CTerrainGenStep_Lakes::Run,decompiled
+0x86c114,std::vector<Point>::__push_back_slow_path<Point>,decompiled
+0x86bef4,std::vector<std::vector<Point>>::__push_back_slow_path<std::vector<Point>>,decompiled
+0x867a84,CTerrainGenStep_Edges::Run,decompiled
+0x867c74,CTerrainGenStep_Difficulty::Run,decompiled
+0x868070,CTerrainGenStep_VariantHints::Run,decompiled
+0x86818c,CTerrainGenStep_Corrections::Run,decompiled
+0x86837c,CTerrainGenStep_GroundTypes::Run,decompiled
+0x869a00,CTerrainGenStep_Beautify::Run,decompiled
+0x86ce00,TerrainGrid::TilesByTerrain,decompiled
+0x868440,CTerrainGenStep_Specials::Run,decompiled
+0x65d900,boost::detail::sp_counted_base::destroy,decompiled
+0x86acfc,std::vector<boost::shared_ptr<ITerrainGenStep>>::__push_back_slow_path<boost::shared_ptr<ITerrainGenStep>>,decompiled
+0x86c278,std::vector<SpecialRequest>::__push_back_slow_path<SpecialRequest>,decompiled
+0x86c3dc,std::vector<SpecialRequest*>::__push_back_slow_path<SpecialRequest*>,decompiled
+0x86d10c,std::vector<std::vector<Point>>::__append,decompiled
+0x8e64d4,CBloonWave::CBloonWave,decompiled
+0x8562ac,Wave::Wave,decompiled
+0x667ae4,boost::recursive_wrapper<mObject>::recursive_wrapper(copy),decompiled
+0x6679a0,boost::detail::variant::visitation_impl<copy_into; mValue>,decompiled
+0x66660c,boost::detail::variant::visitation_impl<destroyer; mValue>,decompiled
+0x8578e8,std::__insertion_sort_incomplete<bool (*&)(BloonGroup; BloonGroup); BloonGroup*>,decompiled
+0x667f00,std::map<std::string; mValue>::__construct_node,decompiled
+0x667bb0,std::map<std::string; mValue>::__insert (hint),decompiled
+0x668380,std::map<std::string; mValue>::destroy,decompiled
+0x85698c,std::vector<BloonGroup>::__emplace_back_slow_path<BloonGroup&>,decompiled
+0x856508,std::vector<Wave>::__push_back_slow_path<Wave const&>,decompiled
+0x857c98,std::vector<Wave>::assign<Wave*>,decompiled
+0x857340,std::__sort3<bool (*&)(BloonGroup; BloonGroup); BloonGroup*>,decompiled
+0x85759c,std::__sort5<bool (*&)(BloonGroup; BloonGroup); BloonGroup*>,decompiled
+0x666828,json_spirit::mValue::check_type,decompiled
+0x666700,json_spirit::mArray::vector(copy),decompiled
+0x67d500,JSON_PropertyReader::ReadElementValue<json_spirit::mObject>,decompiled
+0x6745d0,JSON_PropertyReader::ReadValue<bool>,decompiled
+0x672374,JSON_PropertyReader::ReadValue<std::string>,decompiled
+0x672db8,JSON_PropertyReader::ReadValue<json_spirit::mObject>,decompiled
+0x6b60d4,JSON_PropertyReader::ReadValue<double>,decompiled
+0x66d120,JSON_PropertyReader::Read<bool>,decompiled
+0x66b954,JSON_PropertyReader::Read<json_spirit::mObject>,decompiled
+0x6b5668,JSON_PropertyReader::Read<double>,decompiled
+0xbd40ec,JSON_PropertyReader::ReadFloat,decompiled
+0xbd3b50,JSON_PropertyReader::JSON_PropertyReader,decompiled
+0xbd3b68,JSON_PropertyReader::Reset,decompiled
+0x67263c,GetValueFromObject<std::string>,decompiled
+0x673068,GetValueFromObject<json_spirit::mObject>,decompiled
+0x674850,GetValueFromObject<bool>,decompiled
+0x6b6378,GetValueFromObject<double>,decompiled
+0x6735b8,GetValueFromObject<int>,decompiled
+0x669e50,json_spirit::get_value<std::string>,decompiled
+0x6731ac,json_spirit::get_value<mObject>,decompiled
+0x6661ec,JSON_PropertyException::JSON_PropertyException,decompiled
+0x6664b0,JSON_IncompatibleTypeException::JSON_IncompatibleTypeException,decompiled
+0x67374c,json_spirit::mValue::get_uint64,decompiled
+0x67493c,json_spirit::mValue::get_bool,decompiled
+0x6b6460,json_spirit::mValue::get_real,decompiled
+0x6736b0,json_spirit::mValue::get_int64,decompiled
+0x7b86f8,MVMTile::MVMTile,decompiled
+0x6bf114,MVMOpponent::MVMOpponent,decompiled
+0x8e6558,CBloonWave::~CBloonWave,decompiled
+0x91cd70,CAttackTileInfoPanel::GetCaptureTier,decompiled
+0x922c90,CAttackTileInfoPanel::GetDifficulty,decompiled
+0x8437a8,CRoundSpawner::CRoundSpawner,decompiled
+0x8437c0,CRoundSpawner::~CRoundSpawner,decompiled
+0x8438b0,CRoundSpawner::IsDone,decompiled
+0x8438f4,CRoundSpawner::Add,decompiled
+0x84395c,CRoundSpawner::Update,decompiled
+0x8439b4,CRoundSpawner::Reset,decompiled
+0x8439fc,CRoundSpawner::HasBloon,decompiled
+0x843a44,CRoundSpawner::HasRegen,decompiled
+0x843a88,CRoundSpawner::HasCamo,decompiled
+0x843acc,std::vector<CBloonWave*>::__push_back_slow_path<CBloonWave* const&>,decompiled
+0x86d8a4,CTile::SetEdge,decompiled
+0x86d8b0,CTile::SetOverlay,decompiled
+0x86da1c,CTile::GetOverlayOrder,decompiled
+0x86da28,CTile::SetTerrain,decompiled
+0x86da30,CTile::SetSpecial,decompiled
+0x86da38,CTile::Draw,decompiled
+0x86db1c,CTile::DrawTop,decompiled
+0x86dba0,CTile::~CTile,decompiled
+0x86dc00,CTile::~CTile,decompiled
+0x86dc68,std::__sort<OverlayOrder&; unsigned int*>,decompiled
+0x86e30c,std::__sort4<OverlayOrder&; unsigned int*>,decompiled
+0x86e494,std::__insertion_sort_3<OverlayOrder&; unsigned int*>,decompiled
+0x86e5c8,std::__insertion_sort_incomplete<OverlayOrder&; unsigned int*>,decompiled
+0xb57e28,CTowerUpgradeScreen_Tablet::GetStatus,decompiled
+0x7676e8,RoundManager::RoundManager,decompiled
+0x767918,RoundManager::~RoundManager,decompiled
+0x7679b4,RoundManager::Clear,decompiled
+0x767aac,RoundManager::IsDone,decompiled
+0x767e3c,RoundManager::Begin,decompiled
+0x767edc,RoundManager::SetBonuses,decompiled
+0x7681e8,RoundManager::StartRound,decompiled
+0x7685bc,CRoundLoaderFactory::Create,decompiled
+0x7687f0,CRoundLoaderFactory::Create,decompiled
+0x76891c,RoundManager::HasBloon,decompiled
+0x768930,RoundManager::HasRegen,decompiled
+0x768944,RoundManager::HasCamo,decompiled
+0x6822dc,CITY_FORMULA::DifficultyForLevel,decompiled
+0xa6a418,SRoundMods::SRoundMods,decompiled
+0x7155d8,CCityManager::FindDefinition,decompiled
+0x71df88,CCityManager::BuildingsByTower,decompiled
+0x787410,BuildingDefinition::GetTowerName,decompiled
+0x7e94bc,CCity::CountUpgradesFrom,decompiled
+0x735078,ContestedManager::SetRounds,decompiled
+0x734ca8,ContestedManager::GetRounds,decompiled
+0x8f3294,CTileGrid::GetTile,decompiled
+0x8f32d4,CTileGrid::GetTile,decompiled
+0x672770,MaskedCopy<unsigned int>::MaskedCopy,decompiled
+0x672bc0,MaskedCopy<int>::MaskedCopy,decompiled
+0x6729c8,MaskedCopy<float>::MaskedCopy,decompiled
+0x8430a0,std::map<unsigned long; Obfuscated<unsigned int>; std::less<unsigned long>>::operator[],decompiled
+0x843648,std::unique_ptr<std::__tree_node<std::__value_type<unsigned long; Obfuscated<unsigned int>>; void*>; std::__tree_node_destructor<std::allocator<std::__tree_node<std::__value_type<unsigned long; Obfuscated<unsigned int>>; void*>>>> std::__tree<std::__value_type<unsigned long; Obfuscated<unsigned int>>; std::__map_value_compare<unsigned long; std::__value_type<unsigned long; Obfuscated<unsigned int>>; std::less<unsigned long>; true>>::__construct_node<std::piecewise_construct_t const&; std::tuple<unsigned long const&>; std::tuple<>>,decompiled
+0x7f4bb0,std::unique_ptr<std::__tree_node<std::__value_type<unsigned long; Obfuscated<unsigned int>>; void*>; std::__tree_node_destructor<std::allocator<std::__tree_node<std::__value_type<unsigned long; Obfuscated<unsigned int>>; void*>>>> std::__tree<std::__value_type<unsigned long; Obfuscated<unsigned int>>; std::__map_value_compare<unsigned long; std::__value_type<unsigned long; Obfuscated<unsigned int>>; std::less<unsigned long>; true>>::__construct_node<std::pair<unsigned long const; Obfuscated<unsigned int>>>,decompiled
+0x77e3c4,CityState::RemoveTimer,decompiled
+0x71cac0,CCityManager::FindMission,decompiled
+0x7ea1fc,CCity::StartMVMBattle,decompiled
+0x857f04,CRulesWriter::CRulesWriter,decompiled
+0x857f14,CRulesWriter::~CRulesWriter,decompiled
+0x857f28,CRulesWriter::Begin,decompiled
+0x857f38,CRulesWriter::BeginObject,decompiled
+0x85805c,CRulesWriter::Set,decompiled
+0x858110,CRulesWriter::Set,decompiled
+0x8581d0,CRulesWriter::Set,decompiled
+0x858684,CRulesWriter::Append,decompiled
+0x8586f0,CRulesWriter::EndObject,decompiled
+0x85873c,CRulesWriter::End,decompiled
+0x85874c,CRulesWriter::BeginArray,decompiled
+0x8587e8,CRulesWriter::AddToArray,decompiled
+0x858884,CRulesWriter::EndArray,decompiled
+0x858894,CRulesWriter::Parse,decompiled
+0x843c78,CRoundGeneratorV2::CRoundGeneratorV2,decompiled
+0x843d60,CRoundGeneratorV2::~CRoundGeneratorV2,decompiled
+0x77cbf8,FinishBloonResearch,decompiled
+0x861de8,SpecialItemName,decompiled
+0x7ea0e0,CCity::SpendHonor,decompiled
+0x7e9ed0,CCity::AddHonor,decompiled
+0xa6a0dc,SGameScreenPacket::~SGameScreenPacket,decompiled
+0xa7db88,SGameScreenPacket::~SGameScreenPacket,decompiled
+0xa5ba3c,boost::make_shared<SAttackResults>,decompiled
+0xa64644,boost::make_shared<SVictoryPanelData>,decompiled
+0xa7fe18,boost::detail::sp_counted_impl_pd<SAttackResults*; boost::detail::sp_ms_deleter<SAttackResults>>::~sp_counted_impl_pd,decompiled
+0xa7fe5c,boost::detail::sp_counted_impl_pd<SAttackResults*; boost::detail::sp_ms_deleter<SAttackResults>>::~sp_counted_impl_pd,decompiled
+0xa7fea0,boost::detail::sp_counted_impl_pd<SAttackResults*; boost::detail::sp_ms_deleter<SAttackResults>>::dispose,decompiled
+0x76bd94,CityModifiers::Get,decompiled
+0x84806c,CRoundGeneratorV2::BloonFromString,decompiled
+0x848898,CRoundGeneratorV2::GroupTypeFromString,decompiled
+0x848984,CRoundGeneratorV2::SpacingFromString,decompiled
+0x846f30,ticpp::Element::GetText<float>,decompiled
+0x8483b4,ticpp::Element::GetText<int>,decompiled
+0x848aa8,ticpp::Element::GetText<std::basic_string<char; std::char_traits<char>>>,decompiled
+0x847414,ticpp::Element::GetAttribute<std::basic_string<char; std::char_traits<char>>>,decompiled
+0x847a50,ticpp::Element::GetAttribute<float>,decompiled
+0x84ec5c,ticpp::Base::FromString<float>,decompiled
+0x84f72c,ticpp::Base::FromString<int>,decompiled
+0x84f4d8,std::vector<RoundTheme>::__push_back_slow_path<RoundTheme>,decompiled
+0x8441d8,CRoundGeneratorV2::LoadLocalGeneratorXML,decompiled
+0x84fdc0,std::vector<ContestedLevel>::__push_back_slow_path<ContestedLevel const&>,decompiled
+0x84ff24,std::__sort<bool (*&)(RoundTheme; RoundTheme); RoundTheme*>,decompiled
+0x854804,std::__insertion_sort_3<bool (*&)(RoundTheme; RoundTheme); RoundTheme*>,decompiled
+0x854f38,std::__insertion_sort_incomplete<bool (*&)(RoundTheme; RoundTheme); RoundTheme*>,decompiled
+0x85234c,std::__sort3<bool (*&)(RoundTheme; RoundTheme); RoundTheme*>,decompiled
+0x8532b8,std::__sort4<bool (*&)(RoundTheme; RoundTheme); RoundTheme*>,decompiled
+0x853bd8,std::__sort5<bool (*&)(RoundTheme; RoundTheme); RoundTheme*>,decompiled
+0x848fac,ThemeLess,decompiled
+0x86c888,TerrainGrid::SetOverlays,decompiled
+0x872dd0,CTileSprites::Overlay,decompiled
+0x872e30,CTileSprites::Ground,decompiled
+0x872f00,CTileSprites::Terrain,decompiled
+0x872f74,CTileSprites::Special,decompiled
+0x872df8,CTileSprites::Overlay2,decompiled
+0x872f90,CTileSprites::Special2,decompiled

@@ -13,6 +13,12 @@ item. Android 1.13 image offsets; every float step was read in the disassembly (
 2. If the tile has a chest (tile bits 1–2 ≠ 0) and the battle is not contested (+0x155), 0xa69b10
    calls `CSpecialItemManager::PickRandomItem` and writes the item id over the reward's item
    (+0x10+0x70). See `city-generation.md`, "Chest rewards".
+   **Monkey Knowledge packs** are given at the same place, straight into the profile (+0xb90 packs, +0xba0 ancient packs;
+   0xa625d4 for a played win, 0xa69908 for a skipped one):
+   * chest tile (not contested), city level 12 or higher: 1 pack, and with a chance of 10% (`(float)(rand() / 2^31) <= 0.1`)
+     also 1 ancient pack;
+   * no chest, but a special tile other than Caves: 1 pack at any level, **only when the battle is played**. A skipped one
+     gives none.
 3. On a win, 0xa6a738 (victory handler): if the tile has a chest and the battle is not contested,
    the city's chest counter (+0x598) goes up by 1, and a CityCash item (id 1) is turned into
    **+2000 cash** (`add w24, w0, #0x7d0` at 0xa6b274) and item 0.
@@ -108,7 +114,8 @@ is 1e37, the float at 0xf6d620 widened, or the same value as a double at 0xf797c
 1. If the profile byte +0xc30 (city +0x8 is the profile) is 0, return false: no XP at all.
    *Meaning of the byte not traced.*
 2. `debt = (int)((float)debt - xp)`. If `debt < 0`: `rem = (double)(-debt)`, `debt = 0`; else `rem = 0`.
-   With `debt` = 0 (the normal case) this just truncates the XP to an int. *Writer of +0xa0 not traced.*
+   With `debt` = 0 (the normal case) this just truncates the XP to an int. The debt grows
+   when a building is removed ([city-economy.md](city-economy.md)).
 3. While `rem > 0`: stop if `target <= 0`; fill (0x7f5040): `add = rem` if `xp + rem <= target`,
    else `target - xp`; `xp = add + xp`; `rem -= add`. If `target <= xp`, level up: add
    `RewardCash[level]` to city cash (+0x1d0, `CCityCashUpdated`) and `RewardBloonstones[level]`
@@ -123,4 +130,4 @@ So `RankXP[i]` is the total XP that ends level i, and leaving level i pays `Rewa
 ## Not traced
 
 * What sets bit 0 of 0xa5b3d0's flags (replay assumed).
-* Profile +0xc30 (gates all XP) and city +0xa0 (XP debt).
+* Profile +0xc30 (gates all XP).

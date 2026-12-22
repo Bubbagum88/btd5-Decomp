@@ -106,7 +106,7 @@ down, or one row above it going up, and stops when it reaches row 0 or row heigh
 
 * Octave i: frequency 2^i (an int), amplitude persistence^i; then every amplitude is multiplied by
   `1/sum` (not divided by the sum).
-* Permutation: Ken Perlin's reference table (Windows 0xf8dd38). Seed 0 keeps it; otherwise an
+* Permutation: Ken Perlin's reference table (Windows 0xf8dd38). Seed 0 copies entries 1 to 255 and leaves entry 0 unset (Android); otherwise an
   inside-out Fisher–Yates with a `CRndm` on the seed: `p[0]=ref[0]; for i in 1..255: j = draw % (i+1);
   p[i] = p[j]; p[j] = ref[i]`, then duplicated to 512 entries.
 * One octave is Ken Perlin's improved noise at (f·x, f·y, f·z): fade `((t·6−15)·t+10)·t·t·t`,

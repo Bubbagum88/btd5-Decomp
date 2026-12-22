@@ -1,0 +1,23 @@
+# Monkey City (Android 1.13). Compiler: NDK r13b clang 3.8.256229 (from .comment);
+# headers: NDK r13b android-21 sysroot and its libc++ (std::__ndk1). {NDK} is
+# replaced by MC_NDK, {BOOST} by MC_BOOST. See monkey-city/docs/matching.md.
+-target aarch64-none-linux-android
+-gcc-toolchain {NDK}/toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64
+--sysroot={NDK}/platforms/android-21/arch-arm64
+-isystem {NDK}/sources/cxx-stl/llvm-libc++/include
+-isystem {NDK}/sources/cxx-stl/llvm-libc++abi/include
+-isystem {NDK}/sources/android/support/include
+-isystem {BOOST}            # 1.63.0, from the version string; MC_BOOST
+-isystem {JSON_SPIRIT}      # 4.06, github.com/png85/json_spirit; MC_JSON_SPIRIT
+-isystem {TICPP}            # TinyXML++ of 2009, in Ubuntu's wxformbuilder 3.1.59 source; MC_TICPP
+-DTIXML_USE_TICPP
+-std=c++11
+-O3                        # library templates in game units: 118 found at -O3, 108 at -O2
+-fpic
+-ffunction-sections
+-fdata-sections
+-funwind-tables
+-fstack-protector          # CaptureXP 0x68173c takes addresses of locals but has no canary
+-fvisibility=hidden
+-DNDEBUG                   # boost::shared_ptr::operator-> has no null check (OwnsTile 0x715124)
+-fno-strict-aliasing       # vector<int>::push_back reloads the end pointer after the store (AddOwnedTile 0x714f30)

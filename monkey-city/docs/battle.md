@@ -125,12 +125,13 @@ ported. So bosses skip the MOAB step. Ported: BTD5-bot `monkey-city/sim/src/batt
 Camo and regen come from the wave's flag bytes (+0xc, +0xd). New: when `*(systems + 0x1d0) + 0x53c` is
 set (a contested-territory battle) and the round has reached a start round (`*(systems + 0x1a0) + 0x298`),
 each bloon gets a `CContestedTerritoryStatusEffect` (built as a `CModifySpeedStatusEffect` with flag
-0x10000000, then its vtable replaced). It gets two values, `a` (the constructor's first argument, also
-stored at effect +0x44) and `b` (stored at effect +0x40); which one scales what is not traced:
+0x10000000, then its vtable replaced). It carries a health factor (effect +0x40) and a speed factor
+(effect +0x44, also the first argument of the speed effect it is built on). What applies the
+health factor is not traced; its meaning comes from how it is computed:
 
-* Ceramic (0x800): `a = 1`, `b = obj[+0x2a4] / bloon health`;
-* MOAB-class: `k = round + 1 − obj[+0x298]`, `a = k · obj[+0x2a0] + 1`, `b = k · obj[+0x29c] + 1`;
-* others: `a = b = 1`.
+* Ceramic (0x800): health `obj[+0x2a4] / bloon health` (so the health becomes `obj[+0x2a4]`), speed 1;
+* MOAB-class: `k = round + 1 − obj[+0x298]`, health `k · obj[+0x29c] + 1`, speed `k · obj[+0x2a0] + 1`;
+* others: both 1.
 
 (`obj` = `*(systems + 0x1a0)`.)
 
@@ -143,6 +144,24 @@ XML has a rounds calculator (`RoundsBaseValue` 2, `RoundsIncrease` 1, `RoundsCap
 and weighted themes of bloon chances. Its random draws come from a `CRndm` (Park–Miller ×16807, as the
 terrain generator), in 0x84b2f8, which GenerateRounds calls. Seed and algorithm: see
 [rounds.md](rounds.md) (the seed is the tile's word 1).
+
+The round manager's `StartRound` 0x7681e8 first applies every round bonus whose period divides the round number
+(`round % period == 0`, so also round 0; periods come from inventory towers), then builds the round's spawner,
+then posts `CRoundStartedEvent`. If no spawner can be built it stays on the current round.
+
+### Buying upgrades
+
+`CTowerUpgradeScreen_Tablet::GetStatus` 0xb57e28 tests in this order, first hit wins:
+
+| Test | Status |
+|---|---|
+| no tower, no definition or path > 1 | 4 invalid |
+| tower type blocked in this battle | 7 |
+| tower takes no upgrades (+0xe9), or the path is complete | 8 maxed |
+| level is 2 and the other path is above 2, or the rules cap the path here | 3 locked |
+| next level not researched in the city, and not unlocked by the rules | 6 |
+| costs more than the cash (skipped in mode 3 and with the debug switch) | 1 |
+| otherwise | 0 available |
 
 ### City-only systems that change battles (not traced)
 

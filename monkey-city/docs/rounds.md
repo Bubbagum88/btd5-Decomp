@@ -50,7 +50,19 @@ SpacingProbabilities[5] (UltraClose, SuperClose, Close, Normal, Loose), +0x15c C
 Cost, +0x16c DelayLength (unused: the generator uses a literal 1.5), +0x170 Camo/Regen/Early/Delay
 Probability, +0x180 DifficultyRequiredBeforeCamo/Regen, +0x188 MinCamoRound/MinRegenRound, +0x190
 JumbleChance, +0x194 OrderByRank, +0x198 EasyDifficultyThreshold, +0x19c EasyRBEMaxDifficulty,
-+0x1a0 MinMOABRoundDefault, +0x1a4 IsMVM, +0x1a5 IsMVB, +0x1a8 RequiredResearchLevel.
++0x1a0 MinMOABRoundDefault, +0x1a4 IsMVM, +0x1a5 IsMVB, +0x1a8 RequiredResearchLevel, +0x1ac
+CashPerPop[5][3]: `Tier1` to `Tier5`, each with `NormalMultiplier`, `HardcoreMultiplier` and
+`BloonBeaconMultiplier`, a pair of `StartsAt` (int) and `Multiplier` (float).
+
+A theme with a name that isn't in the table is skipped. After the file is read the slots are sorted by
+id. A missing calculator or `ContestedTerritories` value throws, and the whole load then counts as
+failed; a missing theme value keeps what `Standard` set. All of this is matched code, except for one
+swapped pair of instructions ([matching.md](matching.md)).
+
+Contested territory (`ContestedTerritories`): +0x290 ContestDifficultyCurve, +0x294
+ContestDifficultySteepness, +0x298 RoundOfDifficultyIncrease, +0x29c MOABHealthIncreasePerRoundPercent,
++0x2a0 SpeedIncreasePerRoundPercent, +0x2a4 CeramicHealthAfterDifficultyIncrease, +0x2a8 list of `Tier`
+(MinCityLevel, Difficulty).
 Calculator: +0x268 RoundsBaseValue, +0x26c RoundsIncrease, +0x270 RoundsCap, +0x274
 RoundsCapReduction, +0x278 RoundsCapModifier, +0x27c RoundBudgetBaseValue, +0x280
 BaseMultiplier, +0x284 Increment, +0x288 **GrowthMultiplier**, +0x28c **BaseGrowth**.
