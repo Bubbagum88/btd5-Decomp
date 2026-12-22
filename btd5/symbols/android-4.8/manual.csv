@@ -661,7 +661,7 @@ addr,name,level
 0x57db28,CRayIntersectionTask::Update,named
 0x57db48,CRayIntersectionTask::Clone,named
 0x821e44,Math::SqrtD,named
-0x530b38,CWeapon::CWeapon,documented
+0x530b38,CWeapon::CWeapon,ported
 0x558044,CPath::LocatePoints,documented
 0x58d724,CBeeSwarmMovement::FindNearestTarget,ported
 0x52d8e0,CBloonStore::CBloonStore,ported

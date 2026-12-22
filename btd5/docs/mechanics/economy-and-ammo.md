@@ -97,6 +97,13 @@ reset-pops weapons have no key. The Bloonberry Bush Pro creepers use 3. The upda
 these weapons itself (`FiresOnRoundEnd` blocks idle/cooldown engagement). Ported: BTD5-bot
 `Weapon::on_round_ended`.
 
+* **Starting ammo.** The `CWeapon` ctor (0x530b38) writes `TotalAmmo` (+0xf4) = −1 and `Remaining`
+  (+0xf8) = 0 in one 64-bit store (`movi d0, #0xffffffff`, `stur d0, [x19, #0xf4]`). The weapon file
+  loader then reads `TotalAmmo` (0x3ec5d8) and `RemainingAmmo` (string 0x238646, 0x3ec61c), both with
+  the int reader 0x376450, which leaves the field alone when the key is missing. So Bloon Trap, Glaive
+  Lord, Rocket Storm, Radadactyl and Bloon Scrambler start with their `RemainingAmmo`, and Banana Farm and
+  Monkey Bank weapons (no key) start empty until the round-start refill (or `OnTowerSpawned` 0x5310d4
+  during a round). `Clone` (0x532b90) copies both fields. Ported: BTD5-bot `WeaponDef::start_ammo`.
 * Banana drops are spread evenly over the round's spawn time. The JSON `CooldownTime` is overwritten.
 * `ApplyUpgrade` changes `TotalAmmo` but not `Remaining`, so an upgrade mid-round keeps the old
   count with the new drop type (Banana Republic → Research Facility: 13 crates).
