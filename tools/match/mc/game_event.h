@@ -96,6 +96,19 @@ public:
   virtual ~CRoundSetEvent() {}
   int round, b;
 };
+// Both values are stored before the vtable pointer, so they belong to a base class (name ours).
+class CRoundEvent : public GameEvent {
+public:
+  CRoundEvent(int r, const float &d) : round(r), duration(d) {}
+  virtual ~CRoundEvent() {}
+  int round;
+  float duration;
+};
+class CRoundStartedEvent : public CRoundEvent {
+public:
+  CRoundStartedEvent(int r, const float &d) : CRoundEvent(r, d) {}
+  virtual ~CRoundStartedEvent() {}
+};
 struct Building;
 class CUpdateBuildingGraphic : public GameEvent {
 public:
@@ -106,8 +119,10 @@ public:
 
 // The game's clock object; the pointer comes from the GOT.
 struct GameClock {
-  char pad0[0x28];
-  unsigned long nowMs;
+  char pad0[0x18];
+  int seed;                 // +0x18, what srand gets
+  char pad1c[0xc];
+  unsigned long nowMs;      // +0x28
   unsigned long Seconds() const { return nowMs / 1000; }
 };
 extern GameClock g_clock __attribute__((visibility("default")));

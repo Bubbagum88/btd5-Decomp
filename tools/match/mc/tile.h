@@ -3,6 +3,7 @@
 #include <string>
 #include <vector>
 #include "mc_min.h"
+#include "positionable.h"
 
 struct GridPoint {
   GridPoint(int x_, int y_) : x(x_), y(y_) {}
@@ -32,8 +33,43 @@ struct TileDefinition {
 struct TerrainDefinition : TileDefinition {};
 struct SpecialDefinition : TileDefinition {};
 
-class CTile {
+// The generator's record of a tile (TerrainTile in terrain_grid.h), as the city map uses it.
+struct TileWords {
+  struct {
+    unsigned fixed : 1, chest : 2, picture : 3, ground : 3, terrain : 4, special : 4, difficulty : 7, high : 8;
+  } bits;
+  unsigned word1;
+  float extraDifficulty;     // +8
+  float trackPick;           // +0xc
+};
+const unsigned kRiverTerrain = 8;
+
+typedef CBasePositionableObject CTileSprite;
+
+// Extra pictures on a tile, drawn by ascending order number.
+struct TileOverlay {
+  TileOverlay() : order(-1), sprite(0) {}
+  int order;
+  CTileSprite *sprite;
+};
+struct TileLook {
+  int edges[8];
+  TileOverlay overlays[4];         // +0x20
+  std::vector<unsigned> drawOrder;  // +0x60, slots in use
+};
+
+class CTile : public CBasePositionableObject {
 public:
+  CTile(int gridX, int gridY, float x, float y, const TileWords &words, CTileSprite *ground,
+        CTileSprite *special, CTileSprite *chest);
+  ~CTile();
+  void SetEdge(unsigned side, int edge);
+  void SetOverlay(unsigned slot, CTileSprite *sprite, int order);
+  int GetOverlayOrder(unsigned slot) const;
+  void SetTerrain(TerrainDefinition *def);
+  void SetSpecial(SpecialDefinition *def);
+  virtual void Draw(int pass);
+  void DrawTop();
   unsigned GetCaptureCash(float bonus, int tier) const;
   float GetDifficulty() const;
   int GetCaptureXP(const unsigned long &cityLevel) const;
@@ -42,23 +78,20 @@ public:
   int GetCaptureBloontonium(float bonus) const;
   int GetItemId() const;
 
-  unsigned BaseDifficulty() const { return bits.difficulty; }
-  float ExtraDifficulty() const { return extraDifficulty; }
-  float TrackPick() const { return trackPick; }
+  unsigned BaseDifficulty() const { return words.bits.difficulty; }
+  float ExtraDifficulty() const { return words.extraDifficulty; }
+  float TrackPick() const { return words.trackPick; }
   float Level() const { return (float)terrain->level + (special ? (float)special->level : 0.f); }
   const GridPoint &Position() const { return position; }
-  bool IsEdge() const { return bits.edge == 0xc; }
+  bool IsEdge() const { return words.bits.terrain == 0xc; }
   const TileDefinition *Def() const { if (special) return special; return terrain; }
 
-  char pad0[0x158];
+  CTileSprite *ground, *top, *chest;  // +0xc8
+  TileLook look;             // +0xe0
   GridPoint position;        // +0x158
-  struct {
-    unsigned low : 9, edge : 4, mid : 4, difficulty : 7, high : 8;
-  } bits;                    // +0x160
-  unsigned word1;
-  float extraDifficulty;     // +0x168
-  float trackPick;           // +0x16c
+  TileWords words;           // +0x160
   TerrainDefinition *terrain;   // +0x170
   SpecialDefinition *special;   // +0x178, null on plain tiles
   bool owned;                // +0x180
+  bool flag181, flag182;
 };

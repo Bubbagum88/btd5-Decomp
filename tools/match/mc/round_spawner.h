@@ -1,17 +1,24 @@
-// The spawner of the round in play. Names are ours.
+// The spawner of the round in play: all its waves. Names are ours.
 #pragma once
+#include <string>
 #include <vector>
+#include "bloon_wave.h"
 #include "mc_min.h"
-
-struct SpawnGroup {
-  char pad0[0x14];
-  float start, length;      // +0x14
-};
 
 class CRoundSpawner {
 public:
+  CRoundSpawner();
+  ~CRoundSpawner();
   float GetDuration() const;
-  void Update();              // 0x84395c
-  std::vector<SpawnGroup *> groups;
-  int spawnCount;           // +0x18
+  bool IsDone() const;
+  void Add(CBloonWave *wave, int bloons);
+  void Update(const float &dt);
+  void Reset();
+  bool HasBloon(int bloon) const;
+  bool HasRegen() const;
+  bool HasCamo() const;
+
+  std::vector<CBloonWave *> waves;
+  int spawnCount;           // +0x18, bloons of all waves
+  std::string hint;         // +0x20
 };

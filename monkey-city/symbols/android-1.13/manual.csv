@@ -72,7 +72,7 @@ addr,name,level
 0xa67370,CCityBattle::SetupTileBattle,documented
 0x86d540,CTile::GetBattleDifficulty,decompiled
 0x681854,CITY_FORMULA::SumDifficulty,decompiled
-0x86d34c,CTile::CTile,documented
+0x86d34c,CTile::CTile,decompiled
 0x86c540,CTileGrid::CreateTiles,named
 0x8f324c,CTileGrid::GetTile,decompiled
 0x76a4d0,CSpecialItemManager::LoadDefinitionData,documented
@@ -275,7 +275,7 @@ addr,name,level
 0x71bb4c,CCityManager::GetTilesAroundCity,documented
 0x71c19c,CCityManager::GetMapBorderTiles,documented
 0x71ca84,CompareTileDifficulty,decompiled
-0x921e54,CAttackTileInfoPanel::CanSkipBattle,ported
+0x921e54,CAttackTileInfoPanel::CanSkipBattle,decompiled
 0x921ff8,CAttackTileInfoPanel::HasUsableTower,documented
 0xa69908,CCityScreen::StartOrSkipBattle,documented
 0xa5d4ac,CCityScreen::ShowTilePin,documented
@@ -492,3 +492,45 @@ addr,name,level
 0x67493c,json_spirit::mValue::get_bool,decompiled
 0x6b6460,json_spirit::mValue::get_real,decompiled
 0x6736b0,json_spirit::mValue::get_int64,decompiled
+0x7b86f8,MVMTile::MVMTile,decompiled
+0x6bf114,MVMOpponent::MVMOpponent,decompiled
+0x8e6558,CBloonWave::~CBloonWave,decompiled
+0x91cd70,CAttackTileInfoPanel::GetCaptureTier,decompiled
+0x922c90,CAttackTileInfoPanel::GetDifficulty,decompiled
+0x8437a8,CRoundSpawner::CRoundSpawner,decompiled
+0x8437c0,CRoundSpawner::~CRoundSpawner,decompiled
+0x8438b0,CRoundSpawner::IsDone,decompiled
+0x8438f4,CRoundSpawner::Add,decompiled
+0x84395c,CRoundSpawner::Update,decompiled
+0x8439b4,CRoundSpawner::Reset,decompiled
+0x8439fc,CRoundSpawner::HasBloon,decompiled
+0x843a44,CRoundSpawner::HasRegen,decompiled
+0x843a88,CRoundSpawner::HasCamo,decompiled
+0x843acc,std::vector<CBloonWave*>::__push_back_slow_path<CBloonWave* const&>,decompiled
+0x86d8a4,CTile::SetEdge,decompiled
+0x86d8b0,CTile::SetOverlay,decompiled
+0x86da1c,CTile::GetOverlayOrder,decompiled
+0x86da28,CTile::SetTerrain,decompiled
+0x86da30,CTile::SetSpecial,decompiled
+0x86da38,CTile::Draw,decompiled
+0x86db1c,CTile::DrawTop,decompiled
+0x86dba0,CTile::~CTile,decompiled
+0x86dc00,CTile::~CTile,decompiled
+0x86dc68,std::__sort<OverlayOrder&; unsigned int*>,decompiled
+0x86e30c,std::__sort4<OverlayOrder&; unsigned int*>,decompiled
+0x86e494,std::__insertion_sort_3<OverlayOrder&; unsigned int*>,decompiled
+0x86e5c8,std::__insertion_sort_incomplete<OverlayOrder&; unsigned int*>,decompiled
+0xb57e28,CTowerUpgradeScreen_Tablet::GetStatus,decompiled
+0x7676e8,RoundManager::RoundManager,decompiled
+0x767918,RoundManager::~RoundManager,decompiled
+0x7679b4,RoundManager::Clear,decompiled
+0x767aac,RoundManager::IsDone,decompiled
+0x767e3c,RoundManager::Begin,decompiled
+0x767edc,RoundManager::SetBonuses,decompiled
+0x7681e8,RoundManager::StartRound,decompiled
+0x7685bc,CRoundLoaderFactory::Create,decompiled
+0x7687f0,CRoundLoaderFactory::Create,decompiled
+0x76891c,RoundManager::HasBloon,decompiled
+0x768930,RoundManager::HasRegen,decompiled
+0x768944,RoundManager::HasCamo,decompiled
+0x6822dc,CITY_FORMULA::DifficultyForLevel,decompiled

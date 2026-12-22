@@ -22,7 +22,10 @@ struct TowerCostBuffs {
 };
 
 struct Tower {
-  char pad0[0xf8];
+  TowerId Id() const { return id; }
+  char pad0[0xe9];
+  bool noUpgrades;             // +0xe9
+  char padea[0xe];
   TowerId id;                  // +0xf8
   char pad100[0x78];
   int upgrades[2];             // +0x178
@@ -35,9 +38,14 @@ struct TowerDefinition {
   ObfuscatedUInt cost;         // +0x38
 };
 
+struct UpgradeLevel {
+  char pad0[0x20];
+};
+
 struct UpgradeDefinition {
   char pad0[0x50];
   std::vector<ObfuscatedInt> cost[2];  // +0x50, one list per path
+  std::vector<UpgradeLevel> levels[2];  // +0x80
 };
 
 class CGameRules {

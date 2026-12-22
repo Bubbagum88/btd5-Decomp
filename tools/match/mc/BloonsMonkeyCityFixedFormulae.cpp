@@ -19,11 +19,16 @@
 // MATCH 0x681cdc _ZN12CITY_FORMULA10DurationMsEj
 // MATCH 0x681d08 _ZN12CITY_FORMULA5EightEv
 // MATCH 0x6822b8 _ZN12CITY_FORMULA15BloontoniumMadeERKdf
+// MATCH 0x6822dc _ZN12CITY_FORMULA18DifficultyForLevelERKmRKb
 // MATCH 0x681d10 _ZN12CITY_FORMULA4FourEv
 #include "fixed_formulae.h"
 
 // Cash per Bloonstone, a protected value (0x1573f20).
 extern ObfuscatedUInt g_cashPerBloonstone;
+// Most that a contested Monkey vs Monkey tile adds to its difficulty (0x1573fb0).
+extern ObfuscatedInt g_maxExtraDifficulty;
+
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 namespace CITY_FORMULA {
 
@@ -128,4 +133,10 @@ unsigned Eight() { return 8; }
 unsigned Four() { return 4; }
 
 int BloontoniumMade(const double &seconds, float multiplier) { return (int)(seconds / (30.0 / (double)multiplier)); }
+
+// Difficulty of a Monkey vs Monkey tile. The extra part is there while the tile is marked (+8 of the tile).
+int DifficultyForLevel(const unsigned long &level, const bool &extra) {
+  float more = MIN(g_maxExtraDifficulty.Get(), level * 0.2f);
+  return level + (extra ? (int)more : 0);
+}
 }

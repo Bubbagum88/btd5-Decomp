@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-22: 342 functions (106.0 KB) match byte for byte, and 5,586
+and headers. Status 2026-12-22: 386 functions (118.0 KB) match byte for byte, and 5,586
 library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
@@ -40,12 +40,14 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | Unit | Covers |
 |---|---|
 | `BloonsMonkeyCityFixedFormulae.cpp` | capture cash, XP, Bloonstones, Bloontonium, tiers, Bloonstone prices |
-| `Tile.cpp`, `TileSort.cpp`, `TileDefinition.cpp`, `TileGrid.cpp`, `OwnedTiles.cpp` | tile difficulty and rewards, tracks, neighbours, owned tiles |
+| `Tile.cpp`, `TileSort.cpp`, `TileDefinition.cpp`, `TileGrid.cpp`, `OwnedTiles.cpp` | all of `CTile`: difficulty, rewards, drawing; tracks, neighbours, owned tiles |
 | `CityManager.cpp`, `Buildings.cpp`, `BuildingTimer.cpp`, `CollectionTimer.cpp`, `City.cpp`, `Currency.cpp`, `Research.cpp` | building counts and limits, build blockers, timers, farm and factory income, tower research, city XP and levels, cash and Bloonstone changes |
 | `TerrainGenerator.cpp`, `TerrainSeeds.cpp`, `Perlin.cpp` | the whole city map generator: seeds, noise, tile grid, `Generate` (8,200 bytes) and its 16 steps |
 | `Tower.cpp`, `TowerModifiers.cpp`, `TowerPool.cpp`, `Bloon.cpp`, `BloonWave.cpp` | order in which towers act, tower random numbers, Monkey Knowledge changes, towers left for a battle, bloon speed and hit checks, all of `CBloonWave` (bloons of a wave, their camo, regen and contested territory effects) |
 | `GameRules.cpp`, `Knowledge.cpp`, `UpgradeMask.cpp` | tower and upgrade prices in a battle, bloon health and speed scaling, knowledge ranks |
-| `RoundGenerator.cpp`, `RoundManager.cpp`, `RoundSpawner.cpp` | the round generator: theme, round count, budgets, affordable bloons, `GenerateRounds` (7,904 bytes), round counter |
+| `AttackTilePanel.cpp`, `MVMTile.cpp` | difficulty and capture tier of an attack, when it can be skipped |
+| `UpgradeStatus.cpp` | whether an upgrade can be bought in a battle |
+| `RoundGenerator.cpp`, `RoundManager.cpp`, `RoundSpawner.cpp` | the round generator: theme, round count, budgets, affordable bloons, `GenerateRounds` (7,904 bytes); all of the round manager and the round spawner |
 | `JsonReader.cpp` | `JSON_PropertyReader`: values by name or index, with adjustments put on top |
 | `Obfuscated.cpp`, `Fnv.cpp` | the anti-tamper values, the name hash |
 
@@ -134,6 +136,16 @@ What usually decided the last differing words:
 - **Macros.** `MAX` evaluates an argument twice; `std::min` takes references and forces its
   arguments into memory.
 - **Exceptions.** `catch (X e)` by value copies the exception (`__cxa_get_exception_ptr`).
+- **Conditions built up in steps.** `can = !(a || b); if (c) can = false;` keeps the tests apart where
+  `!a && !b && !c` merges them (`CanSkipBattle`).
+- **Loop bounds by reference.** `const int now = r;` with a named end iterator before the loop loads a
+  reference argument once and rotates the loop.
+- **Shared addresses.** `const int &have = v[i]` lets two branches use one computed address. Two
+  accesses through different types are not merged.
+- **Temporaries.** `bool free = A("x") || b;` in its own statement destroys the string before the next test.
+- **Comparators** that take references load their own members before the values they compare.
+- **Arrays of small structs** are filled in a different order than separate members, or than the same
+  array inside a struct (`CTile::CTile`).
 - When a few words are left, generate variants: compiling 1,000 small sources takes about
   half a minute, and the ones that match show which choice mattered.
 

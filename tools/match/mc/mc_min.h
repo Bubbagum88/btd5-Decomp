@@ -20,6 +20,7 @@ void ReportTamper(const std::string &what);  // 0xb7de28
 // visible: callers of Set only tail-call when the compiler knows that Set does
 // not keep the reference.
 template <class T> struct MaskedCopy {
+  MaskedCopy();                                // 0x672bc0 int
   void Set(const T &v) {
     value = v;
     key = rand() % 16;
@@ -37,6 +38,8 @@ template <class T> struct MaskedCopy {
 
 template <class T> class Obfuscated {
 public:
+  Obfuscated() {}
+  Obfuscated(const T &v) { Set(v); }
   T Get() const;
   void Set(const T &v);
   void operator=(T v) { Set(v); }

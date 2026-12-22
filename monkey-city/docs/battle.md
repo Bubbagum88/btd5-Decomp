@@ -145,6 +145,24 @@ and weighted themes of bloon chances. Its random draws come from a `CRndm` (Park
 terrain generator), in 0x84b2f8, which GenerateRounds calls. Seed and algorithm: see
 [rounds.md](rounds.md) (the seed is the tile's word 1).
 
+The round manager's `StartRound` 0x7681e8 first applies every round bonus whose period divides the round number
+(`round % period == 0`, so also round 0; periods come from inventory towers), then builds the round's spawner,
+then posts `CRoundStartedEvent`. If no spawner can be built it stays on the current round.
+
+### Buying upgrades
+
+`CTowerUpgradeScreen_Tablet::GetStatus` 0xb57e28 tests in this order, first hit wins:
+
+| Test | Status |
+|---|---|
+| no tower, no definition or path > 1 | 4 invalid |
+| tower type blocked in this battle | 7 |
+| tower takes no upgrades (+0xe9), or the path is complete | 8 maxed |
+| level is 2 and the other path is above 2, or the rules cap the path here | 3 locked |
+| next level not researched in the city, and not unlocked by the rules | 6 |
+| costs more than the cash (skipped in mode 3 and with the debug switch) | 1 |
+| otherwise | 0 available |
+
 ### City-only systems that change battles (not traced)
 
 * **Bloon research** (`City/BloonResearch.json`: FastBloons, ThermalBloons, HeavyBloonArmour,

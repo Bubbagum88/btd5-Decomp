@@ -2,9 +2,11 @@
 // in the binary, member names are ours.
 // MATCH 0x8e64d4 _ZN10CBloonWaveC2ERK9SWaveInfoP19CGameSystemPointers
 // MATCH 0x8e6540 _ZN10CBloonWave5ResetEv
+// MATCH 0x8e6558 _ZN10CBloonWaveD2Ev
 // MATCH 0x8e655c _ZN10CBloonWave6UpdateERKf
 // MATCH 0x8e65a4 _ZN10CBloonWave10SpawnBloonEv
 #include <string>
+#include "bloon_wave.h"
 #include "logger.h"
 #include "mc_min.h"
 
@@ -87,28 +89,6 @@ struct CGameSystemPointers {
   BattleSetup *setup;          // +0x1d0
 };
 
-struct SWaveInfo {
-  int bloon;
-  bool camo, regen;
-  unsigned count;
-  float start, duration;
-  int unknown;                 // +0x14
-};
-
-class CBloonWave {
-public:
-  CBloonWave(const SWaveInfo &info, CGameSystemPointers *const systems);
-  void Reset();
-  void Update(const float &dt);
-  void SpawnBloon();
-
-  CGameSystemPointers *systems;
-  SWaveInfo info;              // +0x8
-  unsigned left;               // +0x20
-  float interval;              // +0x24
-  float timer;                 // +0x28
-};
-
 CBloonWave::CBloonWave(const SWaveInfo &info, CGameSystemPointers *const systems)
     : systems(systems), info(info), interval(0) {
   Reset();
@@ -123,6 +103,8 @@ void CBloonWave::Reset() {
   left = info.count;
   timer = -info.start;
 }
+
+CBloonWave::~CBloonWave() {}
 
 void CBloonWave::Update(const float &dt) {
   timer += dt;
