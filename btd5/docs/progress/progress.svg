@@ -1,13 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 17.55% total, 21.21% named code, 607 functions documented, 2564/18726 named</text>
-<rect x="0" y="30" width="175.5" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 17.59% total, 21.27% named code, 623 functions documented, 2577/18726 named</text>
+<rect x="0" y="30" width="175.9" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="354.4" height="322.2" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
 <rect x="2.0" y="48.0" width="350.4" height="306.2" fill="#8b2b2b" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 1341532 bytes, 5723 functions, 0 named, score 0.0%</title></rect>
 <text x="5.0" y="59.0" fill="#f0f6fc" font-size="9">(unattributed)</text>
 <rect x="0.0" y="356.2" width="354.4" height="317.8" fill="#11151a" stroke="#1b1f24"/>
-<text x="4.0" y="367.2" fill="#e6edf3" font-size="10" font-weight="bold">Engine (NewFramework) 16.9%</text>
+<text x="4.0" y="367.2" fill="#e6edf3" font-size="10" font-weight="bold">Engine (NewFramework) 17.0%</text>
 <rect x="2.0" y="370.2" width="70.5" height="173.5" fill="#963f26" stroke="#1b1f24" stroke-width="1"><title>CObserver: 153056 bytes, 833 functions, 229 named, score 8.0%</title></rect>
 <text x="5.0" y="381.2" fill="#f0f6fc" font-size="9">CObserver</text>
 <rect x="2.0" y="543.7" width="70.5" height="39.9" fill="#923728" stroke="#1b1f24" stroke-width="1"><title>TCP_BoostAsio: 35180 bytes, 116 functions, 2 named, score 4.8%</title></rect>
@@ -70,7 +70,7 @@
 <rect x="238.2" y="471.1" width="23.9" height="22.7" fill="#b1711c" stroke="#1b1f24" stroke-width="1"><title>CSpriteFrame: 6776 bytes, 9 functions, 1 named, score 28.6%</title></rect>
 <rect x="262.1" y="471.1" width="23.0" height="22.7" fill="#984125" stroke="#1b1f24" stroke-width="1"><title>CExplodedPoppingObject: 6512 bytes, 20 functions, 3 named, score 9.0%</title></rect>
 <rect x="285.1" y="471.1" width="22.9" height="22.7" fill="#8f3129" stroke="#1b1f24" stroke-width="1"><title>CScissorObject: 6484 bytes, 17 functions, 2 named, score 2.7%</title></rect>
-<rect x="308.0" y="471.1" width="22.3" height="22.7" fill="#a65a1f" stroke="#1b1f24" stroke-width="1"><title>CBeeSwarmMovement: 6324 bytes, 26 functions, 5 named, score 18.9%</title></rect>
+<rect x="308.0" y="471.1" width="22.3" height="22.7" fill="#b58d1e" stroke="#1b1f24" stroke-width="1"><title>CBeeSwarmMovement: 6324 bytes, 26 functions, 14 named, score 42.9%</title></rect>
 <rect x="330.3" y="471.1" width="22.2" height="22.7" fill="#9b4724" stroke="#1b1f24" stroke-width="1"><title>BA_UploadFile: 6284 bytes, 21 functions, 0 named, score 11.2%</title></rect>
 <rect x="164.7" y="493.7" width="2.8" height="178.3" fill="#8d2e2a" stroke="#1b1f24" stroke-width="1"><title>PNG_In_Memory: 6184 bytes, 35 functions, 0 named, score 1.4%</title></rect>
 <rect x="167.5" y="493.7" width="185.0" height="178.3" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>223 more classes: 412556 bytes, 1700 functions, 335 named, score 18.0%</title></rect>
@@ -167,7 +167,7 @@
 <rect x="608.8" y="664.3" width="13.8" height="7.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlNode: 1360 bytes, 26 functions, 5 named, score 22.1%</title></rect>
 <rect x="622.7" y="656.3" width="5.4" height="15.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlUnknown: 1084 bytes, 8 functions, 0 named, score 23.0%</title></rect>
 <rect x="630.1" y="34.0" width="369.9" height="191.1" fill="#11151a" stroke="#1b1f24"/>
-<text x="634.1" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 32.4%</text>
+<text x="634.1" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 32.5%</text>
 <rect x="632.1" y="48.0" width="60.5" height="98.2" fill="#869c2b" stroke="#1b1f24" stroke-width="1"><title>CWeaponFactory: 76944 bytes, 42 functions, 15 named, score 68.0%</title></rect>
 <text x="635.1" y="59.0" fill="#f0f6fc" font-size="9">CWeaponF…</text>
 <rect x="632.1" y="146.2" width="60.5" height="76.9" fill="#b69b1f" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 60224 bytes, 58 functions, 17 named, score 50.5%</title></rect>
@@ -233,7 +233,7 @@
 <rect x="901.8" y="114.9" width="33.0" height="10.7" fill="#a55820" stroke="#1b1f24" stroke-width="1"><title>CRBELimitedProjectile: 4596 bytes, 16 functions, 3 named, score 18.1%</title></rect>
 <rect x="934.8" y="114.9" width="31.6" height="10.7" fill="#943b26" stroke="#1b1f24" stroke-width="1"><title>CCollectCollectableTask: 4400 bytes, 13 functions, 3 named, score 6.7%</title></rect>
 <rect x="966.5" y="114.9" width="31.5" height="10.7" fill="#b1711c" stroke="#1b1f24" stroke-width="1"><title>CIceStatusEffect: 4388 bytes, 16 functions, 4 named, score 28.6%</title></rect>
-<rect x="901.8" y="125.6" width="96.2" height="97.4" fill="#a75b1f" stroke="#1b1f24" stroke-width="1"><title>72 more classes: 121452 bytes, 463 functions, 149 named, score 19.1%</title></rect>
+<rect x="901.8" y="125.6" width="96.2" height="97.4" fill="#a85c1f" stroke="#1b1f24" stroke-width="1"><title>72 more classes: 121452 bytes, 463 functions, 153 named, score 19.8%</title></rect>
 <text x="904.8" y="136.6" fill="#f0f6fc" font-size="9">72 more classes</text>
 <rect x="630.1" y="225.1" width="369.9" height="183.2" fill="#11151a" stroke="#1b1f24"/>
 <text x="634.1" y="236.1" fill="#e6edf3" font-size="10" font-weight="bold">UI &amp; screens 19.4%</text>
