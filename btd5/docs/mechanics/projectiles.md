@@ -541,6 +541,69 @@ binary, so the Bee Keeper keeps at most `MaxShots` bees out.
 
 Port: BTD5-bot #112 (`bee.rs`).
 
+## BeeSwarmMovement — `CBeeSwarmMovement` (movement type 0x100)
+
+Bee Keeper Pro's Swarm ability (`BeeKeeperPro/Swarm.weapon`: MultiFire 100 × RandomFire Range 100 ×
+`Projectile` with `CollidesOnlyWithTarget`, NumPersists 1, TerminateOnZeroPersists false, a BeeSting
+subtask). Ctor 0x58cbec. In `CreateMovement` (0x3f7654): `Speed` × 0.625 → +0x48 (ctor 0), `TargetRange`
+× 0.625 → +0x60 (ctor 10). State: +0x4c/+0x50 direction, +0x58 target, +0x64 subscribed, +0x68 state
+(0 wander, 1 seek, 2 attached), +0x6c lifetime, +0x70 elapsed, +0x74 wander timer.
+Vtable (0xb18738): +0x10 Clone 0x58cd70, +0x18 OnHit 0x58d1dc, +0x20 Reset 0x58d278, +0x28 Init 0x58d284,
++0x30 Update 0x58d394; vf10 0x58da20 returns &target.
+
+Clone (vf2, called by `CProjectile` vf48 0x579300 when the projectile is cloned to be fired): with the
+source projectile's weapon (+0xc8) and tower (+0xd0), four tower-RNG draws (0x4b98c4), `u = (float)r · 2^-31`:
+```
+lifetime = (float)((r & 3) + 7)                        // 7..10 s
+timer    = (float)((double)(u * 0.8f) + 0.2)            // 0.2 is a double (0x249b50)
+dir.x    = fmadd(u, 2, -1);  dir.y = fmadd(u, 2, -1)    // not normalised
+```
+Without them: lifetime 8, timer 0.2f, dir (0, 0). Init (vf5) only subscribes to Popped/Escaped/Upgraded once.
+
+Update (vf6 0x58d394):
+```
+elapsed = dt + elapsed; timer = timer - dt
+if !(elapsed < lifetime): projectile vf 0x1b0, Destroy (vf 0x1a8)
+if projectile null or dead: return
+step = ((dir.x * Speed) * dt, dt * (Speed * dir.y))
+if target == null:
+    if !(timer > 0): dir.x, dir.y, timer re-rolled as in Clone (tower +0xd0 RNG)
+    SetPos(step + pos); rotation; FindNearestTarget
+elif state == 2: SetPos(target pos)
+elif state == 1:
+    d = target - pos; len = sqrtf(fmadd(dx, dx, dy*dy)); dir = len == 0 ? d : d / len
+    SetPos(step + pos)
+    if fmadd(dir.x, tx - nx, (ty - ny) * dir.y) < 0: SetPos(target pos)      // overshoot
+```
+FindNearestTarget (0x58d724): `FindAllInRange(pos, TargetRange)` (0x500bf4) with a `CBloonTargetingFilter`
+of exclude rules: status 0x400 (camo) unless `CanSeeCamo`, status 0x10000 (BeeTarget), status 0x20000
+(BeeSting), type 0x100 (Lead). Skip `WasHitBy(projectile)` (projectile passed only when type +0x118 == 0),
+hidden, popped (+0x298), paused (+0x294), inactive (+0x295); closest `fmadd(dx, dx, dy*dy)`, strictly less,
+from 1e37. Found: target = it, `ApplyStatus(CBeeTarget, force 0)`, state 1, and for a type-0 projectile
+pierce (+0x228) = 1 and `FireAt` target (+0x280) = it.
+
+OnHit (vf3 0x58d1dc), on the target while alive: state 2, `dir = (0, 1) / sqrtf(1)`. No vf 0x1b0 (unlike
+BeeMovement). Reset (vf4 0x58d278): target = null, state 0; the projectile's +0x280 stays, so with
+`CollidesOnlyWithTarget` it hits nothing until the next search.
+
+Events: Popped (vf7 0x58cec4) / Upgraded (vf9 0x58d030) of the target:
+```
+new = event first child / new bloon
+if new:
+    target = new
+    if projectile type == 0 and !(new.status & 0x20000):
+        pierce = 1; SetPos(new pos); FireAt(new pos, (0,0), new)      // vf 0x198
+        OnHitBloon(new); ApplyStatus(new, CBeeTarget, force 0); return  // state kept
+elif state == 2: projectile vf 0x1b0, Destroy                         // its bloon is gone
+Reset
+```
+Escaped (vf8 0x58d19c): Reset. A wandering bee still hits any bloon it touches while it has pierce (its
+`FireAt` target is null at first), stinging it without attaching.
+
+Port: BTD5-bot `swarm.rs`. Assumed there: the template projectile has weapon and tower set, and subtask
+templates are shared between task clones (copy ctor 0x586600 copies the list pointer +0x190), so the four
+Clone draws happen once per bee, right before `FireAt`.
+
 ## RayIntersect — `CRayIntersectionTask` (Ray of Doom; task type 11, ctor 0x57d5f4)
 
 `DartlingGun/RayOfDoom.weapon`: `TargetRange 1000`, `CooldownTime 1/30`,

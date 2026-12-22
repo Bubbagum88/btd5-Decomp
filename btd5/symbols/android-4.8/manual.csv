@@ -663,7 +663,7 @@ addr,name,level
 0x821e44,Math::SqrtD,named
 0x530b38,CWeapon::CWeapon,documented
 0x558044,CPath::LocatePoints,documented
-0x58d724,CBeeSwarmMovement::FindNearestTarget,named
+0x58d724,CBeeSwarmMovement::FindNearestTarget,ported
 0x52d8e0,CBloonStore::CBloonStore,ported
 0x52e158,CBloonStore::Update,ported
 0x52df54,CBloonStore::OnBloonPopped,ported
@@ -695,3 +695,13 @@ addr,name,level
 0x543a84,CDazeStatusEffect::OnRemove,documented
 0x547e90,CModifySpeedStatusEffect::CopyPersists,documented
 0x551c98,CStunStatusEffect::Clone,documented
+0x58cbec,CBeeSwarmMovement::CBeeSwarmMovement,ported
+0x58cd70,CBeeSwarmMovement::Clone,ported
+0x58cec4,CBeeSwarmMovement::OnBloonPopped,ported
+0x58d030,CBeeSwarmMovement::OnBloonUpgraded,ported
+0x58d19c,CBeeSwarmMovement::OnBloonEscaped,ported
+0x58d1dc,CBeeSwarmMovement::OnHit,ported
+0x58d278,CBeeSwarmMovement::Reset,ported
+0x58d284,CBeeSwarmMovement::Init,documented
+0x58d394,CBeeSwarmMovement::Update,ported
+0x58da20,CBeeSwarmMovement::GetTarget,documented
