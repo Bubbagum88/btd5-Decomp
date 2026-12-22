@@ -117,11 +117,21 @@ not empty and the counter +0x2d4 reached `NumberOfShotsToFire` (+0x2d0), the lis
 weapon is idle (state 2) get vf 0x68 and 0x530fc0, and the counter resets. That loop reads its
 slot indices from the wrong list ([known-bugs.md](../known-bugs.md) #48).
 
+### `FireWeaponAndDestroy` (tower +0x185)
+
+The tower loader reads `FireWeaponAndDestroy` into +0x185 (bool reader 0x376298, call at 0x3d6600).
+`UpdateWeapon` (below) calls the weapon's `Fire` (vf 0x68, 0x53228c) first when it is set, with the
+target the weapon kept from its last search (+0xc0, null on the first update), and then runs the normal
+update. `Update` sets the tower expired (+0x184 = 1) right after the weapon loops and the facing
+average (0x4b82c4), so the manager removes it on its next turn. The tasks it fired live on. Shipped:
+Road Spikes, Exploding Pineapple, Super Monkey Storm (and Pro). Ported in BTD5-bot
+(`TowerDef::fire_and_destroy`).
+
 `UpdateWeapon` (0x4b838c), for slot weapon `w`:
 
 ```
 if !tower.placed(+0x114): return false
-if tower+0x185: w.vf 0x68 first                            (not traced)
+if tower+0x185: w.Fire()  (vf 0x68)                      // FireWeaponAndDestroy, see below
 filter = copy of w's filter (w+0x190 → +0x10), as a CBloonTargetingFilter
 seesCamo = w.CanSelfTargetCamo set (+0xe0) ? w.CanSelfTargetCamo (+0xe1)
                                            : CanTargetCamo(tower stack, tower+0x218)   // 0x4bd13c

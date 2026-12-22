@@ -37,7 +37,7 @@ addr,name,level
 0x4390bc,CBloonTargetingFilter::GetProperty,ported
 0x448c40,CBloon::GetRBE,documented
 0x448c58,CBloon::GetTargetRadius,documented
-0x53228c,CWeapon::Fire,documented
+0x53228c,CWeapon::Fire,ported
 0x532b90,CWeapon::Clone,ported
 0x4b7da0,CBaseTower::Update,ported
 0x4b838c,CBaseTower::UpdateWeapon,ported
