@@ -411,7 +411,7 @@ addr,name,level
 0x431c64,RoundManager::GiveFreeTowers,ported
 0x3d1300,CInventoryTowerRoundBonus::Give,ported
 0x5cefb4,CGameScreen::OnRoundStarted,documented
-0x3cec7c,CSpecialtyFactory::Parse,documented
+0x3cec7c,CSpecialtyFactory::Parse,ported
 0x5ef818,CTowerPlacementScreen::TryPlaceTower,ported
 0x59061c,CMotionCurveMovement::Start,ported
 0x590744,CMotionCurveMovement::Update,ported
@@ -734,3 +734,5 @@ addr,name,level
 0x4488fc,CBloon::CountStatusPersists,ported
 0x554ae0,CWeaponStatusEffect::Clone,ported
 0x448850,CBloon::~CBloon,documented
+0x3db898,CTowerFactory::ApplySpecialtyWeaponModifiers,ported
+0x4befcc,CWeaponSlot::SetWeapon,documented
