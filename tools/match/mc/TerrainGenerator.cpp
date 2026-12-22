@@ -21,6 +21,8 @@
 // MATCH 0x868070 _ZN28CTerrainGenStep_VariantHints3RunER11TerrainGridRK4Rect
 // MATCH 0x86818c _ZN27CTerrainGenStep_Corrections3RunER11TerrainGridRK4Rect
 // MATCH 0x86837c _ZN27CTerrainGenStep_GroundTypes3RunER11TerrainGridRK4Rect
+// MATCH 0x869248 _ZN24CTerrainGenStep_Treasure3RunER11TerrainGridRK4Rect
+// MATCH 0x869a00 _ZN24CTerrainGenStep_Beautify3RunER11TerrainGridRK4Rect
 #include <math.h>
 #include "terrain_steps.h"
 
@@ -302,9 +304,9 @@ bool CTerrainGenStep_Difficulty::Run(TerrainGrid &grid, const Rect &village) {
   const CTerrainDefinition *grass = definitions->Get(kGrass);
   if (grass) {
     start.SetGround(grass->ground);
-    for (unsigned i = 0; i < grass->pictures.size(); ++i)
-      if (grass->pictures[i].name == "Grass1Def") {
-        start.rolls.order = (float)i / grass->pictures.size();
+    for (unsigned i = 0; i < grass->tracks.size(); ++i)
+      if (grass->tracks[i].name == "Grass1Def") {
+        start.rolls.order = (float)i / grass->tracks.size();
         break;
       }
   }
@@ -351,6 +353,107 @@ bool CTerrainGenStep_GroundTypes::Run(TerrainGrid &grid, const Rect &) {
       TerrainTile &tile = grid.At(x, y);
       const CTerrainDefinition *definition = definitions->Get(tile.Terrain());
       if (definition) tile.SetGround(definition->ground);
+    }
+  return true;
+}
+
+struct Vec2 {
+  Vec2() {}
+  Vec2(float x_, float y_) : x(x_), y(y_) {}
+  float x, y;
+};
+
+inline bool CanHoldChest(const TerrainTile &tile, const Rect &village, const unsigned &x, const unsigned &y) {
+  switch (tile.Terrain()) {
+    case kRiver:
+    case kLake:
+    case kEdge:
+      return false;
+  }
+  if (tile.Special() != -1 || tile.chest != 0) return false;
+  return !village.Contains(x, y);
+}
+
+bool CTerrainGenStep_Treasure::Run(TerrainGrid &grid, const Rect &village) {
+  std::vector<std::pair<int, int> > chests = items->chests;
+  const int end = village.y - 1;
+  for (int d = chests[chests.size() - 1].first; d < end; ++d) chests.push_back(std::pair<int, int>(d, 2));
+  for (size_t i = 0; i < chests.size(); ++i) {
+    const std::pair<int, int> &chest = chests[i];
+    int d = chest.first;
+    long tries = 0;
+    for (;;) {
+      int row, column;
+      if (random->Unit() < 0.5) {
+        column = random->Unit() < 0.5 ? village.x - d : village.x + village.w + d - 1;
+        row = village.y - d + (int)(random->Unit() * (village.h + 2 * d));
+      } else {
+        row = random->Unit() < 0.5 ? village.y - d : village.y + village.h + d - 1;
+        column = village.x - d + (int)(random->Unit() * (village.w + 2 * d));
+      }
+      Vec2 pos;
+      pos.y = row;
+      pos.x = column;
+      unsigned x = pos.x, y = pos.y;
+      TerrainTile &tile = grid.At(x, y);
+      if (CanHoldChest(tile, village, x, y)) {
+        tile.chest = chest.second;
+        break;
+      }
+      if ((int)++tries >= 500) return false;
+    }
+  }
+  // The columns left and right of the last ring.
+  int last = chests[chests.size() - 1].first;
+  int left = village.x - last - 1, right = last + village.x + village.w + 1;
+  int count = (int)grid.width - right > left - 1 ? left - 1 : (int)grid.width - right;
+  for (int i = 0; i < count; ++i) {
+    int column = random->Unit() < 0.5 ? left - i : right + i;
+    long tries = 0;
+    bool placed = false;
+    while (!placed) {
+      Vec2 pos(column, (int)random->Below(grid.height - 2));
+      unsigned x = pos.x, y = pos.y;
+      TerrainTile &tile = grid.At(x, y);
+      if (CanHoldChest(tile, village, x, y)) {
+        tile.chest = 2;
+        placed = true;
+      } else if ((int)++tries >= 500) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
+inline void PickPicture(TerrainTile &tile, const CTerrainDefinition *definition, CRndm *random) {
+  if (!definition) return;
+  int n = definition->pictures.size();
+  if (n > 0) tile.picture = random->Below(n);
+  tile.fixed = true;
+}
+
+bool CTerrainGenStep_Beautify::Run(TerrainGrid &grid, const Rect &) {
+  for (unsigned y = 0; y < grid.height; ++y)
+    for (unsigned x = 0; x < grid.width; ++x) {
+      TerrainTile &tile = grid.At(x, y);
+      int terrain = tile.Terrain(), special = tile.Special();
+      if (special != -1) {
+        PickPicture(tile, definitions->GetSpecial(special), random.get());
+        continue;
+      }
+      switch (terrain) {
+        case kRiver:
+        case kEdge:
+          continue;
+        case kGrass:
+        case kSnow:
+        case kDesert:
+        case kLake:
+          if (random->Unit() < 0.7f) break;
+          continue;
+      }
+      PickPicture(tile, definitions->Get(terrain), random.get());
     }
   return true;
 }

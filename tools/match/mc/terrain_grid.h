@@ -3,7 +3,7 @@
 #include <vector>
 #include "mc_min.h"
 
-const int kNoTerrain = 13, kNoGround = 4;
+const int kNoTerrain = 13, kNoGround = 4, kNoSpecial = 15;
 
 struct Point {
   Point() : x(0), y(0) {}
@@ -13,14 +13,15 @@ struct Point {
 
 // Set by the Difficulty step.
 struct TileRolls {
-  TileRolls() : offset(0), order(0) {}
+  TileRolls() { memset(this, 0, sizeof(*this)); }
   float offset, order;
 };
 
 struct TerrainTile {
-  TerrainTile() : fixed(false), chest(0), picture(0), ground(kNoGround), terrain(kNoTerrain), special(15), difficulty(0), rolls() {}
+  TerrainTile() : fixed(false), chest(0), picture(0), ground(kNoGround), terrain(kNoTerrain), special(kNoSpecial), difficulty(0), rolls() {}
   int Terrain() const { return terrain == kNoTerrain ? -1 : terrain; }
   int Ground() const { return ground == kNoGround ? -1 : ground; }
+  int Special() const { return special == kNoSpecial ? -1 : special; }
   void SetGround(int g) { ground = g == -1 ? kNoGround : g; }
   unsigned fixed : 1, chest : 2, picture : 3, ground : 3, terrain : 4, special : 4, difficulty : 7, pad : 8;
   int hint;                         // +0x4

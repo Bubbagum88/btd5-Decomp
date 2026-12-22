@@ -18,23 +18,32 @@ struct Rect {
 };
 
 struct CTerrainDefinition {
-  struct Picture {
+  struct Track {
     std::string name;
     long pad;
   };
   char pad0[0x10];
   int levelModifier;                // +0x10
-  char pad14[0x1c];
-  std::vector<Picture> pictures;    // +0x30
+  char pad14[4];
+  std::vector<std::string> pictures;  // +0x18
+  std::vector<Track> tracks;        // +0x30
   char pad48[0x84];
   int ground;                       // +0xcc
+  char padd0[0x20];
+  int perMap;                       // +0xf0, how many of this special tile a map gets
 };
 
 struct CTerrainDefinitionManager {
   const CTerrainDefinition *Get(int terrain) const { return terrain == -1 ? 0 : definitions[terrain]; }
+  const CTerrainDefinition *GetSpecial(int special) const { return special == -1 ? 0 : specials[special]; }
   char pad0[8];
-  CTerrainDefinition *definitions[28];  // +0x8
+  CTerrainDefinition *definitions[13];  // +0x8
+  CTerrainDefinition *specials[15];  // +0x70
   std::vector<int> difficulty;      // +0xe8, by distance from the village
+};
+
+struct CSpecialItemManager {
+  std::vector<std::pair<int, int> > chests;  // distance from the village and chest type
 };
 
 // The village is the rectangle that every step leaves alone.
@@ -130,4 +139,18 @@ class CTerrainGenStep_GroundTypes {
 public:
   virtual bool Run(TerrainGrid &grid, const Rect &village);
   const CTerrainDefinitionManager *definitions;  // +0x8
+};
+
+class CTerrainGenStep_Treasure {
+public:
+  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  boost::shared_ptr<CRndm> random;  // +0x8
+  const CSpecialItemManager *items;  // +0x18
+};
+
+class CTerrainGenStep_Beautify {
+public:
+  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  boost::shared_ptr<CRndm> random;  // +0x8
+  const CTerrainDefinitionManager *definitions;  // +0x18
 };
