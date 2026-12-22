@@ -1,24 +1,24 @@
 addr,name,level
-0x875690,TerrainSeeds::TerrainSeeds,documented
+0x875690,TerrainSeeds::TerrainSeeds,decompiled
 0x85ad30,Perlin::Perlin,documented
-0x862130,CTerrainGenerator::Generate,documented
+0x862130,CTerrainGenerator::Generate,decompiled
 0x8f1aa0,CCityManager::SetupMap,named
 0x865dc8,CTerrainGenStep_River::Carve,decompiled
-0x864138,boost::make_shared<CTerrainGenStep_Grass>,named
-0x864228,boost::make_shared<CTerrainGenStep_River>,named
-0x86afd8,boost::make_shared<CRndm>,named
+0x864138,boost::make_shared<CTerrainGenStep_Grass>,decompiled
+0x864228,boost::make_shared<CTerrainGenStep_River>,decompiled
+0x86afd8,boost::make_shared<CRndm>,decompiled
 0x86cd74,TerrainGrid::TerrainGrid,decompiled
 0x86cf54,std::vector<TerrainTile>::__append,decompiled
 0x85b000,Perlin::Sample,decompiled
 0x85b0b8,Perlin::Noise,decompiled
-0x8659a0,boost::make_shared<Perlin>,named
-0x864394,boost::make_shared<CTerrainGenStep_Forest>,named
-0x864528,boost::make_shared<CTerrainGenStep_Hills>,named
-0x8646c4,boost::make_shared<CTerrainGenStep_Jungle>,named
-0x864858,boost::make_shared<CTerrainGenStep_Lakes>,named
-0x864aa8,boost::make_shared<CTerrainGenStep_Desert>,named
+0x8659a0,boost::make_shared<Perlin>,decompiled
+0x864394,boost::make_shared<CTerrainGenStep_Forest>,decompiled
+0x864528,boost::make_shared<CTerrainGenStep_Hills>,decompiled
+0x8646c4,boost::make_shared<CTerrainGenStep_Jungle>,decompiled
+0x864858,boost::make_shared<CTerrainGenStep_Lakes>,decompiled
+0x864aa8,boost::make_shared<CTerrainGenStep_Desert>,decompiled
 0x865b08,TerrainGrid::IsOrNextTo,decompiled
-0x866e68,CTerrainGenStep_Lakes::LakeShape,ported
+0x866e68,CTerrainGenStep_Lakes::LakeShape,decompiled
 0x8618ac,TerrainTypeFromString,named
 0x77a3e8,CBloon::MoveAlongPath,ported
 0x77a6d0,CBloon::TakeDamage,ported
@@ -42,8 +42,8 @@ addr,name,level
 0x76ba74,CSpecialItemManager::FindItem,named
 0x76bab8,CSpecialItemManager::PickRandomItem,ported
 0x862128,CTerrainGenerator::CTerrainGenerator,documented
-0x8656b8,boost::make_shared<CTerrainGenStep_Treasure>,documented
-0x869248,CTerrainGenStep_Treasure::vf2,ported
+0x8656b8,boost::make_shared<CTerrainGenStep_Treasure>,decompiled
+0x869248,CTerrainGenStep_Treasure::vf2,decompiled
 0x6a1b08,CGameSystemPointers::Update,documented
 0x7097cc,CBloonManager::Update,documented
 0x775a58,CWeaponTaskManager::Update,documented
@@ -134,7 +134,7 @@ addr,name,level
 0xa6a738,CCityBattle::OnBattleEnd,documented
 0xa6c158,CCityBattle::ApplyReward,documented
 0x7e7f18,CCity::AddCash,decompiled
-0x7e781c,CCity::AddXP,ported
+0x7e781c,CCity::AddXP,decompiled
 0x7ffd8c,CCityProfile::AddBloonstones,decompiled
 0x7e9dbc,CCity::AddBloontonium,decompiled
 0x85b420,CTerrainDefinitionBase::CTerrainDefinitionBase,documented
@@ -303,3 +303,152 @@ addr,name,level
 0x772214,std::__insertion_sort_incomplete<ActsFirst&; Tower**>,decompiled
 0x87fd38,TowerModifiers::SelfTargetMode,decompiled
 0x87fe08,TowerModifiers::CanTargetCamo,decompiled
+0x85afac,Perlin::~Perlin,decompiled
+0x869cb8,CTerrainGenStep_River::~CTerrainGenStep_River,decompiled
+0x869d3c,CTerrainGenStep_River::~CTerrainGenStep_River,decompiled
+0x869dc8,CTerrainGenStep_Forest::~CTerrainGenStep_Forest,decompiled
+0x869e4c,CTerrainGenStep_Forest::~CTerrainGenStep_Forest,decompiled
+0x869ed8,CTerrainGenStep_Hills::~CTerrainGenStep_Hills,decompiled
+0x869f5c,CTerrainGenStep_Hills::~CTerrainGenStep_Hills,decompiled
+0x869fe8,CTerrainGenStep_Jungle::~CTerrainGenStep_Jungle,decompiled
+0x86a06c,CTerrainGenStep_Jungle::~CTerrainGenStep_Jungle,decompiled
+0x86a0f8,CTerrainGenStep_Lakes::~CTerrainGenStep_Lakes,decompiled
+0x86a1dc,CTerrainGenStep_Lakes::~CTerrainGenStep_Lakes,decompiled
+0x86a2c4,CTerrainGenStep_Desert::~CTerrainGenStep_Desert,decompiled
+0x86a3a8,CTerrainGenStep_Desert::~CTerrainGenStep_Desert,decompiled
+0x86a490,CTerrainGenStep_Snow::~CTerrainGenStep_Snow,decompiled
+0x86a514,CTerrainGenStep_Snow::~CTerrainGenStep_Snow,decompiled
+0x86a5a0,CTerrainGenStep_Edges::~CTerrainGenStep_Edges,decompiled
+0x86a5a4,CTerrainGenStep_Corrections::~CTerrainGenStep_Corrections,decompiled
+0x86a628,CTerrainGenStep_Corrections::~CTerrainGenStep_Corrections,decompiled
+0x86a6b4,CTerrainGenStep_GroundTypes::~CTerrainGenStep_GroundTypes,decompiled
+0x86a6b8,CTerrainGenStep_Difficulty::~CTerrainGenStep_Difficulty,decompiled
+0x86a73c,CTerrainGenStep_Difficulty::~CTerrainGenStep_Difficulty,decompiled
+0x86a7c8,CTerrainGenStep_VariantHints::~CTerrainGenStep_VariantHints,decompiled
+0x86a84c,CTerrainGenStep_VariantHints::~CTerrainGenStep_VariantHints,decompiled
+0x86a8d8,CTerrainGenStep_Specials::~CTerrainGenStep_Specials,decompiled
+0x86a95c,CTerrainGenStep_Specials::~CTerrainGenStep_Specials,decompiled
+0x86a9e8,CTerrainGenStep_Treasure::~CTerrainGenStep_Treasure,decompiled
+0x86aa6c,CTerrainGenStep_Treasure::~CTerrainGenStep_Treasure,decompiled
+0x86aaf8,CTerrainGenStep_Beautify::~CTerrainGenStep_Beautify,decompiled
+0x86ab7c,CTerrainGenStep_Beautify::~CTerrainGenStep_Beautify,decompiled
+0x86ac0c,CTerrainGenStep_Grass::~CTerrainGenStep_Grass,decompiled
+0x864d8c,boost::make_shared<CTerrainGenStep_Snow>,decompiled
+0x864ef4,boost::make_shared<CTerrainGenStep_Corrections>,decompiled
+0x865068,boost::make_shared<CTerrainGenStep_GroundTypes>,decompiled
+0x865168,boost::make_shared<CTerrainGenStep_Edges>,decompiled
+0x865268,boost::make_shared<CTerrainGenStep_Difficulty>,decompiled
+0x8653dc,boost::make_shared<CTerrainGenStep_VariantHints>,decompiled
+0x865544,boost::make_shared<CTerrainGenStep_Specials>,decompiled
+0x86582c,boost::make_shared<CTerrainGenStep_Beautify>,decompiled
+0x86ac10,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Grass*; boost::detail::sp_ms_deleter<CTerrainGenStep_Grass>>::~sp_counted_impl_pd,decompiled
+0x86ac58,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Grass*; boost::detail::sp_ms_deleter<CTerrainGenStep_Grass>>::~sp_counted_impl_pd,decompiled
+0x86aca0,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Grass*; boost::detail::sp_ms_deleter<CTerrainGenStep_Grass>>::dispose,decompiled
+0x86acd8,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Grass*; boost::detail::sp_ms_deleter<CTerrainGenStep_Grass>>::get_deleter,decompiled
+0x86acf4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Grass*; boost::detail::sp_ms_deleter<CTerrainGenStep_Grass>>::get_untyped_deleter,decompiled
+0x86aeec,boost::detail::sp_counted_impl_pd<CTerrainGenStep_River*; boost::detail::sp_ms_deleter<CTerrainGenStep_River>>::~sp_counted_impl_pd,decompiled
+0x86af34,boost::detail::sp_counted_impl_pd<CTerrainGenStep_River*; boost::detail::sp_ms_deleter<CTerrainGenStep_River>>::~sp_counted_impl_pd,decompiled
+0x86af7c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_River*; boost::detail::sp_ms_deleter<CTerrainGenStep_River>>::dispose,decompiled
+0x86afb4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_River*; boost::detail::sp_ms_deleter<CTerrainGenStep_River>>::get_deleter,decompiled
+0x86afd0,boost::detail::sp_counted_impl_pd<CTerrainGenStep_River*; boost::detail::sp_ms_deleter<CTerrainGenStep_River>>::get_untyped_deleter,decompiled
+0x86b0d0,boost::detail::sp_counted_impl_pd<CRndm*; boost::detail::sp_ms_deleter<CRndm>>::~sp_counted_impl_pd,decompiled
+0x86b0f0,boost::detail::sp_counted_impl_pd<CRndm*; boost::detail::sp_ms_deleter<CRndm>>::~sp_counted_impl_pd,decompiled
+0x86b104,boost::detail::sp_counted_impl_pd<CRndm*; boost::detail::sp_ms_deleter<CRndm>>::dispose,decompiled
+0x86b114,boost::detail::sp_counted_impl_pd<CRndm*; boost::detail::sp_ms_deleter<CRndm>>::get_deleter,decompiled
+0x86b130,boost::detail::sp_counted_impl_pd<CRndm*; boost::detail::sp_ms_deleter<CRndm>>::get_untyped_deleter,decompiled
+0x86b138,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Forest*; boost::detail::sp_ms_deleter<CTerrainGenStep_Forest>>::~sp_counted_impl_pd,decompiled
+0x86b180,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Forest*; boost::detail::sp_ms_deleter<CTerrainGenStep_Forest>>::~sp_counted_impl_pd,decompiled
+0x86b1c8,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Forest*; boost::detail::sp_ms_deleter<CTerrainGenStep_Forest>>::dispose,decompiled
+0x86b200,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Forest*; boost::detail::sp_ms_deleter<CTerrainGenStep_Forest>>::get_deleter,decompiled
+0x86b21c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Forest*; boost::detail::sp_ms_deleter<CTerrainGenStep_Forest>>::get_untyped_deleter,decompiled
+0x86b224,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Hills*; boost::detail::sp_ms_deleter<CTerrainGenStep_Hills>>::~sp_counted_impl_pd,decompiled
+0x86b26c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Hills*; boost::detail::sp_ms_deleter<CTerrainGenStep_Hills>>::~sp_counted_impl_pd,decompiled
+0x86b2b4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Hills*; boost::detail::sp_ms_deleter<CTerrainGenStep_Hills>>::dispose,decompiled
+0x86b2ec,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Hills*; boost::detail::sp_ms_deleter<CTerrainGenStep_Hills>>::get_deleter,decompiled
+0x86b308,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Hills*; boost::detail::sp_ms_deleter<CTerrainGenStep_Hills>>::get_untyped_deleter,decompiled
+0x86b310,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Jungle*; boost::detail::sp_ms_deleter<CTerrainGenStep_Jungle>>::~sp_counted_impl_pd,decompiled
+0x86b358,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Jungle*; boost::detail::sp_ms_deleter<CTerrainGenStep_Jungle>>::~sp_counted_impl_pd,decompiled
+0x86b3a0,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Jungle*; boost::detail::sp_ms_deleter<CTerrainGenStep_Jungle>>::dispose,decompiled
+0x86b3d8,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Jungle*; boost::detail::sp_ms_deleter<CTerrainGenStep_Jungle>>::get_deleter,decompiled
+0x86b3f4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Jungle*; boost::detail::sp_ms_deleter<CTerrainGenStep_Jungle>>::get_untyped_deleter,decompiled
+0x86b3fc,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Lakes*; boost::detail::sp_ms_deleter<CTerrainGenStep_Lakes>>::~sp_counted_impl_pd,decompiled
+0x86b444,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Lakes*; boost::detail::sp_ms_deleter<CTerrainGenStep_Lakes>>::~sp_counted_impl_pd,decompiled
+0x86b48c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Lakes*; boost::detail::sp_ms_deleter<CTerrainGenStep_Lakes>>::dispose,decompiled
+0x86b4c4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Lakes*; boost::detail::sp_ms_deleter<CTerrainGenStep_Lakes>>::get_deleter,decompiled
+0x86b4e0,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Lakes*; boost::detail::sp_ms_deleter<CTerrainGenStep_Lakes>>::get_untyped_deleter,decompiled
+0x86b4e8,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Desert*; boost::detail::sp_ms_deleter<CTerrainGenStep_Desert>>::~sp_counted_impl_pd,decompiled
+0x86b530,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Desert*; boost::detail::sp_ms_deleter<CTerrainGenStep_Desert>>::~sp_counted_impl_pd,decompiled
+0x86b578,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Desert*; boost::detail::sp_ms_deleter<CTerrainGenStep_Desert>>::dispose,decompiled
+0x86b5b0,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Desert*; boost::detail::sp_ms_deleter<CTerrainGenStep_Desert>>::get_deleter,decompiled
+0x86b5cc,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Desert*; boost::detail::sp_ms_deleter<CTerrainGenStep_Desert>>::get_untyped_deleter,decompiled
+0x86b5d4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Snow*; boost::detail::sp_ms_deleter<CTerrainGenStep_Snow>>::~sp_counted_impl_pd,decompiled
+0x86b61c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Snow*; boost::detail::sp_ms_deleter<CTerrainGenStep_Snow>>::~sp_counted_impl_pd,decompiled
+0x86b664,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Snow*; boost::detail::sp_ms_deleter<CTerrainGenStep_Snow>>::dispose,decompiled
+0x86b69c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Snow*; boost::detail::sp_ms_deleter<CTerrainGenStep_Snow>>::get_deleter,decompiled
+0x86b6b8,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Snow*; boost::detail::sp_ms_deleter<CTerrainGenStep_Snow>>::get_untyped_deleter,decompiled
+0x86b6c0,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Corrections*; boost::detail::sp_ms_deleter<CTerrainGenStep_Corrections>>::~sp_counted_impl_pd,decompiled
+0x86b708,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Corrections*; boost::detail::sp_ms_deleter<CTerrainGenStep_Corrections>>::~sp_counted_impl_pd,decompiled
+0x86b750,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Corrections*; boost::detail::sp_ms_deleter<CTerrainGenStep_Corrections>>::dispose,decompiled
+0x86b788,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Corrections*; boost::detail::sp_ms_deleter<CTerrainGenStep_Corrections>>::get_deleter,decompiled
+0x86b7a4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Corrections*; boost::detail::sp_ms_deleter<CTerrainGenStep_Corrections>>::get_untyped_deleter,decompiled
+0x86b7ac,boost::detail::sp_counted_impl_pd<CTerrainGenStep_GroundTypes*; boost::detail::sp_ms_deleter<CTerrainGenStep_GroundTypes>>::~sp_counted_impl_pd,decompiled
+0x86b7f4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_GroundTypes*; boost::detail::sp_ms_deleter<CTerrainGenStep_GroundTypes>>::~sp_counted_impl_pd,decompiled
+0x86b83c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_GroundTypes*; boost::detail::sp_ms_deleter<CTerrainGenStep_GroundTypes>>::dispose,decompiled
+0x86b874,boost::detail::sp_counted_impl_pd<CTerrainGenStep_GroundTypes*; boost::detail::sp_ms_deleter<CTerrainGenStep_GroundTypes>>::get_deleter,decompiled
+0x86b890,boost::detail::sp_counted_impl_pd<CTerrainGenStep_GroundTypes*; boost::detail::sp_ms_deleter<CTerrainGenStep_GroundTypes>>::get_untyped_deleter,decompiled
+0x86b898,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Edges*; boost::detail::sp_ms_deleter<CTerrainGenStep_Edges>>::~sp_counted_impl_pd,decompiled
+0x86b8e0,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Edges*; boost::detail::sp_ms_deleter<CTerrainGenStep_Edges>>::~sp_counted_impl_pd,decompiled
+0x86b928,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Edges*; boost::detail::sp_ms_deleter<CTerrainGenStep_Edges>>::dispose,decompiled
+0x86b960,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Edges*; boost::detail::sp_ms_deleter<CTerrainGenStep_Edges>>::get_deleter,decompiled
+0x86b97c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Edges*; boost::detail::sp_ms_deleter<CTerrainGenStep_Edges>>::get_untyped_deleter,decompiled
+0x86b984,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Difficulty*; boost::detail::sp_ms_deleter<CTerrainGenStep_Difficulty>>::~sp_counted_impl_pd,decompiled
+0x86b9cc,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Difficulty*; boost::detail::sp_ms_deleter<CTerrainGenStep_Difficulty>>::~sp_counted_impl_pd,decompiled
+0x86ba14,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Difficulty*; boost::detail::sp_ms_deleter<CTerrainGenStep_Difficulty>>::dispose,decompiled
+0x86ba4c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Difficulty*; boost::detail::sp_ms_deleter<CTerrainGenStep_Difficulty>>::get_deleter,decompiled
+0x86ba68,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Difficulty*; boost::detail::sp_ms_deleter<CTerrainGenStep_Difficulty>>::get_untyped_deleter,decompiled
+0x86ba70,boost::detail::sp_counted_impl_pd<CTerrainGenStep_VariantHints*; boost::detail::sp_ms_deleter<CTerrainGenStep_VariantHints>>::~sp_counted_impl_pd,decompiled
+0x86bab8,boost::detail::sp_counted_impl_pd<CTerrainGenStep_VariantHints*; boost::detail::sp_ms_deleter<CTerrainGenStep_VariantHints>>::~sp_counted_impl_pd,decompiled
+0x86bb00,boost::detail::sp_counted_impl_pd<CTerrainGenStep_VariantHints*; boost::detail::sp_ms_deleter<CTerrainGenStep_VariantHints>>::dispose,decompiled
+0x86bb38,boost::detail::sp_counted_impl_pd<CTerrainGenStep_VariantHints*; boost::detail::sp_ms_deleter<CTerrainGenStep_VariantHints>>::get_deleter,decompiled
+0x86bb54,boost::detail::sp_counted_impl_pd<CTerrainGenStep_VariantHints*; boost::detail::sp_ms_deleter<CTerrainGenStep_VariantHints>>::get_untyped_deleter,decompiled
+0x86bb5c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Specials*; boost::detail::sp_ms_deleter<CTerrainGenStep_Specials>>::~sp_counted_impl_pd,decompiled
+0x86bba4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Specials*; boost::detail::sp_ms_deleter<CTerrainGenStep_Specials>>::~sp_counted_impl_pd,decompiled
+0x86bbec,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Specials*; boost::detail::sp_ms_deleter<CTerrainGenStep_Specials>>::dispose,decompiled
+0x86bc24,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Specials*; boost::detail::sp_ms_deleter<CTerrainGenStep_Specials>>::get_deleter,decompiled
+0x86bc40,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Specials*; boost::detail::sp_ms_deleter<CTerrainGenStep_Specials>>::get_untyped_deleter,decompiled
+0x86bc48,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Treasure*; boost::detail::sp_ms_deleter<CTerrainGenStep_Treasure>>::~sp_counted_impl_pd,decompiled
+0x86bc90,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Treasure*; boost::detail::sp_ms_deleter<CTerrainGenStep_Treasure>>::~sp_counted_impl_pd,decompiled
+0x86bcd8,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Treasure*; boost::detail::sp_ms_deleter<CTerrainGenStep_Treasure>>::dispose,decompiled
+0x86bd10,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Treasure*; boost::detail::sp_ms_deleter<CTerrainGenStep_Treasure>>::get_deleter,decompiled
+0x86bd2c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Treasure*; boost::detail::sp_ms_deleter<CTerrainGenStep_Treasure>>::get_untyped_deleter,decompiled
+0x86bd34,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Beautify*; boost::detail::sp_ms_deleter<CTerrainGenStep_Beautify>>::~sp_counted_impl_pd,decompiled
+0x86bd7c,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Beautify*; boost::detail::sp_ms_deleter<CTerrainGenStep_Beautify>>::~sp_counted_impl_pd,decompiled
+0x86bdc4,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Beautify*; boost::detail::sp_ms_deleter<CTerrainGenStep_Beautify>>::dispose,decompiled
+0x86bdfc,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Beautify*; boost::detail::sp_ms_deleter<CTerrainGenStep_Beautify>>::get_deleter,decompiled
+0x86be18,boost::detail::sp_counted_impl_pd<CTerrainGenStep_Beautify*; boost::detail::sp_ms_deleter<CTerrainGenStep_Beautify>>::get_untyped_deleter,decompiled
+0x86be20,boost::detail::sp_counted_impl_pd<Perlin*; boost::detail::sp_ms_deleter<Perlin>>::~sp_counted_impl_pd,decompiled
+0x86be60,boost::detail::sp_counted_impl_pd<Perlin*; boost::detail::sp_ms_deleter<Perlin>>::~sp_counted_impl_pd,decompiled
+0x86bea0,boost::detail::sp_counted_impl_pd<Perlin*; boost::detail::sp_ms_deleter<Perlin>>::dispose,decompiled
+0x86bed0,boost::detail::sp_counted_impl_pd<Perlin*; boost::detail::sp_ms_deleter<Perlin>>::get_deleter,decompiled
+0x86beec,boost::detail::sp_counted_impl_pd<Perlin*; boost::detail::sp_ms_deleter<Perlin>>::get_untyped_deleter,decompiled
+0x866228,CTerrainGenStep_Forest::Run,decompiled
+0x86646c,CTerrainGenStep_Hills::Run,decompiled
+0x8666d4,CTerrainGenStep_Jungle::Run,decompiled
+0x867188,CTerrainGenStep_Desert::Run,decompiled
+0x8674c0,CTerrainGenStep_Snow::Run,decompiled
+0x86690c,CTerrainGenStep_Lakes::Run,decompiled
+0x86c114,std::vector<Point>::__push_back_slow_path<Point>,decompiled
+0x86bef4,std::vector<std::vector<Point>>::__push_back_slow_path<std::vector<Point>>,decompiled
+0x867a84,CTerrainGenStep_Edges::Run,decompiled
+0x867c74,CTerrainGenStep_Difficulty::Run,decompiled
+0x868070,CTerrainGenStep_VariantHints::Run,decompiled
+0x86818c,CTerrainGenStep_Corrections::Run,decompiled
+0x86837c,CTerrainGenStep_GroundTypes::Run,decompiled
+0x869a00,CTerrainGenStep_Beautify::Run,decompiled
+0x86ce00,TerrainGrid::TilesByTerrain,decompiled
+0x868440,CTerrainGenStep_Specials::Run,decompiled
+0x65d900,boost::detail::sp_counted_base::destroy,decompiled
+0x86acfc,std::vector<boost::shared_ptr<ITerrainGenStep>>::__push_back_slow_path<boost::shared_ptr<ITerrainGenStep>>,decompiled
+0x86c278,std::vector<SpecialRequest>::__push_back_slow_path<SpecialRequest>,decompiled
+0x86c3dc,std::vector<SpecialRequest*>::__push_back_slow_path<SpecialRequest*>,decompiled
+0x86d10c,std::vector<std::vector<Point>>::__append,decompiled

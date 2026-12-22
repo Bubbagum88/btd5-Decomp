@@ -1,64 +1,64 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-1.13: 12.28% total, 14.49% named code, 242 functions documented, 3507/22918 named</text>
-<rect x="0" y="30" width="122.8" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-1.13: 12.39% total, 14.59% named code, 286 functions documented, 3525/22918 named</text>
+<rect x="0" y="30" width="123.9" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="404.3" height="640.0" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.3%</text>
 <rect x="2.0" y="48.0" width="400.3" height="624.0" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 5575344 bytes, 6613 functions, 2 named, score 0.3%</title></rect>
 <text x="5.0" y="59.0" fill="#f0f6fc" font-size="9">(unattributed)</text>
 <rect x="404.3" y="34.0" width="308.2" height="296.8" fill="#11151a" stroke="#1b1f24"/>
 <text x="408.3" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Third-party</text>
-<rect x="406.3" y="48.0" width="193.1" height="144.2" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>std: 642380 bytes, 2023 functions, 94 named, score 6.2%</title></rect>
+<rect x="406.3" y="48.0" width="193.4" height="144.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>std: 644488 bytes, 2028 functions, 100 named, score 6.6%</title></rect>
 <text x="409.3" y="59.0" fill="#f0f6fc" font-size="9">std</text>
-<rect x="406.3" y="192.2" width="193.1" height="136.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 608456 bytes, 3713 functions, 0 named, score 0.0%</title></rect>
-<text x="409.3" y="203.2" fill="#f0f6fc" font-size="9">(unattributed)</text>
-<rect x="599.4" y="48.0" width="111.1" height="210.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>boost: 538156 bytes, 2235 functions, 341 named, score 7.3%</title></rect>
-<text x="602.4" y="59.0" fill="#f0f6fc" font-size="9">boost</text>
-<rect x="599.4" y="258.0" width="38.1" height="70.8" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CNKUniqueDeviceIdEvent: 62196 bytes, 129 functions, 0 named, score 0.0%</title></rect>
-<rect x="637.5" y="258.0" width="32.5" height="42.2" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>sha1wrapper: 31612 bytes, 63 functions, 3 named, score 1.4%</title></rect>
-<rect x="637.5" y="300.2" width="32.5" height="28.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlDocument: 21404 bytes, 36 functions, 2 named, score 3.0%</title></rect>
-<rect x="670.0" y="258.0" width="27.1" height="18.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlElement: 11680 bytes, 25 functions, 2 named, score 13.7%</title></rect>
-<rect x="697.1" y="258.0" width="13.4" height="18.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>__cxxabiv1: 5772 bytes, 33 functions, 0 named, score 22.0%</title></rect>
-<rect x="670.0" y="276.6" width="12.2" height="12.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CRegenStatusEffect: 3548 bytes, 5 functions, 0 named, score 0.0%</title></rect>
-<rect x="682.1" y="276.6" width="10.6" height="12.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlDeclaration: 3092 bytes, 11 functions, 1 named, score 25.3%</title></rect>
-<rect x="692.8" y="276.6" width="9.1" height="12.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlStylesheetReference: 2636 bytes, 10 functions, 2 named, score 28.9%</title></rect>
-<rect x="701.8" y="276.6" width="8.7" height="12.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CLaunchAircraftTask: 2528 bytes, 3 functions, 0 named, score 0.0%</title></rect>
-<rect x="670.0" y="289.3" width="9.8" height="11.1" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>SNeedMorePowerPanelData: 2516 bytes, 3 functions, 0 named, score 0.0%</title></rect>
-<rect x="670.0" y="300.3" width="9.8" height="10.2" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlNode: 2316 bytes, 29 functions, 7 named, score 23.1%</title></rect>
-<rect x="670.0" y="310.5" width="9.8" height="9.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CObserver: 2140 bytes, 5 functions, 0 named, score 0.0%</title></rect>
-<rect x="670.0" y="319.9" width="9.8" height="8.8" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CBaseScreen: 2004 bytes, 3 functions, 0 named, score 0.0%</title></rect>
-<rect x="679.8" y="289.3" width="10.7" height="8.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlAttribute: 1976 bytes, 4 functions, 2 named, score 28.0%</title></rect>
-<rect x="690.5" y="289.3" width="10.3" height="8.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlText: 1904 bytes, 9 functions, 1 named, score 26.0%</title></rect>
-<rect x="700.7" y="289.3" width="9.8" height="8.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CSprite: 1812 bytes, 4 functions, 0 named, score 0.0%</title></rect>
-<rect x="679.8" y="297.3" width="8.6" height="8.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 1664 bytes, 4 functions, 0 named, score 0.0%</title></rect>
-<rect x="688.4" y="297.3" width="8.3" height="8.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>ObfuscatedInt: 1600 bytes, 4 functions, 0 named, score 0.0%</title></rect>
-<rect x="696.6" y="297.3" width="7.2" height="8.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlComment: 1400 bytes, 7 functions, 0 named, score 25.0%</title></rect>
-<rect x="703.9" y="297.3" width="6.6" height="8.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>SAircraftPathData: 1284 bytes, 3 functions, 0 named, score 0.0%</title></rect>
-<rect x="679.8" y="305.7" width="7.0" height="8.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CFlagStringConvertor: 1284 bytes, 3 functions, 0 named, score 0.0%</title></rect>
-<rect x="679.8" y="313.7" width="7.0" height="7.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>md5wrapper: 1228 bytes, 8 functions, 3 named, score 35.1%</title></rect>
-<rect x="679.8" y="321.3" width="7.0" height="7.5" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CurlRequestData: 1208 bytes, 4 functions, 0 named, score 0.0%</title></rect>
-<rect x="686.8" y="305.7" width="6.1" height="7.9" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>*CFlagStringConvertor: 1100 bytes, 2 functions, 0 named, score 0.0%</title></rect>
-<rect x="686.8" y="313.6" width="6.1" height="7.8" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlUnknown: 1084 bytes, 7 functions, 0 named, score 25.0%</title></rect>
-<rect x="686.8" y="321.3" width="6.1" height="7.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CAdRewardEvent: 1040 bytes, 2 functions, 0 named, score 0.0%</title></rect>
-<rect x="692.9" y="305.7" width="6.7" height="6.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CBankDataReceived: 1012 bytes, 2 functions, 0 named, score 0.0%</title></rect>
-<rect x="699.5" y="305.7" width="5.6" height="6.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CGameSystemPointers: 848 bytes, 3 functions, 0 named, score 0.0%</title></rect>
-<rect x="705.1" y="305.7" width="5.4" height="6.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CBuildingDefinitionFactory: 820 bytes, 1 functions, 0 named, score 0.0%</title></rect>
-<rect x="692.9" y="312.3" width="5.1" height="4.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CPath: 544 bytes, 1 functions, 0 named, score 0.0%</title></rect>
-<rect x="692.9" y="316.9" width="5.1" height="4.1" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CEveryplayInterface: 488 bytes, 1 functions, 0 named, score 0.0%</title></rect>
+<rect x="406.3" y="192.4" width="193.4" height="136.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 608456 bytes, 3713 functions, 0 named, score 0.0%</title></rect>
+<text x="409.3" y="203.4" fill="#f0f6fc" font-size="9">(unattributed)</text>
+<rect x="599.7" y="48.0" width="110.8" height="209.8" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>boost: 536048 bytes, 2230 functions, 404 named, score 8.5%</title></rect>
+<text x="602.7" y="59.0" fill="#f0f6fc" font-size="9">boost</text>
+<rect x="599.7" y="257.8" width="38.0" height="71.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CNKUniqueDeviceIdEvent: 62196 bytes, 129 functions, 0 named, score 0.0%</title></rect>
+<rect x="637.7" y="257.8" width="32.4" height="42.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>sha1wrapper: 31612 bytes, 63 functions, 3 named, score 1.4%</title></rect>
+<rect x="637.7" y="300.1" width="32.4" height="28.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlDocument: 21404 bytes, 36 functions, 2 named, score 3.0%</title></rect>
+<rect x="670.1" y="257.8" width="27.0" height="18.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlElement: 11680 bytes, 25 functions, 2 named, score 13.7%</title></rect>
+<rect x="697.1" y="257.8" width="13.4" height="18.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>__cxxabiv1: 5772 bytes, 33 functions, 0 named, score 22.0%</title></rect>
+<rect x="670.1" y="276.5" width="12.1" height="12.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CRegenStatusEffect: 3548 bytes, 5 functions, 0 named, score 0.0%</title></rect>
+<rect x="682.2" y="276.5" width="10.6" height="12.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlDeclaration: 3092 bytes, 11 functions, 1 named, score 25.3%</title></rect>
+<rect x="692.8" y="276.5" width="9.0" height="12.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlStylesheetReference: 2636 bytes, 10 functions, 2 named, score 28.9%</title></rect>
+<rect x="701.8" y="276.5" width="8.7" height="12.7" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CLaunchAircraftTask: 2528 bytes, 3 functions, 0 named, score 0.0%</title></rect>
+<rect x="670.1" y="289.1" width="9.8" height="11.1" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>SNeedMorePowerPanelData: 2516 bytes, 3 functions, 0 named, score 0.0%</title></rect>
+<rect x="670.1" y="300.2" width="9.8" height="10.2" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlNode: 2316 bytes, 29 functions, 7 named, score 23.1%</title></rect>
+<rect x="670.1" y="310.5" width="9.8" height="9.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CObserver: 2140 bytes, 5 functions, 0 named, score 0.0%</title></rect>
+<rect x="670.1" y="319.9" width="9.8" height="8.8" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CBaseScreen: 2004 bytes, 3 functions, 0 named, score 0.0%</title></rect>
+<rect x="679.9" y="289.1" width="10.6" height="8.1" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlAttribute: 1976 bytes, 4 functions, 2 named, score 28.0%</title></rect>
+<rect x="690.5" y="289.1" width="10.2" height="8.1" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlText: 1904 bytes, 9 functions, 1 named, score 26.0%</title></rect>
+<rect x="700.7" y="289.1" width="9.7" height="8.1" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CSprite: 1812 bytes, 4 functions, 0 named, score 0.0%</title></rect>
+<rect x="679.9" y="297.2" width="8.6" height="8.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 1664 bytes, 4 functions, 0 named, score 0.0%</title></rect>
+<rect x="688.5" y="297.2" width="8.2" height="8.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>ObfuscatedInt: 1600 bytes, 4 functions, 0 named, score 0.0%</title></rect>
+<rect x="696.7" y="297.2" width="7.2" height="8.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlComment: 1400 bytes, 7 functions, 0 named, score 25.0%</title></rect>
+<rect x="703.9" y="297.2" width="6.6" height="8.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>SAircraftPathData: 1284 bytes, 3 functions, 0 named, score 0.0%</title></rect>
+<rect x="679.9" y="305.6" width="7.0" height="8.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CFlagStringConvertor: 1284 bytes, 3 functions, 0 named, score 0.0%</title></rect>
+<rect x="679.9" y="313.6" width="7.0" height="7.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>md5wrapper: 1228 bytes, 8 functions, 3 named, score 35.1%</title></rect>
+<rect x="679.9" y="321.2" width="7.0" height="7.5" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CurlRequestData: 1208 bytes, 4 functions, 0 named, score 0.0%</title></rect>
+<rect x="686.9" y="305.6" width="6.0" height="7.9" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>*CFlagStringConvertor: 1100 bytes, 2 functions, 0 named, score 0.0%</title></rect>
+<rect x="686.9" y="313.5" width="6.0" height="7.8" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>TiXmlUnknown: 1084 bytes, 7 functions, 0 named, score 25.0%</title></rect>
+<rect x="686.9" y="321.3" width="6.0" height="7.5" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CAdRewardEvent: 1040 bytes, 2 functions, 0 named, score 0.0%</title></rect>
+<rect x="692.9" y="305.6" width="6.6" height="6.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CBankDataReceived: 1012 bytes, 2 functions, 0 named, score 0.0%</title></rect>
+<rect x="699.5" y="305.6" width="5.6" height="6.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CGameSystemPointers: 848 bytes, 3 functions, 0 named, score 0.0%</title></rect>
+<rect x="705.1" y="305.6" width="5.4" height="6.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CBuildingDefinitionFactory: 820 bytes, 1 functions, 0 named, score 0.0%</title></rect>
+<rect x="692.9" y="312.2" width="5.1" height="4.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CPath: 544 bytes, 1 functions, 0 named, score 0.0%</title></rect>
+<rect x="692.9" y="316.8" width="5.1" height="4.1" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CEveryplayInterface: 488 bytes, 1 functions, 0 named, score 0.0%</title></rect>
 <rect x="692.9" y="321.0" width="5.1" height="4.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CContestedTerritoryStatusEffect: 472 bytes, 1 functions, 0 named, score 0.0%</title></rect>
-<rect x="692.9" y="325.0" width="5.1" height="3.8" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CBaseFactory: 452 bytes, 3 functions, 0 named, score 0.0%</title></rect>
-<rect x="698.0" y="312.3" width="4.3" height="4.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CConnection: 428 bytes, 1 functions, 0 named, score 0.0%</title></rect>
-<rect x="702.3" y="312.3" width="4.3" height="4.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>Value: 424 bytes, 1 functions, 0 named, score 0.0%</title></rect>
-<rect x="706.6" y="312.3" width="3.9" height="4.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>Profile: 388 bytes, 1 functions, 0 named, score 0.0%</title></rect>
+<rect x="692.9" y="324.9" width="5.1" height="3.8" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CBaseFactory: 452 bytes, 3 functions, 0 named, score 0.0%</title></rect>
+<rect x="698.0" y="312.2" width="4.3" height="4.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CConnection: 428 bytes, 1 functions, 0 named, score 0.0%</title></rect>
+<rect x="702.3" y="312.2" width="4.3" height="4.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>Value: 424 bytes, 1 functions, 0 named, score 0.0%</title></rect>
+<rect x="706.6" y="312.2" width="3.9" height="4.3" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>Profile: 388 bytes, 1 functions, 0 named, score 0.0%</title></rect>
 <rect x="698.0" y="316.6" width="3.8" height="4.2" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>SpecialEvent: 372 bytes, 2 functions, 0 named, score 0.0%</title></rect>
 <rect x="698.0" y="320.8" width="3.8" height="4.2" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CUnzippedFile: 372 bytes, 1 functions, 0 named, score 0.0%</title></rect>
 <rect x="698.0" y="325.0" width="3.8" height="3.8" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CPlayerProfile: 332 bytes, 1 functions, 0 named, score 0.0%</title></rect>
-<rect x="701.8" y="316.6" width="4.5" height="3.2" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>binary_heap_ordered: 328 bytes, 1 functions, 0 named, score 0.0%</title></rect>
+<rect x="701.9" y="316.6" width="4.4" height="3.2" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>binary_heap_ordered: 328 bytes, 1 functions, 0 named, score 0.0%</title></rect>
 <rect x="706.3" y="316.6" width="4.2" height="3.2" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CSettingsPanel: 308 bytes, 1 functions, 0 named, score 0.0%</title></rect>
-<rect x="701.8" y="319.8" width="4.3" height="3.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CEventsPanelManager: 296 bytes, 1 functions, 0 named, score 0.0%</title></rect>
+<rect x="701.9" y="319.8" width="4.3" height="3.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CEventsPanelManager: 296 bytes, 1 functions, 0 named, score 0.0%</title></rect>
 <rect x="706.2" y="319.8" width="4.3" height="3.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CCityMvMAttackReturned: 296 bytes, 1 functions, 0 named, score 0.0%</title></rect>
-<rect x="701.8" y="322.7" width="3.2" height="3.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CPathModifierFactory: 260 bytes, 1 functions, 0 named, score 0.0%</title></rect>
-<rect x="701.8" y="326.3" width="3.2" height="2.5" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CConnectionManager: 180 bytes, 1 functions, 0 named, score 0.0%</title></rect>
+<rect x="701.9" y="322.7" width="3.2" height="3.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CPathModifierFactory: 260 bytes, 1 functions, 0 named, score 0.0%</title></rect>
+<rect x="701.9" y="326.3" width="3.2" height="2.5" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CConnectionManager: 180 bytes, 1 functions, 0 named, score 0.0%</title></rect>
 <rect x="705.0" y="322.7" width="2.8" height="2.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>CZipReadFile: 168 bytes, 1 functions, 0 named, score 0.0%</title></rect>
 <rect x="707.8" y="322.7" width="2.7" height="2.6" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>ObjectManager: 164 bytes, 1 functions, 0 named, score 0.0%</title></rect>
 <rect x="705.0" y="325.4" width="1.8" height="3.4" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>UDP_BoostAsio: 140 bytes, 1 functions, 0 named, score 0.0%</title></rect>
@@ -68,7 +68,7 @@
 <rect x="709.3" y="326.8" width="1.2" height="1.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>IConnectionDelegate: 28 bytes, 1 functions, 0 named, score 0.0%</title></rect>
 <rect x="709.3" y="327.8" width="1.2" height="1.0" fill="#3b4048" stroke="#1b1f24" stroke-width="1"><title>Context: 28 bytes, 1 functions, 0 named, score 0.0%</title></rect>
 <rect x="712.5" y="34.0" width="287.5" height="296.8" fill="#11151a" stroke="#1b1f24"/>
-<text x="716.5" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Engine (NewFramework) 21.3%</text>
+<text x="716.5" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Engine (NewFramework) 22.0%</text>
 <rect x="714.5" y="48.0" width="65.5" height="147.1" fill="#b06d1c" stroke="#1b1f24" stroke-width="1"><title>CObserver: 222320 bytes, 2083 functions, 750 named, score 26.7%</title></rect>
 <text x="717.5" y="59.0" fill="#f0f6fc" font-size="9">CObserver</text>
 <rect x="714.5" y="195.1" width="65.5" height="53.4" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>ECSEvt_ComponentRemoved: 80784 bytes, 108 functions, 26 named, score 0.9%</title></rect>
@@ -80,7 +80,7 @@
 <rect x="779.9" y="48.0" width="39.2" height="35.5" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>ObfuscatedInt: 32188 bytes, 45 functions, 1 named, score 0.9%</title></rect>
 <rect x="819.2" y="48.0" width="38.6" height="35.5" fill="#a85d1f" stroke="#1b1f24" stroke-width="1"><title>CLoc: 31664 bytes, 41 functions, 8 named, score 19.9%</title></rect>
 <rect x="857.7" y="48.0" width="38.0" height="35.5" fill="#923728" stroke="#1b1f24" stroke-width="1"><title>CTile: 31212 bytes, 57 functions, 10 named, score 4.8%</title></rect>
-<rect x="895.8" y="48.0" width="36.9" height="35.5" fill="#9d4a23" stroke="#1b1f24" stroke-width="1"><title>CCity: 30248 bytes, 43 functions, 8 named, score 12.7%</title></rect>
+<rect x="895.8" y="48.0" width="36.9" height="35.5" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>CCity: 30248 bytes, 43 functions, 8 named, score 13.9%</title></rect>
 <rect x="932.6" y="48.0" width="33.1" height="35.5" fill="#943a27" stroke="#1b1f24" stroke-width="1"><title>TCP_BoostAsio: 27188 bytes, 78 functions, 2 named, score 6.3%</title></rect>
 <rect x="965.7" y="48.0" width="32.3" height="35.5" fill="#b4821d" stroke="#1b1f24" stroke-width="1"><title>CCachingSystem: 26472 bytes, 170 functions, 32 named, score 37.6%</title></rect>
 <rect x="779.9" y="83.5" width="36.2" height="29.9" fill="#a35421" stroke="#1b1f24" stroke-width="1"><title>UDP_BoostAsio: 25004 bytes, 57 functions, 5 named, score 16.6%</title></rect>
@@ -131,9 +131,9 @@
 <rect x="978.7" y="161.1" width="19.3" height="20.4" fill="#923827" stroke="#1b1f24" stroke-width="1"><title>SpriteComponent: 9112 bytes, 18 functions, 3 named, score 5.3%</title></rect>
 <rect x="833.0" y="181.5" width="10.1" height="38.8" fill="#8c2d2a" stroke="#1b1f24" stroke-width="1"><title>CDebugXml: 9012 bytes, 42 functions, 1 named, score 1.0%</title></rect>
 <rect x="833.0" y="220.3" width="10.1" height="38.0" fill="#a25321" stroke="#1b1f24" stroke-width="1"><title>CCompoundSprite: 8812 bytes, 46 functions, 2 named, score 16.0%</title></rect>
-<rect x="833.0" y="258.3" width="10.1" height="35.4" fill="#659e34" stroke="#1b1f24" stroke-width="1"><title>CTerrainGenerator: 8208 bytes, 2 functions, 2 named, score 80.0%</title></rect>
+<rect x="833.0" y="258.3" width="10.1" height="35.4" fill="#2e9f42" stroke="#1b1f24" stroke-width="1"><title>CTerrainGenerator: 8208 bytes, 2 functions, 2 named, score 100.0%</title></rect>
 <rect x="833.0" y="293.6" width="10.1" height="35.1" fill="#b6941e" stroke="#1b1f24" stroke-width="1"><title>CJavaClass: 8160 bytes, 21 functions, 11 named, score 46.7%</title></rect>
-<rect x="843.0" y="181.5" width="155.0" height="147.3" fill="#af691c" stroke="#1b1f24" stroke-width="1"><title>291 more classes: 527160 bytes, 2421 functions, 547 named, score 24.8%</title></rect>
+<rect x="843.0" y="181.5" width="155.0" height="147.3" fill="#b06d1c" stroke="#1b1f24" stroke-width="1"><title>291 more classes: 527160 bytes, 2421 functions, 565 named, score 26.9%</title></rect>
 <text x="846.0" y="192.5" fill="#f0f6fc" font-size="9">291 more classes</text>
 <rect x="404.3" y="330.8" width="224.2" height="343.2" fill="#11151a" stroke="#1b1f24"/>
 <text x="408.3" y="341.8" fill="#e6edf3" font-size="10" font-weight="bold">UI &amp; screens 19.5%</text>

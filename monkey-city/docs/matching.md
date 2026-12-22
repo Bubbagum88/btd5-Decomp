@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-22: 128 functions (33.6 KB) match byte for byte, and 5,586
+and headers. Status 2026-12-22: 292 functions (76.0 KB) match byte for byte, and 5,586
 library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
@@ -40,8 +40,8 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 |---|---|
 | `BloonsMonkeyCityFixedFormulae.cpp` | capture cash, XP, Bloonstones, Bloontonium, tiers, Bloonstone prices |
 | `Tile.cpp`, `TileSort.cpp`, `TileDefinition.cpp`, `TileGrid.cpp`, `OwnedTiles.cpp` | tile difficulty and rewards, tracks, neighbours, owned tiles |
-| `CityManager.cpp`, `Buildings.cpp`, `BuildingTimer.cpp`, `CollectionTimer.cpp`, `Currency.cpp`, `Research.cpp` | building counts and limits, build blockers, timers, farm and factory income, tower research, cash and Bloonstone changes |
-| `Perlin.cpp`, `TerrainGrid.cpp`, `TerrainRiver.cpp` | city map: noise, tile grid, grass and river steps |
+| `CityManager.cpp`, `Buildings.cpp`, `BuildingTimer.cpp`, `CollectionTimer.cpp`, `City.cpp`, `Currency.cpp`, `Research.cpp` | building counts and limits, build blockers, timers, farm and factory income, tower research, city XP and levels, cash and Bloonstone changes |
+| `TerrainGenerator.cpp`, `TerrainSeeds.cpp`, `Perlin.cpp` | the whole city map generator: seeds, noise, tile grid, `Generate` (8,200 bytes) and its 16 steps |
 | `Tower.cpp`, `TowerModifiers.cpp`, `TowerPool.cpp`, `Bloon.cpp`, `BloonWave.cpp` | order in which towers act, tower random numbers, Monkey Knowledge changes, towers left for a battle, bloon speed and hit checks, spawning |
 | `GameRules.cpp`, `Knowledge.cpp`, `UpgradeMask.cpp` | tower and upgrade prices in a battle, bloon health and speed scaling, knowledge ranks |
 | `RoundGenerator.cpp`, `RoundManager.cpp`, `RoundSpawner.cpp` | theme, round count, budgets and affordable bloons of a tile, round counter |
@@ -54,6 +54,7 @@ Same logic, not the same bytes yet (`NEAR`):
 | `BloonstoneSkipCost` 0x6815d8 | 5 of 72, scheduling |
 | `CBloonWave::Reset` 0x8e6540 | 4 of 6, order of a store and a shift |
 | `Perlin::Perlin` 0x85ad30 | 11 of 159, when the generator's log flag is loaded |
+| `CTerrainGenStep_Specials::Place` 0x868d34 | 178 of 325, shape of the loop that tests for free tiles of a large special |
 | `ReportEvent::Add` 0x8a8b30, 0x8a8d7c | about 40, order in which temporary strings are destroyed |
 | `TowerModifiers`, 22 number helpers 0x87e5ac to 0x87fc40 | most of each: the original keeps the running value as an integer between modifiers |
 
@@ -104,6 +105,20 @@ What usually decided the last differing words:
 - **Tail calls.** A local whose address is passed on blocks them, unless the callee's body is
   visible and does not keep the pointer.
 - **Constant tables** visible outside the unit are not turned into `memcpy`.
+- **One file.** What a function does with its arguments is only known when its body is visible.
+  The map steps match only in one source file, because they call `IsOrNextTo`.
+- **`static` helpers** get their reference arguments turned into values, which swaps compares.
+  A plain `inline` helper keeps them.
+- **Doubles copied as integers** (`mov x9, #0x400c...; stp x9, x9`): a setter that takes
+  `const double &`. By value the stores become one vector store.
+- **Stack slots.** A temporary bound to a reference keeps its own slot. Inside an inlined
+  function (`operator=(T v) { Set(v); }`) the slot is shared with later ones.
+- **Base class constructors.** A field written before the vtable pointer belongs to a base
+  class (`CCityLeveledUp` derives from `CCityPopupEvent`).
+- **Factories.** `boost::make_shared<T>(...)` brings its control block, the constructor and the
+  destructors of `T` along, about 8 functions per class.
+- **Unused lookups** in the original still move code (`Difficulty` fetches a definition that it
+  never reads).
 - When a few words are left, generate variants: compiling 1,000 small sources takes about
   half a minute, and the ones that match show which choice mattered.
 
