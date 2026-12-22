@@ -721,3 +721,4 @@ addr,name,level
 0x579644,CProjectile::OnRoundEnded_thunk,documented
 0x579570,CProjectile::OnTowerRemoved,ported
 0x579598,CProjectile::OnTowerRemoved_thunk,documented
+0x3d8398,CTowerFactory::ReadIntListAt,named

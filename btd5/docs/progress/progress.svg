@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 17.60% total, 21.29% named code, 631 functions documented, 2582/18726 named</text>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-4.8: 17.60% total, 21.30% named code, 631 functions documented, 2583/18726 named</text>
 <rect x="0" y="30" width="176.0" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="354.4" height="322.2" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.0%</text>
@@ -170,7 +170,7 @@
 <text x="634.1" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 32.6%</text>
 <rect x="632.1" y="48.0" width="60.5" height="98.2" fill="#869c2b" stroke="#1b1f24" stroke-width="1"><title>CWeaponFactory: 76944 bytes, 42 functions, 15 named, score 68.0%</title></rect>
 <text x="635.1" y="59.0" fill="#f0f6fc" font-size="9">CWeaponF…</text>
-<rect x="632.1" y="146.2" width="60.5" height="76.9" fill="#b69b1f" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 60224 bytes, 58 functions, 17 named, score 50.5%</title></rect>
+<rect x="632.1" y="146.2" width="60.5" height="76.9" fill="#b49b1f" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 60224 bytes, 58 functions, 18 named, score 51.2%</title></rect>
 <text x="635.1" y="157.2" fill="#f0f6fc" font-size="9">CTowerFa…</text>
 <rect x="692.6" y="48.0" width="47.8" height="81.1" fill="#a45620" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeScreen_Phone: 50184 bytes, 76 functions, 10 named, score 17.4%</title></rect>
 <text x="695.6" y="59.0" fill="#f0f6fc" font-size="9">CTower…</text>
