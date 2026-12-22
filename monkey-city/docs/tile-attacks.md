@@ -48,9 +48,14 @@ The panel offers an instant win (its state 2) when 0x921e54 passes:
 * the tile has no special mission (+0x178);
 * it isn't a Monkey vs Monkey tile, a Bloon attack on the city, or the Bloon Beacon tile (manager +0x154).
 
-Accepting sends `CStartAttackEvent` with +9 = 1. 0xa69908 then marks the battle as ended and won and opens
-the results panel without loading a map. The reward was already built when the popup opened (0xa5b3d0), so it
-should be the same as for a played win. That last step is an assumption: the results panel was not traced.
+Accepting sends `CStartAttackEvent` with +9 = 1. 0xa69908 then fills `SAttackResults` (screen +0x828) with
++0 = 1 (skipped) and +1 = 1 (won), and opens the results panel without loading a map.
+
+**A skipped battle pays no XP.** The rest of the reward is the same as for a played win: the tile is captured
+and pays its cash, Bloonstones, Bloontonium and item. `OnBattleEnd` (0xa6a738) handles both cases. It copies the
+reward built by 0xa5b3d0, and when `SAttackResults` +0 is set it writes 0 to the XP field (+0x10 of the reward,
+0xa6a7d4..0xa6a868) before `ApplyReward` 0xa6c158. The same byte picks the text `Skipped` instead of `Succeeded`
+for its log event. A played battle (0xa625d4) leaves the byte at 0.
 
 ## Tiles that attack the city
 
