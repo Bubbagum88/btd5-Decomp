@@ -20,7 +20,7 @@ Constructor 0x550e90 `(this, persistsArg)`:
 | +0x18 | f32 | remaining time for count-down effects (default 2.0) |
 | +0x1c | u8 | **expired** |
 | +0x20 | ptr | source tower (0x550eec; credited with pops) |
-| +0x28, +0x2c | i32 | the constructor argument (the task's `NumPersists`; not traced further) |
+| +0x28, +0x2c | i32 | persists and pops left: the constructor argument goes in both (see §2a, `NumPersists`) |
 
 Vtable slots: 0/1 dtors, 2 `Clone`, 3 `GetStatusFlag`, 4 `OnApply`, 5 `OnRemove`, 6 `Update(&dt)`,
 7 render, 8 `ModifySpeed(speed) → speed` (base 0x53dfc4 = identity), 9 base 0x550f2c.
@@ -48,13 +48,55 @@ for each effect:
 `CBloon::RemoveStatus(bloon, mask)` (0x448e6c): every effect whose flag is in `mask` gets `OnRemove`,
 its flag cleared, and is deleted.
 
+## 2a. `NumPersists`: how many pops an effect goes through (0x4488fc)
+
+`CBloon` 0x4488fc `(bloon, keep)` walks the status map in flag order. For each effect with
+`persists (+0x28) != −1`: `count (+0x2c) -= 1`. It collects the effects with `persists != −1` and
+`count == 0`, or every effect when `keep` is 0. Then, for each collected flag in order: `OnRemove`
+(vf5), delete, erase from the map, clear the status bit.
+
+Callers:
+* `PopBloon` 0x40197c, `keep = 1`, on the parent right after the `CBloonPoppedEvent`, only when there
+  are children to place, and before the children get their clones (step 3 below). So an effect
+  that is used up is not passed on.
+* `CBloonManager::Update` 0x402718, `keep = 1`, on a regrowing bloon after `CBloonUpgradedEvent`,
+  before the new bloon gets the clones.
+* `~CBloon` 0x448850, `keep = 0`: every effect gets `OnRemove` when the bloon is destroyed.
+
+So `NumPersists` counts layers. 1 (base Glue Gunner, base Ice Tower) stops at the first pop. 2 (Snap
+Freeze's Ice) lasts one layer down. −1 (Glue Soak) never counts. 0 (any task without the key)
+counts to −1 and never reaches 0 again, so it lasts forever.
+
+Constructor argument at each case of `CApplyStatusEffectTask::Fire` (0x5612d8):
+
+| persists | statuses |
+|---|---|
+| task `NumPersists` (+0x1b4) | Ice, Glue, Stun, IceShards, Permafrost, Slow, Sabotage, AbsoluteZero, AbsoluteZeroPermafrost, Daze, Vac, BloonChipperSuck, DamageOverTime |
+| 1 | BeeTarget, BeeSting, DamageMultiplier |
+| 1000 | MultiLayerDamage |
+| −1 | GlueOnTrack, Napalm, MoveToPath, Cripple, ViralFrost, Regen, Camo, SignalFlare, Foam, ShredBloon, MoveOnCurve |
+
+What each `Clone` (vf2) gives the child:
+
+| child (+0x28, +0x2c) | classes |
+|---|---|
+| parent's (+0x28, +0x2c) | Ice/AbsoluteZero, ModifySpeed (Permafrost, Slow, Sabotage), Napalm, Foam, Freeplay, MoveOnCurve, MoveToPath, SignalFlare, Vac, ViralFrost, Weapon (IceShards, GlueOnTrack), MultiLayer, DamageOverTime, DamageMultiplier, Regen, ShredBloon |
+| (parent +0x28, parent +0x28): the count starts over | Glue 0x5461b0, Stun 0x551c98, Daze 0x543934 (rebuilt through the constructor) |
+| (−1, parent +0x28) | Camo 0x53ffb4, Cripple 0x540a98 |
+| (parent +0x2c, parent +0x2c) | BloonChipperSuck 0x53f4bc |
+| (1, 1) | BeeSting 0x53dda8, BeeTarget 0x53ea28 |
+
+So a Glue with `NumPersists` of 2 or more never stops (each child starts at the full count), while a Slow
+with 2 stops at the second pop. A stung bloon's child is not stung. The bee's Popped observer
+checks for this and stings the first child again.
+
 **Pop children** (`CBloonManager::PopBloon` 0x401858):
 1. If the parent has a MultiLayerDamage effect with `Kill` and `−health > (float)RBE`: no children.
 2. For each child, when the parent has status 0x800 (byte +0x27d bit 3) and `health < 0`:
    `child.cashMult (+0x2b4) = (float)(u32)parent.cashMult`, then
    `child.TakeDamage(−parent.health, parent.lastDamageType (+0x310), 0)`. A child popped this way
    pays the tower like any pop. `TakeDamage` writes +0x310 only when the damage applies.
-3. Then every effect of the parent is `Clone`d (slot 2) and applied to the child with `force = 0`, so
+3. Then every effect the parent still has after §2a is `Clone`d (slot 2) and applied to the child with `force = 0`, so
    child immunities apply. Regen (0x200) clones also copy `+0x6c` for the first child list entry.
 4. Back in `CBloonManager::Update` (0x402278), `PopDeadChildren` (0x4016f4) pops every child that the
    overflow already popped (+0x298): `PopBloon` on it, remove it, collect its children; the collected
@@ -233,6 +275,9 @@ Details checked for the port:
   `FindAllInRange` walks last tick's grid.
 * Clone (0x553ba0) puts the duration (+0x14), not the remaining time, into both timers of a pop child's copy.
 
+§2a port: BTD5-bot `Bloon::persist_tick`, `Effect::{persists, count}` (stacked on #186). Not ported: the
+`~CBloon` pass (`OnRemove` for every effect of a destroyed bloon).
+
 Port: BTD5-bot #111 (`status.rs` `Kind::Viral`, `Sim::viral_spread`), with weapon-level tasks at the target in #110.
 
 ## 9. Blow-back — MoveToPath (0x10), `CMoveToPathStatusEffect`
@@ -326,7 +371,7 @@ ShredBloon, BloonChipperSuck and MoveOnCurve: see [bloonchipper.md](bloonchipper
 
 ## Not traced yet
 
-Vac (Supa-Vac), what `NumPersists` (+0x28/+0x2c) does in general, `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
+Vac (Supa-Vac), `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
 
 ## Bee statuses
 

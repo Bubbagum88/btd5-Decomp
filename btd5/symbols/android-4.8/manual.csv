@@ -254,7 +254,7 @@ addr,name,level
 0x821f34,Math::Fmodf,documented
 0x821d74,Math::Fabs,documented
 0x4bc9d4,CModifierStack::GetWeaponTargetingArc,documented
-0x550e90,CStatusEffect::CStatusEffect,documented
+0x550e90,CStatusEffect::CStatusEffect,ported
 0x5612d8,CApplyStatusEffectTask::Fire,ported
 0x561240,CApplyStatusEffectTask::CApplyStatusEffectTask,ported
 0x547d94,CModifySpeedStatusEffect::CModifySpeedStatusEffect,documented
@@ -731,3 +731,4 @@ addr,name,level
 0x4b9594,CBaseTower::OnBloonEscaped,ported
 0x4b96d4,CBaseTower::OnBloonEscaped_thunk,documented
 0x4b9634,CBaseTower::FireEscapeSlots,documented
+0x4488fc,CBloon::CountStatusPersists,ported
