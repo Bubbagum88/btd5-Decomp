@@ -605,7 +605,7 @@ addr,name,level
 0x581a34,CSacrificeTask::ApplySacrifice,ported
 0x581df8,CSacrificeTask::Update,ported
 0x532240,CWeapon::SetShotModifier,ported
-0x530fc0,CWeapon::RestartCooldown,documented
+0x530fc0,CWeapon::RestartCooldown,ported
 0x531380,CWeapon::GetTower,named
 0x4b7188,CBaseTower::OnWeaponCooldownRestarted,named
 0x4b7c58,CBaseTower::FindSlotIndex,documented
@@ -728,3 +728,6 @@ addr,name,level
 0x567b80,CChainWeaponTask::Draw,documented
 0x449b34,CBloon::WasHitByID,ported
 0x7612f0,Collision::PointInAABB,ported
+0x4b9594,CBaseTower::OnBloonEscaped,ported
+0x4b96d4,CBaseTower::OnBloonEscaped_thunk,documented
+0x4b9634,CBaseTower::FireEscapeSlots,documented

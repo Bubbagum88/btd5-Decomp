@@ -114,8 +114,33 @@ Technological Terror face between their two arms' targets. Ported in BTD5-bot `S
 
 When `SlotsToFireEveryNShots` (+0x2b8) is
 not empty and the counter +0x2d4 reached `NumberOfShotsToFire` (+0x2d0), the listed slots whose
-weapon is idle (state 2) get vf 0x68 and 0x530fc0, and the counter resets. That loop reads its
+weapon is idle (state 2) get vf 0x68 and 0x530fc0 (no active check, target unchanged), and the
+counter resets. It runs after the +0x185 expiry and the duration check. That loop reads its
 slot indices from the wrong list ([known-bugs.md](../known-bugs.md) #48).
+
+### Leak trigger — `SlotsToFireOnBloonEscape` (tower +0x2a0)
+
+The tower's placement fire (0x4b74f4) subscribes the tower's observer (+0xc8) to
+`CBloonEscapedEvent` when `SlotsToFireOnBloonEscape` is not empty and the tower type is not
+0x0800000000000000. The handler (0x4b9594; the observer thunk 0x4b96d4 is an inlined copy, and
+0x4b9634 is the same loop taking the bloon directly):
+
+```
+b = event+0x8                                    // the leaking bloon
+for s in SlotsToFireOnBloonEscape:
+    w = slots[s].weapon                          // 0x4befc4; no bounds check on s
+    if w and w.active(+0x40):
+        w.target(+0xc0) = b                      // even when not idle
+        if w.state(+0x58) == 2:                  // idle
+            w.Fire()  (vf 0x68); CWeapon::RestartCooldown(w)   // 0x530fc0
+```
+
+Angry Squirrel (and Pro) list slot 1, the `ManuallyFired` angry ability (a self `TowerModifier`),
+so a leak sets the squirrel off whenever the ability is ready.
+
+The shot counter +0x2d4 goes up by one each time `UpdateWeapon` returns true in the normal loop
+(0x4b80b4) or the sequence loop (0x4b7f28); the sequence path's ability pass doesn't count. Ported in
+BTD5-bot (`Sim::escape_fire`, `Sim::every_n_shots`, `Tower::shots_fired`).
 
 ### `FireWeaponAndDestroy` (tower +0x185)
 
