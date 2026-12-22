@@ -708,6 +708,70 @@ Bloon Trap and Cleansing Foam the timeline `StageLength` equals `Duration`, so t
 them up to a tick earlier). Not ported: `RBEProjectile` (Bloon Trap), MultiFire → RandomFire
 children (Bloonberry), `Position`, `AppliedToTower`.
 
+## Round end and tower removal — `CProjectile`'s observers
+`CProjectile` derives from `CWeaponTask`, `CObserver<CRoundEndedEvent>` (+0x1a0) and
+`CObserver<CTowerRemovedEvent>` (+0x1b0) (typeinfo 0xb16818).
+
+Factory fields (common projectile part of 0x3ef814): `RemoveOnRoundEnd` +0x235 (bool, 0x3f3bfc),
+`GrowsOnRoundEnd` +0x236 (bool), `TerminateOnTowerRemoved` +0x237 (bool), `AmountToGrow` +0x23c and
+`MaxGrowth` +0x240 (int reader 0x3799ac). The ctor zeroes all of them.
+
+**OnRoundEnded** (thunk 0x579644 → vf58 0x5795c4):
+```
+if GrowsOnRoundEnd: pierce(+0x228) = (u32)(pierce + AmountToGrow) > (u32)MaxGrowth ? MaxGrowth : pierce + AmountToGrow
+if (TerminateOnZeroPersists(+0x234) and pierce <= 0) or RemoveOnRoundEnd:
+    if systems(+0x158)->+0x188->+0x80 != 1: Destroy()        // vf 0x1a8
+```
+Unlimited pierce (−1) with `TerminateOnZeroPersists` is destroyed too. Shipped `RemoveOnRoundEnd`:
+Spike Factory piles, MOAB-SHREDR, Cleansing Foam, the Bloon Trap. `GrowsOnRoundEnd`: Bloonberry Bush
+tendrils. The `+0x80 == 1` state was not identified (it sits on the co-op object).
+
+**OnTowerRemoved** (thunk 0x579598 → vf59 0x579570): with `TerminateOnTowerRemoved` and the event's tower
+equal to +0xd0, Destroy. Shipped: Glaive Lord, Bloonberry Bush.
+
+Ported: BTD5-bot `round_end_projectiles`, `tower_removed`. Before this, the sim kept these
+projectiles across rounds.
+
+## Bloon Trap — `CRBELimitedProjectile` (task `RBEProjectile`, 31) and `CTrapBloonTask` (32)
+`CRBELimitedProjectile` (ctor 0x57b0fc / 0x57b13c; factory case 0x3f3670) reads the projectile
+fields plus `MaxRBE` (int, +0x2a8, default 0). The captured count +0x2ac (uint) starts at 0. It
+overrides two slots:
+
+- **OnHitBloon** vf60 0x57b428 (`CProjectile`'s is 0x57a07c). It has no pierce, cutoff or block logic:
+```
+if count != MaxRBE and typeFlag(b) < 0x2000 and typeFlag(b) != 0x1000 (Golden):
+    if count <= MaxRBE (unsigned):
+        count += GetRBE(b)                        // 0x448c40: definition +0x3c
+        for t in collision tasks (+0x290):
+            clone (vf 0x180), setup (vf 0x1c8), add to manager, t.FireAt(pos, fireDir, b)
+            0x57a380(t, b, &lead, &frozen)        // block test, result unused
+        if MaxRBE <= count: Destroy(); return
+    if CollisionType == Once and typeFlag >= 0x2000: record b (unreachable after the filter)
+    movement(+0x168).vf 0x18(b)
+```
+- **Destroy** vf53 0x57b69c: always fires the terminate tasks (no dead or zero-pierce test), with a
+  null target. A `CCollectableTask` among them first gets `MoneyRange` (+0x1b4/+0x1b8) = `(float)count`
+  (`ucvtf`). Then dead = 1.
+
+`CTrapBloonTask` (ctor 0x5859ec: `RemovesBloon` +0x199 = 0; Clone vf48 0x585ab8), **Fire** vf51
+0x585a10:
+```
+if target and tower(+0xd0) and RemovesBloon:
+    tower.vf 0x198(GetRBE(b), b)                  // pop credit
+    b.givesCash(+0x299) = 0 ; b.paused(+0x294) = 1
+    b.TakeDamage((float)(u32)GetRBE(b) * 2000.0, 8 (Plasma), ignoreImmunity 1)
+Destroy()
+```
+The trap's collision tasks are `[MultiLayerDamage Kill, TrapBloon, 2 Effects]`, so the overkill
+leaves no children. Its terminate tasks are `[Effect, Effect, Collectable]`. The collectable
+(ClickOnly, 15 s, GivesCashWhenExpired) pays the captured RBE. When it is collected,
+`CCollectableTask::FireSubtasks` (0x56bfc8) fires **every** enabled subtask (it formats the
+TextEffect's text from the cash), including `RestoreAmmo {SlotIndex 3, Amount 1}`, which re-arms
+the trap weapon (TotalAmmo 1). Chain: weapon → RandomFire → Effect (0.2 s) → RBEProjectile.
+
+Ported: BTD5-bot `on_hit_rbe`, `CollisionTask::TrapBloon`, collectable `restore`. Not simulated:
+tower pop counts, and the visual subtasks.
+
 ## RestoreAmmo — `CRestoreAmmoTask` (task type 28)
 Ctor 0x5804f8 (`SlotIndex` default 2), clone vf48 0x580548. Factory 0x3f0e24: `Proxied` → +0x199,
 `Amount` → +0x19c (int), `RoundRobin` → +0x1a0, `SlotIndex` → +0x1a4 (+0x1a1 = it was present).
