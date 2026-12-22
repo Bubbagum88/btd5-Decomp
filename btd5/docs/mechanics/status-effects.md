@@ -90,6 +90,9 @@ So a Glue with `NumPersists` of 2 or more never stops (each child starts at the 
 with 2 stops at the second pop. A stung bloon's child is not stung. The bee's Popped observer
 checks for this and stings the first child again.
 
+Port: BTD5-bot `Bloon::persist_tick`, `Effect::{persists, count}` (stacked on #186). Not ported: the
+`~CBloon` pass (`OnRemove` for every effect of a destroyed bloon).
+
 **Pop children** (`CBloonManager::PopBloon` 0x401858):
 1. If the parent has a MultiLayerDamage effect with `Kill` and `−health > (float)RBE`: no children.
 2. For each child, when the parent has status 0x800 (byte +0x27d bit 3) and `health < 0`:
@@ -274,9 +277,6 @@ Details checked for the port:
 * Spread runs inside `CBloon::Update`, before `RebuildGrid` (end of `CBloonManager::Update`), so its
   `FindAllInRange` walks last tick's grid.
 * Clone (0x553ba0) puts the duration (+0x14), not the remaining time, into both timers of a pop child's copy.
-
-§2a port: BTD5-bot `Bloon::persist_tick`, `Effect::{persists, count}` (stacked on #186). Not ported: the
-`~CBloon` pass (`OnRemove` for every effect of a destroyed bloon).
 
 Port: BTD5-bot #111 (`status.rs` `Kind::Viral`, `Sim::viral_spread`), with weapon-level tasks at the target in #110.
 
