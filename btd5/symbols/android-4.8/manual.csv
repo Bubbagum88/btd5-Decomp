@@ -371,8 +371,8 @@ addr,name,level
 0x4b1a58,CGameRules::IsLabAllowed,ported
 0x4bc7c4,CModifierStack::GetProjectileCutOff,ported
 0x532194,CWeapon::GetLaunchPoint,documented
-0x4b8b58,CBaseTower::GetMaxWeaponRange,named
-0x4b9a34,CBaseTower::SortTowersByDistance,named
+0x4b8b58,CBaseTower::GetMaxWeaponRange,ported
+0x4b9a34,CBaseTower::SortTowersByDistance,ported
 0x4392f8,CTargetingFilter::RemoveRule,ported
 0x4bef08,CWeaponSlot::ClearWeapon,documented
 0x5444b0,CFoamStatusEffect::CFoamStatusEffect,ported

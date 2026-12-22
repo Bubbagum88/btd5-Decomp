@@ -136,6 +136,36 @@ tower.spotter = null
   and this weapon's targeting mode. The spotter's camo detection is lent for that search and for the
   weapon update. Note that during that update `tower+0x218` is set to 1 and then back to **0**,
   not to its old value.
+* Spotting details (traced for the BTD5-bot port, `Sim::spot_target`):
+  * `others` is a copy of the tower manager's list (systems+0xf0, ground towers only; aircraft
+    have their own manager), `std::sort`ed (0x4b9a34, libc++ introsort, not stable) by distance²
+    to this tower: `fmadd(dx, dx, dy·dy)` with `d = other.pos − this.pos`.
+  * `o+0x138` is `CanSpotForTowers` (tower factory, bool; the ctor 0x4b67e8 stores 1 through the
+    32-bit write of 0x1010001 at +0x135). Only `BananaFarm.tower` sets it false.
+  * Type 0x40000 is `HeliPilot`: the pad is swapped for its first aircraft (+0x118 list, read
+    unchecked).
+  * `borrowed` is never cleared inside the loop: once any spotter that sees camo was tried, the
+    final weapon update runs with `tower+0x218 = 1` even if no spotter found a target.
+  * Weapon `CanSpotFromOtherTowers` (+0x17f) is also read by `ApplyUpgrade` (0x3f8960): Advanced
+    Intel sets it on slots 0–2.
+
+`CBaseTower::MaxWeaponRange` (0x4b8b58):
+
+```
+if tower.UseDefaultRangeCircle (+0x168, default false):
+    return stack.TargetRange(DefaultRangeSize (+0x16c, float, ctor default 35.0))   // vf5 = +0x28
+m = 0
+for k, slot in slots:
+    if IsWeaponActive(stack, slot.active, k) and (w = slot.weapon):
+        r = stack.TargetRange(w.range (+0x170))
+        if m < r and !w.ManuallyFired (+0xef) and w.ShowRange (+0x17e, ctor default 1): m = r
+return m
+```
+
+`UseDefaultRangeCircle` is set by Sniper, Mortar, Dartling, Heli Pilot, Monkey Ace and the
+Bloonsday Devices (`DefaultRangeSize` 50 on the Devices, else 35). So such a tower spots in a
+fixed circle, not its weapon range. `ShowRange` is false only on the Sub's Ballistic Missile and
+First Strike weapons.
 
 ## 3. The weapon fire cycle (`CWeapon::Update`, 0x531474)
 
