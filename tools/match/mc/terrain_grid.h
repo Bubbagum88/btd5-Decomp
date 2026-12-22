@@ -49,7 +49,7 @@ public:
   const TerrainTile &Get(const int &x, const int &y) const { return tiles.at(y * width + x); }
   TerrainTile &At(unsigned x, unsigned y) { return tiles.at(y * width + x); }
 
-  int pad0;
+  int seed;
   unsigned width, height;           // +0x4
   std::vector<TerrainTile> tiles;  // +0x10
 };

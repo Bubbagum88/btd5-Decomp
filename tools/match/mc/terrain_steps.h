@@ -209,3 +209,10 @@ public:
   boost::shared_ptr<CRndm> random;  // +0x8
   const CTerrainDefinitionManager *definitions;  // +0x18
 };
+
+class CTerrainGenerator {
+public:
+  bool Generate(TerrainGrid &grid, const Rect &village, const unsigned &seed, unsigned city);
+  CTerrainDefinitionManager *definitions;
+  CSpecialItemManager *items;
+};

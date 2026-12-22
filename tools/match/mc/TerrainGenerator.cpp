@@ -1,25 +1,9 @@
 // The city map generator. One file in the original: the steps only match when they can see
 // that IsOrNextTo keeps no pointer to its arguments. Class names are in the binary.
+// MATCH 0x862130 _ZN17CTerrainGenerator8GenerateER11TerrainGridRK4RectRKjj
 // MATCH 0x86cd74 _ZN11TerrainGridC2ERKjS1_
 // MATCH 0x86cf54 _ZNSt6__ndk16vectorI11TerrainTileNS_9allocatorIS1_EEE8__appendEm
 // MATCH 0x865b08 _ZNK11TerrainGrid10IsOrNextToERKjS1_RKi
-// MATCH 0x864138 _ZN5boost11make_sharedI21CTerrainGenStep_GrassJEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x864228 _ZN5boost11make_sharedI21CTerrainGenStep_RiverJRKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x864394 _ZN5boost11make_sharedI22CTerrainGenStep_ForestJRKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x864528 _ZN5boost11make_sharedI21CTerrainGenStep_HillsJRKNS_10shared_ptrI6PerlinEEEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x8646c4 _ZN5boost11make_sharedI22CTerrainGenStep_JungleJRKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x864858 _ZN5boost11make_sharedI21CTerrainGenStep_LakesJRKNS_10shared_ptrI6PerlinEERKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x864aa8 _ZN5boost11make_sharedI22CTerrainGenStep_DesertJRKNS_10shared_ptrI6PerlinEERKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x864d8c _ZN5boost11make_sharedI20CTerrainGenStep_SnowJRKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x864ef4 _ZN5boost11make_sharedI27CTerrainGenStep_CorrectionsJRKiRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x865068 _ZN5boost11make_sharedI27CTerrainGenStep_GroundTypesJRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x865168 _ZN5boost11make_sharedI21CTerrainGenStep_EdgesJRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x865268 _ZN5boost11make_sharedI26CTerrainGenStep_DifficultyJRKiRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x8653dc _ZN5boost11make_sharedI28CTerrainGenStep_VariantHintsJRKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x865544 _ZN5boost11make_sharedI24CTerrainGenStep_SpecialsJRKiRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x8656b8 _ZN5boost11make_sharedI24CTerrainGenStep_TreasureJRKiRP19CSpecialItemManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x86582c _ZN5boost11make_sharedI24CTerrainGenStep_BeautifyJRKiRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x8659a0 _ZN5boost11make_sharedI6PerlinJiRKidEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
 // MATCH 0x869cb8 _ZN21CTerrainGenStep_RiverD2Ev
 // MATCH 0x869d3c _ZN21CTerrainGenStep_RiverD0Ev
 // MATCH 0x869dc8 _ZN22CTerrainGenStep_ForestD2Ev
@@ -49,6 +33,23 @@
 // MATCH 0x86aaf8 _ZN24CTerrainGenStep_BeautifyD2Ev
 // MATCH 0x86ab7c _ZN24CTerrainGenStep_BeautifyD0Ev
 // MATCH 0x86ac0c _ZN21CTerrainGenStep_GrassD0Ev
+// MATCH 0x864138 _ZN5boost11make_sharedI21CTerrainGenStep_GrassJEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x864228 _ZN5boost11make_sharedI21CTerrainGenStep_RiverJiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x864394 _ZN5boost11make_sharedI22CTerrainGenStep_ForestJiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x864528 _ZN5boost11make_sharedI21CTerrainGenStep_HillsJRNS_10shared_ptrI6PerlinEEEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x8646c4 _ZN5boost11make_sharedI22CTerrainGenStep_JungleJiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x864858 _ZN5boost11make_sharedI21CTerrainGenStep_LakesJRNS_10shared_ptrI6PerlinEEiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x864aa8 _ZN5boost11make_sharedI22CTerrainGenStep_DesertJRNS_10shared_ptrI6PerlinEEiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x864d8c _ZN5boost11make_sharedI20CTerrainGenStep_SnowJiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x864ef4 _ZN5boost11make_sharedI27CTerrainGenStep_CorrectionsJiRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x865068 _ZN5boost11make_sharedI27CTerrainGenStep_GroundTypesJRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x865168 _ZN5boost11make_sharedI21CTerrainGenStep_EdgesJRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x865268 _ZN5boost11make_sharedI26CTerrainGenStep_DifficultyJiRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x8653dc _ZN5boost11make_sharedI28CTerrainGenStep_VariantHintsJiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x865544 _ZN5boost11make_sharedI24CTerrainGenStep_SpecialsJiRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x8656b8 _ZN5boost11make_sharedI24CTerrainGenStep_TreasureJiRP19CSpecialItemManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x86582c _ZN5boost11make_sharedI24CTerrainGenStep_BeautifyJiRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x8659a0 _ZN5boost11make_sharedI6PerlinJiidEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
 // MATCH 0x86ac10 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_GrassNS0_13sp_ms_deleterIS2_EEED2Ev
 // MATCH 0x86ac58 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_GrassNS0_13sp_ms_deleterIS2_EEED0Ev
 // MATCH 0x86aca0 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_GrassNS0_13sp_ms_deleterIS2_EEE7disposeEv
@@ -163,7 +164,14 @@
 // MATCH 0x86ce00 _ZNK11TerrainGrid14TilesByTerrainEv
 // MATCH 0x868440 _ZN24CTerrainGenStep_Specials3RunER11TerrainGridRK4Rectj
 // NEAR  0x868d34 _ZN24CTerrainGenStep_Specials5PlaceER11TerrainGridRK4RectRKiRNSt6__ndk16vectorI5PointNS7_9allocatorIS9_EEEERKjSF_SF_RK4Vec2
+// MATCH 0x65d900 _ZN5boost6detail15sp_counted_base7destroyEv
+// MATCH 0x86acfc _ZNSt6__ndk16vectorIN5boost10shared_ptrI15ITerrainGenStepEENS_9allocatorIS4_EEE21__push_back_slow_pathIS4_EEvOT_
+// MATCH 0x86c278 _ZNSt6__ndk16vectorI14SpecialRequestNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
+// MATCH 0x86c3dc _ZNSt6__ndk16vectorIP14SpecialRequestNS_9allocatorIS2_EEE21__push_back_slow_pathIS2_EEvOT_
+// MATCH 0x86d10c _ZNSt6__ndk16vectorINS0_I5PointNS_9allocatorIS1_EEEENS2_IS4_EEE8__appendEm
 #include <math.h>
+#include <boost/scoped_ptr.hpp>
+#include "terrain_seeds.h"
 #include "terrain_steps.h"
 
 extern const Point g_around[8];  // 0x15bc790, filled by a static constructor
@@ -700,40 +708,31 @@ bool CTerrainGenStep_Beautify::Run(TerrainGrid &grid, const Rect &, unsigned) {
   return true;
 }
 
-struct TerrainSteps {
-  boost::shared_ptr<CTerrainGenStep_Grass> grass;
-  boost::shared_ptr<CTerrainGenStep_River> river;
-  boost::shared_ptr<CTerrainGenStep_Forest> forest;
-  boost::shared_ptr<CTerrainGenStep_Hills> hills;
-  boost::shared_ptr<CTerrainGenStep_Jungle> jungle;
-  boost::shared_ptr<CTerrainGenStep_Lakes> lakes;
-  boost::shared_ptr<CTerrainGenStep_Desert> desert;
-  boost::shared_ptr<CTerrainGenStep_Snow> snow;
-  boost::shared_ptr<CTerrainGenStep_Corrections> corrections;
-  boost::shared_ptr<CTerrainGenStep_GroundTypes> groundTypes;
-  boost::shared_ptr<CTerrainGenStep_Edges> edges;
-  boost::shared_ptr<CTerrainGenStep_Difficulty> difficulty;
-  boost::shared_ptr<CTerrainGenStep_VariantHints> variantHints;
-  boost::shared_ptr<CTerrainGenStep_Specials> specials;
-  boost::shared_ptr<CTerrainGenStep_Treasure> treasure;
-  boost::shared_ptr<CTerrainGenStep_Beautify> beautify;
-  void Create(const int &seed, const PerlinPtr &noise, CTerrainDefinitionManager *definitions, CSpecialItemManager *items);
-};
-void TerrainSteps::Create(const int &seed, const PerlinPtr &noise, CTerrainDefinitionManager *definitions, CSpecialItemManager *items) {
-  grass = boost::make_shared<CTerrainGenStep_Grass>();
-  river = boost::make_shared<CTerrainGenStep_River>(seed);
-  forest = boost::make_shared<CTerrainGenStep_Forest>(seed);
-  hills = boost::make_shared<CTerrainGenStep_Hills>(noise);
-  jungle = boost::make_shared<CTerrainGenStep_Jungle>(seed);
-  lakes = boost::make_shared<CTerrainGenStep_Lakes>(noise, seed);
-  desert = boost::make_shared<CTerrainGenStep_Desert>(noise, seed);
-  snow = boost::make_shared<CTerrainGenStep_Snow>(seed);
-  corrections = boost::make_shared<CTerrainGenStep_Corrections>(seed, definitions);
-  groundTypes = boost::make_shared<CTerrainGenStep_GroundTypes>(definitions);
-  edges = boost::make_shared<CTerrainGenStep_Edges>(definitions);
-  difficulty = boost::make_shared<CTerrainGenStep_Difficulty>(seed, definitions);
-  variantHints = boost::make_shared<CTerrainGenStep_VariantHints>(seed);
-  specials = boost::make_shared<CTerrainGenStep_Specials>(seed, definitions);
-  treasure = boost::make_shared<CTerrainGenStep_Treasure>(seed, items);
-  beautify = boost::make_shared<CTerrainGenStep_Beautify>(seed, definitions);
+// Runs the steps in order. False means that a step gave up and the caller has to start
+// again with another seed.
+bool CTerrainGenerator::Generate(TerrainGrid &grid, const Rect &village, const unsigned &seed, unsigned city) {
+  boost::scoped_ptr<TerrainSeeds> seeds(new TerrainSeeds(seed));
+  PerlinPtr noise = boost::make_shared<Perlin>(3, seeds->Noise(), 0.5);
+  noise->SetScale(7, 7);
+  grid.seed = seeds->City();
+  std::vector<boost::shared_ptr<ITerrainGenStep> > steps;
+  steps.push_back(boost::make_shared<CTerrainGenStep_Grass>());
+  steps.push_back(boost::make_shared<CTerrainGenStep_River>(seeds->River()));
+  steps.push_back(boost::make_shared<CTerrainGenStep_Forest>(seeds->Forest()));
+  steps.push_back(boost::make_shared<CTerrainGenStep_Hills>(noise));
+  steps.push_back(boost::make_shared<CTerrainGenStep_Jungle>(seeds->Jungle()));
+  steps.push_back(boost::make_shared<CTerrainGenStep_Lakes>(noise, seeds->Lakes()));
+  steps.push_back(boost::make_shared<CTerrainGenStep_Desert>(noise, seeds->Desert()));
+  steps.push_back(boost::make_shared<CTerrainGenStep_Snow>(seeds->Snow()));
+  steps.push_back(boost::make_shared<CTerrainGenStep_Corrections>(seeds->Corrections(), definitions));
+  steps.push_back(boost::make_shared<CTerrainGenStep_GroundTypes>(definitions));
+  steps.push_back(boost::make_shared<CTerrainGenStep_Edges>(definitions));
+  steps.push_back(boost::make_shared<CTerrainGenStep_Difficulty>(seeds->Difficulty(), definitions));
+  steps.push_back(boost::make_shared<CTerrainGenStep_VariantHints>(seeds->VariantHints()));
+  steps.push_back(boost::make_shared<CTerrainGenStep_Specials>(seeds->Specials(), definitions));
+  steps.push_back(boost::make_shared<CTerrainGenStep_Treasure>(seeds->Treasure(), items));
+  steps.push_back(boost::make_shared<CTerrainGenStep_Beautify>(seeds->Beautify(), definitions));
+  for (std::vector<boost::shared_ptr<ITerrainGenStep> >::iterator it = steps.begin(); it != steps.end(); ++it)
+    if (!(*it)->Run(grid, village, city)) return false;
+  return true;
 }
