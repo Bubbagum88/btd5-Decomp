@@ -83,6 +83,11 @@ public:
   float TrackPick() const { return words.trackPick; }
   float Level() const { return (float)terrain->level + (special ? (float)special->level : 0.f); }
   const GridPoint &Position() const { return position; }
+  // -1 for none
+  int Terrain() const { return words.bits.terrain == 0xd ? -1 : (int)words.bits.terrain; }
+  int Special() const { return words.bits.special == 0xf ? -1 : (int)words.bits.special; }
+  bool HasSpecial() const { return words.bits.special != 0xf; }
+  unsigned RoundSeed() const { return words.word1; }
   bool IsEdge() const { return words.bits.terrain == 0xc; }
   const TileDefinition *Def() const { if (special) return special; return terrain; }
 

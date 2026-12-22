@@ -5,6 +5,8 @@
 class CTileGrid {
 public:
   CTile *GetTile(const GridPoint &p) const;          // 0x8f324c
+  CTile *GetTile(int x, int y) const;                // 0x8f3294
+  CTile *GetTile(int index) const;                   // 0x8f32d4
   bool HasOwnedNeighbour(const CTile &tile) const;   // 0x8f3638
 
   // The compares are unsigned for y and signed for x in both functions, so a
@@ -19,7 +21,7 @@ public:
   CTile *At(const GridPoint &p) const { return Contains(p) ? tiles[Width() * p.y + p.x] : 0; }
 
   char pad0[0x70];
-  CTile **tiles;                                     // +0x70
-  char pad78[0x10];
+  std::vector<CTile *> tiles;                        // +0x70
   unsigned size;                                     // +0x88, height << 16 | width
+  unsigned short tileSize;                           // +0x8c, pixels
 };

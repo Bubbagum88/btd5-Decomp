@@ -19,7 +19,7 @@ addr,name,level
 0x864aa8,boost::make_shared<CTerrainGenStep_Desert>,decompiled
 0x865b08,TerrainGrid::IsOrNextTo,decompiled
 0x866e68,CTerrainGenStep_Lakes::LakeShape,decompiled
-0x8618ac,TerrainTypeFromString,named
+0x8618ac,TerrainTypeFromString,decompiled
 0x77a3e8,CBloon::MoveAlongPath,ported
 0x77a6d0,CBloon::TakeDamage,ported
 0x77ab10,CBloon::WasHitBy,decompiled
@@ -95,14 +95,14 @@ addr,name,level
 0x6c8e6c,CBuildingDefinition::CBuildingDefinition(copy),named
 0x7877b8,ParseBuildingCategory,documented
 0x2a2db8,_INIT_BuildingCategoryNames,documented
-0xa69660,BuildTowerPool,ported
+0xa69660,BuildTowerPool,decompiled
 0x843550,CTowerPool::Clear,decompiled
 0x8429b8,CTowerPool::GetAvailable,decompiled
 0x842a24,CTowerPool::GetUnavailable,decompiled
 0x842a90,CTowerPool::Contains,decompiled
 0x842b5c,CTowerPool::Take,decompiled
-0x8431a0,CTowerPool::Give,ported
-0x842cec,CTowerPool::GiveUnavailable,ported
+0x8431a0,CTowerPool::Give,decompiled
+0x842cec,CTowerPool::GiveUnavailable,decompiled
 0x7ef5a4,CTowerInventory::GetFreeTowers,documented
 0x7f469c,CTowerInventory::TakeFreeTower,documented
 0xb013d0,CTowerPlacementScreen::ConsumeTowerSlot,ported
@@ -211,7 +211,7 @@ addr,name,level
 0x7ffe1c,CPlayerProfile::SpendBloonstones,named
 0x6815d8,GetBloonstoneSkipCost,ported
 0x77fffc,CCityManager::StartTowerResearch,decompiled
-0x77d248,CCityManager::CompleteTowerResearch,ported
+0x77d248,CCityManager::CompleteTowerResearch,decompiled
 0x77c630,CCityManager::CompleteBuildingTimer,decompiled
 0xa04684,CUpgradeBuildingInfoPanel::OnTowerUpgradeStarted,ported
 0x6a487c,AdRewards::get_ad_reward_timer_reduction,documented
@@ -534,3 +534,35 @@ addr,name,level
 0x768930,RoundManager::HasRegen,decompiled
 0x768944,RoundManager::HasCamo,decompiled
 0x6822dc,CITY_FORMULA::DifficultyForLevel,decompiled
+0xa6a418,SRoundMods::SRoundMods,decompiled
+0x7155d8,CCityManager::FindDefinition,decompiled
+0x71df88,CCityManager::BuildingsByTower,decompiled
+0x787410,BuildingDefinition::GetTowerName,decompiled
+0x7e94bc,CCity::CountUpgradesFrom,decompiled
+0x735078,ContestedManager::SetRounds,decompiled
+0x734ca8,ContestedManager::GetRounds,decompiled
+0x8f3294,CTileGrid::GetTile,decompiled
+0x8f32d4,CTileGrid::GetTile,decompiled
+0x672770,MaskedCopy<unsigned int>::MaskedCopy,decompiled
+0x672bc0,MaskedCopy<int>::MaskedCopy,decompiled
+0x6729c8,MaskedCopy<float>::MaskedCopy,decompiled
+0x8430a0,std::map<unsigned long; Obfuscated<unsigned int>; std::less<unsigned long>>::operator[],decompiled
+0x843648,std::unique_ptr<std::__tree_node<std::__value_type<unsigned long; Obfuscated<unsigned int>>; void*>; std::__tree_node_destructor<std::allocator<std::__tree_node<std::__value_type<unsigned long; Obfuscated<unsigned int>>; void*>>>> std::__tree<std::__value_type<unsigned long; Obfuscated<unsigned int>>; std::__map_value_compare<unsigned long; std::__value_type<unsigned long; Obfuscated<unsigned int>>; std::less<unsigned long>; true>>::__construct_node<std::piecewise_construct_t const&; std::tuple<unsigned long const&>; std::tuple<>>,decompiled
+0x7f4bb0,std::unique_ptr<std::__tree_node<std::__value_type<unsigned long; Obfuscated<unsigned int>>; void*>; std::__tree_node_destructor<std::allocator<std::__tree_node<std::__value_type<unsigned long; Obfuscated<unsigned int>>; void*>>>> std::__tree<std::__value_type<unsigned long; Obfuscated<unsigned int>>; std::__map_value_compare<unsigned long; std::__value_type<unsigned long; Obfuscated<unsigned int>>; std::less<unsigned long>; true>>::__construct_node<std::pair<unsigned long const; Obfuscated<unsigned int>>>,decompiled
+0x77e3c4,CityState::RemoveTimer,decompiled
+0x71cac0,CCityManager::FindMission,decompiled
+0x7ea1fc,CCity::StartMVMBattle,decompiled
+0x857f04,CRulesWriter::CRulesWriter,decompiled
+0x857f14,CRulesWriter::~CRulesWriter,decompiled
+0x857f28,CRulesWriter::Begin,decompiled
+0x857f38,CRulesWriter::BeginObject,decompiled
+0x85805c,CRulesWriter::Set,decompiled
+0x858110,CRulesWriter::Set,decompiled
+0x8581d0,CRulesWriter::Set,decompiled
+0x858684,CRulesWriter::Append,decompiled
+0x8586f0,CRulesWriter::EndObject,decompiled
+0x85873c,CRulesWriter::End,decompiled
+0x85874c,CRulesWriter::BeginArray,decompiled
+0x8587e8,CRulesWriter::AddToArray,decompiled
+0x858884,CRulesWriter::EndArray,decompiled
+0x858894,CRulesWriter::Parse,decompiled

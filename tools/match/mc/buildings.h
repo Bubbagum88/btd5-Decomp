@@ -9,6 +9,7 @@
 #include <boost/unordered_map.hpp>
 #include <boost/weak_ptr.hpp>
 #include "game_event.h"
+#include "tile.h"
 
 typedef unsigned BuildingId;   // FNV-1a hash of the building's name
 
@@ -127,9 +128,24 @@ void CompleteMove(GameSystems &systems, const Building *b);           // 0x77cf2
 void CompleteTowerResearch(GameSystems &systems, Building *b);        // 0x77d248
 void SaveBuildingTimer(GameSystems &systems, Building *b, CityState *city, int why);  // 0x77d770
 
+// A special item. One bit per item in CCity::items.
+struct SpecialItem {
+  unsigned bit;
+  char pad4[0x74];
+  std::string rules;                                   // +0x78, JSON members for Rules
+  std::string setup;                                   // +0x90, and for Setup
+};
+struct SpecialMission;
+
 struct CityModifiers {
+  std::vector<const SpecialItem *> GetItems() const { return items; }
+  char pad0[0x18];
+  std::vector<const SpecialItem *> items;              // +0x18
   float Get(const std::string &name, const std::string &detail) const;  // 0x76bd94
 };
+
+enum MissionId { kNoMission = -1 };
+struct SpecialMissions;
 
 class CCityManager {
 public:
@@ -151,12 +167,38 @@ public:
   CityState *State() const { return state.lock().get(); }
   std::vector<int> &OwnedTiles() const { return state.lock()->ownedTiles; }
 
+  // The battle that was chosen on the map.
+  void SetTrack(std::string name) { track = name; }
+  std::string GetTrack() const { return track; }
+  bool IsBossBattle() const {
+    switch (battleMode) {
+      case 0x10000: case 0x20000: case 0x40000: case 0x80000: return true;
+      default: return false;
+    }
+  }
+  const SpecialMission *FindMission(int special) const;                // 0x71cac0
+
   GameSystems *systems;
-  char pad8[0x158];
+  char pad8[0xb0];
+  const SpecialMission *mission;                       // +0xb8, used once
+  char padc0[0x18];
+  int battleSource;                                    // +0xd8, BattleSource
+  GridPoint position;                                  // +0xdc
+  std::string track;                                   // +0xe8
+  float trackDifficulty;                               // +0x100
+  int captureTier;                                     // +0x104
+  int battlePick;                                      // +0x108
+  char pad10c[8];
+  int beaconTheme;                                     // +0x114
+  char pad118[0x3c];
+  bool endless, endless2;                              // +0x154
+  int battleMode;                                      // +0x158, 1 or a boss
   boost::weak_ptr<CityState> state;                    // +0x160
   char pad170[0x10];
   BuildingDefinitions *definitions;                    // +0x180
-  char pad188[0x88];
+  char pad188[0x38];
+  SpecialMissions *missions;                           // +0x1c0
+  char pad1c8[0x48];
   ObfuscatedInt powerUsed;                             // +0x210
   ObfuscatedInt powerCapacity;                         // +0x220
   ObfuscatedInt cashCapacity;                          // +0x230

@@ -14,6 +14,11 @@ public:
 };
 
 class CCityManager;
+class CMVMManager;
+class ContestedManager;
+class CRoundGeneratorV2;
+class RoundManager;
+struct BattleTerrains;
 struct CityModifiers;
 struct Profile;
 
@@ -36,11 +41,17 @@ struct GameSystems {
   SoundPlayer *sound;       // +0x50
   char pad58[0x70];
   EventBus *bus;            // +0xc8
-  char padd0[0x48];
+  char padd0[0x28];
+  RoundManager *rounds;         // +0xf8
+  char pad100[0x18];
   CCityManager *cityManager;    // +0x118
-  char pad120[0x78];
+  char pad120[0x18];
+  BattleTerrains *terrains;     // +0x138
+  CMVMManager *mvm;             // +0x140
+  ContestedManager *contested;  // +0x148
+  char pad150[0x48];
   CityModifiers *modifiers;     // +0x198
-  char pad1a0[8];
+  CRoundGeneratorV2 *generator; // +0x1a0
   Profile *profile;             // +0x1a8
 };
 

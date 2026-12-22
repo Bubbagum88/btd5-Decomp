@@ -4,6 +4,7 @@
 #include <map>
 #include <vector>
 #include "game_event.h"
+#include "tile.h"
 
 // A value with an upper limit; Add returns what did not fit.
 class CappedCounter {
@@ -16,6 +17,7 @@ public:
 
 class CCity {
 public:
+  void StartMVMBattle(GridPoint tile, int round, int rounds);   // 0x7ea1fc
   bool AddXP(const float &amount);
   float XPForLevel(unsigned l) const { return l < levelXP.size() ? levelXP[l].Get() : 1e37f; }
   void AddCash(unsigned long amount);
@@ -37,7 +39,13 @@ public:
   char pad170[0x60];
   ObfuscatedU64 cash;             // +0x1d0
   ObfuscatedU64 bloontonium;      // +0x1f0
-  char pad210[0xd8];
+  char pad210[0x30];
+  unsigned items;                 // +0x240, one bit per special item
+  char pad244[0x1c];
+  bool mvmStarted;                // +0x260
+  GridPoint mvmTile;              // +0x264
+  int mvmRound, mvmRounds;        // +0x26c
+  char pad274[0x74];
 };
 
 struct Profile {
@@ -65,7 +73,11 @@ struct Profile {
   char pad624[0x334];
   union {
     ObfuscatedInt knowledgePoints[1];  // +0x958, one per kind, length not known
-    char pad958[0x2d8];
+    struct {
+      char pad958[0x290];
+      ObfuscatedInt bossRound;    // +0xbe8, where the next boss battle starts
+      char padbf8[0x38];
+    };
   };
   bool xpEnabled;                 // +0xc30, nothing earns XP while it is false
 };

@@ -7,6 +7,8 @@ namespace CSpecialEvents {
 class SpecialEvent {
 public:
   virtual ~SpecialEvent() {}
+  char pad8[0x60];
+  int seed;                 // +0x68
 };
 }
 
@@ -14,7 +16,7 @@ namespace BMCSpecialEvents {
 class MultiplierPrefabEvent : public CSpecialEvents::SpecialEvent {
 public:
   virtual ~MultiplierPrefabEvent() {}
-  char pad8[0xec];
+  char pad6c[0x88];
   int minLevel;             // +0xf4, city level
   char padf8[0x90];
   float multiplier;         // +0x188
@@ -40,4 +42,5 @@ public:
 };
 
 extern const char *const kBountifulHarvest __attribute__((visibility("default")));  // "bmc_bountifulharvest"
+extern const char *const kBossEvent __attribute__((visibility("default")));         // "bmc_boss"
 extern const char *const kMeltdown __attribute__((visibility("default")));          // "bmc_meltdown"
