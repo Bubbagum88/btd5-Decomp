@@ -115,7 +115,9 @@ Technological Terror face between their two arms' targets. Ported in BTD5-bot `S
 When `SlotsToFireEveryNShots` (+0x2b8) is
 not empty and the counter +0x2d4 reached `NumberOfShotsToFire` (+0x2d0), the listed slots whose
 weapon is idle (state 2) get vf 0x68 and 0x530fc0 (no active check, target unchanged), and the
-counter resets. It runs after the +0x185 expiry and the duration check. That loop reads its
+counter resets. It runs after the +0x185 expiry and the duration check (0x4b82d4), which only
+store the dead flag +0x184; this block never reads it, so a simulator may run it in either order.
+That loop reads its
 slot indices from the wrong list ([known-bugs.md](../known-bugs.md) #48).
 
 ### Leak trigger — `SlotsToFireOnBloonEscape` (tower +0x2a0)
@@ -255,7 +257,10 @@ Worked examples:
 Gates checked before the state machine:
 
 * `ManuallyFired` (+0xef) and `StartsOnCooldown` (+0x16c) weapons only tick while the round is
-  running (game+0xf8 → +0x34).
+  running (game+0xf8 → +0x34). The gate is inside `CWeapon::Update`, so the tower's
+  `UpdateWeapon` (0x4b838c) still runs the target search and stores the result in +0xc0
+  (0x4b8724) first. Between rounds such a weapon's target is refreshed (null with no bloons);
+  only its timer and state stand still.
 * State 1 drops to idle instead of re-engaging if any of these is true:
   * `DisabledOnTargetModes` (+0x180) matches the tower's target mode (+0x1fc)
   * `FiresOnRoundEnd` (+0x140) is set
