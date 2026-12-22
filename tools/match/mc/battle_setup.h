@@ -11,10 +11,27 @@
 enum BattleSource { kTileBattle = 1, kBeaconBattle = 2, kCustomBattle = 3 };
 
 // The screen with the city map.
+struct TileReward {
+  ObfuscatedUInt cash;             // +0x0
+  ObfuscatedUInt xp;               // +0x10
+  ObfuscatedUInt bloonstones;      // +0x20
+  ObfuscatedUInt bloontonium;      // +0x30
+  ObfuscatedUInt honor;            // +0x40
+  char pad50[0x20];
+  unsigned item;                   // +0x70, one bit; 1 = a chest with city cash
+  ObfuscatedUInt honorLoss;        // +0x74
+  ObfuscatedUInt cashLoss;         // +0x84
+  ObfuscatedUInt damage;           // +0x94, for buildings
+};
+
+struct SAttackResults;
+
 struct CityScreen {
   GridPoint TappedTile() const { return GridPoint(tapX / (float)grid->tileSize, tapY / (float)grid->tileSize); }
 
-  char pad0[0x158];
+  char pad0[0xc8];
+  EventBus *bus;                    // +0xc8
+  char padd0[0x88];
   GameSystems *systems;             // +0x158
   char pad160[0xd0];
   union {
@@ -23,22 +40,50 @@ struct CityScreen {
   };
   char pad238[0x5b8];
   int tapX, tapY;                   // +0x7f0, pixels
+  char pad7f8[0x30];
+  boost::shared_ptr<SAttackResults> results;  // +0x828
+  char pad838[0xf0];
+  bool unknown928;
+};
+
+// Not traced. Only its size, and that it starts as zeros, are known.
+struct PacketExtra {
+  PacketExtra() { memset(this, 0, sizeof *this); }
+  ~PacketExtra();                   // 0x7e9048
+  void *data[13];
 };
 
 struct SGameScreenPacket {
-  char pad0[8];
+  SGameScreenPacket() {
+    unknowna0 = true;
+    unknown10 = 0;
+    unknowna1 = false;
+    unknowna2 = false;
+    unknowna4 = 0;
+    unknowna8 = false;
+    theme = 0;
+    contested = false;
+    contestedRounds = 0;
+    endless = false;
+    boss = false;
+    unknownb0 = 0;
+  }
+  virtual ~SGameScreenPacket();
   int captureTier;                  // +8
   int gameMode;                     // +0xc, 1 = Apopalypse
-  char pad10[0x50];
+  int unknown10;
+  std::string unknown18, unknown30, unknown48;
   int theme;                        // +0x60
   bool contested;                   // +0x64
   int contestedRounds;              // +0x68
   bool endless, boss;               // +0x6c
   std::vector<std::string> modeFiles;  // +0x70
   std::string track;                // +0x88
-  char pada0;
-  bool unknowna1;                   // +0xa1
-  char pada2[0x7e];
+  bool unknowna0, unknowna1, unknowna2;  // +0xa0
+  int unknowna4;
+  bool unknowna8;
+  void *unknownb0;
+  PacketExtra extra;                // +0xb8
   json_spirit::mObject rules;       // +0x120
 };
 

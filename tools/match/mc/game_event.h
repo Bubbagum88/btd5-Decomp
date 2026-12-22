@@ -121,6 +121,11 @@ public:
   virtual ~CRoundStartedEvent() {}
 };
 struct Building;
+class CHonorUpdated : public GameEvent {
+public:
+  CHonorUpdated() {}
+  virtual ~CHonorUpdated() {}
+};
 class CUpdateBuildingGraphic : public GameEvent {
 public:
   CUpdateBuildingGraphic(Building *b) : building(b) {}

@@ -40,7 +40,7 @@ addr,name,level
 0x76a05c,CSpecialItemManager::CSpecialItemManager,ported
 0x76a44c,CSpecialItemManager::~CSpecialItemManager,named
 0x76ba74,CSpecialItemManager::FindItem,named
-0x76bab8,CSpecialItemManager::PickRandomItem,ported
+0x76bab8,CSpecialItemManager::PickRandomItem,decompiled
 0x862128,CTerrainGenerator::CTerrainGenerator,documented
 0x8656b8,boost::make_shared<CTerrainGenStep_Treasure>,decompiled
 0x869248,CTerrainGenStep_Treasure::vf2,decompiled
@@ -111,7 +111,7 @@ addr,name,level
 0xb032c4,CTowerPlacementScreen::TryPlaceTower,documented
 0x7136c4,CCity::FindBuildingById,decompiled
 0x7881b4,GetSpecialBuildingId,decompiled
-0x77c6a8,Building::FinishConstruction,named
+0x77c6a8,Building::FinishConstruction,decompiled
 0x77e580,Building::Break,decompiled
 0x77fc50,Building::StartUpgrade,named
 0x780364,Building::CancelUpgrade,named
@@ -132,7 +132,7 @@ addr,name,level
 0x86bd94,CSpecialItemManager::GetCityEffectTotal,documented
 0xa5b3d0,CCityBattle::PrepareTileBattle,documented
 0xa6a738,CCityBattle::OnBattleEnd,documented
-0xa6c158,CCityBattle::ApplyReward,documented
+0xa6c158,CCityBattle::ApplyReward,decompiled
 0x7e7f18,CCity::AddCash,decompiled
 0x7e781c,CCity::AddXP,decompiled
 0x7ffd8c,CCityProfile::AddBloonstones,decompiled
@@ -261,7 +261,7 @@ addr,name,level
 0x8ec278,create_building,documented
 0x9dc004,CResourceBuildingInfoPanel::StartUpgradeAfterTopup,documented
 0xa70450,CCityScreen::OnBuildingDemolishComplete,ported
-0x77cf2c,Building::FinishUpgrade,documented
+0x77cf2c,Building::FinishUpgrade,decompiled
 0xaca568,PlaceBuildingAfterTopup,documented
 0x8f3638,CTileGrid::HasOwnedNeighbour,decompiled
 0x8f3974,CTileGrid::RevealAroundOwned,documented
@@ -277,7 +277,7 @@ addr,name,level
 0x71ca84,CompareTileDifficulty,decompiled
 0x921e54,CAttackTileInfoPanel::CanSkipBattle,decompiled
 0x921ff8,CAttackTileInfoPanel::HasUsableTower,documented
-0xa69908,CCityScreen::StartOrSkipBattle,documented
+0xa69908,CCityScreen::StartOrSkipBattle,decompiled
 0xa5d4ac,CCityScreen::ShowTilePin,documented
 0x7f4538,BattleBank::AddMoney,decompiled
 0x859690,CGameRules::GetUpgradeCap,decompiled
@@ -566,3 +566,17 @@ addr,name,level
 0x8587e8,CRulesWriter::AddToArray,decompiled
 0x858884,CRulesWriter::EndArray,decompiled
 0x858894,CRulesWriter::Parse,decompiled
+0x843c78,CRoundGeneratorV2::CRoundGeneratorV2,decompiled
+0x843d60,CRoundGeneratorV2::~CRoundGeneratorV2,decompiled
+0x77cbf8,FinishBloonResearch,decompiled
+0x861de8,SpecialItemName,decompiled
+0x7ea0e0,CCity::SpendHonor,decompiled
+0x7e9ed0,CCity::AddHonor,decompiled
+0xa6a0dc,SGameScreenPacket::~SGameScreenPacket,decompiled
+0xa7db88,SGameScreenPacket::~SGameScreenPacket,decompiled
+0xa5ba3c,boost::make_shared<SAttackResults>,decompiled
+0xa64644,boost::make_shared<SVictoryPanelData>,decompiled
+0xa7fe18,boost::detail::sp_counted_impl_pd<SAttackResults*; boost::detail::sp_ms_deleter<SAttackResults>>::~sp_counted_impl_pd,decompiled
+0xa7fe5c,boost::detail::sp_counted_impl_pd<SAttackResults*; boost::detail::sp_ms_deleter<SAttackResults>>::~sp_counted_impl_pd,decompiled
+0xa7fea0,boost::detail::sp_counted_impl_pd<SAttackResults*; boost::detail::sp_ms_deleter<SAttackResults>>::dispose,decompiled
+0x76bd94,CityModifiers::Get,decompiled

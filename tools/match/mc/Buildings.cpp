@@ -55,7 +55,7 @@ void CompleteTimer(GameSystems &systems, Building *b) {
     CompleteRepair(systems, b);
   else if (b->upgrading)
     CompleteUpgrade(systems, b);
-  else if (b->moving)
+  else if (b->improving)
     CompleteMove(systems, b);
   else if (b->researching)
     CompleteTowerResearch(systems, b);

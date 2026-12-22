@@ -65,6 +65,13 @@ struct BloonGroup {
   int budget;
 };
 
+// What a pop pays from a round on.
+struct CashStep {
+  CashStep() : startsAt(0), multiplier(1) {}
+  int startsAt;
+  float multiplier;
+};
+
 struct RoundTheme {
   int id;
   std::string name;
@@ -89,11 +96,8 @@ struct RoundTheme {
   int easyThreshold;         // +0x198
   int easyMaxDifficulty;     // +0x19c
   int minMOABRound;          // +0x1a0
-  char pad1e4[0x80];
-};
-
-struct RoundThemes {
-  RoundTheme theme[15];
+  char pad1a4[8];
+  CashStep cash[5][3];       // +0x1ac, per step: normal, not traced, not traced or Beacon
 };
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
@@ -128,12 +132,14 @@ public:
   std::vector<int> AffordableBloons(int budget) const;
   std::vector<int> RoundBudgets(int rounds, float difficulty, float scale) const;
 
-  void *vtable;
+  CRoundGeneratorV2();
+  virtual ~CRoundGeneratorV2();
+
   GameSystems *systems;
   CRndm *random;             // +0x10
-  char pad18[0x10];
-  RoundThemes *themes;       // +0x28
-  char pad30[0x10];
+  bool loaded;
+  void *unknown20;
+  std::vector<RoundTheme> themes;  // +0x28
   RoundTheme theme;          // +0x40, the one in use
   float roundsBase, roundsPerDifficulty;                      // +0x268
   float roundsKnee, roundsKneeStart, roundsKneePerDifficulty; // +0x270

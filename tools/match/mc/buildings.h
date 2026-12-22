@@ -71,8 +71,8 @@ struct Building {
   char pad24[7];
   signed char level;             // +0x2b
   struct { unsigned char path : 4, tier : 4; } research;  // +0x2c
-  unsigned char built : 1, damaged : 1, moving : 1, researching : 1, upgrading : 1,
-      abducted : 1;              // +0x2d, abducted = Monkeys from Space
+  unsigned char built : 1, damaged : 1, improving : 1, researching : 1, upgrading : 1,
+      abducted : 1;              // +0x2d, improving = a resource upgrade runs, abducted = Monkeys from Space
 };
 
 class CBuildingTimer {
@@ -131,16 +131,30 @@ void SaveBuildingTimer(GameSystems &systems, Building *b, CityState *city, int w
 // A special item. One bit per item in CCity::items.
 struct SpecialItem {
   unsigned bit;
-  char pad4[0x74];
+  char pad4[0x20];
+  int weight;                                          // +0x24, chance to be in a chest, -1 = never
+  int start;                                           // +0x28, sum of the weights before it
+  int lastCity;                                        // +0x2c, not in later cities
+  char pad30[8];
+  std::string bonus;                                   // +0x38, what it changes
+  ObfuscatedFloat amount;                              // +0x50
+  std::string detail;                                  // +0x60
   std::string rules;                                   // +0x78, JSON members for Rules
   std::string setup;                                   // +0x90, and for Setup
 };
 struct SpecialMission;
 
 struct CityModifiers {
-  std::vector<const SpecialItem *> GetItems() const { return items; }
+  std::vector<SpecialItem *> GetItems() const { return items; }
+  SpecialItem *Find(unsigned bit) const {
+    for (size_t i = 0; i < items.size(); ++i)
+      if (items[i]->bit == bit) return items[i];
+    return 0;
+  }
+  SpecialItem *PickRandomItem(int chest);
   char pad0[0x18];
-  std::vector<const SpecialItem *> items;              // +0x18
+  std::vector<SpecialItem *> items;                    // +0x18
+  GameSystems *systems;                                // +0x30
   float Get(const std::string &name, const std::string &detail) const;  // 0x76bd94
 };
 
@@ -162,6 +176,10 @@ public:
   const TowerUpgrades *FindTower(const std::string &name) const;       // 0x714128
   const BuildingDefinition *FindDefinition(BuildingId id) const;
   void SetBuildingLevel(BuildingId id, int level);     // 0x7180b0
+  void BreakBuildings(unsigned damage);                // 0x71ac10
+  void UpdateAfterBattle();                            // 0x71f9d4
+  void AddBuildingEffects(const Building *b);          // 0x719050
+  void FinishResourceUpgrade(Building *b);             // 0x7194d0
   std::map<unsigned long, BuildingId> BuildingsByTower() const;
 
   CityState *State() const { return state.lock().get(); }
@@ -179,7 +197,9 @@ public:
   const SpecialMission *FindMission(int special) const;                // 0x71cac0
 
   GameSystems *systems;
-  char pad8[0xb0];
+  char pad8[0x78];
+  unsigned chestItem;                                  // +0x80, item of the reward that starts at +0x10
+  char pad84[0x34];
   const SpecialMission *mission;                       // +0xb8, used once
   char padc0[0x18];
   int battleSource;                                    // +0xd8, BattleSource

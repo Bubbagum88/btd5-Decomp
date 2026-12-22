@@ -183,7 +183,7 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
   }
   float extraCash = screen->systems->modifiers->Get("InGameStartingCash", "");
   float extraLives = screen->systems->modifiers->Get("InGameStartingLives", "");
-  std::vector<const SpecialItem *> items = screen->systems->modifiers->GetItems();
+  std::vector<SpecialItem *> items = screen->systems->modifiers->GetItems();
   health = health + extraLives;
   money = money + extraCash;
   if (screen->systems->cityManager->IsBossBattle()) money = money * 2.f;

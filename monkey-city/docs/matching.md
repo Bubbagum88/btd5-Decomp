@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-22: 423 functions (129.0 KB) match byte for byte, and 5,586
+and headers. Status 2026-12-22: 442 functions (138.0 KB) match byte for byte, and 5,586
 library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
@@ -49,7 +49,8 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `UpgradeStatus.cpp` | whether an upgrade can be bought in a battle |
 | `RoundGenerator.cpp`, `RoundManager.cpp`, `RoundSpawner.cpp` | the round generator: theme, round count, budgets, affordable bloons, `GenerateRounds` (7,904 bytes); all of the round manager and the round spawner |
 | `SetupTileBattle.cpp`, `ContestedManager.cpp`, `BattleLookup.cpp`, `RulesWriter.cpp` | everything a tile battle starts with ([special-battles.md](special-battles.md)), the JSON rules it writes |
-| `BuildTowerPool.cpp`, `BuildingLookup.cpp`, `ResearchDone.cpp` | which towers a battle offers, finishing a tower upgrade |
+| `BuildTowerPool.cpp`, `BuildingLookup.cpp`, `ResearchDone.cpp`, `BuildingDone.cpp` | which towers a battle offers; what happens when a building, repair, resource upgrade, bloon research or tower upgrade is finished |
+| `SkipBattle.cpp`, `TileReward.cpp`, `SpecialItems.cpp` | skipping a battle, paying the reward, the items of chests and their bonuses |
 | `JsonReader.cpp` | `JSON_PropertyReader`: values by name or index, with adjustments put on top |
 | `Obfuscated.cpp`, `Fnv.cpp` | the anti-tamper values, the name hash |
 
@@ -61,6 +62,7 @@ Same logic, not the same bytes yet (`NEAR`):
 | `CRoundGeneratorV2::GenerateRound` 0x84b2f8 | 51 of 2,257, order of instructions and choice of registers in 4 places |
 | `SetupTileBattle` 0xa67370 | same steps and frame; in the first half some values are in other registers or on the stack, the second half is identical |
 | `ContestedManager::GetRoundsToBeat` 0x732bc0 | the original loads one pointer again |
+| `FinishRepair` 0x77c904 | 14 of 189, order of the first instructions |
 | `StringHelper::Format<float>` 0x858280 | order of instructions for the static error text |
 | `GetValueFromArray<mObject>` 0x67d79c | none; the source leaves out a build machine path that the original passes to its log |
 | `Perlin::Perlin` 0x85ad30 | 11 of 159, when the generator's log flag is loaded |
@@ -157,6 +159,8 @@ What usually decided the last differing words:
   that a plain copy has.
 - **Limits.** `if (!(d < N)) x = v;` compares with N and selects on `lt`; `if (d >= N)` compares with N - 1.
 - **try blocks** around only the call that throws; a larger block changes the order of the landing pads.
+- **Constructors with a body.** Members set in the body are stored one by one; the same members in the
+  initialiser list can be merged into one `memset`. A `char` array member turns the stack check on, a pointer array doesn't.
 - **boost hash maps** with an enum key use the mixing hash, with an `int` key a prime modulus.
 - **Fields one by one.** `p.x = q.x; p.y = q.y;` stores two words where `p = q` stores one doubleword.
 - When a few words are left, generate variants: compiling 1,000 small sources takes about

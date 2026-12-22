@@ -1,5 +1,7 @@
 // Parts of CRoundGeneratorV2, the tile round generator. The class name is in the
 // binary; member and method names are ours.
+// MATCH 0x843c78 _ZN17CRoundGeneratorV2C2Ev
+// MATCH 0x843d60 _ZN17CRoundGeneratorV2D2Ev
 // MATCH 0x84d814 _ZN17CRoundGeneratorV216GroupLessByBloonE10BloonGroupS0_
 // MATCH 0x843f58 _ZNK17CRoundGeneratorV210RoundCountEf
 // MATCH 0x843e4c _ZNK17CRoundGeneratorV29PickThemeEfj
@@ -37,6 +39,10 @@
 #include "string_helper.h"
 
 
+CRoundGeneratorV2::CRoundGeneratorV2() : loaded(false), unknown20(0) { random = new CRndm(1); }
+
+CRoundGeneratorV2::~CRoundGeneratorV2() {}
+
 bool CRoundGeneratorV2::GroupLessByBloon(BloonGroup a, BloonGroup b) { return a.bloon < b.bloon; }
 
 int CRoundGeneratorV2::RoundCount(float difficulty) const {
@@ -50,13 +56,13 @@ int CRoundGeneratorV2::PickTheme(float difficulty, unsigned random) const {
   float roll = (random % 100) / 100.f;
   float total = 0;
   for (int i = 0; i < 15; ++i) {
-    const RoundTheme &t = themes->theme[i];
+    const RoundTheme &t = themes[i];
     if (t.weight > 0 && t.minDifficulty <= difficulty) total += t.weight;
   }
   float pick = roll * total;
   float sum = 0;
   for (int i = 0; i < 15; ++i) {
-    const RoundTheme &t = themes->theme[i];
+    const RoundTheme &t = themes[i];
     if (t.weight > 0 && t.minDifficulty <= difficulty) {
       sum += t.weight;
       if (pick < sum) return t.id;
@@ -399,7 +405,7 @@ json_spirit::mObject CRoundGeneratorV2::GenerateRounds(SMonkeyCityRoundsData dat
     }
 
     random->Seed(data.seed);
-    theme = themes->theme[data.theme];
+    theme = themes[data.theme];
     int end = rounds + 1 + mods.start;
     std::vector<int> budgets = RoundBudgets(end, data.difficulty, mods.budgetScale);
     std::vector<Round> made;
