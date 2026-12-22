@@ -385,7 +385,7 @@ addr,name,level
 0x541ee0,CDamageMultiplierStatusEffect::OnRemove,documented
 0x5650d0,CAreaOfEffectTask::CAreaOfEffectTask,ported
 0x579aa4,CProjectile::GetIndexedSubtasks,named
-0x57a49c,CProjectile::OnCutoff,documented
+0x57a49c,CProjectile::OnCutoff,ported
 0x565448,CAreaOfEffectTask::Update,documented
 0x4b3268,CAircraft::Move,ported
 0x4b464c,CAircraft::Separate,ported
@@ -705,3 +705,9 @@ addr,name,level
 0x58d284,CBeeSwarmMovement::Init,documented
 0x58d394,CBeeSwarmMovement::Update,ported
 0x58da20,CBeeSwarmMovement::GetTarget,documented
+0x570a84,CEffectTask::CEffectTask,documented
+0x570b44,CEffectTask::CEffectTask_Sprite,documented
+0x570de8,CEffectTask::Clone,named
+0x570fe8,CEffectTask::Fire,ported
+0x5712dc,CEffectTask::FireSubtasksAndDestroy,ported
+0x571408,CEffectTask::Update,ported

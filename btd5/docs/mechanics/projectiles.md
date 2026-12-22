@@ -657,6 +657,57 @@ dead = 1
 Shipped terminate tasks: AreaOfEffect (Spike Mines, darts), RestoreAmmo (Glaive Lord), MultiFire
 (Whirlwind), StatusEffect (Bloonchipper), Collectable (Bloon Trap), Effect.
 
+## OnCutoff — `CProjectile::OnCutoff` (vf54, slot 0x1b0, 0x57a49c)
+Called by the movements when they end: `CForwardMovement::Update` at `0 < cutoff <= travelled`
+(then Destroy when `TerminateOnCutOffEnd`), the MotionCurve end (then Destroy with
+`TerminateAtEndOfCurve`), GoToTarget arrival, the homing (`Target`) cutoff, RotateAroundTower with
+no weapon, BeeMovement on its hit, BeeSwarm expiry, and ReturnToSender's return (unless
+`StartOnTarget` +0x72; `CHarpoon` overrides the slot with 0x573420).
+```
+if CollisionType (+0x22c) & 4:            // "None" (CWeaponFactory category 3: Once 1, Continual 2, None 4)
+    for t in GetSubtasks(+0x160) (0x3eebdc):   // enabled children
+        vf 0x1c8(t)  (setup from the projectile); add to the task manager (+0x158 -> +0xe8, vf 0x10)
+        t.FireAt(target (+0x280), pos (vf 0x108), fireDir (+0x26c))     // vf 0x198
++0x28b = 1                                  // "past cutoff": OnlyCollidePastCutOff projectiles may now hit
+```
+A projectile with no collisions does its work here: **Cluster Bombs' bomblets** (Forward, cutoff
+100, child AoE range 60 + a visual Effect) and **Cleansing Foam's shot** (MotionCurve, child
+Effect that lays the puddle). Ported: BTD5-bot `fire_cutoff` (before this the sim set +0x28b only,
+so neither worked). Assumed in the port: it fires once per projectile, which holds for every
+shipped None projectile (all are destroyed right after it).
+
+## Effect — `CEffectTask` (task type 8; ctor 0x570a84 compound sprite / 0x570b44 sprite)
+A sprite task; only its subtasks matter to the game. Fields (factory case in 0x3ef814):
+
+| JSON | field | reader | default |
+|---|---|---|---|
+| `Duration` | +0x1b8 | `TryReadFloat` 0x37b370 at 0x3f4794 (scale 1 assumed; no scale change found in the case) | −1 |
+| `Position` | +0x1bc/+0x1c0, flag +0x1d2 | | |
+| `Scale` | +0x1c4 | | 1.0 |
+| `LoopCount` | +0x1cc | | 1 |
+| `LoopForever` | +0x1d0 | bool | false |
+| `UseDirection` | +0x1d1 | bool (0x3f462c) | false |
+| `AppliedToTower` | +0x1d3 | bool | false |
+
+- Clone vf48 0x570de8; vf55 0x570fa4; vf58 0x57151c; vf4 0x57153c (not traced).
+- **Fire** vf51 0x570fe8: `SetPos(pos)` (or `Position` when +0x1d2). With `UseDirection` the sprite
+  angle (+0xbc) is `deg(a) + 90`, `a = (float)atan2((double)dy, (double)dx)` (0x821e80),
+  `+ 6.2831855` when negative, `deg(x) = (x * 180) / π` (0x821f10).
+- **Update** vf3 0x571408: the sprite update first; a compound sprite whose timeline ends counts
+  `LoopCount` down and at 0 calls vf53. Then `if 0 < duration && !dead: duration -= dt; if
+  duration < 0: duration = −1; vf53()`.
+- **FireSubtasksAndDestroy** vf53 (slot 0x1a8) 0x5712dc: for each enabled subtask (0x3eebdc from
+  +0x160): vf 0x1c8(effect, t), add to the task manager, `t.FireAt(pos, DirFromDegrees(angle +
+  −90.0, 1.0) (0x879e34), target null)`; then dead.
+
+Shipped effects with subtasks: Cleansing Foam (`OnCutoff` child, Duration 0.3, UseDirection → the
+puddle projectile), Bloon Trap (RandomFire child, Duration 0.2 → `RBEProjectile`), Bloonberry Bush
+Pro creepers (RandomFire child, Duration 0.15 → projectile). Every other Effect only draws.
+Ported: BTD5-bot `effect.rs` (Duration path only; the timeline/LoopCount end is not modelled; for
+Bloon Trap and Cleansing Foam the timeline `StageLength` equals `Duration`, so the game may end
+them up to a tick earlier). Not ported: `RBEProjectile` (Bloon Trap), MultiFire → RandomFire
+children (Bloonberry), `Position`, `AppliedToTower`.
+
 ## RestoreAmmo — `CRestoreAmmoTask` (task type 28)
 Ctor 0x5804f8 (`SlotIndex` default 2), clone vf48 0x580548. Factory 0x3f0e24: `Proxied` → +0x199,
 `Amount` → +0x19c (int), `RoundRobin` → +0x1a0, `SlotIndex` → +0x1a4 (+0x1a1 = it was present).
