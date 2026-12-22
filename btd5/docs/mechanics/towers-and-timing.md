@@ -41,7 +41,7 @@ of frame rate or fast-forward.
 `CBaseTower::vf3` = `Update(dt)` (0x4b7da0):
 
 * Walks the weapon slots (vector at tower+0x1e0) and calls `CBaseTower::UpdateWeapon` (0x4b838c).
-* Round-robin slot mode at +0x22d.
+* Round-robin slot mode at +0x22d (`FiresWeaponsInSequence`, see "Weapons in sequence" below).
 * Normal mode (+0x22d clear, 0x4b8024): for each slot k in order, `w = slot.weapon` (0x4befc4,
   slot +0x08; an empty slot is skipped), `w+0x40 = IsWeaponActive(stack, slot.active(+0x10), k)`
   (0x4bd4ec), then `UpdateWeapon(w)`. Every slot updates each tick, so e.g. the Engineer's
@@ -49,11 +49,89 @@ of frame rate or fast-forward.
   return increments tower +0x2d4.
 * Temporary towers: their lifetime accumulates in +0x180 against the limit at +0x17c, and the expired flag is +0x184.
 
+### Weapons in sequence (`FiresWeaponsInSequence`)
+
+Tower fields, read by `CTowerFactory::CreateFromJSON` (0x3d4a9c) and copied into the tower:
+`FiresWeaponsInSequence` (+0x22d, bool), `FiringSequence` (+0x248, a vector of int vectors; each
+inner list is read by 0x3d8398) and one position per list (+0x260, u32, pushed as 0 for each
+list). `TowerUpgrade` (0x3e08c0) stores `FiresWeaponsInSequence` only when a `Replace` object
+exists; a `FiringSequence` there replaces the lists and resets every position to 0.
+
+With +0x22d set, `Update` (0x4b7da0) runs this instead of the normal loop:
+
+```
+for s in 0 .. len(FiringSequence):
+    k = FiringSequence[s][pos[s]]
+    if k < len(slots) and (w = slot[k].weapon) != null:          // 0x4befc4
+        active = IsWeaponActive(stack, slot[k].active, k)        // 0x4bd4ec
+        w+0x40 = active
+        if UpdateWeapon(w):                                      // fired (CWeapon vf 0x50)
+            pos[s] = (pos[s] + 1) % len(FiringSequence[s]); tower+0x2d4 += 1
+        elif !active or (w.TotalAmmo(+0xf4) > 0 and w.Remaining(+0xf8) == 0):
+            pos[s] = (pos[s] + 1) % len(FiringSequence[s])       // skip a slot that can't fire
+for k in slots, in order:                                        // abilities again
+    if slot[k].weapon and weapon.ManuallyFired(+0xef):
+        weapon+0x40 = IsWeaponActive(stack, slot[k].active, k); UpdateWeapon(weapon)
+```
+
+A weapon that is not at its turn is not updated at all, so its wind-up and cooldown wait. An
+ability that is also in a sequence updates twice in a tick.
+
+| Tower | Set by | `FiringSequence` |
+|---|---|---|
+| Ninja Monkey | Flash Bomb (0/3) | `[[0, 0, 0, 1]]` (tower file): three shurikens, then a bomb |
+| Monkey Sub | Twin Guns | `[[0, 1]]` (tower file): the two guns alternate |
+| Monkey Ace | Spectre (aircraft upgrade) | `[[4], [2, 3]]`: slot 4 on its own (skipped while empty); `SpectreDart` (2) and `SpectreBomb` (3) alternate |
+| Bloonberry Bush / Pro | tower file | `[[0]]` / `[[1]]` |
+| Tribal Turtle | tower file | `[[0, 1]]` |
+
+So a Flash Bomb Ninja fires its bomb a quarter as often as a side-by-side model would, and
+its shurikens wait for the bomb's cooldown. Ported in BTD5-bot `Sim::update_tower_weapons`.
+
+After either loop, the facing average (0x4b8178..0x4b82c0). Each loop sets a flag when a weapon it
+updates has `TargetsIndependently` (+0x118); the ability pass of the sequence path does not. With the
+flag and the tower's `RotatesToTarget` (+0x219):
+
+```
+sum = (0, 0); n = 0
+for k, slot in slots:
+    w = slot.weapon                                              // 0x4befc4
+    if IsWeaponActive(stack, slot.active, k) and w and !w.ManuallyFired(+0xef)
+            and w.RotatesToTarget(+0xed) and w.TargetsIndependently(+0x118)
+            and w.ShowRange(+0x17e) and w.target(+0xc0):
+        v = w.aim(+0xc8); l = fsqrt(fmadd(v.x, v.x, v.y·v.y))    // 0x821d80
+        if l != 0: v = v / l
+        sum += v; n += 1
+if n:
+    a = (float)atan2((double)(sum.y / n), (double)(sum.x / n))   // 0x821e80
+    if a < 0: a += 6.2831855
+    tower.SetAngle(a · 180 / 3.1415927 + 90)                     // vf 0xc8
+```
+
+The weapon's `RotatesToTarget` (+0xed) defaults to true: the ctor (0x530b38) stores the halfword
+0x101 at +0xed, so `RequiresTargetToFire` (+0xee) defaults to true too. Robo Monkey and
+Technological Terror face between their two arms' targets. Ported in BTD5-bot `Sim::average_facing`.
+
+When `SlotsToFireEveryNShots` (+0x2b8) is
+not empty and the counter +0x2d4 reached `NumberOfShotsToFire` (+0x2d0), the listed slots whose
+weapon is idle (state 2) get vf 0x68 and 0x530fc0, and the counter resets. That loop reads its
+slot indices from the wrong list ([known-bugs.md](../known-bugs.md) #48).
+
+### `FireWeaponAndDestroy` (tower +0x185)
+
+The tower loader reads `FireWeaponAndDestroy` into +0x185 (bool reader 0x376298, call at 0x3d6600).
+`UpdateWeapon` (below) calls the weapon's `Fire` (vf 0x68, 0x53228c) first when it is set, with the
+target the weapon kept from its last search (+0xc0, null on the first update), and then runs the normal
+update. `Update` sets the tower expired (+0x184 = 1) right after the weapon loops and the facing
+average (0x4b82c4), so the manager removes it on its next turn. The tasks it fired live on. Shipped:
+Road Spikes, Exploding Pineapple, Super Monkey Storm (and Pro). Ported in BTD5-bot
+(`TowerDef::fire_and_destroy`).
+
 `UpdateWeapon` (0x4b838c), for slot weapon `w`:
 
 ```
 if !tower.placed(+0x114): return false
-if tower+0x185: w.vf 0x68 first                            (not traced)
+if tower+0x185: w.Fire()  (vf 0x68)                      // FireWeaponAndDestroy, see below
 filter = copy of w's filter (w+0x190 → +0x10), as a CBloonTargetingFilter
 seesCamo = w.CanSelfTargetCamo set (+0xe0) ? w.CanSelfTargetCamo (+0xe1)
                                            : CanTargetCamo(tower stack, tower+0x218)   // 0x4bd13c
@@ -91,6 +169,36 @@ tower.spotter = null
   and this weapon's targeting mode. The spotter's camo detection is lent for that search and for the
   weapon update. Note that during that update `tower+0x218` is set to 1 and then back to **0**,
   not to its old value.
+* Spotting details (traced for the BTD5-bot port, `Sim::spot_target`):
+  * `others` is a copy of the tower manager's list (systems+0xf0, ground towers only; aircraft
+    have their own manager), `std::sort`ed (0x4b9a34, libc++ introsort, not stable) by distance²
+    to this tower: `fmadd(dx, dx, dy·dy)` with `d = other.pos − this.pos`.
+  * `o+0x138` is `CanSpotForTowers` (tower factory, bool; the ctor 0x4b67e8 stores 1 through the
+    32-bit write of 0x1010001 at +0x135). Only `BananaFarm.tower` sets it false.
+  * Type 0x40000 is `HeliPilot`: the pad is swapped for its first aircraft (+0x118 list, read
+    unchecked).
+  * `borrowed` is never cleared inside the loop: once any spotter that sees camo was tried, the
+    final weapon update runs with `tower+0x218 = 1` even if no spotter found a target.
+  * Weapon `CanSpotFromOtherTowers` (+0x17f) is also read by `ApplyUpgrade` (0x3f8960): Advanced
+    Intel sets it on slots 0–2.
+
+`CBaseTower::MaxWeaponRange` (0x4b8b58):
+
+```
+if tower.UseDefaultRangeCircle (+0x168, default false):
+    return stack.TargetRange(DefaultRangeSize (+0x16c, float, ctor default 35.0))   // vf5 = +0x28
+m = 0
+for k, slot in slots:
+    if IsWeaponActive(stack, slot.active, k) and (w = slot.weapon):
+        r = stack.TargetRange(w.range (+0x170))
+        if m < r and !w.ManuallyFired (+0xef) and w.ShowRange (+0x17e, ctor default 1): m = r
+return m
+```
+
+`UseDefaultRangeCircle` is set by Sniper, Mortar, Dartling, Heli Pilot, Monkey Ace and the
+Bloonsday Devices (`DefaultRangeSize` 50 on the Devices, else 35). So such a tower spots in a
+fixed circle, not its weapon range. `ShowRange` is false only on the Sub's Ballistic Missile and
+First Strike weapons.
 
 ## 3. The weapon fire cycle (`CWeapon::Update`, 0x531474)
 
