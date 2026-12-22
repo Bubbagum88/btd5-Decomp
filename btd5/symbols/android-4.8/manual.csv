@@ -347,11 +347,11 @@ addr,name,level
 0x5756e0,CMultiFireTask::CMultiFireTask,documented
 0x576188,CMultiFireTask::AcquireTarget,ported
 0x3eebdc,CWeaponFactory::GetSubtasks,ported
-0x55493c,CWeaponStatusEffect::CWeaponStatusEffect,documented
-0x554a68,CWeaponStatusEffect::OnApply,documented
-0x554bf0,CWeaponStatusEffect::OnRemove,documented
-0x554bb0,CWeaponStatusEffect::Update,documented
-0x554c98,CWeaponStatusEffect::Fire,documented
+0x55493c,CWeaponStatusEffect::CWeaponStatusEffect,ported
+0x554a68,CWeaponStatusEffect::OnApply,ported
+0x554bf0,CWeaponStatusEffect::OnRemove,ported
+0x554bb0,CWeaponStatusEffect::Update,ported
+0x554c98,CWeaponStatusEffect::Fire,ported
 0x553b20,CViralFrostStatusEffect::CViralFrostStatusEffect,ported
 0x553ba0,CViralFrostStatusEffect::Clone,ported
 0x553c28,CViralFrostStatusEffect::Update,ported
@@ -732,3 +732,5 @@ addr,name,level
 0x4b96d4,CBaseTower::OnBloonEscaped_thunk,documented
 0x4b9634,CBaseTower::FireEscapeSlots,documented
 0x4488fc,CBloon::CountStatusPersists,ported
+0x554ae0,CWeaponStatusEffect::Clone,ported
+0x448850,CBloon::~CBloon,documented

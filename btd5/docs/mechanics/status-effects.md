@@ -226,6 +226,53 @@ retargets the weapon at the owner bloon and calls the weapon's fire (vtable +0x6
 
 GlueOnTrack (weapon slot 2) and IceShards (slot 3) are plain `CWeaponStatusEffect`s.
 
+**The weapon.** `weapon` is the firing tower's slot weapon itself (0x4befc4), shared by every
+effect and clone, not a copy. `Fire` sets the weapon's target (+0xc0) to the owner bloon and
+ForceTargetWeaponOrigin (+0xd4) to 1, then calls `CWeapon::Fire` (0x53228c). With a target and
++0xd4 set, `CWeapon::Fire` fires from the target's position, in the direction target − tower.
+So the shards come out of the frozen bloon. The tower's own `CWeapon::Update` of an inactive
+slot does nothing (TryEngage needs +0x40), so a disabled slot fires only through the effect.
+
+**Which effects, with what arguments.** From `CApplyStatusEffectTask` (ctor 0x561240):
+
+| status | slot | fireMode | applyDelay | persists |
+|---|---|---|---|---|
+| IceShards (0x100) | 3 | task `FireMode` (+0x1d0) | task `ApplyDelay` (+0x1d4) | task `NumPersists` |
+| GlueOnTrack (0x4) | 2 | 0x20 (FireOnLastPop) | 0 | −1 |
+
+The task's `FireMode` defaults to 2 (FireOnPop). `ApplyDelay` (+0x1d4) is **never initialized**
+by the task constructor: it is whatever the allocator left, unless the JSON sets it. Every shipped
+IceShards task sets it (Ice Tower: `[FireOnApply, RemoveOnLastApply]`, `NumPersists` 2,
+`ApplyDelay` 1; Snap Freeze adjusts it by −1). Simulators should treat a missing key as 0.
+
+**Clone (vf2, 0x554ae0).** Copies flag, fireMode, weapon, applyDelay, persists and count
+(+0x28/+0x2c), the +0x14 pair and the owner. The popped-at-apply byte is reset to 0. The clone
+points the shared weapon's target at its own (base-default) owner field before copying the owner,
+which `Fire` overwrites anyway.
+
+**What this means for Ice Shards (delay 1, persists 2, mode 0x41).**
+1. The freezing hit applies it: delay 1 → 0, no fire. Count 2.
+2. The frozen bloon pops a layer with children: `NumPersists` counts it to 1 (§2a). The children
+   get clones (delay 0, count 1). Each child's `OnApply` fires the shards from that child, and
+   RemoveOnLastApply expires the clone at once (count 1).
+3. A layer that pops with no children never fires (OnRemove has no FireOnPop bit set).
+
+With Snap Freeze (delay 0) the hit itself fires as well. When the Ice runs out
+(`CIceStatusEffect::Update` 0x546fb8) and status bit 0x100 is set, the Ice marks the IceShards
+effect expired, so an unpopped bloon that thaws loses its shards.
+
+**GlueOnTrack (mode 0x20, persists −1).** The count stays −1, so the clones ride every layer.
+FireOnLastPop fires on remove only when the bloon popped after the apply and it is a Red (type
+flag 2, `GetTypeFlag` 0x448c34). The remove comes from the bloon's destructor: `~CBloon`
+(0x448850) calls 0x4488fc with `keep` 0, which counts every effect once more and then gives
+**every** effect `OnRemove` before deleting it (§2a). So the glue puddle drops where the last Red
+layer pops. The Glue Gunner's `GlueOnTrack` slot ships disabled; a specialty building enables it.
+
+Port: BTD5-bot `status.rs` (`Kind::Weapon`, `Bloon::destroy_effects`) and `Sim::run_bloon_fires`.
+Assumed there: the destructor pass runs right after the bloon's own pop or escape, before its
+popped children cascade (only the order of queued fires depends on it). Fires queued by effects
+are run after each phase, as pop credits are.
+
 ### Viral Frost (0x80) — `CViralFrostStatusEffect`
 Constructor 0x553b20: `CWeaponStatusEffect(flag 0x80, fireMode 8, weapon = tower slot 4,
 persists −1, delay 0)`, then `duration = remaining = Duration`, `depth (+0x4c) = ViralDepth`.
@@ -371,7 +418,7 @@ ShredBloon, BloonChipperSuck and MoveOnCurve: see [bloonchipper.md](bloonchipper
 
 ## Not traced yet
 
-Vac (Supa-Vac), `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
+`Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
 
 ## Bee statuses
 
