@@ -41,13 +41,58 @@ of frame rate or fast-forward.
 `CBaseTower::vf3` = `Update(dt)` (0x4b7da0):
 
 * Walks the weapon slots (vector at tower+0x1e0) and calls `CBaseTower::UpdateWeapon` (0x4b838c).
-* Round-robin slot mode at +0x22d.
+* Round-robin slot mode at +0x22d (`FiresWeaponsInSequence`, see "Weapons in sequence" below).
 * Normal mode (+0x22d clear, 0x4b8024): for each slot k in order, `w = slot.weapon` (0x4befc4,
   slot +0x08; an empty slot is skipped), `w+0x40 = IsWeaponActive(stack, slot.active(+0x10), k)`
   (0x4bd4ec), then `UpdateWeapon(w)`. Every slot updates each tick, so e.g. the Engineer's
   slot 0 (`SpawnTurret`, TargetRange 1) and slot 1 (`NailGun`) run side by side. A true
   return increments tower +0x2d4.
 * Temporary towers: their lifetime accumulates in +0x180 against the limit at +0x17c, and the expired flag is +0x184.
+
+### Weapons in sequence (`FiresWeaponsInSequence`)
+
+Tower fields, read by `CTowerFactory::CreateFromJSON` (0x3d4a9c) and copied into the tower:
+`FiresWeaponsInSequence` (+0x22d, bool), `FiringSequence` (+0x248, a vector of int vectors; each
+inner list is read by 0x3d8398) and one position per list (+0x260, u32, pushed as 0 for each
+list). `TowerUpgrade` (0x3e08c0) stores `FiresWeaponsInSequence` only when a `Replace` object
+exists; a `FiringSequence` there replaces the lists and resets every position to 0.
+
+With +0x22d set, `Update` (0x4b7da0) runs this instead of the normal loop:
+
+```
+for s in 0 .. len(FiringSequence):
+    k = FiringSequence[s][pos[s]]
+    if k < len(slots) and (w = slot[k].weapon) != null:          // 0x4befc4
+        active = IsWeaponActive(stack, slot[k].active, k)        // 0x4bd4ec
+        w+0x40 = active
+        if UpdateWeapon(w):                                      // fired (CWeapon vf 0x50)
+            pos[s] = (pos[s] + 1) % len(FiringSequence[s]); tower+0x2d4 += 1
+        elif !active or (w.TotalAmmo(+0xf4) > 0 and w.Remaining(+0xf8) == 0):
+            pos[s] = (pos[s] + 1) % len(FiringSequence[s])       // skip a slot that can't fire
+for k in slots, in order:                                        // abilities again
+    if slot[k].weapon and weapon.ManuallyFired(+0xef):
+        weapon+0x40 = IsWeaponActive(stack, slot[k].active, k); UpdateWeapon(weapon)
+```
+
+A weapon that is not at its turn is not updated at all, so its wind-up and cooldown wait. An
+ability that is also in a sequence updates twice in a tick.
+
+| Tower | Set by | `FiringSequence` |
+|---|---|---|
+| Ninja Monkey | Flash Bomb (0/3) | `[[0, 0, 0, 1]]` (tower file): three shurikens, then a bomb |
+| Monkey Sub | Twin Guns | `[[0, 1]]` (tower file): the two guns alternate |
+| Monkey Ace | Spectre (aircraft upgrade) | `[[4], [2, 3]]`: slot 4 on its own (skipped while empty); `SpectreDart` (2) and `SpectreBomb` (3) alternate |
+| Bloonberry Bush / Pro | tower file | `[[0]]` / `[[1]]` |
+| Tribal Turtle | tower file | `[[0, 1]]` |
+
+So a Flash Bomb Ninja fires its bomb a quarter as often as a side-by-side model would, and
+its shurikens wait for the bomb's cooldown. Ported in BTD5-bot `Sim::update_tower_weapons`.
+
+After either loop: the tower angle is averaged over `TargetsIndependently` weapons when
+`RotatesToTarget` (+0x219) is set (not ported yet), and when `SlotsToFireEveryNShots` (+0x2b8) is
+not empty and the counter +0x2d4 reached `NumberOfShotsToFire` (+0x2d0), the listed slots whose
+weapon is idle (state 2) get vf 0x68 and 0x530fc0, and the counter resets. That loop reads its
+slot indices from the wrong list ([known-bugs.md](../known-bugs.md) #48).
 
 `UpdateWeapon` (0x4b838c), for slot weapon `w`:
 
