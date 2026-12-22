@@ -1,7 +1,5 @@
 // Rules for starting a tower upgrade's research. Names are ours.
-// Differs in one place: the order of four setup instructions before the loop over
-// required buildings.
-// NEAR 0x8e29cc _Z23CanResearchTowerUpgradeRK11GameSystemsPK13TowerResearchRK15UpgradeResearchPK8Buildingij
+// MATCH 0x8e29cc _Z23CanResearchTowerUpgradeRK11GameSystemsPK13TowerResearchRK15UpgradeResearchPK8Buildingij
 #include "buildings.h"
 #include "profile.h"
 
@@ -35,10 +33,13 @@ unsigned short CanResearchTowerUpgrade(const GameSystems &systems, const TowerRe
   if (city.IsTowerUpgradeOwned(tower->Id(), path, level)) out |= kOwned;
   if (building && (building->researching || building->upgrading)) out |= kBuildingBusy;
   if (level > 0 && !city.IsTowerUpgradeOwned(tower->Id(), path, level - 1)) out |= kNeedsPreviousLevel;
-  for (size_t i = 0, n = upgrade.buildings.size(); i < n; ++i) {
-    std::string name = upgrade.buildings[i];
-    unsigned id = HashBuildingId(name);
-    if (systems.cityManager->CountBuiltBuildings(id) == 0) out |= kNeedsOtherBuilding;
+  size_t n = upgrade.buildings.size();
+  if (n > 0) {
+    for (size_t i = 0; i < n; ++i) {
+      std::string name = upgrade.buildings[i];
+      unsigned id = HashBuildingId(name);
+      if (systems.cityManager->CountBuiltBuildings(id) == 0) out |= kNeedsOtherBuilding;
+    }
   }
   if (upgrade.minLevel.Get() > (int)city.level.Get()) out |= kCityLevelTooLow;
   if (city.cash.Get() < upgrade.cash.Get()) out |= kNotEnoughCash;

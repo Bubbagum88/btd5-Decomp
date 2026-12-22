@@ -27,6 +27,7 @@ struct BuildingDefinition {
   ObfuscatedInt power;           // +0xf0
   char pad100[0xa0];
   std::vector<int> specialItems; // +0x1a0
+  int category;                  // +0x1b8, 1 = towers are researched here
 };
 
 // Why a building can't be placed. Zero = it can.
@@ -39,32 +40,14 @@ BuildingId HashBuildingId(const std::string &name);   // 0x788180
 
 struct Building {
   BuildingDefinition *def;
-  char pad8[8];
-  unsigned long start, end;      // +0x10, seconds
+  unsigned long lastCollected;   // +0x8, seconds
+  unsigned long start, end;       // +0x10, seconds
   BuildingId id;                 // +0x20
-  char pad24[9];
+  char pad24[7];
+  signed char level;             // +0x2b
+  struct { unsigned char tier : 4, path : 4; } research;  // +0x2c
   unsigned char built : 1, damaged : 1, moving : 1, researching : 1, upgrading : 1;  // +0x2d
 };
-
-struct CityState {
-  Building *FindBuildingById(BuildingId id) const;
-  char pad0[0x10];
-  std::vector<int> ownedTiles;                         // +0x10
-  char pad28[0xe8];
-  std::vector<boost::shared_ptr<Building> > buildings; // +0x110
-  std::vector<boost::shared_ptr<Building> > resources; // +0x128
-};
-
-struct BuildingDefinitions {
-  const BuildingDefinition *Find(BuildingId id) const {
-    boost::unordered_map<BuildingId, BuildingDefinition>::const_iterator it = map.find(id);
-    return it == map.end() ? 0 : &it->second;
-  }
-  char pad0[0x10];
-  boost::unordered_map<BuildingId, BuildingDefinition> map;  // +0x10
-};
-
-const BuildingId &GetSpecialBuildingId(const int &which);     // 0x7881b4
 
 class CBuildingTimer {
 public:
@@ -82,25 +65,40 @@ struct TimerEntry {
   char pad10[0x20];
 };
 
-// Owner of the running timers.
-class TimerManager {
-public:
+struct CityState {
   boost::shared_ptr<CBuildingTimer> FindTimer(const Building *b) const;
-  void Break(Building *b);
-  void CompleteTimer(const Building *b);
-  void AddTimer(Building *b, unsigned long start, unsigned long end, bool show);  // 0x77e638
-  void CompleteConstruction();   // 0x77c6a8
-  void CompleteRepair();         // 0x77c904
-  void CompleteUpgrade();        // 0x77cbf8
-  void CompleteMove();           // 0x77cf2c
-  void CompleteTowerResearch();  // 0x77d248
-  char pad0[0xc8];
-  EventBus *bus;                 // +0xc8
-  char padd0[0xd8];
-  Profile *profile;              // +0x1a8
-  char pad1b0[8];
-  std::vector<TimerEntry> timers;  // +0x1b8
+  Building *FindBuildingById(BuildingId id) const;
+  char pad0[0x10];
+  std::vector<int> ownedTiles;                         // +0x10
+  char pad28[0xe8];
+  std::vector<boost::shared_ptr<Building> > buildings; // +0x110
+  std::vector<boost::shared_ptr<Building> > resources; // +0x128
+  char pad140[0x78];
+  std::vector<TimerEntry> timers;                      // +0x1b8
 };
+
+struct BuildingDefinitions {
+  const BuildingDefinition *Find(BuildingId id) const {
+    boost::unordered_map<BuildingId, BuildingDefinition>::const_iterator it = map.find(id);
+    return it == map.end() ? 0 : &it->second;
+  }
+  char pad0[0x10];
+  boost::unordered_map<BuildingId, BuildingDefinition> map;  // +0x10
+};
+
+const BuildingId &GetSpecialBuildingId(const int &which);     // 0x7881b4
+
+// Timers of the current city. The complete functions run when a timer has ended.
+void BreakBuilding(GameSystems &systems, Building *b);              // 0x77e580
+void CompleteTimer(GameSystems &systems, const Building *b);        // 0x77c630
+void StartTowerResearch(GameSystems &systems, Building *b, int tier, int path,
+                        unsigned long start, unsigned long end);    // 0x77fffc
+void AddTimer(GameSystems &systems, Building *b, unsigned long start, unsigned long end, bool show);  // 0x77e638
+void CompleteConstruction(GameSystems &systems, const Building *b);   // 0x77c6a8
+void CompleteRepair(GameSystems &systems, const Building *b);         // 0x77c904
+void CompleteUpgrade(GameSystems &systems, const Building *b);        // 0x77cbf8
+void CompleteMove(GameSystems &systems, const Building *b);           // 0x77cf2c
+void CompleteTowerResearch(GameSystems &systems, const Building *b);  // 0x77d248
 
 struct CityModifiers {
   float Get(const std::string &name, const std::string &detail) const;  // 0x76bd94

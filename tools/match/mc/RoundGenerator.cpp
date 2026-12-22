@@ -2,7 +2,7 @@
 // binary; member and method names are ours.
 // MATCH 0x84d814 _ZN17CRoundGeneratorV216GroupLessByBloonERK10BloonGroupS2_
 // MATCH 0x843f58 _ZNK17CRoundGeneratorV210RoundCountEf
-// NEAR 0x843e4c _ZNK17CRoundGeneratorV29PickThemeEfj
+// MATCH 0x843e4c _ZNK17CRoundGeneratorV29PickThemeEfj
 // MATCH 0x84d724 _ZNK17CRoundGeneratorV216AffordableBloonsEi
 // MATCH 0x84b1a8 _ZNK17CRoundGeneratorV212RoundBudgetsEiff
 #include <vector>
@@ -53,15 +53,14 @@ int CRoundGeneratorV2::RoundCount(float difficulty) const {
   return __builtin_floorf(rounds);
 }
 
-// The original converts roll to float before the first loop, this one after it.
 int CRoundGeneratorV2::PickTheme(float difficulty, unsigned random) const {
-  float roll = random % 100;
+  float roll = (random % 100) / 100.f;
   float total = 0;
   for (int i = 0; i < 15; ++i) {
     const RoundTheme &t = themes->theme[i];
     if (t.weight > 0 && t.minDifficulty <= difficulty) total += t.weight;
   }
-  float pick = roll / 100.f * total;
+  float pick = roll * total;
   float sum = 0;
   for (int i = 0; i < 15; ++i) {
     const RoundTheme &t = themes->theme[i];

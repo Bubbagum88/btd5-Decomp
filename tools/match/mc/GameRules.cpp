@@ -7,7 +7,28 @@
 // MATCH 0x859a08 _ZNK10CGameRules13GetTowerPriceERK5TowerRK15TowerDefinition
 // MATCH 0x859bb8 _ZN10CGameRules22AddUpgradeCostModifierEm12CostModifier
 // MATCH 0xb0a810 _Z19GetNextUpgradePriceRK10CGameRulesRK5TowerRK17UpgradeDefinitionj
+// MATCH 0x859680 _ZNK10CGameRules18GetSpeedMultiplierEv
+// MATCH 0x859cdc _ZN10CGameRules20AddTowerCostModifierEmf
+// MATCH 0x8594e8 _ZNK10CGameRules21BloonHealthMultiplierEji
 #include "game_rules.h"
+
+float CGameRules::GetSpeedMultiplier() const { return speedMultiplier; }
+
+void CGameRules::AddTowerCostModifier(TowerId id, float scale) { towerModifiers[id].push_back(scale); }
+
+// MOABs and bigger get more health from round 86 on.
+float CGameRules::BloonHealthMultiplier(unsigned bloon, int round) const {
+  float m = 1;
+  if (bloon >= 0x1000 && round > 85) {
+    if (round - 85 > 30)
+      m = (round - 115) * 0.05f + 1.5f + 30 * 0.02f;
+    else
+      m = (round - 85) * 0.02f + 1.5f;
+  }
+  std::map<unsigned, float>::const_iterator it = bloonHealth.find(bloon);
+  if (it != bloonHealth.end()) m *= it->second;
+  return m;
+}
 
 void CGameRules::AddRoundEndCashBoost(float v) { roundEndCashBoost += v; }
 

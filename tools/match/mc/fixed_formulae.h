@@ -8,4 +8,5 @@ int CaptureBloonstones(const int &base, const float &mult, const int &d);
 int CaptureBloontonium(const int &base, const bool &, const float &, const int &);
 float SumDifficulty(const unsigned &a, const float &b, const float &c);
 int CaptureTier(const unsigned long &level, const float &a, const float &b, const float &c);
+int BloontoniumMade(const double &seconds, float multiplier);
 }

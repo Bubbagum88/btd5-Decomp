@@ -47,6 +47,9 @@ public:
   bool IsUpgradeUnlocked(const std::string &name) const;
   int GetUpgradePrice(const Tower &tower, unsigned pathA, unsigned pathB, unsigned base) const;
   int GetTowerPrice(const Tower &tower, const TowerDefinition &def) const;
+  float GetSpeedMultiplier() const;
+  float BloonHealthMultiplier(unsigned bloon, int round) const;
+  void AddTowerCostModifier(TowerId id, float scale);
   void AddRoundEndCashBoost(float v);
   void AddUpgradeCostModifier(TowerId id, CostModifier m);
 
@@ -74,9 +77,12 @@ public:
   float costScale;             // +0xc
   char pad10[4];
   float speedBonusScale;       // +0x14
-  char pad18[0x4c];
+  float speedMultiplier;       // +0x18
+  char pad1c[0x44];
+  float moabSpeed;             // +0x60, for MOAB-class bloons
   float roundEndCashBoost;     // +0x64
-  char pad68[0x78];
+  char pad68[0x60];
+  std::map<unsigned, float> bloonHealth;                            // +0xc8
   std::map<TowerId, float> priceMultipliers;                        // +0xe0
   std::vector<std::string> unlockedUpgrades;                        // +0xf8
   char pad110[0x48];

@@ -17,8 +17,24 @@ class CCityManager;
 struct CityModifiers;
 struct Profile;
 
+class SoundPlayer;
+
+// The object behind systems+0x20. Its class and the other functions are not traced.
+class OnlineStatus {
+public:
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+  virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+  virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+  virtual int EventsActive();   // +0x80, special events count only if not 0
+};
+
 struct GameSystems {
-  char pad0[0xc8];
+  char pad0[0x20];
+  OnlineStatus *online;     // +0x20
+  char pad28[0x28];
+  SoundPlayer *sound;       // +0x50
+  char pad58[0x70];
   EventBus *bus;            // +0xc8
   char padd0[0x48];
   CCityManager *cityManager;    // +0x118

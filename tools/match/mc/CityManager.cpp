@@ -6,7 +6,6 @@
 // MATCH 0x718f34 _ZN12CCityManager12AddPowerUsedERK8Building
 // MATCH 0x721e70 _ZNK12CCityManager15GetCashCapacityEv
 // MATCH 0x715364 _ZNK12CCityManager16GetBuildBlockersERKj
-// MATCH 0x8a7ad4 _ZN16CCollectionTimer11CollectCashEi
 #include "buildings.h"
 #include "profile.h"
 
@@ -86,41 +85,4 @@ unsigned CCityManager::GetBuildBlockers(const BuildingId &id) const {
     }
   }
   return out;
-}
-
-// Income of a farm or bank. Cash that does not fit in the bank stays in the timer.
-struct CollectionState {
-  unsigned long pad0, lastCollected;
-};
-
-class CCollectionTimer {
-public:
-  bool CollectCash(int amount);
-  void SetRemainder(int amount);     // 0x8a7c88
-  char pad0[0xc8];
-  GameSystems *systems;              // +0xc8
-  char padd0[0x30];
-  CollectionState *state;            // +0x100
-};
-
-bool CCollectionTimer::CollectCash(int amount) {
-  CCity &city = systems->profile->CurrentCity();
-  int room = systems->cityManager->GetCashCapacity() - (int)city.cash.Get();
-  if (room < amount) {
-    if (room > 0) {
-      systems->bus->Post(new CFreezeHUDBarsEvent(true));
-      city.AddCash(room);
-      SetRemainder(amount - room);
-      systems->bus->Post(new CFreezeHUDBarsEvent(false));
-    } else {
-      systems->bus->Post(new CCityCashUpdated(true));
-      return false;
-    }
-  } else {
-    systems->bus->Post(new CFreezeHUDBarsEvent(true));
-    city.AddCash(amount);
-    state->lastCollected = g_clock.Seconds();
-    systems->bus->Post(new CFreezeHUDBarsEvent(false));
-  }
-  return true;
 }

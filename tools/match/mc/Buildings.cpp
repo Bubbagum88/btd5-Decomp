@@ -2,18 +2,17 @@
 // MATCH 0x788180 _Z14HashBuildingIdRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
 // MATCH 0x7881b4 _Z20GetSpecialBuildingIdRKi
 // MATCH 0x7136c4 _ZNK9CityState16FindBuildingByIdEj
-// MATCH 0x77f0f8 _ZNK12TimerManager9FindTimerEPK8Building
-// MATCH 0x77e580 _ZN12TimerManager5BreakEP8Building
-// MATCH 0x77c630 _ZN12TimerManager13CompleteTimerEPK8Building
-// MATCH 0x89e234 _ZNK14CBuildingTimer12GetRemainingEv
-// MATCH 0x89df54 _ZN14CBuildingTimer5ResetEii
+// MATCH 0x77f0f8 _ZNK9CityState9FindTimerEPK8Building
+// MATCH 0x77e580 _Z13BreakBuildingR11GameSystemsP8Building
+// MATCH 0x77c630 _Z13CompleteTimerR11GameSystemsPK8Building
+// MATCH 0x77fffc _Z18StartTowerResearchR11GameSystemsP8Buildingiimm
 // MATCH 0x7ff0d8 _ZNK7Profile22GetStoredBuildingCountEj
 #include <algorithm>
 #include <map>
 #include "buildings.h"
 #include "profile.h"
 
-unsigned long Fnv1a32(const char *s, unsigned basis, unsigned prime);  // 0xc7bdbc
+unsigned long Fnv1a32(const char *s, unsigned long basis, unsigned long prime);  // 0xc7bdbc
 
 BuildingId HashBuildingId(const std::string &name) { return Fnv1a32(name.c_str(), 0x811c9dc5, 0x1000193); }
 
@@ -33,44 +32,56 @@ Building *CityState::FindBuildingById(BuildingId id) const {
   return 0;
 }
 
-boost::shared_ptr<CBuildingTimer> TimerManager::FindTimer(const Building *b) const {
+boost::shared_ptr<CBuildingTimer> CityState::FindTimer(const Building *b) const {
   for (unsigned i = 0; i < timers.size(); ++i)
     if (timers[i].timer->building == b) return timers[i].timer;
   return boost::shared_ptr<CBuildingTimer>();
 }
 
 // A broken building needs its repair time again, 10 minutes at least.
-void TimerManager::Break(Building *b) {
+void BreakBuilding(GameSystems &systems, Building *b) {
   long seconds = std::max<long>(b->def->repairMinutes.Get() * 60, 600);
   b->damaged = 1;
   b->start = g_clock.Seconds();
   b->end = b->start + seconds;
-  AddTimer(b, b->start, b->end, true);
-  bus->Post(new CUpdateBuildingGraphic(b));
+  AddTimer(systems, b, b->start, b->end, true);
+  systems.bus->Post(new CUpdateBuildingGraphic(b));
 }
 
-void TimerManager::CompleteTimer(const Building *b) {
+void CompleteTimer(GameSystems &systems, const Building *b) {
   if (!b->built)
-    CompleteConstruction();
+    CompleteConstruction(systems, b);
   else if (b->damaged)
-    CompleteRepair();
+    CompleteRepair(systems, b);
   else if (b->upgrading)
-    CompleteUpgrade();
+    CompleteUpgrade(systems, b);
   else if (b->moving)
-    CompleteMove();
+    CompleteMove(systems, b);
   else if (b->researching)
-    CompleteTowerResearch();
-  profile->Save(false);
+    CompleteTowerResearch(systems, b);
+  systems.profile->Save(false);
 }
 
-long CBuildingTimer::GetRemaining() const {
-  long now = g_clock.Seconds();
-  return (long)endTime > now ? endTime - now : 0;
-}
-
-void CBuildingTimer::Reset(int elapsed, int length) {
-  duration = length;
-  endTime = g_clock.Seconds() + (length - elapsed);
+// Restarting with a longer time than what is left on the building's timer is ignored.
+void StartTowerResearch(GameSystems &systems, Building *b, int tier, int path, unsigned long start,
+                        unsigned long end) {
+  if (b->def->category != 1) return;
+  unsigned long nowMs = g_clock.nowMs;
+  long remaining = 0;
+  {
+    boost::shared_ptr<CityState> city = systems.cityManager->state.lock();
+    boost::shared_ptr<CBuildingTimer> timer = city->FindTimer(b);
+    if (timer) remaining = timer->GetRemaining();
+  }
+  b->start = start;
+  b->end = end;
+  b->research.tier = tier;
+  b->research.path = path;
+  b->researching = 1;
+  b->upgrading = 0;
+  if (remaining && (long)(end - nowMs / 1000) > remaining) return;
+  AddTimer(systems, b, start, end, false);
+  systems.bus->Post(new CUpdateBuildingGraphic(b));
 }
 
 unsigned Profile::GetStoredBuildingCount(unsigned id) const {

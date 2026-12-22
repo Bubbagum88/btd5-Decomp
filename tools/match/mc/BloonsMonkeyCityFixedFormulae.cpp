@@ -11,13 +11,14 @@
 // MATCH 0x681854 _ZN12CITY_FORMULA13SumDifficultyERKjRKfS3_
 // MATCH 0x681870 _ZN12CITY_FORMULA11CaptureTierERKmRKfS3_S3_
 // MATCH 0x6819c4 _ZN12CITY_FORMULA14CaptureTierOneERKjRKfS1_S3_
-// NEAR  0x681b14 _ZN12CITY_FORMULA17DifficultyForTierERKiRKmRKf
+// MATCH 0x681b14 _ZN12CITY_FORMULA17DifficultyForTierERKiRKmRKf
 // MATCH 0x681b9c _ZN12CITY_FORMULA8GetFlagAEv
 // MATCH 0x681ba8 _ZN12CITY_FORMULA8SetFlagAEb
 // MATCH 0x681bb8 _ZN12CITY_FORMULA8GetFlagBEv
 // MATCH 0x681bc4 _ZN12CITY_FORMULA8SetFlagBEb
 // MATCH 0x681cdc _ZN12CITY_FORMULA10DurationMsEj
 // MATCH 0x681d08 _ZN12CITY_FORMULA5EightEv
+// MATCH 0x6822b8 _ZN12CITY_FORMULA15BloontoniumMadeERKdf
 // MATCH 0x681d10 _ZN12CITY_FORMULA4FourEv
 #include "fixed_formulae.h"
 
@@ -97,7 +98,6 @@ int CaptureTierOne(const unsigned &cityLevel, const float &d, const unsigned &di
   return CaptureTier(cityLevel, d, difficulty, track) + 1;
 }
 
-// NEAR: same maths, the two table loads are scheduled differently.
 float DifficultyForTier(const int &tier, const unsigned long &cityLevel, const float &scale) {
   // Capture tier bands as (low, high) pairs.
   static const float kRange[] = {0.f, .55f, .55f, .8f, .8f, 1.1f, 1.1f, 1.4f, 1.4f, 1.8f,
@@ -106,11 +106,11 @@ float DifficultyForTier(const int &tier, const unsigned long &cityLevel, const f
   float d = (float)cityLevel * scale;
   if (d < 6.f && t > 3) t = 3;
   if (d < 10.f && t > 4) t = 4;
-  float lo = kRange[(unsigned)t * 2];
-  if (t == 5) return d * lo;
   float hi = kRange[(unsigned)t * 2 + 1];
+  float lo = kRange[(unsigned)t * 2];
   if (t == 0) return d * hi;
-  return d * (hi + lo) * 0.5f;
+  if (t == 5) return d * lo;
+  return d * (lo + hi) * 0.5f;
 }
 
 static bool s_flagA, s_flagB;   // 0x15740a0, 0x15740a1; meaning not traced
@@ -126,4 +126,6 @@ unsigned long DurationMs(unsigned n) {
 }
 unsigned Eight() { return 8; }
 unsigned Four() { return 4; }
+
+int BloontoniumMade(const double &seconds, float multiplier) { return (int)(seconds / (30.0 / (double)multiplier)); }
 }

@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-22: 82 functions (15.9 KB) match byte for byte, and 5,586
+and headers. Status 2026-12-22: 128 functions (33.6 KB) match byte for byte, and 5,586
 library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
@@ -36,23 +36,26 @@ Run `python3 tools/match/match.py --game mc`. `MC_NDK` and `MC_BOOST` point to N
 and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`, the
 `CITY_FORMULA` namespace and the event classes are in the binary; other names are ours.
 
-| Unit | Matched | Covers |
-|---|---|---|
-| `BloonsMonkeyCityFixedFormulae.cpp` | 16 | capture cash, XP, Bloonstones, tiers, Bloonstone prices |
-| `Tile.cpp`, `TileSort.cpp`, `TileDefinition.cpp`, `TileGrid.cpp`, `OwnedTiles.cpp` | 13 | tile difficulty and rewards, tracks, neighbours, owned tiles |
-| `CityManager.cpp`, `Buildings.cpp`, `Currency.cpp` | 24 | building counts and limits, build blockers, collecting cash, building timers, cash and Bloonstone changes, owned upgrades |
-| `GameRules.cpp`, `Knowledge.cpp`, `UpgradeMask.cpp` | 13 | tower and upgrade prices in a battle, upgrade masks, knowledge ranks |
-| `RoundGenerator.cpp`, `RoundManager.cpp`, `RoundSpawner.cpp` | 9 | round count, budgets and affordable bloons of a tile, round counter |
-| `Obfuscated.cpp` | 7 | the anti-tamper values |
+| Unit | Covers |
+|---|---|
+| `BloonsMonkeyCityFixedFormulae.cpp` | capture cash, XP, Bloonstones, Bloontonium, tiers, Bloonstone prices |
+| `Tile.cpp`, `TileSort.cpp`, `TileDefinition.cpp`, `TileGrid.cpp`, `OwnedTiles.cpp` | tile difficulty and rewards, tracks, neighbours, owned tiles |
+| `CityManager.cpp`, `Buildings.cpp`, `BuildingTimer.cpp`, `CollectionTimer.cpp`, `Currency.cpp`, `Research.cpp` | building counts and limits, build blockers, timers, farm and factory income, tower research, cash and Bloonstone changes |
+| `Perlin.cpp`, `TerrainGrid.cpp`, `TerrainRiver.cpp` | city map: noise, tile grid, grass and river steps |
+| `Tower.cpp`, `TowerModifiers.cpp`, `TowerPool.cpp`, `Bloon.cpp`, `BloonWave.cpp` | order in which towers act, tower random numbers, Monkey Knowledge changes, towers left for a battle, bloon speed and hit checks, spawning |
+| `GameRules.cpp`, `Knowledge.cpp`, `UpgradeMask.cpp` | tower and upgrade prices in a battle, bloon health and speed scaling, knowledge ranks |
+| `RoundGenerator.cpp`, `RoundManager.cpp`, `RoundSpawner.cpp` | theme, round count, budgets and affordable bloons of a tile, round counter |
+| `Obfuscated.cpp`, `Fnv.cpp` | the anti-tamper values, the name hash |
 
 Same logic, not the same bytes yet (`NEAR`):
 
 | Function | Words that differ |
 |---|---|
 | `BloonstoneSkipCost` 0x6815d8 | 5 of 72, scheduling |
-| `DifficultyForTier` 0x681b14 | 26 of 34, scheduling |
-| `CanResearchTowerUpgrade` 0x8e29cc | 4 of 182, order of four setup instructions |
-| `PickTheme` 0x843e4c | 17 of 47, the original converts the roll to float before the first loop |
+| `CBloonWave::Reset` 0x8e6540 | 4 of 6, order of a store and a shift |
+| `Perlin::Perlin` 0x85ad30 | 11 of 159, when the generator's log flag is loaded |
+| `ReportEvent::Add` 0x8a8b30, 0x8a8d7c | about 40, order in which temporary strings are destroyed |
+| `TowerModifiers`, 22 number helpers 0x87e5ac to 0x87fc40 | most of each: the original keeps the running value as an integer between modifiers |
 
 Seen on the way:
 - `CountBuiltBuildings` 0x715648 has a bug. In its second list (city state +0x128) it compares
@@ -65,6 +68,13 @@ Seen on the way:
   most if `d < 6`, 4 at most if `d < 10`) to difficulty, with `d = cityLevel * scale`. Tier 5
   gives `d * 1.8`, the others `d * (high + low) * 0.5` of the tier's band. Its callers
   are not traced.
+- `Perlin::Perlin` with seed 0 copies the built-in permutation from index 1 on and leaves
+  entry 0 unset, whatever the allocator returned. Other seeds set it.
+- `CollectionTimer::GetIncome` 0x8a808c gives no income if the clock went back. The tamper
+  report it then sends has the current time as both `now` and `last_collected`, so the
+  report cannot show the jump.
+- `CTowerManager::SortTowers` is plain `std::sort`, which does not keep the order of equal
+  towers. Ties depend on the exact algorithm, now matched down to the helpers.
 
 ## How to get a match
 What usually decided the last differing words:
@@ -79,6 +89,23 @@ What usually decided the last differing words:
 - **Types.** Pointers to a derived class differ from pointers to the base (`GetCaptureXP`).
 - Virtual destructors are inline, so that the unit emits the vtable. Globals reached through
   the GOT need default visibility.
+
+- **Loops.** `n = v.size(); if (n > 0) for (...)`, `for (i = 0, n = v.size(); ...)` and a `long`
+  counter each set up differently. So does a lambda passed to a loop helper, against the
+  loop written out.
+- **Early exits.** The order of the tests, and which bound is loaded first, decides the layout.
+  A division happens at its first use, so where a temporary is declared matters.
+- **`switch` or `if`.** Case order gives block order, the compares come out sorted. A clamp
+  followed by `goto` into a case kept a branch that an assignment turned into `csel`
+  (`River::Carve`).
+- **By reference.** Helpers that take `const int &` compare as `x < limit`; by value the
+  operands swap.
+- **Bitfields.** Nibbles in their own `unsigned char` struct keep byte accesses separate.
+- **Tail calls.** A local whose address is passed on blocks them, unless the callee's body is
+  visible and does not keep the pointer.
+- **Constant tables** visible outside the unit are not turned into `memcpy`.
+- When a few words are left, generate variants: compiling 1,000 small sources takes about
+  half a minute, and the ones that match show which choice mattered.
 
 ## Library code
 `tools/match/libfind.py` compiles nothing itself: it takes object files, masks the
