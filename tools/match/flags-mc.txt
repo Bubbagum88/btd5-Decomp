@@ -9,6 +9,8 @@
 -isystem {NDK}/sources/android/support/include
 -isystem {BOOST}            # 1.63.0, from the version string; MC_BOOST
 -isystem {JSON_SPIRIT}      # 4.06, github.com/png85/json_spirit; MC_JSON_SPIRIT
+-isystem {TICPP}            # TinyXML++ of 2009, in Ubuntu's wxformbuilder 3.1.59 source; MC_TICPP
+-DTIXML_USE_TICPP
 -std=c++11
 -O3                        # library templates in game units: 118 found at -O3, 108 at -O2
 -fpic

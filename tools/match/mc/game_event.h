@@ -34,10 +34,14 @@ public:
   virtual int EventsActive();   // +0x80, special events count only if not 0
 };
 
+class CFileSystem;
+
 struct GameSystems {
   char pad0[0x20];
   OnlineStatus *online;     // +0x20
-  char pad28[0x28];
+  char pad28[8];
+  CFileSystem *files;       // +0x30
+  char pad38[0x18];
   SoundPlayer *sound;       // +0x50
   char pad58[0x70];
   EventBus *bus;            // +0xc8

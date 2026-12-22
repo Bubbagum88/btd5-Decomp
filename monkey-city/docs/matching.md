@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-22: 442 functions (138.0 KB) match byte for byte, and 5,586
+and headers. Status 2026-12-22: 463 functions (175.3 KB) match byte for byte, and 5,671
 library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
@@ -18,6 +18,9 @@ library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 - Boost is 1.63 (paths in assert strings), OpenSSL 1.0.2n, libcurl 7.57.0,
   libpng 1.6.17, zlib 1.2.8, Lua 5.3.2 (version strings). JSON values are json_spirit; the
   header of version 4.06 matches. `MC_JSON_SPIRIT` points to the directory that holds it.
+- XML files are read with TinyXML++ (ticpp). The 2009 version in Ubuntu's `wxformbuilder` 3.1.59 source
+  package is a few lines older than the game's. `tools/match/ticpp_mc.py` makes up the difference;
+  `MC_TICPP` points to the directory with its headers.
 - The NDK's clang needs `libncurses.so.5`/`libtinfo.so.5`. Symlinks to version 6 on
   `LD_LIBRARY_PATH` work.
 
@@ -47,6 +50,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `GameRules.cpp`, `Knowledge.cpp`, `UpgradeMask.cpp` | tower and upgrade prices in a battle, bloon health and speed scaling, knowledge ranks |
 | `AttackTilePanel.cpp`, `MVMTile.cpp` | difficulty and capture tier of an attack, when it can be skipped |
 | `UpgradeStatus.cpp` | whether an upgrade can be bought in a battle |
+| `GeneratorXml.cpp` | the loader of `RoundGenerator.xml`, with its name lookups, the sort of the themes and the XML helpers it uses |
 | `RoundGenerator.cpp`, `RoundManager.cpp`, `RoundSpawner.cpp` | the round generator: theme, round count, budgets, affordable bloons, `GenerateRounds` (7,904 bytes); all of the round manager and the round spawner |
 | `SetupTileBattle.cpp`, `ContestedManager.cpp`, `BattleLookup.cpp`, `RulesWriter.cpp` | everything a tile battle starts with ([special-battles.md](special-battles.md)), the JSON rules it writes |
 | `BuildTowerPool.cpp`, `BuildingLookup.cpp`, `ResearchDone.cpp`, `BuildingDone.cpp` | which towers a battle offers; what happens when a building, repair, resource upgrade, bloon research or tower upgrade is finished |
@@ -60,6 +64,7 @@ Same logic, not the same bytes yet (`NEAR`):
 |---|---|
 | `BloonstoneSkipCost` 0x6815d8 | 5 of 72, scheduling |
 | `CRoundGeneratorV2::GenerateRound` 0x84b2f8 | 51 of 2,257, order of instructions and choice of registers in 4 places |
+| `CRoundGeneratorV2::ParseGeneratorXML` 0x8443fc | 2 of 2,710, one swapped pair before the call of `std::sort` |
 | `SetupTileBattle` 0xa67370 | same steps and frame; in the first half some values are in other registers or on the stack, the second half is identical |
 | `ContestedManager::GetRoundsToBeat` 0x732bc0 | the original loads one pointer again |
 | `FinishRepair` 0x77c904 | 14 of 189, order of the first instructions |
@@ -163,6 +168,12 @@ What usually decided the last differing words:
   initialiser list can be merged into one `memset`. A `char` array member turns the stack check on, a pointer array doesn't.
 - **boost hash maps** with an enum key use the mixing hash, with an `int` key a prime modulus.
 - **Fields one by one.** `p.x = q.x; p.y = q.y;` stores two words where `p = q` stores one doubleword.
+- **Default arguments.** A call that passes `false` for a flag is specialised and inlined; the same call with
+  `true` stays a call. Look for the missing throw.
+- **`std::sort` tells the comparator's arguments.** By-value structs make a much larger `__sort`.
+- **`__FILE__` and `__LINE__`** in library headers end up in the code; `#line` sets them.
+- **Early returns.** `if (ok) return;` inside a `try`, with the error text in an `else`, keeps two copies of
+  the destructor call; an early return for the error merges them.
 - When a few words are left, generate variants: compiling 1,000 small sources takes about
   half a minute, and the ones that match show which choice mattered.
 
@@ -177,11 +188,13 @@ libraries and writes `symbols/android-1.13/library.csv`.
 | OpenSSL 1.0.2n (GCC 4.9, flags from its own `compiler:` string) | 3,710 | 608 KB |
 | libc++, libc++abi, libgcc (prebuilt in the NDK) | 1,311 | 426 KB |
 | libpng 1.6.17 (clang -O3), boost 1.63 (clang -O2) | 357 | 114 KB |
+| TinyXML++ of 2009 (clang -O3) | 85 | 32 KB |
 | STL/boost templates (`mc/lib/instances.cpp`) | 208 | 70 KB |
 
 Template names can have the wrong type arguments: `map<string,int>` and
 `map<string,float>` compile to the same bytes. zlib was tried and does not match with
-these flags. Lua, curl, libjpeg and TinyXML++ are not done.
+these flags. Lua, curl, libjpeg are not done. TinyXML++ is partly
+done: the game's copy is a newer version, and functions that throw hold its line numbers.
 
 ## What is left
 | Part | Functions | Bytes |

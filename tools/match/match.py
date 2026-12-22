@@ -21,7 +21,8 @@ is listed and does not count.
 Usage:  match.py [--game btd5|mc] [--so lib.so] [--cc clang++] [--diff] [--syms] [src.cpp ...]
 Env:    BTD5_SO, MATCH_CC (clang++ 14.0.6); MC_SO, MC_NDK (android-ndk-r13b),
         MC_BOOST (unpacked boost_1_63_0), MC_JSON_SPIRIT (dir with
-        json_spirit_value.h 4.06), MC_CC
+        json_spirit_value.h 4.06), MC_TICPP (dir with ticpp.h 2009, after
+        ticpp_mc.py), MC_CC
 """
 import argparse, os, re, subprocess, sys, tempfile, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -55,6 +56,7 @@ GAMES = {
 }
 NDK = os.environ.get('MC_NDK', TOOLS + 'android-ndk-r13b')
 BOOST = os.environ.get('MC_BOOST', TOOLS + 'boost_1_63_0')
+TICPP = os.environ.get('MC_TICPP', TOOLS + 'ticpp')
 JSON_SPIRIT = os.environ.get('MC_JSON_SPIRIT', TOOLS + 'json_spirit')
 
 
@@ -63,7 +65,7 @@ def read_flags(name):
     for line in open(os.path.join(HERE, name)):
         line = line.split('#', 1)[0].strip()
         if line:
-            out += line.replace('{NDK}', NDK).replace('{BOOST}', BOOST).replace('{JSON_SPIRIT}', JSON_SPIRIT).split()
+            out += line.replace('{NDK}', NDK).replace('{BOOST}', BOOST).replace('{JSON_SPIRIT}', JSON_SPIRIT).replace('{TICPP}', TICPP).split()
     return out
 
 

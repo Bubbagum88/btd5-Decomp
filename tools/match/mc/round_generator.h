@@ -7,6 +7,9 @@
 #include "profile.h"
 #include "rndm.h"
 
+namespace ticpp { class Document; }
+class CFilePolicy;
+
 enum Bloon {
   kRed, kBlue, kGreen, kYellow, kPink, kBlack, kWhite, kZebra, kLead, kRainbow, kCeramic,
   kMOAB, kBFB, kZOMG, kDDT, kMOABCluster, kBFBCluster
@@ -96,14 +99,15 @@ struct RoundTheme {
   int easyThreshold;         // +0x198
   int easyMaxDifficulty;     // +0x19c
   int minMOABRound;          // +0x1a0
-  char pad1a4[8];
-  CashStep cash[5][3];       // +0x1ac, per step: normal, not traced, not traced or Beacon
+  bool isMVM, isMVB;         // +0x1a4, Monkey vs Monkey, Monkey vs Boss
+  int requiredResearch;      // +0x1a8, bloon research level
+  CashStep cash[5][3];       // +0x1ac, per step: Normal, Hardcore, BloonBeacon
 };
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 struct ContestedLevel {
-  int unknown0;
+  int minCityLevel;
   float difficulty;
 };
 
@@ -134,6 +138,11 @@ public:
 
   CRoundGeneratorV2();
   virtual ~CRoundGeneratorV2();
+  void LoadLocalGeneratorXML(std::string path, CFilePolicy policy);
+  bool ParseGeneratorXML(ticpp::Document &document);
+  Bloon BloonFromString(std::string name);          // 17 when unknown
+  GroupType GroupTypeFromString(std::string name);  // 4 when unknown
+  Spacing SpacingFromString(std::string name);      // 5 when unknown
 
   GameSystems *systems;
   CRndm *random;             // +0x10
@@ -146,6 +155,7 @@ public:
   float budgetBase, budgetPerDifficulty, budgetStep;          // +0x27c
   float budgetGrowthPerDifficulty, budgetGrowth;              // +0x288
   float lateGrowthScale, lateStepScale;                       // +0x290
-  char pad298[0x10];
+  int contestedStep;                                          // +0x298
+  float contestedMOABHealth, contestedSpeed, contestedCeramicHealth;  // +0x29c, per round
   std::vector<ContestedLevel> contestedLevels;                // +0x2a8
 };

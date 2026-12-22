@@ -580,3 +580,23 @@ addr,name,level
 0xa7fe5c,boost::detail::sp_counted_impl_pd<SAttackResults*; boost::detail::sp_ms_deleter<SAttackResults>>::~sp_counted_impl_pd,decompiled
 0xa7fea0,boost::detail::sp_counted_impl_pd<SAttackResults*; boost::detail::sp_ms_deleter<SAttackResults>>::dispose,decompiled
 0x76bd94,CityModifiers::Get,decompiled
+0x84806c,CRoundGeneratorV2::BloonFromString,decompiled
+0x848898,CRoundGeneratorV2::GroupTypeFromString,decompiled
+0x848984,CRoundGeneratorV2::SpacingFromString,decompiled
+0x846f30,ticpp::Element::GetText<float>,decompiled
+0x8483b4,ticpp::Element::GetText<int>,decompiled
+0x848aa8,ticpp::Element::GetText<std::basic_string<char; std::char_traits<char>>>,decompiled
+0x847414,ticpp::Element::GetAttribute<std::basic_string<char; std::char_traits<char>>>,decompiled
+0x847a50,ticpp::Element::GetAttribute<float>,decompiled
+0x84ec5c,ticpp::Base::FromString<float>,decompiled
+0x84f72c,ticpp::Base::FromString<int>,decompiled
+0x84f4d8,std::vector<RoundTheme>::__push_back_slow_path<RoundTheme>,decompiled
+0x8441d8,CRoundGeneratorV2::LoadLocalGeneratorXML,decompiled
+0x84fdc0,std::vector<ContestedLevel>::__push_back_slow_path<ContestedLevel const&>,decompiled
+0x84ff24,std::__sort<bool (*&)(RoundTheme; RoundTheme); RoundTheme*>,decompiled
+0x854804,std::__insertion_sort_3<bool (*&)(RoundTheme; RoundTheme); RoundTheme*>,decompiled
+0x854f38,std::__insertion_sort_incomplete<bool (*&)(RoundTheme; RoundTheme); RoundTheme*>,decompiled
+0x85234c,std::__sort3<bool (*&)(RoundTheme; RoundTheme); RoundTheme*>,decompiled
+0x8532b8,std::__sort4<bool (*&)(RoundTheme; RoundTheme); RoundTheme*>,decompiled
+0x853bd8,std::__sort5<bool (*&)(RoundTheme; RoundTheme); RoundTheme*>,decompiled
+0x848fac,ThemeLess,decompiled
