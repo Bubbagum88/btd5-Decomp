@@ -3,26 +3,163 @@
 // MATCH 0x86cd74 _ZN11TerrainGridC2ERKjS1_
 // MATCH 0x86cf54 _ZNSt6__ndk16vectorI11TerrainTileNS_9allocatorIS1_EEE8__appendEm
 // MATCH 0x865b08 _ZNK11TerrainGrid10IsOrNextToERKjS1_RKi
+// MATCH 0x864138 _ZN5boost11make_sharedI21CTerrainGenStep_GrassJEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x864228 _ZN5boost11make_sharedI21CTerrainGenStep_RiverJRKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x864394 _ZN5boost11make_sharedI22CTerrainGenStep_ForestJRKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x864528 _ZN5boost11make_sharedI21CTerrainGenStep_HillsJRKNS_10shared_ptrI6PerlinEEEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x8646c4 _ZN5boost11make_sharedI22CTerrainGenStep_JungleJRKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x864858 _ZN5boost11make_sharedI21CTerrainGenStep_LakesJRKNS_10shared_ptrI6PerlinEERKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x864aa8 _ZN5boost11make_sharedI22CTerrainGenStep_DesertJRKNS_10shared_ptrI6PerlinEERKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x864d8c _ZN5boost11make_sharedI20CTerrainGenStep_SnowJRKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x864ef4 _ZN5boost11make_sharedI27CTerrainGenStep_CorrectionsJRKiRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x865068 _ZN5boost11make_sharedI27CTerrainGenStep_GroundTypesJRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x865168 _ZN5boost11make_sharedI21CTerrainGenStep_EdgesJRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x865268 _ZN5boost11make_sharedI26CTerrainGenStep_DifficultyJRKiRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x8653dc _ZN5boost11make_sharedI28CTerrainGenStep_VariantHintsJRKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x865544 _ZN5boost11make_sharedI24CTerrainGenStep_SpecialsJRKiRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x8656b8 _ZN5boost11make_sharedI24CTerrainGenStep_TreasureJRKiRP19CSpecialItemManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x86582c _ZN5boost11make_sharedI24CTerrainGenStep_BeautifyJRKiRP25CTerrainDefinitionManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x8659a0 _ZN5boost11make_sharedI6PerlinJiRKidEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x869cb8 _ZN21CTerrainGenStep_RiverD2Ev
+// MATCH 0x869d3c _ZN21CTerrainGenStep_RiverD0Ev
+// MATCH 0x869dc8 _ZN22CTerrainGenStep_ForestD2Ev
+// MATCH 0x869e4c _ZN22CTerrainGenStep_ForestD0Ev
+// MATCH 0x869ed8 _ZN21CTerrainGenStep_HillsD2Ev
+// MATCH 0x869f5c _ZN21CTerrainGenStep_HillsD0Ev
+// MATCH 0x869fe8 _ZN22CTerrainGenStep_JungleD2Ev
+// MATCH 0x86a06c _ZN22CTerrainGenStep_JungleD0Ev
+// MATCH 0x86a0f8 _ZN21CTerrainGenStep_LakesD2Ev
+// MATCH 0x86a1dc _ZN21CTerrainGenStep_LakesD0Ev
+// MATCH 0x86a2c4 _ZN22CTerrainGenStep_DesertD2Ev
+// MATCH 0x86a3a8 _ZN22CTerrainGenStep_DesertD0Ev
+// MATCH 0x86a490 _ZN20CTerrainGenStep_SnowD2Ev
+// MATCH 0x86a514 _ZN20CTerrainGenStep_SnowD0Ev
+// MATCH 0x86a5a0 _ZN21CTerrainGenStep_EdgesD0Ev
+// MATCH 0x86a5a4 _ZN27CTerrainGenStep_CorrectionsD2Ev
+// MATCH 0x86a628 _ZN27CTerrainGenStep_CorrectionsD0Ev
+// MATCH 0x86a6b4 _ZN27CTerrainGenStep_GroundTypesD0Ev
+// MATCH 0x86a6b8 _ZN26CTerrainGenStep_DifficultyD2Ev
+// MATCH 0x86a73c _ZN26CTerrainGenStep_DifficultyD0Ev
+// MATCH 0x86a7c8 _ZN28CTerrainGenStep_VariantHintsD2Ev
+// MATCH 0x86a84c _ZN28CTerrainGenStep_VariantHintsD0Ev
+// MATCH 0x86a8d8 _ZN24CTerrainGenStep_SpecialsD2Ev
+// MATCH 0x86a95c _ZN24CTerrainGenStep_SpecialsD0Ev
+// MATCH 0x86a9e8 _ZN24CTerrainGenStep_TreasureD2Ev
+// MATCH 0x86aa6c _ZN24CTerrainGenStep_TreasureD0Ev
+// MATCH 0x86aaf8 _ZN24CTerrainGenStep_BeautifyD2Ev
+// MATCH 0x86ab7c _ZN24CTerrainGenStep_BeautifyD0Ev
+// MATCH 0x86ac0c _ZN21CTerrainGenStep_GrassD0Ev
+// MATCH 0x86ac10 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_GrassNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86ac58 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_GrassNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86aca0 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_GrassNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86acd8 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_GrassNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86acf4 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_GrassNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86aeec _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_RiverNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86af34 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_RiverNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86af7c _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_RiverNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86afb4 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_RiverNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86afd0 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_RiverNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86afd8 _ZN5boost11make_sharedI5CRndmJRKiEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x86b0d0 _ZN5boost6detail18sp_counted_impl_pdIP5CRndmNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86b0f0 _ZN5boost6detail18sp_counted_impl_pdIP5CRndmNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86b104 _ZN5boost6detail18sp_counted_impl_pdIP5CRndmNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86b114 _ZN5boost6detail18sp_counted_impl_pdIP5CRndmNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86b130 _ZN5boost6detail18sp_counted_impl_pdIP5CRndmNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86b138 _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_ForestNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86b180 _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_ForestNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86b1c8 _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_ForestNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86b200 _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_ForestNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86b21c _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_ForestNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86b224 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_HillsNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86b26c _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_HillsNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86b2b4 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_HillsNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86b2ec _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_HillsNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86b308 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_HillsNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86b310 _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_JungleNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86b358 _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_JungleNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86b3a0 _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_JungleNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86b3d8 _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_JungleNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86b3f4 _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_JungleNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86b3fc _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_LakesNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86b444 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_LakesNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86b48c _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_LakesNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86b4c4 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_LakesNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86b4e0 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_LakesNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86b4e8 _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_DesertNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86b530 _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_DesertNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86b578 _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_DesertNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86b5b0 _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_DesertNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86b5cc _ZN5boost6detail18sp_counted_impl_pdIP22CTerrainGenStep_DesertNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86b5d4 _ZN5boost6detail18sp_counted_impl_pdIP20CTerrainGenStep_SnowNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86b61c _ZN5boost6detail18sp_counted_impl_pdIP20CTerrainGenStep_SnowNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86b664 _ZN5boost6detail18sp_counted_impl_pdIP20CTerrainGenStep_SnowNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86b69c _ZN5boost6detail18sp_counted_impl_pdIP20CTerrainGenStep_SnowNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86b6b8 _ZN5boost6detail18sp_counted_impl_pdIP20CTerrainGenStep_SnowNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86b6c0 _ZN5boost6detail18sp_counted_impl_pdIP27CTerrainGenStep_CorrectionsNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86b708 _ZN5boost6detail18sp_counted_impl_pdIP27CTerrainGenStep_CorrectionsNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86b750 _ZN5boost6detail18sp_counted_impl_pdIP27CTerrainGenStep_CorrectionsNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86b788 _ZN5boost6detail18sp_counted_impl_pdIP27CTerrainGenStep_CorrectionsNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86b7a4 _ZN5boost6detail18sp_counted_impl_pdIP27CTerrainGenStep_CorrectionsNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86b7ac _ZN5boost6detail18sp_counted_impl_pdIP27CTerrainGenStep_GroundTypesNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86b7f4 _ZN5boost6detail18sp_counted_impl_pdIP27CTerrainGenStep_GroundTypesNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86b83c _ZN5boost6detail18sp_counted_impl_pdIP27CTerrainGenStep_GroundTypesNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86b874 _ZN5boost6detail18sp_counted_impl_pdIP27CTerrainGenStep_GroundTypesNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86b890 _ZN5boost6detail18sp_counted_impl_pdIP27CTerrainGenStep_GroundTypesNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86b898 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_EdgesNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86b8e0 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_EdgesNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86b928 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_EdgesNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86b960 _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_EdgesNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86b97c _ZN5boost6detail18sp_counted_impl_pdIP21CTerrainGenStep_EdgesNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86b984 _ZN5boost6detail18sp_counted_impl_pdIP26CTerrainGenStep_DifficultyNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86b9cc _ZN5boost6detail18sp_counted_impl_pdIP26CTerrainGenStep_DifficultyNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86ba14 _ZN5boost6detail18sp_counted_impl_pdIP26CTerrainGenStep_DifficultyNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86ba4c _ZN5boost6detail18sp_counted_impl_pdIP26CTerrainGenStep_DifficultyNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86ba68 _ZN5boost6detail18sp_counted_impl_pdIP26CTerrainGenStep_DifficultyNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86ba70 _ZN5boost6detail18sp_counted_impl_pdIP28CTerrainGenStep_VariantHintsNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86bab8 _ZN5boost6detail18sp_counted_impl_pdIP28CTerrainGenStep_VariantHintsNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86bb00 _ZN5boost6detail18sp_counted_impl_pdIP28CTerrainGenStep_VariantHintsNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86bb38 _ZN5boost6detail18sp_counted_impl_pdIP28CTerrainGenStep_VariantHintsNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86bb54 _ZN5boost6detail18sp_counted_impl_pdIP28CTerrainGenStep_VariantHintsNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86bb5c _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_SpecialsNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86bba4 _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_SpecialsNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86bbec _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_SpecialsNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86bc24 _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_SpecialsNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86bc40 _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_SpecialsNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86bc48 _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_TreasureNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86bc90 _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_TreasureNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86bcd8 _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_TreasureNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86bd10 _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_TreasureNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86bd2c _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_TreasureNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86bd34 _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_BeautifyNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86bd7c _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_BeautifyNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86bdc4 _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_BeautifyNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86bdfc _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_BeautifyNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86be18 _ZN5boost6detail18sp_counted_impl_pdIP24CTerrainGenStep_BeautifyNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x86be20 _ZN5boost6detail18sp_counted_impl_pdIP6PerlinNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x86be60 _ZN5boost6detail18sp_counted_impl_pdIP6PerlinNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x86bea0 _ZN5boost6detail18sp_counted_impl_pdIP6PerlinNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x86bed0 _ZN5boost6detail18sp_counted_impl_pdIP6PerlinNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x86beec _ZN5boost6detail18sp_counted_impl_pdIP6PerlinNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
 // SYM 0x15bc790 g_around
-// MATCH 0x865bfc _ZN21CTerrainGenStep_Grass3RunER11TerrainGridRK4Rect
-// MATCH 0x865c80 _ZN21CTerrainGenStep_River3RunER11TerrainGridRK4Rect
+// MATCH 0x865bfc _ZN21CTerrainGenStep_Grass3RunER11TerrainGridRK4Rectj
+// MATCH 0x865c80 _ZN21CTerrainGenStep_River3RunER11TerrainGridRK4Rectj
 // MATCH 0x865dc8 _ZN21CTerrainGenStep_River5CarveER11TerrainGridRK4RectRKi
-// MATCH 0x866228 _ZN22CTerrainGenStep_Forest3RunER11TerrainGridRK4Rect
-// MATCH 0x86646c _ZN21CTerrainGenStep_Hills3RunER11TerrainGridRK4Rect
-// MATCH 0x8666d4 _ZN22CTerrainGenStep_Jungle3RunER11TerrainGridRK4Rect
-// MATCH 0x867188 _ZN22CTerrainGenStep_Desert3RunER11TerrainGridRK4Rect
-// MATCH 0x8674c0 _ZN20CTerrainGenStep_Snow3RunER11TerrainGridRK4Rect
-// MATCH 0x86690c _ZN21CTerrainGenStep_Lakes3RunER11TerrainGridRK4Rect
+// MATCH 0x866228 _ZN22CTerrainGenStep_Forest3RunER11TerrainGridRK4Rectj
+// MATCH 0x86646c _ZN21CTerrainGenStep_Hills3RunER11TerrainGridRK4Rectj
+// MATCH 0x8666d4 _ZN22CTerrainGenStep_Jungle3RunER11TerrainGridRK4Rectj
+// MATCH 0x867188 _ZN22CTerrainGenStep_Desert3RunER11TerrainGridRK4Rectj
+// MATCH 0x8674c0 _ZN20CTerrainGenStep_Snow3RunER11TerrainGridRK4Rectj
+// MATCH 0x86690c _ZN21CTerrainGenStep_Lakes3RunER11TerrainGridRK4Rectj
 // MATCH 0x866e68 _ZN21CTerrainGenStep_Lakes5ShapeERKjS1_S1_
 // MATCH 0x86c114 _ZNSt6__ndk16vectorI5PointNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
 // MATCH 0x86bef4 _ZNSt6__ndk16vectorINS0_I5PointNS_9allocatorIS1_EEEENS2_IS4_EEE21__push_back_slow_pathIS4_EEvOT_
-// MATCH 0x867a84 _ZN21CTerrainGenStep_Edges3RunER11TerrainGridRK4Rect
-// MATCH 0x867c74 _ZN26CTerrainGenStep_Difficulty3RunER11TerrainGridRK4Rect
-// MATCH 0x868070 _ZN28CTerrainGenStep_VariantHints3RunER11TerrainGridRK4Rect
-// MATCH 0x86818c _ZN27CTerrainGenStep_Corrections3RunER11TerrainGridRK4Rect
-// MATCH 0x86837c _ZN27CTerrainGenStep_GroundTypes3RunER11TerrainGridRK4Rect
-// MATCH 0x869248 _ZN24CTerrainGenStep_Treasure3RunER11TerrainGridRK4Rect
-// MATCH 0x869a00 _ZN24CTerrainGenStep_Beautify3RunER11TerrainGridRK4Rect
+// MATCH 0x867a84 _ZN21CTerrainGenStep_Edges3RunER11TerrainGridRK4Rectj
+// MATCH 0x867c74 _ZN26CTerrainGenStep_Difficulty3RunER11TerrainGridRK4Rectj
+// MATCH 0x868070 _ZN28CTerrainGenStep_VariantHints3RunER11TerrainGridRK4Rectj
+// MATCH 0x86818c _ZN27CTerrainGenStep_Corrections3RunER11TerrainGridRK4Rectj
+// MATCH 0x86837c _ZN27CTerrainGenStep_GroundTypes3RunER11TerrainGridRK4Rectj
+// MATCH 0x869248 _ZN24CTerrainGenStep_Treasure3RunER11TerrainGridRK4Rectj
+// MATCH 0x869a00 _ZN24CTerrainGenStep_Beautify3RunER11TerrainGridRK4Rectj
 // MATCH 0x86ce00 _ZNK11TerrainGrid14TilesByTerrainEv
 // MATCH 0x868440 _ZN24CTerrainGenStep_Specials3RunER11TerrainGridRK4Rectj
 // NEAR  0x868d34 _ZN24CTerrainGenStep_Specials5PlaceER11TerrainGridRK4RectRKiRNSt6__ndk16vectorI5PointNS7_9allocatorIS9_EEEERKjSF_SF_RK4Vec2
@@ -46,13 +183,13 @@ bool TerrainGrid::IsOrNextTo(const unsigned &x, const unsigned &y, const int &te
   return false;
 }
 
-bool CTerrainGenStep_Grass::Run(TerrainGrid &grid, const Rect &) {
+bool CTerrainGenStep_Grass::Run(TerrainGrid &grid, const Rect &, unsigned) {
   for (unsigned y = 0; y < grid.height; ++y)
     for (unsigned x = 0; x < grid.width; ++x) grid.tiles.at(y * grid.width + x).terrain = 0;
   return true;
 }
 
-bool CTerrainGenStep_River::Run(TerrainGrid &grid, const Rect &village) {
+bool CTerrainGenStep_River::Run(TerrainGrid &grid, const Rect &village, unsigned) {
   bool right = random->Next() & 1;
   int off = random->Next() & 3;
   column = right ? off + village.x + village.w + 1 : village.x - 2 - off;
@@ -122,7 +259,7 @@ void CTerrainGenStep_River::Carve(TerrainGrid &grid, const Rect &village, const 
 // Takes the pointer by value.
 static inline int Sample(PerlinPtr noise, unsigned x, unsigned y) { return noise->Sample(x, y); }
 
-bool CTerrainGenStep_Forest::Run(TerrainGrid &grid, const Rect &village) {
+bool CTerrainGenStep_Forest::Run(TerrainGrid &grid, const Rect &village, unsigned) {
   for (unsigned y = 0; y < grid.height; ++y)
     for (unsigned x = 0; x < grid.width; ++x) {
       if (village.Contains(x, y)) continue;
@@ -135,7 +272,7 @@ bool CTerrainGenStep_Forest::Run(TerrainGrid &grid, const Rect &village) {
   return true;
 }
 
-bool CTerrainGenStep_Hills::Run(TerrainGrid &grid, const Rect &village) {
+bool CTerrainGenStep_Hills::Run(TerrainGrid &grid, const Rect &village, unsigned) {
   for (unsigned y = 0; y < grid.height; ++y)
     for (unsigned x = 0; x < grid.width; ++x) {
       if (village.Contains(x, y)) continue;
@@ -149,7 +286,7 @@ bool CTerrainGenStep_Hills::Run(TerrainGrid &grid, const Rect &village) {
   return true;
 }
 
-bool CTerrainGenStep_Jungle::Run(TerrainGrid &grid, const Rect &village) {
+bool CTerrainGenStep_Jungle::Run(TerrainGrid &grid, const Rect &village, unsigned) {
   for (unsigned y = 0; y < grid.height; ++y)
     for (unsigned x = 0; x < grid.width; ++x) {
       if (village.Contains(x, y)) continue;
@@ -159,7 +296,7 @@ bool CTerrainGenStep_Jungle::Run(TerrainGrid &grid, const Rect &village) {
   return true;
 }
 
-bool CTerrainGenStep_Desert::Run(TerrainGrid &grid, const Rect &village) {
+bool CTerrainGenStep_Desert::Run(TerrainGrid &grid, const Rect &village, unsigned) {
   for (unsigned y = 0; y < grid.height; ++y)
     for (unsigned x = 0; x < grid.width; ++x) {
       if (village.Contains(x, y)) continue;
@@ -177,7 +314,7 @@ bool CTerrainGenStep_Desert::Run(TerrainGrid &grid, const Rect &village) {
 template <class T> T Sqrt(const T &v);  // 0xc4c34c float
 extern template float Sqrt<float>(const float &);
 
-bool CTerrainGenStep_Lakes::Run(TerrainGrid &grid, const Rect &village) {
+bool CTerrainGenStep_Lakes::Run(TerrainGrid &grid, const Rect &village, unsigned) {
   std::vector<std::vector<Point> > lakes;
   for (unsigned y = 0; y < grid.height; ++y)
     for (unsigned x = 0; x < grid.width; ++x) {
@@ -225,7 +362,7 @@ static inline float Distance(const Point &p, int x, int y) {
   return Sqrt((float)(dx * dx + dy * dy));
 }
 
-bool CTerrainGenStep_Snow::Run(TerrainGrid &grid, const Rect &village) {
+bool CTerrainGenStep_Snow::Run(TerrainGrid &grid, const Rect &village, unsigned) {
   Point centres[4];
   centres[0].x = (10 + random->Below(grid.width / 2 - 10)) * random->Side();
   centres[0].y = (10 + random->Below(grid.height / 2 - 10)) * random->Side();
@@ -249,7 +386,7 @@ bool CTerrainGenStep_Snow::Run(TerrainGrid &grid, const Rect &village) {
   return true;
 }
 
-bool CTerrainGenStep_Edges::Run(TerrainGrid &grid, const Rect &) {
+bool CTerrainGenStep_Edges::Run(TerrainGrid &grid, const Rect &, unsigned) {
   for (unsigned x = 0; x < grid.width; ++x) {
     TerrainTile &edge = grid.At(x, 0u);
     TerrainTile &next = grid.At(x, 1u);
@@ -278,7 +415,7 @@ inline int VillageDistance(const Rect &v, const unsigned &x, const unsigned &y) 
   int dy = abs((int)(y - v.y)) - ((int)y >= v.y ? v.h - 1 : 0);
   return dx > dy ? dx : dy;
 }
-bool CTerrainGenStep_Difficulty::Run(TerrainGrid &grid, const Rect &village) {
+bool CTerrainGenStep_Difficulty::Run(TerrainGrid &grid, const Rect &village, unsigned) {
   for (unsigned y = 0; y < grid.height; ++y)
     for (unsigned x = 0; x < grid.width; ++x) {
       TerrainTile &tile = grid.At(x, y);
@@ -316,7 +453,7 @@ bool CTerrainGenStep_Difficulty::Run(TerrainGrid &grid, const Rect &village) {
   return true;
 }
 
-bool CTerrainGenStep_VariantHints::Run(TerrainGrid &grid, const Rect &) {
+bool CTerrainGenStep_VariantHints::Run(TerrainGrid &grid, const Rect &, unsigned) {
   for (unsigned y = 0; y < grid.height; ++y)
     for (unsigned x = 0; x < grid.width; ++x) {
       TerrainTile &tile = grid.At(x, y);
@@ -326,7 +463,7 @@ bool CTerrainGenStep_VariantHints::Run(TerrainGrid &grid, const Rect &) {
 }
 
 // Rolls the ring of tiles around the village again where the terrain is too hard to start next to.
-bool CTerrainGenStep_Corrections::Run(TerrainGrid &grid, const Rect &village) {
+bool CTerrainGenStep_Corrections::Run(TerrainGrid &grid, const Rect &village, unsigned) {
   static const int kEasy[5] = {kGrass, kForest, kHeavyForest, kMountain, kGrass};
   Point pos(village.x - 1, village.y - 1);
   unsigned sides[2] = {unsigned(village.w + 2), unsigned(village.h + 2)};
@@ -350,7 +487,7 @@ bool CTerrainGenStep_Corrections::Run(TerrainGrid &grid, const Rect &village) {
   return true;
 }
 
-bool CTerrainGenStep_GroundTypes::Run(TerrainGrid &grid, const Rect &) {
+bool CTerrainGenStep_GroundTypes::Run(TerrainGrid &grid, const Rect &, unsigned) {
   for (unsigned y = 0; y < grid.height; ++y)
     for (unsigned x = 0; x < grid.width; ++x) {
       TerrainTile &tile = grid.At(x, y);
@@ -479,7 +616,7 @@ bool CTerrainGenStep_Specials::Run(TerrainGrid &grid, const Rect &village, unsig
   return true;
 }
 
-bool CTerrainGenStep_Treasure::Run(TerrainGrid &grid, const Rect &village) {
+bool CTerrainGenStep_Treasure::Run(TerrainGrid &grid, const Rect &village, unsigned) {
   std::vector<std::pair<int, int> > chests = items->chests;
   const int end = village.y - 1;
   for (int d = chests[chests.size() - 1].first; d < end; ++d) chests.push_back(std::pair<int, int>(d, 2));
@@ -538,7 +675,7 @@ inline void PickPicture(TerrainTile &tile, const CTerrainDefinition *definition,
   tile.fixed = true;
 }
 
-bool CTerrainGenStep_Beautify::Run(TerrainGrid &grid, const Rect &) {
+bool CTerrainGenStep_Beautify::Run(TerrainGrid &grid, const Rect &, unsigned) {
   for (unsigned y = 0; y < grid.height; ++y)
     for (unsigned x = 0; x < grid.width; ++x) {
       TerrainTile &tile = grid.At(x, y);
@@ -561,4 +698,42 @@ bool CTerrainGenStep_Beautify::Run(TerrainGrid &grid, const Rect &) {
       PickPicture(tile, definitions->Get(terrain), random.get());
     }
   return true;
+}
+
+struct TerrainSteps {
+  boost::shared_ptr<CTerrainGenStep_Grass> grass;
+  boost::shared_ptr<CTerrainGenStep_River> river;
+  boost::shared_ptr<CTerrainGenStep_Forest> forest;
+  boost::shared_ptr<CTerrainGenStep_Hills> hills;
+  boost::shared_ptr<CTerrainGenStep_Jungle> jungle;
+  boost::shared_ptr<CTerrainGenStep_Lakes> lakes;
+  boost::shared_ptr<CTerrainGenStep_Desert> desert;
+  boost::shared_ptr<CTerrainGenStep_Snow> snow;
+  boost::shared_ptr<CTerrainGenStep_Corrections> corrections;
+  boost::shared_ptr<CTerrainGenStep_GroundTypes> groundTypes;
+  boost::shared_ptr<CTerrainGenStep_Edges> edges;
+  boost::shared_ptr<CTerrainGenStep_Difficulty> difficulty;
+  boost::shared_ptr<CTerrainGenStep_VariantHints> variantHints;
+  boost::shared_ptr<CTerrainGenStep_Specials> specials;
+  boost::shared_ptr<CTerrainGenStep_Treasure> treasure;
+  boost::shared_ptr<CTerrainGenStep_Beautify> beautify;
+  void Create(const int &seed, const PerlinPtr &noise, CTerrainDefinitionManager *definitions, CSpecialItemManager *items);
+};
+void TerrainSteps::Create(const int &seed, const PerlinPtr &noise, CTerrainDefinitionManager *definitions, CSpecialItemManager *items) {
+  grass = boost::make_shared<CTerrainGenStep_Grass>();
+  river = boost::make_shared<CTerrainGenStep_River>(seed);
+  forest = boost::make_shared<CTerrainGenStep_Forest>(seed);
+  hills = boost::make_shared<CTerrainGenStep_Hills>(noise);
+  jungle = boost::make_shared<CTerrainGenStep_Jungle>(seed);
+  lakes = boost::make_shared<CTerrainGenStep_Lakes>(noise, seed);
+  desert = boost::make_shared<CTerrainGenStep_Desert>(noise, seed);
+  snow = boost::make_shared<CTerrainGenStep_Snow>(seed);
+  corrections = boost::make_shared<CTerrainGenStep_Corrections>(seed, definitions);
+  groundTypes = boost::make_shared<CTerrainGenStep_GroundTypes>(definitions);
+  edges = boost::make_shared<CTerrainGenStep_Edges>(definitions);
+  difficulty = boost::make_shared<CTerrainGenStep_Difficulty>(seed, definitions);
+  variantHints = boost::make_shared<CTerrainGenStep_VariantHints>(seed);
+  specials = boost::make_shared<CTerrainGenStep_Specials>(seed, definitions);
+  treasure = boost::make_shared<CTerrainGenStep_Treasure>(seed, items);
+  beautify = boost::make_shared<CTerrainGenStep_Beautify>(seed, definitions);
 }

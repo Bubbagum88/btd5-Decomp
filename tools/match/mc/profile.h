@@ -5,8 +5,19 @@
 #include <vector>
 #include "game_event.h"
 
+// A value with an upper limit; Add returns what did not fit.
+class CappedCounter {
+public:
+  double Add(const double &amount);
+  ObfuscatedDouble value;
+  ObfuscatedDouble floor;         // +0x20, the limit before this one
+  ObfuscatedDouble limit;         // +0x40
+};
+
 class CCity {
 public:
+  bool AddXP(const float &amount);
+  float XPForLevel(unsigned l) const { return l < levelXP.size() ? levelXP[l].Get() : 1e37f; }
   void AddCash(unsigned long amount);
   bool SpendCash(unsigned amount);
   void AddBloontonium(unsigned amount);
@@ -15,7 +26,12 @@ public:
   Profile *profile;
   char pad10[0x20];
   ObfuscatedUInt level;           // +0x30
-  char pad40[0x118];
+  CappedCounter xp;               // +0x40, limit = XP for the next level
+  ObfuscatedInt xpDebt;           // +0xa0, paid off before XP counts
+  char padb0[0x60];
+  std::vector<ObfuscatedU64> levelXP;           // +0x110, by level
+  std::vector<ObfuscatedU64> levelCash;         // +0x128, level-up rewards
+  std::vector<ObfuscatedU64> levelBloonstones;  // +0x140
   std::map<unsigned long, std::vector<int> > ownedUpgrades;  // +0x158, tower -> level per path
   char pad170[0x60];
   ObfuscatedU64 cash;             // +0x1d0
@@ -44,5 +60,9 @@ struct Profile {
   long bloonstonesEarned;         // +0x580
   unsigned long bloontoniumEarned;  // +0x588
   char pad590[0x3c8];
-  ObfuscatedInt knowledgePoints[1];  // +0x958, one per kind, length not known
+  union {
+    ObfuscatedInt knowledgePoints[1];  // +0x958, one per kind, length not known
+    char pad958[0x2d8];
+  };
+  bool xpEnabled;                 // +0xc30, nothing earns XP while it is false
 };

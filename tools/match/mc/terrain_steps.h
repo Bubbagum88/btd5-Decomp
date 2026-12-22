@@ -2,6 +2,7 @@
 // binary; offsets from the disassembly, other names ours.
 #pragma once
 #include <string>
+#include <boost/make_shared.hpp>
 #include <boost/shared_ptr.hpp>
 #include "perlin.h"
 #include "terrain_grid.h"
@@ -47,14 +48,21 @@ struct CSpecialItemManager {
 };
 
 // The village is the rectangle that every step leaves alone.
-class CTerrainGenStep_Grass {
+class ITerrainGenStep {
 public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  virtual ~ITerrainGenStep() {}
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city) = 0;
 };
 
-class CTerrainGenStep_River {
+class CTerrainGenStep_Grass : public ITerrainGenStep {
 public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
+};
+
+class CTerrainGenStep_River : public ITerrainGenStep {
+public:
+  CTerrainGenStep_River(const int &seed) : margin(1), random(boost::make_shared<CRndm>(seed)) {}
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
   void Carve(TerrainGrid &grid, const Rect &village, const int &down);
 
   bool InVillage(const Rect &v, const unsigned &x, const unsigned &y) const {
@@ -71,86 +79,106 @@ public:
 
 typedef boost::shared_ptr<Perlin> PerlinPtr;
 
-class CTerrainGenStep_Forest {
+class CTerrainGenStep_Forest : public ITerrainGenStep {
 public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  CTerrainGenStep_Forest(const int &seed) : noise(boost::make_shared<Perlin>(2, seed, 0.5)) { noise->SetScale(3.5, 3.5); }
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
   PerlinPtr noise;                  // +0x8
 };
 
-class CTerrainGenStep_Hills {
+class CTerrainGenStep_Hills : public ITerrainGenStep {
 public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  CTerrainGenStep_Hills(PerlinPtr n) : noise(n) {}
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
   PerlinPtr noise;                  // +0x8
 };
 
-class CTerrainGenStep_Jungle {
+class CTerrainGenStep_Jungle : public ITerrainGenStep {
 public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  CTerrainGenStep_Jungle(const int &seed) : noise(boost::make_shared<Perlin>(3, seed, 0.5)) { noise->SetScale(7, 7); }
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
   PerlinPtr noise;                  // +0x8
 };
 
-class CTerrainGenStep_Lakes {
+class CTerrainGenStep_Lakes : public ITerrainGenStep {
 public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  CTerrainGenStep_Lakes(PerlinPtr n, const int &seed) : random(boost::make_shared<CRndm>(seed)), noise(n) {}
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
   std::vector<Point> Shape(const unsigned &x, const unsigned &y, const unsigned &steps);
   boost::shared_ptr<CRndm> random;  // +0x8
   PerlinPtr noise;                  // +0x18
 };
 
-class CTerrainGenStep_Desert {
+class CTerrainGenStep_Desert : public ITerrainGenStep {
 public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  CTerrainGenStep_Desert(PerlinPtr n, const int &seed) : mainNoise(n), desertNoise(boost::make_shared<Perlin>(2, seed, 0.5)) {
+    desertNoise->SetScale(4.5, 4.5);
+  }
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
   PerlinPtr mainNoise;              // +0x8
   PerlinPtr desertNoise;            // +0x18
 };
 
-class CTerrainGenStep_Snow {
+class CTerrainGenStep_Snow : public ITerrainGenStep {
 public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  CTerrainGenStep_Snow(const int &seed) : random(boost::make_shared<CRndm>(seed)) {}
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
   boost::shared_ptr<CRndm> random;  // +0x8
 };
 
-class CTerrainGenStep_Edges {
+class CTerrainGenStep_Edges : public ITerrainGenStep {
 public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  CTerrainGenStep_Edges(const CTerrainDefinitionManager *d) : definitions(d) {}
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
+  const CTerrainDefinitionManager *definitions;  // +0x8, not used
 };
 
-class CTerrainGenStep_Difficulty {
+class CTerrainGenStep_Difficulty : public ITerrainGenStep {
 public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
-  boost::shared_ptr<CRndm> random;  // +0x8
-  const CTerrainDefinitionManager *definitions;  // +0x18
-};
-
-class CTerrainGenStep_VariantHints {
-public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
-  boost::shared_ptr<CRndm> random;  // +0x8
-};
-
-class CTerrainGenStep_Corrections {
-public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  CTerrainGenStep_Difficulty(const int &seed, const CTerrainDefinitionManager *d)
+      : random(boost::make_shared<CRndm>(seed)), definitions(d) {}
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
   boost::shared_ptr<CRndm> random;  // +0x8
   const CTerrainDefinitionManager *definitions;  // +0x18
 };
 
-class CTerrainGenStep_GroundTypes {
+class CTerrainGenStep_VariantHints : public ITerrainGenStep {
 public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  CTerrainGenStep_VariantHints(const int &seed) : random(boost::make_shared<CRndm>(seed)) {}
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
+  boost::shared_ptr<CRndm> random;  // +0x8
+};
+
+class CTerrainGenStep_Corrections : public ITerrainGenStep {
+public:
+  CTerrainGenStep_Corrections(const int &seed, const CTerrainDefinitionManager *d)
+      : random(boost::make_shared<CRndm>(seed)), definitions(d) {}
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
+  boost::shared_ptr<CRndm> random;  // +0x8
+  const CTerrainDefinitionManager *definitions;  // +0x18
+};
+
+class CTerrainGenStep_GroundTypes : public ITerrainGenStep {
+public:
+  CTerrainGenStep_GroundTypes(const CTerrainDefinitionManager *d) : definitions(d) {}
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
   const CTerrainDefinitionManager *definitions;  // +0x8
 };
 
-class CTerrainGenStep_Treasure {
+class CTerrainGenStep_Treasure : public ITerrainGenStep {
 public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  CTerrainGenStep_Treasure(const int &seed, const CSpecialItemManager *i)
+      : random(boost::make_shared<CRndm>(seed)), items(i) {}
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
   boost::shared_ptr<CRndm> random;  // +0x8
   const CSpecialItemManager *items;  // +0x18
 };
 
-class CTerrainGenStep_Beautify {
+class CTerrainGenStep_Beautify : public ITerrainGenStep {
 public:
-  virtual bool Run(TerrainGrid &grid, const Rect &village);
+  CTerrainGenStep_Beautify(const int &seed, const CTerrainDefinitionManager *d)
+      : random(boost::make_shared<CRndm>(seed)), definitions(d) {}
+  virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
   boost::shared_ptr<CRndm> random;  // +0x8
   const CTerrainDefinitionManager *definitions;  // +0x18
 };
@@ -171,8 +199,10 @@ struct SpecialRequest {
   Vec2 size;                        // +0x18
 };
 
-class CTerrainGenStep_Specials {
+class CTerrainGenStep_Specials : public ITerrainGenStep {
 public:
+  CTerrainGenStep_Specials(const int &seed, const CTerrainDefinitionManager *d)
+      : random(boost::make_shared<CRndm>(seed)), definitions(d) {}
   virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
   bool Place(TerrainGrid &grid, const Rect &village, const int &special, std::vector<Point> &tiles,
              const unsigned &start, const unsigned &first, const unsigned &last, const Vec2 &size);

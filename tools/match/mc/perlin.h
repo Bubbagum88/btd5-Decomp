@@ -5,8 +5,10 @@
 class Perlin {
 public:
   Perlin(int octaves, int seed, double persistence);
+  ~Perlin();
   int Sample(double x, double y);
   double Noise(double x, double y, double z);
+  void SetScale(const double &x, const double &y) { scaleX = x; scaleY = y; }
 
 private:
   void Shuffle(int *p, int seed);

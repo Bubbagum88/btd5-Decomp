@@ -1,6 +1,7 @@
 // Perlin noise of the terrain generator: Ken Perlin's improved noise over several
 // octaves. Names are ours.
 // NEAR  0x85ad30 _ZN6PerlinC2Eiid
+// MATCH 0x85afac _ZN6PerlinD2Ev
 // MATCH 0x85b000 _ZN6Perlin6SampleEdd
 // MATCH 0x85b0b8 _ZN6Perlin5NoiseEddd
 #include <math.h>
@@ -84,4 +85,11 @@ double Perlin::Noise(double x, double y, double z) {
                    Lerp(u, Grad(p[AB], x, y - 1, z), Grad(p[BB], x - 1, y - 1, z))),
               Lerp(v, Lerp(u, Grad(p[AA + 1], x, y, z - 1), Grad(p[BA + 1], x - 1, y, z - 1)),
                    Lerp(u, Grad(p[AB + 1], x, y - 1, z - 1), Grad(p[BB + 1], x - 1, y - 1, z - 1))));
+}
+
+Perlin::~Perlin() {
+  delete[] p;
+  delete[] frequency;
+  delete[] amplitude;
+  delete random;
 }

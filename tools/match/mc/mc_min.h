@@ -39,6 +39,7 @@ template <class T> class Obfuscated {
 public:
   T Get() const;
   void Set(const T &v);
+  void operator=(T v) { Set(v); }
   MaskedCopy<T> a, b;
 };
 

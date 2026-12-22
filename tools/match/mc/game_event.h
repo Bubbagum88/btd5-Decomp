@@ -50,6 +50,24 @@ public:
   virtual ~CCityCashUpdated() {}
   bool bankFull, b;
 };
+class CCityPopupEvent : public GameEvent {
+public:
+  CCityPopupEvent(int k) : kind(k) {}
+  virtual ~CCityPopupEvent() {}
+  int kind;
+};
+class CCityLeveledUp : public CCityPopupEvent {
+public:
+  CCityLeveledUp(unsigned long l) : CCityPopupEvent(2), level(l) {}
+  virtual ~CCityLeveledUp() {}
+  unsigned long level;
+};
+class CRankUpdated : public GameEvent {
+public:
+  CRankUpdated(bool p = false) : player(p) {}
+  virtual ~CRankUpdated() {}
+  bool player;
+};
 class CBloontoniumUpdated : public GameEvent {
 public:
   CBloontoniumUpdated(float v, float c) : value(v), capacity(c) {}
