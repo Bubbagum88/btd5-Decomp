@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-22: 292 functions (76.0 KB) match byte for byte, and 5,586
+and headers. Status 2026-12-22: 342 functions (106.0 KB) match byte for byte, and 5,586
 library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
@@ -16,7 +16,8 @@ library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 - That NDK also has the original libc++abi, libgcc and bionic headers. BTD5 needs
   NDK r25b for the same.
 - Boost is 1.63 (paths in assert strings), OpenSSL 1.0.2n, libcurl 7.57.0,
-  libpng 1.6.17, zlib 1.2.8, Lua 5.3.2 (version strings).
+  libpng 1.6.17, zlib 1.2.8, Lua 5.3.2 (version strings). JSON values are json_spirit; the
+  header of version 4.06 matches. `MC_JSON_SPIRIT` points to the directory that holds it.
 - The NDK's clang needs `libncurses.so.5`/`libtinfo.so.5`. Symlinks to version 6 on
   `LD_LIBRARY_PATH` work.
 
@@ -42,9 +43,10 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `Tile.cpp`, `TileSort.cpp`, `TileDefinition.cpp`, `TileGrid.cpp`, `OwnedTiles.cpp` | tile difficulty and rewards, tracks, neighbours, owned tiles |
 | `CityManager.cpp`, `Buildings.cpp`, `BuildingTimer.cpp`, `CollectionTimer.cpp`, `City.cpp`, `Currency.cpp`, `Research.cpp` | building counts and limits, build blockers, timers, farm and factory income, tower research, city XP and levels, cash and Bloonstone changes |
 | `TerrainGenerator.cpp`, `TerrainSeeds.cpp`, `Perlin.cpp` | the whole city map generator: seeds, noise, tile grid, `Generate` (8,200 bytes) and its 16 steps |
-| `Tower.cpp`, `TowerModifiers.cpp`, `TowerPool.cpp`, `Bloon.cpp`, `BloonWave.cpp` | order in which towers act, tower random numbers, Monkey Knowledge changes, towers left for a battle, bloon speed and hit checks, spawning |
+| `Tower.cpp`, `TowerModifiers.cpp`, `TowerPool.cpp`, `Bloon.cpp`, `BloonWave.cpp` | order in which towers act, tower random numbers, Monkey Knowledge changes, towers left for a battle, bloon speed and hit checks, all of `CBloonWave` (bloons of a wave, their camo, regen and contested territory effects) |
 | `GameRules.cpp`, `Knowledge.cpp`, `UpgradeMask.cpp` | tower and upgrade prices in a battle, bloon health and speed scaling, knowledge ranks |
-| `RoundGenerator.cpp`, `RoundManager.cpp`, `RoundSpawner.cpp` | theme, round count, budgets and affordable bloons of a tile, round counter |
+| `RoundGenerator.cpp`, `RoundManager.cpp`, `RoundSpawner.cpp` | the round generator: theme, round count, budgets, affordable bloons, `GenerateRounds` (7,904 bytes), round counter |
+| `JsonReader.cpp` | `JSON_PropertyReader`: values by name or index, with adjustments put on top |
 | `Obfuscated.cpp`, `Fnv.cpp` | the anti-tamper values, the name hash |
 
 Same logic, not the same bytes yet (`NEAR`):
@@ -52,7 +54,8 @@ Same logic, not the same bytes yet (`NEAR`):
 | Function | Words that differ |
 |---|---|
 | `BloonstoneSkipCost` 0x6815d8 | 5 of 72, scheduling |
-| `CBloonWave::Reset` 0x8e6540 | 4 of 6, order of a store and a shift |
+| `CRoundGeneratorV2::GenerateRound` 0x84b2f8 | 51 of 2,257, order of instructions and choice of registers in 4 places |
+| `GetValueFromArray<mObject>` 0x67d79c | none; the source leaves out a build machine path that the original passes to its log |
 | `Perlin::Perlin` 0x85ad30 | 11 of 159, when the generator's log flag is loaded |
 | `CTerrainGenStep_Specials::Place` 0x868d34 | 178 of 325, shape of the loop that tests for free tiles of a large special |
 | `ReportEvent::Add` 0x8a8b30, 0x8a8d7c | about 40, order in which temporary strings are destroyed |
@@ -119,6 +122,18 @@ What usually decided the last differing words:
   destructors of `T` along, about 8 functions per class.
 - **Unused lookups** in the original still move code (`Difficulty` fetches a definition that it
   never reads).
+- **`size() == 0` or `empty()`.** The first compares end with begin, the second begin with end.
+  `v[v.size() - 1]` and `v.back()` also differ in how the end pointer is kept.
+- **`push_back` or `emplace_back`.** Full is tested with `b.eq` or `b.hs`.
+- **Order of `&&` and `||`.** Simple tests are merged and sorted; a test with two loads stops
+  that. Then the source order shows, so try the permutations.
+- **Structs.** A member copied as a whole (`theme = themes[i]`) gives one `memcpy` for its plain
+  fields. A size that is off by 4 shifts everything, and can look like a scheduling difference.
+- **Enums** index with `ldr`/`uxtw`, ints with `ldrsw`/`sxtw`.
+- **`last = end - 1`** written that way, not as the sum it stands for, keeps its own addition.
+- **Macros.** `MAX` evaluates an argument twice; `std::min` takes references and forces its
+  arguments into memory.
+- **Exceptions.** `catch (X e)` by value copies the exception (`__cxa_get_exception_ptr`).
 - When a few words are left, generate variants: compiling 1,000 small sources takes about
   half a minute, and the ones that match show which choice mattered.
 

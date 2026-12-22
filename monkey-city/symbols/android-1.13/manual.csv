@@ -29,8 +29,8 @@ addr,name,level
 0x859680,CGameRules::GetSpeedMultiplier,decompiled
 0x8594e8,CGameRules::BloonHealthMultiplier,decompiled
 0x8e655c,CBloonWave::Update,decompiled
-0x8e65a4,CBloonWave::SpawnBloon,documented
-0x8e6540,CBloonWave::Reset,named
+0x8e65a4,CBloonWave::SpawnBloon,decompiled
+0x8e6540,CBloonWave::Reset,decompiled
 0x87c06c,CBaseTower::NextRandom,decompiled
 0x676464,ObfuscatedInt::Get,decompiled
 0xadd3bc,CGameScreen::ProcessGame,named
@@ -58,15 +58,15 @@ addr,name,level
 0x7f3a34,GameData::AdvanceClock,documented
 0x878770,CBaseTower::Release,documented
 0x77ab94,CBloon::HasReachedEnd,decompiled
-0x848fc0,CRoundGeneratorV2::GenerateRounds,ported
+0x848fc0,CRoundGeneratorV2::GenerateRounds,decompiled
 0x8443fc,CRoundGeneratorV2::ParseGeneratorXML,documented
 0x84b1a8,CRoundGeneratorV2::RoundBudgets,decompiled
 0x84b2f8,CRoundGeneratorV2::GenerateRound,ported
 0x84d724,CRoundGeneratorV2::AffordableBloons,decompiled
 0x84d814,CRoundGeneratorV2::GroupLessByBloon,decompiled
-0x84d828,CRoundGeneratorV2::SpreadMOABs,ported
-0x84da5c,std::vector<SRoundGroup>::insert,named
-0x856b28,std::__sort<SRoundGroup>,ported
+0x84d828,CRoundGeneratorV2::SpreadMOABs,decompiled
+0x84da5c,std::vector<SRoundGroup>::insert,decompiled
+0x856b28,std::__sort<SRoundGroup>,decompiled
 0x843e4c,CRoundGeneratorV2::PickTheme,decompiled
 0x843f58,CRoundGeneratorV2::RoundCount,decompiled
 0xa67370,CCityBattle::SetupTileBattle,documented
@@ -167,7 +167,7 @@ addr,name,level
 0x80b03c,CPlayerProfile::ReadJSON,named
 0x6f8854,CWeaponFactory::CreateTask,documented
 0x66e8bc,JSON_PropertyReader::TryReadFloat,documented
-0x66f7bc,JSON_PropertyReader::TryReadBool,documented
+0x66f7bc,JSON_PropertyReader::TryReadBool,decompiled
 0x6e9448,CTowerStatModifier::FromJSON,documented
 0xa2cce8,CApplyDamageTask::Apply,documented
 0xa2cc74,CApplyDamageTask::CApplyDamageTask,documented
@@ -189,9 +189,9 @@ addr,name,level
 0x7a3908,CTowerBuildingUpgradeDefinition::CTowerBuildingUpgradeDefinition,named
 0x788180,HashBuildingId,decompiled
 0xc7bdbc,Fnv1a32,decompiled
-0x66ba70,JSON_PropertyReader::ReadInt,documented
-0x66bb8c,JSON_PropertyReader::ReadString,documented
-0x673338,JSON_PropertyReader::ReadIntImpl,named
+0x66ba70,JSON_PropertyReader::ReadInt,decompiled
+0x66bb8c,JSON_PropertyReader::ReadString,decompiled
+0x673338,JSON_PropertyReader::ReadIntImpl,decompiled
 0x75e640,CPremiumItemsManager::IsValidItem,named
 0x75e658,CPremiumItemsManager::GetItem,named
 0x9f1968,CStorePanel::BuildItems,documented
@@ -452,3 +452,43 @@ addr,name,level
 0x86c278,std::vector<SpecialRequest>::__push_back_slow_path<SpecialRequest>,decompiled
 0x86c3dc,std::vector<SpecialRequest*>::__push_back_slow_path<SpecialRequest*>,decompiled
 0x86d10c,std::vector<std::vector<Point>>::__append,decompiled
+0x8e64d4,CBloonWave::CBloonWave,decompiled
+0x8562ac,Wave::Wave,decompiled
+0x667ae4,boost::recursive_wrapper<mObject>::recursive_wrapper(copy),decompiled
+0x6679a0,boost::detail::variant::visitation_impl<copy_into; mValue>,decompiled
+0x66660c,boost::detail::variant::visitation_impl<destroyer; mValue>,decompiled
+0x8578e8,std::__insertion_sort_incomplete<bool (*&)(BloonGroup; BloonGroup); BloonGroup*>,decompiled
+0x667f00,std::map<std::string; mValue>::__construct_node,decompiled
+0x667bb0,std::map<std::string; mValue>::__insert (hint),decompiled
+0x668380,std::map<std::string; mValue>::destroy,decompiled
+0x85698c,std::vector<BloonGroup>::__emplace_back_slow_path<BloonGroup&>,decompiled
+0x856508,std::vector<Wave>::__push_back_slow_path<Wave const&>,decompiled
+0x857c98,std::vector<Wave>::assign<Wave*>,decompiled
+0x857340,std::__sort3<bool (*&)(BloonGroup; BloonGroup); BloonGroup*>,decompiled
+0x85759c,std::__sort5<bool (*&)(BloonGroup; BloonGroup); BloonGroup*>,decompiled
+0x666828,json_spirit::mValue::check_type,decompiled
+0x666700,json_spirit::mArray::vector(copy),decompiled
+0x67d500,JSON_PropertyReader::ReadElementValue<json_spirit::mObject>,decompiled
+0x6745d0,JSON_PropertyReader::ReadValue<bool>,decompiled
+0x672374,JSON_PropertyReader::ReadValue<std::string>,decompiled
+0x672db8,JSON_PropertyReader::ReadValue<json_spirit::mObject>,decompiled
+0x6b60d4,JSON_PropertyReader::ReadValue<double>,decompiled
+0x66d120,JSON_PropertyReader::Read<bool>,decompiled
+0x66b954,JSON_PropertyReader::Read<json_spirit::mObject>,decompiled
+0x6b5668,JSON_PropertyReader::Read<double>,decompiled
+0xbd40ec,JSON_PropertyReader::ReadFloat,decompiled
+0xbd3b50,JSON_PropertyReader::JSON_PropertyReader,decompiled
+0xbd3b68,JSON_PropertyReader::Reset,decompiled
+0x67263c,GetValueFromObject<std::string>,decompiled
+0x673068,GetValueFromObject<json_spirit::mObject>,decompiled
+0x674850,GetValueFromObject<bool>,decompiled
+0x6b6378,GetValueFromObject<double>,decompiled
+0x6735b8,GetValueFromObject<int>,decompiled
+0x669e50,json_spirit::get_value<std::string>,decompiled
+0x6731ac,json_spirit::get_value<mObject>,decompiled
+0x6661ec,JSON_PropertyException::JSON_PropertyException,decompiled
+0x6664b0,JSON_IncompatibleTypeException::JSON_IncompatibleTypeException,decompiled
+0x67374c,json_spirit::mValue::get_uint64,decompiled
+0x67493c,json_spirit::mValue::get_bool,decompiled
+0x6b6460,json_spirit::mValue::get_real,decompiled
+0x6736b0,json_spirit::mValue::get_int64,decompiled

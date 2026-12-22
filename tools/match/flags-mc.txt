@@ -8,6 +8,7 @@
 -isystem {NDK}/sources/cxx-stl/llvm-libc++abi/include
 -isystem {NDK}/sources/android/support/include
 -isystem {BOOST}            # 1.63.0, from the version string; MC_BOOST
+-isystem {JSON_SPIRIT}      # 4.06, github.com/png85/json_spirit; MC_JSON_SPIRIT
 -std=c++11
 -O3                        # library templates in game units: 118 found at -O3, 108 at -O2
 -fpic

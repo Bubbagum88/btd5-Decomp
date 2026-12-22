@@ -59,7 +59,9 @@ struct Profile {
   char pad268[0x318];
   long bloonstonesEarned;         // +0x580
   unsigned long bloontoniumEarned;  // +0x588
-  char pad590[0x3c8];
+  char pad590[0x90];
+  bool seenMOAB, seenBFB, seenZOMG, seenDDT;  // +0x620, already met in a tile's rounds
+  char pad624[0x334];
   union {
     ObfuscatedInt knowledgePoints[1];  // +0x958, one per kind, length not known
     char pad958[0x2d8];
