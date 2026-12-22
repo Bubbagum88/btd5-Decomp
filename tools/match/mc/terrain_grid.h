@@ -3,14 +3,28 @@
 #include <vector>
 #include "mc_min.h"
 
-const int kNoTerrain = 13;
+const int kNoTerrain = 13, kNoGround = 4;
+
+struct Point {
+  Point() : x(0), y(0) {}
+  Point(int x_, int y_) : x(x_), y(y_) {}
+  int x, y;
+};
+
+// Set by the Difficulty step.
+struct TileRolls {
+  TileRolls() : offset(0), order(0) {}
+  float offset, order;
+};
 
 struct TerrainTile {
-  TerrainTile() : low(0), shape(0), pad(0), empty(true), terrain(kNoTerrain), variant(15), difficulty(0), special(0) {}
+  TerrainTile() : fixed(false), chest(0), picture(0), ground(kNoGround), terrain(kNoTerrain), special(15), difficulty(0), rolls() {}
   int Terrain() const { return terrain == kNoTerrain ? -1 : terrain; }
-  unsigned low : 3, shape : 3, pad : 2, empty : 1, terrain : 4, variant : 4, difficulty : 7, high : 8;
-  unsigned word1;
-  unsigned long special;       // +0x8
+  int Ground() const { return ground == kNoGround ? -1 : ground; }
+  void SetGround(int g) { ground = g == -1 ? kNoGround : g; }
+  unsigned fixed : 1, chest : 2, picture : 3, ground : 3, terrain : 4, special : 4, difficulty : 7, pad : 8;
+  int hint;                         // +0x4
+  TileRolls rolls;                  // +0x8
 };
 
 class TerrainGrid {
@@ -18,7 +32,7 @@ public:
   TerrainGrid(const unsigned &width, const unsigned &height);
   bool IsOrNextTo(const unsigned &x, const unsigned &y, const int &terrain) const;
 
-  const TerrainTile &At(const int &x, const int &y) const { return tiles.at(y * width + x); }
+  const TerrainTile &Get(const int &x, const int &y) const { return tiles.at(y * width + x); }
   TerrainTile &At(unsigned x, unsigned y) { return tiles.at(y * width + x); }
 
   int pad0;

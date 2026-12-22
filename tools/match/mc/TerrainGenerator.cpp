@@ -12,12 +12,19 @@
 // MATCH 0x8666d4 _ZN22CTerrainGenStep_Jungle3RunER11TerrainGridRK4Rect
 // MATCH 0x867188 _ZN22CTerrainGenStep_Desert3RunER11TerrainGridRK4Rect
 // MATCH 0x8674c0 _ZN20CTerrainGenStep_Snow3RunER11TerrainGridRK4Rect
+// MATCH 0x86690c _ZN21CTerrainGenStep_Lakes3RunER11TerrainGridRK4Rect
+// MATCH 0x866e68 _ZN21CTerrainGenStep_Lakes5ShapeERKjS1_S1_
+// MATCH 0x86c114 _ZNSt6__ndk16vectorI5PointNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
+// MATCH 0x86bef4 _ZNSt6__ndk16vectorINS0_I5PointNS_9allocatorIS1_EEEENS2_IS4_EEE21__push_back_slow_pathIS4_EEvOT_
+// MATCH 0x867a84 _ZN21CTerrainGenStep_Edges3RunER11TerrainGridRK4Rect
+// MATCH 0x867c74 _ZN26CTerrainGenStep_Difficulty3RunER11TerrainGridRK4Rect
+// MATCH 0x868070 _ZN28CTerrainGenStep_VariantHints3RunER11TerrainGridRK4Rect
+// MATCH 0x86818c _ZN27CTerrainGenStep_Corrections3RunER11TerrainGridRK4Rect
+// MATCH 0x86837c _ZN27CTerrainGenStep_GroundTypes3RunER11TerrainGridRK4Rect
+#include <math.h>
 #include "terrain_steps.h"
 
-struct Offset {
-  int x, y;
-};
-extern const Offset g_around[8];  // 0x15bc790, filled by a static constructor
+extern const Point g_around[8];  // 0x15bc790, filled by a static constructor
 
 TerrainGrid::TerrainGrid(const unsigned &w, const unsigned &h) : width(w), height(h) { tiles.resize(width * height); }
 
@@ -29,7 +36,7 @@ bool TerrainGrid::IsOrNextTo(const unsigned &x, const unsigned &y, const int &te
     if (nx < 0) continue;
     int ny = y + g_around[i].y;
     if (ny < 0) continue;
-    if (nx < w && ny < h && At(nx, ny).Terrain() == terrain) return true;
+    if (nx < w && ny < h && Get(nx, ny).Terrain() == terrain) return true;
   }
   return false;
 }
@@ -99,7 +106,7 @@ void CTerrainGenStep_River::Carve(TerrainGrid &grid, const Rect &village, const 
         break;
     }
     TerrainTile &tile = grid.tiles.at(y * grid.width + x);
-    tile.shape = shape;
+    tile.picture = shape;
     tile.terrain = kRiver;
     x = nx;
     y = ny;
@@ -165,10 +172,48 @@ bool CTerrainGenStep_Desert::Run(TerrainGrid &grid, const Rect &village) {
 template <class T> T Sqrt(const T &v);  // 0xc4c34c float
 extern template float Sqrt<float>(const float &);
 
-struct Point {
-  Point() : x(0), y(0) {}
-  int x, y;
-};
+bool CTerrainGenStep_Lakes::Run(TerrainGrid &grid, const Rect &village) {
+  std::vector<std::vector<Point> > lakes;
+  for (unsigned y = 0; y < grid.height; ++y)
+    for (unsigned x = 0; x < grid.width; ++x) {
+      if (village.Contains(x, y)) continue;
+      if (grid.IsOrNextTo(x, y, kRiver)) continue;
+      int n = Sample(noise, x, y);
+      if ((n > 149 && n < 152) || (n > 68 && n < 71)) lakes.push_back(Shape(x, y, 5 + random->Next() % 3u));
+    }
+  for (std::vector<std::vector<Point> >::iterator lake = lakes.begin(); lake != lakes.end(); ++lake)
+    for (std::vector<Point>::iterator p = lake->begin(); p != lake->end(); ++p) {
+      if (p->x < 0 || p->x >= (int)grid.width || p->y < 0 || p->y >= (int)grid.height) continue;
+      if (village.Contains(p->x, p->y)) continue;
+      if (grid.IsOrNextTo(p->x, p->y, kRiver)) continue;
+      grid.tiles.at(p->x + p->y * grid.width).terrain = kLake;
+    }
+  return true;
+}
+
+// A random walk that turns clockwise away from tiles it has visited.
+std::vector<Point> CTerrainGenStep_Lakes::Shape(const unsigned &x, const unsigned &y, const unsigned &steps) {
+  std::vector<Point> tiles;
+  bool visited[100][100];
+  memset(visited, 0, sizeof visited);
+  int px = 50, py = 50;
+  visited[px][py] = true;
+  tiles.push_back(Point(x, y));
+  for (unsigned i = 0; i < steps; ++i) {
+    unsigned d = random->Next();
+    int nx, ny;
+    for (int k = 0; k < 8; ++k, ++d) {
+      nx = px + g_around[d & 7].x;
+      ny = py + g_around[d & 7].y;
+      if (!visited[nx][ny]) break;
+    }
+    px = nx;
+    py = ny;
+    visited[px][py] = true;
+    tiles.push_back(Point(px + x - 50, py + y - 50));
+  }
+  return tiles;
+}
 
 static inline float Distance(const Point &p, int x, int y) {
   int dx = p.x - x, dy = p.y - y;
@@ -195,6 +240,117 @@ bool CTerrainGenStep_Snow::Run(TerrainGrid &grid, const Rect &village) {
           break;
         }
       }
+    }
+  return true;
+}
+
+bool CTerrainGenStep_Edges::Run(TerrainGrid &grid, const Rect &) {
+  for (unsigned x = 0; x < grid.width; ++x) {
+    TerrainTile &edge = grid.At(x, 0u);
+    TerrainTile &next = grid.At(x, 1u);
+    edge.terrain = kEdge;
+    edge.SetGround(next.Ground());
+    edge.fixed = true;
+    if (next.terrain == kRiver && (next.picture == 0 || next.picture == 3 || next.picture == 6)) edge.picture = 2;
+    else if (next.Terrain() == kMountain || next.Terrain() == kVolcano) edge.picture = 1;
+    else edge.picture = 0;
+  }
+  for (unsigned x = 0; x < grid.width; ++x) {
+    TerrainTile &edge = grid.At(x, grid.height - 1);
+    TerrainTile &next = grid.At(x, grid.height - 2);
+    edge.terrain = kEdge;
+    edge.SetGround(next.Ground());
+    edge.fixed = true;
+    if (next.terrain == kRiver && (next.picture == 0 || next.picture == 2 || next.picture == 5)) edge.picture = 4;
+    else edge.picture = 3;
+  }
+  return true;
+}
+
+inline int VillageDistance(const Rect &v, const unsigned &x, const unsigned &y) {
+  if (v.Contains(x, y)) return 0;
+  int dx = abs((int)(x - v.x)) - ((int)x >= v.x ? v.w - 1 : 0);
+  int dy = abs((int)(y - v.y)) - ((int)y >= v.y ? v.h - 1 : 0);
+  return dx > dy ? dx : dy;
+}
+bool CTerrainGenStep_Difficulty::Run(TerrainGrid &grid, const Rect &village) {
+  for (unsigned y = 0; y < grid.height; ++y)
+    for (unsigned x = 0; x < grid.width; ++x) {
+      TerrainTile &tile = grid.At(x, y);
+      // Unused, but the original looks it up too.
+      const CTerrainDefinition *definition = definitions->Get(tile.Terrain());
+      int distance = VillageDistance(village, x, y);
+      unsigned difficulty = 0;
+      if (distance != 0) {
+        size_t n = definitions->difficulty.size();
+        size_t i = unsigned(distance - 1);
+        difficulty = definitions->difficulty[i < n ? i : n - 1];
+      }
+      float scale = std::max(difficulty * 0.1f, 1.f);
+      TileRolls rolls;
+      rolls.offset = roundf(roundf(scale * ((float)random->Unit() * 2.f - 1.f)) * 1000.f) / 1000.f;
+      if (distance == 1) rolls.offset = 0;
+      rolls.order = (float)random->Unit() * (difficulty > 4 ? 1.f : 0.5f);
+      tile.difficulty = difficulty;
+      tile.rolls = rolls;
+    }
+  // The starting tile, right of the village's top row.
+  TerrainTile &start = grid.At(village.x + village.w, (unsigned)village.y);
+  start.terrain = kGrass;
+  start.rolls.offset = 0;
+  start.rolls.order = -1.f;
+  const CTerrainDefinition *grass = definitions->Get(kGrass);
+  if (grass) {
+    start.SetGround(grass->ground);
+    for (unsigned i = 0; i < grass->pictures.size(); ++i)
+      if (grass->pictures[i].name == "Grass1Def") {
+        start.rolls.order = (float)i / grass->pictures.size();
+        break;
+      }
+  }
+  return true;
+}
+
+bool CTerrainGenStep_VariantHints::Run(TerrainGrid &grid, const Rect &) {
+  for (unsigned y = 0; y < grid.height; ++y)
+    for (unsigned x = 0; x < grid.width; ++x) {
+      TerrainTile &tile = grid.At(x, y);
+      tile.hint = random->Next() & 0xff;
+    }
+  return true;
+}
+
+// Rolls the ring of tiles around the village again where the terrain is too hard to start next to.
+bool CTerrainGenStep_Corrections::Run(TerrainGrid &grid, const Rect &village) {
+  static const int kEasy[5] = {kGrass, kForest, kHeavyForest, kMountain, kGrass};
+  Point pos(village.x - 1, village.y - 1);
+  unsigned sides[2] = {unsigned(village.w + 2), unsigned(village.h + 2)};
+  Point steps[4] = {Point(1, 0), Point(0, 1), Point(-1, 0), Point(0, -1)};
+  size_t i = 0;
+  unsigned side = 0;
+  for (; i < 4; ++i) {
+    for (unsigned j = 0; j < sides[side]; ++j) {
+      TerrainTile &tile = grid.At(pos.x, (unsigned)pos.y);
+      const CTerrainDefinition *definition = definitions->Get(tile.Terrain());
+      if (definition && (definition->levelModifier != 0 || tile.Terrain() == kHills || tile.Terrain() == kRiver ||
+                         tile.Terrain() == kLake))
+        tile.terrain = kEasy[random->Next() % 5u];
+      if (j < sides[side] - 1) {
+        pos.x += steps[i].x;
+        pos.y += steps[i].y;
+      }
+    }
+    side = (side + 1) % 2;
+  }
+  return true;
+}
+
+bool CTerrainGenStep_GroundTypes::Run(TerrainGrid &grid, const Rect &) {
+  for (unsigned y = 0; y < grid.height; ++y)
+    for (unsigned x = 0; x < grid.width; ++x) {
+      TerrainTile &tile = grid.At(x, y);
+      const CTerrainDefinition *definition = definitions->Get(tile.Terrain());
+      if (definition) tile.SetGround(definition->ground);
     }
   return true;
 }
