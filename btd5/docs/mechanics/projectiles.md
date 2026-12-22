@@ -541,6 +541,69 @@ binary, so the Bee Keeper keeps at most `MaxShots` bees out.
 
 Port: BTD5-bot #112 (`bee.rs`).
 
+## BeeSwarmMovement — `CBeeSwarmMovement` (movement type 0x100)
+
+Bee Keeper Pro's Swarm ability (`BeeKeeperPro/Swarm.weapon`: MultiFire 100 × RandomFire Range 100 ×
+`Projectile` with `CollidesOnlyWithTarget`, NumPersists 1, TerminateOnZeroPersists false, a BeeSting
+subtask). Ctor 0x58cbec. In `CreateMovement` (0x3f7654): `Speed` × 0.625 → +0x48 (ctor 0), `TargetRange`
+× 0.625 → +0x60 (ctor 10). State: +0x4c/+0x50 direction, +0x58 target, +0x64 subscribed, +0x68 state
+(0 wander, 1 seek, 2 attached), +0x6c lifetime, +0x70 elapsed, +0x74 wander timer.
+Vtable (0xb18738): +0x10 Clone 0x58cd70, +0x18 OnHit 0x58d1dc, +0x20 Reset 0x58d278, +0x28 Init 0x58d284,
++0x30 Update 0x58d394; vf10 0x58da20 returns &target.
+
+Clone (vf2, called by `CProjectile` vf48 0x579300 when the projectile is cloned to be fired): with the
+source projectile's weapon (+0xc8) and tower (+0xd0), four tower-RNG draws (0x4b98c4), `u = (float)r · 2^-31`:
+```
+lifetime = (float)((r & 3) + 7)                        // 7..10 s
+timer    = (float)((double)(u * 0.8f) + 0.2)            // 0.2 is a double (0x249b50)
+dir.x    = fmadd(u, 2, -1);  dir.y = fmadd(u, 2, -1)    // not normalised
+```
+Without them: lifetime 8, timer 0.2f, dir (0, 0). Init (vf5) only subscribes to Popped/Escaped/Upgraded once.
+
+Update (vf6 0x58d394):
+```
+elapsed = dt + elapsed; timer = timer - dt
+if !(elapsed < lifetime): projectile vf 0x1b0, Destroy (vf 0x1a8)
+if projectile null or dead: return
+step = ((dir.x * Speed) * dt, dt * (Speed * dir.y))
+if target == null:
+    if !(timer > 0): dir.x, dir.y, timer re-rolled as in Clone (tower +0xd0 RNG)
+    SetPos(step + pos); rotation; FindNearestTarget
+elif state == 2: SetPos(target pos)
+elif state == 1:
+    d = target - pos; len = sqrtf(fmadd(dx, dx, dy*dy)); dir = len == 0 ? d : d / len
+    SetPos(step + pos)
+    if fmadd(dir.x, tx - nx, (ty - ny) * dir.y) < 0: SetPos(target pos)      // overshoot
+```
+FindNearestTarget (0x58d724): `FindAllInRange(pos, TargetRange)` (0x500bf4) with a `CBloonTargetingFilter`
+of exclude rules: status 0x400 (camo) unless `CanSeeCamo`, status 0x10000 (BeeTarget), status 0x20000
+(BeeSting), type 0x100 (Lead). Skip `WasHitBy(projectile)` (projectile passed only when type +0x118 == 0),
+hidden, popped (+0x298), paused (+0x294), inactive (+0x295); closest `fmadd(dx, dx, dy*dy)`, strictly less,
+from 1e37. Found: target = it, `ApplyStatus(CBeeTarget, force 0)`, state 1, and for a type-0 projectile
+pierce (+0x228) = 1 and `FireAt` target (+0x280) = it.
+
+OnHit (vf3 0x58d1dc), on the target while alive: state 2, `dir = (0, 1) / sqrtf(1)`. No vf 0x1b0 (unlike
+BeeMovement). Reset (vf4 0x58d278): target = null, state 0; the projectile's +0x280 stays, so with
+`CollidesOnlyWithTarget` it hits nothing until the next search.
+
+Events: Popped (vf7 0x58cec4) / Upgraded (vf9 0x58d030) of the target:
+```
+new = event first child / new bloon
+if new:
+    target = new
+    if projectile type == 0 and !(new.status & 0x20000):
+        pierce = 1; SetPos(new pos); FireAt(new pos, (0,0), new)      // vf 0x198
+        OnHitBloon(new); ApplyStatus(new, CBeeTarget, force 0); return  // state kept
+elif state == 2: projectile vf 0x1b0, Destroy                         // its bloon is gone
+Reset
+```
+Escaped (vf8 0x58d19c): Reset. A wandering bee still hits any bloon it touches while it has pierce (its
+`FireAt` target is null at first), stinging it without attaching.
+
+Port: BTD5-bot `swarm.rs`. Assumed there: the template projectile has weapon and tower set, and subtask
+templates are shared between task clones (copy ctor 0x586600 copies the list pointer +0x190), so the four
+Clone draws happen once per bee, right before `FireAt`.
+
 ## RayIntersect — `CRayIntersectionTask` (Ray of Doom; task type 11, ctor 0x57d5f4)
 
 `DartlingGun/RayOfDoom.weapon`: `TargetRange 1000`, `CooldownTime 1/30`,
@@ -593,6 +656,121 @@ dead = 1
 ```
 Shipped terminate tasks: AreaOfEffect (Spike Mines, darts), RestoreAmmo (Glaive Lord), MultiFire
 (Whirlwind), StatusEffect (Bloonchipper), Collectable (Bloon Trap), Effect.
+
+## OnCutoff — `CProjectile::OnCutoff` (vf54, slot 0x1b0, 0x57a49c)
+Called by the movements when they end: `CForwardMovement::Update` at `0 < cutoff <= travelled`
+(then Destroy when `TerminateOnCutOffEnd`), the MotionCurve end (then Destroy with
+`TerminateAtEndOfCurve`), GoToTarget arrival, the homing (`Target`) cutoff, RotateAroundTower with
+no weapon, BeeMovement on its hit, BeeSwarm expiry, and ReturnToSender's return (unless
+`StartOnTarget` +0x72; `CHarpoon` overrides the slot with 0x573420).
+```
+if CollisionType (+0x22c) & 4:            // "None" (CWeaponFactory category 3: Once 1, Continual 2, None 4)
+    for t in GetSubtasks(+0x160) (0x3eebdc):   // enabled children
+        vf 0x1c8(t)  (setup from the projectile); add to the task manager (+0x158 -> +0xe8, vf 0x10)
+        t.FireAt(target (+0x280), pos (vf 0x108), fireDir (+0x26c))     // vf 0x198
++0x28b = 1                                  // "past cutoff": OnlyCollidePastCutOff projectiles may now hit
+```
+A projectile with no collisions does its work here: **Cluster Bombs' bomblets** (Forward, cutoff
+100, child AoE range 60 + a visual Effect) and **Cleansing Foam's shot** (MotionCurve, child
+Effect that lays the puddle). Ported: BTD5-bot `fire_cutoff` (before this the sim set +0x28b only,
+so neither worked). Assumed in the port: it fires once per projectile, which holds for every
+shipped None projectile (all are destroyed right after it).
+
+## Effect — `CEffectTask` (task type 8; ctor 0x570a84 compound sprite / 0x570b44 sprite)
+A sprite task; only its subtasks matter to the game. Fields (factory case in 0x3ef814):
+
+| JSON | field | reader | default |
+|---|---|---|---|
+| `Duration` | +0x1b8 | `TryReadFloat` 0x37b370 at 0x3f4794 (scale 1 assumed; no scale change found in the case) | −1 |
+| `Position` | +0x1bc/+0x1c0, flag +0x1d2 | | |
+| `Scale` | +0x1c4 | | 1.0 |
+| `LoopCount` | +0x1cc | | 1 |
+| `LoopForever` | +0x1d0 | bool | false |
+| `UseDirection` | +0x1d1 | bool (0x3f462c) | false |
+| `AppliedToTower` | +0x1d3 | bool | false |
+
+- Clone vf48 0x570de8; vf55 0x570fa4; vf58 0x57151c; vf4 0x57153c (not traced).
+- **Fire** vf51 0x570fe8: `SetPos(pos)` (or `Position` when +0x1d2). With `UseDirection` the sprite
+  angle (+0xbc) is `deg(a) + 90`, `a = (float)atan2((double)dy, (double)dx)` (0x821e80),
+  `+ 6.2831855` when negative, `deg(x) = (x * 180) / π` (0x821f10).
+- **Update** vf3 0x571408: the sprite update first; a compound sprite whose timeline ends counts
+  `LoopCount` down and at 0 calls vf53. Then `if 0 < duration && !dead: duration -= dt; if
+  duration < 0: duration = −1; vf53()`.
+- **FireSubtasksAndDestroy** vf53 (slot 0x1a8) 0x5712dc: for each enabled subtask (0x3eebdc from
+  +0x160): vf 0x1c8(effect, t), add to the task manager, `t.FireAt(pos, DirFromDegrees(angle +
+  −90.0, 1.0) (0x879e34), target null)`; then dead.
+
+Shipped effects with subtasks: Cleansing Foam (`OnCutoff` child, Duration 0.3, UseDirection → the
+puddle projectile), Bloon Trap (RandomFire child, Duration 0.2 → `RBEProjectile`), Bloonberry Bush
+Pro creepers (RandomFire child, Duration 0.15 → projectile). Every other Effect only draws.
+Ported: BTD5-bot `effect.rs` (Duration path only; the timeline/LoopCount end is not modelled; for
+Bloon Trap and Cleansing Foam the timeline `StageLength` equals `Duration`, so the game may end
+them up to a tick earlier). Not ported: `RBEProjectile` (Bloon Trap), MultiFire → RandomFire
+children (Bloonberry), `Position`, `AppliedToTower`.
+
+## Round end and tower removal — `CProjectile`'s observers
+`CProjectile` derives from `CWeaponTask`, `CObserver<CRoundEndedEvent>` (+0x1a0) and
+`CObserver<CTowerRemovedEvent>` (+0x1b0) (typeinfo 0xb16818).
+
+Factory fields (common projectile part of 0x3ef814): `RemoveOnRoundEnd` +0x235 (bool, 0x3f3bfc),
+`GrowsOnRoundEnd` +0x236 (bool), `TerminateOnTowerRemoved` +0x237 (bool), `AmountToGrow` +0x23c and
+`MaxGrowth` +0x240 (int reader 0x3799ac). The ctor zeroes all of them.
+
+**OnRoundEnded** (thunk 0x579644 → vf58 0x5795c4):
+```
+if GrowsOnRoundEnd: pierce(+0x228) = (u32)(pierce + AmountToGrow) > (u32)MaxGrowth ? MaxGrowth : pierce + AmountToGrow
+if (TerminateOnZeroPersists(+0x234) and pierce <= 0) or RemoveOnRoundEnd:
+    if systems(+0x158)->+0x188->+0x80 != 1: Destroy()        // vf 0x1a8
+```
+Unlimited pierce (−1) with `TerminateOnZeroPersists` is destroyed too. Shipped `RemoveOnRoundEnd`:
+Spike Factory piles, MOAB-SHREDR, Cleansing Foam, the Bloon Trap. `GrowsOnRoundEnd`: Bloonberry Bush
+tendrils. The `+0x80 == 1` state was not identified (it sits on the co-op object).
+
+**OnTowerRemoved** (thunk 0x579598 → vf59 0x579570): with `TerminateOnTowerRemoved` and the event's tower
+equal to +0xd0, Destroy. Shipped: Glaive Lord, Bloonberry Bush.
+
+Ported: BTD5-bot `round_end_projectiles`, `tower_removed`. Before this, the sim kept these
+projectiles across rounds.
+
+## Bloon Trap — `CRBELimitedProjectile` (task `RBEProjectile`, 31) and `CTrapBloonTask` (32)
+`CRBELimitedProjectile` (ctor 0x57b0fc / 0x57b13c; factory case 0x3f3670) reads the projectile
+fields plus `MaxRBE` (int, +0x2a8, default 0). The captured count +0x2ac (uint) starts at 0. It
+overrides two slots:
+
+- **OnHitBloon** vf60 0x57b428 (`CProjectile`'s is 0x57a07c). It has no pierce, cutoff or block logic:
+```
+if count != MaxRBE and typeFlag(b) < 0x2000 and typeFlag(b) != 0x1000 (Golden):
+    if count <= MaxRBE (unsigned):
+        count += GetRBE(b)                        // 0x448c40: definition +0x3c
+        for t in collision tasks (+0x290):
+            clone (vf 0x180), setup (vf 0x1c8), add to manager, t.FireAt(pos, fireDir, b)
+            0x57a380(t, b, &lead, &frozen)        // block test, result unused
+        if MaxRBE <= count: Destroy(); return
+    if CollisionType == Once and typeFlag >= 0x2000: record b (unreachable after the filter)
+    movement(+0x168).vf 0x18(b)
+```
+- **Destroy** vf53 0x57b69c: always fires the terminate tasks (no dead or zero-pierce test), with a
+  null target. A `CCollectableTask` among them first gets `MoneyRange` (+0x1b4/+0x1b8) = `(float)count`
+  (`ucvtf`). Then dead = 1.
+
+`CTrapBloonTask` (ctor 0x5859ec: `RemovesBloon` +0x199 = 0; Clone vf48 0x585ab8), **Fire** vf51
+0x585a10:
+```
+if target and tower(+0xd0) and RemovesBloon:
+    tower.vf 0x198(GetRBE(b), b)                  // pop credit
+    b.givesCash(+0x299) = 0 ; b.paused(+0x294) = 1
+    b.TakeDamage((float)(u32)GetRBE(b) * 2000.0, 8 (Plasma), ignoreImmunity 1)
+Destroy()
+```
+The trap's collision tasks are `[MultiLayerDamage Kill, TrapBloon, 2 Effects]`, so the overkill
+leaves no children. Its terminate tasks are `[Effect, Effect, Collectable]`. The collectable
+(ClickOnly, 15 s, GivesCashWhenExpired) pays the captured RBE. When it is collected,
+`CCollectableTask::FireSubtasks` (0x56bfc8) fires **every** enabled subtask (it formats the
+TextEffect's text from the cash), including `RestoreAmmo {SlotIndex 3, Amount 1}`, which re-arms
+the trap weapon (TotalAmmo 1). Chain: weapon → RandomFire → Effect (0.2 s) → RBEProjectile.
+
+Ported: BTD5-bot `on_hit_rbe`, `CollisionTask::TrapBloon`, collectable `restore`. Not simulated:
+tower pop counts, and the visual subtasks.
 
 ## RestoreAmmo — `CRestoreAmmoTask` (task type 28)
 Ctor 0x5804f8 (`SlotIndex` default 2), clone vf48 0x580548. Factory 0x3f0e24: `Proxied` → +0x199,
