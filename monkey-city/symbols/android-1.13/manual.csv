@@ -169,9 +169,9 @@ addr,name,level
 0x66e8bc,JSON_PropertyReader::TryReadFloat,documented
 0x66f7bc,JSON_PropertyReader::TryReadBool,documented
 0x6e9448,CTowerStatModifier::FromJSON,documented
-0xa2cce8,CApplyDamageTask::Apply,documented
+0xa2cce8,CApplyDamageTask::Apply,ported
 0xa2cc74,CApplyDamageTask::CApplyDamageTask,documented
-0xa3ac44,CMultiFireTask::Fire,documented
+0xa3ac44,CMultiFireTask::Fire,ported
 0xa3a644,CMultiFireTask::CMultiFireTask,documented
 0xa303f8,CAreaOfEffectTask::Fire,documented
 0xa303a8,CAreaOfEffectTask::CAreaOfEffectTask,documented
@@ -298,3 +298,10 @@ addr,name,level
 0xae3968,CGameScreen::HandleEvent(CBloonPoppedEvent),ported
 0xadcbf4,CGameScreen::ApplyAdditionalRules,documented
 0xae34a4,CGameScreen::ApplyFastForward,documented
+0xb57e28,CTowerUpgradeScreen_Tablet::GetUpgradeStatus,ported
+0xb3df50,CTowerUpgradeScreen_Phone::GetUpgradeStatus,documented
+0xb0a810,GetNextUpgradePrice,ported
+0x85984c,CGameRules::GetUpgradePrice,ported
+0x859690,CGameRules::GetUpgradeCap,documented
+0x8596d8,CGameRules::IsUpgradeUnlocked,documented
+0x859b64,CGameRules::GetSellValue,documented

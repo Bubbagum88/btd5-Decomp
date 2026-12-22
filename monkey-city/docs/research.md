@@ -17,7 +17,8 @@ upgrade). Addresses are image offsets. Ported in BTD5-bot `monkey-city/sim/src/r
 3. `CUpgradeBuildingInfoPanel::vf80` (0xa04684) handles the event and calls `StartTowerResearch`
    0x77fffc with `start = now`, `end = now + (int)(time * 60)` (32-bit multiply, sign-extended;
    `time` is minutes, `now` = clock ms / 1000). No modifier touches the time.
-4. 0x77fffc returns at once unless the building definition +0x1b8 == 1 (meaning not traced). It
+4. 0x77fffc returns at once unless the building definition +0x1b8 (`buildingCategory`) is 1, `Upgrade`
+   ([tower-caps.md](tower-caps.md)). It
    stores building +0x10 = start, +0x18 = end, +0x2c = `path & 0xf | tier << 4`, state +0x2d =
    `(state & ~0x18) | 0x8`.
 5. Completion `CompleteTowerResearch` 0x77d248: state &= ~0x18; posts
@@ -81,8 +82,13 @@ bands of (width minutes, minutes per Bloonstone), static table 0x1674070:
   `start -= r; end = (end − old_start) + start`. No clamp; the timer widget is reset with 0x89df54.
 - Timer widget remaining 0x89e234: `end − now`, or 0 once `end <= now`.
 
+## In battle
+
+A tower can only buy an upgrade the city has researched: 0xb57e28 calls 0x7e9630 with the number of upgrades already bought on
+the path as `tier` ([battle-setup.md](battle-setup.md)).
+
 ## Not traced
 - The writer of the owned-level map (city +0x160); the read side implies "highest tier index,
   −1/absent = none".
-- What building def +0x1b8 == 1 means; what the second world list (+0x128) holds.
+- What the second world list (+0x128) holds.
 - When the timer widget sets its done flag (+0x158) that lets a tap complete the research.

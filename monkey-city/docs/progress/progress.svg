@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1000" height="674" viewBox="0 0 1000 674" font-family="Verdana,DejaVu Sans,sans-serif">
 <rect width="1000" height="674" fill="#1b1f24"/>
-<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-1.13: 12.28% total, 14.57% named code, 234 functions documented, 3509/22994 named</text>
-<rect x="0" y="30" width="122.8" height="3" fill="#2ea043"/>
+<text x="10" y="22" fill="#e6edf3" font-size="14">BTD5 android-1.13: 12.30% total, 14.59% named code, 241 functions documented, 3516/22994 named</text>
+<rect x="0" y="30" width="123.0" height="3" fill="#2ea043"/>
 <rect x="0.0" y="34.0" width="404.3" height="640.0" fill="#11151a" stroke="#1b1f24"/>
 <text x="4.0" y="45.0" fill="#e6edf3" font-size="10" font-weight="bold">Unattributed 0.3%</text>
 <rect x="2.0" y="48.0" width="400.3" height="624.0" fill="#8b2b2a" stroke="#1b1f24" stroke-width="1"><title>(unattributed): 5575396 bytes, 6614 functions, 2 named, score 0.3%</title></rect>
@@ -188,16 +188,16 @@
 <rect x="533.6" y="561.9" width="91.9" height="110.1" fill="#af681c" stroke="#1b1f24" stroke-width="1"><title>154 more classes: 232776 bytes, 1089 functions, 223 named, score 24.4%</title></rect>
 <text x="536.6" y="572.9" fill="#f0f6fc" font-size="9">154 more clas…</text>
 <rect x="627.5" y="328.8" width="266.0" height="174.4" fill="#11151a" stroke="#1b1f24"/>
-<text x="631.5" y="339.8" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 25.3%</text>
+<text x="631.5" y="339.8" fill="#e6edf3" font-size="10" font-weight="bold">Towers &amp; weapons 25.4%</text>
 <rect x="629.5" y="342.8" width="51.1" height="69.2" fill="#994325" stroke="#1b1f24" stroke-width="1"><title>CMonkeyKnowledgePanel: 85164 bytes, 75 functions, 5 named, score 9.6%</title></rect>
 <text x="632.5" y="353.8" fill="#f0f6fc" font-size="9">CMonke…</text>
 <rect x="629.5" y="412.0" width="51.1" height="44.7" fill="#b58b1e" stroke="#1b1f24" stroke-width="1"><title>CAttackTileInfoPanel: 55004 bytes, 41 functions, 7 named, score 42.2%</title></rect>
 <text x="632.5" y="423.0" fill="#f0f6fc" font-size="9">CAttac…</text>
 <rect x="629.5" y="456.8" width="51.1" height="44.4" fill="#994424" stroke="#1b1f24" stroke-width="1"><title>CTowerFactory: 54596 bytes, 62 functions, 3 named, score 10.1%</title></rect>
 <text x="632.5" y="467.8" fill="#f0f6fc" font-size="9">CTower…</text>
-<rect x="680.6" y="342.8" width="37.2" height="60.0" fill="#9b4724" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeScreen_Phone: 53752 bytes, 55 functions, 7 named, score 11.2%</title></rect>
+<rect x="680.6" y="342.8" width="37.2" height="60.0" fill="#9d4a23" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeScreen_Phone: 53752 bytes, 55 functions, 8 named, score 12.3%</title></rect>
 <rect x="680.6" y="402.8" width="37.2" height="54.9" fill="#a59b23" stroke="#1b1f24" stroke-width="1"><title>CWeaponFactory: 49200 bytes, 11 functions, 2 named, score 56.7%</title></rect>
-<rect x="680.6" y="457.8" width="37.2" height="43.4" fill="#9c4923" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeScreen_Tablet: 38860 bytes, 58 functions, 5 named, score 12.1%</title></rect>
+<rect x="680.6" y="457.8" width="37.2" height="43.4" fill="#9f4d22" stroke="#1b1f24" stroke-width="1"><title>CTowerUpgradeScreen_Tablet: 38860 bytes, 58 functions, 6 named, score 13.5%</title></rect>
 <rect x="717.8" y="342.8" width="29.1" height="36.6" fill="#b58d1e" stroke="#1b1f24" stroke-width="1"><title>CUpgradeResearchButton: 25680 bytes, 27 functions, 8 named, score 43.1%</title></rect>
 <rect x="717.8" y="379.4" width="29.1" height="34.8" fill="#953d26" stroke="#1b1f24" stroke-width="1"><title>CPlayerTaskManager: 24432 bytes, 103 functions, 23 named, score 7.2%</title></rect>
 <rect x="717.8" y="414.2" width="29.1" height="30.8" fill="#a95e1e" stroke="#1b1f24" stroke-width="1"><title>CTowerSelectionScreen_Phone: 21616 bytes, 64 functions, 10 named, score 20.5%</title></rect>
@@ -252,7 +252,7 @@
 <rect x="803.0" y="475.3" width="12.5" height="13.3" fill="#b58c1e" stroke="#1b1f24" stroke-width="1"><title>CPlayerTaskDataBuilding: 4008 bytes, 5 functions, 1 named, score 42.8%</title></rect>
 <rect x="803.0" y="488.6" width="12.5" height="12.5" fill="#b06e1c" stroke="#1b1f24" stroke-width="1"><title>CMonkeyKnowledgeTutorialPanel: 3768 bytes, 18 functions, 1 named, score 27.2%</title></rect>
 <rect x="815.5" y="419.5" width="76.0" height="2.0" fill="#af691c" stroke="#1b1f24" stroke-width="1"><title>CAircraftPathScreen: 3740 bytes, 21 functions, 4 named, score 24.8%</title></rect>
-<rect x="815.5" y="421.6" width="76.0" height="79.6" fill="#b2781c" stroke="#1b1f24" stroke-width="1"><title>181 more classes: 145620 bytes, 776 functions, 238 named, score 32.2%</title></rect>
+<rect x="815.5" y="421.6" width="76.0" height="79.6" fill="#b2781c" stroke="#1b1f24" stroke-width="1"><title>181 more classes: 145620 bytes, 776 functions, 239 named, score 32.2%</title></rect>
 <text x="818.5" y="432.6" fill="#f0f6fc" font-size="9">181 more c…</text>
 <rect x="627.5" y="503.2" width="266.0" height="170.8" fill="#11151a" stroke="#1b1f24"/>
 <text x="631.5" y="514.2" fill="#e6edf3" font-size="10" font-weight="bold">Game core 28.0%</text>
@@ -298,7 +298,7 @@
 <rect x="860.9" y="589.4" width="15.5" height="18.7" fill="#933827" stroke="#1b1f24" stroke-width="1"><title>CPrivateGameInterface: 6988 bytes, 19 functions, 1 named, score 5.5%</title></rect>
 <rect x="876.4" y="589.4" width="15.1" height="18.7" fill="#b27c1d" stroke="#1b1f24" stroke-width="1"><title>CRewardsManager: 6812 bytes, 13 functions, 4 named, score 34.2%</title></rect>
 <rect x="810.5" y="608.1" width="15.4" height="17.1" fill="#933927" stroke="#1b1f24" stroke-width="1"><title>CCityInputManager: 6376 bytes, 16 functions, 2 named, score 5.8%</title></rect>
-<rect x="810.5" y="625.2" width="15.4" height="16.5" fill="#b58d1e" stroke="#1b1f24" stroke-width="1"><title>CGameRules: 6152 bytes, 22 functions, 8 named, score 43.1%</title></rect>
+<rect x="810.5" y="625.2" width="15.4" height="16.5" fill="#ab9b22" stroke="#1b1f24" stroke-width="1"><title>CGameRules: 6152 bytes, 22 functions, 12 named, score 54.6%</title></rect>
 <rect x="810.5" y="641.7" width="15.4" height="15.6" fill="#b1721c" stroke="#1b1f24" stroke-width="1"><title>CPropManager: 5796 bytes, 24 functions, 9 named, score 29.3%</title></rect>
 <rect x="810.5" y="657.3" width="15.4" height="14.7" fill="#9c9c26" stroke="#1b1f24" stroke-width="1"><title>*CBaseFactory: 5488 bytes, 14 functions, 14 named, score 60.0%</title></rect>
 <rect x="825.9" y="608.1" width="13.6" height="16.3" fill="#a45520" stroke="#1b1f24" stroke-width="1"><title>CMapTutorialPopup: 5360 bytes, 26 functions, 4 named, score 17.0%</title></rect>

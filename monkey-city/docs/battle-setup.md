@@ -66,5 +66,24 @@ Screen +0x618 is the game speed and fast forward sets it to 4.0. 0xae34a4 applie
 
 ## Upgrades in battle
 
-The four in-battle upgrade screens (0xb39274, 0xb3df50, 0xb540e4, 0xb57e28) call `CCity::IsTowerUpgradeOwned` (0x7e9630).
-Assumed from that: a city without tower research can only use base towers.
+The upgrade screens ask 0xb57e28 (tablet) or 0xb3df50 (phone, the same checks with results 7 and 8 swapped) whether a tower's next upgrade on a path can be
+bought. Checks in order, with `level` = upgrades already bought on that path:
+
+| Result | When |
+|---|---|
+| 4 | no tower, no definition, or a path above 1 |
+| 7 | the tower type is in a list at systems +0x118, +0xc8 (what fills it isn't traced) |
+| 8 | the path is at its end, or tower byte +0xe9 is set |
+| 3 | `level == 2` and the other path is above 2, or `level` has reached the rules' cap for this tower and path (0x859690, −1 = none) |
+| 6 | **not researched**: `CCity::IsTowerUpgradeOwned` (0x7e9630) says no for (tower, path, `level`), and the tower isn't in the rules' list at +0xf8 (0x8596d8) |
+| 1 | cash below the price |
+| 0 | it can be bought |
+
+So a tower only gets the upgrades its city has researched ([research.md](research.md)). The rules' list lifts that for whole
+tower types; what fills it isn't traced (assumed empty in tile battles).
+
+Upgrade price (0xb0a810 → 0x85984c): `v = (float)(u32)round((float)price · PriceModifier)`, then the tower's `Cost` modifiers,
+then the terrain factor, then Monkey Knowledge entries (rules +0x178: `v · mult + add` when the entry's upgrade mask matches),
+then `(int)(round(v / 5) · 5)`. Without knowledge that is BTD5's formula times the terrain factor.
+
+Sell price (0x859b64): `(int)((float)spent · SellPriceModifier)`.
