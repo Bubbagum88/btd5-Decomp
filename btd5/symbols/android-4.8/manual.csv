@@ -273,8 +273,8 @@ addr,name,level
 0x546f1c,CIceStatusEffect::OnRemove,ported
 0x54b98c,CNapalmStatusEffect::CNapalmStatusEffect,ported
 0x54bdcc,CNapalmStatusEffect::Update,ported
-0x542a04,CDamageOverTimeStatusEffect::CDamageOverTimeStatusEffect,documented
-0x542ad8,CDamageOverTimeStatusEffect::Update,documented
+0x542a04,CDamageOverTimeStatusEffect::CDamageOverTimeStatusEffect,ported
+0x542ad8,CDamageOverTimeStatusEffect::Update,ported
 0x540a40,CCrippleMOABEffect::CCrippleMOABEffect,documented
 0x540b14,CCrippleMOABEffect::OnApply,ported
 0x540e58,CCrippleMOABEffect::Update,ported
@@ -736,3 +736,4 @@ addr,name,level
 0x448850,CBloon::~CBloon,documented
 0x3db898,CTowerFactory::ApplySpecialtyWeaponModifiers,ported
 0x4befcc,CWeaponSlot::SetWeapon,documented
+0x542a48,CDamageOverTimeStatusEffect::Clone,ported

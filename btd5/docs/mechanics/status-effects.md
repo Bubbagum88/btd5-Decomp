@@ -193,10 +193,28 @@ So a frozen bloon stops moving and **sharp (Piercing) damage can't hurt it** unt
 * **Napalm** (0x8): `remaining -= dt; if remaining < 0: expired` (strict `<`). If `DamageRate >= 0`:
   `acc += dt; if acc >= DamageRate − 0.0001: acc -= DamageRate, TakeDamage(1.0)` and credit the tower
   (Update 0x54bdcc).
-* **DamageOverTime** (0x8000000, ctor 0x542a04: `+0x34 = DamageRate`, `+0x3c = RangeFromTower`): no
-  timer. Expires when the bloon is farther than `RangeFromTower` from the source tower
-  (`r² < dx² + dy²`, positions from vf +0x108). Damage: same `acc` rule as Glue (no epsilon). Its
-  `Clone` keeps `acc` (`+0x38`).
+* **DamageOverTime** (0x8000000, ctor 0x542a04 `(DamageRate, RangeFromTower, persists)`:
+  `+0x34 = rate`, `+0x38 = acc = 0`, `+0x3c = range`). The task passes its `DamageRate` (+0x1ac)
+  unmodified and `RangeFromTower` (+0x1dc), which the factory reads with scale 0.625 (0x3f13e4).
+  The task constructor (0x561240) never initializes +0x1dc (a second uninitialized field, like
+  `ApplyDelay`); every shipped DamageOverTime task sets it. Update (0x542ad8):
+
+  ```
+  if tower (+0x20) and range >= 0:
+      dx = tower.x − bloon.x; dy = tower.y − bloon.y          // vf +0x108 positions
+      if fmadd(dx, dx, dy·dy) > range·range: expired = 1     // the damage below still runs
+  if rate >= 0:
+      acc = dt + acc
+      if !(acc < rate): acc −= rate; TakeDamage(bloon, 1.0, type 0, 0)
+                        if bloon popped (+0x298) and tower: tower.AddPops(1, bloon) (vf 0x198)
+  ```
+
+  There is no timer; OnApply, OnRemove and vf7 are empty. `Clone` (0x542a48) copies rate, range,
+  persists/count (+0x28) and the tower, and **keeps** `acc`. The only shipped user is the Monkey
+  Sub's Bloontonium Reactor (`MonkeySubRadioactive.weapon`, slot 6: AreaOfEffect range 125 every
+  0.05 s, `DamageRate` 0.5, `NumPersists` −1, `RangeFromTower` 125 → 78.125). It is active only in
+  Submerge mode (`DisabledOnTargetModes` all others), and its filter skips bloons that already
+  have the status. Port: BTD5-bot `Kind::Dot` (before that the status did nothing in the sim).
 
 ## 7. Cripple MOAB (0x40)
 
