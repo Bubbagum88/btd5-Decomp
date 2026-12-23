@@ -20,7 +20,7 @@ Constructor 0x550e90 `(this, persistsArg)`:
 | +0x18 | f32 | remaining time for count-down effects (default 2.0) |
 | +0x1c | u8 | **expired** |
 | +0x20 | ptr | source tower (0x550eec; credited with pops) |
-| +0x28, +0x2c | i32 | the constructor argument (the task's `NumPersists`; not traced further) |
+| +0x28, +0x2c | i32 | persists and pops left: the constructor argument goes in both (see §2a, `NumPersists`) |
 
 Vtable slots: 0/1 dtors, 2 `Clone`, 3 `GetStatusFlag`, 4 `OnApply`, 5 `OnRemove`, 6 `Update(&dt)`,
 7 render, 8 `ModifySpeed(speed) → speed` (base 0x53dfc4 = identity), 9 base 0x550f2c.
@@ -48,13 +48,58 @@ for each effect:
 `CBloon::RemoveStatus(bloon, mask)` (0x448e6c): every effect whose flag is in `mask` gets `OnRemove`,
 its flag cleared, and is deleted.
 
+## 2a. `NumPersists`: how many pops an effect goes through (0x4488fc)
+
+`CBloon` 0x4488fc `(bloon, keep)` walks the status map in flag order. For each effect with
+`persists (+0x28) != −1`: `count (+0x2c) -= 1`. It collects the effects with `persists != −1` and
+`count == 0`, or every effect when `keep` is 0. Then, for each collected flag in order: `OnRemove`
+(vf5), delete, erase from the map, clear the status bit.
+
+Callers:
+* `PopBloon` 0x40197c, `keep = 1`, on the parent right after the `CBloonPoppedEvent`, only when there
+  are children to place, and before the children get their clones (step 3 below). So an effect
+  that is used up is not passed on.
+* `CBloonManager::Update` 0x402718, `keep = 1`, on a regrowing bloon after `CBloonUpgradedEvent`,
+  before the new bloon gets the clones.
+* `~CBloon` 0x448850, `keep = 0`: every effect gets `OnRemove` when the bloon is destroyed.
+
+So `NumPersists` counts layers. 1 (base Glue Gunner, base Ice Tower) stops at the first pop. 2 (Snap
+Freeze's Ice) lasts one layer down. −1 (Glue Soak) never counts. 0 (any task without the key)
+counts to −1 and never reaches 0 again, so it lasts forever.
+
+Constructor argument at each case of `CApplyStatusEffectTask::Fire` (0x5612d8):
+
+| persists | statuses |
+|---|---|
+| task `NumPersists` (+0x1b4) | Ice, Glue, Stun, IceShards, Permafrost, Slow, Sabotage, AbsoluteZero, AbsoluteZeroPermafrost, Daze, Vac, BloonChipperSuck, DamageOverTime |
+| 1 | BeeTarget, BeeSting, DamageMultiplier |
+| 1000 | MultiLayerDamage |
+| −1 | GlueOnTrack, Napalm, MoveToPath, Cripple, ViralFrost, Regen, Camo, SignalFlare, Foam, ShredBloon, MoveOnCurve |
+
+What each `Clone` (vf2) gives the child:
+
+| child (+0x28, +0x2c) | classes |
+|---|---|
+| parent's (+0x28, +0x2c) | Ice/AbsoluteZero, ModifySpeed (Permafrost, Slow, Sabotage), Napalm, Foam, Freeplay, MoveOnCurve, MoveToPath, SignalFlare, Vac, ViralFrost, Weapon (IceShards, GlueOnTrack), MultiLayer, DamageOverTime, DamageMultiplier, Regen, ShredBloon |
+| (parent +0x28, parent +0x28): the count starts over | Glue 0x5461b0, Stun 0x551c98, Daze 0x543934 (rebuilt through the constructor) |
+| (−1, parent +0x28) | Camo 0x53ffb4, Cripple 0x540a98 |
+| (parent +0x2c, parent +0x2c) | BloonChipperSuck 0x53f4bc |
+| (1, 1) | BeeSting 0x53dda8, BeeTarget 0x53ea28 |
+
+So a Glue with `NumPersists` of 2 or more never stops (each child starts at the full count), while a Slow
+with 2 stops at the second pop. A stung bloon's child is not stung. The bee's Popped observer
+checks for this and stings the first child again.
+
+Port: BTD5-bot `Bloon::persist_tick`, `Effect::{persists, count}` (stacked on #186). Not ported: the
+`~CBloon` pass (`OnRemove` for every effect of a destroyed bloon).
+
 **Pop children** (`CBloonManager::PopBloon` 0x401858):
 1. If the parent has a MultiLayerDamage effect with `Kill` and `−health > (float)RBE`: no children.
 2. For each child, when the parent has status 0x800 (byte +0x27d bit 3) and `health < 0`:
    `child.cashMult (+0x2b4) = (float)(u32)parent.cashMult`, then
    `child.TakeDamage(−parent.health, parent.lastDamageType (+0x310), 0)`. A child popped this way
    pays the tower like any pop. `TakeDamage` writes +0x310 only when the damage applies.
-3. Then every effect of the parent is `Clone`d (slot 2) and applied to the child with `force = 0`, so
+3. Then every effect the parent still has after §2a is `Clone`d (slot 2) and applied to the child with `force = 0`, so
    child immunities apply. Regen (0x200) clones also copy `+0x6c` for the first child list entry.
 4. Back in `CBloonManager::Update` (0x402278), `PopDeadChildren` (0x4016f4) pops every child that the
    overflow already popped (+0x298): `PopBloon` on it, remove it, collect its children; the collected
@@ -148,10 +193,28 @@ So a frozen bloon stops moving and **sharp (Piercing) damage can't hurt it** unt
 * **Napalm** (0x8): `remaining -= dt; if remaining < 0: expired` (strict `<`). If `DamageRate >= 0`:
   `acc += dt; if acc >= DamageRate − 0.0001: acc -= DamageRate, TakeDamage(1.0)` and credit the tower
   (Update 0x54bdcc).
-* **DamageOverTime** (0x8000000, ctor 0x542a04: `+0x34 = DamageRate`, `+0x3c = RangeFromTower`): no
-  timer. Expires when the bloon is farther than `RangeFromTower` from the source tower
-  (`r² < dx² + dy²`, positions from vf +0x108). Damage: same `acc` rule as Glue (no epsilon). Its
-  `Clone` keeps `acc` (`+0x38`).
+* **DamageOverTime** (0x8000000, ctor 0x542a04 `(DamageRate, RangeFromTower, persists)`:
+  `+0x34 = rate`, `+0x38 = acc = 0`, `+0x3c = range`). The task passes its `DamageRate` (+0x1ac)
+  unmodified and `RangeFromTower` (+0x1dc), which the factory reads with scale 0.625 (0x3f13e4).
+  The task constructor (0x561240) never initializes +0x1dc (a second uninitialized field, like
+  `ApplyDelay`); every shipped DamageOverTime task sets it. Update (0x542ad8):
+
+  ```
+  if tower (+0x20) and range >= 0:
+      dx = tower.x − bloon.x; dy = tower.y − bloon.y          // vf +0x108 positions
+      if fmadd(dx, dx, dy·dy) > range·range: expired = 1     // the damage below still runs
+  if rate >= 0:
+      acc = dt + acc
+      if !(acc < rate): acc −= rate; TakeDamage(bloon, 1.0, type 0, 0)
+                        if bloon popped (+0x298) and tower: tower.AddPops(1, bloon) (vf 0x198)
+  ```
+
+  There is no timer; OnApply, OnRemove and vf7 are empty. `Clone` (0x542a48) copies rate, range,
+  persists/count (+0x28) and the tower, and **keeps** `acc`. The only shipped user is the Monkey
+  Sub's Bloontonium Reactor (`MonkeySubRadioactive.weapon`, slot 6: AreaOfEffect range 125 every
+  0.05 s, `DamageRate` 0.5, `NumPersists` −1, `RangeFromTower` 125 → 78.125). It is active only in
+  Submerge mode (`DisabledOnTargetModes` all others), and its filter skips bloons that already
+  have the status. Port: BTD5-bot `Kind::Dot` (before that the status did nothing in the sim).
 
 ## 7. Cripple MOAB (0x40)
 
@@ -180,6 +243,53 @@ retargets the weapon at the owner bloon and calls the weapon's fire (vtable +0x6
 | 0x40 | expire right after the apply when `+0x2c == 1` |
 
 GlueOnTrack (weapon slot 2) and IceShards (slot 3) are plain `CWeaponStatusEffect`s.
+
+**The weapon.** `weapon` is the firing tower's slot weapon itself (0x4befc4), shared by every
+effect and clone, not a copy. `Fire` sets the weapon's target (+0xc0) to the owner bloon and
+ForceTargetWeaponOrigin (+0xd4) to 1, then calls `CWeapon::Fire` (0x53228c). With a target and
++0xd4 set, `CWeapon::Fire` fires from the target's position, in the direction target − tower.
+So the shards come out of the frozen bloon. The tower's own `CWeapon::Update` of an inactive
+slot does nothing (TryEngage needs +0x40), so a disabled slot fires only through the effect.
+
+**Which effects, with what arguments.** From `CApplyStatusEffectTask` (ctor 0x561240):
+
+| status | slot | fireMode | applyDelay | persists |
+|---|---|---|---|---|
+| IceShards (0x100) | 3 | task `FireMode` (+0x1d0) | task `ApplyDelay` (+0x1d4) | task `NumPersists` |
+| GlueOnTrack (0x4) | 2 | 0x20 (FireOnLastPop) | 0 | −1 |
+
+The task's `FireMode` defaults to 2 (FireOnPop). `ApplyDelay` (+0x1d4) is **never initialized**
+by the task constructor: it is whatever the allocator left, unless the JSON sets it. Every shipped
+IceShards task sets it (Ice Tower: `[FireOnApply, RemoveOnLastApply]`, `NumPersists` 2,
+`ApplyDelay` 1; Snap Freeze adjusts it by −1). Simulators should treat a missing key as 0.
+
+**Clone (vf2, 0x554ae0).** Copies flag, fireMode, weapon, applyDelay, persists and count
+(+0x28/+0x2c), the +0x14 pair and the owner. The popped-at-apply byte is reset to 0. The clone
+points the shared weapon's target at its own (base-default) owner field before copying the owner,
+which `Fire` overwrites anyway.
+
+**What this means for Ice Shards (delay 1, persists 2, mode 0x41).**
+1. The freezing hit applies it: delay 1 → 0, no fire. Count 2.
+2. The frozen bloon pops a layer with children: `NumPersists` counts it to 1 (§2a). The children
+   get clones (delay 0, count 1). Each child's `OnApply` fires the shards from that child, and
+   RemoveOnLastApply expires the clone at once (count 1).
+3. A layer that pops with no children never fires (OnRemove has no FireOnPop bit set).
+
+With Snap Freeze (delay 0) the hit itself fires as well. When the Ice runs out
+(`CIceStatusEffect::Update` 0x546fb8) and status bit 0x100 is set, the Ice marks the IceShards
+effect expired, so an unpopped bloon that thaws loses its shards.
+
+**GlueOnTrack (mode 0x20, persists −1).** The count stays −1, so the clones ride every layer.
+FireOnLastPop fires on remove only when the bloon popped after the apply and it is a Red (type
+flag 2, `GetTypeFlag` 0x448c34). The remove comes from the bloon's destructor: `~CBloon`
+(0x448850) calls 0x4488fc with `keep` 0, which counts every effect once more and then gives
+**every** effect `OnRemove` before deleting it (§2a). So the glue puddle drops where the last Red
+layer pops. The Glue Gunner's `GlueOnTrack` slot ships disabled; a specialty building enables it.
+
+Port: BTD5-bot `status.rs` (`Kind::Weapon`, `Bloon::destroy_effects`) and `Sim::run_bloon_fires`.
+Assumed there: the destructor pass runs right after the bloon's own pop or escape, before its
+popped children cascade (only the order of queued fires depends on it). Fires queued by effects
+are run after each phase, as pop credits are.
 
 ### Viral Frost (0x80) — `CViralFrostStatusEffect`
 Constructor 0x553b20: `CWeaponStatusEffect(flag 0x80, fireMode 8, weapon = tower slot 4,
@@ -326,7 +436,7 @@ ShredBloon, BloonChipperSuck and MoveOnCurve: see [bloonchipper.md](bloonchipper
 
 ## Not traced yet
 
-Vac (Supa-Vac), what `NumPersists` (+0x28/+0x2c) does in general, `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
+`Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
 
 ## Bee statuses
 

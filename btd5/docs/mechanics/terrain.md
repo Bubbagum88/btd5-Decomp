@@ -64,23 +64,39 @@ So inside a lake (bits 4) a circle counts as all water and as free of blocked an
 towers fail `AllCells(4)`. A tower that only partly overlaps a modifier fails every "all" test and passes an
 "any" test only when the bits match.
 
+### Which test reports the modifier
+`CMap::CanPlaceTower` (0x456480) passes its out pointer (x5) only to the path test `AnyCell(2)`, the
+water test `AllCells(4)` and the land test `AnyCell(4)`. The final blocked test `AnyCell(1)` and the
+land-and-water branch pass null. The rectangle twin (0x456700) does the same, except that its land
+test uses a local out and copies it to the caller's only when the caller's is still null.
+
 ### Circle modifier (`CCircleMapMaskModifier`, centre c, radius R)
-* Circle inside, vf3 0x555b3c: `r <= R` and `fmadd(px − cx, px − cx, (py − cy)²) <= (R − r)²`.
+* Circle inside, vf3 0x555b3c: `R >= r` and `fmadd(px − cx, px − cx, (py − cy)²) <= (R − r)²`.
 * Circle overlaps, vf5 0x555ce0: `fmadd(px − cx, px − cx, (py − cy)²) <= (R + r)²`.
-* Rect inside, vf2 0x555ad0: all four corners within R (`dx² + dy² <= R²` each; float order not checked).
-* Rect overlaps, vf4 0x555b7c: centre inside the rect (0x7612f0), or any edge meets the circle (0x760f40).
+* Rect inside, vf2 0x555ad0: all four corners within R. With `dx0 = minX − cx`, `dx1 = maxX − cx`
+  (same for y): `fmadd(dx0, dx0, dy0²)` is checked first, then `fmadd(dx1, dx1, dy0²)`,
+  `fmadd(dx0, dx0, dy1²)` and `fmadd(dx1, dx1, dy1²)`, each `<= R²`.
+* Rect overlaps, vf4 0x555b7c: the modifier's centre strictly inside the rect (0x7612f0:
+  `minX < px < maxX` and `minY < py < maxY`), or an edge meets the circle (0x760f40, segment mode,
+  edges in the order top, left, right, bottom).
 
 ### Area modifier (`CAreaMapMaskModifier`, centre c, size (W, H))
 * Circle inside, vf3 0x555e1c: `r <= W/2` and `!(H/2 < r)`, then `|px − cx| <= W/2 − r` and
   `|py − cy| <= H/2 − r` (`Math::FabsD` 0x821e20 on doubles; the right side is a float difference widened).
-* Circle overlaps, vf5 0x555f94: the circle's centre inside the area box (0x7612f0), or any of the four box
-  edges meets the circle (0x760f40).
-* Rect overlaps, vf4 0x555ed4: `|rect centre − c| <= rect half size + area half size` on both axes.
+* Circle overlaps, vf5 0x555f94: the area box is `min = fmsub(W, 0.5, cx)`, `max = W + min` (same for y).
+  True when the circle's centre is strictly inside it (0x7612f0), or a box edge meets the circle
+  (0x760f40, top, left, right, bottom).
+* Rect overlaps, vf4 0x555ed4: `|(min + max)·0.5 − c| <= (max − min)·0.5 + W·0.5` on x, then the same on y
+  (the abs on the widened double, the right side a float sum widened).
 * **Rect inside, vf2 0x555d44, game bug:** it checks the rect half sizes against `W/2`, `H/2`, then
   `|0 − cx| <= W/2 − w/2` and `|0 − cy| <= H/2 − h/2`. It uses 0, not the rect's centre
   (`movi d12, #0` at 0x555da0, then `fsub s0, s12, s0`). So a rectangle-footprint tower is never "inside"
   a pontoon unless the pontoon sits near the origin.
 
+Ported in BTD5-bot (`placement::MaskModifier`, `can_place_with`, `Sim::mask_mods`; `Tower::carrying`
+is +0x136, which the Temple's sacrifice skips). The segment test 0x760f40 was already ported for
+tower overlaps.
+
 ## Not traced
-The +0x1e8 flag's reader; the segment test 0x760f40 and point test 0x7612f0 exactly (the rect-overlap and
-area-overlap cases rely on them).
+The +0x1e8 flag's reader. `OnTowerSpawned` subtasks are not ported (no shipped `ChangeTerrain` task has
+any).
