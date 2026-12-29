@@ -60,10 +60,30 @@ A tower with a parent dies when the parent is removed (`CBaseTower::vf53` 0x4b77
 +0x184 = 1), and its pops are credited to the parent too (`CBaseTower::vf51` 0x4b718c forwards
 to the parent's vf 0x198).
 
+### `UseParentTowerUpgradeLevel` (0x56d42c)
+
+`owner` here is the firing tower (task +0xd0), whether or not `HasParentTower` is set. Each
+`UpgradeTower(t, path, pay 0)` (0x441010) looks up **the new tower's own** upgrade file (by its
+type, 0x390d24) and applies the next level with 0x3de144. Only if that succeeds does it raise the
+level (`IncrementPathLevel` 0x4b9418). Then it runs the sprite refresh (0x3db2d8), the upgrade
+event and the placement-fire refresh (0x4b7320). There is no price, and the path lock is not
+checked (the upgrade screen checks it before calling).
+
+Shipped users: only the Engineer's `SpawnTurret` / `SpawnTurretTier4` (Shadow Double sets it
+false). `MonkeyEngineerSentry.upgrades` (and `…Tier4`) mirrors the Engineer's eight upgrade
+names, but every block is empty except **Sprockets** (path 1, tier 3: `WeaponUpgrade` slot 0
+`CooldownTime` −0.27). So an Engineer at x/3 or x/4 builds sentries whose gun fires every
+0.66 − 0.27 = 0.39 s. The other tiers only raise the sentry's levels. Neither sentry has a
+`PlacementFiringSequence`, so the refresh fires nothing.
+
+BTD5-bot: `Sim::create_tower` with `Sim::template_upgrades` (the env loads
+`UpgradeDefinitions/<template>.upgrades`). Assumed there: no such upgrade rebuilds a weapon slot
+(none shipped), so no weapon files are loaded.
+
 ## Port
 
 BTD5-bot #104: `create_tower.rs`, `Sim::create_tower`, `Sim::pending_towers`, `Tower::life`,
-`random_fire.rs` placement spots. Not ported: `UseParentTowerUpgradeLevel`, tint, subtasks,
+`random_fire.rs` placement spots. Not ported: tint, subtasks,
 +0x135/+0x137/+0x1f8, the +0x188→+0xf0 early return, pop forwarding. The sentries need the
 `Effect` task, which fires its subtasks when its sprite timeline or `Duration` ends (vf3 0x571408,
 vf53 0x5712dc); not ported.
