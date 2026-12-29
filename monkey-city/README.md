@@ -31,4 +31,4 @@ Which tiles can be attacked, and skipping easy battles: [`docs/tile-attacks.md`]
 How a tile battle starts (track, lives, cash, rules, pop cash): [`docs/battle-setup.md`](docs/battle-setup.md).
 Store (StoreItems.json load, tab filter, sale offers, purchase grants): [`docs/store.md`](docs/store.md).
 Tower research rules (check, timers, Bloonstone finish price, rewarded-ad speedup): [`docs/research.md`](docs/research.md).
-Byte matching (NDK r12b compiler, matched functions, library identification): [`docs/matching.md`](docs/matching.md).
+Byte matching (NDK r13b compiler, matched functions, library identification): [`docs/matching.md`](docs/matching.md).

@@ -7,22 +7,28 @@
 // MATCH 0x6817e0 _ZN12CITY_FORMULA11CaptureCashERKiRKfS1_S1_S1_
 // MATCH 0x681818 _ZN12CITY_FORMULA7ProductERKiS1_
 // MATCH 0x681828 _ZN12CITY_FORMULA18CaptureBloonstonesERKiRKfS1_
-// MATCH 0x68184c _ZN12CITY_FORMULA18CaptureBloontoniumERKiRKfS1_
+// MATCH 0x68184c _ZN12CITY_FORMULA18CaptureBloontoniumERKiRKbRKfS1_
 // MATCH 0x681854 _ZN12CITY_FORMULA13SumDifficultyERKjRKfS3_
 // MATCH 0x681870 _ZN12CITY_FORMULA11CaptureTierERKmRKfS3_S3_
 // MATCH 0x6819c4 _ZN12CITY_FORMULA14CaptureTierOneERKjRKfS1_S3_
-// NEAR  0x681b14 _ZN12CITY_FORMULA17DifficultyForTierERKiRKmRKf
+// MATCH 0x681b14 _ZN12CITY_FORMULA17DifficultyForTierERKiRKmRKf
 // MATCH 0x681b9c _ZN12CITY_FORMULA8GetFlagAEv
 // MATCH 0x681ba8 _ZN12CITY_FORMULA8SetFlagAEb
 // MATCH 0x681bb8 _ZN12CITY_FORMULA8GetFlagBEv
 // MATCH 0x681bc4 _ZN12CITY_FORMULA8SetFlagBEb
 // MATCH 0x681cdc _ZN12CITY_FORMULA10DurationMsEj
 // MATCH 0x681d08 _ZN12CITY_FORMULA5EightEv
+// MATCH 0x6822b8 _ZN12CITY_FORMULA15BloontoniumMadeERKdf
+// MATCH 0x6822dc _ZN12CITY_FORMULA18DifficultyForLevelERKmRKb
 // MATCH 0x681d10 _ZN12CITY_FORMULA4FourEv
-#include "mc_min.h"
+#include "fixed_formulae.h"
 
 // Cash per Bloonstone, a protected value (0x1573f20).
 extern ObfuscatedUInt g_cashPerBloonstone;
+// Most that a contested Monkey vs Monkey tile adds to its difficulty (0x1573fb0).
+extern ObfuscatedInt g_maxExtraDifficulty;
+
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 namespace CITY_FORMULA {
 
@@ -69,7 +75,7 @@ int Product(const int &a, const int &b) { return b * a; }
 int CaptureBloonstones(const int &fixed, const float &perD, const int &d) {
   return (int)((float)fixed + perD * (float)d);
 }
-int CaptureBloontonium(const int &, const float &, const int &) { return 0; }
+int CaptureBloontonium(const int &, const bool &, const float &, const int &) { return 0; }
 
 float SumDifficulty(const unsigned &a, const float &b, const float &c) { return a + b + c; }
 
@@ -97,7 +103,6 @@ int CaptureTierOne(const unsigned &cityLevel, const float &d, const unsigned &di
   return CaptureTier(cityLevel, d, difficulty, track) + 1;
 }
 
-// NEAR: same maths, the two table loads are scheduled differently.
 float DifficultyForTier(const int &tier, const unsigned long &cityLevel, const float &scale) {
   // Capture tier bands as (low, high) pairs.
   static const float kRange[] = {0.f, .55f, .55f, .8f, .8f, 1.1f, 1.1f, 1.4f, 1.4f, 1.8f,
@@ -106,11 +111,11 @@ float DifficultyForTier(const int &tier, const unsigned long &cityLevel, const f
   float d = (float)cityLevel * scale;
   if (d < 6.f && t > 3) t = 3;
   if (d < 10.f && t > 4) t = 4;
-  float lo = kRange[(unsigned)t * 2];
-  if (t == 5) return d * lo;
   float hi = kRange[(unsigned)t * 2 + 1];
+  float lo = kRange[(unsigned)t * 2];
   if (t == 0) return d * hi;
-  return d * (hi + lo) * 0.5f;
+  if (t == 5) return d * lo;
+  return d * (lo + hi) * 0.5f;
 }
 
 static bool s_flagA, s_flagB;   // 0x15740a0, 0x15740a1; meaning not traced
@@ -126,4 +131,12 @@ unsigned long DurationMs(unsigned n) {
 }
 unsigned Eight() { return 8; }
 unsigned Four() { return 4; }
+
+int BloontoniumMade(const double &seconds, float multiplier) { return (int)(seconds / (30.0 / (double)multiplier)); }
+
+// Difficulty of a Monkey vs Monkey tile. The extra part is there while the tile is marked (+8 of the tile).
+int DifficultyForLevel(const unsigned long &level, const bool &extra) {
+  float more = MIN(g_maxExtraDifficulty.Get(), level * 0.2f);
+  return level + (extra ? (int)more : 0);
+}
 }

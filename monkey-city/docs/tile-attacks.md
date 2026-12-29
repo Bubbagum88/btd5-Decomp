@@ -48,6 +48,10 @@ The panel offers an instant win (its state 2) when 0x921e54 passes:
 * the tile has no special mission (+0x178);
 * it isn't a Monkey vs Monkey tile, a Bloon attack on the city, or the Bloon Beacon tile (manager +0x154).
 
+The panel's difficulty (0x922c90) and capture tier (0x91cd70) come from the tile. A Monkey vs Monkey tile uses
+the city level instead, plus `(int)min(level * 0.2, 2)` while the tile is marked (0x6822dc, cap set at 0x1e82b4; mark = +8 of the match
+tile, meaning not traced). Its tier is `CaptureTierOne(level, D, D, 1)`. The Beacon tile asks its own manager (0x74ef04).
+
 Accepting sends `CStartAttackEvent` with +9 = 1. 0xa69908 then fills `SAttackResults` (screen +0x828) with
 +0 = 1 (skipped) and +1 = 1 (won), and opens the results panel without loading a map.
 

@@ -39,7 +39,7 @@ node+0x3c0 + 8·i. The fold reads it at info+0x3d0 + 8·i, which is assumed to b
 
 While building the battle `CGameRules` (screen+0x690, later systems+0x1b8), the screen walks the
 knowledge definitions (systems+0x180, a hash table; its order is not traced). For each tree it gets
-`points = 0x803d14(systems+0x1a8, info+0x4c)` and, for i in `0 .. min(points, 15)` with a non-null
+`rank = 0x803d14(systems+0x1a8, info+0x4c)` (0 to 15, the number of rank thresholds that the points at profile +0x958 reach, 0x803d34) and, for i in `0 .. min(rank, 15)` with a non-null
 RulesMod `m`, it applies the following in order:
 
 ```
