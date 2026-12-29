@@ -108,10 +108,17 @@ JSON keys: `MoneyRange`, `LivesRange`, `MonkeyMoneyRange` ([min,max]), `MoneyMul
 
 * **Fire** (vf51, 0x56bb44): three tower-RNG draws, in order money, lives, monkey money. Each is
   `(int)Lerp(min, max, r · 2^-31)` with `Lerp` 0x821f4c = `fma(max − min, t, min)`. With `Bank`
-  the money is deposited into the tower's bank weapon (0x532970) and the task ends.
+  the money is deposited into the tower's bank weapon (0x532970) and the task ends. Fire's
+  arguments are the position (s0, s1) and direction (s2, s3); its last step starts the movement
+  (+0x168, `CForwardMovement::Init` 0x58e5e8, see projectiles.md): a banana is thrown from the farm
+  along the RandomFire offset at `Speed · 0.625` and slows by `SpeedDecay` per frame (BananaFarm:
+  156.25 px/s, 0.95, so it travels at most `156.25 · dt / 0.05` ≈ 52 px at 60 fps), bouncing
+  inside the play area (`KeepOnScreen`).
 * **Update** (vf3, 0x56bd3c): advances the timer by dt. Once it passes `Duration` (when ≥ 0),
   `GivesCashWhenExpired` collects (no manual bonus, since the timer is past duration); otherwise
-  the collectable just dies.
+  the collectable just dies. If it did not expire this frame, the movement updates (vf 0x30) while
+  +0x1f1 is set (ctor stores `0x00010101` at +0x1f0: +0x1f0, +0x1f1, +0x1f2 = 1, +0x1f3 = 0), then
+  the sprite (+0x1a0, vf 0x18).
 * **Collect** (0x56bdfc): `mult = MoneyMultiplier` (+0x1bc); if `BonusMultiplierForManualCollection > 0` and
   `timer ≤ Duration`, `mult += bonus` (money only). In co-op, a collectable whose tower's player
   (+0x2f4) is not the local player gives nothing and skips to step 3. Otherwise:
@@ -195,6 +202,33 @@ mode gates, the co-op gate.
   * Reads `NumPersists` → +0x1d0 (chains started per fire), `NumJumps` → +0x1d4 (hops per chain)
     and `CutOffDistance` × 0.625 → +0x1d8 (maximum hop distance).
   * Each hop waits 0.05 s, and the bolt lingers 0.65 s after the last hop.
+* **CollectCollectables** (`CCollectCollectableTask`, type 27, ctor 0x56a294, 0x1e0 bytes):
+  Banana Farmer and Banana Farmer Pro (`Range` 100) and the Bloonchipper's always-on
+  `BloonchipperCollect` weapon (`Range` 110); all with `Speed` 300 and `CollectionDelay` 0.5, weapon
+  cooldown 0 and `RequiresTargetToFire` false, so they fire every tick.
+  * CreateTask (at 0x3f0820): `Range` → +0x1b4 and `Speed` → +0x1b0 (`ReadFloat`, **not** ×0.625),
+    `CollectionDelay` → +0x1d4, `EnableSlots` (int list) → +0x1b8, `AnimateOnCollection` → +0x1d0.
+    +0x1dc is only zeroed (ctor) and copied (clone 0x56a338); nothing sets it.
+  * Fire (vf51 0x56a44c): target (+0x1a8) = the tower's position. 0x56a500 lists the weapon tasks of
+    type 13 (collectables) within `Range` of the fire position (0x446cb0: a linear scan of the task
+    list, `fma(dx, dx, dy·dy) <= r·r`) and takes the first that is claimable and alive (0x56b948:
+    collectable +0x1f2 set, +0xd8 clear) and not `ClickOnly` (+0x1ef). (`ClickOnly` with
+    `AllowMagnetCollection` (+0x1f0) would pass only with task +0x1dc, so `AllowMagnetCollection` has
+    no effect.) The pick gets +0x1f2 = 0, so no other collector takes it. None: the task ends.
+  * Update (vf3 0x56a5ec): ends when its collectable is gone or dead. Else `elapsed (+0x1d8) = dt +
+    elapsed`; from `CollectionDelay <= elapsed`: collectable +0x1f1 = 0 (its own movement stops) and
+    one pull step (0x56a724): `d = target − pos`, `d /= sqrt(fma(dx, dx, dy·dy))` unless 0,
+    `pos = pos + (d·Speed)·dt`; with `r = target − pos` it keeps going while `fma(rx, rx, ry·ry) > 4`
+    and `fma(rx, dx, ry·dy) >= 0`, else it snaps onto the target. On arrival: collect (0x56bdfc), the
+    tower's collect animation with `AnimateOnCollection` (0x4b6f98), and while a round runs
+    (systems+0xf8 +0x34) every `EnableSlots` index below the slot count gets the slot's active flag
+    (+0x10) set; then the task ends.
+  * `CCollectableTask::Update` (0x56bd3c) runs the lifetime only while +0x1f2 is set, so a banana
+    being pulled in never expires, and its movement only while +0x1f1 is set. The ctor sets
+    +0x1f0..+0x1f2 to 1.
+  * vf53 (0x56a854, the collectable-removed hook): +0x1a0 = 0, dead.
+  * Ported in BTD5-bot (collectable positions stay at the fire position there: their own movement
+    is not ported yet).
 ## 6. Saves
 
 * `CGameProfile::Save` (0x465c08) writes `Game.save`, including:
