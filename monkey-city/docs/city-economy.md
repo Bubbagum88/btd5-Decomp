@@ -1,0 +1,140 @@
+# City economy (Monkey City Android 1.13)
+
+What buildings cost, how many a city may own, power and storage, and the income of farms and
+Bloontonium factories. Rust: `monkey-city/sim/src/buildings.rs` in BTD5-bot. Related:
+[buildings.md](buildings.md) (upgrade files), [research.md](research.md), [rewards.md](rewards.md).
+Addresses are image offsets. "Manager" is `CCityManager`, "city" is `CCity`.
+
+## Capturing a tile costs no cash
+
+`CCity::SpendCash` (0x7e9f5c) has these callers, each with a reason string:
+
+| Reason | Callers |
+|---|---|
+| `BuyingBuilding` | 0xac5da4, 0xaca568 |
+| `MoveBuilding` (amount 0) | 0xac5da4 |
+| `ResourceUpgrade` | 0x9db44c, 0x9dc004 |
+| `TowerUpgrade` | 0x8e3a6c, 0x8e4e08 |
+| `BloonUpgrade` | 0x888760, 0x889bbc |
+| `Boss Activation` | 0x944254 |
+| `PVP Loss` | 0xa6c158 (`ApplyReward`) |
+| from Lua | 0xb17f1c |
+
+City cash (+0x1d0) is otherwise written only by `AddCash` 0x7e7f18 and 0x7e6e30. So an attack on a tile
+is free. The only optional prices are the Bloonstone supply crate and bonus tower ([store.md](store.md)).
+Which tiles may be attacked: [tile-attacks.md](tile-attacks.md).
+
+## Building definition fields
+
+Loader 0x6c4ebc, offsets into the definition (obfuscated ints):
+
+| Offset | Key | Default |
+|---|---|---|
+| +0x60 | `monkeyMoneyCost` | 0 (assumed) |
+| +0x70 | `bloonstoneCost` | 0 (assumed) |
+| +0xb0 | `timeToBuild`, minutes | 0 (assumed) |
+| +0xc0 | `mob_minTownLevelAdjusted` | 1 |
+| +0xd0 | `mob_numAtMinLevel` | -1 |
+| +0xe0 | `levelsPerBuild` | 0 |
+| +0xf0 | `powerUsed` | 0 (assumed) |
+| +0x100 | `xpGivenForBuilding` | 0 (assumed) |
+| +0x1a0 | `requiresMission` (index in the 15-name table at 0x15bc398, 0x861ac4) | empty |
+| +0x1b8 | category: 0 Tower, 1 Upgrade, 2 Special, 3 PVP, 4 Resource, 5 Decorations | |
+
+## How many: 0x7157b0
+
+`n = mob_numAtMinLevel`, `min = mob_minTownLevelAdjusted`, checked in this order:
+
+1. `n < 0`: unlimited (returns n).
+2. `level < min`: 0.
+3. `level > 34` and the building is the Windmill or Watermill: unlimited.
+4. `levelsPerBuild == 0`: 1. `n` is ignored.
+5. `n + (level - min) / levelsPerBuild` (integer division).
+
+## What blocks a purchase: 0x715364
+
+Returns a mask; 0 means it can be bought.
+
+| Bit | Condition |
+|---|---|
+| 0x01 | a `requiresMission` entry has no owned tile (0x715b3c counts owned tiles whose bits 13..16 of +0x160 are that mission; 15 = none) |
+| 0x02 | `level < min` and no stored copy (0x7ff0d8, profile +0x180) |
+| 0x04 | the **first** `requiresBuilding` has no finished copy (0x715648); later entries are ignored |
+| 0x08 | limit > 0 and limit <= copies in the city, finished or not (0x715928). A limit of 0 does not set it |
+| 0x10 | cash < cost |
+| 0x20 | Bloonstones < cost |
+| 0x40 | `powerUsed != 0` and capacity − used < `powerUsed` |
+
+Placing (0xac5da4, and 0xaca568 after a top-up panel) checks power, cash and Bloonstones again and
+spends them. A stored copy is placed for free, with no such checks. If the cost is above the city's cash
+capacity the game shows a capacity panel instead of the cash top-up.
+
+## Building a building
+
+`PlaceBuilding` 0x71a2d4 → 0x8ec278. The timer runs `timeToBuild * 60` seconds; 0 is finished at once.
+Power is used from placement (0x718f34), but capacity comes only when it is finished (0x77c6a8 → 0x719050):
+
+| Building | Adds | To |
+|---|---|---|
+| Windmill, Watermill | tier `Value` | power capacity, manager +0x220 |
+| Monkey Bank | tier `Value` | cash capacity, manager +0x230 (read through 0x721e70) |
+| Bloon Inflation Factory | 100 (0x158e6c0), any tier | Bloontonium capacity, manager +0x240 |
+
+A new resource building is tier 1 (+0x2b), so `tier1_*` in `ResourceUpgrades.json` is the plain building
+and `tier1_Cost` is never charged. 0x71894c takes the capacity (and the power use) away again. It is not
+called when a building is damaged, so damaged mills and banks still count.
+
+Finishing gives `xpGivenForBuilding` city XP (`CCityScreen::vf52` 0xa6fd24).
+
+**Quirk:** a finished resource upgrade (0x7194d0) runs 0x71894c, which also subtracts `powerUsed` from the
+used power, and nothing adds it back (0x718f34 is only called from 0x8ec278). Used power therefore looks
+too low by `powerUsed` until the city is loaded again. Read from the code, not checked in the game, and not
+in the simulator.
+
+## Resource upgrades
+
+Start (0x9dc004 → 0x77fc50): the panel needs `level >= tierN_RequiredLevel` (0x9dc3e0), then spends
+`tierN_Cost`; the timer is `tierN_TimeToUpgrade * 60` s. End (0x77cf2c → 0x7194d0): tier + 1, capacities
+swapped, `tierN_XP` city XP (vf55 0xa70d68). For a farm the income clock restarts (0x8a76d4), so
+**uncollected cash is lost**: collect before starting, since a farm can't be tapped while it upgrades.
+
+## Farm and factory income
+
+`CCollectionTimer` (0x8a6bfc) belongs to a Banana Farm (type +0x12c = 0) or a Bloon Inflation Factory (1).
+Its clock is the building's +0x08 in seconds, set when construction ends. Amount waiting (0x8a808c), with
+`t = (double)(now - clock)`; a clock in the future is set to now:
+
+* **Farm:** `(int)(t / (double)s)`, `s` = 10.0f at tier 1, else 5.0f. During the `bmc_bountifulharvest`
+  event `s` is divided by the event multiplier (+0x188), when the city level reaches the event's +0xf4.
+  So 360 cash per hour at tier 1, 720 above.
+* **Factory:** 0x6822b8, `(int)(t / (30.0 / (double)m))`, `m` = 1 or the `bmc_meltdown` multiplier:
+  120 per hour.
+
+0x8a79dc clamps it to the timer's cap. The cap is the tier `Value`; for a farm 0x8a856c raises it to
+`Value + (int)((float)Value * (float)barns * 0.1f)`. `barns` (manager +0x250, 0x71a9d0) counts finished,
+undamaged buildings whose `populationType` is tower flag bit 63 (BananaFarmer): the Banana Barn.
+
+Collecting (`Collect` 0x8a7834) by tap needs a finished, undamaged building with no upgrade or research
+running (0xa5d8dc), and at least 1 waiting.
+
+* **Farm (0x8a7ad4):** `room = capacity - cash`. All of it if it fits, and the clock is set to now.
+  Otherwise `room` is added and the clock becomes `now - (int)((float)rest * s)` (0x8a7c88), so the rest
+  stays in the farm. With no room nothing changes.
+* **Factory:** collected by the city screen as soon as 1 is waiting. The clock is reset **before** the room
+  check, so what doesn't fit is lost. `AddBloontonium` 0x7e9dbc also clamps the stock to 200 (0x15b21c0).
+
+## Removing and cancelling
+
+* Construction (0xa608d8): if `remaining > total / 2`, `cost / 2` cash back, else nothing. Bloonstones are
+  not returned.
+* Resource upgrade (0xa608d8 → 0x780364): same rule, `(float)cost * 0.5f`.
+* A finished building gives nothing back.
+* Removing a building (0x71b444, 0x71ba30) sends `CBuildingDemolishComplete`, whose handler (`vf53`
+  0xa70450) adds `xpGivenForBuilding` to the city's **XP debt** (+0xa0, see [rewards.md](rewards.md)).
+  Rebuilding therefore gives no net XP. The handler doesn't check whether the building was finished.
+
+## PvP loss: 0x71ac10
+
+`ApplyReward` passes a damage budget. The city's finished, undamaged Tower buildings are shuffled
+(`std::__rs_get`) and broken one by one (0x77e580), each taking its `monkeyMoneyCost` from the budget, until
+the budget is <= 0. Not in the simulator (no player-vs-player there).
