@@ -12,11 +12,13 @@ Source: Ghidra decompile, 2026-12-06. Image offsets as in `symbols/android-4.8/*
 ## Forward movement — `CForwardMovement::Update` (0x58e768)
 ```
 speed  = modifierStack.Evaluate(baseSpeed)          // upgrades/buffs
-step   = normalize(direction) * speed * dt
+step   = ((speed*dir.x)*dt, dt*(speed*dir.y))      // dir is unit (normalised at Init)
 pos   += step
-if rebound:                                         // off the play-area edges
-    clamp pos to playArea inset by radius; negate the matching direction component
-travelled += |step|
+if KeepOnScreen (+0x31):                            // bounds 0x5c4968, b = KeepOnScreenBuffer (+0x24)
+    per axis, x then y: if v < min+b or v > max-b:
+        v = min(max(v, min+b), max-b)               // as doubles, 0x821ea4
+        dir component = -dir component              // bounce
+travelled += sqrt(fma(sx, sx, sy*sy))
 if cutoff > 0 and travelled >= cutoff: OnCutoff(); if terminateAtCutoff: destroy
 baseSpeed *= speedDecay                             // PER UPDATE, not per second
 ```
@@ -26,6 +28,18 @@ CutOffDistance (+0x1c), SpeedDecay (+0x18), KeepOnScreen, KeepOnScreenBuffer, Te
 (+0x32), Direction }`. `Speed` and `CutOffDistance` are read at scale 0.625 (towers-and-timing §0).
 The field called acceleration above is `SpeedDecay`; no file uses an `Acceleration` key.
 **Sim note:** acceleration is frame-based, so the simulator must use the game's tick.
+
+**Init** (vf 0x28, `CForwardMovement::Init` 0x58e5e8, args task, ?, &pos, &dir): with `KeepOnScreen`
+the start position is clamped the same way **without** flipping the direction; then the direction
+(unless +0x30) is stored and divided by `sqrt(fma(dx, dx, dy·dy))` when that is non-zero; SetPosition;
+cutoff `+0x1c = stack.ProjectileCutOff(cutoff)` (0x4bc7c4).
+
+**KeepOnScreen bounds** (`GetPlayerPlayArea` 0x5c4968, for the task's tower player +0x2f4): the map's
+play area (`CMap` +0x48 min x, +0x4c max x, +0x50 min y, +0x54 max y). In co-op (screen +0x6e4) the
+x range is split at `(min_x + max_x) · 0.5`: player 0 keeps the low half, any other player the high
+half, so each player's bananas and crates bounce inside their own side.
+Every shipped `KeepOnScreen` movement is on a `Collectable` (BananaFarm 250/0.95, SupplyDropPlane
+250/0.95, VitalSupplies 250/0.96, BloonTrap 0/0.95; Bloon Hunt drops with buffer 20).
 
 ## Broad phase — `CBloonManager::CollideProjectile` (0x402fb0)
 - Uniform grid, **24 × 16 cells** (indices clamped to 0..23 / 0..15); cell size at
