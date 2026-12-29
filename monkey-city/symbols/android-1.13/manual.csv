@@ -279,3 +279,11 @@ addr,name,level
 0x921ff8,CAttackTileInfoPanel::HasUsableTower,documented
 0xa69908,CCityScreen::StartOrSkipBattle,documented
 0xa5d4ac,CCityScreen::ShowTilePin,documented
+0xacab98,CTileBuildingOverlay::CanPlaceHere,ported
+0xacad58,CTileBuildingOverlay::IsBlocked,documented
+0xacb0ac,CTileBuildingOverlay::TilesAllow,ported
+0x786c44,BuildingDefinition::TerrainAllowed,ported
+0x786f60,BuildingDefinition::TerrainRequired,ported
+0x8f460c,FindObjectInCells,documented
+0x7b7ba0,PlaceStartingBuildings,ported
+0x7e6ac8,CCity::Reset,documented
