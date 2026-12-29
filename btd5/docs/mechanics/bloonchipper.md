@@ -1,4 +1,4 @@
-# Bloonchipper: BloonStore, ShredBloon, Suck, MoveOnCurve, Daze
+# Bloonchipper: BloonStore, ShredBloon, Suck, MoveOnCurve, Daze, Vac
 
 Addresses are image offsets. Ported in BTD5-bot #127.
 
@@ -83,9 +83,47 @@ The base Bloonchipper weapons (`Bloonchipper`, `BloonchipperLead`, `Bloonchipper
 * OnApply (0x543704), OnRemove (0x543a84) and Draw (0x543918) only handle the `confused_status.json`
   sprite.
 
+## Vac (`CVacStatusEffect`, flag 0x1000000, ctor 0x55280c): Supa-Vac
+The `BloonchipperSupaVac` weapon (manual ability, cooldown 40) fires a `TimerFire` (0.2 s, 40 loops = 8 s)
+whose `AreaOfEffect` (range 140, all targets) applies `VacStatus` (`Duration` 8) to bloons not already
+Sucked, Vac'd or Shredded. MOAB-class bloons are immune (their `StatusImmunity`).
+
+Fields: duration +0x14, remaining +0x18, expired +0x1c, tower +0x20, pull offset +0x58, arrived byte
++0x60, saved render layer +0x64. The ctor sets remaining = duration, +0x30 = 1 and stops-movement
+(+0x10) = 1. **Neither the ctor nor the clone writes +0x60**, so a fresh effect's arrived flag is
+whatever the heap held (game bug; a non-zero value skips the pull and starts the shake at once).
+
+* Factory case 0x1000000: `CVacStatusEffect(StatusDuration(Duration))`.
+* OnApply (0x552a28), with a tower: a dead tower (+0x184) only sets expired. Else
+  `d = bloon − tower`; `len = sqrt(fma(dx, dx, dy*dy))` (`fmla`); `d /= len` unless 0;
+  `offset = (r + r) * d` with `r` = the tower's `PlacementRadius` (+0x1d0). Subscribes to
+  `CBloonPoppedEvent` and `CTowerRemovedEvent`; `RemoveStatus(MoveOnCurve 0x400000)`; then with
+  `w = GetWeapon(last slot)` (0x4befc4 on `slots.end[-1]`): `remaining = fmax(duration − w.timer (+0x60), 0)`,
+  so every pulled bloon lets go when the ability's 8 s end. Render layer +0x28c = 4.
+* Update (0x552c7c), when not expired: `remaining -= dt`; if `remaining < 0` (`b.pl`): expired, apply
+  `CMoveToPathStatusEffect(min 0.95, max 1.0, mask 0x23)` with the Vac's tower, forced, and drop the bloon
+  pointer. Else with a tower, `target = offset + tower position`:
+  * not arrived: `d = target − pos`; if `fma(dx, dx, dy*dy) <= 5.0` set arrived and return (no move);
+    else `d /= sqrt(..)` (unless 0), `pos = pos + (d * 50) * dt` (vector `fmul`, `fmul`, `fadd`).
+  * arrived: `u = (float)(u32)NextRandom(tower) * 2^-31`, `v = Lerp(-1, 1, u)` (0x821f4c),
+    `j = (v * 50) * dt`, `pos = target + (j, j)`. The same `j` on both axes, so the bloon shakes along
+    the diagonal, and each Vac'd bloon draws once per tick from the tower's RNG.
+* `CBloonPoppedEvent` for its bloon (0x552e90): `CMoveToPathStatusEffect(1.0, 1.0, 0x23)` with the tower,
+  forced (one RNG draw, distance unchanged). `PopBloon` (0x401858) dispatches the event **before** it places
+  the children and clones the statuses, so the children inherit this MoveToPath (snapping them back toward
+  the path) as well as a Vac clone (pulling them to the tower again). Both run; MoveToPath (flag 0x10) first.
+* `CTowerRemovedEvent` for its tower (0x552fa8): expired; if it still has a bloon,
+  `CMoveToPathStatusEffect(1.0, 1.0, 0x23)` with that tower, forced.
+* OnRemove (0x5530e0): if the bloon is set, not popped and expired: restore the render layer.
+* Clone (0x552bd8): duration, remaining (+0x18), persists and tower copied; offset 0; +0x60 not written.
+* `CMoveToPathStatusEffect` ctor 0x54a174 is `(min, max, this, remove mask)`; its OnApply (0x54a1f4) runs
+  the setup 0x54a264 (`distance = Lerp(min, max, unit(NextRandom)) * distance`, target = path sample,
+  unit direction) unless already set up, then `RemoveStatus(mask)`.
+
 ## Tower turning
 The tower turns (vf 0xc8) only on engage and wind-up with a target (towers-and-timing.md, Aim).
 The Bloonchipper rotates only while its store rule sets RotatesToTarget.
 
 ## Not traced
-Vac (Supa-Vac), BloonchipperCollect.
+BloonchipperCollect. Vac: the order `CEventManager` calls subscribers in (it decides the RNG draw order
+when a tower with several Vac'd bloons is sold).

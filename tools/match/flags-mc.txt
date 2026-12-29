@@ -1,0 +1,17 @@
+# Monkey City (Android 1.13). Compiler: NDK r12b clang 3.8.256229 (from .comment);
+# headers: NDK r12b android-21 sysroot and its libc++ (std::__ndk1). {NDK} is
+# replaced by MC_NDK. See monkey-city/docs/matching.md.
+-target aarch64-none-linux-android
+-gcc-toolchain {NDK}/toolchains/aarch64-linux-android-4.9/prebuilt/linux-x86_64
+--sysroot={NDK}/platforms/android-21/arch-arm64
+-isystem {NDK}/sources/cxx-stl/llvm-libc++/libcxx/include
+-isystem {NDK}/sources/cxx-stl/llvm-libc++abi/libcxxabi/include
+-isystem {NDK}/sources/android/support/include
+-std=c++11
+-O3                        # library templates in game units: 118 found at -O3, 108 at -O2
+-fpic
+-ffunction-sections
+-fdata-sections
+-funwind-tables
+-fstack-protector          # CaptureXP 0x68173c takes addresses of locals but has no canary
+-fvisibility=hidden
