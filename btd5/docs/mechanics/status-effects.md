@@ -371,7 +371,7 @@ ShredBloon, BloonChipperSuck and MoveOnCurve: see [bloonchipper.md](bloonchipper
 
 ## Not traced yet
 
-Vac (Supa-Vac), `Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
+`Amount` use, and the weapon filter that `FindAllInRange` uses for the spread (bloon manager +0x30).
 
 ## Bee statuses
 
