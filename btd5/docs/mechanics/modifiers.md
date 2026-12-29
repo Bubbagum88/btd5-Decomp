@@ -121,12 +121,48 @@ flag, `CTowerTargetingFilter::GetProperty` 0x439168) to group 1.
   tiers II..IV act. The placed tower's stack is new (the ctor builds it), not copied from the
   prototype.
 
+**Per-shot weapon modifiers (`WeaponSlotIndex`, `Period`).** `CSpecialtyFactory::vf5`
+(0x3cec7c) parses each `TowerModifiers` entry's `Modifier` and `TargetingFilter`, then looks for
+`WeaponSlotIndex`. Without it, the entry goes to the effect's tower-modifier list (+0x20), which is
+what `ApplySpecialty` reads. With it, `{slot u32, Period u32, modifier, filter at +0x118}` (0x150
+bytes) goes to a second list (+0x38) that `ApplySpecialty` never sees. Only 0x3db898
+`(factory, tower, name, level)` reads that list. `CreateTower` calls it at its very end
+(after `UpdateSpriteGraphic` and `SetAngle`) for every specialty, with the same owner profile
+and levels:
+
+```
+for e in GetActiveEffects(level):                 # all of them, no ends skipped
+    for m in e.weaponMods (+0x38):
+        if m.filter.Matches(tower):               # 0x43920c
+            w = tower.slots[m.slot].weapon        # 0x4befc4 on a copy of +0x1e0; no bounds check
+            if w: w.SetShotModifier(m.Period, m.modifier)   # 0x532240, map keyed by Period
+```
+
+`CWeapon::Fire` adds a shot modifier when the pre-increment shot count is a multiple of its
+Period (see [temple.md](temple.md)). The shipped entries are all on slot 0:
+
+| specialty | III | IV (replaces III) |
+|---|---|---|
+| Tack Research | PoppingPower +1, Period 2 | PoppingPower +1, Period 1 |
+| Rifle Range | Damage +1, Period 2 | Damage +1, Period 1 |
+
+So tier III helps every second shot (shots 0, 2, 4, …), not every shot, and neither tier
+touches slots other than 0. **Nothing re-applies them.** An upgrade whose `TowerUpgrade.Weapons`
+rebuilds slot 0 makes a fresh weapon (`CreateWeaponInSlot` 0x3dac44), and `SetWeapon`
+(0x4befcc) copies no shot modifiers, so the bonus is lost on that tower. Upgrades that only
+adjust the weapon (`WeaponUpgrade`) keep it. This looks unintended. A missing `Period` would be
+read from a stack slot left over from the previous entry; every shipped entry sets it.
+
+Port: BTD5-bot `TowerModifier::weapon_slot`, `SpecialtyInfo::apply_weapons` (from
+`external::apply_to_tower`). Before that port the sim put these entries on the tower stack (+1 on
+every shot of every slot).
+
 Tier III `InventoryBonuses` (Dart: a free Dart Monkey at game start and every 10th round;
 Spikes: one Road Spikes every round) are not tower modifiers. They are handed out by the round
 bonus code (`CInventoryTowerRoundBonus`), not traced yet.
 
 Data notes (from the shipped files): Rifle Range IV and Tack Research IV replace III, so they give
-+1 damage / +1 popping power in total, not +2. Engineer III also covers the sentries; Mage IV
++1 damage / +1 popping power on every slot-0 shot, not +2 (per-shot modifiers, above). Engineer III also covers the sentries; Mage IV
 covers WizardLord.
 
 ## 4. Premium upgrades
@@ -156,10 +192,43 @@ The others carry `FactoryData` (`Setup.Money`, `Setup.Health`, `Rules.SellPriceM
 
 ## 6. Order on a placed tower and co-op
 
-`CreateTower` adds, in order: specialties (list order), premiums, labs. In co-op, a tower
-whose owner id equals the co-op struct's +0x1a8 uses the opponent's lists from that struct
-(+0x1c8 name, +0x1f0 specialty names, +0x208 levels, +0x220 premiums, +0x238 lab names,
-+0x250 lab values as u32) instead of the local profile.
+`CreateTower` adds, in order: specialties (list order), premiums, labs. The owner id is the
+`CreateTower` argument (w2, stored at tower +0x2f4 by the `CBaseTower` ctor). With no co-op struct
+(systems +0x188 = null), or when the owner equals the co-op struct's +0x1a8 (`cmp w10, w22;
+b.eq 0x3d9edc`), the tower gets the **local** profile's lists. Any other owner gets the partner's
+lists from that struct (+0x1c8 name, +0x1f0 specialty names, +0x208 levels, +0x220 premiums,
++0x238 lab names, +0x250 lab values as u32).
+
+Co-op +0x1a8 is the **local** player's id: the co-op setup (0x5c13d8) copies it from screen
++0x6e0, and `CGameScreen::GetSkinData` (0x5be108, `screen+0x6e0 == owner` → local
+premiums, else screen +0x748) uses the same test. (An earlier version of this page had the two
+cases swapped.)
+
+So each player's specialties, premiums and labs reach only the towers that player places; both
+sets are active in one game, each on its owner's towers. The shop prototype (`vf5` 0x3d4a9c) uses
+the local profile only, so shop prices show the local specialties.
+
+### Partner leaves: continue alone (0x5d3d98)
+
+When the local player confirms the disconnect popup (`GenericConfirmYes` in `CGameScreen::vf46`
+0x5d3bcc), 0x5d3d98 runs:
+
+```
+screen[+0x6e4] = 0                       # co-op flag off (pop cash no longer halved, economy-rounds.md)
+screen[+0x6e0] = 0; coop[+0x1a8] = 0     # local id becomes 0
+for t in towers (systems+0xf0 list) and the list at systems+0x108:
+    t[+0x2f4] = 0                        # every tower now belongs to the local player
+    0x4b73fc(t); 0x4b7448(t)             # per-weapon calls (0x531300 / 0x531308), no modifier rebuild
+AddCash(coop[+0x1e0]); coop[+0x1e0] = 0  # the partner's last SAllySentMoneyUpdate value (vf70 0x5d6094)
+```
+
+The towers keep the modifier stacks `CreateTower` built, so the partner's towers keep the partner's
+specialty, premium and lab modifiers. Towers placed afterwards have owner 0 = coop +0x1a8, so they
+get only the local profile. This matches isaac's in-game observation: after a disconnect, only the
+towers the partner placed before leaving carry the partner's bonus.
+
+Assumed: 0x531300 / 0x531308 do not touch the modifier stack (not read); `coop[+0x1e0]` holds the
+partner's cash (the network event's name is `SAllySentMoneyUpdate`; its sender is not traced).
 
 Right after, `CreateTower` reads `GetTargetMode(tower+0x1fc)` and, when it differs, records the
 mode in a list on the factory argument (+0x138). Whether that rewrites +0x1fc is not traced.

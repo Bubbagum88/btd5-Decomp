@@ -253,7 +253,7 @@ in 4.8 data.
 
 `Fire` (0x574310), firing tower `t`:
 ```
-if MaxAircraft >= 0 and (aircraft with parent t and this name) >= MaxAircraft: return
+if MaxAircraft != -1 and MaxAircraft <= (t's child units, +0x118 count): goto done   // 0x574384
 a = new aircraft from the Aircraft template;  a.camo = t.camo;  a.parent = t;  a.pos = t.pos
 seed = t.rng.NextRandom() mod (2^31-1);  if seed == 0: seed = 1
 a.rng.seed = (seed * 16807) mod (2^31-1)
@@ -262,8 +262,14 @@ setup 0x574650:
   else:         path centre = PathOrigin, SetFlightPath(a, PathIndex, 0)
   follow target = a.pos - (0, 15)
 add to the aircraft manager; placement fire, spawn events, refill on spawn
-if ResetToIdle: weapon timer = 0, state Idle
+fire the task's subtasks (0x574a14 at 0x57458c), e.g. ResetCooldown
+done:                                                  // 0x574590
+if ResetToIdle (+0x1c9): EnterIdle (0x531730) on the firing weapon
+task vf 0x1a8
 ```
+A launch that `MaxAircraft` blocks still puts the weapon in idle (an earlier version of this
+page said it returned), but fires **no** subtasks, so Radadactyl's ResetCooldown only watches
+planes that really launched.
 `0x574b1c` turns each `Path` entry (an x range and a y range) into a point:
 `x = Lerp(rx, (float)t.rng.Next() * 2^-31)`, then `y` the same way, from the **tower** RNG.
 `0x4b3ba0` returns the custom path's length.
@@ -277,6 +283,5 @@ if ResetToIdle: weapon timer = 0, state Idle
 and removes the aircraft whose parent it was.
 
 Port (bot #103): `Sim::launch_aircraft`, `LaunchAircraftDef`, `Tower::age_tick`, `Sim::remove_dead`.
-Not ported: `UseTargetPath` (carrier), `EvenlySpace`, the task's own subtasks (0x574a14, e.g.
-ResetCooldown), aircraft +0xe8 seed, tower +0x2e4 round timer and +0x185 flag. Assumed: a dead
+Not ported: `UseTargetPath` (carrier), `EvenlySpace`, subtasks other than ResetCooldown, aircraft +0xe8 seed, tower +0x2e4 round timer and +0x185 flag. Assumed: a dead
 aircraft is removed at its next manager turn.

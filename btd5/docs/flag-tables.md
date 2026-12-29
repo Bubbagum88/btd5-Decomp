@@ -535,7 +535,7 @@ is not the type table: its bits 24–47 name the other version of each agent. Se
 | 14 | 14 | LaunchAircraft |
 | 15 | 15 | TowerModifier |
 | 16 | 16 | Harpoon |
-| 17 | 17 | ? (not recovered) |
+| 17 | 17 | Sacrifice (the name string isn't in the table dump; the `CreateTask` jump table at 0x24dbca sends 17 to 0x3efa90, the `CSacrificeTask` case, and `TempleSacrifice.weapon` uses it) |
 | 18 | 18 | AddChildSprite |
 | 19 | 19 | ChangeTerrain |
 | 20 | 20 | CreateTower |

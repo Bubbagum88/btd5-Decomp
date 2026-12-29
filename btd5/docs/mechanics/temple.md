@@ -84,6 +84,18 @@ for s in 9 .. slotCount−1: if !slots[s].active: CWeaponSlot::ClearWeapon (0x4b
   deleted, so later upgrades cannot sacrifice again (their placement refire finds no weapon in slot 9).
 * The totals live on the cloned task and start at 0 on every fire.
 
+## Shot modifiers in `CWeapon::Fire` (0x53228c)
+
+Before the shot count (+0x120) goes up, `Fire` copies the tower's modifier stack (tower +0x1a8,
++0x1c0) and, for each entry of the weapon's shot-modifier map (+0x128, `std::map<u32,
+CTowerStatModifier>`, so ascending N), adds the modifier to group 0 of the copy
+(`AddModifier` 0x4bc0f0) when `count == (count / N) · N` (N = 0: only at count 0). Every task
+of that shot gets the copy (task +0x170). `SetShotModifier` (0x532240) assigns `map[N]`. The
+Temple's N = 1 entry therefore adds `Damage + count` to every shot.
+
+Ported in BTD5-bot (`Sim::sacrifice`, `Tower::apply_sacrifice`, `Weapon::shot_modifiers`). Task type
+17 is `Sacrifice` ([flag-tables.md](../flag-tables.md)).
+
 ## Not traced
 The tower manager filter at +0x90; whether `+0x135`/`+0x136` are exactly "placed" / "being dragged"
 (they gate the sacrifice, the lake tower list and `CChangeTerrainTask`).

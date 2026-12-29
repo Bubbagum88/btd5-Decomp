@@ -107,3 +107,14 @@ manager, then `Fire` (vf51 0x575ab8) with the hit bloon as target, the parent's 
 parent's fire direction (+0x26c). With `MarkIDForProjectiles` the hit bloon (unless MOAB-class)
 gets the frag ID in its hit ring, so the frags pass through it and hit the bloons around it.
 Ported in BTD5-bot (`Sim::start_multi`).
+
+## Subtasks that are not projectiles
+The shot loop clones and fires **every** enabled subtask, whatever its type. A `RandomFire` child is
+started by its own `FireAt` (vf51 0x57c468, `random-and-timer-fire.md`), a `TimerFire` starts
+counting, and an `Effect` starts its sprite (`projectiles.md`, Effect). Each one turns the angle by
+`AngleIncrement`, drawing-only Effects included. Shipped MultiFires with non-projectile children:
+Spike Storm (`RandomFire`), Bee Keeper Pro Swarm (`RandomFire` → bees), Bloonberry Bush Pro creepers
+(`RandomFire` → Effect → tendril) and Super Monkey Storm Pro (`Effect`, `TimerFire`). Ported in
+BTD5-bot (`multifire::MultiChild`). Before this the sim kept only projectile children, so these
+fired nothing.
+

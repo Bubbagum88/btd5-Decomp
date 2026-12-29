@@ -45,12 +45,23 @@ AddPops(tower, n, bloon):
         removed = 1
 ```
 The null check reads `slots[i]` (the list index), not `slots[s]`; harmless for the shipped `[2]`.
+
+Caller: `CApplyDamageTask::Apply` (0x560620) calls `AddPops(tower, 1, bloon)` once per hit, after
+`TakeDamage`, when the bloon came out popped (+0x298). So a pop counts one per bloon popped by a damage
+task, not per layer, and children popped later by their own hits count again.
 Slot 2 is `RadadactylPlaneRestoreAmmo.weapon`, which gives the egg its ammo back.
 
 ### `ResetPopCount` — `CResetPopCountTask` (ctor 0x57ff90)
 Fire (0x58001c): `tower.pops(+0x130) = 0`, Terminate. The plane's slot 1
 (`RadadactylPlaneResetPops.weapon`, `FiresOnRoundEnd`) fires it each round end, so the 100 pops must
 come within one round.
+
+### Sim port (BTD5-bot `btd5/sim`)
+Ported: `Tower::pops`, `Sim::add_pops` (parent forward, DestroyAfterPops with the `slots[i]` check),
+`TaskKind::{ResetPopCount, EnableNextSlot, ResetCooldown}`, and `LaunchAircraft` / `EnableNextWeaponSlot` as
+`TimerFire` children. Assumptions (not verified against the game): pops from a damage hit are credited at
+the end of the sim's projectile, tower and aircraft phases rather than inside the hit; the `ResetCooldown`
+task is armed even when `MaxAircraft` blocked the launch (it then watches whichever plane is newest).
 
 ## `RedeployTower` — `CRedeployTowerTask` (ctor 0x57e6f8, factory case 0x3efa70)
 Used by `HeliPilotAircraft/Redeploy.weapon` (an ability, cooldown 60). Fire (0x57e718) opens the
