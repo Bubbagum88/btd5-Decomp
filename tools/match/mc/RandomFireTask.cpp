@@ -1,12 +1,17 @@
 // Fires at a random place around a point: at the track, where a tower fits, or anywhere.
 // MATCH 0xa3e8fc _ZN15CRandomFireTaskC2Ev
 // NEAR  0xa3e958 _ZN15CRandomFireTask12RandomOffsetEf
+// NEAR  0xa3eb80 _ZN15CRandomFireTask5ShootEv
 // MATCH 0xa3ea8c _ZN15CRandomFireTask4FireEP6CBloon4Vec2S2_
 // MATCH 0xa3f0c4 _ZN15CRandomFireTask6UpdateERKf
 // MATCH 0xa3f13c _ZN15CRandomFireTaskD0Ev
 // MATCH 0xa3f160 _ZNK15CRandomFireTask5CloneEv
 // MATCH 0xa3f1e0 _ZN15CRandomFireTask9GetTargetEv
 #include "weapon_task.h"
+#include "math_helper.h"
+#include "path_manager.h"
+#include "track_screen.h"
+#include "tower_manager.h"
 
 CRandomFireTask::CRandomFireTask()
     : target(0), onTrack(false), forTower(false), exact(false), towerType(0), startsThere(false), radius(10), least(0),
@@ -34,6 +39,74 @@ void CRandomFireTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
     from = at;
     Shoot();
   }
+}
+
+// With `forTower` the tries after the first use the first place again, so they don't help: `to`
+// never gets the new offset.
+void CRandomFireTask::Shoot() {
+  Vec2 at = from;
+  CPathManager *paths = systems->paths;
+  float most = radius - 15;
+  Vec2 offset = RandomOffset(most);
+  if (onTrack) {
+    CPath *path = 0;
+    float distance;
+    Vec2 to = at + offset;
+    bool found = paths->FindClosest(to, 15, path, distance, true);
+    unsigned tries = 0;
+    while (!found && tries <= 100) {
+      offset = RandomOffset(most);
+      to = at + offset;
+      found = paths->FindClosest(to, 15, path, distance, true);
+      ++tries;
+    }
+    if (path) {
+      Vec2 p = path->GetPosition(distance).position;
+      offset = p - at;
+      tower->SetTrackPlace(p);
+    } else {
+      Vec2 last = tower->trackPlace;
+      if (last.x != -1) {
+        float x = rand() % 10 - 5;
+        float y = rand() % 10 - 5;
+        offset = Vec2(last.x + x, last.y + y);
+      }
+    }
+  } else if (forTower) {
+    TrackBounds bounds = systems->track->GetBounds(int(tower->side));
+    CTowerFactory *factory = systems->towerTypes;
+    CMap *map = systems->map;
+    factory->side = tower->side;
+    CBaseTower *t = factory->Make(factory->names.Name(0, towerType) + ".tower");
+    Vec2 to = at + offset;
+    to.x = Clamp(to.x, bounds.left, bounds.right);
+    to.y = Clamp(to.y, bounds.top, bounds.bottom);
+    float x = to.x, y = to.y;
+    t->MoveTo(Vec2(x, y));
+    bool fits = map->Fits(t, 0);
+    int tries = 30;
+    while (!fits && tries--) {
+      RandomOffset(most);
+      x = Clamp(to.x, bounds.left, bounds.right);
+      y = Clamp(to.y, bounds.top, bounds.bottom);
+      t->MoveTo(Vec2(x, y));
+      fits = map->Fits(t, 0);
+    }
+    offset.y = y - at.y;
+    offset.x = x - at.x;
+    delete t;
+  }
+  CWeaponFactory *weapons = systems->weapons;
+  std::vector<CWeaponTask *> tasks;
+  weapons->GetChildren(this, tasks, 0);
+  for (std::vector<CWeaponTask *>::iterator i = tasks.begin(), end = tasks.end(); i != end; ++i) {
+    CWeaponTask *t = *i;
+    SetUp(t);
+    systems->tasks->Add(t);
+    if (startsThere) t->Fire(target, at + offset, Vec2(0, 0));
+    else t->Fire(target, at, offset);
+  }
+  Finish();
 }
 
 void CRandomFireTask::Update(const float &dt) {

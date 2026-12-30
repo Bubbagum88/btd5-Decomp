@@ -87,7 +87,8 @@ struct TowerModifier {
   int unknown144[2];
   unsigned upgradeMask;               // +0x14c
   unsigned long slotMask;             // +0x150
-  unsigned long unknown158[4];
+  class CCompoundSprite *sprite;      // +0x158, on the tower
+  unsigned long unknown160[3];
   std::vector<SubtaskChange> enabledSubtasks;   // +0x178
   std::vector<SubtaskChange> disabledSubtasks;  // +0x190
   const Tower *tower;                 // +0x1a8, null = any tower
@@ -132,6 +133,7 @@ public:
   bool SlotEnabled(const bool &v, unsigned index, const class CWeaponSlot *slot) const;  // 0x8802d4
   int Add(const TowerModifier &m, unsigned list);   // 0x87e23c, returns its id
   void Remove(unsigned list, int id);               // 0x87e440
+  void Clear(unsigned list);                        // 0x87e540
   bool EnablesSubtasks() const;
   bool DisablesSubtasks() const;
   float PoppingPower(const float &v, int slot) const;

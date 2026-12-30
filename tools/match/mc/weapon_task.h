@@ -339,6 +339,7 @@ public:
 class CMap {
 public:
   void AddModifier(CMapMaskModifier *m);           // 0x7b9e6c
+  bool Fits(CBaseTower *t, void *unknown);         // 0x7b9e80, where it is
   void RemoveModifier(CMapMaskModifier *m);        // 0x7bab48
 };
 class CChangeTerrainTask : public CWeaponTask,
@@ -812,6 +813,54 @@ public:
   bool playerPlaces;                  // +0x1bb
   size_t leftUpgrades, rightUpgrades;  // +0x1c0
   CColour colour;                     // +0x1d0
+};
+
+// Changes the numbers of the towers around as long as its own tower stands.
+class CApplyTowerModifierTask : public CWeaponTask,
+                                public CObserver<CTowerUpgradedEvent>,
+                                public CObserver<CTowerSpawnedEvent>,
+                                public CObserver<CTowerRemovedEvent>,
+                                public CObserver<CTowerMovedEvent> {
+public:
+  CApplyTowerModifierTask();                       // 0xa2e18c
+  CApplyTowerModifierTask(const CApplyTowerModifierTask &o);  // 0xa2fbe8
+  virtual ~CApplyTowerModifierTask();
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Draw();
+  virtual void On(CTowerUpgradedEvent *event, bool *stop);
+  virtual void On(CTowerSpawnedEvent *event, bool *stop);
+  virtual void On(CTowerRemovedEvent *event, bool *stop);
+  virtual void On(CTowerMovedEvent *event, bool *stop);
+
+  void Apply(CBaseTower *t);                       // 0xa2e5dc
+  void FireAt(const Vec2 &at);                     // 0xa2e96c
+  void RemoveAll();                                // 0xa2eb08
+  bool Reaches(CBaseTower *t);                     // 0xa2ece0
+  void RemoveFrom(CBaseTower *t);                  // 0xa2ee2c
+
+  float duration;                     // +0x1d0, 0 or less = no limit
+  float time;                         // +0x1d4
+  int towersLeft;                     // +0x1d8, -1 = no limit
+  bool ownTower;                      // +0x1dc
+  bool newTowers;                     // +0x1dd, that are placed later
+  bool movedTowers;                   // +0x1de
+  float range;                        // +0x1e0
+  float width, height;                // +0x1e4
+  bool isArea;                        // +0x1ec
+  bool endsWithUpgrade;               // +0x1ed, of its tower
+  bool endsWithTargetMode;            // +0x1ee, when it changes
+  int targetMode;                     // +0x1f0
+  TowerModifier modifier;             // +0x1f8
+  int list;                           // +0x3a8, 0 = the towers only work out their numbers again
+  CTowerTargetingFilter filter;       // +0x3b0
+  // What was added to which tower: list and id.
+  std::map<CBaseTower *, std::vector<std::pair<int, int> > > applied;  // +0x3e8
+  bool atPlace;                       // +0x400, around where it was fired and not around its tower
+  bool unknown401;
+  bool firesSubtasks;                 // +0x402, at the towers
+  bool replaces;                      // +0x403, all others of the list
 };
 
 class CWeaponTaskManager {

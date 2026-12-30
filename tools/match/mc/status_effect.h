@@ -123,9 +123,16 @@ public:
   void AddMade(CBaseTower *t);        // 0x87bc5c
   void SetSystems(BattleSystems *s);  // 0x879b84
   const int &GetUpgrades(int path) const { return upgrades[path]; }
+  CBaseTower *GetBase();              // the tower that an aircraft is from, else this one
+  void MarkChanged() {
+    changed = true;
+    size_t n = made.size();
+    for (size_t i = 0; i < n; ++i) made[i]->changed = true;
+  }
   void SetColour(CColour c) { colour = c; }
   void SetShadow(const CColour &c);   // 0x879c90
   void SetSource(CBaseTower *t);      // 0x879ad8, goes when that one goes
+  void SetTrackPlace(Vec2 at);        // 0x879f60
   void PlaceMade();                   // 0x87bd38
   void AddPop();                      // 0x8793e8
   void AddUser();                     // 0x878760, counts who points to the tower
@@ -137,7 +144,8 @@ public:
   unsigned seed;                      // +0xd8
   char paddc[4];
   BattleSystems *systems;             // +0xe0
-  char pade8[0x10];
+  bool isAircraft;                    // +0xe8
+  char pade9[0xf];
   unsigned long type;                 // +0xf8
   char pad100[8];
   std::vector<CBaseTower *> made;     // +0x108, by this tower
@@ -158,7 +166,7 @@ public:
   ObfuscatedUInt worth;               // +0x184, what was paid
   char pad194[4];
   TowerModifiers modifiers;           // +0x198
-  bool wasMade;                       // +0x1b8, by a weapon
+  bool changed;                       // +0x1b8, its numbers have to be worked out again
   char pad1b9[0x1b];
   float range;                        // +0x1d4
   char pad1d8[8];
@@ -168,7 +176,8 @@ public:
   char pad200[0x18];
   bool canTargetCamo;                 // +0x218
   Vec2 aim;                           // +0x21c, where the player points
-  char pad224[0xbc];
+  Vec2 trackPlace;                    // +0x224, last place on the track that a random shot found, x -1 = none
+  char pad22c[0xb4];
   float duration;                     // +0x2e0, below 0 = stays
   char pad2e4[4];
   int side;                           // +0x2e8
@@ -193,6 +202,7 @@ public:
   char pad3d8[8];
   bool homing;                        // +0x3e0, flies to bloons
 };
+inline CBaseTower *CBaseTower::GetBase() { return isAircraft ? static_cast<CAircraft *>(this)->base : this; }
 inline float CWeapon::GetTargetRange() const { return tower->modifiers.TargetRange(targetRange, slot); }
 
 class CStatusEffect {

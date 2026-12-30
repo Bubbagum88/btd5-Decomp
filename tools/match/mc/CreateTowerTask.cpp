@@ -72,7 +72,7 @@ void CCreateTowerTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
       for (size_t i = 0; i < leftUpgrades; ++i) systems->towers->Upgrade(made, 0, false);
       for (size_t i = 0; i < rightUpgrades; ++i) systems->towers->Upgrade(made, 1, false);
     }
-    made->wasMade = true;
+    made->changed = true;
     if (systems->track->unknown580) made->unknown125 = false;
     if (hasDuration) made->duration = duration;
     Observe(systems->events);

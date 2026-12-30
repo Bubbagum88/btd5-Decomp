@@ -154,7 +154,8 @@ public:
 // Takes an effect of a boss off a tower.
 inline void End(const AffectedTower &t) {
   CCompoundSprite *effect = t.effect;
-  t.tower->modifiers.Remove(1, t.modifier);
+  int id = t.modifier;
+  t.tower->modifiers.Remove(1, id);
   effect->UseMatrixOf(0);
   delete effect;
 }

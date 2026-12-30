@@ -124,7 +124,7 @@ struct BattleSystems {
   CWeaponTaskManager *tasks;   // +0xe8
   class CTowerManager *towers; // +0xf0
   CRoundManager *rounds;       // +0xf8
-  char pad100[8];
+  class CPathManager *paths;   // +0x100
   class CTowerList *placed;    // +0x108
   char pad110[0x48];
   class CTowerFactory *towerTypes;  // +0x158

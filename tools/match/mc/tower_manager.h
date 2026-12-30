@@ -17,12 +17,17 @@ public:
   virtual void vf7();
   virtual void vf8();
   virtual void Add(CBaseTower *t);                                                    // slot 9
+  void SetFilter(const CTowerTargetingFilter &f) { filter = f; }
+  void ClearFilter() { filter.Clear(); }
   void Upgrade(CBaseTower *t, int path, bool unknown);                                // 0x76f394
   void GetByCost(std::vector<CBaseTower *> &out) const;                               // 0x76f34c, most valuable first
   void GetInRange(Vec2 at, float radius, std::vector<CBaseTower *> &out) const;       // 0x76f278
+  void GetInArea(Vec2 at, float width, float height, std::vector<CBaseTower *> &out) const;  // 0x76f180
   CBaseTower *GetAt(Vec2 at, bool unknown) const;  // 0x76d4f8
 
-  char pad8[0xc0];
+
+  char pad8[0x88];
+  CTowerTargetingFilter filter;       // +0x90, for the searches
   bool changed;                       // +0xc8
 };
 
