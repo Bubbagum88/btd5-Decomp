@@ -9,9 +9,10 @@
 
 struct Projectile;
 class CBloon;
-struct BloonDefinition {
+struct SBloonInfo {
   std::vector<std::string> children;  // what comes out
-  char pad18[0x20];
+  unsigned childStatuses;      // +0x18, kRegen and kCamo, for the children
+  char pad1c[0x1c];
   unsigned type;               // +0x38, one bit per type
   int rbe;                     // +0x3c
   char pad40[8];
@@ -35,11 +36,29 @@ class CBloonManager;
 class CWeaponTaskManager;
 class CWeaponFactory;
 
+class CBloon;
+class CFlagStringConvertor {
+public:
+  virtual ~CFlagStringConvertor();
+  std::string Name(int category, unsigned long flag) const;  // 0x69d620, 0 = bloons
+private:
+  char pad8[0x18];
+};
 class CBloonFactory {
 public:
   virtual ~CBloonFactory();
   virtual void vf2();
-  virtual const BloonDefinition *Get(std::string type);
+  virtual const SBloonInfo *Get(std::string file);
+  virtual void vf4();
+  virtual CBloon *Instantiate(const SBloonInfo *info);     // 0x6c0704
+  virtual CBloon *SpawnCopy(const SBloonInfo *info);       // 0x6c1a48
+
+  const SBloonInfo *GetInfo(unsigned type);                // 0x6c2ae0, by flag
+  CBloon *Create(const std::string &file);                 // 0x6c2bb0
+  void CreateChildren(const CBloon *bloon, std::vector<CBloon *> &out);  // 0x6c28c4
+
+  char pad8[0x98];
+  CFlagStringConvertor names;                              // +0xa0
 };
 
 struct BloonAbility {
@@ -112,6 +131,10 @@ template <int N> struct CIdRing {
     used.b = (used.b + 1) % N;
     used.a = used.a >= N ? N : used.a + 1;
   }
+  void Add(const CIdRing &o) {
+    unsigned n = o.used.a;
+    for (unsigned i = 0; i < n; ++i) Add(o.ids[i]);
+  }
   int ids[N];
   Pair used;                   // how many, and where the next one goes
 };
@@ -134,6 +157,13 @@ public:
   bool WasHitBy(const Projectile &p) const;
   bool WasHitBy(unsigned id) const;
   bool HasReachedEnd() const;
+  // Out of the way of the searches, until it is deleted.
+  void TakeOut() {
+    popped = true;
+    flag29a = true;
+    ByDistanceHook::unlink();
+    ByStrengthHook::unlink();
+  }
   float GetRadius() const;                                     // 0x779c78, for projectiles
   float GetTargetRadius() const;                               // 0x779c84, added to the range
   bool CanBeHit() const {
@@ -164,7 +194,7 @@ public:
   CIdRing<16> ancestors;       // +0x1cc
   CIdRing<20> hitBy;           // +0x214, ids of the last projectiles
   int unknown26c;
-  const BloonDefinition *def;  // +0x270
+  const SBloonInfo *def;  // +0x270
   unsigned regrowType;         // +0x278, type to grow back to, 0 = none
   unsigned statusFlags;        // +0x27c
   unsigned statusImmunity;     // +0x280

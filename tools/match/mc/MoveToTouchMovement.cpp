@@ -6,11 +6,6 @@
 // MATCH 0xa48e5c _ZN20CMoveToTouchMovement6UpdateERKf
 #include "movement.h"
 
-struct ScreenSize {
-  int width, height;
-};
-ScreenSize &GetScreenSize();                       // 0xbbfe2c
-
 class CGameHudScreen {
 public:
   virtual ~CGameHudScreen();

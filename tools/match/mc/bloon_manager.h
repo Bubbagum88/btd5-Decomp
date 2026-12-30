@@ -49,6 +49,17 @@ private:
   char pad0[0x38];
 };
 
+class C_GameSFXManager {
+public:
+  static C_GameSFXManager *Get();                  // 0x768ab8
+  int Find(const std::string &name);               // 0x76991c
+  void Play(int sound);                            // 0x768c74
+};
+struct ScreenSize {
+  int width, height;
+};
+ScreenSize &GetScreenSize();                       // 0xbbfe2c
+
 class CSpatialHashing {
 public:
   CSpatialHashing(int unknown);                    // 0xb1cf48
@@ -108,9 +119,16 @@ public:
   CBloonEffects *effects;             // +0x30c8
   std::vector<CBloon *> gone;         // +0x30d0, deleted at the next update
 
+  void PopWholes();                                // 0x70b7b8, every bloon with all that is in it
+
 private:
+  void TakeOut(CBloon *bloon) {
+    bloon->TakeOut();
+    gone.push_back(bloon);
+    bloon->PopLayer(false);
+  }
   void Pop(CBloon *bloon, std::vector<CBloon *> &children, bool whole);       // 0x709024
-  void PopAll(const float &dt, std::vector<CBloon *> &bloons);                // 0x708da8
+  bool PopAll(const float &dt, std::vector<CBloon *> &bloons);                // 0x708da8
   void Regrow(CBloon *bloon, std::vector<CBloon *> &out);                     // 0x709c04
   void Sort();                                                                // 0x709f64
 };

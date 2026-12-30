@@ -247,7 +247,7 @@ public:
 
 class CMultiLayerDamageEffect : public CStatusEffect {
 public:
-  CMultiLayerDamageEffect(bool f) : CStatusEffect(1000), flag34(f) { SetLayers(1000); }
+  CMultiLayerDamageEffect(bool f) : CStatusEffect(1000), killsAll(f) { SetLayers(1000); }
   virtual CStatusEffect *Clone() const;
   virtual unsigned GetFlag() const { return kMultiLayerDamage; }
   virtual void OnApply();
@@ -255,7 +255,7 @@ public:
   virtual void Update(const float &dt) {}
   virtual void Draw() {}
 
-  bool flag34;
+  bool killsAll;              // +0x34, nothing comes out when the damage is enough for all layers
 };
 
 class CNapalmStatusEffect : public CStatusEffect, public CCompoundSprite {

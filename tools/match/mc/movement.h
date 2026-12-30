@@ -211,6 +211,10 @@ public:
   int state;                  // +0x6c
 };
 
+// What a popped or upgraded bloon became. The original loads it twice where once is enough, for a
+// reason not known; the volatile only reproduces that.
+template <class Event> inline CBloon *NextOf(const Event *event) { return *(CBloon *const volatile *)&event->next; }
+
 // Bees of a swarm look for their own bloons, one bee for each.
 class CBeeSwarmMovement : public CWeaponTaskMovement,
                           public CObserver<CBloonPoppedEvent>,

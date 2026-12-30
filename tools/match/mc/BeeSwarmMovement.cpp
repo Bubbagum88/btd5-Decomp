@@ -51,8 +51,8 @@ CWeaponTaskMovement *CBeeSwarmMovement::Clone() const {
 
 void CBeeSwarmMovement::On(CBloonPoppedEvent *event, bool *stop) {
   if (event->bloon != target) return;
-  if (event->next) {
-    CBloon *next = event->next;
+  if (NextOf(event)) {
+    CBloon *next = NextOf(event);
     if (!next) return;
     CWeaponTask *t = task;
     target = next;
@@ -75,8 +75,8 @@ void CBeeSwarmMovement::On(CBloonPoppedEvent *event, bool *stop) {
 
 void CBeeSwarmMovement::On(CBloonUpgradedEvent *event, bool *stop) {
   if (event->bloon != target) return;
-  if (event->next) {
-    CBloon *next = event->next;
+  if (NextOf(event)) {
+    CBloon *next = NextOf(event);
     if (!next) return;
     CWeaponTask *t = task;
     target = next;
