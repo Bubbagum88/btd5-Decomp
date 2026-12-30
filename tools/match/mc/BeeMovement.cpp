@@ -8,14 +8,14 @@
 // MATCH 0xa45e00 _ZThn40_N12CBeeMovementD0Ev
 // MATCH 0xa45e28 _ZThn56_N12CBeeMovementD0Ev
 // MATCH 0xa45e50 _ZNK12CBeeMovement5CloneEv
-// NEAR  0xa45ed8 _ZN12CBeeMovement2OnEP17CBloonPoppedEventPb
-// NEAR  0xa46010 _ZThn24_N12CBeeMovement2OnEP17CBloonPoppedEventPb
-// NEAR  0xa46018 _ZN12CBeeMovement2OnEP19CBloonUpgradedEventPb
-// NEAR  0xa46150 _ZThn56_N12CBeeMovement2OnEP19CBloonUpgradedEventPb
+// MATCH 0xa45ed8 _ZN12CBeeMovement2OnEP17CBloonPoppedEventPb
+// MATCH 0xa46010 _ZThn24_N12CBeeMovement2OnEP17CBloonPoppedEventPb
+// MATCH 0xa46018 _ZN12CBeeMovement2OnEP19CBloonUpgradedEventPb
+// MATCH 0xa46150 _ZThn56_N12CBeeMovement2OnEP19CBloonUpgradedEventPb
 // MATCH 0xa46158 _ZN12CBeeMovement2OnEP18CBloonEscapedEventPb
 // MATCH 0xa46178 _ZThn40_N12CBeeMovement2OnEP18CBloonEscapedEventPb
 // MATCH 0xa4619c _ZN12CBeeMovement5OnHitEP6CBloon
-// NEAR  0xa46240 _ZN12CBeeMovement10LoseTargetEv
+// MATCH 0xa46240 _ZN12CBeeMovement10LoseTargetEv
 // MATCH 0xa46300 _ZN12CBeeMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
 // MATCH 0xa464b4 _ZN12CBeeMovement6UpdateERKf
 // MATCH 0xa46698 _ZN12CBeeMovement9GetTargetEv
@@ -81,9 +81,10 @@ void CBeeMovement::OnHit(CBloon *bloon) {
 
 void CBeeMovement::LoseTarget() {
   target = 0;
-  direction = home - task->GetPosition();
-  direction.Normalise();
-  task->SetDirection(direction);
+  Vec2 &d = direction;
+  d = home - task->GetPosition();
+  d.Normalise();
+  task->SetDirection(d);
   state = kReturning;
   CBloon **t = task->GetTarget();
   if (*t) *t = 0;

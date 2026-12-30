@@ -210,3 +210,34 @@ public:
   bool started;               // +0x68
   int state;                  // +0x6c
 };
+
+// Bees of a swarm look for their own bloons, one bee for each.
+class CBeeSwarmMovement : public CWeaponTaskMovement,
+                          public CObserver<CBloonPoppedEvent>,
+                          public CObserver<CBloonEscapedEvent>,
+                          public CObserver<CBloonUpgradedEvent> {
+public:
+  CBeeSwarmMovement();                             // 0xa466a0
+  virtual ~CBeeSwarmMovement() {}
+  virtual CWeaponTaskMovement *Clone() const;
+  virtual void OnHit(CBloon *bloon);
+  virtual void LoseTarget();
+  virtual void Start(CWeaponTask *task, CBloon *bloon, Vec2 &at, Vec2 &direction);
+  virtual void Update(const float &dt);
+  virtual void On(CBloonPoppedEvent *event, bool *stop);
+  virtual void On(CBloonEscapedEvent *event, bool *stop);
+  virtual void On(CBloonUpgradedEvent *event, bool *stop);
+  virtual CBloon **GetTarget();
+  void FindTarget();                               // 0xa47200
+
+  enum State { kWandering, kFlying, kOnBloon };
+  float speed;                // +0x48
+  Vec2 direction;             // +0x4c
+  CBloon *target;             // +0x58
+  float range;                // +0x60
+  bool started;               // +0x64
+  int state;                  // +0x68
+  float life;                 // +0x6c, 7 to 10 seconds
+  float age;                  // +0x70
+  float turnsIn;              // +0x74, until it wanders off in another direction
+};

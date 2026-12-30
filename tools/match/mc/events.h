@@ -60,7 +60,8 @@ public:
 class CBloonPoppedEvent : public CBaseBloonEvent {
 public:
   CBloonPoppedEvent(CBloon *b, CBloon *n) : CBaseBloonEvent(b), next(n) {}
-  CBloon *next;               // +0x10, first of what came out
+  // +0x10, first of what came out. Its two loads in the bee movements are both kept in the original.
+  CBloon *volatile next;
 };
 class CBloonEscapedEvent : public CBaseBloonEvent {
 public:
@@ -69,7 +70,7 @@ public:
 class CBloonUpgradedEvent : public CBaseBloonEvent {
 public:
   CBloonUpgradedEvent(CBloon *b, CBloon *n) : CBaseBloonEvent(b), next(n) {}
-  CBloon *next;               // +0x10, what it became
+  CBloon *volatile next;      // +0x10, what it became
 };
 class CBloonDamagedEvent : public CBaseBloonEvent {
 public:
