@@ -74,7 +74,6 @@ Same logic, not the same bytes yet (`NEAR`):
 | `Perlin::Perlin` 0x85ad30 | 11 of 159, when the generator's log flag is loaded |
 | `CTerrainGenStep_Specials::Place` 0x868d34 | 178 of 325, shape of the loop that tests for free tiles of a large special |
 | `ReportEvent::Add` 0x8a8b30, 0x8a8d7c | about 40, order in which temporary strings are destroyed |
-| `TowerModifiers`, 22 number helpers 0x87e5ac to 0x87fc40 | most of each: the original keeps the running value as an integer between modifiers |
 
 Seen on the way:
 - `CountBuiltBuildings` 0x715648 has a bug. In its second list (city state +0x128) it compares

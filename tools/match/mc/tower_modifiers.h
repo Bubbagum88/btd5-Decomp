@@ -79,7 +79,7 @@ public:
   float Damage(const float &v) const;
   int MotionCurveLoops(const float &v) const;
   float FireCount(const float &v, int slot) const;
-  int Pierce(const float &v) const;
+  unsigned Pierce(const float &v) const;
   int SelfTargetMode(const int &mode) const;
   bool CanTargetCamo(const bool &v) const;
   bool CanPopAllBloons(const bool &v) const;
