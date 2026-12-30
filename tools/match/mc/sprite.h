@@ -58,7 +58,8 @@ public:
   SSpriteInfo *info;         // +0xc8
   char padd0[0x30];
   int kind;                  // +0x100, 2 = compound
-  char pad104[0x34];
+  int unknown104;
+  void *unknown108, *unknown110, *unknown118, *unknown120, *unknown128, *unknown130;
 };
 
 class CCompoundSprite : public CSprite {

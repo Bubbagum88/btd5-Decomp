@@ -13,6 +13,8 @@ struct BloonDefinition {
   char pad40[8];
   float speed;                 // +0x48
   float speedScale;            // +0x4c
+  char pad50[0x20];
+  std::map<int, SSpriteInfo *> damageSprites;  // +0x70, picture by health left
 };
 
 class CRoundManager;
@@ -43,8 +45,7 @@ enum {
   kAbsoluteZeroPermafrost = 0x80000, kFoam = 0x100000, kShredBloon = 0x200000,
   kMoveOnCurve = 0x400000, kDaze = 0x800000, kVac = 0x1000000, kFreeplay = 0x2000000,
   kBloonChipperSuck = 0x4000000, kDamageOverTime = 0x8000000,
-  // Both effects have the same flag, so one bloon can only have one of them.
-  kDamageMultiplier = 0x10000000, kContestedTerritory = 0x10000000
+  kContestedTerritory = 0x10000000, kDamageMultiplier = 0x20000000
 };
 enum { kBloonCamo = 1, kBloonRegrow = 2 };
 
@@ -61,6 +62,10 @@ public:
   void TakeDamage(float damage, unsigned types, bool all);     // 0x77a6d0
   void SetProperties(unsigned properties);                     // 0x77abc0
   bool Has(unsigned flag) const { return statusFlags & flag; }
+  bool Regrows() const { return properties >> 1 & 1; }
+  void SetDamageSprites(std::map<int, SSpriteInfo *> sprites) { damageSprites = sprites; }
+  // Ends an effect at the next update.
+  void ExpireStatus(unsigned flag);
 
   char pad1a8[0x6c];
   unsigned hitBy[20];          // +0x214, ids of the last projectiles
@@ -83,7 +88,8 @@ public:
   float damageTaken;           // +0x2a0, multiplier
   char pad2a4[4];
   bool boss;                   // +0x2a8
-  char pad2a9[0x3f];
+  char pad2a9[0x27];
+  std::map<int, SSpriteInfo *> damageSprites;    // +0x2d0
   std::map<unsigned, CStatusEffect *> statuses;  // +0x2e8, by flag
   char pad300[8];
   const CPath *path;           // +0x308
@@ -91,3 +97,4 @@ public:
   char pad314[0x3c];
   BattleSystems *systems;      // +0x350
 };
+

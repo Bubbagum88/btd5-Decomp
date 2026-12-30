@@ -213,3 +213,85 @@ public:
   CTextureManager *textures;  // +0x1e8
   void *unknown1f0;
 };
+
+// Health of tile bloons in contested territory.
+class CContestedTerritoryStatusEffect : public CModifySpeedStatusEffect {
+public:
+  CContestedTerritoryStatusEffect(float speed, float health);
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kContestedTerritory; }
+  virtual void OnApply();
+  virtual void OnRemove() {}
+  virtual void Draw() {}
+
+  float health;               // +0x40
+  float speed44;              // +0x44, same as speed
+};
+
+class CParticleEmitter;
+namespace PARTICLES { class CFadeWithGrav; }
+
+class CCrippleMOABEffect : public CStatusEffect {
+public:
+  CCrippleMOABEffect(float duration);              // 0x901814
+  virtual ~CCrippleMOABEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kCrippleMOAB; }
+  virtual void OnApply();
+  virtual void OnRemove() {}
+  virtual void Update(const float &dt);
+  virtual void Draw();
+  virtual float ModifySpeed(float s) const;
+
+  CParticleEmitter *snow;     // +0x38, bosses only
+  PARTICLES::CFadeWithGrav *gravity;
+};
+
+class CDamageMultiplierStatusEffect : public CStatusEffect {
+public:
+  CDamageMultiplierStatusEffect(float duration);   // 0x901e20
+  virtual ~CDamageMultiplierStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kDamageMultiplier; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw();
+
+  std::vector<CCompoundSprite *> skulls;  // +0x38, the first `playing` are in use
+  size_t playing;             // +0x50
+  float time;                 // +0x58
+  SCompoundSpriteDef *def;    // +0x60
+};
+
+class CGlueStatusEffect : public CModifySpeedStatusEffect, public CSprite {
+public:
+  CGlueStatusEffect(CTextureManager *textures, float duration, float speed, float interval, int layers);
+  virtual CStatusEffect *Clone() const;
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw();
+  void UpdatePicture();                            // 0x902da8
+
+  CTextureManager *textures;  // +0x178
+  bool regrow;                // +0x180, which picture shows
+  float interval;             // +0x184, 1 damage each, -1 = none
+  float time;                 // +0x188
+  float speed18c;             // +0x18c, same as speed
+};
+
+class CIceStatusEffect : public CStatusEffect, public CSprite {
+public:
+  CIceStatusEffect(CTextureManager *textures, float duration, int layers);
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kIce; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw();
+
+  CTextureManager *textures;  // +0x170
+  bool regrow;                // +0x178
+  bool wasImmune;             // +0x179, to sharp hits before the ice
+};
