@@ -97,7 +97,9 @@ public:
 
   char padc8[0x18];
   BattleSystems *systems;             // +0xe0
-  char pade8[0x20];
+  char pade8[0x10];
+  unsigned long type;                 // +0xf8
+  char pad100[8];
   std::vector<CBaseTower *> made;     // +0x108, by this tower
   int popCount;                       // +0x120
   char pad124[0xc];

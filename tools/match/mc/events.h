@@ -87,6 +87,16 @@ class CTowerRemovedEvent : public IEvent {
 public:
   CBaseTower *tower;
 };
+class CTowerSoldEvent : public IEvent {
+public:
+  CBaseTower *tower;
+};
+// A boss shoots at a tower to stun it.
+class CBloonStunProjectileEvent : public CBaseBloonEvent {
+public:
+  CBloonStunProjectileEvent(CBloon *b, Vec2 f, Vec2 t) : CBaseBloonEvent(b), from(f), to(t) {}
+  Vec2 from, to;              // +0x10
+};
 class CBloonLeftStoreEvent : public CBaseBloonEvent {
 public:
   CBloonLeftStoreEvent(CBloon *b) : CBaseBloonEvent(b) {}

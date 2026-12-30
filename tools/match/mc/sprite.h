@@ -22,6 +22,7 @@ struct CSpriteTimeline {
   void Loop(bool children);                        // 0xb611b0
   float length, time;
   char pad8[0x68];
+  bool IsPlaying() const { return state >= 1 && state <= 5; }
   int state;                 // +0x70, 0 = finished
 };
 
@@ -36,7 +37,7 @@ public:
   virtual void sprite51();
   virtual Vec2 GetTopLeft();
   virtual Vec2 GetBottomRight();
-  virtual void sprite54();
+  virtual void SetShader(struct CShader *shader);
   virtual void sprite55();
   virtual void sprite56();
   virtual void sprite57();

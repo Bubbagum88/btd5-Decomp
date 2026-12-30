@@ -107,11 +107,11 @@ void CBloonFactory::AddAbilities(CBloon *bloon) {
   }
   if (bloon->HasAbility(1)) {
     const SBloonAbilityInfo *info = systems->abilityTypes->GetInfo(2);
-    systems->abilities->Add(new CStunTowersAbility(systems, bloon, 2, info->count, info->stunRadii));
+    systems->abilities->Add(new CStunTowersAbility(systems, bloon, 2, info->count, info->stunDelays));
   }
   if (bloon->HasAbility(2)) {
     const SBloonAbilityInfo *info = systems->abilityTypes->GetInfo(4);
-    systems->abilities->Add(new CSlowTowersAbility(systems, bloon, 4, info->count, info->slowRadii, info->slowTimes));
+    systems->abilities->Add(new CSlowTowersAbility(systems, bloon, 4, info->count, info->slowScales, info->slowRadii));
   }
   if (bloon->HasAbility(3)) {
     const SBloonAbilityInfo *info = systems->abilityTypes->GetInfo(8);
