@@ -82,6 +82,7 @@ public:
   float WeaponTargetingArc(const float &v) const;
   float AircraftSpeed(const float &v) const;
   float ProjectileSpeed(const float &v) const;
+  float StatusChance(float v) const;               // 0x8807cc
   float CashPerPop(const float &v) const;
   float PoppingPower(const float &v, int slot) const;
   float MaxTargets(const float &v, int slot) const;

@@ -114,6 +114,147 @@ public:
   std::vector<CWeaponTask *> children;  // +0x210
 };
 
+class CAddChildSprite : public CWeaponTask {
+public:
+  CAddChildSprite();
+  virtual ~CAddChildSprite();
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void vf55();
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  void SetSprite(SCompoundSpriteDef *def);         // 0xa2cb8c
+
+  CCompoundSprite *sprite;            // +0x190
+};
+
+class CChangeSubtaskEnabledTask : public CWeaponTask {
+public:
+  CChangeSubtaskEnabledTask();
+  virtual ~CChangeSubtaskEnabledTask() {}
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+
+  std::vector<int> enable;            // +0x190
+  std::vector<int> disable;           // +0x1a8
+};
+
+// Moves on to the tower's next weapon.
+class CEnableNextWeaponSlotTask : public CWeaponTask {
+public:
+  CEnableNextWeaponSlotTask();
+  virtual ~CEnableNextWeaponSlotTask();
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+
+  bool wraps;                         // +0x189, from the last weapon to the first
+  bool disablesThis;                  // +0x18a
+  int unknown18c;
+};
+
+class CEnableWeaponSlotTask : public CWeaponTask {
+public:
+  CEnableWeaponSlotTask();
+  virtual ~CEnableWeaponSlotTask();
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+
+  bool enable;                        // +0x189
+  unsigned slot;                      // +0x18c
+};
+
+class CRedeployTowerTask : public CWeaponTask {
+public:
+  CRedeployTowerTask();
+  virtual ~CRedeployTowerTask() {}
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+};
+
+class CRemoveStatusEffectTask : public CWeaponTask {
+public:
+  CRemoveStatusEffectTask();
+  virtual ~CRemoveStatusEffectTask() {}
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+
+  unsigned flags;                     // +0x18c
+  float chance;                       // +0x190, below 0 = always
+};
+
+class CResetPopCountTask : public CWeaponTask {
+public:
+  CResetPopCountTask();
+  virtual ~CResetPopCountTask();
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+};
+
+class CTowerBoostTask : public CWeaponTask {
+public:
+  CTowerBoostTask();
+  virtual ~CTowerBoostTask() {}
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+};
+
+// The Bloon Trap.
+class CTrapBloonTask : public CWeaponTask {
+public:
+  CTrapBloonTask();
+  virtual ~CTrapBloonTask() {}
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+
+  bool traps;                         // +0x189
+};
+
+class CAreaOfEffectTask : public CWeaponTask {
+public:
+  CAreaOfEffectTask();
+  virtual ~CAreaOfEffectTask() {}
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void vf55();
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+
+  float radius;                       // +0x18c
+  float duration;                     // +0x190
+  float time;                         // +0x194, until the task ends
+  unsigned maxTargets;                // +0x198, 0 = no limit
+  bool rangeModifiers;                // +0x19c
+  bool targetModifiers;               // +0x19d
+  bool hitsHidden;                    // +0x19e
+};
+
+// Damage that goes from bloon to bloon until none is left.
+class CDamageSpreadTask : public CWeaponTask {
+public:
+  CDamageSpreadTask();
+  virtual ~CDamageSpreadTask() {}
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void vf55();
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  void Spread(std::vector<CBloon *> &bloons);      // 0xa365e4
+
+  float radius;                       // +0x18c
+  float unknown190;
+  unsigned damageTypes;               // +0x194
+  unsigned damage;                    // +0x198
+  float bossScale;                    // +0x19c
+};
+
+class CRayIntersectionTask : public CWeaponTask {
+public:
+  CRayIntersectionTask();
+  virtual ~CRayIntersectionTask() {}
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void vf55();
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+};
+
 class CProjectile : public CWeaponTask {
 public:
   char pad18c[0x24];
@@ -129,6 +270,7 @@ public:
 
 class CWeaponFactory {
 public:
+  const CWeaponDefinition *Find(const unsigned long &type, const int &level);                 // 0x6f7f5c
   // The tasks under `task` in the weapon's tree.
   void GetChildren(const CWeaponTask *task, std::vector<CWeaponTask *> &out, void *unknown);  // 0x6f7cb0
 };

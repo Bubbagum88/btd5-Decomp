@@ -11,7 +11,7 @@
 
 class CBaseTower;
 class CWeaponTask;
-class CTargetFinder;
+class CWeaponDefinition;
 
 class CWeapon {
 public:
@@ -30,6 +30,8 @@ public:
   virtual void Fire();                // slot 13
   void GetTasks(int kind, std::vector<CWeaponTask *> &out);  // 0x8eac1c
 
+  void EnableSubtask(unsigned id);                           // 0x8eacf8
+  void DisableSubtask(unsigned id);                          // 0x8ead38
   void SetTarget(CBloon *b) { target = b; }
 
   char pad8[0x40];
@@ -47,17 +49,21 @@ public:
   float unknown194;
   float damageLeft;                   // +0x198, below 1, for the next hit
   float shotsLeft;                    // +0x19c, below 1, for the next shot
-  CTargetFinder *finder;              // +0x1a0
+  CWeaponDefinition *def;              // +0x1a0
 };
 
 class CWeaponSlot {
 public:
   CWeapon *GetWeapon() const;         // 0x881dbc
+  void SetEnabled(bool on) { enabled = on; }
+
+  char pad0[0x10];
+  bool enabled;                       // +0x10
 };
 
-class CTargetFinder {
+class CWeaponDefinition {
 public:
-  virtual ~CTargetFinder();
+  virtual ~CWeaponDefinition();
 
   char pad8[8];
   CBloonTargetingFilter filter;       // +0x10
@@ -81,6 +87,8 @@ public:
   virtual void vf50();
   virtual void vf51();
   virtual void AddPops(int pops);     // 0x8795e8
+  CWeaponSlot *GetSlot(CWeapon *weapon) const;               // 0x879fa0
+  int IndexOf(CWeaponSlot *slot) const;                      // 0x879f6c
   void AddUser();                     // 0x878760, counts who points to the tower
   void RemoveUser();                  // 0x878770
   unsigned NextRandom();              // 0x87c06c
@@ -88,7 +96,9 @@ public:
 
   char padc8[0x18];
   BattleSystems *systems;             // +0xe0
-  char pade8[0x60];
+  char pade8[0x38];
+  int popCount;                       // +0x120
+  char pad124[0x24];
   CCompoundSprite *sprite;            // +0x148
   char pad150[0x1b];
   bool removed;                       // +0x16b

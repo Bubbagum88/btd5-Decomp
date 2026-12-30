@@ -125,7 +125,7 @@ void CMultiFireTask::Update(const float &dt) {
 }
 
 CBloon *CMultiFireTask::NextTarget() {
-  CBloonTargetingFilter filter = weapon->finder->filter;
+  CBloonTargetingFilter filter = weapon->def->filter;
   for (std::set<CBloon *>::iterator i = targeted.begin(); i != targeted.end(); ++i)
     filter.Add(0, FilterRule(kFilterBloon, (unsigned long)*i, 1));
   systems->bloons->filter = &filter;

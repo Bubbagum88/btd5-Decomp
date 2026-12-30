@@ -1,0 +1,18 @@
+// Sets the tower's pop count to 0.
+// MATCH 0xa3fdbc _ZN18CResetPopCountTaskC2Ev
+// MATCH 0xa3fdec _ZN18CResetPopCountTaskD2Ev
+// MATCH 0xa3fdf0 _ZN18CResetPopCountTaskD0Ev
+// MATCH 0xa3fe14 _ZNK18CResetPopCountTask5CloneEv
+// MATCH 0xa3fe6c _ZN18CResetPopCountTask4FireEP6CBloon4Vec2S2_
+#include "weapon_task.h"
+
+CResetPopCountTask::CResetPopCountTask() {}
+
+CResetPopCountTask::~CResetPopCountTask() {}
+
+CWeaponTask *CResetPopCountTask::Clone() const { return new CResetPopCountTask(*this); }
+
+void CResetPopCountTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+  tower->popCount = 0;
+  Finish();
+}
