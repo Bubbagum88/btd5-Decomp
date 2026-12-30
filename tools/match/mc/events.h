@@ -59,7 +59,17 @@ public:
 };
 class CBloonPoppedEvent : public CBaseBloonEvent {
 public:
-  CBloonPoppedEvent(CBloon *b) : CBaseBloonEvent(b) {}
+  CBloonPoppedEvent(CBloon *b, CBloon *n) : CBaseBloonEvent(b), next(n) {}
+  CBloon *next;               // +0x10, first of what came out
+};
+class CBloonEscapedEvent : public CBaseBloonEvent {
+public:
+  CBloonEscapedEvent(CBloon *b) : CBaseBloonEvent(b) {}
+};
+class CBloonUpgradedEvent : public CBaseBloonEvent {
+public:
+  CBloonUpgradedEvent(CBloon *b, CBloon *n) : CBaseBloonEvent(b), next(n) {}
+  CBloon *next;               // +0x10, what it became
 };
 class CBloonDamagedEvent : public CBaseBloonEvent {
 public:

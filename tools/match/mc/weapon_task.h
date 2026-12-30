@@ -7,17 +7,7 @@
 #include <set>
 #include <vector>
 
-// How a projectile, or the source of several shots, moves.
-class CWeaponTaskMovement {
-public:
-  virtual ~CWeaponTaskMovement() {}
-  virtual CWeaponTaskMovement *Clone() const = 0;
-  virtual void OnHit(CBloon *bloon) {}
-  virtual void vf4() {}
-  virtual void Start(CWeaponTask *task, CBloon *bloon, Vec2 &at, Vec2 &direction) {}
-  virtual void Update(const float &dt) {}
-};
-
+class CWeaponTaskMovement;
 enum { kProjectileTask = 0, kDamageTask = 2, kStatusEffectTask = 3 };
 
 class CWeaponTask : public CBasePositionableObject {

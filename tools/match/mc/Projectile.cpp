@@ -29,7 +29,7 @@
 // MATCH 0xa3907c _ZNK11CProjectile12GetDirectionEv
 // MATCH 0xa3be8c _Z9NextHitIdv
 #include "logger.h"
-#include "weapon_task.h"
+#include "movement.h"
 
 void PlaySound(int id);                       // 0x768c0c
 float ToAngle(Vec2 v);                        // 0xca64ec, degrees

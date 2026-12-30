@@ -9,7 +9,7 @@
 // MATCH 0xa3b3e4 _ZN14CMultiFireTask6UpdateERKf
 // MATCH 0xa3b4b8 _ZN14CMultiFireTask10NextTargetEv
 // MATCH 0xa3b8a4 _ZN14CMultiFireTask9GetTargetEv
-#include "weapon_task.h"
+#include "movement.h"
 
 unsigned NextHitId();                        // 0xa3be8c
 Vec2 FromAngle(float degrees, float length);  // 0xca6524
@@ -63,11 +63,11 @@ void CMultiFireTask::Shoot(CBloon *bloon, Vec2 at, Vec2 dir, unsigned shots) {
   angle += ToDegrees(base);
   bool moab = sharesHits && target && target->GetTypeFlag() >= 0x1000;
   CWeapon *w = weapon;
-  float keep = w ? w->unknown194 : 0;
+  float keep = w ? w->pierceLeft : 0;
   Vec2 from = at;
   for (unsigned i = 0; i < shots; ++i) {
     if (count == 0) return;
-    if (w) weapon->unknown194 = keep;
+    if (w) weapon->pierceLeft = keep;
     if (muzzles.size()) {
       int m = i % muzzles.size();
       Vec2 muzzle = muzzles[m];
@@ -99,7 +99,7 @@ void CMultiFireTask::Shoot(CBloon *bloon, Vec2 at, Vec2 dir, unsigned shots) {
         CProjectile *p = static_cast<CProjectile *>(t);
         p->hitId = hitId;
         if (moab) {
-          unsigned id = target->id;
+          int id = target->id;
           p->hitBloons.push_back(id);
         }
       }

@@ -7,7 +7,7 @@
 // MATCH 0xa42b84 _ZN11CWeaponTaskD0Ev
 // MATCH 0xa42ba8 _ZN11CWeaponTask5SetUpEPS_
 // MATCH 0xa42c38 _ZNK11CWeaponTask13CanTargetCamoEv
-#include "weapon_task.h"
+#include "movement.h"
 
 CWeaponTask::CWeaponTask()
     : weapon(0), tower(0), done(false), kind(0), unknown11c(2), systems(0), movement(0), canTargetCamo(false) {}

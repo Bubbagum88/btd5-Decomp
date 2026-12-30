@@ -46,7 +46,12 @@ public:
   CBloon *target;                     // +0xb8
   char padc0[0xc];
   bool hasTarget;                     // +0xcc
-  char padcd[0xaf];
+  char padcd[0xf];
+  bool ownTargetMode;                 // +0xdc
+  int targetMode;                     // +0xe0
+  char pade4[0x40];
+  int beesOut;                        // +0x124
+  char pad128[0x54];
   float targetRange;                  // +0x17c
   char pad180[0x14];
   float pierceLeft;                   // +0x194, below 1, for the next shot
@@ -101,6 +106,9 @@ public:
   virtual void AddPops(int pops);     // 0x8795e8
   CWeaponSlot *GetSlot(CWeapon *weapon) const;               // 0x879fa0
   int IndexOf(CWeaponSlot *slot) const;                      // 0x879f6c
+  int GetSide() const { return side; }
+  Vec2 GetAim() const { return aim; }
+  float GetWeaponRange() const;       // 0x87b2a4, the longest
   void AddUser();                     // 0x878760, counts who points to the tower
   void RemoveUser();                  // 0x878770
   unsigned NextRandom();              // 0x87c06c
@@ -111,7 +119,9 @@ public:
   char pade8[0x20];
   std::vector<CBaseTower *> made;     // +0x108, by this tower
   int popCount;                       // +0x120
-  char pad124[0x24];
+  char pad124[0xc];
+  CBaseTower *carrier;                // +0x130, the tower this one belongs to
+  char pad138[0x10];
   CCompoundSprite *sprite;            // +0x148
   char pad150[0x1b];
   bool removed;                       // +0x16b
@@ -121,6 +131,12 @@ public:
   float range;                        // +0x1d4
   char pad1d8[8];
   std::vector<CWeaponSlot *> weapons; // +0x1e0
+  char pad1f8[4];
+  int targetMode;                     // +0x1fc
+  char pad200[0x1c];
+  Vec2 aim;                           // +0x21c, where the player points
+  char pad224[0xc4];
+  int side;                           // +0x2e8
 };
 inline float CWeapon::GetTargetRange() const { return tower->modifiers.TargetRange(targetRange, slot); }
 

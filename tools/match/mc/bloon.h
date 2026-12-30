@@ -62,7 +62,8 @@ struct BattleSystems {
   CTextureManager *textures;   // +0x8
   char pad10[0x20];
   void *unknown30;
-  char pad38[0x90];
+  class CScreenManager *screens;  // +0x38
+  char pad40[0x88];
   CEventManager *events;       // +0xc8
   char padd0[0x10];
   CBloonManager *bloons;       // +0xe0
@@ -75,7 +76,9 @@ struct BattleSystems {
   char pad170[0x40];
   struct BattleMode *mode;     // +0x1b0
   const CGameRules *rules;     // +0x1b8
-  char pad1c0[0x58];
+  char pad1c0[0x10];
+  class CTrackScreen *track;   // +0x1d0
+  char pad1d8[0x40];
   BloonAbilityList *abilities; // +0x218
 };
 
@@ -134,6 +137,7 @@ public:
   bool CanBeHit() const {
     return !state.frozen && state.canBeHit;
   }
+  bool IsInPlay() const { return !popped && CanBeHit(); }
   bool IsHidden() const;                                       // 0x77a624
   bool IsUnderBridge() const;                                  // 0x77a648
   void SetCash(const TowerModifiers &m);                       // 0x77a66c
