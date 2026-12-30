@@ -4,7 +4,11 @@
 #include <vector>
 #include "positionable.h"
 
-struct SSpriteInfo;
+struct CTexture;
+struct SSpriteInfo {
+  void *unknown0;
+  CTexture *texture;
+};
 struct SCompoundSpriteDef;
 
 class CTextureManager {
@@ -59,7 +63,9 @@ public:
   void SetSprite(SSpriteInfo *info, bool force);   // 0xc7686c
 
   SSpriteInfo *info;         // +0xc8
-  char padd0[0x30];
+  char padd0[0x18];
+  CTexture *texture;         // +0xe8
+  char padf0[0x10];
   int kind;                  // +0x100, 2 = compound
   int unknown104;
   void *unknown108, *unknown110, *unknown118, *unknown120, *unknown128, *unknown130;

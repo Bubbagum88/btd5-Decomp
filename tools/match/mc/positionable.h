@@ -19,7 +19,7 @@ public:
   virtual void MoveTo(Vec2 to);             // 0x65c688
   virtual void MoveTo(float x, float y);
   virtual void SetX(float x);
-  virtual void vf14();
+  virtual void SetY(float y);
   virtual void vf15();
   virtual void vf16();
   virtual void vf17();

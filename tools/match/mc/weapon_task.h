@@ -4,12 +4,15 @@
 #include "status_effect.h"
 #include <boost/random/linear_congruential.hpp>
 #include <boost/shared_ptr.hpp>
+#include <list>
 #include <map>
 #include <set>
 #include <vector>
 
 class CWeaponTaskMovement;
 enum { kProjectileTask = 0, kDamageTask = 2, kStatusEffectTask = 3, kTextEffectTask = 9, kCollectableTask = 0xd };
+
+unsigned NextHitId();                 // 0xa3be8c, for CBloon::WasHitBy
 
 class CWeaponTask : public CBasePositionableObject {
 public:
@@ -262,6 +265,7 @@ class CTextObject;
 struct CColour {
   CColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a);  // 0xca6254
   ~CColour();                                      // 0xca62d0
+  explicit CColour(unsigned rgba);                 // 0xca6270
   unsigned char r, g, b, a;
 };
 // A text that goes up from what was collected.
@@ -594,6 +598,7 @@ public:
 };
 
 // Class of the functions that all shots share; hits what is in its way.
+struct CTexture;
 class CProjectile : public CWeaponTask,
                     public CObserver<CRoundEndedEvent>,
                     public CObserver<CTowerRemovedEvent> {
@@ -659,6 +664,104 @@ public:
   std::vector<CWeaponTask *> children;  // +0x280, for a hit
 };
 enum { kHitsMOABsOnce = 1, kHitsOnArrival = 4 };
+
+// A line through points, each with a width.
+class CThickLines : public CBasePositionableObject {
+public:
+  CThickLines(const Vec2 &at, const CColour &colour);  // 0xc8e8b0
+  virtual ~CThickLines();                              // 0xc8eaac
+  virtual void Draw(int pass);                         // 0xc8f844
+  virtual void lines48();
+  virtual void lines49();
+  virtual void lines50();
+  virtual void lines51();
+  virtual void lines52();
+  virtual void lines53();
+  virtual void lines54();
+  virtual void SetTexture(CTexture *texture);
+  void Add(const Vec2 &at, const float &width);        // 0xc8eb94
+  void Clear();                                        // 0xc8ebf4
+  void Build();                                        // 0xc8e97c
+  void SetInfo(SSpriteInfo *i) { info = i; }
+  void SetColour(const CColour &colour);               // 0xc8ec1c, of the built line
+
+  struct Point {
+    Vec2 at;
+    unsigned colour;
+    float width;
+  };
+  char padc8[0x40];
+  unsigned colour;                    // +0x108
+  int unknown10c;
+  std::vector<Point> points;          // +0x110
+  void *unknown128, *unknown130;
+  SSpriteInfo *info;                  // +0x138
+};
+
+// Lightning that jumps from bloon to bloon.
+class CChainWeaponTask : public CWeaponTask {
+public:
+  // An end of the lightning that can still jump.
+  struct Link {
+    Link() : time(0), jumps(0), at(0, 0), bloon(0), line(0) {}
+    float time;
+    int jumps;                        // +0x4, left
+    Vec2 at;                          // +0x8
+    CBloon *bloon;                    // +0x10, unused
+    CThickLines *line;                // +0x18
+  };
+
+  CChainWeaponTask();                              // 0xa31040
+  virtual ~CChainWeaponTask();
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Finish();
+  virtual void Draw();
+
+  void Jump(Link *from);                                  // 0xa31284
+  void AddLine(Vec2 from, Vec2 to, CBloon *bloon, CThickLines *line);  // 0xa317a0
+  void Hit(CBloon *bloon, Link *from, Vec2 at);           // 0xa3192c
+  bool HasHit(const CBloon *bloon) const {
+    for (unsigned i = 0; i < hitBloons.size(); ++i)
+      if (hitBloons[i] == bloon->id) return true;
+    return false;
+  }
+
+  std::list<Link *> links;            // +0x190
+  std::list<CThickLines *> lines;     // +0x1a8
+  int chains;                         // +0x1c0, that start at the first bloon
+  int jumps;                          // +0x1c4
+  float range;                        // +0x1c8, of a jump
+  int unknown1cc, unknown1d0;
+  unsigned hitId;                     // +0x1d4
+  CSprite *sprite;                    // +0x1d8
+  float unknown1e0, unknown1e4;
+  float fade;                         // +0x1e8, seconds left
+  std::vector<int> hitBloons;         // +0x1f0, ids
+  std::vector<CWeaponTask *> children;  // +0x208
+  int state;                          // +0x220, 0 = jumps, 1 = fades
+};
+
+// A projectile on a line. It holds on to one bloon and fires its subtasks at that one when it arrives.
+class CHarpoon : public CProjectile {
+public:
+  CHarpoon(const Vec2 &at, SSpriteInfo *info);
+  CHarpoon(const Vec2 &at, SCompoundSpriteDef *def);
+  CHarpoon(const Vec2 &at, SCompoundSpriteDef *def, const Vec2 &topLeft, const Vec2 &bottomRight);
+  virtual ~CHarpoon();
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Arrive();
+  virtual void Draw();
+  virtual CBloon **GetTarget();
+  virtual void Hit(CBloon *bloon);
+
+  Vec2 start;                         // +0x298, where the line begins
+  CBloon *caught;                     // +0x2a0
+  CThickLines line;                   // +0x2a8
+};
 
 class CWeaponTaskManager {
 public:
