@@ -122,7 +122,10 @@ struct BattleSystems {
   CWeaponTaskManager *tasks;   // +0xe8
   class CTowerManager *towers; // +0xf0
   CRoundManager *rounds;       // +0xf8
-  char pad100[0x60];
+  char pad100[8];
+  class CTowerList *placed;    // +0x108
+  char pad110[0x48];
+  class CTowerFactory *towerTypes;  // +0x158
   CWeaponFactory *weapons;     // +0x160
   CBloonFactory *bloonTypes;   // +0x168
   char pad170[0x20];
@@ -131,7 +134,8 @@ struct BattleSystems {
   struct Profile *profile;    // +0x1a8
   struct BattleMode *mode;     // +0x1b0
   const CGameRules *rules;     // +0x1b8
-  char pad1c0[0x10];
+  class CMap *map;             // +0x1c0
+  char pad1c8[8];
   class CTrackScreen *track;   // +0x1d0
   char pad1d8[0x40];
   BloonAbilityList *abilities; // +0x218

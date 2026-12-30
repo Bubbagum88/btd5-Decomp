@@ -32,6 +32,7 @@ public:
   void GetTasks(int kind, std::vector<CWeaponTask *> &out);  // 0x8eac1c
 
   float GetTargetRange() const;
+  void StartReload();                                        // 0x8ea354
   void ResetCooldown();                                      // 0x8e99c0
   void EnableSubtask(unsigned id);                           // 0x8eacf8
   void DisableSubtask(unsigned id);                          // 0x8ead38
@@ -100,20 +101,26 @@ public:
   int GetSide() const { return side; }
   Vec2 GetAim() const { return aim; }
   float GetWeaponRange() const;       // 0x87b2a4, the longest
+  void AddMade(CBaseTower *t);        // 0x87bc5c
+  void SetSystems(BattleSystems *s);  // 0x879b84
   void AddPop();                      // 0x8793e8
   void AddUser();                     // 0x878760, counts who points to the tower
   void RemoveUser();                  // 0x878770
   unsigned NextRandom();              // 0x87c06c
   float NextRandomUnit() { return NextRandom() / (float)RAND_MAX; }
 
-  char padc8[0x18];
+  char padc8[0x10];
+  unsigned seed;                      // +0xd8
+  char paddc[4];
   BattleSystems *systems;             // +0xe0
   char pade8[0x10];
   unsigned long type;                 // +0xf8
   char pad100[8];
   std::vector<CBaseTower *> made;     // +0x108, by this tower
   int popCount;                       // +0x120
-  char pad124[0xc];
+  char pad124;
+  bool unknown125, unknown126;        // used by CChangeTerrainTask
+  char pad127[9];
   CBaseTower *carrier;                // +0x130, the tower this one belongs to
   char pad138[0x10];
   CCompoundSprite *sprite;            // +0x148
@@ -127,16 +134,32 @@ public:
   std::vector<CWeaponSlot *> weapons; // +0x1e0
   char pad1f8[4];
   int targetMode;                     // +0x1fc
-  char pad200[0x1c];
+  char pad200[0x18];
+  bool canTargetCamo;                 // +0x218
   Vec2 aim;                           // +0x21c, where the player points
-  char pad224[0xc4];
+  char pad224[0xbc];
+  float duration;                     // +0x2e0, below 0 = stays
+  char pad2e4[4];
   int side;                           // +0x2e8
+  boost::random::minstd_rand0 random; // +0x2ec, of NextRandom
 };
 class CAircraft : public CBaseTower {
 public:
   virtual ~CAircraft();
-  char pad2ec[0xe4];
+  void SetBase(CBaseTower *t);        // 0x875db0
+  void FlyAround(Vec2 at);            // 0x876edc
+  void FlyAlong(const struct FlightPath &p);  // 0x876d90
+  void SetPath(int kind, bool restart);       // 0x876fec
+  void TakeOff();                     // 0x875df4
+  float GetPathLength() const;        // 0x876d7c
+  float GetAlong() const { return along; }
+
+  char pad2f0[0x38];
+  float along;                        // +0x328, place on the path
+  char pad32c[0xa4];
   CBaseTower *base;                   // +0x3d0
+  char pad3d8[8];
+  bool homing;                        // +0x3e0, flies to bloons
 };
 inline float CWeapon::GetTargetRange() const { return tower->modifiers.TargetRange(targetRange, slot); }
 

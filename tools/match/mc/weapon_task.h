@@ -287,6 +287,118 @@ public:
   float time;                         // +0x1c8
 };
 
+// Shows an animation, at a place or on a tower, and can fire when it ends.
+class CEffectTask : public CWeaponTask, public CObserver<CTowerRemovedEvent> {
+public:
+  CEffectTask(SCompoundSpriteDef *def);            // 0xa3760c
+  CEffectTask(SSpriteInfo *info);                  // 0xa37720
+  virtual ~CEffectTask();
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Finish();
+  virtual void Draw();
+  virtual void On(CTowerRemovedEvent *event, bool *stop);
+  void SetPlace(Vec2 p);                           // 0xa37a4c
+  void SetSprite(SCompoundSpriteDef *def);         // 0xa37f08
+  void SetSprite(SSpriteInfo *info);               // 0xa37f5c
+  void SetSprite(SCompoundSpriteDef *def, Vec2 topLeft, Vec2 bottomRight);
+
+  CSprite *sprite;                    // +0x1a0
+  float duration;                     // +0x1a8
+  Vec2 place;                         // +0x1ac
+  float size;                         // +0x1b4
+  float start;                        // +0x1b8, time in the animation
+  int times;                          // +0x1bc, that it is shown
+  bool loops;                         // +0x1c0
+  bool hasDuration;                   // +0x1c1
+  bool turns;                         // +0x1c2, to the direction of the shot
+  bool atPlace;                       // +0x1c3
+  bool fires;                         // +0x1c4, its subtasks at the end
+  bool onTower;                       // +0x1c5
+  CBaseTower *target;                 // +0x1c8
+  short sound;                        // +0x1d0
+};
+
+// Ice, contraptions and other things that let towers stand where they couldn't.
+class CMapMaskModifier {
+public:
+  virtual ~CMapMaskModifier();
+  char pad8[0x10];
+  std::vector<CBaseTower *> towers;   // +0x18, on it
+  char pad30[8];
+};
+class CCircleMapMaskModifier : public CMapMaskModifier {
+public:
+  CCircleMapMaskModifier(const Vec2 &at, float radius, int terrain);
+  virtual ~CCircleMapMaskModifier();
+};
+class CAreaMapMaskModifier : public CMapMaskModifier {
+public:
+  CAreaMapMaskModifier(const Vec2 &at, const Vec2 &size, int terrain);
+  virtual ~CAreaMapMaskModifier();
+};
+class CMap {
+public:
+  void AddModifier(CMapMaskModifier *m);           // 0x7b9e6c
+  void RemoveModifier(CMapMaskModifier *m);        // 0x7bab48
+};
+class CChangeTerrainTask : public CWeaponTask,
+                           public CObserver<CTowerRemovedEvent>,
+                           public CObserver<CTowerSpawnedEvent> {
+public:
+  CChangeTerrainTask();
+  virtual ~CChangeTerrainTask();
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Finish();
+  virtual void Draw();
+  virtual void On(CTowerRemovedEvent *event, bool *stop);
+  virtual void On(CTowerSpawnedEvent *event, bool *stop);
+  void Change(const Vec2 &at);                     // 0xa32b9c
+  void FireAt(CBaseTower *t);                      // 0xa32e80
+
+  float radius;                       // +0x1b0
+  int terrain;                        // +0x1b4
+  Vec2 size;                          // +0x1b8
+  bool isArea;                        // +0x1c0, `size`, else `radius`
+  CMap *map;                          // +0x1c8
+  CMapMaskModifier *modifier;         // +0x1d0
+  bool unknown1d8;
+};
+
+struct FlightPath {
+  FlightPath() : unknown30(0) {}
+  std::vector<Vec2> points;
+  std::vector<float> lengths;         // +0x18
+  int unknown30;
+};
+class CLaunchAircraftTask : public CWeaponTask {
+public:
+  CLaunchAircraftTask();                           // 0xa39090
+  virtual ~CLaunchAircraftTask() {}
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  void End();
+  void Launch(CAircraft *a);                       // 0xa39610
+  void FireChildren(CBloon *bloon, Vec2 at, Vec2 direction);  // 0xa399f0
+  void MakePath(FlightPath &p);                    // 0xa39b48
+
+  std::string type;                   // +0x190
+  float duration;                     // +0x1a8, below 0 = the tower's own
+  Vec2 place;                         // +0x1ac
+  bool atPlace;                       // +0x1b4, else where the shot starts
+  int path;                           // +0x1b8
+  bool spreads;                       // +0x1bc, evenly on the path with those that fly already
+  bool reloads;                       // +0x1bd
+  struct Area { float left, right, top, bottom; };
+  std::vector<Area> points;           // +0x1c0, a path through a random point of each
+  bool ownPath;                       // +0x1d8
+  int most;                           // +0x1dc, at once, -1 = no limit
+  bool homing;                        // +0x1e0
+};
+
 class CGameScreen;
 class COverclockTowerTask : public CWeaponTask {
 public:
