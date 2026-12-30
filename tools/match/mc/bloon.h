@@ -2,6 +2,8 @@
 #pragma once
 #include "game_rules.h"
 #include "mc_min.h"
+#include "sprite.h"
+#include <map>
 
 struct Projectile;
 struct BloonDefinition {
@@ -19,14 +21,34 @@ public:
   float Length() const;        // 0x90adf0
 };
 
+class CEventManager;
 struct BattleSystems {
-  char pad0[0xf8];
+  char pad0[8];
+  CTextureManager *textures;   // +0x8
+  char pad10[0xb8];
+  CEventManager *events;       // +0xc8
+  char padd0[0x28];
   CRoundManager *rounds;       // +0xf8
   char pad100[0xb8];
   const CGameRules *rules;     // +0x1b8
 };
 
-class CBloon {
+class CStatusEffect;
+
+enum {
+  kIce = 1, kGlue = 2, kGlueOnTrack = 4, kNapalm = 8, kMoveToPath = 0x10, kStun = 0x20,
+  kCrippleMOAB = 0x40, kViralFrost = 0x80, kIceShards = 0x100, kRegen = 0x200, kCamo = 0x400,
+  kMultiLayerDamage = 0x800, kPermafrost = 0x1000, kSlow = 0x2000, kSabotage = 0x4000,
+  kSignalFlare = 0x8000, kBeeTarget = 0x10000, kBeeSting = 0x20000, kAbsoluteZero = 0x40000,
+  kAbsoluteZeroPermafrost = 0x80000, kFoam = 0x100000, kShredBloon = 0x200000,
+  kMoveOnCurve = 0x400000, kDaze = 0x800000, kVac = 0x1000000, kFreeplay = 0x2000000,
+  kBloonChipperSuck = 0x4000000, kDamageOverTime = 0x8000000,
+  // Both effects have the same flag, so one bloon can only have one of them.
+  kDamageMultiplier = 0x10000000, kContestedTerritory = 0x10000000
+};
+enum { kBloonCamo = 1, kBloonRegrow = 2 };
+
+class CBloon : public CCompoundSprite {
 public:
   unsigned GetTypeFlag() const;
   int GetRBE() const;
@@ -34,12 +56,36 @@ public:
   bool WasHitBy(const Projectile &p) const;
   bool HasReachedEnd() const;
 
-  char pad0[0x214];
+  void ApplyStatus(CStatusEffect *effect, const bool &force);  // 0x779d08
+  void RemoveStatus(unsigned flags);                           // 0x779ef8
+  void TakeDamage(float damage, unsigned types, bool all);     // 0x77a6d0
+  void SetProperties(unsigned properties);                     // 0x77abc0
+  bool Has(unsigned flag) const { return statusFlags & flag; }
+
+  char pad1a8[0x6c];
   unsigned hitBy[20];          // +0x214, ids of the last projectiles
   unsigned hitCount;           // +0x264
   char pad268[8];
   const BloonDefinition *def;  // +0x270
-  char pad278[0x90];
+  unsigned regrowType;         // +0x278, type to grow back to, 0 = none
+  unsigned statusFlags;        // +0x27c
+  unsigned statusImmunity;     // +0x280
+  unsigned damageImmunity;     // +0x284
+  char pad288[4];
+  int moveState;               // +0x28c
+  unsigned properties;         // +0x290, kBloonCamo, kBloonRegrow
+  bool flag294, flag295;
+  bool offTrack;               // +0x296
+  bool flag297;
+  bool popped;                 // +0x298
+  bool canRegrow;              // +0x299
+  float health;                // +0x29c
+  float damageTaken;           // +0x2a0, multiplier
+  char pad2a4[4];
+  bool boss;                   // +0x2a8
+  char pad2a9[0x3f];
+  std::map<unsigned, CStatusEffect *> statuses;  // +0x2e8, by flag
+  char pad300[8];
   const CPath *path;           // +0x308
   float distance;              // +0x310
   char pad314[0x3c];

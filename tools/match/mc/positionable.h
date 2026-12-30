@@ -1,13 +1,14 @@
 // Base of everything placed on a map. CBasePositionableObject is in the binary, member names are ours.
 #pragma once
 #include "mc_min.h"
+#include "vec2.h"
 
 class CBasePositionableObject {
 public:
   CBasePositionableObject();                // 0xb6fdbc
   virtual ~CBasePositionableObject();       // 0xb6fe94
   virtual void Draw(int pass);
-  virtual void vf3();
+  virtual void Update(const float &dt);
   virtual void vf4();
   virtual void vf5();
   virtual void vf6();
@@ -15,7 +16,7 @@ public:
   virtual void vf8();
   virtual void vf9();
   virtual void vf10();
-  virtual void vf11();
+  virtual void MoveTo(Vec2 to);             // 0x65c688
   virtual void vf12();
   virtual void vf13();
   virtual void vf14();
@@ -26,7 +27,7 @@ public:
   virtual void vf19();
   virtual void vf20();
   virtual void vf21();
-  virtual void vf22();
+  virtual void SetScale(Vec2 s);            // 0x65c71c
   virtual void vf23();
   virtual void vf24();
   virtual void vf25();
@@ -37,7 +38,7 @@ public:
   virtual void vf30();
   virtual void vf31();
   virtual void vf32();
-  virtual const float *GetPosition() const;  // x, y
+  virtual const Vec2 &GetPosition() const;
   virtual void vf34();
   virtual void vf35();
   virtual void vf36();
@@ -46,6 +47,12 @@ public:
   virtual void vf39();
   virtual void vf40();
   virtual void UpdateMatrix(int pass);
+  virtual void vf42();
+  virtual void vf43();
+  virtual void vf44();
+  virtual void vf45();
+  virtual void vf46();
+  virtual void vf47();
 
   // Recomputes this object's matrix and its children's before the next use.
   void MarkMoved();                         // 0xb7010c
@@ -57,9 +64,14 @@ public:
   }
 
 private:
-  char pad8[0xa8];
+  char pad8[0x10];
+public:
+  bool visible;              // +0x18
+private:
+  char pad19[0x97];
 public:
   float x, y;                // +0xb0
-private:
-  char padb8[0x10];
+  float padb8;
+  float angle;               // +0xbc, degrees
+  Vec2 scale;                // +0xc0
 };

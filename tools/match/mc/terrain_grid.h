@@ -3,6 +3,7 @@
 #include <vector>
 #include <boost/shared_ptr.hpp>
 #include "mc_min.h"
+#include "vec2.h"
 
 const int kNoTerrain = 13, kNoGround = 4, kNoSpecial = 15;
 
@@ -21,12 +22,6 @@ struct Point {
 struct TileRolls {
   TileRolls() { memset(this, 0, sizeof(*this)); }
   float offset, order;
-};
-
-struct Vec2 {
-  Vec2() {}
-  Vec2(float x_, float y_) : x(x_), y(y_) {}
-  float x, y;
 };
 
 struct TerrainTile {
