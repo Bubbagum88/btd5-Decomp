@@ -2,6 +2,7 @@
 // Rules: btd5/docs/mechanics/status-effects.md, which holds for Monkey City unless
 // monkey-city/docs/status-effects.md says otherwise.
 #pragma once
+#include "bezier_curve.h"
 #include "bloon.h"
 
 class CBaseTower : public CBasePositionableObject {
@@ -14,6 +15,7 @@ public:
   void AddUser();                     // 0x878760, counts who points to the tower
   void RemoveUser();                  // 0x878770
   unsigned NextRandom();              // 0x87c06c
+  float NextRandomUnit() { return NextRandom() / (float)RAND_MAX; }
 
   char padc8[0x18];
   BattleSystems *systems;             // +0xe0
@@ -294,4 +296,58 @@ public:
   CTextureManager *textures;  // +0x170
   bool regrow;                // +0x178
   bool wasImmune;             // +0x179, to sharp hits before the ice
+};
+
+// Slows bosses. Clone is not overridden: a copy is a plain CModifySpeedStatusEffect.
+class CBossModifySpeedStatusEffect : public CModifySpeedStatusEffect {
+public:
+  CBossModifySpeedStatusEffect(unsigned flag, float speed, float duration, int layers);  // 0x903eb0
+  virtual ~CBossModifySpeedStatusEffect();
+  virtual void OnApply();
+  virtual void Update(const float &dt);
+  virtual void Draw();
+  virtual float ModifySpeed(float s) const;
+
+  std::vector<CCompoundSprite *> sprites;  // +0x40, the first `playing` are in use
+  std::vector<Vec2> directions;            // +0x58
+  size_t playing;             // +0x70
+  float spriteTime;           // +0x78
+  SCompoundSpriteDef *defs[4];             // +0x80
+};
+
+// The Bloonchipper spits the bloon out: it flies from the tower to the track.
+class CMoveOnCurveStatusEffect : public CStatusEffect {
+public:
+  CMoveOnCurveStatusEffect(float duration);        // 0x9047d4
+  virtual ~CMoveOnCurveStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kMoveOnCurve; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+
+  CBezierCurve curve;         // +0x38
+  int moveState;              // +0x78, the bloon's before the effect
+  float time;                 // +0x7c
+};
+
+// Moves the bloon in a straight line to a point farther back on its track.
+class CMoveToPathStatusEffect : public CStatusEffect {
+public:
+  CMoveToPathStatusEffect(unsigned removes = 0, float from = 0, float to = 1);  // 0x904da4
+  virtual ~CMoveToPathStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kMoveToPath; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+  void ChooseTarget();                             // 0x904eb0
+
+  Vec2 position, target, direction;  // +0x34
+  bool hasTarget;             // +0x4c
+  int moveState;              // +0x50, the bloon's before the effect
+  unsigned removes;           // +0x54, effects that end when it starts
+  float from, to;             // +0x58, the new distance as a part of the old one
 };

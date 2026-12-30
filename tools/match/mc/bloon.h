@@ -18,9 +18,20 @@ struct BloonDefinition {
 };
 
 class CRoundManager;
+struct CPathPosition {
+  Vec2 step;                   // between the points before and after
+  Vec2 position;               // +0x8
+  unsigned flags;              // +0x10
+  float t;                     // +0x14, between the two points
+  int unknown18;
+  float distance;              // +0x1c
+  int unknown20[6];
+};
+
 class CPath {
 public:
   float Length() const;        // 0x90adf0
+  CPathPosition GetPosition(const float &distance) const;  // 0x90ae74
 };
 
 class CEventManager;
@@ -61,6 +72,7 @@ public:
   void RemoveStatus(unsigned flags);                           // 0x779ef8
   void TakeDamage(float damage, unsigned types, bool all);     // 0x77a6d0
   void SetProperties(unsigned properties);                     // 0x77abc0
+  void SetMoveState(int s) { moveState = s; }
   bool Has(unsigned flag) const { return statusFlags & flag; }
   bool Regrows() const { return properties >> 1 & 1; }
   void SetDamageSprites(std::map<int, SSpriteInfo *> sprites) { damageSprites = sprites; }

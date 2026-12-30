@@ -25,10 +25,6 @@ public:
 };
 }
 
-float ToRadians(const float &degrees);                           // 0xc4c49c
-float Lerp(const float &from, const float &to, const float &t);  // 0xc4c4e8
-inline float RandomUnit() { return rand() / (float)RAND_MAX; }
-
 class CParticleEmitter {
 public:
   CParticleEmitter(const Vec2 &position, SSpriteInfo *sprite, void *unknown);  // 0xc4b1f4
@@ -37,7 +33,7 @@ public:
   void SetInterval(const float &seconds, bool randomStart);  // 0xc4bd44
   void Draw();                                     // 0xc4bd94
   void Add(PARTICLES::CParticleModifier *m) { modifiers.push_back(m); }
-  void SetPosition(const Vec2 &p) { position.x = p.x; position.y = p.y; }
+  void SetPosition(const Vec2 &p) { position = p; }
   // Each value has a spread.
   void SetSpeed(const float &v, const float &s) { speed = v; speedSpread = s; }
   void SetLife(const float &v, const float &s) { life = v; lifeSpread = s; }

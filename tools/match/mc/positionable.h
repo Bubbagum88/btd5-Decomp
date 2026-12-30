@@ -54,6 +54,7 @@ public:
   virtual void vf46();
   virtual void vf47();
 
+  Vec2 GetWorldPosition() const;            // 0x888134
   // Recomputes this object's matrix and its children's before the next use.
   void MarkMoved();                         // 0xb7010c
   void UseMatrixOf(CBasePositionableObject *other);  // 0xb70508
@@ -68,7 +69,9 @@ private:
 public:
   bool visible;              // +0x18
 private:
-  char pad19[0x97];
+  char pad19[7];
+  CBasePositionableObject *parent;          // +0x20
+  char pad28[0x88];
 public:
   float x, y;                // +0xb0
   float padb8;
