@@ -31,7 +31,7 @@ public:
   std::string text;                   // +0xf8
   char pad110[0x10];
   CColour colour;                     // +0x120
-  char pad124[0x84];
+  char pad128[0x80];
 };
 // All places of `what` in `s` changed to `with`.
 std::string ReplaceAll(const std::string &s, const std::string &what, const std::string &with);

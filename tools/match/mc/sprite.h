@@ -26,6 +26,10 @@ struct CSpriteTimeline {
   void Loop(bool children);                        // 0xb611b0
   float length, time;
   char pad8[0x68];
+  void GoToEnd() {
+    SetTime(0, false);
+    GoTo(length - 0.005f);
+  }
   bool IsPlaying() const { return state >= 1 && state <= 5; }
   int state;                 // +0x70, 0 = finished
 };

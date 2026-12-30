@@ -262,12 +262,6 @@ public:
 
 class CFont;
 class CTextObject;
-struct CColour {
-  CColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a);  // 0xca6254
-  ~CColour();                                      // 0xca62d0
-  explicit CColour(unsigned rgba);                 // 0xca6270
-  unsigned char r, g, b, a;
-};
 // A text that goes up from what was collected.
 class CTextEffectTask : public CWeaponTask {
 public:
@@ -665,6 +659,22 @@ public:
 };
 enum { kHitsMOABsOnce = 1, kHitsOnArrival = 4 };
 
+// Takes whole bloons and what is in them until it has had enough of them, then gives the cash they were worth
+// through its subtasks. MOABs pass.
+class CRBELimitedProjectile : public CProjectile {
+public:
+  CRBELimitedProjectile(const Vec2 &at, SSpriteInfo *info);        // 0xa3e030
+  CRBELimitedProjectile(const Vec2 &at, SCompoundSpriteDef *def);  // 0xa3e080
+  virtual ~CRBELimitedProjectile();
+  virtual CWeaponTask *Clone() const;
+  virtual void Finish();
+  virtual void Hit(CBloon *bloon);
+
+  unsigned most;                      // +0x298, RBE
+  unsigned taken;                     // +0x29c
+  float cash;                         // +0x2a0
+};
+
 // A line through points, each with a width.
 class CThickLines : public CBasePositionableObject {
 public:
@@ -761,6 +771,47 @@ public:
   Vec2 start;                         // +0x298, where the line begins
   CBloon *caught;                     // +0x2a0
   CThickLines line;                   // +0x2a8
+};
+
+// Takes the towers around and turns on weapons of its own tower by what they cost.
+class CSacrificeTask : public CWeaponTask {
+public:
+  CSacrificeTask();                                // 0xa402b0
+  virtual ~CSacrificeTask();
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Draw();
+  void DisableWeapons();                           // 0xa40844
+  void RestartSprite();                            // 0xa40934
+  void EnableWeapons();                            // 0xa40a04
+
+  unsigned worth[5];                  // +0x18c, of the towers taken, by group
+  CCompoundSprite *sprite;            // +0x1a0
+};
+
+// Makes a tower next to its own, or gives the player one to place.
+class CCreateTowerTask : public CWeaponTask, public CObserver<CTowerRemovedEvent> {
+public:
+  CCreateTowerTask();                              // 0xa35300
+  virtual ~CCreateTowerTask();
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Draw();
+  virtual void On(CTowerRemovedEvent *event, bool *stop);
+  void FireAt(const Vec2 &at);                     // 0xa35e68
+
+  unsigned long towerType;            // +0x1a0
+  CBaseTower *made;                   // +0x1a8
+  bool hasDuration;                   // +0x1b0
+  float duration;                     // +0x1b4, seconds left
+  bool hasSource;                     // +0x1b8, goes when its tower goes
+  bool copiesUpgrades;                // +0x1b9
+  bool removesTower;                  // +0x1ba, that fired
+  bool playerPlaces;                  // +0x1bb
+  size_t leftUpgrades, rightUpgrades;  // +0x1c0
+  CColour colour;                     // +0x1d0
 };
 
 class CWeaponTaskManager {

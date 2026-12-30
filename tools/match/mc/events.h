@@ -123,3 +123,9 @@ public:
   CGiveLivesEvent(unsigned n) : lives(n) {}
   unsigned lives;             // +0x8
 };
+class CTowerAddedManualWeaponEvent : public IEvent {
+public:
+  CTowerAddedManualWeaponEvent(CBaseTower *t, class CWeapon *w) : tower(t), weapon(w) {}
+  CBaseTower *tower;          // +0x8
+  CWeapon *weapon;            // +0x10
+};

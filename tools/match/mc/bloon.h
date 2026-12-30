@@ -104,7 +104,9 @@ public:
 struct BattleMode {
   char pad0[0x74];
   int kind;                    // +0x74
-  char pad78[0x158];
+  char pad78[0x108];
+  std::vector<Vec2> placed;    // +0x180, where the player puts towers that a tower makes
+  char pad198[0x38];
   int side;                    // +0x1d0, of this player
 };
 struct BattleSystems {

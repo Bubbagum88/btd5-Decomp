@@ -11,6 +11,7 @@
 #include "tower_modifiers.h"
 
 class CBaseTower;
+struct CColour;
 class CWeaponTask;
 class CWeaponDefinition;
 
@@ -37,6 +38,7 @@ public:
   void EnableSubtask(unsigned id);                           // 0x8eacf8
   void DisableSubtask(unsigned id);                          // 0x8ead38
   void AddToBank(int money);                                 // 0x8eb4c4
+  void AddModifier(int source, const TowerModifier &m);      // 0x8eae34
   void SetTarget(CBloon *b) { target = b; }
   void SetTime(float t) { activeTime = t; }
 
@@ -59,11 +61,16 @@ public:
   char padcd[0xf];
   bool ownTargetMode;                 // +0xdc
   int targetMode;                     // +0xe0
-  char pade4[0x18];
+  char pade4[3];
+  bool manual;                        // +0xe7, the player fires it
+  bool runsBetweenRounds;             // +0xe8, tasks count down without a round
+  char pade9[0x13];
   int ammo;                           // +0xfc
   char pad100[0x24];
   int beesOut;                        // +0x124
-  char pad128[0x54];
+  char pad128[0x3c];
+  unsigned tiers;                     // +0x164, that sacrifices gave
+  char pad168[0x14];
   float targetRange;                  // +0x17c
   char pad180[0x14];
   float pierceLeft;                   // +0x194, below 1, for the next shot
@@ -76,6 +83,8 @@ class CWeaponSlot {
 public:
   CWeapon *GetWeapon() const;         // 0x881dbc
   void SetEnabled(bool on) { enabled = on; }
+  bool IsEnabled() const { return enabled; }
+  void Remove();                      // 0x881c90, its weapon
 
   char pad0[0x10];
   bool enabled;                       // +0x10
@@ -87,6 +96,16 @@ public:
 
   char pad8[8];
   CBloonTargetingFilter filter;       // +0x10
+};
+
+struct CColour {
+  CColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a);  // 0xca6254
+  explicit CColour(unsigned rgba);                 // 0xca6270
+  CColour(const CColour &o);                       // 0xca6278
+  ~CColour();                                      // 0xca62d0
+  operator unsigned() const { return *reinterpret_cast<const unsigned *>(this); }
+  unsigned char r, g, b, a;
+  int unknown4;
 };
 
 class CBaseTower : public CBasePositionableObject {
@@ -103,6 +122,11 @@ public:
   float GetWeaponRange() const;       // 0x87b2a4, the longest
   void AddMade(CBaseTower *t);        // 0x87bc5c
   void SetSystems(BattleSystems *s);  // 0x879b84
+  const int &GetUpgrades(int path) const { return upgrades[path]; }
+  void SetColour(CColour c) { colour = c; }
+  void SetShadow(const CColour &c);   // 0x879c90
+  void SetSource(CBaseTower *t);      // 0x879ad8, goes when that one goes
+  void PlaceMade();                   // 0x87bd38
   void AddPop();                      // 0x8793e8
   void AddUser();                     // 0x878760, counts who points to the tower
   void RemoveUser();                  // 0x878770
@@ -122,13 +146,20 @@ public:
   bool unknown125, unknown126;        // used by CChangeTerrainTask
   char pad127[9];
   CBaseTower *carrier;                // +0x130, the tower this one belongs to
-  char pad138[0x10];
+  bool unknown138;                    // cleared for a tower that makes others
+  char pad139[0xf];
   CCompoundSprite *sprite;            // +0x148
-  char pad150[0x1b];
+  unsigned colour;                    // +0x150
+  char pad154[0x17];
   bool removed;                       // +0x16b
-  char pad16c[0x2c];
+  char pad16c[0xc];
+  int upgrades[2];                    // +0x178, left and right path
+  char pad180[4];
+  ObfuscatedUInt worth;               // +0x184, what was paid
+  char pad194[4];
   TowerModifiers modifiers;           // +0x198
-  char pad1b8[0x1c];
+  bool wasMade;                       // +0x1b8, by a weapon
+  char pad1b9[0x1b];
   float range;                        // +0x1d4
   char pad1d8[8];
   std::vector<CWeaponSlot *> weapons; // +0x1e0
@@ -151,6 +182,7 @@ public:
   void FlyAlong(const struct FlightPath &p);  // 0x876d90
   void SetPath(int kind, bool restart);       // 0x876fec
   void TakeOff();                     // 0x875df4
+  void SetHome(Vec2 at);              // 0x877bc8
   float GetPathLength() const;        // 0x876d7c
   float GetAlong() const { return along; }
 

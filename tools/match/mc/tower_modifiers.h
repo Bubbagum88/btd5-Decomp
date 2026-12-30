@@ -129,6 +129,7 @@ public:
   float NumLoops(float v) const;
   int AnimationLoops(float v) const;
   bool SubtaskEnabled(const bool &v, int slot, const SubtaskPath &path) const;
+  bool SlotEnabled(const bool &v, unsigned index, const class CWeaponSlot *slot) const;  // 0x8802d4
   int Add(const TowerModifier &m, unsigned list);   // 0x87e23c, returns its id
   void Remove(unsigned list, int id);               // 0x87e440
   bool EnablesSubtasks() const;
