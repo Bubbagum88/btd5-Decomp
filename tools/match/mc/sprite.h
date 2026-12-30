@@ -29,6 +29,7 @@ struct CSpriteTimeline {
 class CSprite : public CBasePositionableObject {
 public:
   CSprite(float x, float y, SSpriteInfo *info, bool centre);
+  CSprite(Vec2 at, SSpriteInfo *info, bool centre);  // the same function, its parameters aren't known
   virtual ~CSprite();
   virtual void Draw(int pass);
   virtual void sprite48();

@@ -24,8 +24,8 @@ CWeaponTask *CCollectCollectableTask::Clone() const {
 }
 
 void CCollectCollectableTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
-  if (followsTouch) to = systems->touch->GetPosition(0);
-  else to = tower->GetPosition();
+  if (!followsTouch) to = tower->GetPosition();
+  else to = systems->touch->GetPosition(0);
   MoveTo(to);
   target = Find();
   if (target) target->ready = false;
