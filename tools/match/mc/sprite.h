@@ -48,7 +48,7 @@ public:
   virtual void sprite64();
   virtual void sprite65();
   virtual void sprite66();
-  virtual void sprite67();
+  virtual SSpriteInfo *GetSprite();
   virtual void sprite68();
   virtual void sprite69();
   virtual void sprite70();

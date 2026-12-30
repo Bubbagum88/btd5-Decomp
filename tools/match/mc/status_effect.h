@@ -360,7 +360,12 @@ public:
 
 class CGlueStatusEffect : public CModifySpeedStatusEffect, public CSprite {
 public:
-  CGlueStatusEffect(CTextureManager *textures, float duration, float speed, float interval, int layers);
+  CGlueStatusEffect(CTextureManager *t, float d, float s, float i, int n, float at = 0)
+      : CModifySpeedStatusEffect(kGlue, s, d, n), CSprite(0, 0, 0, 0), textures(t), regrow(false), interval(i),
+        time(at), speed18c(s) {
+    duration = d;
+    left = d;
+  }
   virtual CStatusEffect *Clone() const;
   virtual void OnApply();
   virtual void OnRemove();
@@ -378,7 +383,7 @@ public:
 class CIceStatusEffect : public CStatusEffect, public CSprite {
 public:
   CIceStatusEffect(CTextureManager *t, float d, int n)
-      : CStatusEffect(n), CSprite(0, 0, 0, 0), textures(t), regrow(false) {
+      : CStatusEffect(n), CSprite(0, 0, 0, 0), textures(t), regrow(false), wasImmune(false) {
     duration = d;
     left = d;
   }
@@ -547,6 +552,12 @@ class CAbsoluteZeroStatusEffect : public CIceStatusEffect {
 public:
   CAbsoluteZeroStatusEffect(CTextureManager *textures, float duration, int layers)
       : CIceStatusEffect(textures, duration, layers) {}
-  virtual CStatusEffect *Clone() const;
+  virtual CStatusEffect *Clone() const {
+    CAbsoluteZeroStatusEffect *e = new CAbsoluteZeroStatusEffect(textures, duration, layers);
+    e->layers = layers;
+    e->layersLeft = layersLeft;
+    e->wasImmune = wasImmune;
+    return e;
+  }
   virtual unsigned GetFlag() const { return kAbsoluteZero; }
 };

@@ -14,13 +14,6 @@
 #include <boost/system/error_code.hpp>
 #include "status_effect.h"
 
-CGlueStatusEffect::CGlueStatusEffect(CTextureManager *t, float d, float s, float i, int n)
-    : CModifySpeedStatusEffect(kGlue, s, d, n), CSprite(0, 0, 0, 0), textures(t), regrow(false), interval(i), time(0),
-      speed18c(s) {
-  duration = d;
-  left = d;
-}
-
 void CGlueStatusEffect::OnApply() {
   regrow = bloon->Regrows();
   UseMatrixOf(bloon);

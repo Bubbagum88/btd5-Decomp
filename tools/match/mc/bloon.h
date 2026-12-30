@@ -56,7 +56,9 @@ public:
 struct BattleSystems {
   char pad0[8];
   CTextureManager *textures;   // +0x8
-  char pad10[0xb8];
+  char pad10[0x20];
+  void *unknown30;
+  char pad38[0x90];
   CEventManager *events;       // +0xc8
   char padd0[0x10];
   CBloonManager *bloons;       // +0xe0

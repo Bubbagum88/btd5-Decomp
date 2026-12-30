@@ -2,6 +2,7 @@
 // in the binary, member names are ours.
 #pragma once
 #include "status_effect.h"
+#include <boost/random/linear_congruential.hpp>
 #include <set>
 #include <vector>
 
@@ -67,12 +68,33 @@ public:
   bool canTargetCamo;                 // +0x188
 };
 
+// Puts an effect on a bloon.
 class CApplyStatusEffectTask : public CWeaponTask {
 public:
-  unsigned long flag;                 // +0x190, of the effect
+  CApplyStatusEffectTask();                        // 0xa2d29c
+  virtual ~CApplyStatusEffectTask() {}
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+
+  long flag;                          // +0x190, of the effect
   float duration;                     // +0x198
-  char pad19c[0x14];
-  int spreads;                        // +0x1b0
+  float interval;                     // +0x19c
+  float glueTime;                     // +0x1a0, since its last damage
+  int layers;                         // +0x1a4
+  float speed;                        // +0x1a8
+  float bossSpeed;                    // +0x1ac
+  int spreads;                        // +0x1b0, of viral frost
+  float chance;                       // +0x1b4, of the way back to the start of the track
+  int unknown1b8;
+  bool flag1bc, flag1bd;
+  int when;                           // +0x1c0, the weapon of the effect fires
+  int weaponDelay;                    // +0x1c4
+  float mostAge;                      // +0x1c8, of a bloon that can be sabotaged, below 0 = any
+  float range;                        // +0x1cc
+  unsigned damage;                    // +0x1d0, of the shredder
+  bool allLayers;                     // +0x1d4
+  CBloonTargetingFilter targets;      // +0x1d8
+  bool force;                         // +0x210
 };
 
 class CApplyDamageTask : public CWeaponTask {
@@ -329,7 +351,7 @@ public:
   virtual void SetSprite(SCompoundSpriteDef *def);
 
   std::vector<SSpriteInfo *> frames;  // +0x190
-  float interval;                     // +0x1a8
+  float delay;                        // +0x1a8
   float time;                         // +0x1ac, left
   Vec2 direction;                     // +0x1b0
   CBloon *target;                     // +0x1b8
@@ -337,7 +359,7 @@ public:
   int frame;                          // +0x1c8
   int spriteKind;                     // +0x1cc, 0 = frames, 1 = compound
   bool repeats;                       // +0x1d0
-  int unknown1d4;
+  int times;                          // +0x1d4
   int timesLeft;                      // +0x1d8
 };
 
