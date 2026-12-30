@@ -163,12 +163,6 @@ void CBloon::Update(const float &dt) {
   if (!stopped && !offTrack) MoveAlongPath(dt, speed);
 }
 
-static inline float Angle(const Vec2 &v) {
-  float a = Atan2(v.y, v.x);
-  if (a < 0) a += 6.2831855f;
-  return a;
-}
-
 // From round 101 on bloons get faster: speed x (round - 85) / 115 x 6.6, at least x 1.
 void CBloon::MoveAlongPath(float dt, float speed) {
   if (!path) return;
@@ -192,7 +186,7 @@ void CBloon::MoveAlongPath(float dt, float speed) {
   visible = shown;
   MoveTo(position.position.x, position.position.y);
   if (def->turns) {
-    SetAngle(boss ? ToDegrees(Angle(position.step)) : ToDegrees(Angle(position.step)) + 90);
+    SetAngle(boss ? ToDegrees(position.step.Angle()) : ToDegrees(position.step.Angle()) + 90);
   }
 }
 

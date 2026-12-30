@@ -1,6 +1,7 @@
 // CBloon, a bloon in play. Offsets from the disassembly, member names ours.
 #pragma once
 #include "game_rules.h"
+#include "path.h"
 #include "mc_min.h"
 #include "sprite.h"
 #include <boost/intrusive/list_hook.hpp>
@@ -23,46 +24,6 @@ struct BloonDefinition {
 };
 
 class CRoundManager;
-struct PathLink {
-  PathLink(int a_, int b_) : a(a_), b(b_) {}
-  PathLink &operator=(const PathLink &o) {
-    a = o.a;
-    b = o.b;
-    return *this;
-  }
-  int a, b;
-};
-struct PathInts {
-  PathInts() : a(0), b(0), c(0), d(0) {}
-  PathInts &operator=(const PathInts &o) {
-    a = o.a;
-    b = o.b;
-    c = o.c;
-    d = o.d;
-    return *this;
-  }
-  int a, b, c, d;
-};
-struct CPathPosition {
-  CPathPosition();             // 0x90a59c
-  Vec2 step;                   // between the points before and after
-  Vec2 position;               // +0x8
-  unsigned flags;              // +0x10, bits 9 to 11 tell where the track is hidden
-  float t;                     // +0x14, between the two points
-  unsigned kind;               // +0x18, becomes the bloon's move state
-  float distance;              // +0x1c
-  PathInts unknown20;
-  PathLink link;               // +0x30
-};
-
-class CPath {
-public:
-  float Length() const;        // 0x90adf0
-  CPathPosition GetPosition(const float &distance) const;  // 0x90ae74
-  // The same, searched from the last position on.
-  CPathPosition GetPosition(const float &distance, const CPathPosition &last) const;  // 0x90b240
-};
-
 class CEventManager;
 class CBloonManager;
 
