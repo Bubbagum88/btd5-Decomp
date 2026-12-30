@@ -9,6 +9,7 @@
 
 struct Projectile;
 class CBloon;
+class CBloon;
 struct SBloonInfo {
   std::vector<std::string> children;  // what comes out
   unsigned childStatuses;      // +0x18, kRegen and kCamo, for the children
@@ -23,7 +24,8 @@ struct SBloonInfo {
   char pad52[6];
   std::map<int, float> healthTimes;  // +0x58, place in the animation by health left
   std::map<int, CCompoundSprite *> damageSprites;  // +0x70, picture by health left
-  float health;                // +0x88
+  mutable float health;        // +0x88
+  CBloon *prototype;           // +0x90, bloons are copies of it
 };
 
 class CRoundManager {
@@ -44,6 +46,26 @@ public:
 private:
   char pad8[0x18];
 };
+// What the four boss abilities read from their JSON files.
+struct SBloonAbilityInfo {
+  int count;                           // how many times it is used over the life of the boss
+  std::vector<std::vector<int> > bloons;  // +0x8, by boss level: bloon types to spawn
+  std::vector<float> slowRadii;        // +0x20
+  std::vector<float> slowTimes;        // +0x38
+  std::vector<float> stunRadii;        // +0x50
+  std::vector<float> shields;          // +0x68
+};
+class CBloonAbilityFactory {
+public:
+  virtual ~CBloonAbilityFactory();
+  virtual void vf2();
+  virtual const SBloonAbilityInfo *Get(std::string file);
+  const SBloonAbilityInfo *GetInfo(unsigned type);         // 0x6c2cdc
+
+  char pad8[0x98];
+  CFlagStringConvertor names;                              // +0xa0
+};
+
 class CBloonFactory {
 public:
   virtual ~CBloonFactory();
@@ -55,10 +77,11 @@ public:
 
   const SBloonInfo *GetInfo(unsigned type);                // 0x6c2ae0, by flag
   CBloon *Create(std::string file);                        // 0x6c2bb0
-  const SBloonInfo *GetPicture(unsigned type);             // 0x6c2cdc
+  void AddAbilities(CBloon *bloon);                        // 0x6c20ac
   void CreateChildren(const CBloon *bloon, std::vector<CBloon *> &out);  // 0x6c28c4
 
-  char pad8[0x98];
+  struct BattleSystems *systems;                           // +0x8
+  char pad10[0x90];
   CFlagStringConvertor names;                              // +0xa0
 };
 
@@ -72,6 +95,9 @@ class BloonAbilityList {
 public:
   std::vector<BloonAbility *> Get(int kind) const;  // 0x705e98
   void RemoveForBloon(CBloon *bloon);               // 0x705df0
+  void Add(class CBloonAbility *a) { abilities.push_back(a); }
+  virtual ~BloonAbilityList();
+  std::vector<class CBloonAbility *> abilities;     // +0x8
 };
 struct BattleMode {
   char pad0[0x74];
@@ -93,7 +119,10 @@ struct BattleSystems {
   char pad100[0x60];
   CWeaponFactory *weapons;     // +0x160
   CBloonFactory *bloonTypes;   // +0x168
-  char pad170[0x40];
+  char pad170[0x20];
+  CBloonAbilityFactory *abilityTypes;  // +0x190
+  char pad198[0x10];
+  struct Profile *profile;    // +0x1a8
   struct BattleMode *mode;     // +0x1b0
   const CGameRules *rules;     // +0x1b8
   char pad1c0[0x10];
@@ -186,6 +215,7 @@ public:
   void SetMoveState(int s) { moveState = s; }
   bool Has(unsigned flag) const { return statusFlags & flag; }
   bool IsImmune(unsigned flags) const { return statusImmunity & flags; }
+  bool HasAbility(int n) const { return abilities >> n & 1; }
   bool Regrows() const { return properties >> 1 & 1; }
   void SetDamageSprites(std::map<int, CCompoundSprite *> sprites) { damageSprites = sprites; }
   // Ends an effect at the next update.
@@ -200,7 +230,7 @@ public:
   unsigned statusFlags;        // +0x27c
   unsigned statusImmunity;     // +0x280
   unsigned damageImmunity;     // +0x284
-  int unknown288;
+  unsigned abilities;          // +0x288, of bosses: 1 spawns bloons, 2 stuns towers, 4 slows them, 8 shield
   int moveState;               // +0x28c
   unsigned properties;         // +0x290, kBloonCamo, kBloonRegrow
   BloonState state;            // +0x294

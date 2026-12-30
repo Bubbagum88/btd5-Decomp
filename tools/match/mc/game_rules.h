@@ -87,7 +87,8 @@ public:
   char pad10[4];
   float speedBonusScale;       // +0x14
   float speedMultiplier;       // +0x18
-  char pad1c[0x44];
+  char pad1c[0x3c];
+  float moabHealth, moabHealthBonus;  // +0x58, multipliers for MOAB-class bloons, not for bosses
   float moabSpeed;             // +0x60, for MOAB-class bloons
   float roundEndCashBoost;     // +0x64
   char pad68[8];

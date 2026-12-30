@@ -84,7 +84,8 @@ struct Profile {
       char pad958[0x238];
       ObfuscatedInt packs;        // +0xb90, Monkey Knowledge packs
       ObfuscatedInt ancientPacks; // +0xba0
-      char padbb0[0x38];
+      char padbb0[0x28];
+      ObfuscatedFloat bossHealth; // +0xbd8, 0 = the normal health of that round
       ObfuscatedInt bossRound;    // +0xbe8, where the next boss battle starts
       char padbf8[0x38];
     };
