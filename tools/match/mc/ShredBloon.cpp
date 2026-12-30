@@ -53,7 +53,7 @@ void CShredBloon::OnApply() {
   bloon->visible = false;
   bloon->offTrack = true;
   bloon->flag297 = false;
-  bloon->flag294 = false;
+  bloon->frozen = false;
   bloon->flag295 = false;
   if (tower) bloon->MoveTo(tower->GetPosition());
   if (left < baseInterval) {
@@ -88,7 +88,7 @@ void CShredBloon::OnRemove() {
     tower->systems->events->Send(new CBloonLeftStoreEvent(bloon));
     bloon->visible = true;
     bloon->flag297 = false;
-    bloon->flag294 = false;
+    bloon->frozen = false;
     bloon->flag295 = true;
     CStatusEffect *e = new CMoveOnCurveStatusEffect(0.8f);
     e->SetTower(tower);

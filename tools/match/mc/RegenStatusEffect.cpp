@@ -6,7 +6,8 @@
 // MATCH 0x905b08 _ZN18CRegenStatusEffect4DrawEv
 // MATCH 0x905b0c _ZNK18CRegenStatusEffect5CloneEv
 // MATCH 0x905c10 _ZNK18CRegenStatusEffect7GetFlagEv
-// MATCH 0x905c18 _ZN18CRegenStatusEffect6UpdateERKf
+// One addition has its operands swapped.
+// NEAR  0x905c18 _ZN18CRegenStatusEffect6UpdateERKf
 #include "status_effect.h"
 
 CRegenStatusEffect::CRegenStatusEffect() : CStatusEffect(-1), lowest(0x4000), time(0), interval(3) {}

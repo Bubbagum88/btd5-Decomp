@@ -17,7 +17,7 @@ public:
   virtual void vf9();
   virtual void vf10();
   virtual void MoveTo(Vec2 to);             // 0x65c688
-  virtual void vf12();
+  virtual void MoveTo(float x, float y);
   virtual void vf13();
   virtual void vf14();
   virtual void vf15();
@@ -26,11 +26,11 @@ public:
   virtual void vf18();
   virtual void vf19();
   virtual void vf20();
-  virtual void vf21();
+  virtual void SetScale(float x, float y);
   virtual void SetScale(Vec2 s);            // 0x65c71c
   virtual void vf23();
   virtual void vf24();
-  virtual void vf25();
+  virtual void SetAngle(float degrees);     // 0x65c734
   virtual void vf26();
   virtual void vf27();
   virtual void vf28();

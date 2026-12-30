@@ -60,6 +60,12 @@ class CBloonPoppedEvent : public CBaseBloonEvent {
 public:
   CBloonPoppedEvent(CBloon *b) : CBaseBloonEvent(b) {}
 };
+class CBloonDamagedEvent : public CBaseBloonEvent {
+public:
+  CBloonDamagedEvent(CBloon *b, bool u, float d) : CBaseBloonEvent(b), unshielded(u), damage(d) {}
+  bool unshielded;            // +0x10
+  float damage;               // +0x14
+};
 class CTowerRemovedEvent : public IEvent {
 public:
   CBaseTower *tower;
