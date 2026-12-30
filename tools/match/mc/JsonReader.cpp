@@ -1,8 +1,7 @@
 // JSON_PropertyReader: named values from a json_spirit object, plus the same names in
 // a second object that is added on top (used for difficulty and event changes).
 // MATCH 0x67d500 _ZN19JSON_PropertyReader16ReadElementValueINSt6__ndk13mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEN11json_spirit10Value_implINS9_10Config_mapIS8_EEEENS1_4lessIS8_EENS6_INS1_4pairIKS8_SD_EEEEEEEEvRT_i
-// The next one is identical but for the file name: the original holds the full path on the build machine.
-// NEAR  0x67d79c _Z17GetValueFromArrayINSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEEEbPKNS0_6vectorISC_NS5_ISC_EEEERT_i
+// MATCH 0x67d79c _Z17GetValueFromArrayINSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEEEbPKNS0_6vectorISC_NS5_ISC_EEEERT_i
 // MATCH 0x673338 _ZN19JSON_PropertyReader9ReadValueIiEEvRT_NSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
 // MATCH 0x6745d0 _ZN19JSON_PropertyReader9ReadValueIbEEvRT_NSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
 // MATCH 0x672374 _ZN19JSON_PropertyReader9ReadValueINSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEEEvRT_S7_
@@ -34,7 +33,7 @@
 #include "json_reader.h"
 
 #include "logger.h"
-#define FILE_NAME "JSON_Read.h"  // the original has the full build path
+#define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 
 JSON_PropertyReader::JSON_PropertyReader()
     : object(0), adjustments(0), array(0), arrayAdjustments(0), optional(false), adjustmentScale(1), propertyScale(1) {}

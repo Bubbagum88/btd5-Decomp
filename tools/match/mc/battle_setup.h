@@ -148,8 +148,7 @@ public:
   std::string track;                // +0x50
   unsigned seed;                    // +0x68
   char pad6c[0x3c];
-  ContestedAttack *attacks;         // +0xa8
-  char padb0[0x10];
+  std::vector<ContestedAttack> attacks;  // +0xa8
   int bestAttack;                   // +0xc0, -1 = none
   char padc4[0x54];
   json_spirit::mObject rounds;      // +0x118
