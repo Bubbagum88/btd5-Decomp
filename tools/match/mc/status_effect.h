@@ -6,20 +6,12 @@
 #include "bezier_curve.h"
 #include "bloon.h"
 #include "events.h"
+#include "targeting_filter.h"
 #include "tower_modifiers.h"
 
 class CBaseTower;
-
-// What a weapon does when it hits.
-struct CWeaponTask {
-  char pad0[0x118];
-  int kind;                           // +0x118, 3 = puts an effect on bloons
-  char pad11c[0x74];
-  unsigned long flag;                 // +0x190, of the effect
-  float duration;                     // +0x198
-  char pad19c[0x14];
-  int spreads;                        // +0x1b0
-};
+class CWeaponTask;
+class CTargetFinder;
 
 class CWeapon {
 public:
@@ -42,12 +34,20 @@ public:
 
   char pad8[0x40];
   CBaseTower *tower;                  // +0x48
-  char pad50[0xc];
+  int slot;                           // +0x50, 0 = the tower's main weapon
+  char pad54[8];
   float activeTime;                   // +0x5c
   char pad60[0x58];
   CBloon *target;                     // +0xb8
   char padc0[0xc];
   bool hasTarget;                     // +0xcc
+  char padcd[0xaf];
+  float targetRange;                  // +0x17c
+  char pad180[0x14];
+  float unknown194;
+  float damageLeft;                   // +0x198, below 1, for the next hit
+  float shotsLeft;                    // +0x19c, below 1, for the next shot
+  CTargetFinder *finder;              // +0x1a0
 };
 
 class CWeaponSlot {
@@ -55,9 +55,23 @@ public:
   CWeapon *GetWeapon() const;         // 0x881dbc
 };
 
+class CTargetFinder {
+public:
+  virtual ~CTargetFinder();
+
+  char pad8[8];
+  CBloonTargetingFilter filter;       // +0x10
+};
+
 class CBloonManager {
 public:
+  // The best target of the tower's mode.
+  CBloon *GetTarget(const Vec2 at, float range);                                   // 0x708000
   void GetBloonsInRange(const Vec2 at, float range, std::vector<CBloon *> &out);  // 0x708278
+
+  char pad0[0x30];
+  const CTargetingFilter *filter;     // +0x30, for the two above
+  CBloonTargetingFilter noFilter;     // +0x38
 };
 
 class CBaseTower : public CBasePositionableObject {
@@ -80,7 +94,7 @@ public:
   bool removed;                       // +0x16b
   char pad16c[0x2c];
   TowerModifiers modifiers;           // +0x198
-  char pad1b0[0x24];
+  char pad1b8[0x1c];
   float range;                        // +0x1d4
   char pad1d8[8];
   std::vector<CWeaponSlot *> weapons; // +0x1e0

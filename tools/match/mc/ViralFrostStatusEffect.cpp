@@ -7,6 +7,7 @@
 // Two registers of the inner loop's counter are swapped.
 // NEAR  0x908764 _ZN23CViralFrostStatusEffect4FireEv
 #include "status_effect.h"
+#include "weapon_task.h"
 
 CViralFrostStatusEffect::CViralFrostStatusEffect(void *u, CWeapon *w, float d, int s)
     : CWeaponStatusEffect(kViralFrost, u, kOnUpdate, w), spreads(s) {
@@ -37,7 +38,7 @@ void CViralFrostStatusEffect::Fire() {
         std::vector<CWeaponTask *> tasks;
         weapon->GetTasks(3, tasks);
         for (; i < tasks.size(); ++i) {
-          CWeaponTask *t = tasks[0];
+          CApplyStatusEffectTask *t = static_cast<CApplyStatusEffectTask *>(tasks[0]);
           if (t->kind == 3) {
             switch (t->flag) {
             case kIce:

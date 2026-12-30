@@ -26,6 +26,8 @@ struct BloonDefinition {
 class CRoundManager;
 class CEventManager;
 class CBloonManager;
+class CWeaponTaskManager;
+class CWeaponFactory;
 
 struct BloonAbility {
   char pad0[0xa8];
@@ -45,9 +47,12 @@ struct BattleSystems {
   CEventManager *events;       // +0xc8
   char padd0[0x10];
   CBloonManager *bloons;       // +0xe0
-  char pade8[0x10];
+  CWeaponTaskManager *tasks;   // +0xe8
+  char padf0[8];
   CRoundManager *rounds;       // +0xf8
-  char pad100[0xb8];
+  char pad100[0x60];
+  CWeaponFactory *weapons;     // +0x160
+  char pad168[0x50];
   const CGameRules *rules;     // +0x1b8
   char pad1c0[0x58];
   BloonAbilityList *abilities; // +0x218
@@ -78,6 +83,11 @@ typedef boost::intrusive::list_base_hook<boost::intrusive::tag<SByStrengthListTa
 struct CHitList {
   struct Pair { unsigned a, b; };
   CHitList() : unknown0(), used() {}
+  void Add(unsigned id) {
+    ids[used.b] = id;
+    used.b = (used.b + 1) % 20;
+    used.a = used.a >= 20 ? 20 : used.a + 1;
+  }
   Pair unknown0;
   unsigned ids[20];
   Pair used;                   // how many, and where the next one goes

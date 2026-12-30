@@ -14,7 +14,14 @@ struct OptionalBool {
   bool present, value;
 };
 
+// Subtasks that a modifier turns on or off.
+struct SubtaskChange {
+  char pad0[0x10];
+  std::vector<int> subtasks;
+};
+
 struct TowerModifier {
+  ~TowerModifier();                   // 0x87d534
   bool Matches(int slot) const;
 
   int pad0;
@@ -50,7 +57,8 @@ struct TowerModifier {
   char pad144[8];
   unsigned upgradeMask;               // +0x14c
   unsigned long slotMask;             // +0x150
-  char pad158[0x50];
+  char pad158[0x38];
+  std::vector<SubtaskChange> subtaskChanges;  // +0x190
   const Tower *tower;                 // +0x1a8, null = any tower
 };
 
@@ -86,5 +94,8 @@ public:
   bool CanPopAllBloons(const bool &v) const;
   float Range(const float &v) const;  // 0x880608
 
+  TowerModifiers();                   // 0x87e230
+
   std::vector<std::vector<TowerModifier> > lists;
+  void *unknown18;
 };
