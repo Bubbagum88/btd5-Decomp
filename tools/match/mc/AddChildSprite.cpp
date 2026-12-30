@@ -5,7 +5,7 @@
 // MATCH 0xa2cadc _ZNK15CAddChildSprite5CloneEv
 // MATCH 0xa2cb8c _ZN15CAddChildSprite9SetSpriteEP18SCompoundSpriteDef
 // MATCH 0xa2cc08 _ZN15CAddChildSprite4FireEP6CBloon4Vec2S2_
-// MATCH 0xa2cc04 _ZN15CAddChildSprite4vf55Ev
+// MATCH 0xa2cc04 _ZN15CAddChildSprite4DrawEv
 // MATCH 0xa2cc44 _ZN15CAddChildSprite6UpdateERKf
 #include "weapon_task.h"
 
@@ -21,7 +21,7 @@ CWeaponTask *CAddChildSprite::Clone() const {
 }
 
 void CAddChildSprite::Update(const float &dt) {}
-void CAddChildSprite::vf55() {}
+void CAddChildSprite::Draw() {}
 
 void CAddChildSprite::SetSprite(SCompoundSpriteDef *def) {
   if (!sprite) {

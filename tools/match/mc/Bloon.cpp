@@ -157,7 +157,7 @@ void CBloon::Update(const float &dt) {
   if (!stopped && !offTrack) MoveAlongPath(dt, speed);
 }
 
-// From round 101 on bloons get faster: speed x (round - 85) / 115 x 6.6, at least x 1.
+// From about round 103 on bloons get faster: speed x (round - 85) / 115 x 6.6, at least x 1.
 void CBloon::MoveAlongPath(float dt, float speed) {
   if (!path) return;
   float round = systems->rounds->round.Get();
