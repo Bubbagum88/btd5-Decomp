@@ -7,7 +7,7 @@
 // MATCH 0xc4c380 _Z4CeilRKf
 // MATCH 0xc4c38c _Z5FloorRKf
 // MATCH 0xc4c398 _Z5ClampRKfS0_S0_
-// MATCH 0xc4c3b8 _Z5RoundRKf
+// MATCH 0xc4c3b8 _Z14RoundToIntegerRKf
 // MATCH 0xc4c3d8 _Z3MaxRKfS0_
 // MATCH 0xc4c3ec _Z3AbsRKd
 // MATCH 0xc4c3f8 _Z11InverseSqrtf
@@ -15,7 +15,7 @@
 // MATCH 0xc4c438 _Z4CeilRKd
 // MATCH 0xc4c444 _Z5FloorRKd
 // MATCH 0xc4c450 _Z5ClampRKdS0_S0_
-// MATCH 0xc4c470 _Z5RoundRKd
+// MATCH 0xc4c470 _Z14RoundToIntegerRKd
 // MATCH 0xc4c49c _Z9ToRadiansRKf
 // MATCH 0xc4c4bc _Z9ToDegreesRKf
 // MATCH 0xc4c4dc _Z3ModRKfS0_
@@ -38,7 +38,7 @@ float Clamp(const float &v, const float &low, const float &high) {
   float t = v > low ? v : low;
   return t < high ? t : high;
 }
-float Round(const float &v) {
+float RoundToInteger(const float &v) {
   float down = floorf(v);
   if (v - down < 0.5f) return down;
   return ceilf(v);
@@ -63,7 +63,7 @@ double Clamp(const double &v, const double &low, const double &high) {
   double t = v > low ? v : low;
   return t < high ? t : high;
 }
-double Round(const double &v) { return v - (unsigned)v <= 0.5 ? floor(v) : ceil(v); }
+double RoundToInteger(const double &v) { return v - (unsigned)v <= 0.5 ? floor(v) : ceil(v); }
 float ToRadians(const float &degrees) { return degrees * kPi / 180; }
 float ToDegrees(const float &radians) { return radians * 180 / kPi; }
 float Mod(const float &v, const float &by) { return fmodf(v, by); }

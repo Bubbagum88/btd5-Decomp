@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-22: 471 functions (177.8 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-30: 711 functions (204.0 KB) match byte for byte, and 5,671
 library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
@@ -57,6 +57,8 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `BuildTowerPool.cpp`, `BuildingLookup.cpp`, `ResearchDone.cpp`, `BuildingDone.cpp` | which towers a battle offers; what happens when a building, repair, resource upgrade, bloon research or tower upgrade is finished |
 | `SkipBattle.cpp`, `TileReward.cpp`, `SpecialItems.cpp` | skipping a battle, paying the reward, the items of chests and their bonuses |
 | `JsonReader.cpp` | `JSON_PropertyReader`: values by name or index, with adjustments put on top |
+| `StatusEffect.cpp`, `StatusEffects.cpp`, `BeeSting.cpp`, `NapalmStatusEffect.cpp`, `StunStatusEffect.cpp`, `DazeStatusEffect.cpp`, `ContestedTerritoryStatusEffect.cpp`, `CrippleMOABEffect.cpp`, `DamageMultiplierStatusEffect.cpp`, `GlueStatusEffect.cpp`, `IceStatusEffect.cpp`, `ModifySpeedStatusEffect.cpp`, `MoveOnCurveStatusEffect.cpp`, `MoveToPathStatusEffect.cpp` | what a shot leaves on a bloon ([status-effects.md](status-effects.md)) |
+| `MathHelper.cpp`, `BezierCurve.cpp`, `WorldPosition.cpp` | the game's math functions, curves, positions of nested objects |
 | `Obfuscated.cpp`, `Fnv.cpp` | the anti-tamper values, the name hash |
 
 Same logic, not the same bytes yet (`NEAR`):
@@ -70,9 +72,10 @@ Same logic, not the same bytes yet (`NEAR`):
 | `ContestedManager::GetRoundsToBeat` 0x732bc0 | the original loads one pointer again |
 | `FinishRepair` 0x77c904 | 14 of 189, order of the first instructions |
 | `StringHelper::Format<float>` 0x858280 | order of instructions for the static error text |
-| `GetValueFromArray<mObject>` 0x67d79c | none; the source leaves out a build machine path that the original passes to its log |
 | `Perlin::Perlin` 0x85ad30 | 11 of 159, when the generator's log flag is loaded |
 | `CTerrainGenStep_Specials::Place` 0x868d34 | 178 of 325, shape of the loop that tests for free tiles of a large special |
+| `CContestedTerritoryStatusEffect::OnApply` 0x901264 | 7, two stack slots are swapped |
+| `CBezierCurve::GetPoint` 0xb1c664, `Build` 0xb1c6f4 | 2 and 8, order of instructions |
 | `ReportEvent::Add` 0x8a8b30, 0x8a8d7c | about 40, order in which temporary strings are destroyed |
 
 Seen on the way:
@@ -177,6 +180,23 @@ What usually decided the last differing words:
 - **Order of `&&` tests** matters even when the instructions come out in the same order: it decides which
   jumps skip a test already known to fail.
 - **`std::array`**: `rand() % list.size()` keeps the 64-bit division that `% 5` loses.
+- **Function pointer parameters.** A non-static helper that gets a function pointer is compiled on its own
+  before it is inlined, so a float that it only copies goes through an integer register. `static` loses that.
+- **Loads in both branches.** `bool ok = Test(); float r = v; if (ok) r = f(r);` keeps one load per branch;
+  the same load written in both branches is hoisted. `ldr`/`ldr` where `ldp` is expected means two copies of a
+  block were merged late: write the calls in both branches.
+- **Float compares.** `b.mi`/`b.gt` against `b.lt`/`b.hi`, `b.ls` against `b.le` show how the source wrote the
+  comparison and which branch came first.
+- **`Vec2`** has a user-written `operator=` (field by field) and an implicit copy constructor (8 bytes at
+  once). `operator*(const float &)` takes a reference, which decides the operand order of `fmul`.
+- **Merged statics.** A file's statics start with `boost::none` and three references to boost::system
+  categories, so the first function static is at +0x20. Include `<boost/none.hpp>` and
+  `<boost/system/error_code.hpp>`, and keep one class per file.
+- **Thunks** (`_ZThn56_...`) show member types: the address `this - 56` folds differently for a `char` array
+  member than for pointers.
+- **Temporaries for `const float &`** get stack slots in order of creation. Named locals change the order.
+- **`std::vector<T> &v = member;`** computes the member's address before the loop.
+- **Empty destructors** written out of line are a 4-byte jump to the base's.
 - When a few words are left, generate variants: compiling 1,000 small sources takes about
   half a minute, and the ones that match show which choice mattered.
 
