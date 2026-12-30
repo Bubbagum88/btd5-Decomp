@@ -109,3 +109,13 @@ public:
   Vec2 at;                    // +0x10
   float angle;                // +0x18
 };
+class CGiveMoneyEvent : public IEvent {
+public:
+  CGiveMoneyEvent(int m) : money(m) {}
+  int money;                  // +0x8
+};
+class CGiveLivesEvent : public IEvent {
+public:
+  CGiveLivesEvent(unsigned n) : lives(n) {}
+  unsigned lives;             // +0x8
+};

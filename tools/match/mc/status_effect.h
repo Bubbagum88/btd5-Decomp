@@ -35,6 +35,7 @@ public:
   void ResetCooldown();                                      // 0x8e99c0
   void EnableSubtask(unsigned id);                           // 0x8eacf8
   void DisableSubtask(unsigned id);                          // 0x8ead38
+  void AddToBank(int money);                                 // 0x8eb4c4
   void SetTarget(CBloon *b) { target = b; }
   void SetTime(float t) { activeTime = t; }
 
@@ -99,6 +100,7 @@ public:
   int GetSide() const { return side; }
   Vec2 GetAim() const { return aim; }
   float GetWeaponRange() const;       // 0x87b2a4, the longest
+  void AddPop();                      // 0x8793e8
   void AddUser();                     // 0x878760, counts who points to the tower
   void RemoveUser();                  // 0x878770
   unsigned NextRandom();              // 0x87c06c

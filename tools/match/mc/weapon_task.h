@@ -3,12 +3,13 @@
 #pragma once
 #include "status_effect.h"
 #include <boost/random/linear_congruential.hpp>
+#include <boost/shared_ptr.hpp>
 #include <map>
 #include <set>
 #include <vector>
 
 class CWeaponTaskMovement;
-enum { kProjectileTask = 0, kDamageTask = 2, kStatusEffectTask = 3 };
+enum { kProjectileTask = 0, kDamageTask = 2, kStatusEffectTask = 3, kTextEffectTask = 9, kCollectableTask = 0xd };
 
 class CWeaponTask : public CBasePositionableObject {
 public:
@@ -20,7 +21,7 @@ public:
   virtual void SetDirection(Vec2 d) {}
   virtual Vec2 GetDirection() const { return Vec2(1, 0); }
   virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction) = 0;
-  virtual void vf52() {}
+  virtual void SetTime(float t) {}
   virtual void Finish() { done = true; }
   virtual void Arrive() {}
   virtual void Draw() {}
@@ -187,6 +188,103 @@ public:
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
   virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+};
+
+// Money or lives that lie on the map until someone takes them: bananas.
+class CCollectableTask : public CWeaponTask {
+public:
+  CCollectableTask(SSpriteInfo *info);             // 0xa3375c
+  CCollectableTask(SCompoundSpriteDef *def);       // 0xa33a20
+  CCollectableTask(SCompoundSpriteDef *def, const CCollectableTask &o);  // 0xa33d10
+  CCollectableTask(const CCollectableTask &o);     // 0xa34068
+  virtual ~CCollectableTask();
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Draw();
+  bool CanCollect() const;                         // 0xa3445c
+  bool IsOwn() const;                              // 0xa3447c, of this player
+  void SetSprite(SSpriteInfo *info);               // 0xa344a8
+  void SetSprite(SCompoundSpriteDef *def);         // 0xa344bc
+  void Collect();                                  // 0xa34a18
+  void ShowGain();                                 // 0xa34cc8
+
+  CSprite *sprite;                    // +0x190
+  CSprite *unknown198;
+  ObfuscatedUInt money;               // +0x1a0
+  struct Range {
+    Range(float l, float m) : least(l), most(m) {}
+    float least, most;
+  };
+  Range moneyRange;                   // +0x1b0
+  ObfuscatedFloat moneyScale;         // +0x1b8
+  unsigned lives;                     // +0x1c8
+  Range livesRange;                   // +0x1cc
+  float livesScale;                   // +0x1d4
+  float lifetime;                     // +0x1d8, 0 or less = no limit
+  float time;                         // +0x1dc
+  float unknown1e0;
+  bool toBank;                        // +0x1e4, the money goes to the weapon at once
+  bool unknown1e5;                    // nothing may fetch it
+  float levelMoney;                   // +0x1e8, times city level * 100 + 250
+  bool moves;                         // +0x1ec
+  bool ready;                         // +0x1ed, can be taken
+  bool takesItself;                   // +0x1ee, at the end of its life
+  float growth;                       // +0x1f0, added to `moneyScale` when it is taken in time
+  bool loops;                         // +0x1f4, the animation
+};
+
+// Fetches the nearest collectable in range, for the tower or for the player's finger.
+class CCollectCollectableTask : public CWeaponTask {
+public:
+  CCollectCollectableTask();                       // 0xa33080
+  virtual ~CCollectCollectableTask();
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Finish();
+  CCollectableTask *Find();                        // 0xa333b4
+  bool Pull(const float &dt);                      // 0xa33614, true = it is here
+
+  CCollectableTask *target;           // +0x190
+  Vec2 to;                            // +0x198
+  float speed;                        // +0x1a0
+  float radius;                       // +0x1a4
+  std::vector<int> enable;            // +0x1a8, weapons of the tower
+  bool addsPop;                       // +0x1c0
+  float delay;                        // +0x1c4
+  float time;                         // +0x1c8
+  bool followsTouch;                  // +0x1cc
+};
+
+class CFont;
+class CTextObject;
+struct CColour {
+  CColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a);  // 0xca6254
+  ~CColour();                                      // 0xca62d0
+  unsigned char r, g, b, a;
+};
+// A text that goes up from what was collected.
+class CTextEffectTask : public CWeaponTask {
+public:
+  CTextEffectTask();                               // 0xa40e18
+  CTextEffectTask(const CTextEffectTask &o);       // 0xa40e64
+  virtual ~CTextEffectTask();
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void SetTime(float t);
+  virtual void Draw();
+  std::string FillIn(const std::string &s) const;  // 0xa411c8
+  void SetUpText(const boost::shared_ptr<CFont> &font, const std::string &s, const unsigned &colour);  // 0xa413b4
+  void SetIcon(const std::string &texture, const std::string &sprite);  // 0xa415a8
+  void SetText(const std::string &s);              // 0xa4168c
+
+  CTextObject *text;                  // +0x190
+  boost::shared_ptr<CFont> font;      // +0x198
+  CSprite *icon;                      // +0x1a8
+  std::string format;                 // +0x1b0, %time% = the time
+  float time;                         // +0x1c8
 };
 
 class CGameScreen;
@@ -454,6 +552,7 @@ class CWeaponTaskManager {
 public:
   virtual ~CWeaponTaskManager();
   virtual void Add(CWeaponTask *task);
+  void GetInRange(int kind, const Vec2 &at, float radius, std::vector<CWeaponTask *> &out) const;  // 0x775eb4
 };
 
 class CWeaponFactory {

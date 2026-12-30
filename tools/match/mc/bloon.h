@@ -32,6 +32,8 @@ class CRoundManager {
 public:
   char pad0[0x50];
   ObfuscatedInt round;         // +0x50
+  char pad60[8];
+  bool playing;                // +0x68
 };
 class CEventManager;
 class CBloonManager;
@@ -102,11 +104,15 @@ public:
 struct BattleMode {
   char pad0[0x74];
   int kind;                    // +0x74
+  char pad78[0x158];
+  int side;                    // +0x1d0, of this player
 };
 struct BattleSystems {
   char pad0[8];
   CTextureManager *textures;   // +0x8
-  char pad10[0x20];
+  char pad10[8];
+  class CTouchInput *touch;    // +0x18
+  char pad20[0x10];
   void *unknown30;
   class CScreenManager *screens;  // +0x38
   char pad40[0x88];
