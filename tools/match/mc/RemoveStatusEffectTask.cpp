@@ -12,7 +12,7 @@ CWeaponTask *CRemoveStatusEffectTask::Clone() const { return new CRemoveStatusEf
 
 void CRemoveStatusEffectTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
   float r = RandomUnit();
-  float c = modifiers.StatusChance(chance);
+  float c = modifiers.RemoveStatusChance(chance);
   if (bloon && (r <= c || chance < 0)) bloon->RemoveStatus(flags);
   Finish();
 }

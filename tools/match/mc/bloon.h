@@ -54,7 +54,8 @@ public:
   virtual CBloon *SpawnCopy(const SBloonInfo *info);       // 0x6c1a48
 
   const SBloonInfo *GetInfo(unsigned type);                // 0x6c2ae0, by flag
-  CBloon *Create(const std::string &file);                 // 0x6c2bb0
+  CBloon *Create(std::string file);                        // 0x6c2bb0
+  const SBloonInfo *GetPicture(unsigned type);             // 0x6c2cdc
   void CreateChildren(const CBloon *bloon, std::vector<CBloon *> &out);  // 0x6c28c4
 
   char pad8[0x98];

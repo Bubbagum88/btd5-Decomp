@@ -27,6 +27,24 @@
 // MATCH 0x87fe08 _ZNK14TowerModifiers13CanTargetCamoERKb
 // MATCH 0x87ff20 _ZNK14TowerModifiers15CanPopAllBloonsERKb
 // MATCH 0x880608 _ZNK14TowerModifiers5RangeERKf
+// MATCH 0x8806f8 _ZNK14TowerModifiers13TowerDurationEf
+// MATCH 0x8807cc _ZNK14TowerModifiers18RemoveStatusChanceEf
+// MATCH 0x8808a0 _ZNK14TowerModifiers14SacrificeScaleEf
+// MATCH 0x880974 _ZNK14TowerModifiers14AngleVariationEf
+// MATCH 0x880a48 _ZNK14TowerModifiers13TimerFireTimeEf
+// MATCH 0x880b1c _ZNK14TowerModifiers16CollectableMoneyEf
+// MATCH 0x880bf0 _ZNK14TowerModifiers17CollectableHealthEf
+// MATCH 0x880cc4 _ZNK14TowerModifiers9TotalAmmoEf
+// MATCH 0x880d98 _ZNK14TowerModifiers18InterestMultiplierEf
+// MATCH 0x880e6c _ZNK14TowerModifiers9CostScaleEf
+// MATCH 0x880f40 _ZNK14TowerModifiers13CooldownScaleEf
+// MATCH 0x881014 _ZNK14TowerModifiers15CashPerPopScaleEf
+// MATCH 0x8810e8 _ZNK14TowerModifiers8NumLoopsEf
+// MATCH 0x8811bc _ZNK14TowerModifiers14AnimationLoopsEf
+// MATCH 0x87dfac _ZNK13TowerModifier14SubtaskEnabledERKbiRK11SubtaskPath
+// MATCH 0x880508 _ZNK14TowerModifiers14SubtaskEnabledERKbiRK11SubtaskPath
+// MATCH 0x881294 _ZNK14TowerModifiers15EnablesSubtasksEv
+// MATCH 0x881324 _ZNK14TowerModifiers16DisablesSubtasksEv
 #include "tower_modifiers.h"
 #include "tower.h"
 
@@ -205,4 +223,95 @@ bool TowerModifiers::CanPopAllBloons(const bool &v) const {
 
 float TowerModifiers::Range(const float &v) const {
   return Fold<float>(lists, v, 0, Change<&TowerModifier::range>);
+}
+
+float TowerModifiers::TowerDuration(float v) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) v = m.towerDuration.Apply(v); });
+  return v;
+}
+float TowerModifiers::RemoveStatusChance(float v) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) v = m.removeStatusChance.Apply(v); });
+  return v;
+}
+float TowerModifiers::SacrificeScale(float v) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) v = m.sacrificeScale.Apply(v); });
+  return v;
+}
+float TowerModifiers::AngleVariation(float v) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) v = m.angleVariation.Apply(v); });
+  return v;
+}
+float TowerModifiers::TimerFireTime(float v) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) v = m.timerFireTime.Apply(v); });
+  return v;
+}
+float TowerModifiers::CollectableMoney(float v) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) v = m.collectableMoney.Apply(v); });
+  return v;
+}
+float TowerModifiers::CollectableHealth(float v) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) v = m.collectableHealth.Apply(v); });
+  return v;
+}
+float TowerModifiers::TotalAmmo(float v) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) v = m.totalAmmo.Apply(v); });
+  return v;
+}
+float TowerModifiers::InterestMultiplier(float v) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) v = m.interestMultiplier.Apply(v); });
+  return v;
+}
+float TowerModifiers::CostScale(float v) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) v = m.costScale.Apply(v); });
+  return v;
+}
+float TowerModifiers::CooldownScale(float v) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) v = m.cooldownScale.Apply(v); });
+  return v;
+}
+float TowerModifiers::CashPerPopScale(float v) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) v = m.cashPerPopScale.Apply(v); });
+  return v;
+}
+float TowerModifiers::NumLoops(float v) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) v = m.numLoops.Apply(v); });
+  return v;
+}
+int TowerModifiers::AnimationLoops(float v) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) v = m.animationLoops.Apply(v); });
+  return v;
+}
+
+bool TowerModifier::SubtaskEnabled(const bool &v, int slot, const SubtaskPath &path) const {
+  if (Matches(0)) {
+    SubtaskChange change;
+    change.slot = slot;
+    change.path = path;
+    if (std::find(disabledSubtasks.begin(), disabledSubtasks.end(), change) != disabledSubtasks.end()) return false;
+    if (std::find(enabledSubtasks.begin(), enabledSubtasks.end(), change) != enabledSubtasks.end()) return true;
+  }
+  return v;
+}
+
+bool TowerModifiers::SubtaskEnabled(const bool &v, int slot, const SubtaskPath &path) const {
+  bool r = v;
+  ForEach(lists, [&](const TowerModifier &m) { r = m.SubtaskEnabled(r, slot, path); });
+  return r;
+}
+
+bool TowerModifiers::EnablesSubtasks() const {
+  for (size_t i = 0, n = lists.size(); i < n; ++i) {
+    const std::vector<TowerModifier> &list = lists[i];
+    for (size_t j = 0; j < list.size(); ++j)
+      if (!list[j].enabledSubtasks.empty()) return true;
+  }
+  return false;
+}
+bool TowerModifiers::DisablesSubtasks() const {
+  for (size_t i = 0, n = lists.size(); i < n; ++i) {
+    const std::vector<TowerModifier> &list = lists[i];
+    for (size_t j = 0; j < list.size(); ++j)
+      if (!list[j].disabledSubtasks.empty()) return true;
+  }
+  return false;
 }

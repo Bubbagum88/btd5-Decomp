@@ -173,7 +173,7 @@ void CProjectile::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
                           "BaseTower is NULL, weapon type %d", w->type);
     }
     float angle = ToAngle(direction);
-    float most = modifiers.ProjectileSpread(spread);
+    float most = modifiers.AngleVariation(spread);
     float least = most * -0.5f;
     angle += t->NextRandom() / (RAND_MAX / most) + least;
     direction = FromAngle(angle, 1);
