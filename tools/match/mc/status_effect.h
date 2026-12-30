@@ -5,6 +5,7 @@
 #include <deque>
 #include "bezier_curve.h"
 #include "bloon.h"
+#include "bloon_manager.h"
 #include "events.h"
 #include "targeting_filter.h"
 #include "tower_modifiers.h"
@@ -75,26 +76,6 @@ public:
 
   char pad8[8];
   CBloonTargetingFilter filter;       // +0x10
-};
-
-class CBloonEffects {
-public:
-  void AddSpark(const Vec2 &at, float angle);      // 0x75be7c
-};
-
-class CBloonManager {
-public:
-  void Collide(class CProjectile *shot);           // 0x70a474
-  // The best target of the tower's mode.
-  CBloon *GetTarget(const Vec2 at, float range);                                   // 0x708000
-  void GetBloonsInRange(const Vec2 at, float range, std::vector<CBloon *> &out);  // 0x708278
-
-  char pad0[0x30];
-  const CTargetingFilter *filter;     // +0x30, for the two above
-  CBloonTargetingFilter noFilter;     // +0x38
-  char pad70[0x3000];
-  char pad3070[0x58];
-  class CBloonEffects *effects;       // +0x30c8
 };
 
 class CBaseTower : public CBasePositionableObject {

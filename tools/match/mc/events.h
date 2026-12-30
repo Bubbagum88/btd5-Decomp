@@ -59,13 +59,15 @@ public:
 };
 class CBloonPoppedEvent : public CBaseBloonEvent {
 public:
-  CBloonPoppedEvent(CBloon *b, CBloon *n) : CBaseBloonEvent(b), next(n) {}
+  CBloonPoppedEvent(CBloon *b, CBloon *n, bool w) : CBaseBloonEvent(b), next(n), whole(w) {}
   // +0x10, first of what came out. Its two loads in the bee movements are both kept in the original.
   CBloon *volatile next;
+  bool whole;                 // +0x18, nothing came out by rule
 };
 class CBloonEscapedEvent : public CBaseBloonEvent {
 public:
-  CBloonEscapedEvent(CBloon *b) : CBaseBloonEvent(b) {}
+  CBloonEscapedEvent(CBloon *b, bool l) : CBaseBloonEvent(b), leaked(l) {}
+  bool leaked;                // +0x10, else taken away
 };
 class CBloonUpgradedEvent : public CBaseBloonEvent {
 public:
@@ -78,9 +80,9 @@ public:
   bool unshielded;            // +0x10
   float damage;               // +0x14
 };
-class CBloonSpawnedEvent : public IEvent {
+class CBloonSpawnedEvent : public CBaseBloonEvent {
 public:
-  CBloon *bloon;
+  CBloonSpawnedEvent(CBloon *b) : CBaseBloonEvent(b) {}
 };
 class CTowerRemovedEvent : public IEvent {
 public:

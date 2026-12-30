@@ -134,6 +134,8 @@ public:
   bool WasHitBy(const Projectile &p) const;
   bool WasHitBy(unsigned id) const;
   bool HasReachedEnd() const;
+  float GetRadius() const;                                     // 0x779c78, for projectiles
+  float GetTargetRadius() const;                               // 0x779c84, added to the range
   bool CanBeHit() const {
     return !state.frozen && state.canBeHit;
   }

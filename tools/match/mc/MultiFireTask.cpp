@@ -132,7 +132,7 @@ CBloon *CMultiFireTask::NextTarget() {
   for (std::set<CBloon *>::iterator i = targeted.begin(); i != targeted.end(); ++i)
     filter.Add(0, FilterRule(kFilterBloon, (unsigned long)*i, 1));
   systems->bloons->filter = &filter;
-  CBloon *b = systems->bloons->GetTarget(
+  CBloon *b = systems->bloons->FindClosest(
       GetPosition(), weapon->tower->modifiers.TargetRange(weapon->targetRange, weapon->slot));
   systems->bloons->filter = &systems->bloons->noFilter;
   return b;

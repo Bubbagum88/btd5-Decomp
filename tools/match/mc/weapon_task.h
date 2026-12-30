@@ -381,6 +381,8 @@ public:
   void SetSprite(SCompoundSpriteDef *def);         // 0xa3d5bc
   void CheckImmunity(CWeaponTask *task, CBloon *bloon, bool &canPop, bool &notFrozen);  // 0xa3dc5c
   bool HasHit(CBloon *bloon) const;                // 0xa3dcf8
+  float GetRadius() const { return radius; }
+  Vec2 GetLast() const { return last; }
 
   unsigned hitId;                     // +0x1b0
   std::vector<int> hitBloons;         // +0x1b8, ids, with kHitsMOABsOnce
@@ -389,7 +391,7 @@ public:
   std::map<int, float> timesByPierce;  // +0x200, place in the animation by pierce left
   int pierce;                         // +0x218, -1 = no limit
   int hitMode;                        // +0x21c
-  int unknown220;
+  int passes;                         // +0x220, statuses of bloons that it does not touch
   bool endsUsedUp;                    // +0x224, when no pierce is left
   bool endsWithRound;                 // +0x225
   bool refills;                       // +0x226, at the end of a round
@@ -411,7 +413,7 @@ public:
   CSprite *sprite;                    // +0x268
   CBloon *target;                     // +0x270
   bool fixedPierce;                   // +0x278
-  bool unknown279;
+  bool onlyTarget;                    // +0x279, passes the others
   bool hitsAfterArrival;              // +0x27a, not before
   bool arrived;                       // +0x27b
   bool loops;                         // +0x27c, the animation

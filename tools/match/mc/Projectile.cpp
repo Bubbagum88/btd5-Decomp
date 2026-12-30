@@ -39,10 +39,10 @@ static unsigned lastHitId;
 unsigned NextHitId() { return ++lastHitId; }
 
 #define PROJECTILE_FIELDS \
-  timesByPierce(), pierce(0), unknown220(0), endsUsedUp(true), endsWithRound(false), refills(false), \
+  timesByPierce(), pierce(0), passes(0), endsUsedUp(true), endsWithRound(false), refills(false), \
       endsWithTower(false), endNeedsUsedUp(false), refill(0), mostPierce(0), spreads(false), spread(0), turn(0), \
       hasLifetime(false), randomAngle(false), lifetime(0), time(0), fixedAngle(false), target(0), fixedPierce(false), \
-      unknown279(false), hitsAfterArrival(false), arrived(false), loops(true)
+      onlyTarget(false), hitsAfterArrival(false), arrived(false), loops(true)
 
 CProjectile::CProjectile(Vec2 at, SSpriteInfo *info) : PROJECTILE_FIELDS {
   SetPosition(at.x, at.y);
@@ -85,7 +85,7 @@ static void Copy(const CProjectile &from, CProjectile *p) {
   p->pierce = from.pierce;
   p->fixedPierce = from.fixedPierce;
   p->hitMode = from.hitMode;
-  p->unknown220 = from.unknown220;
+  p->passes = from.passes;
   p->endsUsedUp = from.endsUsedUp;
   p->endsWithRound = from.endsWithRound;
   p->refills = from.refills;
@@ -109,7 +109,7 @@ static void Copy(const CProjectile &from, CProjectile *p) {
   p->systems = from.systems;
   p->unknown138 = from.unknown138;
   p->source = from.source;
-  p->unknown279 = from.unknown279;
+  p->onlyTarget = from.onlyTarget;
   p->timesByPierce = from.timesByPierce;
   p->unknown11c = from.unknown11c;
   p->hitsAfterArrival = from.hitsAfterArrival;
