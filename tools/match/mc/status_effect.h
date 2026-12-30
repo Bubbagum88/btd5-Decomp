@@ -36,11 +36,18 @@ public:
   void EnableSubtask(unsigned id);                           // 0x8eacf8
   void DisableSubtask(unsigned id);                          // 0x8ead38
   void SetTarget(CBloon *b) { target = b; }
+  void SetTime(float t) { activeTime = t; }
 
-  char pad8[0x40];
+  float GetCooldown() const;                                 // 0x8ea7f4
+  bool IsShort() const { return ammo < GetMostAmmo(); }
+  int GetMostAmmo() const;                                   // 0x8e9964
+
+  char pad8[0x30];
+  bool hasAmmo;                       // +0x38
+  char pad39[0xf];
   CBaseTower *tower;                  // +0x48
   int slot;                           // +0x50, 0 = the tower's main weapon
-  char pad54[4];
+  int state;                          // +0x54, 1 = cooling down
   int type;                           // +0x58
   float activeTime;                   // +0x5c
   char pad60[0x58];
@@ -50,7 +57,9 @@ public:
   char padcd[0xf];
   bool ownTargetMode;                 // +0xdc
   int targetMode;                     // +0xe0
-  char pade4[0x40];
+  char pade4[0x18];
+  int ammo;                           // +0xfc
+  char pad100[0x24];
   int beesOut;                        // +0x124
   char pad128[0x54];
   float targetRange;                  // +0x17c
@@ -120,6 +129,12 @@ public:
   Vec2 aim;                           // +0x21c, where the player points
   char pad224[0xc4];
   int side;                           // +0x2e8
+};
+class CAircraft : public CBaseTower {
+public:
+  virtual ~CAircraft();
+  char pad2ec[0xe4];
+  CBaseTower *base;                   // +0x3d0
 };
 inline float CWeapon::GetTargetRange() const { return tower->modifiers.TargetRange(targetRange, slot); }
 

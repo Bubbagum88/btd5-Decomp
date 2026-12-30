@@ -189,6 +189,35 @@ public:
   virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
 };
 
+class CGameScreen;
+class COverclockTowerTask : public CWeaponTask {
+public:
+  COverclockTowerTask();
+  virtual ~COverclockTowerTask() {}
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+
+  CGameScreen *screen;                // +0x190
+  bool picked;                        // +0x198
+  Vec2 at;                            // +0x19c, of the picked tower
+};
+
+class CRestoreAmmoTask : public CWeaponTask {
+public:
+  CRestoreAmmoTask();
+  virtual ~CRestoreAmmoTask();
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  void Restore(CBaseTower *t);                     // 0xa3ffd8
+
+  bool ofCarrier;                     // +0x189, the tower that an aircraft came from
+  int amount;                         // +0x18c
+  bool spreads;                       // +0x190, one by one over the weapons that aren't full
+  bool oneSlot;                       // +0x191, only `slot`
+  unsigned slot;                      // +0x194
+};
+
 class CRemoveStatusEffectTask : public CWeaponTask {
 public:
   CRemoveStatusEffectTask();
