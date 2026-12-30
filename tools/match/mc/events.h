@@ -66,6 +66,10 @@ public:
   bool unshielded;            // +0x10
   float damage;               // +0x14
 };
+class CBloonSpawnedEvent : public IEvent {
+public:
+  CBloon *bloon;
+};
 class CTowerRemovedEvent : public IEvent {
 public:
   CBaseTower *tower;

@@ -10,7 +10,7 @@ CWeaponTask *CTrapBloonTask::Clone() const { return new CTrapBloonTask(*this); }
 void CTrapBloonTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
   if (bloon && tower && traps) {
     tower->AddPops(bloon->GetRBE());
-    bloon->frozen = true;
+    bloon->state.frozen = true;
     bloon->givesCash = false;
     bloon->TakeDamage((unsigned)bloon->GetRBE() * 2000.0f, 8, true);
   }

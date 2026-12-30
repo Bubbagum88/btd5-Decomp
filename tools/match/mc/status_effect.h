@@ -30,6 +30,8 @@ public:
   virtual void Fire();                // slot 13
   void GetTasks(int kind, std::vector<CWeaponTask *> &out);  // 0x8eac1c
 
+  float GetTargetRange() const;
+  void ResetCooldown();                                      // 0x8e99c0
   void EnableSubtask(unsigned id);                           // 0x8eacf8
   void DisableSubtask(unsigned id);                          // 0x8ead38
   void SetTarget(CBloon *b) { target = b; }
@@ -96,7 +98,8 @@ public:
 
   char padc8[0x18];
   BattleSystems *systems;             // +0xe0
-  char pade8[0x38];
+  char pade8[0x20];
+  std::vector<CBaseTower *> made;     // +0x108, by this tower
   int popCount;                       // +0x120
   char pad124[0x24];
   CCompoundSprite *sprite;            // +0x148
@@ -109,6 +112,7 @@ public:
   char pad1d8[8];
   std::vector<CWeaponSlot *> weapons; // +0x1e0
 };
+inline float CWeapon::GetTargetRange() const { return tower->modifiers.TargetRange(targetRange, slot); }
 
 class CStatusEffect {
 public:
@@ -236,7 +240,7 @@ public:
 
 class CMultiLayerDamageEffect : public CStatusEffect {
 public:
-  CMultiLayerDamageEffect(bool f) : CStatusEffect(1000), flag34(f) {}
+  CMultiLayerDamageEffect(bool f) : CStatusEffect(1000), flag34(f) { SetLayers(1000); }
   virtual CStatusEffect *Clone() const;
   virtual unsigned GetFlag() const { return kMultiLayerDamage; }
   virtual void OnApply();

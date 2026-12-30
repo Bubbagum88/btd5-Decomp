@@ -11,9 +11,9 @@
 // MATCH 0xa2cc58 _ZN11CWeaponTask4vf52Ev
 // MATCH 0xa2cc5c _ZN11CWeaponTask6FinishEv
 // MATCH 0xa2cc68 _ZN11CWeaponTask4vf54Ev
-// MATCH 0xa2cc6c _ZN11CWeaponTask4vf56Ev
+// MATCH 0xa2cc6c _ZN11CWeaponTask9GetTargetEv
 // MATCH 0xa2d004 _ZN11CWeaponTask6UpdateERKf
-// MATCH 0xa2d050 _ZN11CWeaponTask4vf55Ev
+// MATCH 0xa2d050 _ZN11CWeaponTask4DrawEv
 #include "weapon_task.h"
 
 CApplyDamageTask::CApplyDamageTask() : damageTypes(0), damage(0), ceramicScale(1), moabScale(1) {}

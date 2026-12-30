@@ -14,7 +14,7 @@ CWeaponTask::CWeaponTask()
 
 CWeaponTask::CWeaponTask(const CWeaponTask &o)
     : weapon(0), tower(0), done(o.done), enabled(o.enabled), kind(o.kind), unknown11c(o.unknown11c),
-      source(o.source), unknown138(o.unknown138),
+      source(o.source), unknown138(o.unknown138), 
       systems(o.systems), pattern(o.pattern), modifiers(o.modifiers),
       canTargetCamo(o.canTargetCamo) {
   SetWeapon(o.weapon);

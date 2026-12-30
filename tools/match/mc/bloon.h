@@ -10,7 +10,8 @@
 struct Projectile;
 class CBloon;
 struct BloonDefinition {
-  char pad0[0x38];
+  std::vector<std::string> children;  // what comes out
+  char pad18[0x20];
   unsigned type;               // +0x38, one bit per type
   int rbe;                     // +0x3c
   char pad40[8];
@@ -21,13 +22,25 @@ struct BloonDefinition {
   char pad52[6];
   std::map<int, float> healthTimes;  // +0x58, place in the animation by health left
   std::map<int, CCompoundSprite *> damageSprites;  // +0x70, picture by health left
+  float health;                // +0x88
 };
 
-class CRoundManager;
+class CRoundManager {
+public:
+  char pad0[0x50];
+  ObfuscatedInt round;         // +0x50
+};
 class CEventManager;
 class CBloonManager;
 class CWeaponTaskManager;
 class CWeaponFactory;
+
+class CBloonFactory {
+public:
+  virtual ~CBloonFactory();
+  virtual void vf2();
+  virtual const BloonDefinition *Get(std::string type);
+};
 
 struct BloonAbility {
   char pad0[0xa8];
@@ -52,7 +65,8 @@ struct BattleSystems {
   CRoundManager *rounds;       // +0xf8
   char pad100[0x60];
   CWeaponFactory *weapons;     // +0x160
-  char pad168[0x50];
+  CBloonFactory *bloonTypes;   // +0x168
+  char pad170[0x48];
   const CGameRules *rules;     // +0x1b8
   char pad1c0[0x58];
   BloonAbilityList *abilities; // +0x218
@@ -93,6 +107,12 @@ struct CHitList {
   Pair used;                   // how many, and where the next one goes
 };
 
+struct BloonState {
+  BloonState() : frozen(false), canBeHit(true) {}
+  bool frozen;                 // no movement and no effects
+  bool canBeHit;
+};
+
 class CBloon : public CCompoundSprite, public ByDistanceHook, public ByStrengthHook {
 public:
   CBloon(SCompoundSpriteDef *def, Vec2 at);        // 0x779654
@@ -105,6 +125,9 @@ public:
   bool WasHitBy(const Projectile &p) const;
   bool WasHitBy(unsigned id) const;
   bool HasReachedEnd() const;
+  bool CanBeHit() const {
+    return !state.frozen && state.canBeHit;
+  }
   bool IsHidden() const;                                       // 0x77a624
   bool IsUnderBridge() const;                                  // 0x77a648
   void SetCash(const TowerModifiers &m);                       // 0x77a66c
@@ -137,8 +160,7 @@ public:
   int unknown288;
   int moveState;               // +0x28c
   unsigned properties;         // +0x290, kBloonCamo, kBloonRegrow
-  bool frozen;                 // +0x294, no movement and no effects
-  bool flag295;
+  BloonState state;            // +0x294
   bool offTrack;               // +0x296
   bool flag297;                // +0x297, no movement
   bool popped;                 // +0x298

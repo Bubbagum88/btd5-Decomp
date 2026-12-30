@@ -4,7 +4,7 @@
 // MATCH 0xa30a3c _ZN17CAreaOfEffectTask6UpdateERKf
 // MATCH 0xa30a68 _ZN17CAreaOfEffectTaskD0Ev
 // MATCH 0xa30a8c _ZNK17CAreaOfEffectTask5CloneEv
-// MATCH 0xa30a64 _ZN17CAreaOfEffectTask4vf55Ev
+// MATCH 0xa30a64 _ZN17CAreaOfEffectTask4DrawEv
 #include "weapon_task.h"
 
 CAreaOfEffectTask::CAreaOfEffectTask()
@@ -12,7 +12,7 @@ CAreaOfEffectTask::CAreaOfEffectTask()
   time = duration;
 }
 
-void CAreaOfEffectTask::vf55() {}
+void CAreaOfEffectTask::Draw() {}
 
 CWeaponTask *CAreaOfEffectTask::Clone() const { return new CAreaOfEffectTask(*this); }
 
@@ -21,7 +21,7 @@ void CAreaOfEffectTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
   CBloonManager *bloons = systems->bloons;
   std::vector<CBloon *> targets;
   CWeaponFactory *factory = systems->weapons;
-  CBloonTargetingFilter filter = factory->Find(source.type, source.level)->filter;
+  CBloonTargetingFilter filter = factory->Find(source.type.type, source.type.level)->filter;
   if (!CanTargetCamo()) filter.Add(1, FilterRule(kFilterStatus, 0x400, 1));
   if (!hitsHidden) filter.Add(1, FilterRule(kFilterType, 0x200, 1));
   bloons->filter = &filter;

@@ -31,8 +31,8 @@ public:
   virtual void vf52() {}
   virtual void Finish() { done = true; }
   virtual void vf54() {}
-  virtual void vf55() {}
-  virtual void *vf56() { return 0; }
+  virtual void Draw() {}
+  virtual CBloon **GetTarget() { return 0; }
   virtual void SetUp(CWeaponTask *child);          // slot 57, 0xa42ba8
 
   void SetWeapon(CWeapon *w);                      // 0xa42860
@@ -45,12 +45,16 @@ public:
   CEnabledSubtaskFilter enabled;      // +0xe0
   int kind;                           // +0x118
   int unknown11c;
+  // Where the task is from.
   struct Source {
-    Source() : unknown0(0), type(0), level(0), unknown14(-1) {}
-    unsigned long unknown0;
-    unsigned long type;               // +0x8
-    int level;                        // +0x10
-    int unknown14;
+    struct Type {
+      Type() : type(0), level(0), unknownc(-1) {}
+      unsigned long type;             // of the tower
+      int level;                      // +0x8
+      int unknownc;
+    };
+    Vec2 at;
+    Type type;                        // +0x8
   } source;                           // +0x120
   struct Unknown138 {
     Unknown138() : unknown0(0) {}
@@ -92,6 +96,7 @@ public:
   virtual CWeaponTask *Clone() const;
   virtual void Update(const float &dt);
   virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual CBloon **GetTarget();
   void Shoot(CBloon *bloon, Vec2 at, Vec2 direction, unsigned shots);              // 0xa3ae3c
   CBloon *NextTarget();                            // 0xa3b4b8
 
@@ -120,7 +125,7 @@ public:
   virtual ~CAddChildSprite();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void vf55();
+  virtual void Draw();
   virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
   void SetSprite(SCompoundSpriteDef *def);         // 0xa2cb8c
 
@@ -215,7 +220,7 @@ public:
   virtual ~CAreaOfEffectTask() {}
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void vf55();
+  virtual void Draw();
   virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
 
   float radius;                       // +0x18c
@@ -234,7 +239,7 @@ public:
   virtual ~CDamageSpreadTask() {}
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void vf55();
+  virtual void Draw();
   virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
   void Spread(std::vector<CBloon *> &bloons);      // 0xa365e4
 
@@ -251,8 +256,89 @@ public:
   virtual ~CRayIntersectionTask() {}
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void vf55();
+  virtual void Draw();
   virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+};
+
+// Fires its subtasks at every bloon that enters.
+class CBloonSpawnedEventWeaponTask : public CWeaponTask, public CObserver<CBloonSpawnedEvent> {
+public:
+  CBloonSpawnedEventWeaponTask();
+  virtual ~CBloonSpawnedEventWeaponTask();
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual CBloon **GetTarget();
+  virtual void On(CBloonSpawnedEvent *event, bool *stop);
+
+  bool active;                        // +0x1a0
+  float time;                         // +0x1a4, left
+  CBloon *target;                     // +0x1a8
+  std::vector<CWeaponTask *> children;  // +0x1b0
+};
+
+// Makes the weapon ready again when the tower it made last goes away.
+class CResetCooldownWeaponTask : public CWeaponTask, public CObserver<CTowerRemovedEvent> {
+public:
+  CResetCooldownWeaponTask();
+  virtual ~CResetCooldownWeaponTask() {}
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void On(CTowerRemovedEvent *event, bool *stop);
+
+  CBaseTower *made;                   // +0x1a0
+};
+
+// Fires at a random place around a point: at the track, where a tower fits, or anywhere.
+class CRandomFireTask : public CWeaponTask {
+public:
+  CRandomFireTask();
+  virtual ~CRandomFireTask() {}
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual CBloon **GetTarget();
+  Vec2 RandomOffset(float most);                   // 0xa3e958
+  void Shoot();                                    // 0xa3eb80
+
+  CBloon *target;                     // +0x190
+  bool onTrack;                       // +0x198
+  bool forTower;                      // +0x199, where a tower of `towerType` fits
+  bool exact;                         // +0x19a, at `most` and not up to it
+  unsigned long towerType;            // +0x1a0
+  bool startsThere;                   // +0x1a8, the shot starts at the place and doesn't fly to it
+  float radius;                       // +0x1ac
+  float least;                        // +0x1b0
+  float minDelay, maxDelay;           // +0x1b4
+  float delay;                        // +0x1bc
+  Vec2 from;                          // +0x1c0
+  boost::random::minstd_rand0 random;  // +0x1c8
+};
+
+// Fires its subtasks when the time is up.
+class CTimerFireTask : public CWeaponTask {
+public:
+  CTimerFireTask();                                // 0xa4173c
+  CTimerFireTask(const CTimerFireTask &o);         // 0xa41838
+  virtual ~CTimerFireTask();
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Draw();
+  virtual CBloon **GetTarget();
+  virtual void SetSprite(SCompoundSpriteDef *def);
+
+  std::vector<SSpriteInfo *> frames;  // +0x190
+  float interval;                     // +0x1a8
+  float time;                         // +0x1ac, left
+  Vec2 direction;                     // +0x1b0
+  CBloon *target;                     // +0x1b8
+  CSprite *sprite;                    // +0x1c0
+  int frame;                          // +0x1c8
+  int spriteKind;                     // +0x1cc, 0 = frames, 1 = compound
+  bool repeats;                       // +0x1d0
+  int unknown1d4;
+  int timesLeft;                      // +0x1d8
 };
 
 class CProjectile : public CWeaponTask {

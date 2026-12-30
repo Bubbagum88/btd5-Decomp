@@ -30,12 +30,6 @@ struct Projectile {
   unsigned id;                 // +0x1b0
 };
 
-class CRoundManager {
-public:
-  char pad0[0x50];
-  ObfuscatedInt round;         // +0x50
-};
-
 unsigned CBloon::GetTypeFlag() const { return def->type; }
 
 int CBloon::GetRBE() const { return def->rbe; }
@@ -60,8 +54,8 @@ static int bloonCount;  // 0x15a19a0
 
 CBloon::CBloon(SCompoundSpriteDef *d, Vec2 at)
     : CCompoundSprite(at, d, 0), def(0), regrowType(0), statusFlags(0),
-      statusImmunity(0), damageImmunity(0), unknown288(0), moveState(1), properties(0), frozen(false),
-      flag295(true), offTrack(false), flag297(false), popped(false), givesCash(true), flag29a(true), health(1),
+      statusImmunity(0), damageImmunity(0), unknown288(0), moveState(1), properties(0),
+      offTrack(false), flag297(false), popped(false), givesCash(true), flag29a(true), health(1),
       damageTaken(1), age(0), boss(false), cash(1), cashWithBonus(1), lastDamageTypes(0), path(0), distance(0),
       pathFlags(0), systems(0) {
   id = ++bloonCount;
@@ -139,7 +133,7 @@ void CBloon::Update(const float &dt) {
   CCompoundSprite::Update(dt);
   if (boss && (def->type == 0x80000 || def->type == 0x20000 || def->type == 0x10000) && scale.x != 0.9f)
     SetScale(0.9f, 0.9f);
-  if (frozen) return;
+  if (state.frozen) return;
   bool stopped = flag297;
   age += dt;
   float speed = GetSpeed();

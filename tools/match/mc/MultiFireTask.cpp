@@ -8,6 +8,7 @@
 // MATCH 0xa3ae3c _ZN14CMultiFireTask5ShootEP6CBloon4Vec2S2_j
 // MATCH 0xa3b3e4 _ZN14CMultiFireTask6UpdateERKf
 // MATCH 0xa3b4b8 _ZN14CMultiFireTask10NextTargetEv
+// MATCH 0xa3b8a4 _ZN14CMultiFireTask9GetTargetEv
 #include "weapon_task.h"
 
 unsigned NextHitId();                        // 0xa3be8c
@@ -123,6 +124,8 @@ void CMultiFireTask::Update(const float &dt) {
     time -= interval;
   }
 }
+
+CBloon **CMultiFireTask::GetTarget() { return &target; }
 
 CBloon *CMultiFireTask::NextTarget() {
   CBloonTargetingFilter filter = weapon->def->filter;

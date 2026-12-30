@@ -53,8 +53,8 @@ void CShredBloon::OnApply() {
   bloon->visible = false;
   bloon->offTrack = true;
   bloon->flag297 = false;
-  bloon->frozen = false;
-  bloon->flag295 = false;
+  bloon->state.frozen = false;
+  bloon->state.canBeHit = false;
   if (tower) bloon->MoveTo(tower->GetPosition());
   if (left < baseInterval) {
     hits = 0;
@@ -88,8 +88,8 @@ void CShredBloon::OnRemove() {
     tower->systems->events->Send(new CBloonLeftStoreEvent(bloon));
     bloon->visible = true;
     bloon->flag297 = false;
-    bloon->frozen = false;
-    bloon->flag295 = true;
+    bloon->state.frozen = false;
+    bloon->state.canBeHit = true;
     CStatusEffect *e = new CMoveOnCurveStatusEffect(0.8f);
     e->SetTower(tower);
     bloon->RemoveStatus(kBloonChipperSuck);
