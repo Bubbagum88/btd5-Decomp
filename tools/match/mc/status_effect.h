@@ -39,7 +39,8 @@ public:
   char pad8[0x40];
   CBaseTower *tower;                  // +0x48
   int slot;                           // +0x50, 0 = the tower's main weapon
-  char pad54[8];
+  char pad54[4];
+  int type;                           // +0x58
   float activeTime;                   // +0x5c
   char pad60[0x58];
   CBloon *target;                     // +0xb8
@@ -48,7 +49,7 @@ public:
   char padcd[0xaf];
   float targetRange;                  // +0x17c
   char pad180[0x14];
-  float unknown194;
+  float pierceLeft;                   // +0x194, below 1, for the next shot
   float damageLeft;                   // +0x198, below 1, for the next hit
   float shotsLeft;                    // +0x19c, below 1, for the next shot
   CWeaponDefinition *def;              // +0x1a0
@@ -71,8 +72,14 @@ public:
   CBloonTargetingFilter filter;       // +0x10
 };
 
+class CBloonEffects {
+public:
+  void AddSpark(const Vec2 &at, float angle);      // 0x75be7c
+};
+
 class CBloonManager {
 public:
+  void Collide(class CProjectile *shot);           // 0x70a474
   // The best target of the tower's mode.
   CBloon *GetTarget(const Vec2 at, float range);                                   // 0x708000
   void GetBloonsInRange(const Vec2 at, float range, std::vector<CBloon *> &out);  // 0x708278
@@ -80,6 +87,9 @@ public:
   char pad0[0x30];
   const CTargetingFilter *filter;     // +0x30, for the two above
   CBloonTargetingFilter noFilter;     // +0x38
+  char pad70[0x3000];
+  char pad3070[0x58];
+  class CBloonEffects *effects;       // +0x30c8
 };
 
 class CBaseTower : public CBasePositionableObject {

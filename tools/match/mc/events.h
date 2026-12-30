@@ -2,6 +2,7 @@
 // Subscribe's signature, are in the binary; other names are ours.
 #pragma once
 #include "mc_min.h"
+#include "vec2.h"
 #include <typeinfo>
 
 class IEvent {
@@ -77,4 +78,12 @@ public:
 class CBloonLeftStoreEvent : public CBaseBloonEvent {
 public:
   CBloonLeftStoreEvent(CBloon *b) : CBaseBloonEvent(b) {}
+};
+class CRoundEndedEvent : public IEvent {
+};
+class CBloonSparkEvent : public CBaseBloonEvent {
+public:
+  CBloonSparkEvent(CBloon *b, Vec2 p, float a) : CBaseBloonEvent(b), at(p), angle(a) {}
+  Vec2 at;                    // +0x10
+  float angle;                // +0x18
 };

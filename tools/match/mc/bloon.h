@@ -53,6 +53,10 @@ public:
   std::vector<BloonAbility *> Get(int kind) const;  // 0x705e98
   void RemoveForBloon(CBloon *bloon);               // 0x705df0
 };
+struct BattleMode {
+  char pad0[0x74];
+  int kind;                    // +0x74
+};
 struct BattleSystems {
   char pad0[8];
   CTextureManager *textures;   // +0x8
@@ -68,7 +72,8 @@ struct BattleSystems {
   char pad100[0x60];
   CWeaponFactory *weapons;     // +0x160
   CBloonFactory *bloonTypes;   // +0x168
-  char pad170[0x48];
+  char pad170[0x40];
+  struct BattleMode *mode;     // +0x1b0
   const CGameRules *rules;     // +0x1b8
   char pad1c0[0x58];
   BloonAbilityList *abilities; // +0x218
@@ -96,16 +101,15 @@ typedef boost::intrusive::list_base_hook<boost::intrusive::tag<SByDistanceListTa
 typedef boost::intrusive::list_base_hook<boost::intrusive::tag<SByStrengthListTag>,
                                          boost::intrusive::link_mode<boost::intrusive::auto_unlink> > ByStrengthHook;
 
-struct CHitList {
+template <int N> struct CIdRing {
   struct Pair { unsigned a, b; };
-  CHitList() : unknown0(), used() {}
+  CIdRing() : used() {}
   void Add(unsigned id) {
     ids[used.b] = id;
-    used.b = (used.b + 1) % 20;
-    used.a = used.a >= 20 ? 20 : used.a + 1;
+    used.b = (used.b + 1) % N;
+    used.a = used.a >= N ? N : used.a + 1;
   }
-  Pair unknown0;
-  unsigned ids[20];
+  int ids[N];
   Pair used;                   // how many, and where the next one goes
 };
 
@@ -151,8 +155,8 @@ public:
   void ExpireStatus(unsigned flag);
 
   int id;                      // +0x1c8
-  char pad1cc[0x40];
-  CHitList hitBy;              // +0x20c, ids of the last projectiles
+  CIdRing<16> ancestors;       // +0x1cc
+  CIdRing<20> hitBy;           // +0x214, ids of the last projectiles
   int unknown26c;
   const BloonDefinition *def;  // +0x270
   unsigned regrowType;         // +0x278, type to grow back to, 0 = none

@@ -18,6 +18,7 @@ public:
 struct CSpriteTimeline {
   void SetTime(const float &time, bool children);  // 0xb60598
   void Play(bool children);                        // 0xb610b4
+  void GoTo(float time);                           // 0xb6109c
   void Loop(bool children);                        // 0xb611b0
   float length, time;
   char pad8[0x68];
@@ -71,6 +72,9 @@ public:
   void SetTime(const float &time);                                              // 0xb75e24
   CSprite *GetPart(const int &id) const;                                        // 0xb75e38
   void SetSprite(SCompoundSpriteDef *def, const bool &play, const bool &loop);  // 0xb748e0
+
+  void SetTopLeft(Vec2 v) { topLeft = v; }
+  void SetBottomRight(Vec2 v) { bottomRight = v; }
 
   char pad138[0x10];
   std::vector<CSprite *> parts;   // +0x148

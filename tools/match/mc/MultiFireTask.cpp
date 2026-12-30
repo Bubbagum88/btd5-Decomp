@@ -25,7 +25,7 @@ CMultiFireTask::~CMultiFireTask() {
 
 CWeaponTask *CMultiFireTask::Clone() const {
   CMultiFireTask *t = new CMultiFireTask(*this);
-  if (pattern) t->pattern = pattern->Clone();
+  if (movement) t->movement = movement->Clone();
   return t;
 }
 
@@ -46,7 +46,7 @@ void CMultiFireTask::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
     angle = arc * -0.5f;
     step = n ? arc / (n - 1) : 0;
   }
-  if (pattern) pattern->Start(this, bloon, at, dir);
+  if (movement) movement->Start(this, bloon, at, dir);
   systems->weapons->GetChildren(this, children, 0);
   if (sharesHits) {
     hitId = NextHitId();
@@ -116,7 +116,7 @@ void CMultiFireTask::Update(const float &dt) {
     Finish();
     return;
   }
-  if (pattern) pattern->Update(dt);
+  if (movement) movement->Update(dt);
   if (interval <= 0) return;
   time += dt;
   if (time >= interval) {
