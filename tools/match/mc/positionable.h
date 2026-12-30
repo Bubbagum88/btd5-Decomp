@@ -71,7 +71,11 @@ public:
 private:
   char pad19[7];
   CBasePositionableObject *parent;          // +0x20
-  char pad28[0x88];
+  char pad28[0x78];
+public:
+  int id;                    // +0xa0
+private:
+  char pada4[0xc];
 public:
   float x, y;                // +0xb0
   float padb8;

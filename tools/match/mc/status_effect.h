@@ -2,8 +2,63 @@
 // Rules: btd5/docs/mechanics/status-effects.md, which holds for Monkey City unless
 // monkey-city/docs/status-effects.md says otherwise.
 #pragma once
+#include <deque>
 #include "bezier_curve.h"
 #include "bloon.h"
+#include "events.h"
+#include "tower_modifiers.h"
+
+class CBaseTower;
+
+// What a weapon does when it hits.
+struct CWeaponTask {
+  char pad0[0x118];
+  int kind;                           // +0x118, 3 = puts an effect on bloons
+  char pad11c[0x74];
+  unsigned long flag;                 // +0x190, of the effect
+  float duration;                     // +0x198
+  char pad19c[0x14];
+  int spreads;                        // +0x1b0
+};
+
+class CWeapon {
+public:
+  virtual ~CWeapon();
+  virtual void vf2();
+  virtual void vf3();
+  virtual void vf4();
+  virtual void vf5();
+  virtual CWeapon *Clone() const;     // slot 6
+  virtual void vf7();
+  virtual void vf8();
+  virtual void vf9();
+  virtual void Update(const float &dt);  // slot 10
+  virtual void vf11();
+  virtual void vf12();
+  virtual void Fire();                // slot 13
+  void GetTasks(int kind, std::vector<CWeaponTask *> &out);  // 0x8eac1c
+
+  void SetTarget(CBloon *b) { target = b; }
+
+  char pad8[0x40];
+  CBaseTower *tower;                  // +0x48
+  char pad50[0xc];
+  float activeTime;                   // +0x5c
+  char pad60[0x58];
+  CBloon *target;                     // +0xb8
+  char padc0[0xc];
+  bool hasTarget;                     // +0xcc
+};
+
+class CWeaponSlot {
+public:
+  CWeapon *GetWeapon() const;         // 0x881dbc
+};
+
+class CBloonManager {
+public:
+  void GetBloonsInRange(const Vec2 at, float range, std::vector<CBloon *> &out);  // 0x708278
+};
 
 class CBaseTower : public CBasePositionableObject {
 public:
@@ -19,8 +74,16 @@ public:
 
   char padc8[0x18];
   BattleSystems *systems;             // +0xe0
-  char pade8[0x83];
+  char pade8[0x60];
+  CCompoundSprite *sprite;            // +0x148
+  char pad150[0x1b];
   bool removed;                       // +0x16b
+  char pad16c[0x2c];
+  TowerModifiers modifiers;           // +0x198
+  char pad1b0[0x24];
+  float range;                        // +0x1d4
+  char pad1d8[8];
+  std::vector<CWeaponSlot *> weapons; // +0x1e0
 };
 
 class CStatusEffect {
@@ -36,6 +99,7 @@ public:
   virtual float ModifySpeed(float speed) const { return speed; }
   virtual void AddPops(int pops);                  // 0x90770c
   void SetTower(CBaseTower *t);                    // 0x9076c8
+  void SetLeft(float t) { left = t; }
   void SetLayers(int n) {
     layers = n;
     layersLeft = n;
@@ -285,7 +349,11 @@ public:
 
 class CIceStatusEffect : public CStatusEffect, public CSprite {
 public:
-  CIceStatusEffect(CTextureManager *textures, float duration, int layers);
+  CIceStatusEffect(CTextureManager *t, float d, int n)
+      : CStatusEffect(n), CSprite(0, 0, 0, 0), textures(t), regrow(false) {
+    duration = d;
+    left = d;
+  }
   virtual CStatusEffect *Clone() const;
   virtual unsigned GetFlag() const { return kIce; }
   virtual void OnApply();
@@ -350,4 +418,107 @@ public:
   int moveState;              // +0x50, the bloon's before the effect
   unsigned removes;           // +0x54, effects that end when it starts
   float from, to;             // +0x58, the new distance as a part of the old one
+};
+
+// Lets the bloon grow back one type at a time.
+class CRegenStatusEffect : public CStatusEffect {
+public:
+  CRegenStatusEffect();                            // 0x905834
+  virtual ~CRegenStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kRegen; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+
+  std::deque<unsigned> types; // +0x38, what the bloon was, its type now last
+  unsigned lowest;            // +0x68, the lowest type it has been
+  float time;                 // +0x6c
+  float interval;             // +0x70, seconds per type, -1 = never
+};
+
+// The Bloonchipper holds the bloon and damages it.
+class CShredBloon : public CStatusEffect {
+public:
+  CShredBloon(float duration, float interval, unsigned damage, bool allLayers);  // 0x906b08
+  virtual ~CShredBloon();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kShredBloon; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+
+  float baseInterval;         // +0x34
+  float interval;             // +0x38, seconds between hits
+  float time;                 // +0x3c
+  unsigned hits;              // +0x40, still to come
+  unsigned damage;            // +0x44, per hit
+  bool allLayers;             // +0x48
+  CCompoundSprite *sprite;    // +0x50, MOABs only
+};
+
+// The vacuum pulls the bloon to the tower.
+class CVacStatusEffect : public CStatusEffect,
+                         public CObserver<CBloonPoppedEvent>,
+                         public CObserver<CTowerRemovedEvent> {
+public:
+  CVacStatusEffect(float duration, int layers);    // 0x907c64
+  virtual ~CVacStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kVac; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+  virtual void On(CBloonPoppedEvent *event, bool *stop);
+  virtual void On(CTowerRemovedEvent *event, bool *stop);
+  void Release(float from);
+
+  Vec2 offset;                // +0x58, from the tower to where the bloon is held
+  bool arrived;               // +0x60
+  int moveState;              // +0x64, the bloon's before the effect
+};
+
+// Fires a weapon at the bloon when something happens to it.
+class CWeaponStatusEffect : public CStatusEffect {
+public:
+  enum { kOnApply = 1, kOnPop = 2, kOnRemove = 4, kOnUpdate = 8, kOnLastPop = 0x20, kLastLayerOnly = 0x40 };
+  CWeaponStatusEffect(unsigned flag, void *unknown, int when, CWeapon *weapon, const int &layers = -1,
+                      const int &delay = 0);       // 0x908ac4
+  virtual ~CWeaponStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return flag; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+  virtual void Fire();
+
+  unsigned flag;              // +0x34
+  void *unknown38;
+  CWeapon *weapon;            // +0x40
+  int when;                   // +0x48
+  int delay;                  // +0x4c, how many times it is applied without firing
+  bool wasPopped;             // +0x50, when applied
+};
+
+class CViralFrostStatusEffect : public CWeaponStatusEffect {
+public:
+  CViralFrostStatusEffect(void *unknown, CWeapon *weapon, float duration, int spreads);  // 0x9085cc
+  virtual ~CViralFrostStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual void Update(const float &dt);
+  virtual void Fire();
+
+  int spreads;                // +0x54, bloons it can still jump to
+};
+
+class CAbsoluteZeroStatusEffect : public CIceStatusEffect {
+public:
+  CAbsoluteZeroStatusEffect(CTextureManager *textures, float duration, int layers)
+      : CIceStatusEffect(textures, duration, layers) {}
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kAbsoluteZero; }
 };

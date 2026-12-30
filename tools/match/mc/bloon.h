@@ -35,12 +35,15 @@ public:
 };
 
 class CEventManager;
+class CBloonManager;
 struct BattleSystems {
   char pad0[8];
   CTextureManager *textures;   // +0x8
   char pad10[0xb8];
   CEventManager *events;       // +0xc8
-  char padd0[0x28];
+  char padd0[0x10];
+  CBloonManager *bloons;       // +0xe0
+  char pade8[0x10];
   CRoundManager *rounds;       // +0xf8
   char pad100[0xb8];
   const CGameRules *rules;     // +0x1b8
@@ -72,8 +75,10 @@ public:
   void RemoveStatus(unsigned flags);                           // 0x779ef8
   void TakeDamage(float damage, unsigned types, bool all);     // 0x77a6d0
   void SetProperties(unsigned properties);                     // 0x77abc0
+  void SetRegrowType(unsigned type) { regrowType = type; }
   void SetMoveState(int s) { moveState = s; }
   bool Has(unsigned flag) const { return statusFlags & flag; }
+  bool IsImmune(unsigned flags) const { return statusImmunity & flags; }
   bool Regrows() const { return properties >> 1 & 1; }
   void SetDamageSprites(std::map<int, SSpriteInfo *> sprites) { damageSprites = sprites; }
   // Ends an effect at the next update.
@@ -95,7 +100,7 @@ public:
   bool offTrack;               // +0x296
   bool flag297;
   bool popped;                 // +0x298
-  bool canRegrow;              // +0x299
+  bool givesCash;              // +0x299
   float health;                // +0x29c
   float damageTaken;           // +0x2a0, multiplier
   char pad2a4[4];

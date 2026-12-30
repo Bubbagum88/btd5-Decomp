@@ -68,6 +68,7 @@ public:
   virtual ~CCompoundSprite();
   virtual void Draw(int pass);
   virtual void Update(const float &dt);
+  CSprite *GetPart(const int &id) const;                                        // 0xb75e38
   void SetSprite(SCompoundSpriteDef *def, const bool &play, const bool &loop);  // 0xb748e0
 
   char pad138[0x10];

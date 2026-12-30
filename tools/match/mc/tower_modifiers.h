@@ -46,7 +46,8 @@ struct TowerModifier {
   int selfTargetMode;                 // +0x134, 0 = no change
   OptionalBool canTargetCamo;         // +0x138
   OptionalBool canPopAllBloons;       // +0x13a
-  char pad13c[0x10];
+  StatChange range;                   // +0x13c, of the tower
+  char pad144[8];
   unsigned upgradeMask;               // +0x14c
   unsigned long slotMask;             // +0x150
   char pad158[0x50];
@@ -83,6 +84,7 @@ public:
   int SelfTargetMode(const int &mode) const;
   bool CanTargetCamo(const bool &v) const;
   bool CanPopAllBloons(const bool &v) const;
+  float Range(const float &v) const;  // 0x880608
 
   std::vector<std::vector<TowerModifier> > lists;
 };

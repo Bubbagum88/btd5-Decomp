@@ -1,0 +1,70 @@
+// The event manager: classes that want an event derive from CObserver<event>. Class names, and
+// Subscribe's signature, are in the binary; other names are ours.
+#pragma once
+#include "mc_min.h"
+#include <typeinfo>
+
+class IEvent {
+public:
+  virtual ~IEvent() {}
+  virtual int vf2() { return 0; }
+};
+
+class CEventManager;
+class IObserver {
+public:
+  virtual ~IObserver() {}
+  virtual void Receive(IEvent *event, bool *stop) = 0;
+  virtual void ManagerGone() = 0;
+};
+
+class CEventManager {
+public:
+  void Subscribe(IObserver *observer, const std::type_info &type);    // 0xbaec6c
+  void Unsubscribe(IObserver *observer, const std::type_info &type);  // 0xbaf03c
+  void Send(IEvent *event);                                           // 0xbaf478
+};
+
+template <class T> class CObserver : public IObserver {
+public:
+  CObserver() : manager(0) {}
+  virtual ~CObserver() { Observe(0); }
+  virtual void Receive(IEvent *event, bool *stop) {
+    if (typeid(*event) == typeid(T)) On(static_cast<T *>(event), stop);
+  }
+  virtual void ManagerGone() { manager = 0; }
+  virtual void On(T *event, bool *stop) = 0;
+  virtual void vf5() {}
+  void Observe(CEventManager *m) {
+    if (manager) {
+      manager->Unsubscribe(this, typeid(T));
+      manager = 0;
+    }
+    if (m) {
+      m->Subscribe(this, typeid(T));
+      manager = m;
+    }
+  }
+
+  CEventManager *manager;     // +0x8
+};
+
+class CBloon;
+class CBaseTower;
+class CBaseBloonEvent : public IEvent {
+public:
+  CBaseBloonEvent(CBloon *b) : bloon(b) {}
+  CBloon *bloon;
+};
+class CBloonPoppedEvent : public CBaseBloonEvent {
+public:
+  CBloonPoppedEvent(CBloon *b) : CBaseBloonEvent(b) {}
+};
+class CTowerRemovedEvent : public IEvent {
+public:
+  CBaseTower *tower;
+};
+class CBloonLeftStoreEvent : public CBaseBloonEvent {
+public:
+  CBloonLeftStoreEvent(CBloon *b) : CBaseBloonEvent(b) {}
+};
