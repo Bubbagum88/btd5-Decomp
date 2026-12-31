@@ -22,7 +22,7 @@ See `tools/match/flags.txt`.
 |---|---|
 | `-O3` | GetScaled 0x745b2c: return blocks are tail-duplicated (3-insn epilogue copied into each path). -O2 shares one epilogue. |
 | `-fno-strict-aliasing` | AABoundingBox2D(const CRect&) 0x745ae0: every load stays after the previous store, vptr store first. With TBAA clang hoists all loads. |
-| `-fvisibility=hidden` | vtables and typeinfo of the file's own classes are `adrp+add`. Those of other files go through the GOT, and LLD relaxes that to `adrp+add` where it can. No visibility pragma. |
+| `-fvisibility=hidden` | Own vtables are `adrp+add`. Vtables and typeinfo of classes from other files go through the GOT; LLD 14 relaxes the pairs that sit next to each other to `adrp+add`, and the ones that do not still load from the GOT (CReturnToSenderMovement::Start 0x592694, CGoToTargetMovement::Clone 0x58f470). So declarations are not hidden, and there is no `#pragma GCC visibility push(hidden)`. |
 | `-fstack-protector` | 198 functions with character arrays read TPIDR_EL0 (e.g. 0x465c08). `-strong` adds canaries that the original doesn't have. |
 | `-g` | `CInput::Update` 0x7afb38 is exact only with it (found by the projectile thread). No matched function of the loaders, maps and towers breaks with it. |
 | `-fomit-frame-pointer` | Non-leaf functions save `x30` without `x29` (`stp x30, x19`). |
