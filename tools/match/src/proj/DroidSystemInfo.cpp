@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x77c2c0 __cxx_global_array_dtor
 // MATCH 0x77c5e0 _ZN7_JNIEnv14CallLongMethodEP8_jobjectP10_jmethodIDz
 // MATCH 0x77c700 _ZN7_JNIEnv13CallIntMethodEP8_jobjectP10_jmethodIDz
 // MATCH 0x77c3e4 _GLOBAL__sub_I_DroidSystemInfo.cpp

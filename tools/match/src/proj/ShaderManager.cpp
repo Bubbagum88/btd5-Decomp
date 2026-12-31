@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x82f424 __cxx_global_array_dtor.49
 // MATCH 0x3655dc _ZN5boost15throw_exceptionINS_2io17bad_format_stringEEEvRKT_
 // MATCH 0x366cb0 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_2io17bad_format_stringEEEEC1ERKS6_
 // MATCH 0x36745c _ZN5boost15throw_exceptionINS_2io12too_few_argsEEEvRKT_
@@ -9,7 +10,6 @@
 // MATCH 0x82ef50 __cxx_global_array_dtor
 // MATCH 0x82f074 __cxx_global_array_dtor.23
 // MATCH 0x82f198 __cxx_global_array_dtor.45
-// MATCH 0x82f424 __cxx_global_array_dtor.48
 // MATCH 0x82f440 _GLOBAL__sub_I_ShaderManager.cpp
 // MATCH 0x82f9c0 _ZN16SShaderParameter8SetValueEPKvjj
 // MATCH 0x82fa18 _ZNK7CShader4FindERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
@@ -171,7 +171,7 @@ bool CShaderManager::AddShader(const std::string &name, const std::string &verte
   if (!linked) {
     char log[0x100];
     glGetProgramInfoLog(shader.program, sizeof(log), 0, log);
-    CTracking::Get()->Send(CTrackingEvent("ShaderError") << "type" << "link" << "name" << name << "info" << log, true, 5, 2);
+    DGAnalytics::Get()->Send(CTrackingEvent("ShaderError") << "type" << "link" << "name" << name << "info" << log, true, 5, 2);
     NKAssertReporter::Instance().Report("Graphics/Shaders/ShaderManager.cpp", __PRETTY_FUNCTION__, 0xe9, log);
   } else {
     int count = -1;
@@ -216,7 +216,7 @@ uint32 CShaderManager::CompileShader(const std::string &name, uint32 type, const
   if (!compiled[0]) {
     char log[0x400];
     glGetShaderInfoLog(shader, sizeof(log), 0, log);
-    CTracking::Get()->Send(CTrackingEvent("ShaderError") << "type" << "compile" << "name" << name << "info" << log, true, 5, 2);
+    DGAnalytics::Get()->Send(CTrackingEvent("ShaderError") << "type" << "compile" << "name" << name << "info" << log, true, 5, 2);
     LogProblem(0, StringHelper::Format("Shader problems for shader '%s':\n%s", name.c_str(), log).c_str(),
                "Graphics/Shaders/ShaderManager.cpp", __PRETTY_FUNCTION__, 0x14f);
     return 0;
