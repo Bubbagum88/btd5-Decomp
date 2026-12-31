@@ -1,3 +1,5 @@
+// MATCH 0x4dc6f8 _ZN20CDailyQuestInfoPanel4FillEv
+// MATCH 0x4dcefc _ZN20CDailyQuestInfoPanel6LayoutEv
 // MATCH 0x4dd2b4 _ZN20CDailyQuestInfoPanel8ShowTimeEv
 // MATCH 0x4dd40c _ZNSt6__ndk16vectorIP23CBasePositionableObjectNS_9allocatorIS2_EEED2Ev
 // MATCH 0x4dd424 _ZNSt6__ndk16vectorIP16CParticleEmitterNS_9allocatorIS2_EEED2Ev
@@ -13,6 +15,89 @@
 void CDailyQuestInfoPanel::SetScale(float s, bool canMirror) {
   CBasePositionableObject::SetScale(s, canMirror);
   Animate(s, canMirror, 0);
+}
+
+void CDailyQuestInfoPanel::Fill() {
+  heading->SetName(systems->quests->GetQuestDisplayName(quest).c_str());
+  heading->SetScale(Vec2(0.8f, 0.8f));
+  heading->RefreshVertices();
+  if (heading->GetScaledWidth() > 240) {
+    CTextObject *text = heading;
+    float scale = 240 / text->GetScaledWidth();
+    text->SetScale(Vec2(scale, scale));
+  }
+  heading->HideLetters();
+  description->SetName(systems->quests->GetQuestDescription(quest).c_str());
+  description->SetWrapWidth(210, true);
+  description->SetScale(Vec2(0.9f, 0.9f));
+  description->RefreshVertices();
+  if ((int)description->GetLineCount() >= 3) {
+    description->SetWrapWidth(250, true);
+    description->SetScale(Vec2(0.8f, 0.8f));
+  }
+  description->HideLetters();
+  int progressNow = quest->progress;
+  int target = quest->target;
+  int shown = progressNow > target ? target : progressNow;
+  float width = barWidth * ((float)shown / (float)target);
+  bar->SetClip(Vec2(width, CScreen::Instance()->height));
+  std::string progress = StringHelper::Format("%d / %d", shown, target);
+  status->SetName(progress.c_str());
+  status->HideLetters();
+  bool isLong = quest->isLong;
+  std::string file = isLong ? "gold_cup.json" : "silver_cup.json";
+  cup->SetSprite(systems->textures->GetCompoundSprite("Assets/JSON/UILayout/Daily Quests/", file.c_str(), true), true, true);
+  cup->SetAlpha(quest->IsComplete() ? 1 : 0.5f, ALL_CORNERS);
+  cup->SetX(isLong ? -158 : -159);
+  cup->SetScale(Vec2(0, 0));
+  if (quest->IsComplete()) {
+    cup->timeline->Loop(false);
+    check->timeline->Loop(false);
+    check->visible = true;
+    check->SetScale(Vec2(0, 0));
+  } else {
+    check->timeline->state = 0;
+    check->visible = false;
+  }
+  CDailyQuestInfoPanel::OnDeleteChildren();
+  rewardHolder->RemoveChildren();
+  CreateRewards();
+  ShowTime();
+}
+
+void CDailyQuestInfoPanel::Layout() {
+  claimText->SetScale(Vec2(1, 1));
+  float alpha;
+  if (quest->IsComplete()) {
+    if (quest->claimed) {
+      claimButton->SetDisabled(true);
+      claimText->SetText(systems->loc->GetText(0xb99, 0));
+      stamp->SetSprite(systems->textures->GetSpriteInfoPtr("shared_sheet", "daily_challenge_complete"), true);
+      stamp->visible = true;
+      alpha = 0.5f;
+    } else {
+      claimButton->SetDisabled(false);
+      claimText->SetText(systems->loc->GetText(0xb98, 0));
+      stamp->visible = false;
+      alpha = 1;
+    }
+  } else {
+    claimText->SetText(systems->loc->GetText(0xb98, 0));
+    claimButton->SetDisabled(true);
+    stamp->visible = true;
+    stamp->SetScale(Vec2(0.7f, 0.7f));
+    stamp->SetSprite(systems->textures->GetSpriteInfoPtr("shared_sheet", "padlock_shared"), true);
+    alpha = 0.5f;
+  }
+  claimText->RefreshVertices();
+  float width = claimWidth - 10;
+  if (claimText->GetScaledWidth() > width) {
+    CTextObject *text = claimText;
+    float scale = width / text->GetScaledWidth();
+    text->SetScale(Vec2(scale, scale));
+  }
+  claimButton->SetAlpha(alpha, ALL_CORNERS);
+  claimText->SetAlpha(alpha);
 }
 
 void CDailyQuestInfoPanel::ShowTime() {
@@ -51,18 +136,18 @@ void CDailyQuestInfoPanel::Animate(float scale, bool canMirror, float delay) {
 }
 
 void CDailyQuestInfoPanel::Update(const float &dt) {
-  if (claimed) {
+  if (claiming) {
     for (size_t i = 0; i < 4; ++i) {
       if (transitions->IsPaused(bounce[i])) continue;
       float value = systems->transitions->GetValue(bounce[i]);
       if (i == rewards.size())
-        title->SetScale(value, value);
+        stamp->SetScale(value, value);
       else
         rewards[i]->SetScale(Vec2(value, value));
       if (transitions->IsOver(bounce[i])) {
         systems->transitions->Reset(bounce[i]);
         systems->transitions->Pause(bounce[i]);
-        if (!quest->unknownA4 && i == rewards.size()) {
+        if (!quest->active && i == rewards.size()) {
           systems->transitions->Reset(pulse);
           transitions->Resume(pulse);
         }
@@ -81,9 +166,9 @@ void CDailyQuestInfoPanel::Update(const float &dt) {
   } else {
     float value = systems->transitions->GetValue(fade);
     float scale = hiding ? 1 - value : value;
-    frame->SetScale(Vec2(scale, scale));
-    icon->SetScale(Vec2(scale, scale));
-    static_cast<CBasePositionableObject &>(*label).SetScale(Vec2(scale, scale));
+    cup->SetScale(Vec2(scale, scale));
+    check->SetScale(Vec2(scale, scale));
+    claimButton->SetScale(Vec2(scale, scale));
     reward->SetScale(Vec2(scale, scale));
     for (size_t i = 0; i < rewards.size(); ++i) rewards[i]->SetScale(Vec2(scale, scale));
     if (transitions->IsOver(fade)) {
@@ -94,8 +179,8 @@ void CDailyQuestInfoPanel::Update(const float &dt) {
   if (!transitions->IsPaused(pulse)) {
     float value = systems->transitions->GetValue(pulse);
     button->SetScale(Vec2(value, value));
-    if (value < 0.8f && claimed) {
-      claimed = false;
+    if (value < 0.8f && claiming) {
+      claiming = false;
       Animate(1, false, 1);
     }
     if (transitions->IsOver(pulse)) {
@@ -129,6 +214,6 @@ void CDailyQuestInfoPanel::OnDeleteChildren() {
 void CDailyQuestInfoPanel::Claim() {
   claimTime = (emitters.size() + 1) * 0.4f + 0.001f;
   systems->quests->GiveReward(quest);
-  claimed = true;
+  claiming = true;
   for (size_t i = 0; rewards.size() + 1 > i; ++i) transitions->Resume(bounce[i]);
 }

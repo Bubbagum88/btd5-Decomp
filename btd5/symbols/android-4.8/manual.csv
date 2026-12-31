@@ -6213,3 +6213,5 @@ addr,name,level
 0x4de4cc,CDailyQuestInfoPanel::~CDailyQuestInfoPanel,documented
 0x4de4e4,CDailyQuestInfoPanel::OnDeleteChildren,documented
 0x4de5fc,CDailyQuestInfoPanel::Claim,documented
+0x4dc6f8,CDailyQuestInfoPanel::Fill,documented
+0x4dcefc,CDailyQuestInfoPanel::Layout,documented

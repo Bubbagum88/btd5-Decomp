@@ -87,3 +87,8 @@ as seen.
 Claiming a finished quest (0x4de5fc) gives the reward at once, then plays four bounces; the particle effects set how long
 the claim takes (`(effects + 1) * 0.4 + 0.001` seconds). A panel that has faded out and has a next quest takes it over and
 fades back in (0x4dd5b4). The texts appear 0.1, 0.2 and 0.4 seconds after the given delay (0x4dd43c).
+
+Filling in a quest (0x4dc6f8): the name is shrunk to 240 wide; the description wraps at 210 at 0.9 size, or at 250 at
+0.8 size if that takes three lines or more. The bar shows `min(progress, target) / target`. A five-day quest shows the
+gold cup, the others the silver cup, at half opacity until complete. The claim button (0x4dcefc) is greyed out until the
+quest is complete and again once claimed; a padlock marks an unfinished quest and a stamp a claimed one.
