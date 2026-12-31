@@ -1,5 +1,6 @@
 // The start of a battle: the map, the rules, the player's state and the interface. ResetGame, HandleEvent and the
 // events are in the binary, the other names are ours.
+// MATCH 0x58a18c _GLOBAL__sub_I_GameScreenStart.cpp
 // MATCH 0xad8b54 _ZN11CGameScreen7LoadMapENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEibb
 // NEAR  0xad8f08 _ZN11CGameScreen14SetupGameRulesERK17SGameScreenPacket
 // NEAR  0xad93cc _ZN11CGameScreen11MakeProfileEv
@@ -10,6 +11,23 @@
 // MATCH 0xadcbf4 _Z9MakeRulesR16CGameRuleFactoryRKNSt6__ndk13mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEN11json_spirit10Value_implINS9_10Config_mapIS8_EEEENS1_4lessIS8_EENS6_INS1_4pairIKS8_SD_EEEEEERS8_
 // MATCH 0xae34a4 _ZN11CGameScreen11HandleEventEP18CRoundStartedEventRb
 // MATCH 0xae3968 _ZN11CGameScreen11HandleEventEP17CBloonPoppedEventRb
+#include <boost/none.hpp>
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/pixel_formats.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
+#include "constants/link_error.h"
+#include "constants/territory_colours.h"
+#include "constants/terrain_names.h"
+#include "constants/link_names.h"
+#include "constants/building_kinds.h"
+#include "constants/attack_bonuses.h"
+#include "constants/timer_kinds.h"
+#include "constants/game_constants.h"
+#include "constants/effect_names.h"
+#include "constants/sound_names.h"
+#include "constants/tutorial_names.h"
 #include <float.h>
 #include "sprite.h"
 #include "json_wrapper.h"
