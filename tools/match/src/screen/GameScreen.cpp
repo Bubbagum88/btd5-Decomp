@@ -1,5 +1,6 @@
 // CGameScreen's handlers (Game/Screens/Generic/Game/GameScreen.cpp). Clang puts the whole body of
 // a small handler in its thunk too, so most of them stand twice in the library.
+// MATCH 0x5b7f18 _GLOBAL__sub_I_GameScreen.cpp
 // MATCH 0x5c04cc _ZN11CGameScreen7CanSaveEv
 // MATCH 0x5c2870 _ZN11CGameScreen10AddScreensEPv
 // MATCH 0x5c2988 _ZN11CGameScreen10StartMusicEv
@@ -14,7 +15,7 @@
 // MATCH 0x5c4b00 _ZN11CGameScreen3vf7Ev
 // NEAR  0x5c4b4c _ZN11CGameScreen14LostConnectionEv
 // MATCH 0x5c4d40 _ZN11CGameScreen14ReloadProfilesEv
-// NEAR  0x5c54c8 _ZN11IScreenDataD2Ev
+// MATCH 0x5c54c8 _ZN6IEventD2Ev
 // NEAR  0x5ca25c _ZN11CGameScreen10StartRoundEb
 // MATCH 0x5ca7d0 _ZN11CGameScreen11SendNetTickEv
 // MATCH 0x5ccf2c _ZN6SScoreD2Ev
@@ -295,7 +296,7 @@
 // MATCH 0x5d7f28 _ZN18SInGameBordersDataD0Ev
 // MATCH 0x5d7f2c _ZN14CLostGameEventD0Ev
 // MATCH 0x5d7f30 _ZN14CTipPopupEventD0Ev
-// NEAR  0x5d7f34 _ZN17CGameNetworkEventIL17eNetworkEventType39EED0Ev
+// MATCH 0x5d7f34 _ZN17CGameNetworkEventIL17eNetworkEventType39EED0Ev
 // MATCH 0x5d8068 _ZN24CTowerPurchaseAgentEventD0Ev
 // MATCH 0x5d8074 _ZN19SCollectedCashEventD0Ev
 // MATCH 0x5d807c _ZN20CDisconnectGameEventD2Ev
@@ -395,6 +396,16 @@
 // MATCH 0x5d90bc _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType42EEE2OnEPS2_Pb
 // MATCH 0x5d922c _ZNSt6__ndk16vectorI20SAchievementProgressNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 // MATCH 0x5d93c8 _ZNSt6__ndk114__split_bufferI20SAchievementProgressRNS_9allocatorIS1_EEED2Ev
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/pixel_formats.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
+#include "../constants/social_urls.h"
+#include "../constants/effect_names.h"
+#include "../constants/sound_names.h"
+#include "../constants/link_error.h"
+#include "../constants/link_names.h"
 #include "game_screen.h"
 #include <algorithm>
 #include <ctime>

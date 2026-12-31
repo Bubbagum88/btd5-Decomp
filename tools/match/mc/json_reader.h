@@ -1,6 +1,9 @@
 // Reads named values from a json_spirit object. JSON_PropertyReader is in the binary,
 // member and method names are ours.
 #pragma once
+#ifndef JSON_TRY_NAME
+#define JSON_TRY_NAME const std::string &  // std::string in BTD5
+#endif
 #include <sstream>
 #include <stdexcept>
 #include <string>
@@ -90,7 +93,7 @@ public:
            (adjustments && adjustments->find(name) != adjustments->end());
   }
   // Leaves out alone when there is no such value or it has another type.
-  template <class T> bool TryRead(T &out, const std::string &name) {
+  template <class T> bool TryRead(T &out, JSON_TRY_NAME name) {
     bool old = optional;
     if (!Has(name)) return false;
     bool ok;
@@ -105,6 +108,21 @@ public:
     }
     optional = old;
     return ok;
+  }
+
+  bool HasElement(int index) const {
+    if (index < 0) return false;
+    if (array && (int)array->size() <= index) return false;
+    return !(arrayAdjustments && (int)arrayAdjustments->size() < index);
+  }
+  template <class T> bool TryReadElement(T &out, int index) {
+    if (!HasElement(index)) return false;
+    try {
+      ReadElement(out, index);
+      return true;
+    } catch (JSON_PropertyException e) {
+      return false;
+    }
   }
 
   const json_spirit::mObject *object;  // +0x0

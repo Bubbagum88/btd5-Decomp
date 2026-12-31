@@ -777,3 +777,9 @@ addr,name,level
 0x5d3abc,CGameScreen::OnTransitionDone,documented
 0x5d3b88,CGameScreen::WhenToStart,documented
 0x5d3bcc,CGameScreen::OnButton,documented
+0x44424c,CTrackList::CTrackList,documented
+0x444260,CTrackList::Has,documented
+0x444660,CTrackList::GetTracks,documented
+0x4447e4,CTrackList::Load,documented
+0x444b14,CTrackList::ReadFile,documented
+0x445420,CTrackList::ParseTrackFromListJson,documented
