@@ -250,3 +250,14 @@ One entry by kind: a modifier for the rewards, and what the menu shows (icon, te
 - A sale is taken out again when the player owns one of its upgrades.
 - The menu gets a button for a Monkey Money event only from a modifier of 2 on (0x4381f4). The Mix 'n' Match button has another icon for
   Halloween and Christmas.
+
+## JSON files (`src/loaders/JSONWrapper.cpp`, 0x7b1bd0-0x7b3800)
+- A file is plain JSON or wrapped: `DGDATA`, the CRC-32 of the text as 8 hex digits, then the text encrypted by `CStephenEncryption`
+  (0x7b1d7c writes, 0x7b3110 reads). The CRC is of the text before encryption.
+- A wrapped file whose CRC is wrong is refused. A file without the header is taken as plain text, unless the wrapper only allows wrapped
+  files (+0x8).
+- An unreadable or missing file gives an empty object, with a line in the log and no exception.
+- Numbers are written without their trailing zeros (option 4 of `json_spirit::write_string`).
+
+## Progress (`src/profile/Progress.cpp`, 0x4730f0-0x47318c)
+An amount between two limits. `Add` goes up to the next limit only and returns what is left over; the fraction is 1 without a next limit.

@@ -2380,3 +2380,16 @@ addr,name,level
 0x4380e4,CMultipliers::Remove,documented
 0x4381f4,CMultipliers::GetButtons,documented
 0x438438,CSpecialsLoadedEvent::~CSpecialsLoadedEvent,documented
+0x4730f0,SProgress::SProgress,documented
+0x4730fc,SProgress::GetFraction,documented
+0x47315c,SProgress::Add,documented
+0x7b1bd0,CJSONWrapper::CJSONWrapper,documented
+0x7b1bdc,CJSONWrapper::~CJSONWrapper,documented
+0x7b27cc,CJSONWrapper::ReadObject,documented
+0x7b2974,CJSONWrapper::ReadValue,documented
+0x7b2bb0,CJSONWrapper::ReadObject,documented
+0x7b2d58,CJSONWrapper::ReadValue,documented
+0x7b2fa8,CJSONWrapper::ParseJSONData,documented
+0x7b3480,CJSONWrapper::ParseJSONData,documented
+0x7b1d7c,CJSONWrapper::WriteFile<json_spirit::Object>,documented
+0x7b23b8,CJSONWrapper::WriteFile<json_spirit::mValue>,documented
