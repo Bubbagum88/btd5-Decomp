@@ -1,4 +1,6 @@
 // BTD5
+// MATCH 0x78339c _Z39MainActivity_nativeNotificationReceivedP7_JNIEnvP8_jobjecth
+// MATCH 0x78346c _ZN13SNotificationD2Ev
 // MATCH 0x781f38 _Z21CheckForHighDataUsageP13CEventManager
 // MATCH 0x784204 _ZN24CFrameworkAnalyticsEventD0Ev
 // MATCH 0x7835d8 _ZNSt6__ndk13mapIjiNS_4lessIjEENS_9allocatorINS_4pairIKjiEEEEEC2ESt16initializer_listIS6_ERKS2_
@@ -106,6 +108,33 @@ public:
   bool unknown10, unknown11;
 };
 
+// As in src/online/notification_manager.h, with the constructor that this file uses.
+struct SNotification {
+  SNotification() { unknown58 = 0; time = 0; id = 0; type = 1; unknown79 = false; }
+  unsigned type;                            // +0x0
+  std::string title;                        // +0x8
+  std::string body;                         // +0x20
+  int64_t time;                             // +0x38
+  std::string unknown40;
+  int unknown58;
+  int id;                                   // +0x5c
+  std::map<std::string, std::string> data;  // +0x60
+  bool launched;                            // +0x78, the player opened the game with it
+  bool unknown79;
+};
+
+class CNotificationManager {
+public:
+  static CNotificationManager *Get();           // 0x81cc30
+  void Received(SNotification &notification);   // 0x81d05c
+};
+
+void MainActivity_nativeNotificationReceived(JNIEnv *, jobject, jboolean launched) {
+  SNotification notification;
+  notification.launched = launched != 0;
+  CNotificationManager::Get()->Received(notification);
+}
+
 // Reports more than 200 MB of mobile data since the phone started, for all apps together.
 void CheckForHighDataUsage(CEventManager *const events) {
   CJavaClass stats("android/net/TrafficStats");
@@ -144,7 +173,7 @@ void MainActivity_nativeGainedAudioFocus(JNIEnv *, jobject);  // 0x7832c0
 void MainActivity_nativeLostAudioFocus(JNIEnv *, jobject, jboolean);  // 0x7832dc
 jstring MainActivity_nativeGetPublicKey(JNIEnv *, jobject);  // 0x783300
 void MainActivity_nativeOnActivityResult(JNIEnv *, jobject, jint, jint, jobject);  // 0x783324
-void MainActivity_nativeNotificationReceived(JNIEnv *, jobject, jboolean);  // 0x78339c
+void MainActivity_nativeNotificationReceived(JNIEnv *, jobject, jboolean);  // 0x78339c, defined below
 void MainActivity_nativeDeepLinkURI(JNIEnv *, jobject, jstring);  // 0x7834cc
 void MainActivity_nativeInputKeyDown(JNIEnv *, jobject, jint, jint);  // 0x7836c0
 void MainActivity_nativeInputKeyUp(JNIEnv *, jobject, jint, jint);  // 0x7837f8
