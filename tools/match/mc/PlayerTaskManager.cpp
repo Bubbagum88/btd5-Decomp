@@ -7,6 +7,7 @@
 // MATCH 0x754750 _ZN18CPlayerTaskManager5ClearEv
 // MATCH 0x757988 _ZN18CPlayerTaskManager14CompleteQuestsEb
 // MATCH 0x759254 _ZN18CPlayerTaskManager3AddEP6CQuest
+// MATCH 0x758904 _ZN18CPlayerTaskManager17CheckAchievementsEv
 // MATCH 0x757344 _ZN18CPlayerTaskManager11HandleEventEP16CCityLoadedEventRb
 // MATCH 0x757350 _ZN18CPlayerTaskManager11HandleEventEP24CCityPlacedBuildingEventRb
 // MATCH 0x7575e8 _ZN18CPlayerTaskManager11HandleEventEP22CBuildingBuildCompleteRb
@@ -158,6 +159,11 @@ struct CQuest {
 
 struct CAchievement {
   ~CAchievement();             // 0x77b244, the class is a guess
+  void Update();               // 0x77b2b0
+  bool IsComplete();           // 0x77b4e8
+  char pad0[0x30];
+  std::string name;            // +0x30
+  std::string Name() const { return name; }
 };
 
 class CPlayerTaskManager : public CObserver<CCityLoadedEvent>,
@@ -209,6 +215,7 @@ public:
   void Refresh();                                  // 0x7578f8
   void Clear();                                    // 0x754750
   void Add(CQuest *q);                             // 0x759254
+  void CheckAchievements();                        // 0x758904
   void CompleteQuests(bool changedAnyway);         // 0x757988
   void Count(int kind, IEvent *event);             // 0x7573a0
 
@@ -311,6 +318,17 @@ void CPlayerTaskManager::Add(CQuest *q) {
       c.SetQuestProgress(id, g->id, g->task->GetProgress());
     }
     CompleteQuests(true);
+  }
+}
+
+void CPlayerTaskManager::CheckAchievements() {
+  for (size_t i = 0; i < achievements.size(); ++i) {
+    achievements[i]->Update();
+    if (achievements[i]->IsComplete() && !systems->profile->IsAchievementViewed(achievements[i]->Name())) {
+      CAchievementCompleteEvent *e = new CAchievementCompleteEvent(achievements[i]->Name());
+      systems->events->Send(e);
+      Reporter::Get()->Send(ReportEvent("unlockAchievement") << "achievement_name" << achievements[i]->Name(), 1, 0, 2);
+    }
   }
 }
 
