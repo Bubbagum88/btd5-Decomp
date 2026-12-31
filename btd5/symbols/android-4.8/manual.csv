@@ -6165,3 +6165,11 @@ addr,name,level
 0x87a43c,SVersion::SVersion(int),ported
 0x87a4fc,SVersion::Set,ported
 0x87a598,SVersion::ToString,ported
+0x781a9c,GetActivityClass,ported
+0x781aa8,MainActivity_nativeLoad,ported
+0x781af0,GetAssetManager,ported
+0x783d94,CJavaClass::Init,ported
+0x783994,JNI_OnLoad,ported
+0x783a74,JNI_OnUnload,ported
+0x781c5c,MainActivity_nativeUnload,named
+0x7825e4,MainActivity_nativeTick,named
