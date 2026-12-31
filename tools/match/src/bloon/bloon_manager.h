@@ -31,10 +31,10 @@ public:
   virtual void Draw() {
     for (typename std::vector<T>::iterator i = objects.begin(); i != objects.end(); ++i) (*i)->Draw();
   }
-  virtual void SetSystems(BattleSystems *s) { systems = s; }
+  virtual void SetSystems(CGameSystemPointers *s) { systems = s; }
 
   std::vector<T> objects;     // +0x8
-  BattleSystems *systems;     // +0x20
+  CGameSystemPointers *systems;     // +0x20
 };
 
 class CBloonEffects {

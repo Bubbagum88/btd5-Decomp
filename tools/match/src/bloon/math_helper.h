@@ -14,6 +14,7 @@ float RoundToInteger(const float &v);                                     // 0xc
 float Max(const float &a, const float &b);                       // 0xc4c3d8
 double Abs(const double &v);                                     // 0xc4c3ec
 float InverseSqrt(float v);                                      // 0xc4c3f8
+double Pow(const double &v, const double &power);                // 0x821e2c
 double Atan2(const double &y, const double &x);                  // 0xc4c42c
 double Ceil(const double &v);                                    // 0xc4c438
 double Floor(const double &v);                                   // 0xc4c444

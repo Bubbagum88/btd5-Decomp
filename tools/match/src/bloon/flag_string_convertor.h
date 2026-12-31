@@ -9,13 +9,13 @@
 bool Problem(int level, const char *text, const char *file, const char *function, int line);  // 0xb66724
 #define FLAG_FILE "$BUILD/FlagStringConvertor.h"  // see BUILD in match.py
 
-enum tCategories {};
 class CFlagStringConvertor {
 public:
+  enum tCategories {};
   enum Kind { kFlags = 0, kNumbers = 1 };           // the first name is 1 << 0, or 0
   struct tCategory {                                // in the binary
     tCategory() : kind(kFlags) {}
-    tCategory(Kind k, const std::vector<std::string> &n) : kind(k), names(n) {}
+    tCategory(const Kind &k, const std::vector<std::string> &n) : kind(k), names(n) {}
     Kind kind;
     std::vector<std::string> names;                 // +0x8
   };
@@ -28,7 +28,7 @@ public:
       std::pair<unsigned, tCategory> c = *i;
       if (c.second.names.empty())
         good = Problem(0, StringHelper::Format<int>("Empty category %u", c.first).c_str(), FLAG_FILE,
-                       "virtual bool CFlagStringConvertor::ValidateState(tCategories)", 0xd6);
+                       "virtual bool CFlagStringConvertor::ValidateState(CFlagStringConvertor::tCategories)", 0xd6);
     }
     return good;
   }
@@ -50,7 +50,7 @@ inline const CFlagStringConvertor::tCategory *CFlagStringConvertor::GetCategoryP
   Categories::const_iterator i = categories.find(category);
   if (i == categories.end()) {
     Problem(0, StringHelper::Format<unsigned>("CFlagStringConvertor: No category of index %x has been loaded", category).c_str(),
-            FLAG_FILE, "const tCategory *CFlagStringConvertor::GetCategoryPtr(uint32)", 0xe5);
+            FLAG_FILE, "const CFlagStringConvertor::tCategory *CFlagStringConvertor::GetCategoryPtr(uint32)", 0xe5);
     return 0;
   }
   return &i->second;
@@ -58,7 +58,7 @@ inline const CFlagStringConvertor::tCategory *CFlagStringConvertor::GetCategoryP
 
 inline std::string CFlagStringConvertor::Name(unsigned category, unsigned long value) const {
   const tCategory *c = GetCategoryPtr(category);
-  if (!c) return std::string();
+  if (!c) return "";
   int i = -1;
   switch (c->kind) {
   case kNumbers: i = value; break;
@@ -73,6 +73,8 @@ inline std::string CFlagStringConvertor::Name(unsigned category, unsigned long v
   return c->names[i];
 }
 
+// Only FlagStringConvertor.cpp sees the body: the readers of the game call Find, they don't have it inlined.
+#ifdef FLAG_FIND_BODY
 inline unsigned long CFlagStringConvertor::Find(unsigned category, const std::string &name) const {
   const tCategory *c = GetCategoryPtr(category);
   if (!c) return 0;
@@ -80,3 +82,4 @@ inline unsigned long CFlagStringConvertor::Find(unsigned category, const std::st
     if (c->names[i] == name) return c->kind == kFlags ? 1ul << i : i;
   return 0;
 }
+#endif

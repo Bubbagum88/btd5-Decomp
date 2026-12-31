@@ -3,8 +3,6 @@
 #include "game_rules.h"
 #include "path.h"
 #include "mc_min.h"
-#include "base_factory.h"
-#include "flag_string_convertor.h"
 #include "sprite.h"
 #include <boost/intrusive/list_hook.hpp>
 #include <map>
@@ -33,14 +31,6 @@ struct SBloonInfo {
   CBloon *prototype;           // +0x90, bloons are copies of it
 };
 
-class CRoundManager {
-public:
-  char pad0[0x28];
-  int round;                   // +0x28
-  char pad2c[0x10];
-  float length;                // +0x3c, seconds, not checked
-  bool playing;                // +0x40, not checked
-};
 // What towers and upgrades add to the game's numbers. Slot 15 changes the cash for a pop.
 class CTowerStats {
 public:
@@ -61,6 +51,7 @@ public:
   virtual float CashPerPop(const float &cash) const;   // slot 15
 };
 class CEventManager;
+class CRoundManager;
 class CBloonManager;
 class CWeaponTaskManager;
 class CWeaponFactory;
@@ -75,26 +66,6 @@ struct SBloonAbilityInfo {
   std::vector<float> stunDelays;       // +0x50, Cooldown, seconds between shots
   std::vector<float> shields;          // +0x68, RegenPercentages
 };
-class CBloonAbilityFactory : public CBaseFactory<SBloonAbilityInfo, SBloonAbilityInfo>, public CFlagStringConvertor {
-public:
-  CBloonAbilityFactory();
-  virtual SBloonAbilityInfo *Create(const json_spirit::mObject &object);
-  virtual SBloonAbilityInfo *Instantiate(SBloonAbilityInfo *);
-  const SBloonAbilityInfo *GetByType(unsigned type);
-};
-
-class CBloonFactory : public CBaseFactory<SBloonInfo, CBloon>, public CFlagStringConvertor {
-public:
-  CBloonFactory();
-  virtual SBloonInfo *Create(const json_spirit::mObject &object);
-  virtual CBloon *Instantiate(SBloonInfo *info);
-
-  const SBloonInfo *GetByType(unsigned type);  // by flag
-  CBloon *Make(std::string file);
-  void AddAbilities(CBloon *bloon);
-  void CreateChildren(const CBloon *bloon, std::vector<CBloon *> &out);
-};
-
 struct BloonAbility {
   char pad0[0xa8];
   ObfuscatedFloat maxShield;   // +0xa8
@@ -129,14 +100,14 @@ struct BattleMode {
   char pad1d4[0x1c];
   Opponent opponent;           // +0x1f0
 };
-struct BattleSystems {
+struct CGameSystemPointers {
   char pad0[8];
   CTextureManager *textures;   // +0x8
   char pad10[8];
   class CTouchInput *touch;    // +0x18
   char pad20[8];
   class CFontManager *fonts;   // +0x28
-  void *files;                 // +0x30
+  class CFileSystem *files;    // +0x30
   class CScreenManager *screens;  // +0x38
   char pad40[0x88];
   CEventManager *events;       // +0xc8
@@ -146,7 +117,14 @@ struct BattleSystems {
   class CTowerManager *towers; // +0xf0
   CRoundManager *rounds;       // +0xf8
   class CPathManager *paths;   // +0x100
-  char pad108[0x88];
+  char pad108[0x48];
+  class CBloonFactory *bloonTypes;  // +0x150
+  class CRoundFactory *roundFactory;  // +0x158
+  char pad160[8];
+  class CSpecialtyFactory *specialties;  // +0x168
+  char pad170[0x10];
+  class CGameProfile *profile;  // +0x180
+  class CBattleState *state;   // +0x188
   const CGameRules *rules;     // +0x190
   char pad198[0x38];
   BloonAbilityList *abilities; // +0x1d0
@@ -284,5 +262,5 @@ public:
   CPathPosition position;      // +0x324
   unsigned pathFlags;          // +0x360
   CBasePositionableObject *follower;  // +0x368, goes where the bloon goes; what hangs on it isn't traced
-  BattleSystems *systems;      // +0x370
+  CGameSystemPointers *systems;      // +0x370
 };
