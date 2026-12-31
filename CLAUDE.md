@@ -4,7 +4,7 @@ Decomp of Bloons TD 5 (Android 4.8 `libnative.so`) and Bloons Monkey City (Andro
 
 ## Layout
 - `btd5/docs/`, `monkey-city/docs/`: mechanics written as simulator rules, with exact formulas and addresses. Start with `btd5/docs/mechanics/game-loop.md`, `bloons.md`, `projectiles.md`, `targeting-and-weapons.md`, `towers-and-timing.md`, `maps.md`, `flag-tables.md`, and `monkey-city/docs/city-generation.md`.
-- `*/symbols/<build>/`: `functions.csv`, `vtables.csv`, `typeinfo.csv` (generated) and `manual.csv` (hand names; levels named/documented/ported).
+- `*/symbols/<build>/`: `functions.csv`, `vtables.csv`, `typeinfo.csv` (generated) and `manual.csv` (hand names; levels named/documented/ported). For BTD5 Android the hand names are `manual/<area>.csv`, see `btd5/docs/matching.md`.
 - `tools/`: `progress.py` (coverage score), `flag_tables.py`, `class_from_layout.py`, `xref_strings.py`, `maps.py` (reads DGDATA/JSON and paths), and others. `ghidra_scripts/` has `ImportSymbols.java`.
 - Addresses are **image offsets**. Ghidra shows image + 0x100000 for BTD5 Android.
 
@@ -19,7 +19,7 @@ Decomp of Bloons TD 5 (Android 4.8 `libnative.so`) and Bloons Monkey City (Andro
 - **Attribution:** commits end with
   `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>` and `Claude-Session: <session URL>`.
   PR bodies end with `🤖 Generated with [Claude Code](https://claude.com/claude-code)`, a blank line, and the session URL.
-- **Bot ↔ decomp pairing:** every simulator port (BTD5-bot) gets a companion btd5-Decomp PR. It documents the mechanic in `*/docs/` and adds names to `*/symbols/<build>/manual.csv` (`addr,name,level`; image offsets; level named/documented/ported). `cut -d, -f1 manual.csv | sort | uniq -d` must print nothing.
+- **Bot ↔ decomp pairing:** every simulator port (BTD5-bot) gets a companion btd5-Decomp PR. It documents the mechanic in `*/docs/` and adds names to `*/symbols/<build>/manual.csv` (`addr,name,level`; image offsets; level named/documented/ported). `cut -d, -f1 manual.csv | sort | uniq -d` must print nothing (BTD5 Android: over `manual/*.csv`).
 - **Bit-exact, root cause:** never guess a formula. Read the decompile, and the disassembly for float order. Use `mul_add` exactly where the ARM build emits `fmadd`/`fmsub`, nowhere else. Write any assumption you can't verify into code comments and the PR body. Fix root causes; no workarounds.
 - **Owner's machine:** no recursive find/search loops. List folders one level at a time.
 - **Reports to the owner:** short. Give PR numbers, what was verified vs assumed, and the merge order.
