@@ -51,7 +51,7 @@
 // MATCH 0x489d38 _ZN16CPlayerProfileV112SetLevelSeenERKmji
 // MATCH 0x489e54 _ZN16CPlayerProfileV114GetTowerByNameERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x48a028 _ZN16CPlayerProfileV16GetSkuENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// NEAR  0x48a1fc _ZN16CPlayerProfileV117AddPremiumUpgradeERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// NEAR  0x48a1fc _ZN16CPlayerProfileV117AddPremiumUpgradeENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x48a3ec _ZN16CPlayerProfileV114SetAchievementERK20SAchievementProgress
 // MATCH 0x48a4d0 _ZN16CPlayerProfileV114AddTimedRewardEP11TimedReward
 // MATCH 0x48a5cc _ZN16CPlayerProfileV113FillLevelSeenEv
@@ -68,20 +68,103 @@
 // MATCH 0x4a5930 _ZN16CPlayerProfileV116SpendMonkeyMoneyEjRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
 // MATCH 0x4a5bbc _ZN16CPlayerProfileV111SpendTokensEj
 // MATCH 0x4a5c1c _ZN16CPlayerProfileV18UseTowerEm
+// MATCH 0x4a5c78 _ZNK16CPlayerProfileV123HasTowerWithoutUpgradesEv
+// MATCH 0x4a5ecc _ZNK16CPlayerProfileV114GetMasteryRankEv
+// MATCH 0x4a5ed8 _ZNK16CPlayerProfileV19HasLevel4ERKm
+// MATCH 0x4a5f68 _ZN16CPlayerProfileV111UnlockTowerERKm
+// MATCH 0x4a6064 _ZN16CPlayerProfileV112UnlockLevel4ERKm
+// MATCH 0x4a6160 _ZN16CPlayerProfileV112GetLevelSeenERKmj
+// MATCH 0x4a62a4 _ZN16CPlayerProfileV121StartRewardMultiplierEij
+// MATCH 0x4a62e4 _ZN16CPlayerProfileV119HasRewardMultiplierEv
+// MATCH 0x4a6334 _ZN16CPlayerProfileV119GetRewardMultiplierEv
+// MATCH 0x4a638c _ZN16CPlayerProfileV117BuyPremiumUpgradeERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a657c _ZN16CPlayerProfileV114SetSpecialtiesERKNSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEjNS0_4lessIS7_EENS5_INS0_4pairIKS7_jEEEEEE
+// MATCH 0x4a6598 _ZNK16CPlayerProfileV18GetQuestENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a6698 _ZNK16CPlayerProfileV111CountMedalsEi
+// MATCH 0x4a69dc _ZNK16CPlayerProfileV19GetMedalsERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a6b2c _ZNK16CPlayerProfileV112GetTowerPopsERKm
+// MATCH 0x4a6b7c _ZN16CPlayerProfileV112AddQuestSeenEi
+// MATCH 0x4a6ce8 _ZN16CPlayerProfileV110AddSpecialERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a6dc4 _ZN16CPlayerProfileV119AddOdysseyCompletedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a6ea0 _ZNK16CPlayerProfileV112HasQuestSeenEi
+// MATCH 0x4a6ef0 _ZNK16CPlayerProfileV110HasSpecialERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a6f54 _ZNK16CPlayerProfileV119HasOdysseyCompletedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a6fb8 _ZNK16CPlayerProfileV115CountQuestsSeenEv
+// MATCH 0x4a6fc8 _ZN16CPlayerProfileV115ClearQuestsSeenEv
+// MATCH 0x4a6fd4 _ZN16CPlayerProfileV116ClearQuestStatesEv
+// MATCH 0x4a6fe0 _ZN16CPlayerProfileV116RemoveQuestStateENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a70d8 _ZNK16CPlayerProfileV113GetQuestStateENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x4a71d8 _ZN19JSON_PropertyReader4ReadImEEvRNSt6__ndk16vectorIT_NS1_9allocatorIS3_EEEENS1_12basic_stringIcNS1_11char_traitsIcEENS4_IcEEEE
+// MATCH 0x4a74fc _ZNK16CPlayerProfileV119HasSpecialtyUpgradeERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a75f8 _ZN16CPlayerProfileV115SetSubscriptionERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
+// MATCH 0x4a762c _ZNK16CPlayerProfileV115GetSubscriptionERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a7660 _ZN16CPlayerProfileV119SetSpecialtyUpgradeERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
+// MATCH 0x4a7840 _ZNK16CPlayerProfileV115HasSubscriptionERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a7864 _ZN16CPlayerProfileV120GetSpecialtyUpgradesEv
+// MATCH 0x4a786c _ZN16CPlayerProfileV115AddSubscriptionERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a78e0 _ZN16CPlayerProfileV122ClearSpecialtyUpgradesEv
+// MATCH 0x4a7934 _ZN16CPlayerProfileV111GetUpgradesEv
+// MATCH 0x4a793c _ZN16CPlayerProfileV18CountPopEP6CBloon
+// MATCH 0x4a7b78 _ZN16CPlayerProfileV114GetAchievementERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a7bac _ZN16CPlayerProfileV116SendAchievementsEv
+// MATCH 0x4a7d24 _ZN16CPlayerProfileV119ToggleControlSchemeEv
+// MATCH 0x4a7d88 _ZNK16CPlayerProfileV116GetControlSchemeEv
+// MATCH 0x4a7dc0 _ZN16CPlayerProfileV116AddTokensQuietlyEm
+// MATCH 0x4a7dd0 _ZN16CPlayerProfileV111SetLanguageERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a7f9c _ZNK16CPlayerProfileV110GetAdViewsERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a7fd0 _ZN16CPlayerProfileV110AddAdViewsERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
+// MATCH 0x4a805c _ZN16CPlayerProfileV120CheckDailyChallengesEv
+// MATCH 0x4a8108 _ZNK16CPlayerProfileV116IsOdysseyRunningEv
+// MATCH 0x4a8128 _ZNK16CPlayerProfileV112GetOdysseyIdEv
+// MATCH 0x4a8134 _ZNK16CPlayerProfileV114GetOdysseyPathEv
+// MATCH 0x4a813c _ZNK16CPlayerProfileV113GetOdyssey490Ei
+// MATCH 0x4a816c _ZNK16CPlayerProfileV113GetOdyssey48cEv
+// MATCH 0x4a8174 _ZN16CPlayerProfileV120SetOdysseyInProgressEb
+// MATCH 0x4a817c _ZN16CPlayerProfileV121SetOdysseyWarningSeenEb
+// MATCH 0x4a8184 _ZN16CPlayerProfileV110SetOdysseyERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
+// MATCH 0x4a8364 _ZN16CPlayerProfileV114SetOdysseyPathEi
+// MATCH 0x4a836c _ZN16CPlayerProfileV113SetOdyssey490Eii
+// MATCH 0x4a8378 _ZN16CPlayerProfileV113SetOdyssey4d8ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKNS0_6vectorIS6_NS4_IS6_EEEE
+// MATCH 0x4a83b8 _ZNK16CPlayerProfileV113GetOdyssey4d8ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a8588 _ZN16CPlayerProfileV113SetOdyssey48cEi
+// MATCH 0x4a8590 _ZN16CPlayerProfileV115SetMasteryLevelEi
+// MATCH 0x4a8598 _ZNK16CPlayerProfileV126IsPreferredMonkeyCompletedENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
+// MATCH 0x4a866c _ZNK16CPlayerProfileV119IsCrucibleCompletedENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
+// MATCH 0x4a8740 _ZNK16CPlayerProfileV120IsMixNMatchCompletedENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
+// MATCH 0x4a8814 _ZNK16CPlayerProfileV121IsMonkeyTeamCompletedENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
+// MATCH 0x4a88e8 _ZN16CPlayerProfileV111AddCurrencyEj
+// MATCH 0x4a88f8 _ZN16CPlayerProfileV113SpendCurrencyEj
+// NEAR  0x4a8928 _ZNK16CPlayerProfileV115CanCollectOnMapERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a8c38 _ZN16CPlayerProfileV120FinishCollectibleMapEiRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE15eGameDifficulty
+// MATCH 0x4a8f20 _ZN16CPlayerProfileV121StartCollectibleTimerEv
+// MATCH 0x4a90e8 _ZN16CPlayerProfileV118SkipCollectibleMapEv
+// MATCH 0x4a9104 _ZN16CPlayerProfileV117ResetCollectiblesEv
+// MATCH 0x4a916c _ZN16CPlayerProfileV114ClearBloonHuntEv
+// MATCH 0x4a9194 _ZNK16CPlayerProfileV118HasBloonHuntRewardERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a9358 _ZN16CPlayerProfileV117RemoveTimedRewardEi
+// MATCH 0x4a9438 _ZNK16CPlayerProfileV114GetTimedRewardEi
 // MATCH 0x4a9484 _ZNSt6__ndk116__copy_unalignedINS_6vectorIbNS_9allocatorIbEEEELb1EEENS_14__bit_iteratorIT_Lb0ELi0EEENS5_IS6_XT0_ELi0EEES8_S7_
 // MATCH 0x4a9728 _ZNSt6__ndk16__treeINS_12__value_typeImfEENS_19__map_value_compareImS2_NS_4lessImEELb1EEENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
 // MATCH 0x4a9764 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEfEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE7destroyEPNS_11__tree_nodeIS8_PvEE
 // MATCH 0x4a97b0 _ZNSt6__ndk16__treeINS_12__value_typeImbEENS_19__map_value_compareImS2_NS_4lessImEELb1EEENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
 // MATCH 0x4a97ec _ZNSt6__ndk16__treeINS_12__value_typeImNS_6vectorINS2_IbNS_9allocatorIbEEEENS3_IS5_EEEEEENS_19__map_value_compareImS8_NS_4lessImEELb1EEENS3_IS8_EEE7destroyEPNS_11__tree_nodeIS8_PvEE
 // MATCH 0x4a9868 _ZNSt6__ndk16__treeINS_12__value_typeImNS_6vectorIiNS_9allocatorIiEEEEEENS_19__map_value_compareImS6_NS_4lessImEELb1EEENS3_IS6_EEE7destroyEPNS_11__tree_nodeIS6_PvEE
-// MATCH 0x4a98b4 _ZNSt6__ndk16__treeINS_12__value_typeImiEENS_19__map_value_compareImS2_NS_4lessImEELb1EEENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
+// MATCH 0x4a98b4 _ZNSt6__ndk16__treeINS_12__value_typeImmEENS_19__map_value_compareImS2_NS_4lessImEELb1EEENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
 // MATCH 0x4a98f0 _ZNSt6__ndk16__treeINS_12__value_typeIiP11TimedRewardEENS_19__map_value_compareIiS4_NS_4lessIiEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
 // MATCH 0x4a992c _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEfEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE4findIS7_EENS_15__tree_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEERKT_
 // MATCH 0x4a9a3c _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEfEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE12__find_equalIS7_EERPNS_16__tree_node_baseIPvEERPNS_15__tree_end_nodeISJ_EERKT_
 // MATCH 0x4a9b50 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEfEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE25__emplace_unique_key_argsIS7_JRKNS_21piecewise_construct_tENS_5tupleIJRKS7_EEENSJ_IJEEEEEENS_4pairINS_15__tree_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEEbEERKT_DpOT0_
 // MATCH 0x4a9c1c _ZNSt6__ndk113__vector_baseINS_6vectorIbNS_9allocatorIbEEEENS2_IS4_EEED2Ev
+// MATCH 0x4aa23c _ZNSt6__ndk16vectorI14CollectibleMapNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
+// MATCH 0x4aa3d8 _ZNSt6__ndk114__split_bufferI14CollectibleMapRNS_9allocatorIS1_EEED2Ev
 // MATCH 0x4aa43c _ZNSt6__ndk16vectorIbNS_9allocatorIbEEE18__construct_at_endINS_14__bit_iteratorIS3_Lb1ELm0EEEEENS_9enable_ifIXsr27__is_cpp17_forward_iteratorIT_EE5valueEvE4typeES8_S8_
+// MATCH 0x4aa68c _ZNSt6__ndk110unique_ptrINS_11__tree_nodeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEjEEPvEENS_22__tree_node_destructorINS6_ISB_EEEEED2Ev
+// MATCH 0x4aa970 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEjEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE19__node_insert_multiEPNS_11__tree_nodeIS8_PvEE
+// MATCH 0x4aaaa8 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEjEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE18_DetachedTreeCacheD2Ev
+// MATCH 0x4aac70 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEiEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE4findIS7_EENS_15__tree_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEERKT_
+// MATCH 0x4aad80 _ZNKSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEiEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE4findIS7_EENS_21__tree_const_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEERKT_
+// MATCH 0x4aae90 _ZNKSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEfEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE4findIS7_EENS_21__tree_const_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEERKT_
+#include "../boss/special_events.h"
 #include "player_profile.h"
 #include <algorithm>
 #include <cmath>
@@ -96,6 +179,9 @@
 #include "profile_systems.h"
 #include "store_items.h"
 
+extern const char *const kCollectibleEvent __attribute__((visibility("default")));  // "btd5_collectible"
+extern const char *const kBloonHuntEvent __attribute__((visibility("default")));    // "btd5_bloonhunt"
+
 template <class T>
 CTrackingEvent &CTrackingEvent::Add(const std::string &key, T value) {
   values.insert(std::pair<std::string, std::string>(key, StringHelper::Format("%lu", value)));
@@ -107,7 +193,7 @@ CPlayerProfileV1::CPlayerProfileV1()
     : systems(NULL), unknown8(false), version(1, 0, 0), lastGame(0, 0, 0), rank(1), tipsSeen(0), sandboxUnlocked(false),
       fastTrackUnlocked(false), fastTrackActive(false), unknown19f(false), unknown1a0(false), unknown1a8(0), monkeyMoney(100),
       tokens(0), specialItems(0), controlScheme(0), showHints(true), musicOn(true), sfxOn(true), everyplayOn(true),
-      autoRoundOn(false), usedQuickPlay(false), language(""), challengesThisWeek(), challengesEver(0), nextChest(0), daysInRow(0), chestReward(0),
+      autoRoundOn(false), usedQuickPlay(false), language(""), nextChest(0), daysInRow(0), chestReward(0), rewardMultiplier(0), rewardMultiplierEnd(0), savedTime(0), lastCloudSavePrompt(0),
       bloonsPopped(0), moabsPopped(0), bfbsPopped(0), zomgsPopped(0), leadsPopped(0), ceramicsPopped(0), camosPopped(0),
       tokensEarned(0), challengeTime(0), challengeSeed(0), challengeCompletedEasy(false), challengeSeedEasy(0), challengeLockedEasy(false),
       challengeThisWeekEasy(0), challengeSpinsEasy(0), challengeCompletedMedium(false), challengeSeedMedium(0), challengeLockedMedium(false),
@@ -174,9 +260,11 @@ void CPlayerProfileV1::Reset() {
   upgrades.clear();
   specialtyUpgrades.clear();
   labItems.clear();
+  rewardMultiplierEnd = 0;
+  rewardMultiplier = 0;
   nextChest = 0;
-  challengesEver = 0;
-  for (int i = 0; i < 4; ++i) challengesThisWeek[i] = 0;
+  daysInRow = 0;
+  chestReward = 0;
   bloonsPopped = 0;
   moabsPopped = 0;
   bfbsPopped = 0;
@@ -257,7 +345,7 @@ void CPlayerProfileV1::Reset() {
   monkeyTeamPopup = "";
   monkeyTeamCompleted = "";
   monkeyTeamCycle = -1;
-  chestReward = 0;
+  lastCloudSavePrompt = 0;
   seenServerTime = false;
   unknown6e1 = false;
   firstServerTime = 0;
@@ -659,7 +747,8 @@ std::string CPlayerProfileV1::GetSku(std::string id) {
   }
   return id;
 }
-bool CPlayerProfileV1::AddPremiumUpgrade(const std::string &id) {
+// NEAR: two loads (the list's begin and end) are swapped.
+bool CPlayerProfileV1::AddPremiumUpgrade(std::string id) {
   bool has = Contains(premiumUpgrades, id);
   if (!has) premiumUpgrades.push_back(id);
   return !has;
@@ -751,11 +840,11 @@ static bool IsPast(time_t time, unsigned short days) {
 }
 bool CPlayerProfileV1::ShouldAskToSave(uint64 minRank, unsigned short days, const std::string &help) {
   if (systems->cloud->IsOn() && rank >= minRank) {
-    if (!IsPast(chestReward, days) && std::find(viewedScreenHelp.begin(), viewedScreenHelp.end(), help) != viewedScreenHelp.end())
+    if (!IsPast(lastCloudSavePrompt, days) && std::find(viewedScreenHelp.begin(), viewedScreenHelp.end(), help) != viewedScreenHelp.end())
       return false;
     time_t saved;
     if (ReadCloudFileDateTime(saved) && !IsPast(saved, days)) {
-      chestReward = saved;
+      lastCloudSavePrompt = saved;
       return false;
     }
     return true;
@@ -791,4 +880,363 @@ bool CPlayerProfileV1::UseTower(uint64 tower) {
     return true;
   }
   return false;
+}
+
+bool CPlayerProfileV1::HasTowerWithoutUpgrades() const {
+  for (std::map<uint64, uint32_t>::const_iterator i = towers.begin(); i != towers.end(); ++i) {
+    if (i->second) {
+      std::string file = systems->towerFactory->Name(0, i->first);
+      file += ".tower";
+      STowerInfo *info = systems->towerFactory->GetInfo(file);
+      if (info && info->tower->noUpgrades) return true;
+    }
+  }
+  return false;
+}
+int CPlayerProfileV1::GetMasteryRank() const { return masteryLevel + 8; }
+bool CPlayerProfileV1::HasLevel4(const uint64 &tower) const {
+  return unlockedLevel4.find(tower) != unlockedLevel4.end() && unlockedLevel4.find(tower)->second;
+}
+void CPlayerProfileV1::UnlockTower(const uint64 &tower) { unlockedTowers[tower] = true; }
+void CPlayerProfileV1::UnlockLevel4(const uint64 &tower) { unlockedLevel4[tower] = true; }
+int CPlayerProfileV1::GetLevelSeen(const uint64 &tower, unsigned path) {
+  if (levelSeen.find(tower) == levelSeen.end()) return 0;
+  std::vector<int> &levels = levelSeen[tower];
+  return path < levels.size() ? levels[path] : 0;
+}
+void CPlayerProfileV1::StartRewardMultiplier(int multiplier, unsigned hours) {
+  if (!hours) return;
+  rewardMultiplier = multiplier;
+  rewardMultiplierEnd = g_clock.Seconds() + hours * 3600;
+}
+bool CPlayerProfileV1::HasRewardMultiplier() {
+  if (rewardMultiplierEnd == 0) return false;
+  if (rewardMultiplierEnd > (time_t)g_clock.Seconds()) return true;
+  rewardMultiplierEnd = 0;
+  rewardMultiplier = 0;
+  return false;
+}
+int CPlayerProfileV1::GetRewardMultiplier() {
+  if (rewardMultiplierEnd == 0) return 1;
+  if (rewardMultiplierEnd > (time_t)g_clock.Seconds()) return rewardMultiplier;
+  rewardMultiplierEnd = 0;
+  rewardMultiplier = 0;
+  return 1;
+}
+void CPlayerProfileV1::BuyPremiumUpgrade(const std::string &id) {
+  if (!AddPremiumUpgrade(id)) SetUpgrade(id, true);
+}
+bool CPlayerProfileV1::HasPremiumUpgrade(std::string id) const {
+  return Contains(premiumUpgrades, id);
+}
+void CPlayerProfileV1::SetSpecialties(const std::map<std::string, uint32_t> &all) { specialties = all; }
+SQuestMedals *CPlayerProfileV1::GetQuest(std::string id) const {
+  SQuestMedals *found = NULL;
+  for (size_t i = 0; i < quests1.size(); ++i)
+    if (quests1[i]->id == id) found = quests1[i];
+  return found;
+}
+int CPlayerProfileV1::CountMedals(int medal) const {
+  int n = 0;
+  for (std::vector<SQuestMedals *>::const_iterator i = quests1.begin(); i != quests1.end(); ++i) {
+    switch (medal) {
+    case 1: n += (*i)->flag4; break;
+    case 4: n += (*i)->flag3; break;
+    case 8: n += (*i)->flag2; break;
+    case 0x10: n += (*i)->flag5; break;
+    case 0x20: n += (*i)->flag1; break;
+    case 0x40: n += (*i)->flag6; break;
+    }
+  }
+  return n;
+}
+int CPlayerProfileV1::GetMedals(const std::string &id) const {
+  SQuestMedals *found = NULL;
+  for (unsigned i = 0; i < quests1.size(); ++i)
+    if (quests1[i]->id == id) found = quests1[i];
+  if (!found) return 0;
+  int medals = 0;
+  if (found->flag4) medals |= 1;
+  if (found->flag3) medals |= 4;
+  if (found->flag2) medals |= 8;
+  if (found->flag5) medals |= 0x10;
+  if (found->flag1) medals |= 0x20;
+  if (found->flag6) medals |= 0x40;
+  return medals;
+}
+CPlayerProfileV1::uint64 CPlayerProfileV1::GetTowerPops(const uint64 &tower) const {
+  std::map<uint64, uint64>::const_iterator i = towerPops.find(tower);
+  return i == towerPops.end() ? 0 : i->second;
+}
+template <class T> int IndexOf(const std::vector<T> &all, T x) {
+  typename std::vector<T>::const_iterator i = std::find(all.begin(), all.end(), x);
+  return i != all.end() ? i - all.begin() : -1;
+}
+extern template int IndexOf(const std::vector<std::string> &all, std::string x);  // 0x37e3b0
+void CPlayerProfileV1::AddQuestSeen(int quest) {
+  if (IndexOf(quests3, quest) == -1) quests3.push_back(quest);
+}
+void CPlayerProfileV1::AddSpecial(const std::string &id) {
+  if (IndexOf(special, id) == -1) special.push_back(id);
+}
+void CPlayerProfileV1::AddOdysseyCompleted(const std::string &id) {
+  if (IndexOf(odysseysCompleted, id) == -1) odysseysCompleted.push_back(id);
+}
+bool CPlayerProfileV1::HasQuestSeen(int quest) const { return IndexOf(quests3, quest) != -1; }
+bool CPlayerProfileV1::HasSpecial(const std::string &id) const { return IndexOf(special, id) != -1; }
+bool CPlayerProfileV1::HasOdysseyCompleted(const std::string &id) const { return IndexOf(odysseysCompleted, id) != -1; }
+int CPlayerProfileV1::CountQuestsSeen() const { return quests3.size(); }
+void CPlayerProfileV1::ClearQuestsSeen() { quests3.clear(); }
+void CPlayerProfileV1::ClearQuestStates() { quests2.clear(); }
+void CPlayerProfileV1::RemoveQuestState(std::string id) {
+  for (std::vector<SQuestState *>::iterator i = quests2.begin(); i != quests2.end(); ++i)
+    if ((*i)->id == id) {
+      quests2.erase(i);
+      return;
+    }
+}
+SQuestState *CPlayerProfileV1::GetQuestState(std::string id) const {
+  SQuestState *found = NULL;
+  for (size_t i = 0; i < quests2.size(); ++i)
+    if (quests2[i]->id == id) found = quests2[i];
+  return found;
+}
+HAS(HasSpecialtyUpgrade, specialtyUpgrades)
+void CPlayerProfileV1::SetSubscription(const std::string &id, int value) {
+  std::map<std::string, int>::iterator i = subscriptions.find(id);
+  if (i != subscriptions.end()) i->second = value;
+}
+int CPlayerProfileV1::GetSubscription(const std::string &id) const {
+  std::map<std::string, int>::const_iterator i = subscriptions.find(id);
+  return i != subscriptions.end() ? i->second : 0;
+}
+void CPlayerProfileV1::SetSpecialtyUpgrade(const std::string &id, bool on) {
+  std::vector<std::string>::iterator i = std::find(specialtyUpgrades.begin(), specialtyUpgrades.end(), id);
+  if (i != specialtyUpgrades.end()) specialtyUpgrades.erase(i);
+  if (on && HasSubscription(id)) specialtyUpgrades.push_back(id);
+}
+bool CPlayerProfileV1::HasSubscription(const std::string &id) const { return subscriptions.find(id) != subscriptions.end(); }
+std::vector<std::string> &CPlayerProfileV1::GetSpecialtyUpgrades() { return specialtyUpgrades; }
+void CPlayerProfileV1::AddSubscription(const std::string &id) {
+  if (subscriptions.find(id) == subscriptions.end()) subscriptions[id] = 1;
+}
+void CPlayerProfileV1::ClearSpecialtyUpgrades() { specialtyUpgrades.clear(); }
+std::vector<std::string> &CPlayerProfileV1::GetUpgrades() { return upgrades; }
+void CPlayerProfileV1::CountPop(CBloon *bloon) {
+  switch (bloon->GetTypeFlag()) {
+  case 0x100: ++leadsPopped; break;
+  case 0x800: ++ceramicsPopped; break;
+  case 0x2000: ++moabsPopped; break;
+  case 0x4000: ++bfbsPopped; break;
+  case 0x8000: ++zomgsPopped; break;
+  }
+  if (bloon->statusFlags & 0x400) ++camosPopped;
+  ++bloonsPopped;
+  std::vector<unsigned long> unlocks = systems->towerFactory->GetPopUnlocks();
+  for (unsigned i = 0; i < unlocks.size(); ++i) {
+    std::map<uint64, uint64>::iterator pops = towerPops.find(unlocks[i]);
+    if (pops == towerPops.end()) towerPops[unlocks[i]] = 1;
+    else if (pops->second != (uint64)-1) ++pops->second;
+  }
+}
+float CPlayerProfileV1::GetAchievement(const std::string &id) {
+  std::map<std::string, float>::iterator i = achievements.find(id);
+  return i != achievements.end() ? i->second : 0;
+}
+void CPlayerProfileV1::SendAchievements() {
+  if (!systems->achievements->IsSignedIn()) return;
+  for (std::map<std::string, float>::iterator i = achievements.begin(); i != achievements.end(); ++i) {
+    SAchievementReport report;
+    report.id = i->first;
+    report.value = i->second;
+    systems->achievements->Report(report);
+  }
+}
+int CPlayerProfileV1::ToggleControlScheme() {
+  int old = controlScheme;
+  bool mouse = systems->input->HasMouse();
+  if (old == 0) {
+    controlScheme = mouse ? 2 : 1;
+    return systems->input->HasMouse() ? 2 : 1;
+  }
+  controlScheme = 0;
+  return 0;
+}
+int CPlayerProfileV1::GetControlScheme() const {
+  if (!controlScheme) return 0;
+  return systems->input->HasMouse() ? 2 : 1;
+}
+void CPlayerProfileV1::AddTokensQuietly(uint64 amount) { tokens += amount; }
+void CPlayerProfileV1::SetLanguage(const std::string &l) {
+  if (language != "")
+    CTracking::Get()->Send(CTrackingEvent("Set Language").Add("Previous Language", language).Add("New Language", l), true, false, 2);
+  language = l;
+}
+int CPlayerProfileV1::GetAdViews(const std::string &id) const {
+  std::map<std::string, int>::const_iterator i = adViews.find(id);
+  return i != adViews.end() ? i->second : 0;
+}
+void CPlayerProfileV1::AddAdViews(const std::string &id, int n) {
+  std::map<std::string, int>::iterator i = adViews.find(id);
+  if (i != adViews.end()) i->second += n;
+  else adViews[id] = n;
+}
+void CPlayerProfileV1::CheckDailyChallenges() {
+  time_t now = time(NULL);
+  if (now <= challengeTime) return;
+  challengeCompletedImpoppable = challengeCompletedHard = challengeCompletedMedium = challengeCompletedEasy = false;
+  challengeLockedImpoppable = challengeLockedHard = challengeLockedMedium = challengeLockedEasy = false;
+  challengeSpinsImpoppable = challengeSpinsHard = challengeSpinsMedium = challengeSpinsEasy = 0;
+  challengeSeedImpoppable = challengeSeedHard = challengeSeedMedium = challengeSeedEasy = 0;
+  tm *t = localtime(&challengeTime);
+  t->tm_hour = 0;
+  t->tm_min = 0;
+  t->tm_sec = 0;
+  t->tm_mday += 7 - t->tm_wday;
+  if (now > mktime(t)) {
+    challengeThisWeekEasy = 0;
+    challengeThisWeekMedium = 0;
+    challengeThisWeekHard = 0;
+    challengeThisWeekImpoppable = 0;
+  }
+}
+bool CPlayerProfileV1::IsOdysseyRunning() const { return odysseyInProgress && odysseyPath != -1; }
+std::string CPlayerProfileV1::GetOdysseyId() const { return odysseyId; }
+int CPlayerProfileV1::GetOdysseyPath() const { return odysseyPath; }
+int CPlayerProfileV1::GetOdyssey490(int i) const {
+  if (odysseyInProgress && (size_t)i < odyssey490.size()) return odyssey490[i];
+  return 0;
+}
+int CPlayerProfileV1::GetOdyssey48c() const { return odyssey48c; }
+void CPlayerProfileV1::SetOdysseyInProgress(bool on) { odysseyInProgress = on; }
+void CPlayerProfileV1::SetOdysseyWarningSeen(bool on) { odysseyWarningSeen = on; }
+void CPlayerProfileV1::SetOdyssey(const std::string &id, int levels) {
+  if (odysseyId != id) odysseyWarningSeen = false;
+  odysseyId = id;
+  odyssey490.clear();
+  for (int i = 0; i < levels; ++i) odyssey490.push_back(0);
+}
+void CPlayerProfileV1::SetOdysseyPath(int path) { odysseyPath = path; }
+void CPlayerProfileV1::SetOdyssey490(int i, int value) { odyssey490[i] = value; }
+void CPlayerProfileV1::SetOdyssey4d8(const std::string &id, const std::vector<std::string> &all) {
+  odyssey4c0 = id;
+  odyssey4d8 = all;
+}
+std::vector<std::string> CPlayerProfileV1::GetOdyssey4d8(const std::string &id) const {
+  if (id == odyssey4c0) return odyssey4d8;
+  return std::vector<std::string>();
+}
+void CPlayerProfileV1::SetOdyssey48c(int value) { odyssey48c = value; }
+void CPlayerProfileV1::SetMasteryLevel(int level) { masteryLevel = level; }
+bool CPlayerProfileV1::IsPreferredMonkeyCompleted(std::string event, int cycle) const {
+  return !event.empty() && cycle != -1 && event == preferredMonkeyCompleted && preferredMonkeyCycle == cycle;
+}
+bool CPlayerProfileV1::IsCrucibleCompleted(std::string event, int cycle) const {
+  return !event.empty() && cycle != -1 && event == crucibleCompleted && crucibleCycle == cycle;
+}
+bool CPlayerProfileV1::IsMixNMatchCompleted(std::string event, int cycle) const {
+  return !event.empty() && cycle != -1 && event == mixNMatchCompleted && mixNMatchCycle == cycle;
+}
+bool CPlayerProfileV1::IsMonkeyTeamCompleted(std::string event, int cycle) const {
+  return !event.empty() && cycle != -1 && event == monkeyTeamCompleted && monkeyTeamCycle == cycle;
+}
+void CPlayerProfileV1::AddCurrency(unsigned n) { currency += n; }
+bool CPlayerProfileV1::SpendCurrency(unsigned n) {
+  if (n) {
+    if (currency < n) return false;
+    currency -= n;
+  }
+  return true;
+}
+inline bool CPlayerProfileV1::HasCollected(const std::string &map, int day) const {
+  for (size_t i = 0; collectibles.size() > i; ++i)
+    if (collectibles[i].id == map && collectibles[i].value == day) return true;
+  return false;
+}
+// NEAR: 22 words differ, x20 and x21 are swapped, and two loads of the list's ends.
+bool CPlayerProfileV1::CanCollectOnMap(const std::string &map) const {
+  uint64 now = ServerClock::Get()->Now();
+  CSpecialEvents::SpecialEvent *running = CSpecialEvents::Get()->FindRunning(kCollectibleEvent, now);
+  if (!running) return false;
+  CBTD5SpecialEvents::CollectibleEvent *event = dynamic_cast<CBTD5SpecialEvents::CollectibleEvent *>(running);
+  if (rewardIndex >= event->rewardLevels.size()) return false;
+  int day = event->usesDailyMaps ? event->GetDay(now) : currentMap;
+  if (!event->IsMapOnDay(map, day)) return false;
+  if (HasCollected(map, day)) return false;
+  return true;
+}
+void CPlayerProfileV1::FinishCollectibleMap(int day, const std::string &map, eGameDifficulty difficulty) {
+  CollectibleMap done;
+  done.id = map;
+  done.value = day;
+  collectibles.push_back(done);
+  ++currentMap;
+  uint64 now = ServerClock::Get()->Now();
+  CSpecialEvents::SpecialEvent *running = CSpecialEvents::Get()->FindRunning(kCollectibleEvent, now);
+  if (running) {
+    CBTD5SpecialEvents::CollectibleEvent *event = dynamic_cast<CBTD5SpecialEvents::CollectibleEvent *>(running);
+    if (!event->usesDailyMaps) {
+      int wait = event->GetRefreshTime(difficulty);
+      time_t start = g_clock.Seconds();
+      tm *t = localtime(&start);
+      t->tm_sec += wait;
+      mapStart = mktime(t);
+      mapEnd = 0;
+      return;
+    }
+  }
+  mapStart = 0;
+  mapEnd = 0;
+}
+void CPlayerProfileV1::StartCollectibleTimer() {
+  uint64 now = ServerClock::Get()->Now();
+  CSpecialEvents::SpecialEvent *running = CSpecialEvents::Get()->FindRunning(kCollectibleEvent, now);
+  if (!running || mapEnd) return;
+  CBTD5SpecialEvents::CollectibleEvent *event = dynamic_cast<CBTD5SpecialEvents::CollectibleEvent *>(running);
+  time_t start = g_clock.Seconds();
+  tm *t = localtime(&start);
+  t->tm_sec += event->expiryTimer;
+  mapEnd = mktime(t);
+  mapStart = start;
+}
+void CPlayerProfileV1::SkipCollectibleMap() {
+  mapStart = 0;
+  mapEnd = 0;
+  ++currentMap;
+}
+void CPlayerProfileV1::ResetCollectibles() {
+  currency = 0;
+  rewardIndex = 0;
+  currentMap = 0;
+  mapStart = 0;
+  mapEnd = 0;
+  collectibles.clear();
+}
+void CPlayerProfileV1::ClearBloonHunt() {
+  bloonHuntEvent = "";
+  bloonHuntIndex = 0;
+  bloonHuntStart = 0;
+}
+bool CPlayerProfileV1::HasBloonHuntReward(const std::string &map) const {
+  uint64 now = ServerClock::Get()->Now();
+  CSpecialEvents::SpecialEvent *running = CSpecialEvents::Get()->FindRunning(kBloonHuntEvent, now);
+  if (!running) return false;
+  CBTD5SpecialEvents::BloonHuntEvent *event = dynamic_cast<CBTD5SpecialEvents::BloonHuntEvent *>(running);
+  if (rank < event->rankUnlock) return false;
+  uint32 day = bloonHuntIndex;
+  return event->IsRewardAvailableForMap(map, day);
+}
+void CPlayerProfileV1::RemoveTimedReward(int multiplier) {
+  std::map<int, TimedReward *>::iterator i = timedRewards.find(multiplier);
+  if (i != timedRewards.end()) {
+    if (i->second) {
+      delete i->second;
+      i->second = NULL;
+    }
+    timedRewards.erase(i);
+  }
+}
+TimedReward *CPlayerProfileV1::GetTimedReward(int multiplier) const {
+  std::map<int, TimedReward *>::const_iterator i = timedRewards.find(multiplier);
+  return i != timedRewards.end() ? i->second : NULL;
 }

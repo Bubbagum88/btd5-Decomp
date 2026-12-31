@@ -38,15 +38,25 @@ class CScreenManager {
 public:
   CBaseScreen *FindScreen(const std::string &name);  // 0x75db58, itself or one inside (Find 0x75d7c8 looks only inside)
 };
+class CBaseTower {
+public:
+  virtual ~CBaseTower();
+  char pad8[0xf1];
+  bool noUpgrades;                           // +0xf9, a special agent
+};
+struct STowerInfo;
 class CFactoryBase {
 public:
   virtual ~CFactoryBase();
+  virtual STowerInfo *GetInfo(json_spirit::mObject object, std::string name);
+  virtual STowerInfo *GetInfo(std::string file);
   char pad8[0x78];
 };
 struct STowerInfo;
 class CTowerFactory : public CFactoryBase, public CFlagStringConvertor {
 public:
   STowerInfo *GetInfoByType(unsigned long type);  // 0x390d24
+  std::vector<unsigned long> GetPopUnlocks();     // 0x3e3b34
   std::string GetNameKey(unsigned long type);     // 0x3de878
   bool IsPro(unsigned long type) const;           // 0x3dee10
   unsigned long GetNonProVersion(unsigned long type);  // 0x3df518
@@ -102,12 +112,53 @@ class COdysseyManager {
 public:
   void Restore();                            // 0x423070
 };
+class CTouchInput {
+public:
+  bool HasMouse() const;                     // 0x7afd58
+};
+struct SAchievementReport {
+  SAchievementReport() : value(0), steps(-1) {}
+  std::string id;
+  float value;                               // +0x18
+  int steps;
+};
+class CAchievementService {                  // Google Play
+public:
+  virtual ~CAchievementService();
+  virtual void V10(); virtual void V18(); virtual void V20(); virtual void V28(); virtual void V30(); virtual void V38();
+  virtual void V40(); virtual void V48(); virtual void V50(); virtual void V58();
+  virtual bool IsSignedIn();                 // +0x60
+  virtual void V68(); virtual void V70(); virtual void V78(); virtual void V80(); virtual void V88(); virtual void V90();
+  virtual void V98(); virtual void VA0(); virtual void VA8();
+  virtual void Report(SAchievementReport report);  // +0xb0
+};
+class CBloon {
+public:
+  unsigned GetTypeFlag() const;              // 0x448c34
+  char pad0[0x27c];
+  unsigned statusFlags;                      // +0x27c, 0x400 = camo
+};
+class ServerClock {
+public:
+  ServerClock();                             // 0x7f6700
+  unsigned long Now() const;                 // 0x7f6cf0
+  static ServerClock *Get() {
+    if (!s_instance) s_instance = new ServerClock;
+    return s_instance;
+  }
+  char pad0[0x90];
+  static ServerClock *s_instance __attribute__((visibility("default")));
+};
 class CGameSystemPointers {
 public:
-  char pad0[0x30];
+  char pad0[0x18];
+  CTouchInput *input;                        // +0x18
+  char pad20[0x10];
   class CBaseFileIO *files;                  // +0x30
   CScreenManager *screens;                   // +0x38
-  char pad40[0x88];
+  char pad40[0x20];
+  CAchievementService *achievements;         // +0x60
+  char pad68[0x60];
   CEventManager *events;                     // +0xc8
   char padD0[0x48];
   COdysseyManager *odyssey;                  // +0x118

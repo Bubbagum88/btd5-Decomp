@@ -59,7 +59,7 @@ public:
   struct CollectibleEvent : SpecialEvent {
     CollectibleEvent(const json_spirit::mObject &json);  // 0x3745c4
     virtual ~CollectibleEvent() {}
-    bool IsMapOnDay(const std::string &map, unsigned day) const;       // 0x376750
+    bool IsMapOnDay(std::string map, unsigned day) const;              // 0x376750
     int GetDay(unsigned long time) const;                              // 0x37687c, -1 when it doesn't run
     std::string GetValueText(int count, CLoc *loc) const;         // 0x3768bc, "+5 Candy"
     unsigned GetRewards(eGameDifficulty difficulty) const;             // 0x376c04, for finishing a map

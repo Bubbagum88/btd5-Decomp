@@ -205,3 +205,16 @@ quests and the cloud code.
 - Saves of version 1.x get their seen upgrades from the unlocked ones (`FillLevelSeen` 0x48a5cc, tower bits 2 to 0x800000).
 - **Cloud**: `LoadFromCloud` 0x4a521c replaces the whole profile, `SaveToCloud` 0x4a5350 saves and uploads. `ReadCloudFileDateTime`
   0x4a53d0 reads `DateTime` of the cloud file. `ShouldAskToSave` 0x4a5698 compares it, plus a number of days, with the clock.
+- **Pops**: `CountPop` 0x4a793c counts all pops (+0x348) and those of lead, ceramic, MOAB, BFB and ZOMG by the bloon's type flag, camo by
+  status bit 0x400. The same call adds one to the count of every tower that pops unlock (`GetPopUnlocks` 0x3e3b34), whichever tower popped.
+- **Money boost**: `StartRewardMultiplier` 0x4a62a4 keeps a factor (+0x328) and its end in seconds (+0x330). Past the end both go to 0
+  and the factor is 1 (0x4a6334).
+- **Mastery**: the rank shown is the mastery level (+0x4f0) + 8 (0x4a5ecc).
+- **Specialty upgrades** can only be turned on while the subscription is there (0x4a7660).
+- **Daily challenges** start again when their time (+0x408) has passed (`CheckDailyChallenges` 0x4a805c): done, locked, spins and seeds go
+  to 0. The count of the week goes to 0 as well once midnight after the next Sunday (from that time, local) has passed.
+- **Collectible event** ("btd5_collectible"): a map gives its things if it is on the day's list and isn't in the list of finished ones
+  (`CanCollectOnMap` 0x4a8928). The day is the calendar's with `usesDailyMaps`, otherwise the count of finished maps (+0x500).
+  Finishing one (0x4a8c38) starts a wait of `GetRefreshTime(difficulty)` seconds without daily maps, `StartCollectibleTimer` 0x4a8f20 sets
+  when the current map ends (`expiryTimer`).
+- **Bloon hunt** ("btd5_bloonhunt") gives rewards from rank `rankUnlock` on (0x4a9194).
