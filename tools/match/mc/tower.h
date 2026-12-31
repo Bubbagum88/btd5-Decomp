@@ -1,10 +1,8 @@
 // A placed tower (CBaseTower). Offsets from the disassembly, member names ours.
 #pragma once
 #include "mc_min.h"
+#include "vec2.h"
 
-struct Vec2 {
-  float x, y;
-};
 
 struct Tower {
   virtual void v0() = 0;

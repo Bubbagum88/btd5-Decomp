@@ -30,6 +30,10 @@ from elfmini import Elf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
+# A `__FILE__` of the original names the developer's folder, which stays out of the sources.
+# They write "$BUILD/JSON_Read.h" instead: only the part after $BUILD has to be the same.
+BUILD = b'$BUILD/'
+
 # AArch64 relocation type -> instruction bits the linker fills in.
 MASKS = {}
 for t in (275, 276, 311):            # ADR_PREL_PG_HI21(_NC), ADR_GOT_PAGE
@@ -171,7 +175,13 @@ def check_refs(obj, allsyms, relocs, orig, addr, img):
                 n = data.index(b'\0', at) + 1 - at
             else:
                 n = (r['size'] or len(data)) - add
-            if img.read(tgt, n) != data[at:at + n]:
+            want = data[at:at + n]
+            if want.startswith(BUILD):       # path on the build machine: compare its end only
+                path = img.read(tgt, 512).split(b'\0')[0] + b'\0'
+                ok = path.startswith(b'/') and path.endswith(want[len(BUILD) - 1:])
+            else:
+                ok = img.read(tgt, n) == want
+            if not ok:
                 errs.append('+%#x: constant %s+%#x differs from %#x' % (i, name, at, tgt))
         if not const or r['type'] != 3 and not name.startswith('.L'):
             refs.append((name, tgt if isinstance(tgt, str) else tgt - add))

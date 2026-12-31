@@ -1,0 +1,79 @@
+// Sprites. Class names are in the binary, member names are ours.
+#pragma once
+#include <string>
+#include <vector>
+#include "positionable.h"
+
+struct SSpriteInfo;
+struct SCompoundSpriteDef;
+
+class CTextureManager {
+public:
+  SSpriteInfo *GetSpriteInfoPtr(const std::string &texture, const std::string &sprite);
+  // Loads a sprite made of parts from a JSON file.
+  SCompoundSpriteDef *GetCompoundSprite(const std::string &folder, const std::string &file, bool keep);  // 0xc8accc
+};
+
+// Clock of an animated sprite.
+struct CSpriteTimeline {
+  void SetTime(const float &time, bool children);  // 0xb60598
+  void Play(bool children);                        // 0xb610b4
+  void Loop(bool children);                        // 0xb611b0
+  float length, time;
+  char pad8[0x68];
+  int state;                 // +0x70, 0 = finished
+};
+
+class CSprite : public CBasePositionableObject {
+public:
+  CSprite(float x, float y, SSpriteInfo *info, bool centre);
+  virtual ~CSprite();
+  virtual void Draw(int pass);
+  virtual void sprite48();
+  virtual void sprite49();
+  virtual void sprite50();
+  virtual void sprite51();
+  virtual Vec2 GetTopLeft();
+  virtual Vec2 GetBottomRight();
+  virtual void sprite54();
+  virtual void sprite55();
+  virtual void sprite56();
+  virtual void sprite57();
+  virtual void sprite58();
+  virtual void sprite59();
+  virtual void sprite60();
+  virtual void sprite61();
+  virtual void sprite62();
+  virtual void SetAlpha(float alpha, int channel);
+  virtual void sprite64();
+  virtual void sprite65();
+  virtual void sprite66();
+  virtual void sprite67();
+  virtual void sprite68();
+  virtual void sprite69();
+  virtual void sprite70();
+
+  void SetSprite(SSpriteInfo *info, bool force);   // 0xc7686c
+
+  SSpriteInfo *info;         // +0xc8
+  char padd0[0x30];
+  int kind;                  // +0x100, 2 = compound
+  int unknown104;
+  void *unknown108, *unknown110, *unknown118, *unknown120, *unknown128, *unknown130;
+};
+
+class CCompoundSprite : public CSprite {
+public:
+  CCompoundSprite(const Vec2 &at, SCompoundSpriteDef *def, void *unknown);
+  virtual ~CCompoundSprite();
+  virtual void Draw(int pass);
+  virtual void Update(const float &dt);
+  void SetSprite(SCompoundSpriteDef *def, const bool &play, const bool &loop);  // 0xb748e0
+
+  char pad138[0x10];
+  std::vector<CSprite *> parts;   // +0x148
+  char pad160[0x18];
+  CSpriteTimeline *timeline;      // +0x178
+  // Pointers or something else of 8 bytes: seen in how the thunks of CBeeSting address their fields.
+  void *unknown180, *unknown188, *unknown190, *unknown198, *unknown1a0;
+};

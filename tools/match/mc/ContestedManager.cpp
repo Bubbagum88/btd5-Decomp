@@ -4,7 +4,7 @@
 // MATCH 0x734ca8 _ZN16ContestedManager9GetRoundsEv
 #include "battle_setup.h"
 
-// The original reads the attack list again before the last test. One more than the best attack so far, and at least 8 under the rounds of the level.
+// One more than the best attack so far, and at least 8 under the rounds of the level.
 int ContestedManager::GetRoundsToBeat() const {
   const CRoundGeneratorV2 *generator = systems->generator;
   int rounds = generator->RoundCount(generator->ContestedDifficulty(level)) - 8;
