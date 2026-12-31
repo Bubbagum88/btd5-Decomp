@@ -2,6 +2,7 @@
 // member names are ours.
 #pragma once
 #include <string>
+#include <vector>
 
 struct SLanguage;
 class CFileSystem;
@@ -29,6 +30,12 @@ public:
   void Save(CFileSystem *files, bool now, bool upload);  // 0x48ab5c, meaning of the two flags not traced
   void SetBossEvent(std::string id) { bossEvent = id; }
   std::string GetBossEvent() const { return bossEvent; }
+  void StartBloonvasionDay();                       // 0x489168
+  void ClearBloonvasionEvent();                     // 0x489200
+  void SetBloonvasionEvent(std::string id) { bloonvasionEvent = id; }
+  std::string GetBloonvasionEvent() const { return bloonvasionEvent; }
+  void SetBloonvasionPrizes(std::vector<std::string> prizes) { bloonvasionPrizes = prizes; }
+  std::vector<std::string> GetBloonvasionPrizes() const { return bloonvasionPrizes; }  // 0x409604
   char pad0[0x28];
   unsigned long rank;                               // +0x28
   char pad30[0x548 - 0x30];
@@ -37,4 +44,10 @@ public:
   unsigned long bossStarted;                        // +0x568
   unsigned bossTries;                                   // +0x570
   unsigned bossAttack;                                  // +0x574
+  std::vector<std::string> bloonvasionPrizes;       // +0x578, of the day that was played last
+  std::string bloonvasionEvent;                     // +0x590
+  unsigned long bloonvasionPlayed;                  // +0x5a8, when
+  int bloonvasionDay;                               // +0x5b0, only cleared here
+  int unused5b4;                                    // -1 when a day starts
+  int bloonvasionPaid, bloonvasionRounds;           // +0x5b8, the rounds that prizes were given for, and those reached
 };

@@ -1318,3 +1318,38 @@ addr,name,level
 0x60ee88,CBossFightPopUp::AddReward,documented
 0x60f230,SBossFightPopUpData::~SBossFightPopUpData,documented
 0x60f250,SBossFightPopUpData::~SBossFightPopUpData,documented
+0x4058bc,CBloonvasionManager::CBloonvasionManager,documented
+0x405f54,CBloonvasionManager::Update,documented
+0x406728,CBloonvasionManager::GiveRewards,documented
+0x4068c0,CBloonvasionManager::GetRewards,documented
+0x406bbc,CBloonvasionManager::GetTimeIntoCurrentEventSeconds,documented
+0x406cd8,CBloonvasionManager::GetEventId,documented
+0x406d48,CBloonvasionManager::GetEvent,documented
+0x406dc8,CBloonvasionManager::LoadDay,documented
+0x406de4,CBloonvasionManager::SetEvent,documented
+0x406f54,CBloonvasionManager::LoadEvent,documented
+0x407988,CBloonvasionManager::GetRewardDataJSONForEvent,documented
+0x407b7c,CGameRewardData::~CGameRewardData,documented
+0x407ba0,CBloonvasionManager::GetRewardDataForCurrentEvent,documented
+0x407ca8,CBloonvasionManager::GetRewardDataForEvent,documented
+0x407e14,CBloonvasionManager::GetAllowedTowersForCurrentEvent,documented
+0x408098,CBloonvasionManager::GetRewardDataJSONFromString,documented
+0x408220,CBloonvasionManager::SetupSKUData,documented
+0x4085dc,bool JSON_PropertyReader::TryReadValue<unsigned long>,documented
+0x408794,CBloonvasionManager::GetSecondsLeft,documented
+0x4088b4,CBloonvasionManager::GetSecondsLeftToday,documented
+0x4088e4,CBloonvasionManager::GetSecondsToNextTry,documented
+0x408aa0,CBloonvasionManager::GetTimeLeftText,documented
+0x408c9c,std::basic_string<char; std::char_traits<char>; std::allocator<char> > StringHelper::Format<int; int>,documented
+0x408eb4,CBloonvasionManager::GetTimeLeftTodayText,documented
+0x4090cc,CBloonvasionManager::GetTimeToNextTryText,documented
+0x4092c8,CBloonvasionManager::GetPrizeForRound,documented
+0x4092f8,CBloonvasionManager::CacheCurrentPrizes,documented
+0x409530,CBloonvasionManager::LoadPrizes,documented
+0x409604,CPlayerProfile::GetBloonvasionPrizes,documented
+0x40971c,CBloonvasionManager::GiveCurrentRewards,documented
+0x4097d0,CBloonvasionEventChangedEvent::~CBloonvasionEventChangedEvent,documented
+0x409810,CBloonvasionEventChangedEvent::~CBloonvasionEventChangedEvent,documented
+0x409864,CBloonvasionDayChangedEvent::~CBloonvasionDayChangedEvent,documented
+0x40a2e8,void JSON_PropertyReader::ReadValue<unsigned long>,documented
+0x40a434,bool GetValueFromObject<unsigned long>,documented

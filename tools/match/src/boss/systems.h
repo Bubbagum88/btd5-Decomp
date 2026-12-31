@@ -35,6 +35,8 @@ struct CGameSystemPointers {
   CBloonFactory *bloonTypes;                        // +0x150
   char pad158[0x28];
   CPlayerProfile *profile;                          // +0x180
-  char pad188[0x50];
+  char pad188[0x28];
+  class CGameScreen *screen;                        // +0x1b0, while a game runs
+  char pad1b8[0x20];
   CBossManager *bosses;                             // +0x1d8
 };
