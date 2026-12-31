@@ -1,10 +1,20 @@
 // The factories that own name tables, as far as the other loaders use them.
 #pragma once
+#include "base_factory.h"
 #include "flag_string_convertor.h"
 
-class CTowerFactory {
+class CTowerStatModifier;
+class CTowerTargetingFilter;
+struct STowerInfo;
+class CBaseTower;
+
+class CTowerFactory : public CBaseFactory<STowerInfo, CBaseTower> {
 public:
-  char pad0[0x80];
+  virtual STowerInfo *Create(const json_spirit::mObject &object);
+  virtual CBaseTower *Instantiate(STowerInfo *info, int id);
+  // Reads "Modifier" and its "TargetingFilter". 0x3dbe94
+  void ReadModifier(const json_spirit::mObject &object, CTowerStatModifier &modifier, CTowerTargetingFilter &filter);
+  unsigned long GetProVersion(unsigned long type) const;
   CFlagStringConvertor names;  // +0x80, tower types
 };
 class CBloonFactory {

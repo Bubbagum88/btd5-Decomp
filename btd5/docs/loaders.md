@@ -34,3 +34,16 @@ clears that store and reads every file that `CacheList.json` names. `Create` (vf
 | `GetMonkeyMoney` 0x3bf120 | `(int)(event multiplier * (unsigned)(MonkeyMoneyMultiplier * scale * ModeMonkeyMoneyMultiplier * MonkeyMoney))`; scale is 2 when settings+0x2c is 0 |
 
 d1, d2 are two discounts for tower types (rules +0x158 and +0x168); who sets them is not traced yet.
+
+## Setup: `CGameSetupFactory::Create` 0x3c1e2c (NEAR: one jump of clean-up code)
+- Reads the `Setup` part: `Health`, `Money`, `StartRound`, `Inventory`, `Towers` and `RoundFiles`.
+- Inventory: a tower whose Pro version is unlocked is replaced by the Pro tower. Negative amounts become 0.
+- Inventory entries and round files of a mode go **in front of** those of the mode it is based on, towers after them.
+
+## Monkey Lab: `CLabFactory::Create` 0x3c5b38
+- `Upgrades` lists the levels. Each has `FactoryData` (JSON that is added to the files the factories read) and/or
+  `TowerModifier` (read by `CTowerFactory::ReadModifier` 0x3dbe94).
+
+## Tower upgrades: `CUpgradeFactory::Create` 0x3e850c
+- Upgrades are kept by name as JSON (`TowerUpgrade`, `WeaponUpgrade`, `WeaponUpgrades`) and applied later. This loader
+  has no `try`: a missing `Name` throws out of it.

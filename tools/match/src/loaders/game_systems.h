@@ -5,6 +5,7 @@ class CTextureManager;
 class CFileSystem;
 class CTowerFactory;
 class CBloonFactory;
+class CTowerUnlocks;
 
 struct GameSettings {
   char pad0[0x2c];
@@ -23,4 +24,6 @@ public:
   CTowerFactory *towerFactory; // +0x138
   char pad140[0x10];
   CBloonFactory *bloonFactory; // +0x150
+  char pad158[0x28];
+  CTowerUnlocks *unlocks;      // +0x180
 };

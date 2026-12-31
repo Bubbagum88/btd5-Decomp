@@ -957,3 +957,28 @@ addr,name,level
 0x7b3f9c,JSON_PropertyReader::Adjust,documented
 0x7b466c,JSON_PropertyReader::ReadElementValue<double>,documented
 0x7b47c0,GetValueFromArray<double>,documented
+0x3c1b98,CGameSetupFactory::CGameSetupFactory,documented
+0x3c1c98,"CBaseFactory<SGameSetup, SGameSetup>::CBaseFactory",documented
+0x3c1e2c,CGameSetupFactory::Create,documented
+0x3c2cfc,SGameSetup::SGameSetup,documented
+0x3c3594,PlacedTower::~PlacedTower,documented
+0x3c3968,CGameSetupFactory::Instantiate,documented
+0x3c39e8,CGameSetupFactory::~CGameSetupFactory,documented
+0x3c3a70,"CBaseFactory<SGameSetup, SGameSetup>::GetInfo",documented
+0x3c3b6c,"CBaseFactory<SGameSetup, SGameSetup>::GetInfo",documented
+0x3c3cd4,"CBaseFactory<SGameSetup, SGameSetup>::ReadAll",documented
+0x3c4060,PlacedTower::PlacedTower,documented
+0x3c41ac,"CBaseFactory<SGameSetup, SGameSetup>::~CBaseFactory",documented
+0x3c4224,"CBaseFactory<SGameSetup, SGameSetup>::~CBaseFactory",documented
+0x3c4284,SFactoryData<SGameSetup>::~SFactoryData,documented
+0x3c4374,SGameSetup::~SGameSetup,documented
+0x3c639c,CTargetingFilter::~CTargetingFilter,documented
+0x3c63dc,LabLevel::~LabLevel,documented
+0x3c640c,CLabFactory::Instantiate,documented
+0x3c6414,CLabFactory::~CLabFactory,documented
+0x3c668c,CTowerStatModifier::CTowerStatModifier,documented
+0x3e850c,CUpgradeFactory::Create,documented
+0x3e8c88,SUpgradeInfo::~SUpgradeInfo,documented
+0x3e8d04,CUpgradeFactory::Instantiate,documented
+0x3e8dd8,CUpgradeFactory::~CUpgradeFactory,documented
+0x3eabe4,SUpgradeInfo::SUpgradeInfo,documented
