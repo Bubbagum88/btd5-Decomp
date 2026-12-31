@@ -119,3 +119,16 @@ towers, projectiles 2, map layer 8, abilities, bloons 4, hits, aircraft, project
 ## Not known
 Functions marked NEAR in `GameScreen.cpp` have the right size and content but differ in the order of a few instructions.
 Names marked "is a guess" there are ours.
+
+## Achievements (ReportProgress 0x5c7e88)
+Runs every 5th round, after the target round and at the end of a game. Counts go to the online service as a percentage:
+pops (50 million), other pop counts (5000, 2000, 1000, 250000 three times, 50), labs at their last level, special missions,
+tracks of the first 22, all 16 buildings at level 4, Impoppable medals (25), challenges (100), rank 20 and 50.
+Special missions won are divided as whole numbers (`won / 10`), so that these five achievements show 0% until they are done.
+
+## Pop-ups (ProcessPopUps 0x5ca8bc)
+One at a time, lowest kind first, only while no other pop-up is open:
+0 co-op welcome, 1 tower unlocked, 2 towers levelled up (all of them at once), 3 achievement, 4 partner gone, 6 won, 7 lost,
+9 Bloon hunt info, 10 hint of the round, 11 tip. Kinds 1, 2, 3 and 11 pause the game. A tower unlock is only shown at exactly the
+rank that gives it; otherwise it is marked as seen. Tips 0x800, 0x10000 and 0x40000 are shown even with tips turned off.
+At the start of a game of mode 0 the hints pop-up shows the difficulty or the rules for 12 seconds.

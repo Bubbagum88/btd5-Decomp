@@ -1,6 +1,7 @@
 // CGameScreen's handlers (Game/Screens/Generic/Game/GameScreen.cpp). Clang puts the whole body of
 // a small handler in its thunk too, so most of them stand twice in the library.
 // MATCH 0x5b7f18 _GLOBAL__sub_I_GameScreen.cpp
+// MATCH 0x5b8e30 _Z12ShortAddressRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
 // MATCH 0x5be81c _ZN11CGameScreen8ContinueEv
 // MATCH 0x5bf6b0 _ZN11CGameScreen10ResetRoundEv
 // MATCH 0x5bfc9c _ZNSt6__ndk14pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES6_EC2IRA4_KcRS6_Lb0EEEOT_OT0_
@@ -42,10 +43,16 @@
 // MATCH 0x5ca25c _ZN11CGameScreen10StartRoundEb
 // MATCH 0x5ca468 _ZN11CGameScreen10OnBossGoneEv
 // MATCH 0x5ca7d0 _ZN11CGameScreen11SendNetTickEv
+// MATCH 0x5cbff4 _ZN21SAchievementPopupDataD2Ev
+// MATCH 0x5cc014 _ZN23STowerLevelUpBundleDataD2Ev
+// MATCH 0x5cc0a8 _ZN8SAddressD2Ev
+// MATCH 0x5cc0dc _ZN30SGenericConfirmationScreenDataD2Ev
+// MATCH 0x5cdb4c _ZNSt6__ndk16vectorI20SAchievementProgressNS_9allocatorIS1_EEED2Ev
 // MATCH 0x5ccccc _ZN11CGameScreen10SaveResultEib
 // MATCH 0x5ccf2c _ZN6SScoreD2Ev
 // MATCH 0x5ccf80 _ZN11CGameScreen9SendScoreEv
-// MATCH 0x5cd25c _ZN11CGameScreen18CanGiveAchievementERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x5cd25c _ZN11CGameScreen18CanGiveAchievementE20SAchievementProgress
+// MATCH 0x5cd49c _ZNSt6__ndk16vectorI20SAchievementProgressNS_9allocatorIS1_EEE9push_backERKS1_
 // MATCH 0x5cd4fc _ZN11CGameScreen13TrackProgressEv
 // MATCH 0x5cd5e8 _ZN11CGameScreen13BadgeProgressEPNSt6__ndk16vectorI20SAchievementProgressNS0_9allocatorIS2_EEEE
 // MATCH 0x5cd770 _ZN11CGameScreen13MedalProgressEPNSt6__ndk16vectorI20SAchievementProgressNS0_9allocatorIS2_EEEE
@@ -344,10 +351,21 @@
 // MATCH 0x5d7f28 _ZN18SInGameBordersDataD0Ev
 // MATCH 0x5d7f2c _ZN14CLostGameEventD0Ev
 // MATCH 0x5d7f30 _ZN16CRoundEndedEventD0Ev
-// MATCH 0x5d7f34 _ZN5boost6detail18sp_counted_impl_pdIPNS_2io18basic_altstringbufIcNSt6__ndk111char_traitsIcEENS4_9allocatorIcEEEENS2_22basic_oaltstringstreamIcS6_S8_E5No_OpEED0Ev
-// MATCH 0x5d7f38 _ZN17CGameNetworkEventIL17eNetworkEventType39EED0Ev
-// MATCH 0x5d7ffc _ZN5boost2io12too_few_argsD0Ev
+// MATCH 0x5d7f34 _ZN24SBloonHuntInfoScreenDataD0Ev
+// MATCH 0x5d7f38 _ZN17SCoopWelcomePopupD0Ev
+// MATCH 0x5d7f3c _ZN21SAchievementPopupDataD0Ev
+// MATCH 0x5d7f6c _ZN22STowerUnlockScreenDataD0Ev
+// MATCH 0x5d7f70 _ZN23STowerLevelUpBundleDataD0Ev
+// MATCH 0x5d7fec _ZN17STowerLevelUpDataD0Ev
+// MATCH 0x5d7ff0 _ZN25SCoopGameOverScreenPacketD0Ev
+// MATCH 0x5d7ff4 _ZN21SGameOverScreenPacketD0Ev
+// MATCH 0x5d7ff8 _ZN9STipsInfoD0Ev
+// MATCH 0x5d7ffc _ZN30SGenericConfirmationScreenDataD0Ev
 // MATCH 0x5d8014 _ZN20CTrackCompletedEventD0Ev
+// MATCH 0x5d8018 _ZN25CAchievementUnlockedEventD2Ev
+// MATCH 0x5d8038 _ZN25CAchievementUnlockedEventD0Ev
+// NEAR  0x5c7e88 _ZN11CGameScreen14ReportProgressEv
+// NEAR  0x5ca8bc _ZN11CGameScreen13ProcessPopUpsEv
 // MATCH 0x5d8068 _ZN24CTowerPurchaseAgentEventD0Ev
 // MATCH 0x5d806c _ZN10CHintEventD0Ev
 // MATCH 0x5d8070 _ZN12CRankUpEventD0Ev
@@ -448,6 +466,7 @@
 // MATCH 0x5d9044 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType42EEED2Ev
 // MATCH 0x5d9080 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType42EEED0Ev
 // MATCH 0x5d90bc _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType42EEE2OnEPS2_Pb
+// MATCH 0x5d90c8 _ZNSt6__ndk16vectorI17STowerLevelUpDataNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 // MATCH 0x5d922c _ZNSt6__ndk16vectorI20SAchievementProgressNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 // MATCH 0x5d93c8 _ZNSt6__ndk114__split_bufferI20SAchievementProgressRNS_9allocatorIS1_EEED2Ev
 #include <boost/system/error_code.hpp>
@@ -1792,7 +1811,219 @@ void CGameScreen::SendNetTick() {
 }
 
 // Some achievements need a rank too. False: given here, or already there.
-bool CGameScreen::CanGiveAchievement(const std::string &id) {
+struct CAchievementUnlockedEvent : public CPopupEvent {
+  CAchievementUnlockedEvent(const SAchievementProgress &a) : CPopupEvent(3), progress(a) {}
+  SAchievementProgress progress;  // +0x10
+};
+// The number the partner is shown with: the last parts of its address.
+std::string ShortAddress(const std::string &host) {
+  std::string result = "1";
+  size_t dot = host.find('.');
+  if (IsIPAddress(host)) {
+    result = host;
+    result = result.substr(result.find(".", result.find(".") + 1) + 1);
+  } else if (dot != std::string::npos) {
+    std::string part = host.substr(0, dot);
+    size_t dash = part.substr(0, part.rfind("-")).rfind("-");
+    if (dash != std::string::npos) {
+      part = part.substr(dash);
+      if (!part.empty()) result = part;
+    }
+  }
+  return result;
+}
+
+// Shows what waits, one kind at a time.
+void CGameScreen::ProcessPopUps() {
+  if (!unknown800 && !screens->Find("LoadingScreen") && !screens->Find("TipsPopup") && !screens->Find("CoopWelcomePopup")) {
+    unknown800 = true;
+    if (systems->data->unknown78 == 0 && setup.unknowna0 && !setup.unknowna4) {
+      std::string text;
+      switch (systems->data->unknown80) {
+        case 0:
+          if (systems->data->unknownf3) {
+            text = loc->GetText(0x585, 0);
+          } else {
+            switch (systems->data->difficulty) {
+              case 0: text = loc->GetText(0x57e, 0); break;
+              case 1: text = loc->GetText(0x57f, 0); break;
+              case 2: text = loc->GetText(0x580, 0); break;
+              case 3: text = loc->GetText(0x581, 0); break;
+            }
+          }
+          break;
+        case 1: text = loc->GetText(0x582, 0); break;
+        case 2: text = loc->GetText(0x583, 0); break;
+        case 3: text = loc->GetText(0x584, 0); break;
+      }
+      if (!text.empty()) {
+        CHintsScreen *hints = dynamic_cast<CHintsScreen *>(CreateScreen("HintsPopup", CScreen::Instance()->device, systems));
+        hints->SetText(text);
+        hints->unknown42c = 12;
+        CBaseScreen *hud = screens->Find("GameHudScreen");
+        hud->Add(hints, 0, -0.5f, 0);
+      }
+    }
+  }
+  if (popups.size() == 0 || IsPopupOpen()) return;  // the game loads begin() first here
+  CBaseScreen *hud = screens->Find("GameHudScreen");
+  CPopupEvent *popup = popups.top();
+  switch (popup->kind) {
+    case 0: {
+      SCoopWelcomePopup data(&setup);
+      hud->Add(CreateScreen("CoopWelcomePopup", CScreen::Instance()->device, systems), &data, -1, 0);
+      break;
+    }
+    case 2: {
+      std::vector<CTowerLeveledUpEvent *> events;
+      do {
+        CTowerLeveledUpEvent *event = dynamic_cast<CTowerLeveledUpEvent *>(popup);
+        events.push_back(event);
+        popups.pop();
+        popup = popups.empty() ? 0 : popups.top();
+      } while (popup && popup->kind == 2);
+      STowerLevelUpBundleData data;
+      for (size_t i = 0; i < events.size(); i++) {
+        STowerLevelUpData tower;
+        tower.from = events[i]->from;
+        tower.to = events[i]->to;
+        tower.type = events[i]->type;
+        data.towers.push_back(tower);
+      }
+      hud->Add(CreateScreen("TowerLevelUpScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+      Pause(false);
+      for (size_t i = 0; i < events.size(); i++) {
+        if (events[i]) {
+          delete events[i];
+          events[i] = 0;
+        }
+      }
+      return;
+    }
+    case 6: {
+      CWonGameEvent *event = dynamic_cast<CWonGameEvent *>(popup);
+      SWinScreenData data;
+      data.rules = rules;
+      data.monkeyMoney = event->monkeyMoney;
+      data.tokens = event->tokens;
+      data.collectibles = event->collectibles;
+      data.xp = event->xp;
+      data.medal = event->medal;
+      data.extraMedal = event->extraMedal;
+      data.extraMedal2 = event->extraMedal2;
+      data.bossType = (unsigned)bossType;
+      data.huntWon = unknown529;
+      data.hunted = (unsigned)setup.unknowne4;
+      if (this->data->preferredTowersBuilt) {
+        const SPreferredMonkeyInfo *info = this->data->GetPreferredMonkey();
+        data.preferredScale = info->unknown78;
+        if (profile->HasBuilding(info->building)) data.buildingScale = info->unknown7c;
+      }
+      const SMonkeyTeamInfo *team = this->data->GetMonkeyTeam();
+      if (team->IsActive()) data.teamScale = team->unknown5c;
+      if (CScreen::Instance()->device == 1) data.unknown2c = false;
+      if (setup.coop) hud->Add(CreateScreen("CoopWinScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+      else hud->Add(CreateScreen("WinScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+      break;
+    }
+    case 1: {
+      CTowerUnlockedEvent *event = dynamic_cast<CTowerUnlockedEvent *>(popup);
+      STowerUnlockScreenData data;
+      data.path = event->path;
+      data.level = event->level;
+      data.type = event->type;
+      unsigned long type = event->type;
+      if (type >= 2 && type <= 0xffffff) {
+        CTowerFactory::Info *info = systems->towerFactory->GetInfoByType(type);
+        if (profile->rank == info->rank || (data.level == 3 && profile->rank == info->upgradeRanks[data.path][6]) ||
+            (data.level != 3 && info->unknown390 && data.path == 0 && data.level == 0)) {
+          hud->Add(CreateScreen("TowerUnlockScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+          Pause(false);
+        } else if (!profile->HasSeenTower(type)) {
+          profile->SetTowerSeen(type);
+          profile->SaveTo(files, true, true);
+        }
+      }
+      break;
+    }
+    case 7: {
+      CLostGameEvent *event = dynamic_cast<CLostGameEvent *>(popup);
+      if (event->why != 3) {
+        if (setup.coop) {
+          SCoopGameOverScreenPacket *packet = new SCoopGameOverScreenPacket;
+          packet->mode = setup.mode;
+          packet->why = event->why;
+          hud->Add(CreateScreen("CoopGameOverScreen", CScreen::Instance()->device, systems), packet, -1, 0);
+        } else {
+          SGameOverScreenPacket *packet = new SGameOverScreenPacket;
+          packet->mode = setup.mode;
+          packet->why = event->why;
+          packet->bossType = (unsigned)bossType;
+          hud->Add(CreateScreen("GameOverScreen", CScreen::Instance()->device, systems), packet, -1, 0);
+        }
+      } else {
+        STransitionScreenData data;
+        data.screen = CreateScreen("MainMenuScreen", CScreen::Instance()->device, systems);
+        screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+      }
+      break;
+    }
+    case 9: {
+      SBloonHuntInfoScreenData data;
+      hud->Add(CreateScreen("BloonHuntInfoScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+      break;
+    }
+    default:
+      Logger::Get().Log("Game/Screens/Generic/Game/GameScreen.cpp", __PRETTY_FUNCTION__, 0xb52, "******** unknown pop up type (%d) ********", popup->kind);
+      break;
+    case 3: {
+      CAchievementUnlockedEvent *event = dynamic_cast<CAchievementUnlockedEvent *>(popup);
+      SAchievementPopupData data;
+      data.progress = event->progress;
+      hud->Add(CreateScreen("AchievementPopupScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+      Pause(false);
+      break;
+    }
+    case 4: {
+      if (over) return;
+      if (screens->Find("LoadingScreen")) return;
+      CDisconnectGameEvent *event = dynamic_cast<CDisconnectGameEvent *>(popup);
+      SGenericConfirmationScreenData data;
+      data.delegate = this;
+      data.text = event->reason;
+      data.title = loc->GetText(259, 0);
+      data.yes = loc->GetText(261, 0);
+      data.no = loc->GetText(262, 0);
+      data.subtitle = (const std::string &)loc->GetText(271, 0) + ShortAddress(systems->connection->GetAddress().host).c_str();
+      hud->Add(CreateScreen("GenericConfirmationScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+      break;
+    }
+    case 11: {
+      CTipPopupEvent *event = dynamic_cast<CTipPopupEvent *>(popup);
+      if (event->tip == 0x800 || event->tip == 0x10000 || event->tip == 0x40000 || ShowsTips(systems, event->tip)) {
+        STipsInfo *info = new STipsInfo;
+        info->tip = event->tip;
+        hud->Add(CreateScreen("TipsPopup", CScreen::Instance()->device, systems), info, -1, 0);
+        Pause(false);
+      }
+      break;
+    }
+    case 10: {
+      CHintEvent *event = dynamic_cast<CHintEvent *>(popup);
+      CHintsScreen *hints = dynamic_cast<CHintsScreen *>(CreateScreen("HintsPopup", CScreen::Instance()->device, systems));
+      if (hints) {
+        if (hints->SetHint(event->round, data->difficulty)) hud->Add(hints, 0, -0.5f, 0);
+        else delete hints;
+      }
+      break;
+    }
+  }
+  popups.pop();
+  delete popup;
+}
+
+bool CGameScreen::CanGiveAchievement(SAchievementProgress a) {
+  const std::string &id = a.id;
   if (profile->HasAchievement(id)) return false;
   size_t rank;
   if (id == "CgkIg-LfnpgSEAIQXA" || id == "CgkIg-LfnpgSEAIQXQ" || id == "CgkIg-LfnpgSEAIQXw" || id == "CgkIg-LfnpgSEAIQXg" ||
@@ -1812,6 +2043,254 @@ bool CGameScreen::CanGiveAchievement(const std::string &id) {
     return false;
   }
   return true;
+}
+
+static unsigned long Clamp(unsigned long n, unsigned long low, unsigned long high) {
+  return n <= low ? low : n > high ? high : n;
+}
+static const unsigned long kSunGodType = 0x800, kBananaFarmType = 0x4000;  // names are guesses
+
+// Works out how far every achievement is, shows the new ones and sends all of them.
+void CGameScreen::ReportProgress() {
+  SAchievementProgress a;
+  SScore score;
+  CSocial *social = systems->social;
+  CPlayerProfile *player = profile;
+  bool online = social->IsLoggedIn();
+  std::vector<SAchievementProgress> list;
+  if (player->unknown378) {
+    a.percent = 100;
+    a.unknown1c = -1;
+    a.id = "CgkIg-LfnpgSEAIQXQ";
+    list.push_back(a);
+  }
+  unsigned heroes = systems->towers->CountHeroes();
+  if (heroes >= 3) {
+    a.percent = 100;
+    a.unknown1c = -1;
+    a.id = "CgkIg-LfnpgSEAIQXA";
+    list.push_back(a);
+  }
+  int sunGods = systems->towers->CountOf(kSunGodType);
+  if (sunGods) {
+    a.percent = 100;
+    a.unknown1c = -1;
+    a.id = "CgkIg-LfnpgSEAIQXw";
+    list.push_back(a);
+  }
+  int farms = systems->towers->CountOf(kBananaFarmType);
+  if (farms) {
+    a.percent = 100;
+    a.unknown1c = -1;
+    a.id = "CgkIg-LfnpgSEAIQXg";
+    list.push_back(a);
+  }
+  score.board = "BTD5_Popped";
+  score.score = player->popped;
+  social->SendScore(score);
+  a.unknown1c = Clamp(player->unknown350, 0ul, 0x7ffffffful);
+  a.percent = (float)(a.unknown1c / 5000.0) * 100;
+  a.id = "CgkIg-LfnpgSEAIQHA";
+  list.push_back(a);
+  a.unknown1c = Clamp(player->unknown358, 0ul, 0x7ffffffful);
+  a.percent = (float)(a.unknown1c / 2000.0) * 100;
+  a.id = "CgkIg-LfnpgSEAIQHQ";
+  list.push_back(a);
+  a.unknown1c = Clamp(player->unknown360, 0ul, 0x7ffffffful);
+  a.percent = (float)(a.unknown1c / 1000.0) * 100;
+  a.id = "CgkIg-LfnpgSEAIQHg";
+  list.push_back(a);
+  a.unknown1c = Clamp(player->unknown368, 0ul, 0x7ffffffful);
+  a.percent = (float)(a.unknown1c / 250000.0) * 100;
+  a.id = "CgkIg-LfnpgSEAIQHw";
+  list.push_back(a);
+  a.unknown1c = Clamp(player->unknown370, 0ul, 0x7ffffffful);
+  a.percent = (float)(a.unknown1c / 250000.0) * 100;
+  a.id = "CgkIg-LfnpgSEAIQIA";
+  list.push_back(a);
+  a.unknown1c = Clamp(player->unknown378, 0ul, 0x7ffffffful);
+  a.percent = (float)(a.unknown1c / 250000.0) * 100;
+  a.id = "CgkIg-LfnpgSEAIQIQ";
+  list.push_back(a);
+  a.unknown1c = Clamp(player->popped, 0ul, 0x7ffffffful);
+  a.percent = (float)(a.unknown1c / 50000000.0) * 100;
+  a.id = "CgkIg-LfnpgSEAIQIg";
+  list.push_back(a);
+  a.unknown1c = Clamp(player->unknown380, 0ul, 0x7ffffffful);
+  a.percent = (float)(a.unknown1c / 50.0) * 100;
+  a.id = "CgkIg-LfnpgSEAIQEA";
+  list.push_back(a);
+  if (SLabInfo *lab = systems->labs->GetInfo("StartingCash.json")) {
+    unsigned most = lab->levelGateway.back();
+    if (profile->GetLabValue("StartingCash") >= most) {
+      a.percent = 100;
+      a.unknown1c = -1;
+      a.id = "CgkIg-LfnpgSEAIQEQ";
+      list.push_back(a);
+    }
+  }
+  if (SLabInfo *lab = systems->labs->GetInfo("DoublePierce.json")) {
+    unsigned most = lab->levelGateway.back();
+    if (profile->GetLabValue("DoublePierce") >= most) {
+      a.percent = 100;
+      a.unknown1c = -1;
+      a.id = "CgkIg-LfnpgSEAIQEg";
+      list.push_back(a);
+    }
+  }
+  if (SLabInfo *lab = systems->labs->GetInfo("AttackSpeed.json")) {
+    unsigned most = lab->levelGateway.back();
+    if (profile->GetLabValue("AttackSpeed") >= most) {
+      a.percent = 100;
+      a.unknown1c = -1;
+      a.id = "CgkIg-LfnpgSEAIQEw";
+      list.push_back(a);
+    }
+  }
+  if (SLabInfo *lab = systems->labs->GetInfo("SellAmount.json")) {
+    unsigned most = lab->levelGateway.back();
+    if (profile->GetLabValue("SellAmount") >= most) {
+      a.percent = 100;
+      a.unknown1c = -1;
+      a.id = "CgkIg-LfnpgSEAIQFA";
+      list.push_back(a);
+    }
+  }
+  if (SLabInfo *lab = systems->labs->GetInfo("StartingLives.json")) {
+    unsigned most = lab->levelGateway.back();
+    if (profile->GetLabValue("StartingLives") >= most) {
+      a.percent = 100;
+      a.unknown1c = -1;
+      a.id = "CgkIg-LfnpgSEAIQFQ";
+      list.push_back(a);
+    }
+  }
+  if (SLabInfo *lab = systems->labs->GetInfo("BigBloonSabotage.json")) {
+    unsigned most = lab->levelGateway.back();
+    if (profile->GetLabValue("BigBloonSabotage") >= most) {
+      a.percent = 100;
+      a.unknown1c = -1;
+      a.id = "CgkIg-LfnpgSEAIQFg";
+      list.push_back(a);
+    }
+  }
+  if (SLabInfo *lab = systems->labs->GetInfo("AbilityCooldown.json")) {
+    unsigned most = lab->levelGateway.back();
+    if (profile->GetLabValue("AbilityCooldown") >= most) {
+      a.percent = 100;
+      a.unknown1c = -1;
+      a.id = "CgkIg-LfnpgSEAIQFw";
+      list.push_back(a);
+    }
+  }
+  unsigned specials = profile->CountSpecialsWon();
+  a.unknown1c = std::min(specials, 0x7fffffffu);
+  a.percent = (float)(specials / 10) * 100;
+  a.id = "CgkIg-LfnpgSEAIQCg";
+  list.push_back(a);
+  a.percent = (float)(specials / 50) * 100;
+  a.id = "CgkIg-LfnpgSEAIQDA";
+  list.push_back(a);
+  a.percent = (float)(specials / 100) * 100;
+  a.id = "CgkIg-LfnpgSEAIQDQ";
+  list.push_back(a);
+  a.percent = (float)(specials / 200) * 100;
+  a.id = "CgkIg-LfnpgSEAIQDg";
+  list.push_back(a);
+  a.percent = (float)(specials / 250) * 100;
+  a.id = "CgkIg-LfnpgSEAIQDw";
+  list.push_back(a);
+  float tracks = TrackProgress();
+  a.unknown1c = tracks * 22;
+  a.percent = tracks * 100;
+  a.id = "CgkIg-LfnpgSEAIQGA";
+  list.push_back(a);
+  {
+  CPlayerProfile *owner = systems->profile;
+  if (owner->HasTower(0x100000000000) &&
+      owner->HasTower(0x40000000000) &&
+      owner->HasTower(0x4000000) &&
+      owner->HasTower(0x100000000) &&
+      owner->HasTower(0x1000000) &&
+      owner->HasTower(0x10000000000) &&
+      owner->HasTower(0x4000000000) &&
+      owner->HasTower(0x400000000) &&
+      owner->HasTower(0x1000000000) &&
+      owner->HasTower(0x10000000) &&
+      owner->HasTower(0x40000000)) {
+    a.percent = 100;
+    a.unknown1c = -1;
+    a.id = "CgkIg-LfnpgSEAIQGg";
+    list.push_back(a);
+  }
+  }
+  if (profile->GetSpecialtyLevel("AcePrivateHangar.json") == 4 &&
+      profile->GetSpecialtyLevel("BombingRange.json") == 4 &&
+      profile->GetSpecialtyLevel("BoomerangDojo.json") == 4 &&
+      profile->GetSpecialtyLevel("DartlingAmmoDump.json") == 4 &&
+      profile->GetSpecialtyLevel("DartTrainingFacility.json") == 4 &&
+      profile->GetSpecialtyLevel("GlueSupplyDepot.json") == 4 &&
+      profile->GetSpecialtyLevel("HeloHangar.json") == 4 &&
+      profile->GetSpecialtyLevel("IceFortress.json") == 4 &&
+      profile->GetSpecialtyLevel("MageSpire.json") == 4 &&
+      profile->GetSpecialtyLevel("MortarEmplacement.json") == 4 &&
+      profile->GetSpecialtyLevel("NinjaAcademy.json") == 4 &&
+      profile->GetSpecialtyLevel("PirateCove.json") == 4 &&
+      profile->GetSpecialtyLevel("RifleRange.json") == 4 &&
+      profile->GetSpecialtyLevel("SpikesRUs.json") == 4 &&
+      profile->GetSpecialtyLevel("SuperMonkeyLair.json") == 4 &&
+      profile->GetSpecialtyLevel("TackResearchCenter.json") == 4) {
+    a.percent = 100;
+    a.unknown1c = -1;
+    a.id = "CgkIg-LfnpgSEAIQGw";
+    list.push_back(a);
+  }
+  if (data->unknown78 == 2) BadgeProgress(&list);
+  unsigned medals = profile->CountMedals(32);
+  if (medals) {
+    a.percent = 100;
+    a.unknown1c = -1;
+    a.id = "BTD5_Poppable";
+    list.push_back(a);
+  }
+  a.unknown1c = std::min(medals, 0x7fffffffu);
+  a.percent = medals >= 25 ? 100 : medals / 25.f * 100;
+  a.id = "BTD5_NighImpoppable";
+  list.push_back(a);
+  unsigned char kinds = profile->wonNormal + profile->wonHard + profile->wonExtreme + profile->wonWeekly;
+  a.unknown1c = kinds;
+  a.percent = kinds == 4 ? 100 : kinds / 4.f * 100;
+  a.id = "BTD5_4OfAKind";
+  list.push_back(a);
+  int week = profile->wonNormalThisWeek + profile->wonHardThisWeek + profile->wonExtremeThisWeek + profile->wonWeeklyThisWeek;
+  a.unknown1c = week;
+  a.percent = week >= 28 ? 100 : week / 28.f * 100;
+  a.id = "BTD5_PerfectWeek";
+  list.push_back(a);
+  int challenges = profile->challengesWon;
+  a.unknown1c = challenges;
+  a.percent = challenges >= 100 ? 100.f : challenges;
+  a.id = "BTD5_Centurion";
+  list.push_back(a);
+  MedalProgress(&list);
+  unsigned long rank = systems->profile->rank;
+  a.unknown1c = std::min(rank, 0x7ffffffful);
+  a.percent = rank >= 20 ? 100 : rank / 20.f * 100;
+  a.id = "CgkIg-LfnpgSEAIQYw";
+  list.push_back(a);
+  a.unknown1c = std::min(rank, 0x7ffffffful);
+  a.percent = rank >= 50 ? 100 : rank / 50.f * 100;
+  a.id = "CgkIg-LfnpgSEAIQZA";
+  list.push_back(a);
+  for (size_t i = 0; i < list.size(); i++) {
+    SAchievementProgress p = list[i];
+    if (p.percent >= 100) {
+      p.percent = 100;
+      if (CanGiveAchievement(p)) popups.push(new CAchievementUnlockedEvent(p));
+    }
+    player->SetAchievementProgress(p);
+    if (online) social->SendAchievement(p);
+  }
 }
 
 float CGameScreen::TrackProgress() {

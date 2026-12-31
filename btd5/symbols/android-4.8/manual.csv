@@ -1770,3 +1770,4 @@ addr,name,level
 0x5d12ec,CGameScreen::OnBossLost,documented
 0x5d38f0,CGameScreen::IsPartnerDone,documented
 0x5d3f24,CGameScreen::QuitBloonHunt,documented
+0x5b8e30,ShortAddress,documented

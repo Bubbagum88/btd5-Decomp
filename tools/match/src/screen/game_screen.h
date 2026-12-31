@@ -230,6 +230,7 @@ public:
   void LoadSounds();                // 0x44178c
   int CountPlaced();                // 0x441944, not those that belong to another tower
   int CountOf(const unsigned long &type);  // 0x441998
+  unsigned CountHeroes();           // 0x4419f0, name is a guess
   void AddLater(CBaseTower *tower, float when);  // 0x43f7b4, name is a guess
   void AddPart(CBaseTower *tower);  // 0x43f9f8, name is a guess
   void Sort();                      // 0x440a44
@@ -367,7 +368,12 @@ public:
   struct Info {
     char pad0[8];
     std::string icon;  // +0x8
-    char pad20[0x391 - 0x20];
+    char pad20[0x3c - 0x20];
+    unsigned rank;     // +0x3c, the player needs for it
+    char pad40[0x78 - 0x40];
+    std::vector<unsigned> upgradeRanks[2];  // +0x78, by path
+    char pada8[0x390 - 0xa8];
+    bool unknown390;
     bool hidden;  // +0x391
   };
   Info *GetInfoByType(unsigned long type);               // 0x390d24
@@ -708,7 +714,9 @@ public:
   int round;             // +0xa0
   char pada4[0xf0 - 0xa4];
   bool unknownf0;        // +0xf0
-  char padf1[0x100 - 0xf1];
+  char padf1[0xf3 - 0xf1];
+  bool unknownf3;        // +0xf3
+  char padf4[0x100 - 0xf4];
   std::string collectEvent;  // +0x100, id of the event whose things are collected
   int collected;         // +0x118
   int unknown11c;        // +0x11c
@@ -724,8 +732,21 @@ public:
   char pad274[0x280 - 0x274];
 };
 
+struct SAchievementProgress {
+  SAchievementProgress() : percent(0), unknown1c(-1) {}
+  std::string id;
+  float percent;          // +0x18
+  int unknown1c;          // +0x1c, how far in numbers, -1 = none
+};
 class CPlayerProfile {
 public:
+  bool HasSeenTower(const unsigned long &type);  // 0x48a834, name is a guess
+  void SetTowerSeen(const unsigned long &type);  // 0x4a5f68, name is a guess
+  void SetAchievementProgress(SAchievementProgress a);  // 0x48a3ec, name is a guess
+  bool HasTower(unsigned long type);             // 0x4759b0, name is a guess
+  unsigned CountSpecialsWon();                   // 0x4a6fb8, name is a guess
+  unsigned CountMedals(int medal);               // 0x4a6698
+  int GetSpecialtyLevel(const std::string &file);  // 0x4a762c
   void GiveFreeTower(unsigned long type);        // 0x4778ac
   void *GetSpecialtyList();                      // 0x4a7864
   const std::vector<std::string> &GetPremiumUpgrades();  // 0x4a7934
@@ -762,8 +783,9 @@ public:
   char pad2a9[0x300 - 0x2a9];
   std::vector<std::string> labs;                 // +0x300, what was bought in the lab
   char pad318[0x348 - 0x318];
-  long popped;                                   // +0x348
-  char pad350[0x410 - 0x350];
+  unsigned long popped;                          // +0x348
+  unsigned long unknown350, unknown358, unknown360, unknown368, unknown370, unknown378, unknown380;
+  char pad388[0x410 - 0x388];
   int challengesWon;                             // +0x410
   // By CGameData::difficulty; names are guesses.
   bool wonNormal;                 // +0x414
@@ -839,8 +861,14 @@ public:
   static void Play(int sound);                   // 0x433794, -1 = none
   void SetGroup(int group, bool unknown);        // 0x4339fc
 };
+struct SAddress {  // names are guesses
+  std::string host, name;
+  unsigned short port;
+};
+bool IsIPAddress(const std::string &host);  // 0x7be1ac, name is a guess
 class CConnection {
 public:
+  SAddress GetAddress();                         // 0x7cb2cc, name is a guess
   bool IsAlive();                                // 0x7cb290
   void Close(bool unknown);                      // 0x7cb2ac
 };
@@ -916,18 +944,15 @@ struct SScore {
   int unknown50;          // +0x50
   bool unknown54;         // +0x54
 };
-struct SAchievementProgress {
-  SAchievementProgress() : percent(0), unknown1c(-1) {}
-  std::string id;
-  float percent;          // +0x18
-  int unknown1c;          // +0x1c
-};
 class CSocial {
 public:
 #define V(n) virtual void vf##n();
   virtual ~CSocial();
-  V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19) V(20) V(21)
-  V(22) V(23) V(24) V(25) V(26) V(27)
+  V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11)
+  virtual bool IsLoggedIn();                     // slot 12, name is a guess
+  V(13) V(14) V(15) V(16) V(17) V(18) V(19) V(20) V(21)
+  virtual void SendAchievement(SAchievementProgress a);  // slot 22
+  V(23) V(24) V(25) V(26) V(27)
 #undef V
   virtual void SendScore(SScore score);          // slot 28
 };
@@ -1028,6 +1053,13 @@ public:
   std::vector<void *> unknown160;              // +0x160
   boost::shared_ptr<void> unknown178;          // +0x178
 };
+class CHintsScreen : public CBloonsBaseScreen {
+public:
+  void SetText(const std::string &text);       // 0x5da8c0, name is a guess
+  bool SetHint(int round, int difficulty);     // 0x5da844, name is a guess, false = there is none
+  char pad188[0x42c - 0x188];
+  float unknown42c;                            // +0x42c, seconds it stays?
+};
 class CBaseButton {
 public:
   char pad0[0x80];
@@ -1096,7 +1128,7 @@ public:
   char pad158[0x1b8 - 0x158];
 };
 class CScreenFactory;
-CBaseScreen *CreateScreen(const std::string &name, int device, CGameSystemPointers *systems);  // 0x59bfd8
+CBloonsBaseScreen *CreateScreen(const std::string &name, int device, CGameSystemPointers *systems);  // 0x59bfd8
 class CScreen {
 public:
   static CScreen *Instance();                    // 0x7a4e2c
@@ -1112,6 +1144,64 @@ public:
   int minWidth;                                  // +0x4c
 };
 struct NamePair { std::string name, value; };
+// What the pop-ups of the game screen are given.
+struct SGameScreenPacket;
+struct SCoopWelcomePopup : public IScreenData {
+  SCoopWelcomePopup(SGameScreenPacket *p) : packet(p) {}
+  SGameScreenPacket *packet;
+};
+struct STowerUnlockScreenData : public IScreenData {
+  unsigned long type;
+  unsigned path, level;
+};
+struct STowerLevelUpData : public IScreenData {
+  unsigned long type;
+  int from, to;
+};
+struct STowerLevelUpBundleData : public IScreenData {
+  std::vector<STowerLevelUpData> towers;
+};
+struct SAchievementPopupData : public IScreenData {
+  SAchievementProgress progress;
+};
+struct SGenericConfirmationScreenData : public IScreenData {
+  SGenericConfirmationScreenData() : delegate(0), noButton("GenericConfirmNo"), yesButton("GenericConfirmYes") {}
+  IButtonDelegate *delegate;
+  std::string text;                            // +0x10
+  std::string title, yes, no;                  // +0x28, which is which is a guess
+  std::string subtitle;                        // +0x70
+  std::string noButton, yesButton;             // +0x88
+};
+struct SWinScreenData : public IScreenData {
+  SWinScreenData()
+      : tokens(0), xp(0), collectibles(0), medal(0), unknown2c(true), extraMedal(false), extraMedal2(false), bossType(0),
+        huntWon(false), hunted(0), preferredScale(1), buildingScale(0), teamScale(1) {}
+  CGameRules *rules;
+  unsigned long monkeyMoney, tokens;           // +0x10
+  unsigned xp;                                 // +0x20
+  int collectibles, medal;                     // +0x24
+  bool unknown2c, extraMedal, extraMedal2;     // +0x2c
+  unsigned long bossType;                      // +0x30
+  bool huntWon;                                // +0x38
+  unsigned long hunted;                        // +0x40
+  float preferredScale, buildingScale, teamScale;  // +0x48
+};
+struct SGameOverScreenPacket : public IScreenData {
+  int mode, why;
+  unsigned long bossType;                      // +0x10
+};
+struct SCoopGameOverScreenPacket : public IScreenData {
+  int mode, why;
+};
+struct SBloonHuntInfoScreenData : public IScreenData {
+  SBloonHuntInfoScreenData() : unknown8(0) {}
+  void *unknown8;
+};
+struct STipsInfo : public IScreenData {
+  int tip;
+};
+bool ShowsTips(CGameSystemPointers *systems, int tip);  // 0x5e9e00, name is a guess
+
 int BadgeCount();                                // 0x3affb8
 const NamePair *Badges();                        // 0x3affc0
 int TrackCount();                                // 0x3afe8c
@@ -1265,7 +1355,7 @@ public:
   void WinTrack();                              // 0x5c75a4
   void ReportProgress();                        // 0x5c7e88
   void OnBossGone();                            // 0x5ca468
-  bool CanGiveAchievement(const std::string &id);  // 0x5cd25c
+  bool CanGiveAchievement(SAchievementProgress a);  // 0x5cd25c
   float TrackProgress();                        // 0x5cd4fc
   void BadgeProgress(std::vector<SAchievementProgress> *out);  // 0x5cd5e8
   SProjectileSkinInfo *GetSkinData(int side);        // 0x5be108
