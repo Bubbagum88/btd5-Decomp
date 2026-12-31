@@ -51,6 +51,8 @@
 // MATCH 0x66dd24 _ZN5boost6detail8function26void_function_obj_invoker1INSt6__ndk19binder1stINS3_10mem_fun1_tIv29CHallOfFameLeaderboardsScreeniEEEEviE6invokeERNS1_15function_bufferEi
 // MATCH 0x66dd40 _ZNSt6__ndk113__vector_baseI6SScoreNS_9allocatorIS1_EEED2Ev
 // MATCH 0x66de00 _ZNSt6__ndk14listIP24CLeaderboardScrollerItemNS_9allocatorIS2_EEE6__sortIPFbS2_S2_EEENS_15__list_iteratorIS2_PvEESB_SB_mRT_
+// MATCH 0x4d33ac _ZN10SChallengeD2Ev
+// MATCH 0x6198f0 _ZNSt6__ndk16vectorI10SChallengeNS_9allocatorIS1_EEED2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

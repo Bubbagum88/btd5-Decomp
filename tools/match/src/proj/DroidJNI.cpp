@@ -43,6 +43,10 @@
 // MATCH 0x7836c0 _Z31MainActivity_nativeInputKeyDownP7_JNIEnvP8_jobjectii
 // MATCH 0x7837f8 _Z29MainActivity_nativeInputKeyUpP7_JNIEnvP8_jobjectii
 // NEAR  0x7825e4 _Z23MainActivity_nativeTickP7_JNIEnvP8_jobject
+// MATCH 0x784438 _ZNSt6__ndk15dequeI11STouchEventNS_9allocatorIS1_EEE19__add_back_capacityEv
+// MATCH 0x784a2c _ZNSt6__ndk114__split_bufferIP11STouchEventNS_9allocatorIS2_EEE9push_backEOS2_
+// MATCH 0x784bd8 _ZNSt6__ndk114__split_bufferIP11STouchEventNS_9allocatorIS2_EEE10push_frontEOS2_
+// MATCH 0x784f90 _ZNSt6__ndk16__treeINS_12__value_typeIjiEENS_19__map_value_compareIjS2_NS_4lessIjEELb1EEENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
 // (same calls and logic; the cancelled-touch block and some registers sit differently)
 // Platform/Droid/DroidJNI.cpp: the calls into Java, loading and registration. MainActivity's other native methods are
 // only declared.
