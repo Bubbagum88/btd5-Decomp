@@ -7,6 +7,7 @@
 // MATCH 0x5815d8 _ZN14CSacrificeTask4DrawEv
 // MATCH 0x581634 _ZN14CSacrificeTask4FireEP6CBloon4Vec2S2_
 // MATCH 0x581960 _ZN14CSacrificeTask13RestartSpriteEv
+// NEAR  0x581a34 _ZN14CSacrificeTask13EnableWeaponsEv
 // MATCH 0x581df8 _ZN14CSacrificeTask6UpdateERKf
 #include "../constants/pixel_formats.h"
 #include <boost/system/error_code.hpp>
@@ -118,25 +119,21 @@ void CSacrificeTask::RestartSprite() {
   }
 }
 
-static inline bool GetTier(unsigned worth, unsigned &tier) {
-  if (worth > 30000) tier = 4;
-  else if (worth > 10000) tier = 3;
-  else if (worth > 4000) tier = 2;
-  else if (worth > 1500) tier = 1;
-  else if (worth > 0) tier = 0;
-  else return false;
-  return true;
-}
+// What the sacrificed towers of a kind must be worth for each of the five weapons.
+static const unsigned kTiers[5] = {0, 1500, 4000, 10000, 30000};
+
+static inline CBaseTower *TowerOf(CWeapon *w) { return w ? w->GetTower() : 0; }
 
 void CSacrificeTask::EnableWeapons() {
   CBaseTower *t = tower;
   unsigned tiers = 0;
   for (int i = 0; i < 5; ++i) {
-    unsigned tier;
-    if (GetTier(worth[i], tier)) {
-      t->weapons[10 + i * 5 + tier]->SetEnabled(true);
-      tiers = tier + tiers + 1;
-    }
+    for (int j = 4; j >= 0; --j)
+      if (worth[i] > kTiers[j]) {
+        t->weapons[10 + i * 5 + j]->SetEnabled(true);
+        tiers += j + 1;
+        break;
+      }
   }
   t->weapons[7]->SetEnabled(true);
   if (t->weapons[19]->IsEnabled()) t->weapons[18]->SetEnabled(true);
@@ -150,8 +147,7 @@ void CSacrificeTask::EnableWeapons() {
   if (GetModifiers().IsWeaponActive(false, 8, t->weapons[8])) {
     t->weapons[8]->SetEnabled(true);
     CWeapon *ability = t->weapons[8]->GetWeapon();
-    CBaseTower *owner = 0;
-    if (ability) owner = ability->GetTower();
+    CBaseTower *owner = TowerOf(ability);
     systems->events->Send(new CTowerAddedManualWeaponEvent(owner, ability));
   }
   unsigned n = t->weapons.size();

@@ -14,7 +14,8 @@ Sources: `tools/match/src/tower/`. Setup, flags and the compare are in `matching
 | 31 weapon task files 0x55e000-0x585000 | 24 files complete | 8 functions in the other 7 |
 
 The NEAR functions were compared by hand: they differ in register choice, instruction order or landing pads, not in
-what they do. The biggest one left: SacrificeTask EnableWeapons 0x581a34.
+what they do. SacrificeTask EnableWeapons 0x581a34 has
+the right length and differs only in the operand order of four additions.
 
 ## Facts found
 - CBaseTower::GetPlace 0x4b9190 asks the modifiers for the width (0x4bda84) for both sides, with the base height as the
@@ -58,6 +59,9 @@ what they do. The biggest one left: SacrificeTask EnableWeapons 0x581a34.
 - A vtable loaded through the GOT belongs to a class whose first out-of-line virtual is in another file.
 - The start-up constants decide which headers a file includes, and their order.
 - A wrong struct size changes stack slots everywhere: check the size of by-value results before trying source variants.
+- An unrolled search from the top of a limits table (`for (int j = 4; j >= 0; --j) if (x > kLimits[j])`) compares the first
+  step as `x < limit + 1`; an if/else chain does not.
+- A number shown as unsigned but cut from a float first (`fcvtzs`) is `(unsigned)(int)(scale * n)`.
 
 ## Open pattern
 `_ZThn416_...On` event thunks keep `sub x19, x0, #416` in the original where this build folds it into the next offset
