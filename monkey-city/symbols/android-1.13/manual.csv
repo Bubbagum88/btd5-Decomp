@@ -37,9 +37,9 @@ addr,name,level
 0x696140,CFlagStringConvertor::RegisterCategory,decompiled
 0xc4c3d8,std::max<float>,decompiled
 0x868d34,CTerrainGenStep_Specials::Place,ported
-0x76a05c,CSpecialItemManager::CSpecialItemManager,ported
-0x76a44c,CSpecialItemManager::~CSpecialItemManager,named
-0x76ba74,CSpecialItemManager::FindItem,named
+0x76a05c,CSpecialItemManager::CSpecialItemManager,decompiled
+0x76a44c,CSpecialItemManager::~CSpecialItemManager,decompiled
+0x76ba74,CSpecialItemManager::FindItem,decompiled
 0x76bab8,CSpecialItemManager::PickRandomItem,decompiled
 0x862128,CTerrainGenerator::CTerrainGenerator,documented
 0x8656b8,boost::make_shared<CTerrainGenStep_Treasure>,decompiled
@@ -75,8 +75,8 @@ addr,name,level
 0x86d34c,CTile::CTile,decompiled
 0x86c540,CTileGrid::CreateTiles,decompiled
 0x8f324c,CTileGrid::GetTile,decompiled
-0x76a4d0,CSpecialItemManager::LoadDefinitionData,documented
-0x861cd4,SpecialItemIdFromString,documented
+0x76a4d0,CSpecialItemManager::LoadDefinitionData,decompiled
+0x861cd4,SpecialItemIdFromString,decompiled
 0x707df0,CBloonManager::FindFirstOnScreen,decompiled
 0x76cc48,CTargetingFilter::Matches,decompiled
 0x779c6c,CBloon::GetRBE,decompiled
@@ -91,10 +91,10 @@ addr,name,level
 0x859cdc,CGameRules::AddTowerCostModifier,decompiled
 0x87d350,UpgradeId,decompiled
 0x803d14,CCityProfile::GetKnowledgeRank,decompiled
-0x6c4ebc,CBuildingDefinitionFactory::Load,documented
-0x6c8e6c,CBuildingDefinition::CBuildingDefinition(copy),named
-0x7877b8,ParseBuildingCategory,documented
-0x2a2db8,_INIT_BuildingCategoryNames,documented
+0x6c4ebc,CBuildingDefinitionFactory::Load,decompiled
+0x6c8e6c,CBuildingDefinition::CBuildingDefinition(copy),decompiled
+0x7877b8,ParseBuildingCategory,decompiled
+0x2a2db8,_INIT_BuildingCategoryNames,decompiled
 0xa69660,BuildTowerPool,decompiled
 0x843550,CTowerPool::Clear,decompiled
 0x8429b8,CTowerPool::GetAvailable,decompiled
@@ -116,8 +116,8 @@ addr,name,level
 0x77fc50,Building::StartUpgrade,named
 0x780364,Building::CancelUpgrade,named
 0x5340d8,_INIT_361,named
-0x67e860,STileReward::BuildForTile,ported
-0x67ecdc,STileReward::STileReward,named
+0x67e860,STileReward::BuildForTile,decompiled
+0x67ecdc,STileReward::STileReward,decompiled
 0x86d45c,CTile::GetCaptureCash,decompiled
 0x86d5a4,CTile::GetCaptureXP,decompiled
 0x86d794,CTile::GetCaptureBloonstones,decompiled
@@ -137,18 +137,18 @@ addr,name,level
 0x7e781c,CCity::AddXP,decompiled
 0x7ffd8c,CCityProfile::AddBloonstones,decompiled
 0x7e9dbc,CCity::AddBloontonium,decompiled
-0x85b420,CTerrainDefinitionBase::CTerrainDefinitionBase,documented
-0x85c2ac,CTerrainDefinition::CTerrainDefinition,named
-0x85c130,CSpecialTerrainDefinition::CSpecialTerrainDefinition,named
-0x85e114,CTerrainDefinitionManager::LoadDefinitionData,documented
-0x85ecf8,CTerrainDefinitionManager::LoadSpecialDefinitionData,documented
-0x860948,CTerrainDefinitionManager::LoadTrackDifficulty,documented
-0x85bcd4,CTerrainDefinitionBase::SetTrackDifficulty,documented
+0x85b420,CTerrainDefinitionBase::CTerrainDefinitionBase,decompiled
+0x85c2ac,CTerrainDefinition::CTerrainDefinition,decompiled
+0x85c130,CSpecialTerrainDefinition::CSpecialTerrainDefinition,decompiled
+0x85e114,CTerrainDefinitionManager::LoadDefinitionData,decompiled
+0x85ecf8,CTerrainDefinitionManager::LoadSpecialDefinitionData,decompiled
+0x860948,CTerrainDefinitionManager::LoadTrackDifficulty,decompiled
+0x85bcd4,CTerrainDefinitionBase::SetTrackDifficulty,decompiled
 0x6814c0,ObfuscatedUInt::Get,decompiled
 0x681300,ObfuscatedUInt64::Get,decompiled
 0xc4c530,Clamp<int>,decompiled
 0xc4c398,Clamp<float>,decompiled
-0x7e7104,CCity::LoadRankGateway,documented
+0x7e7104,CCity::LoadRankGateway,decompiled
 0x7f5040,CCity::FillXP,decompiled
 0x7ea3f0,ObfuscatedDouble::Get,decompiled
 0x7ea268,ObfuscatedDouble::Set,decompiled
@@ -168,7 +168,7 @@ addr,name,level
 0x6f8854,CWeaponFactory::ReadTask,decompiled
 0x66e8bc,JSON_PropertyReader::TryReadFloat,decompiled
 0x66f7bc,JSON_PropertyReader::TryReadBool,decompiled
-0x6e9448,CTowerStatModifier::FromJSON,documented
+0x6e9448,CTowerStatModifier::FromJSON,decompiled
 0xa2cce8,CApplyDamageTask::Apply,decompiled
 0xa2cc74,CApplyDamageTask::CApplyDamageTask,decompiled
 0xa3ac44,CMultiFireTask::Fire,decompiled
@@ -183,9 +183,9 @@ addr,name,level
 0x87fa5c,TowerModifiers::ApplyDamage,decompiled
 0x87fc40,TowerModifiers::ApplyFireCount,decompiled
 0x87ff20,TowerModifiers::CanPopAllBloons,decompiled
-0x6dff84,CTowerBuildingUpgradeDefinitionFactory::Load,ported
-0x6d9518,CResourceBuildingUpgradeDefinitionFactory::Load,ported
-0x6e1700,CTowerUpgradeTierDefinition::CTowerUpgradeTierDefinition,documented
+0x6dff84,CTowerBuildingUpgradeDefinitionFactory::Load,decompiled
+0x6d9518,CResourceBuildingUpgradeDefinitionFactory::Load,decompiled
+0x6e1700,CTowerUpgradeTierDefinition::CTowerUpgradeTierDefinition,decompiled
 0x7a3908,CTowerBuildingUpgradeDefinition::CTowerBuildingUpgradeDefinition,named
 0x788180,HashBuildingId,decompiled
 0xc7bdbc,Fnv1a32,decompiled
@@ -240,22 +240,22 @@ addr,name,level
 0x7157b0,CCityManager::MaxAllowed,decompiled
 0x715364,CCityManager::GetBuildBlockers,decompiled
 0x715928,CCityManager::CountBuildings,decompiled
-0x715b3c,CCityManager::CountMissionTiles,documented
-0x719050,CCityManager::AddBuildingEffects,ported
-0x71894c,CCityManager::RemoveBuildingEffects,documented
+0x715b3c,CCityManager::CountMissionTiles,decompiled
+0x719050,CCityManager::AddBuildingEffects,decompiled
+0x71894c,CCityManager::RemoveBuildingEffects,decompiled
 0x718f34,CCityManager::AddPowerUsed,decompiled
-0x71a2d4,CCityManager::PlaceBuilding,documented
+0x71a2d4,CCityManager::PlaceBuilding,decompiled
 0x71a9d0,CCityManager::CountBananaBarns,decompiled
 0x7194d0,CCityManager::FinishResourceUpgrade,ported
-0x71ac10,CCityManager::BreakBuildingsForDamage,documented
-0x71b444,CCityManager::RemoveBuilding,documented
+0x71ac10,CCityManager::BreakBuildingsForDamage,decompiled
+0x71b444,CCityManager::RemoveBuilding,decompiled
 0x7ff0d8,CPlayerProfile::GetStoredBuildingCount,decompiled
 0x8a808c,CCollectionTimer::ComputeAmount,decompiled
 0x8a79dc,CCollectionTimer::GetPending,decompiled
 0x8a7ad4,CCollectionTimer::CollectCash,decompiled
 0x8a7834,CCollectionTimer::Collect,decompiled
 0x8a7c88,CCollectionTimer::KeepRest,decompiled
-0x8a856c,CCollectionTimer::Update,documented
+0x8a856c,CCollectionTimer::Update,decompiled
 0x8a76d4,CCollectionTimer::Reset,decompiled
 0x6822b8,CITY_FORMULA::BloontoniumMade,decompiled
 0x8ec278,create_building,documented
@@ -264,16 +264,16 @@ addr,name,level
 0x77cf2c,Building::FinishUpgrade,decompiled
 0xaca568,PlaceBuildingAfterTopup,documented
 0x8f3638,CTileGrid::HasOwnedNeighbour,decompiled
-0x8f3974,CTileGrid::RevealAroundOwned,documented
-0x8f3c3c,CTileGrid::RevealAroundTile,documented
+0x8f3974,CTileGrid::RevealAroundOwned,decompiled
+0x8f3c3c,CTileGrid::RevealAroundTile,decompiled
 0xa5d8dc,CCityScreen::OnTileTapped,documented
 0xa5d134,CCityScreen::OnTileHover,documented
 0x715124,CCityManager::OwnsTile,decompiled
 0x714f30,CCityManager::AddOwnedTile,decompiled
 0x706790,CBloonBeaconManager::GetBeaconTile,documented
 0x7456f8,CMVMManager::FindTileAttack,documented
-0x71bb4c,CCityManager::GetTilesAroundCity,documented
-0x71c19c,CCityManager::GetMapBorderTiles,documented
+0x71bb4c,CCityManager::GetTilesAroundCity,decompiled
+0x71c19c,CCityManager::GetMapBorderTiles,decompiled
 0x71ca84,CompareTileDifficulty,decompiled
 0x921e54,CAttackTileInfoPanel::CanSkipBattle,decompiled
 0x921ff8,CAttackTileInfoPanel::HasUsableTower,documented
@@ -291,7 +291,7 @@ addr,name,level
 0x767ac0,RoundManager::SetRound,decompiled
 0x767c14,RoundManager::AddName,decompiled
 0x7681a8,RoundManager::NextRound,decompiled
-0x84386c,CRoundSpawner::GetDuration,decompiled
+0x84386c,CRound::GetDuration,decompiled
 0x85e018,TileDefinitions::GetTrack,decompiled
 0x87d480,HasUpgrade,decompiled
 0x865bfc,CTerrainGenStep_Grass::Run,decompiled
@@ -497,15 +497,15 @@ addr,name,level
 0x8e6558,CBloonWave::~CBloonWave,decompiled
 0x91cd70,CAttackTileInfoPanel::GetCaptureTier,decompiled
 0x922c90,CAttackTileInfoPanel::GetDifficulty,decompiled
-0x8437a8,CRoundSpawner::CRoundSpawner,decompiled
-0x8437c0,CRoundSpawner::~CRoundSpawner,decompiled
-0x8438b0,CRoundSpawner::IsDone,decompiled
-0x8438f4,CRoundSpawner::Add,decompiled
-0x84395c,CRoundSpawner::Update,decompiled
-0x8439b4,CRoundSpawner::Reset,decompiled
-0x8439fc,CRoundSpawner::HasBloon,decompiled
-0x843a44,CRoundSpawner::HasRegen,decompiled
-0x843a88,CRoundSpawner::HasCamo,decompiled
+0x8437a8,CRound::CRound,decompiled
+0x8437c0,CRound::~CRound,decompiled
+0x8438b0,CRound::IsDone,decompiled
+0x8438f4,CRound::Add,decompiled
+0x84395c,CRound::Update,decompiled
+0x8439b4,CRound::Reset,decompiled
+0x8439fc,CRound::HasBloon,decompiled
+0x843a44,CRound::HasRegen,decompiled
+0x843a88,CRound::HasCamo,decompiled
 0x843acc,std::vector<CBloonWave*>::__push_back_slow_path<CBloonWave* const&>,decompiled
 0x86d8a4,CTile::SetEdge,decompiled
 0x86d8b0,CTile::SetOverlay,decompiled
@@ -610,11 +610,11 @@ addr,name,level
 0xacab98,CTileBuildingOverlay::CanPlaceHere,ported
 0xacad58,CTileBuildingOverlay::IsBlocked,documented
 0xacb0ac,CTileBuildingOverlay::TilesAllow,ported
-0x786c44,BuildingDefinition::TerrainAllowed,ported
-0x786f60,BuildingDefinition::TerrainRequired,ported
-0x8f460c,FindObjectInCells,documented
-0x7b7ba0,PlaceStartingBuildings,ported
-0x7e6ac8,CCity::Reset,documented
+0x786c44,BuildingDefinition::TerrainAllowed,decompiled
+0x786f60,BuildingDefinition::TerrainRequired,decompiled
+0x8f460c,FindObjectInCells,decompiled
+0x7b7ba0,PlaceStartingBuildings,decompiled
+0x7e6ac8,CCity::Reset,decompiled
 0xad80e4,CGameScreen::ResetGame,documented
 0xae1c4c,CGameScreen::OnRoundEnded,ported
 0xae3968,CGameScreen::HandleEvent(CBloonPoppedEvent),ported
@@ -2078,3 +2078,411 @@ addr,name,level
 0x7025cc,CWeaponFactory::~CWeaponFactory,decompiled
 0x702474,CWeaponFactory::Prepare,decompiled
 0x702d20,std::vector<float>::__push_back_slow_path<float>,decompiled
+0x6dbbbc,CRoundFactory::Instantiate,decompiled
+0x6daff0,CRoundFactory::CRoundFactory,decompiled
+0x6dbdd0,CRoundFactory::~CRoundFactory,decompiled
+0x6dbe0c,CRoundFactory::~CRoundFactory,decompiled
+0x6dc518,std::enable_if<__is_forward_iterator<SWaveInfo*>::value && is_constructible<SWaveInfo; std::iterator_traits<SWaveInfo*>::reference>::value; void>::type std::vector<SWaveInfo>::assign<SWaveInfo*>,decompiled
+0x6dc904,std::vector<SWaveInfo>::__push_back_slow_path<SWaveInfo const&>,decompiled
+0x6dcaa4,std::vector<SRoundInfo>::__append,decompiled
+0x6dcd74,std::vector<SRoundInfo>::__push_back_slow_path<SRoundInfo const&>,decompiled
+0x6dd004,SRoundInfo::SRoundInfo,decompiled
+0x6d745c,CMonkeyKnowledgeFactory::~CMonkeyKnowledgeFactory,decompiled
+0x6d7464,CMonkeyKnowledgeFactory::~CMonkeyKnowledgeFactory,decompiled
+0x6d7b24,boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<eMonkeyKnowledgeType const; SMonkeyKnowledgeInfo>>; eMonkeyKnowledgeType; SMonkeyKnowledgeInfo; boost::hash<eMonkeyKnowledgeType>; std::equal_to<eMonkeyKnowledgeType>>>::operator[],decompiled
+0x6d8790,std::__sort<bool (*&)(std::pair<int; eMonkeyKnowledgeType> const&; std::pair<int; eMonkeyKnowledgeType> const&); std::pair<int; eMonkeyKnowledgeType>*>,decompiled
+0x6d8d24,std::__sort3<bool (*&)(std::pair<int; eMonkeyKnowledgeType> const&; std::pair<int; eMonkeyKnowledgeType> const&); std::pair<int; eMonkeyKnowledgeType>*>,decompiled
+0x6d8e7c,std::__sort5<bool (*&)(std::pair<int; eMonkeyKnowledgeType> const&; std::pair<int; eMonkeyKnowledgeType> const&); std::pair<int; eMonkeyKnowledgeType>*>,decompiled
+0x6d9070,std::__insertion_sort_incomplete<bool (*&)(std::pair<int; eMonkeyKnowledgeType> const&; std::pair<int; eMonkeyKnowledgeType> const&); std::pair<int; eMonkeyKnowledgeType>*>,decompiled
+0x6d5174,CMonkeyKnowledgeFactory::CMonkeyKnowledgeFactory,decompiled
+0x6d7210,std::vector<std::pair<int; eMonkeyKnowledgeType>>::reserve,decompiled
+0x6d7334,ComesBefore,decompiled
+0x6d7348,CMonkeyKnowledgeFactory::~CMonkeyKnowledgeFactory,decompiled
+0x6d7438,CMonkeyKnowledgeFactory::~CMonkeyKnowledgeFactory,decompiled
+0x6d748c,std::vector<SMonkeyKnowledgeInfo::RulesMod::TowerCost>::reserve,decompiled
+0x6d75b0,std::vector<SMonkeyKnowledgeInfo::RulesMod::UpgradeCost>::reserve,decompiled
+0x6d7710,std::vector<SMonkeyKnowledgeInfo::RulesMod::TowerCost>::__push_back_slow_path<SMonkeyKnowledgeInfo::RulesMod::TowerCost>,decompiled
+0x6d786c,std::vector<SMonkeyKnowledgeInfo::RulesMod::UpgradeCost>::__push_back_slow_path<SMonkeyKnowledgeInfo::RulesMod::UpgradeCost>,decompiled
+0x6d7a0c,CDefinitionFactory<eMonkeyKnowledgeType; SMonkeyKnowledgeInfo>::~CDefinitionFactory,decompiled
+0x6d7a98,CDefinitionFactory<eMonkeyKnowledgeType; SMonkeyKnowledgeInfo>::~CDefinitionFactory,decompiled
+0x6d7dc8,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<eMonkeyKnowledgeType const; SMonkeyKnowledgeInfo>>; eMonkeyKnowledgeType; SMonkeyKnowledgeInfo; boost::hash<eMonkeyKnowledgeType>; std::equal_to<eMonkeyKnowledgeType>>>::reserve_for_insert,decompiled
+0x6d7f60,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<eMonkeyKnowledgeType const; SMonkeyKnowledgeInfo>>; eMonkeyKnowledgeType; SMonkeyKnowledgeInfo; boost::hash<eMonkeyKnowledgeType>; std::equal_to<eMonkeyKnowledgeType>>>::create_buckets,decompiled
+0x6d8078,std::vector<std::pair<int; eMonkeyKnowledgeType>>::__push_back_slow_path<std::pair<int; eMonkeyKnowledgeType>>,decompiled
+0x6d81dc,std::vector<TowerModifier>::__append,decompiled
+0x6d8428,std::vector<TowerModifier>::__swap_out_circular_buffer,decompiled
+0x6d8570,std::vector<SubtaskChange>::vector,decompiled
+0x6d8674,std::enable_if<__is_forward_iterator<SubtaskChange*>::value; void>::type std::vector<SubtaskChange>::__construct_at_end<SubtaskChange*>,decompiled
+0x6d92f4,std::vector<eMonkeyKnowledgeType>::__append,decompiled
+0x6cac98,CGameRuleFactory::Create,decompiled
+0x6caa6c,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<std::basic_string<char; std::char_traits<char>> const; SGameRulesInfo*>>; std::basic_string<char; std::char_traits<char>>; SGameRulesInfo*; boost::hash<std::basic_string<char; std::char_traits<char>>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>>::create_buckets,decompiled
+0x6cab84,CGameRuleFactory::CGameRuleFactory,decompiled
+0x6ce13c,CGameRuleFactory::Instantiate,decompiled
+0x6ce1d8,CBaseFactory<SGameRulesInfo; CGameRules>::~CBaseFactory,decompiled
+0x6ce960,std::__tree<std::__value_type<std::basic_string<char; std::char_traits<char>>; std::vector<unsigned char>>; std::__map_value_compare<std::basic_string<char; std::char_traits<char>>; std::__value_type<std::basic_string<char; std::char_traits<char>>; std::vector<unsigned char>>; std::less<std::basic_string<char; std::char_traits<char>>>; true>; std::allocator<std::__value_type<std::basic_string<char; std::char_traits<char>>; std::vector<unsigned char>>>>::destroy,decompiled
+0x6cf560,std::__tree<std::__value_type<unsigned int; CRoundBonus*>; std::__map_value_compare<unsigned int; std::__value_type<unsigned int; CRoundBonus*>; std::less<unsigned int>; true>>::destroy,decompiled
+0x6cea24,std::__tree_node_base<void*>*& std::__tree<std::__value_type<unsigned int; float>; std::__map_value_compare<unsigned int; std::__value_type<unsigned int; float>; std::less<unsigned int>; true>>::__find_equal<unsigned int>,decompiled
+0x6cebfc,std::__tree_node_base<void*>*& std::__tree<std::__value_type<unsigned long; float>; std::__map_value_compare<unsigned long; std::__value_type<unsigned long; float>; std::less<unsigned long>; true>>::__find_equal<unsigned long>,decompiled
+0x6cedd4,std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::basic_string<char; std::char_traits<char>>; json_spirit::Value_impl<json_spirit::Config_map<std::basic_string<char; std::char_traits<char>>>>>; std::__map_value_compare<std::basic_string<char; std::char_traits<char>>; std::__value_type<std::basic_string<char; std::char_traits<char>>; json_spirit::Value_impl<json_spirit::Config_map<std::basic_string<char; std::char_traits<char>>>>>; std::less<std::basic_string<char; std::char_traits<char>>>; true>; std::allocator<std::__value_type<std::basic_string<char; std::char_traits<char>>; json_spirit::Value_impl<json_spirit::Config_map<std::basic_string<char; std::char_traits<char>>>>>>>::__find_equal<std::basic_string<char; std::char_traits<char>>>,decompiled
+0x6cf084,std::unique_ptr<std::__tree_node<std::__value_type<std::basic_string<char; std::char_traits<char>>; std::vector<unsigned char>>; void*>; std::__tree_node_destructor<std::allocator<std::__tree_node<std::__value_type<std::basic_string<char; std::char_traits<char>>; std::vector<unsigned char>>; void*>>>> std::__tree<std::__value_type<std::basic_string<char; std::char_traits<char>>; std::vector<unsigned char>>; std::__map_value_compare<std::basic_string<char; std::char_traits<char>>; std::__value_type<std::basic_string<char; std::char_traits<char>>; std::vector<unsigned char>>; std::less<std::basic_string<char; std::char_traits<char>>>; true>; std::allocator<std::__value_type<std::basic_string<char; std::char_traits<char>>; std::vector<unsigned char>>>>::__construct_node<std::pair<std::basic_string<char; std::char_traits<char>> const; std::vector<unsigned char>> const&>,decompiled
+0x6cf264,std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::basic_string<char; std::char_traits<char>>; json_spirit::Value_impl<json_spirit::Config_map<std::basic_string<char; std::char_traits<char>>>>>; std::__map_value_compare<std::basic_string<char; std::char_traits<char>>; std::__value_type<std::basic_string<char; std::char_traits<char>>; json_spirit::Value_impl<json_spirit::Config_map<std::basic_string<char; std::char_traits<char>>>>>; std::less<std::basic_string<char; std::char_traits<char>>>; true>; std::allocator<std::__value_type<std::basic_string<char; std::char_traits<char>>; json_spirit::Value_impl<json_spirit::Config_map<std::basic_string<char; std::char_traits<char>>>>>>>::__find_equal<std::basic_string<char; std::char_traits<char>>>,decompiled
+0x6cf388,std::__tree_node_base<void*>*& std::__tree<std::__value_type<unsigned int; CRoundBonus*>; std::__map_value_compare<unsigned int; std::__value_type<unsigned int; CRoundBonus*>; std::less<unsigned int>; true>>::__find_equal<unsigned int>,decompiled
+0x6ce9d8,std::__tree<std::__value_type<unsigned int; float>; std::__map_value_compare<unsigned int; std::__value_type<unsigned int; float>; std::less<unsigned int>; true>>::destroy,decompiled
+0x6cf8e0,std::unique_ptr<std::__tree_node<std::__value_type<std::basic_string<char; std::char_traits<char>>; std::vector<unsigned char>>; void*>; std::__tree_node_destructor<std::allocator<std::__tree_node<std::__value_type<std::basic_string<char; std::char_traits<char>>; std::vector<unsigned char>>; void*>>>> std::__tree<std::__value_type<std::basic_string<char; std::char_traits<char>>; std::vector<unsigned char>>; std::__map_value_compare<std::basic_string<char; std::char_traits<char>>; std::__value_type<std::basic_string<char; std::char_traits<char>>; std::vector<unsigned char>>; std::less<std::basic_string<char; std::char_traits<char>>>; true>; std::allocator<std::__value_type<std::basic_string<char; std::char_traits<char>>; std::vector<unsigned char>>>>::__construct_node<std::piecewise_construct_t const&; std::tuple<std::basic_string<char; std::char_traits<char>> const&>; std::tuple<>>,decompiled
+0x6cfa20,std::vector<unsigned char>::__append,decompiled
+0x6cfb28,std::vector<CRoundBonus*>::__push_back_slow_path<CRoundBonus*>,decompiled
+0x6cfc8c,std::enable_if<__is_forward_iterator<CRoundBonus**>::value && is_constructible<CRoundBonus*; std::iterator_traits<CRoundBonus**>::reference>::value; void>::type std::vector<CRoundBonus*>::assign<CRoundBonus**>,decompiled
+0x6d00bc,boost::unordered::detail::ptr_node<std::pair<std::basic_string<char; std::char_traits<char>> const; SGameRulesInfo*>>* boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<std::basic_string<char; std::char_traits<char>> const; SGameRulesInfo*>>; std::basic_string<char; std::char_traits<char>>; SGameRulesInfo*; boost::hash<std::basic_string<char; std::char_traits<char>>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>>::find_node_impl<std::basic_string<char; std::char_traits<char>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>,decompiled
+0x6d029c,boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<std::basic_string<char; std::char_traits<char>> const; SGameRulesInfo*>>; std::basic_string<char; std::char_traits<char>>; SGameRulesInfo*; boost::hash<std::basic_string<char; std::char_traits<char>>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>>::operator[],decompiled
+0x6cd704,SGameRulesInfo::SGameRulesInfo,decompiled
+0x6cd9e0,SGameRulesInfo::SGameRulesInfo,decompiled
+0x6ce84c,std::vector<signed char>::__append,decompiled
+0x6cf710,SGameRulesInfo::~SGameRulesInfo,decompiled
+0x6cfe24,std::__tree<std::__value_type<unsigned int; CRoundBonus*>; std::__map_value_compare<unsigned int; std::__value_type<unsigned int; CRoundBonus*>; std::less<unsigned int>; true>>::__assign_multi<std::__tree_const_iterator<std::__value_type<unsigned int; CRoundBonus*>; std::__tree_node<std::__value_type<unsigned int; CRoundBonus*>; void*>*; long>>,decompiled
+0x6d0894,CGameSetupFactory::Create,decompiled
+0x6d0780,CGameSetupFactory::CGameSetupFactory,decompiled
+0x6d1630,SGameSetup::SGameSetup,decompiled
+0x6d2538,CGameSetupFactory::Instantiate,decompiled
+0x6d25b0,CBaseFactory<SGameSetup; SGameSetup>::~CBaseFactory,decompiled
+0x6d2c24,STowerSetup::STowerSetup,decompiled
+0x6d3124,std::vector<std::pair<unsigned long; long>>::__push_back_slow_path<std::pair<unsigned long; long>>,decompiled
+0x6d3280,std::vector<double>::__push_back_slow_path<double>,decompiled
+0x6d33e4,std::vector<STowerSetup>::__push_back_slow_path<STowerSetup const&>,decompiled
+0x6d367c,std::__split_buffer<STowerSetup&>::~__split_buffer,decompiled
+0x6d374c,boost::unordered::detail::ptr_node<std::pair<std::basic_string<char; std::char_traits<char>> const; SGameSetup*>>* boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<std::basic_string<char; std::char_traits<char>> const; SGameSetup*>>; std::basic_string<char; std::char_traits<char>>; SGameSetup*; boost::hash<std::basic_string<char; std::char_traits<char>>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>>::find_node_impl<std::basic_string<char; std::char_traits<char>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>,decompiled
+0x6d392c,boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<std::basic_string<char; std::char_traits<char>> const; SGameSetup*>>; std::basic_string<char; std::char_traits<char>>; SGameSetup*; boost::hash<std::basic_string<char; std::char_traits<char>>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>>::operator[],decompiled
+0x6d3b60,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<std::basic_string<char; std::char_traits<char>> const; SGameSetup*>>; std::basic_string<char; std::char_traits<char>>; SGameSetup*; boost::hash<std::basic_string<char; std::char_traits<char>>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>>::reserve_for_insert,decompiled
+0x6d3cf8,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<std::basic_string<char; std::char_traits<char>> const; SGameSetup*>>; std::basic_string<char; std::char_traits<char>>; SGameSetup*; boost::hash<std::basic_string<char; std::char_traits<char>>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>>::create_buckets,decompiled
+0x6d1848,std::enable_if<__is_forward_iterator<std::__wrap_iter<std::pair<unsigned long; long>*>>::value && is_constructible<std::pair<unsigned long; long>; std::iterator_traits<std::__wrap_iter<std::pair<unsigned long; long>*>>::reference>::value; std::__wrap_iter<std::pair<unsigned long; long>*>>::type std::vector<std::pair<unsigned long; long>>::insert<std::__wrap_iter<std::pair<unsigned long; long>*>>,decompiled
+0x6d1f3c,std::enable_if<__is_forward_iterator<std::__wrap_iter<std::basic_string<char; std::char_traits<char>>*>>::value && is_constructible<std::basic_string<char; std::char_traits<char>>; std::iterator_traits<std::__wrap_iter<std::basic_string<char; std::char_traits<char>>*>>::reference>::value; std::__wrap_iter<std::basic_string<char; std::char_traits<char>>*>>::type std::vector<std::basic_string<char; std::char_traits<char>>; std::allocator<std::basic_string<char; std::char_traits<char>>>>::insert<std::__wrap_iter<std::basic_string<char; std::char_traits<char>>*>>,decompiled
+0x6dd8b0,CSpecialMissionDefinitionFactory::Load,decompiled
+0x6dd884,CSpecialMissionDefinitionFactory::CSpecialMissionDefinitionFactory,decompiled
+0x6df0c8,SSpecialMissionDefinition::SSpecialMissionDefinition,decompiled
+0x6df304,SSpecialMissionDefinition::operator=,decompiled
+0x6df594,CDefinitionFactory<eSpecialTerrainType; SSpecialMissionDefinition>::~CDefinitionFactory,decompiled
+0x6df604,std::enable_if<__is_forward_iterator<unsigned int*>::value && is_constructible<unsigned int; std::iterator_traits<unsigned int*>::reference>::value; void>::type std::vector<unsigned int>::assign<unsigned int*>,decompiled
+0x6df79c,CDefinitionFactory<eSpecialTerrainType; SSpecialMissionDefinition>::~CDefinitionFactory,decompiled
+0x6df80c,CSpecialMissionDefinitionFactory::~CSpecialMissionDefinitionFactory,decompiled
+0x6df87c,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<eSpecialTerrainType const; SSpecialMissionDefinition>>; eSpecialTerrainType; SSpecialMissionDefinition; boost::hash<eSpecialTerrainType>; std::equal_to<eSpecialTerrainType>>>::delete_node,decompiled
+0x6df91c,std::vector<unsigned int>::__push_back_slow_path<unsigned int const&>,decompiled
+0x6dfa80,boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<eSpecialTerrainType const; SSpecialMissionDefinition>>; eSpecialTerrainType; SSpecialMissionDefinition; boost::hash<eSpecialTerrainType>; std::equal_to<eSpecialTerrainType>>>::operator[],decompiled
+0x6dfc14,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<eSpecialTerrainType const; SSpecialMissionDefinition>>; eSpecialTerrainType; SSpecialMissionDefinition; boost::hash<eSpecialTerrainType>; std::equal_to<eSpecialTerrainType>>>::reserve_for_insert,decompiled
+0x6dfdac,boost::unordered::detail::node_tmp<std::allocator<boost::unordered::detail::ptr_node<std::pair<eSpecialTerrainType const; SSpecialMissionDefinition>>>>::~node_tmp,decompiled
+0x6dfe40,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<eSpecialTerrainType const; SSpecialMissionDefinition>>; eSpecialTerrainType; SSpecialMissionDefinition; boost::hash<eSpecialTerrainType>; std::equal_to<eSpecialTerrainType>>>::create_buckets,decompiled
+0x787778,BuildingCategoryText,decompiled
+0x787798,DecorationCategoryText,decompiled
+0x788234,BuildingNameFromId,decompiled
+0x786304,CBuildingDefinition::CBuildingDefinition,decompiled
+0x7873f4,CBuildingDefinition::TowerNameCount,decompiled
+0x787520,CBuildingDefinition::RequirementCount,decompiled
+0x78753c,CBuildingDefinition::GetRequirement,decompiled
+0x78764c,CBuildingDefinition::TerrainCount,decompiled
+0x787668,CBuildingDefinition::GetTerrain,decompiled
+0x787ad8,BuildingCategoryName,decompiled
+0x787be4,DecorationCategoryFromString,decompiled
+0x788074,DecorationCategoryName,decompiled
+0x7882b0,GetBuildingIds,decompiled
+0x6dff58,CTowerBuildingUpgradeDefinitionFactory::CTowerBuildingUpgradeDefinitionFactory,decompiled
+0x6e147c,std::basic_string<char; std::char_traits<char>> StringHelper::Format<int; int>,decompiled
+0x6e1de4,CDefinitionFactory<std::basic_string<char; std::char_traits<char>>; CTowerBuildingUpgradeDefinition>::~CDefinitionFactory,decompiled
+0x6e1e84,CDefinitionFactory<std::basic_string<char; std::char_traits<char>>; CTowerBuildingUpgradeDefinition>::~CDefinitionFactory,decompiled
+0x6e1ea8,CTowerBuildingUpgradeDefinitionFactory::~CTowerBuildingUpgradeDefinitionFactory,decompiled
+0x6e1ecc,std::basic_string<char; std::char_traits<char>> StringHelper::FormatNext<int; int>,decompiled
+0x6e2050,std::vector<TowerUpgradeResearch*>::__push_back_slow_path<TowerUpgradeResearch*>,decompiled
+0x6e21b4,boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<std::basic_string<char; std::char_traits<char>> const; CTowerBuildingUpgradeDefinition>>; std::basic_string<char; std::char_traits<char>>; CTowerBuildingUpgradeDefinition; boost::hash<std::basic_string<char; std::char_traits<char>>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>>::operator[],decompiled
+0x6e2370,boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<std::basic_string<char; std::char_traits<char>> const; CTowerBuildingUpgradeDefinition>>; std::basic_string<char; std::char_traits<char>>; CTowerBuildingUpgradeDefinition; boost::hash<std::basic_string<char; std::char_traits<char>>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>>::resize_and_add_node,decompiled
+0x6e2448,boost::unordered::detail::ptr_node<std::pair<std::basic_string<char; std::char_traits<char>> const; CTowerBuildingUpgradeDefinition>>* boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<std::basic_string<char; std::char_traits<char>> const; CTowerBuildingUpgradeDefinition>>; std::basic_string<char; std::char_traits<char>>; CTowerBuildingUpgradeDefinition; boost::hash<std::basic_string<char; std::char_traits<char>>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>>::find_node_impl<std::basic_string<char; std::char_traits<char>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>,decompiled
+0x6e2628,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<std::basic_string<char; std::char_traits<char>> const; CTowerBuildingUpgradeDefinition>>; std::basic_string<char; std::char_traits<char>>; CTowerBuildingUpgradeDefinition; boost::hash<std::basic_string<char; std::char_traits<char>>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>>::reserve_for_insert,decompiled
+0x6e27c0,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<std::basic_string<char; std::char_traits<char>> const; CTowerBuildingUpgradeDefinition>>; std::basic_string<char; std::char_traits<char>>; CTowerBuildingUpgradeDefinition; boost::hash<std::basic_string<char; std::char_traits<char>>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>>::create_buckets,decompiled
+0x6da8c4,std::enable_if<__is_forward_iterator<ResourceUpgradeTier**>::value && is_constructible<ResourceUpgradeTier*; std::iterator_traits<ResourceUpgradeTier**>::reference>::value; void>::type std::vector<ResourceUpgradeTier*>::assign<ResourceUpgradeTier**>,decompiled
+0x6d9484,CResourceBuildingUpgradeDefinitionFactory::CResourceBuildingUpgradeDefinitionFactory,decompiled
+0x6da658,CResourceBuildingUpgradeDefinition::CResourceBuildingUpgradeDefinition,decompiled
+0x6da7e0,CDefinitionFactory<unsigned int; CResourceBuildingUpgradeDefinition>::~CDefinitionFactory,decompiled
+0x6da8a0,CDefinitionFactory<unsigned int; CResourceBuildingUpgradeDefinition>::~CDefinitionFactory,decompiled
+0x6daa5c,CResourceBuildingUpgradeDefinitionFactory::~CResourceBuildingUpgradeDefinitionFactory,decompiled
+0x6daa80,std::vector<ResourceUpgradeTier*>::__push_back_slow_path<ResourceUpgradeTier*>,decompiled
+0x6dabe4,boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const; CResourceBuildingUpgradeDefinition>>; unsigned int; CResourceBuildingUpgradeDefinition; boost::hash<unsigned int>; std::equal_to<unsigned int>>>::resize_and_add_node,decompiled
+0x6dace0,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const; CResourceBuildingUpgradeDefinition>>; unsigned int; CResourceBuildingUpgradeDefinition; boost::hash<unsigned int>; std::equal_to<unsigned int>>>::reserve_for_insert,decompiled
+0x6daed8,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const; CResourceBuildingUpgradeDefinition>>; unsigned int; CResourceBuildingUpgradeDefinition; boost::hash<unsigned int>; std::equal_to<unsigned int>>>::create_buckets,decompiled
+0x297d78,_GLOBAL__sub_I_BloonResearch.cpp,decompiled
+0x77c17c,BloonResearchFromString,decompiled
+0x77c3f8,BloonResearchName,decompiled
+0x77c504,BloonResearchIcon,decompiled
+0x77b65c,CBloonResearchData::CBloonResearchData,decompiled
+0x77bbc0,CBloonResearchData::CBloonResearchData,decompiled
+0x77c178,CBloonResearchData::~CBloonResearchData,decompiled
+0x77c610,BloonResearchFlag,decompiled
+0x65ea68,std::basic_string<char; std::char_traits<char>> StringHelper::Format<char const*>,decompiled
+0x6c4e20,CBuildingDefinitionFactory::CBuildingDefinitionFactory,decompiled
+0x6c9870,CBuildingDefinition::~CBuildingDefinition,decompiled
+0x6c9ac0,CBuildingDefinitionFactory::~CBuildingDefinitionFactory,decompiled
+0x6c9b8c,CBuildingDefinitionFactory::~CBuildingDefinitionFactory,decompiled
+0x6c9fd8,std::enable_if<__is_forward_iterator<eSpecialTerrainType*>::value && is_constructible<eSpecialTerrainType; std::iterator_traits<eSpecialTerrainType*>::reference>::value; void>::type std::vector<eSpecialTerrainType>::assign<eSpecialTerrainType*>,decompiled
+0x6ca170,CDefinitionFactory<unsigned int; CBuildingDefinition>::~CDefinitionFactory,decompiled
+0x6ca1fc,CDefinitionFactory<unsigned int; CBuildingDefinition>::~CDefinitionFactory,decompiled
+0x6ca288,std::__tree<std::__value_type<std::basic_string<char; std::char_traits<char>>; unsigned int>; std::__map_value_compare<std::basic_string<char; std::char_traits<char>>; std::__value_type<std::basic_string<char; std::char_traits<char>>; unsigned int>; std::less<std::basic_string<char; std::char_traits<char>>>; true>; std::allocator<std::__value_type<std::basic_string<char; std::char_traits<char>>; unsigned int>>>::__count_unique<std::basic_string<char; std::char_traits<char>>>,decompiled
+0x6ca374,std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::basic_string<char; std::char_traits<char>>; json_spirit::Value_impl<json_spirit::Config_map<std::basic_string<char; std::char_traits<char>>>>>; std::__map_value_compare<std::basic_string<char; std::char_traits<char>>; std::__value_type<std::basic_string<char; std::char_traits<char>>; json_spirit::Value_impl<json_spirit::Config_map<std::basic_string<char; std::char_traits<char>>>>>; std::less<std::basic_string<char; std::char_traits<char>>>; true>; std::allocator<std::__value_type<std::basic_string<char; std::char_traits<char>>; json_spirit::Value_impl<json_spirit::Config_map<std::basic_string<char; std::char_traits<char>>>>>>>::__find_equal<std::basic_string<char; std::char_traits<char>>>,decompiled
+0x6ca498,std::unique_ptr<std::__tree_node<std::__value_type<std::basic_string<char; std::char_traits<char>>; unsigned int>; void*>; std::__tree_node_destructor<std::allocator<std::__tree_node<std::__value_type<std::basic_string<char; std::char_traits<char>>; unsigned int>; void*>>>> std::__tree<std::__value_type<std::basic_string<char; std::char_traits<char>>; unsigned int>; std::__map_value_compare<std::basic_string<char; std::char_traits<char>>; std::__value_type<std::basic_string<char; std::char_traits<char>>; unsigned int>; std::less<std::basic_string<char; std::char_traits<char>>>; true>; std::allocator<std::__value_type<std::basic_string<char; std::char_traits<char>>; unsigned int>>>::__construct_node<std::piecewise_construct_t const&; std::tuple<std::basic_string<char; std::char_traits<char>> const&>; std::tuple<>>,decompiled
+0x6ca5b8,std::vector<eSpecialTerrainType>::__push_back_slow_path<eSpecialTerrainType const&>,decompiled
+0x6ca71c,boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const; CBuildingDefinition>>; unsigned int; CBuildingDefinition; boost::hash<unsigned int>; std::equal_to<unsigned int>>>::operator[],decompiled
+0x6c49b0,boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<eBloonResearchType const; CBloonResearchData>>; eBloonResearchType; CBloonResearchData; boost::hash<eBloonResearchType>; std::equal_to<eBloonResearchType>>>::operator[],decompiled
+0x6c3bb4,CBloonResearchDataFactory::Load,decompiled
+0x6c3b88,CBloonResearchDataFactory::CBloonResearchDataFactory,decompiled
+0x6c480c,CDefinitionFactory<eBloonResearchType; CBloonResearchData>::~CDefinitionFactory,decompiled
+0x6c4898,CDefinitionFactory<eBloonResearchType; CBloonResearchData>::~CDefinitionFactory,decompiled
+0x6c4924,CBloonResearchDataFactory::~CBloonResearchDataFactory,decompiled
+0x6c4b28,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<eBloonResearchType const; CBloonResearchData>>; eBloonResearchType; CBloonResearchData; boost::hash<eBloonResearchType>; std::equal_to<eBloonResearchType>>>::reserve_for_insert,decompiled
+0x6c4cc0,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<eBloonResearchType const; CBloonResearchData>>; eBloonResearchType; CBloonResearchData; boost::hash<eBloonResearchType>; std::equal_to<eBloonResearchType>>>::create_buckets,decompiled
+0x6d3e10,CMonkeyKnowledgeBountyFactory::CMonkeyKnowledgeBountyFactory,decompiled
+0x6d41e0,CMonkeyKnowledgeBountyFactory::Load,decompiled
+0x6d47cc,CMonkeyKnowledgeBountyFactory::~CMonkeyKnowledgeBountyFactory,decompiled
+0x6d4114,CMonkeyKnowledgeBountyFactory::GetTypes,decompiled
+0x6d474c,CMonkeyKnowledgeBountyFactory::~CMonkeyKnowledgeBountyFactory,decompiled
+0x6d4788,CMonkeyKnowledgeBountyFactory::~CMonkeyKnowledgeBountyFactory,decompiled
+0x6d4804,CMonkeyKnowledgeBountyFactory::~CMonkeyKnowledgeBountyFactory,decompiled
+0x6d4844,CDefinitionFactory<eMonkeyKnowledgeBountyType; SMonkeyKnowledgeBountyInfo>::~CDefinitionFactory,decompiled
+0x6d48f4,CDefinitionFactory<eMonkeyKnowledgeBountyType; SMonkeyKnowledgeBountyInfo>::~CDefinitionFactory,decompiled
+0x6d4918,std::vector<eMonkeyKnowledgeBountyType>::__push_back_slow_path<eMonkeyKnowledgeBountyType const&>,decompiled
+0x6d4a7c,boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<eMonkeyKnowledgeBountyType const; SMonkeyKnowledgeBountyInfo>>; eMonkeyKnowledgeBountyType; SMonkeyKnowledgeBountyInfo; boost::hash<eMonkeyKnowledgeBountyType>; std::equal_to<eMonkeyKnowledgeBountyType>>>::operator[],decompiled
+0x6d4b84,boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<eMonkeyKnowledgeBountyType const; SMonkeyKnowledgeBountyInfo>>; eMonkeyKnowledgeBountyType; SMonkeyKnowledgeBountyInfo; boost::hash<eMonkeyKnowledgeBountyType>; std::equal_to<eMonkeyKnowledgeBountyType>>>::resize_and_add_node,decompiled
+0x6d4c6c,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<eMonkeyKnowledgeBountyType const; SMonkeyKnowledgeBountyInfo>>; eMonkeyKnowledgeBountyType; SMonkeyKnowledgeBountyInfo; boost::hash<eMonkeyKnowledgeBountyType>; std::equal_to<eMonkeyKnowledgeBountyType>>>::reserve_for_insert,decompiled
+0x6d4e04,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<eMonkeyKnowledgeBountyType const; SMonkeyKnowledgeBountyInfo>>; eMonkeyKnowledgeBountyType; SMonkeyKnowledgeBountyInfo; boost::hash<eMonkeyKnowledgeBountyType>; std::equal_to<eMonkeyKnowledgeBountyType>>>::create_buckets,decompiled
+0x862028,DirectionOf,decompiled
+0x8615c8,GroundFromName,decompiled
+0x861ac4,SpecialTerrainFromName,decompiled
+0x8619b4,TerrainName,decompiled
+0x861bcc,SpecialTerrainName,decompiled
+0x7141ec,CCityManager::CCityManager,decompiled
+0x714af4,CAttackContext::~CAttackContext,decompiled
+0x721f38,CAttackContext::~CAttackContext,decompiled
+0x714b54,CCityManager::~CCityManager,decompiled
+0x71506c,CCityManager::GetOwnedTiles,decompiled
+0x715e34,CCityManager::GetBuyable,decompiled
+0x721fa0,std::__tree<std::__value_type<unsigned int; int>; std::__map_value_compare<unsigned int; std::__value_type<unsigned int; int>; std::less<unsigned int>; true>>::destroy,decompiled
+0x721fec,std::__tree<std::__value_type<int; int>; std::__map_value_compare<int; std::__value_type<int; int>; std::less<int>; true>>::destroy,decompiled
+0x7234d4,std::pair<boost::unordered::iterator_detail::c_iterator<boost::unordered::detail::ptr_node<int>>; bool> boost::unordered::detail::table_impl<boost::unordered::detail::set<std::allocator<int>; int; boost::hash<int>; std::equal_to<int>>>::emplace_impl<int const&>,decompiled
+0x71c3e0,CCityManager::GetTileForIncomingAttack,decompiled
+0x71e3c8,CCityManager::CountTerrainTiles,decompiled
+0x723614,boost::unordered::detail::table<boost::unordered::detail::set<std::allocator<int>; int; boost::hash<int>; std::equal_to<int>>>::reserve_for_insert,decompiled
+0x72380c,boost::unordered::detail::table<boost::unordered::detail::set<std::allocator<int>; int; boost::hash<int>; std::equal_to<int>>>::create_buckets,decompiled
+0x723924,std::pair<boost::unordered::iterator_detail::c_iterator<boost::unordered::detail::ptr_node<int>>; bool> boost::unordered::detail::table_impl<boost::unordered::detail::set<std::allocator<int>; int; boost::hash<int>; std::equal_to<int>>>::emplace_impl<int>,decompiled
+0x7243c4,std::__sort4<bool (*&)(CTile const*; CTile const*); CTile**>,decompiled
+0x7b8308,SavedCity::Build,decompiled
+0x719ee0,CCityManager::LoadBuildingForLevel,decompiled
+0x71ba30,CCityManager::ForgetBuilding,decompiled
+0x719cd8,CCityManager::FindResourceUpgrade,decompiled
+0x719d48,CResourceEvent::CResourceEvent,decompiled
+0x71b6d8,CityState::RemoveBuilding,decompiled
+0x722038,RefreshBuildingGraphic::~RefreshBuildingGraphic,decompiled
+0x72203c,CResourceEvent::~CResourceEvent,decompiled
+0x722090,CResourceEvent::~CResourceEvent,decompiled
+0x7220e0,CBuildingDemolishComplete::~CBuildingDemolishComplete,decompiled
+0x7e9574,CCity::HighestUpgrade,decompiled
+0x71b03c,CCityManager::BreakRandomBuildings,decompiled
+0x85de34,CTerrainDefinitionManager::CTerrainDefinitionManager,decompiled
+0x85de54,CTerrainDefinitionManager::~CTerrainDefinitionManager,decompiled
+0x85e0e0,CTerrainDefinitionManager::Load,decompiled
+0x85ff20,CTerrainDefinitionManager::LoadTowers,decompiled
+0x8611a0,CTerrainDefinitionManager::FindByTrack,decompiled
+0x86139c,CTerrainDefinitionManager::GetSpecials,decompiled
+0x861464,std::vector<CSpecialTerrainDefinition const*>::__push_back_slow_path<CSpecialTerrainDefinition const*>,decompiled
+0x67f71c,RewardForBattle,decompiled
+0x67f5c0,CashForTileKind,decompiled
+0x67ffc0,operator+,decompiled
+0x67ffec,TileReward::operator+=,decompiled
+0x680970,TileReward::TileReward,decompiled
+0x722b58,boost::detail::sp_counted_impl_pd<NKMassUserLookup*; boost::detail::sp_ms_deleter<NKMassUserLookup>>::~sp_counted_impl_pd,decompiled
+0x722c00,boost::detail::sp_counted_impl_pd<NKMassUserLookup*; boost::detail::sp_ms_deleter<NKMassUserLookup>>::~sp_counted_impl_pd,decompiled
+0x722ca8,boost::detail::sp_counted_impl_pd<NKMassUserLookup*; boost::detail::sp_ms_deleter<NKMassUserLookup>>::dispose,decompiled
+0x722e14,NKUserInfo::~NKUserInfo,decompiled
+0x7163e8,CCityManager::LoadData,decompiled
+0x7166bc,boost::make_shared<CAssetBag>,decompiled
+0x7168e4,boost::make_shared<CAvatarLibrary>,decompiled
+0x716a44,CCityManager::LoadBuildingDefinitions,decompiled
+0x716e48,CCityManager::LoadResourceUpgrades,decompiled
+0x717050,CCityManager::LoadTowerUpgrades,decompiled
+0x717350,CCityManager::LoadBloonResearch,decompiled
+0x71755c,CCityManager::LoadSpecialMissions,decompiled
+0x71775c,boost::make_shared<NKMassUserLookup>,decompiled
+0x7178a4,CCityManager::CreateBuildingGraphics,decompiled
+0x7179ac,boost::make_shared<CBuildingGraphicStore>,decompiled
+0x717dcc,CCityManager::ReloadBuildingGraphics,decompiled
+0x722ed4,boost::detail::sp_pointer_construct<CBuildingDefinitionFactory; CBuildingDefinitionFactory>,decompiled
+0x7230c4,boost::detail::sp_pointer_construct<CResourceBuildingUpgradeDefinitionFactory; CResourceBuildingUpgradeDefinitionFactory>,decompiled
+0x7231c8,boost::detail::sp_pointer_construct<CTowerBuildingUpgradeDefinitionFactory; CTowerBuildingUpgradeDefinitionFactory>,decompiled
+0x7232cc,boost::detail::sp_pointer_construct<CBloonResearchDataFactory; CBloonResearchDataFactory>,decompiled
+0x7233d0,boost::detail::sp_pointer_construct<CSpecialMissionDefinitionFactory; CSpecialMissionDefinitionFactory>,decompiled
+0x722980,boost::detail::sp_counted_impl_pd<CAssetBag*; boost::detail::sp_ms_deleter<CAssetBag>>::~sp_counted_impl_pd,decompiled
+0x7229c8,boost::detail::sp_counted_impl_pd<CAssetBag*; boost::detail::sp_ms_deleter<CAssetBag>>::~sp_counted_impl_pd,decompiled
+0x722a10,boost::detail::sp_counted_impl_pd<CAssetBag*; boost::detail::sp_ms_deleter<CAssetBag>>::dispose,decompiled
+0x722a48,boost::detail::sp_counted_impl_pd<CAssetBag*; boost::detail::sp_ms_deleter<CAssetBag>>::get_deleter,decompiled
+0x722a64,boost::detail::sp_counted_impl_pd<CAssetBag*; boost::detail::sp_ms_deleter<CAssetBag>>::get_untyped_deleter,decompiled
+0x722a6c,boost::detail::sp_counted_impl_pd<CAvatarLibrary*; boost::detail::sp_ms_deleter<CAvatarLibrary>>::~sp_counted_impl_pd,decompiled
+0x722ab4,boost::detail::sp_counted_impl_pd<CAvatarLibrary*; boost::detail::sp_ms_deleter<CAvatarLibrary>>::~sp_counted_impl_pd,decompiled
+0x722afc,boost::detail::sp_counted_impl_pd<CAvatarLibrary*; boost::detail::sp_ms_deleter<CAvatarLibrary>>::dispose,decompiled
+0x722b34,boost::detail::sp_counted_impl_pd<CAvatarLibrary*; boost::detail::sp_ms_deleter<CAvatarLibrary>>::get_deleter,decompiled
+0x722b50,boost::detail::sp_counted_impl_pd<CAvatarLibrary*; boost::detail::sp_ms_deleter<CAvatarLibrary>>::get_untyped_deleter,decompiled
+0x722d40,boost::detail::sp_counted_impl_pd<NKMassUserLookup*; boost::detail::sp_ms_deleter<NKMassUserLookup>>::get_deleter,decompiled
+0x722d5c,boost::detail::sp_counted_impl_pd<NKMassUserLookup*; boost::detail::sp_ms_deleter<NKMassUserLookup>>::get_untyped_deleter,decompiled
+0x722fac,boost::detail::sp_counted_impl_p<CBuildingDefinitionFactory>::~sp_counted_impl_p,decompiled
+0x722fb0,boost::detail::sp_counted_impl_p<CBuildingDefinitionFactory>::dispose,decompiled
+0x722fc8,boost::detail::sp_counted_impl_p<CBuildingDefinitionFactory>::get_deleter,decompiled
+0x722fd0,boost::detail::sp_counted_impl_p<CBuildingDefinitionFactory>::get_untyped_deleter,decompiled
+0x722fd8,boost::detail::sp_counted_impl_pd<CBuildingGraphicStore*; boost::detail::sp_ms_deleter<CBuildingGraphicStore>>::~sp_counted_impl_pd,decompiled
+0x723020,boost::detail::sp_counted_impl_pd<CBuildingGraphicStore*; boost::detail::sp_ms_deleter<CBuildingGraphicStore>>::~sp_counted_impl_pd,decompiled
+0x723068,boost::detail::sp_counted_impl_pd<CBuildingGraphicStore*; boost::detail::sp_ms_deleter<CBuildingGraphicStore>>::dispose,decompiled
+0x7230a0,boost::detail::sp_counted_impl_pd<CBuildingGraphicStore*; boost::detail::sp_ms_deleter<CBuildingGraphicStore>>::get_deleter,decompiled
+0x7230bc,boost::detail::sp_counted_impl_pd<CBuildingGraphicStore*; boost::detail::sp_ms_deleter<CBuildingGraphicStore>>::get_untyped_deleter,decompiled
+0x72319c,boost::detail::sp_counted_impl_p<CResourceBuildingUpgradeDefinitionFactory>::~sp_counted_impl_p,decompiled
+0x7231a0,boost::detail::sp_counted_impl_p<CResourceBuildingUpgradeDefinitionFactory>::dispose,decompiled
+0x7231b8,boost::detail::sp_counted_impl_p<CResourceBuildingUpgradeDefinitionFactory>::get_deleter,decompiled
+0x7231c0,boost::detail::sp_counted_impl_p<CResourceBuildingUpgradeDefinitionFactory>::get_untyped_deleter,decompiled
+0x7232a0,boost::detail::sp_counted_impl_p<CTowerBuildingUpgradeDefinitionFactory>::~sp_counted_impl_p,decompiled
+0x7232a4,boost::detail::sp_counted_impl_p<CTowerBuildingUpgradeDefinitionFactory>::dispose,decompiled
+0x7232bc,boost::detail::sp_counted_impl_p<CTowerBuildingUpgradeDefinitionFactory>::get_deleter,decompiled
+0x7232c4,boost::detail::sp_counted_impl_p<CTowerBuildingUpgradeDefinitionFactory>::get_untyped_deleter,decompiled
+0x7233a4,boost::detail::sp_counted_impl_p<CBloonResearchDataFactory>::~sp_counted_impl_p,decompiled
+0x7233a8,boost::detail::sp_counted_impl_p<CBloonResearchDataFactory>::dispose,decompiled
+0x7233c0,boost::detail::sp_counted_impl_p<CBloonResearchDataFactory>::get_deleter,decompiled
+0x7233c8,boost::detail::sp_counted_impl_p<CBloonResearchDataFactory>::get_untyped_deleter,decompiled
+0x7234a8,boost::detail::sp_counted_impl_p<CSpecialMissionDefinitionFactory>::~sp_counted_impl_p,decompiled
+0x7234ac,boost::detail::sp_counted_impl_p<CSpecialMissionDefinitionFactory>::dispose,decompiled
+0x7234c4,boost::detail::sp_counted_impl_p<CSpecialMissionDefinitionFactory>::get_deleter,decompiled
+0x7234cc,boost::detail::sp_counted_impl_p<CSpecialMissionDefinitionFactory>::get_untyped_deleter,decompiled
+0x713338,boost::detail::sp_counted_base::~sp_counted_base,decompiled
+0x722d64,std::__tree<std::__value_type<std::basic_string<char; std::char_traits<char>>; NKUserEntry>; std::__map_value_compare<std::basic_string<char; std::char_traits<char>>; std::__value_type<std::basic_string<char; std::char_traits<char>>; NKUserEntry>; std::less<std::basic_string<char; std::char_traits<char>>>; true>; std::allocator<std::__value_type<std::basic_string<char; std::char_traits<char>>; NKUserEntry>>>::destroy,decompiled
+0x85c418,CTerrainDefinition::SetTowers,decompiled
+0x85c46c,CTerrainDefinitionBase::~CTerrainDefinitionBase,decompiled
+0x85c538,CTerrainDefinitionBase::~CTerrainDefinitionBase,decompiled
+0x85c55c,CSpecialTerrainDefinition::~CSpecialTerrainDefinition,decompiled
+0x85c5e8,CSpecialTerrainDefinition::~CSpecialTerrainDefinition,decompiled
+0x85c67c,CTerrainDefinition::~CTerrainDefinition,decompiled
+0x85c744,CTerrainDefinition::~CTerrainDefinition,decompiled
+0x85c768,std::vector<std::pair<std::basic_string<char; std::char_traits<char>>; float>; std::allocator<std::pair<std::basic_string<char; std::char_traits<char>>; float>>>::__push_back_slow_path<std::pair<std::basic_string<char; std::char_traits<char>>; float>>,decompiled
+0x85c930,std::__stable_sort<EasierTrack&; std::__wrap_iter<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>>,decompiled
+0x85cb5c,std::__insertion_sort<EasierTrack&; std::__wrap_iter<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>>,decompiled
+0x85ccf4,std::__stable_sort_move<EasierTrack&; std::__wrap_iter<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>>,decompiled
+0x85cf64,std::__merge_move_assign<EasierTrack&; std::pair<std::basic_string<char; std::char_traits<char>>; float>*; std::pair<std::basic_string<char; std::char_traits<char>>; float>*; std::__wrap_iter<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>>,decompiled
+0x85d124,std::__inplace_merge<EasierTrack&; std::__wrap_iter<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>>,decompiled
+0x85d4cc,std::__insertion_sort_move<EasierTrack&; std::__wrap_iter<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>>,decompiled
+0x85d688,std::__buffered_inplace_merge<EasierTrack&; std::__wrap_iter<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>>,decompiled
+0x85d7f0,std::__half_inplace_merge<EasierTrack; std::pair<std::basic_string<char; std::char_traits<char>>; float>*; std::__wrap_iter<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>; std::__wrap_iter<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>>,decompiled
+0x85d968,std::__half_inplace_merge<std::__negate<EasierTrack&>; std::reverse_iterator<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>; std::reverse_iterator<std::__wrap_iter<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>>; std::reverse_iterator<std::__wrap_iter<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>>>,decompiled
+0x85daf4,std::enable_if<__is_forward_iterator<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>::value && is_constructible<std::pair<std::basic_string<char; std::char_traits<char>>; float>; std::iterator_traits<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>::reference>::value; void>::type std::vector<std::pair<std::basic_string<char; std::char_traits<char>>; float>; std::allocator<std::pair<std::basic_string<char; std::char_traits<char>>; float>>>::assign<std::pair<std::basic_string<char; std::char_traits<char>>; float>*>,decompiled
+0x71cb54,CCityManager::CountRealBuildings,decompiled
+0x71ced4,CCityManager::LevelOfNext,decompiled
+0x71d010,CCityManager::CountTowerBuildings,decompiled
+0x71d2a4,CCityManager::CountByTower,decompiled
+0x71d888,CCityManager::BuildingsByTower,decompiled
+0x71db34,CCityManager::TowersByBuilding,decompiled
+0x71e0e8,CCityManager::TowerOfBuilding,decompiled
+0x71cca8,CCityManager::CountCategory,decompiled
+0x71e248,CCityManager::CountOwnedTiles,decompiled
+0x71e6c0,CCityManager::CountOwnedSpecials,decompiled
+0x7221f8,std::__tree<std::__value_type<unsigned int; unsigned long>; std::__map_value_compare<unsigned int; std::__value_type<unsigned int; unsigned long>; std::less<unsigned int>; true>>::destroy,decompiled
+0x7220e4,std::__tree<std::__value_type<unsigned long; int>; std::__map_value_compare<unsigned long; std::__value_type<unsigned long; int>; std::less<unsigned long>; true>>::destroy,decompiled
+0x722130,std::__tree<std::__value_type<unsigned long; unsigned int>; std::__map_value_compare<unsigned long; std::__value_type<unsigned long; unsigned int>; std::less<unsigned long>; true>>::destroy,decompiled
+0x72217c,std::__tree<std::__value_type<unsigned int; std::vector<unsigned long>>; std::__map_value_compare<unsigned int; std::__value_type<unsigned int; std::vector<unsigned long>>; std::less<unsigned int>; true>; std::allocator<std::__value_type<unsigned int; std::vector<unsigned long>>>>::destroy,decompiled
+0x7226b8,std::vector<unsigned long>::__push_back_slow_path<unsigned long const&>,decompiled
+0x89e330,CBuildingTimer::IsDone,decompiled
+0x76bfa0,ItemEffect::ItemEffect,decompiled
+0x76c0d8,std::vector<CSpecialItemManager::ChestItem>::__push_back_slow_path<CSpecialItemManager::ChestItem>,decompiled
+0x76c23c,CTargetingFilter::CTargetingFilter,decompiled
+0x76c44c,std::vector<ItemModifier>::__push_back_slow_path<ItemModifier>,decompiled
+0x76c6e0,std::vector<ItemModifier>::__swap_out_circular_buffer,decompiled
+0x76c868,std::__split_buffer<ItemModifier&>::~__split_buffer,decompiled
+0x76c964,std::vector<SpecialItem*>::__push_back_slow_path<SpecialItem* const&>,decompiled
+0x682194,CITY_FORMULA::HonorWon,decompiled
+0x68219c,CITY_FORMULA::HonorLost,decompiled
+0x682248,CITY_FORMULA::BloontoniumForDefence,decompiled
+0x6822ac,CITY_FORMULA::CashPerCityLevel,decompiled
+0x6822d4,CITY_FORMULA::Hundred,decompiled
+0x71e9a0,CCityManager::CountOwnedAtTier,decompiled
+0x71ecf0,CCityManager::CountOwnedWithBloon,decompiled
+0x71f0cc,CCityManager::CountBuildingsAtLevel,decompiled
+0x71f3a4,CCityManager::SeesChest,decompiled
+0x71f558,CCityManager::SeesSpecial,decompiled
+0x71f70c,CCityManager::CanReachSpecial,decompiled
+0x71d004,CCityManager::HonorFor,decompiled
+0x7208d8,CCityManager::CashLoss,decompiled
+0x7211d8,CCityManager::FindBloonResearch,decompiled
+0x72126c,CCityManager::BloonResearchDue,decompiled
+0x713e14,CityState::CountFinishedTimers,decompiled
+0x7134b0,CompleteUnfinished,decompiled
+0x713568,CityState::FindBuildings,decompiled
+0x71375c,CityState::FindBuilding,decompiled
+0x713f74,CBuildingDefinition::ResearchLevel,decompiled
+0x714128,CCityManager::FindTower,decompiled
+0x77ee44,CityState::RemoveCollectionTimer,decompiled
+0x77f074,CityState::FindCollectionTimer,decompiled
+0x8ee168,NeighbourTiles,decompiled
+0x8eed6c,std::vector<boost::shared_ptr<CityObject>>::erase,decompiled
+0x8eeeb0,std::remove_if (CityObject pointers; IsObject),decompiled
+0x8f511c,RejoinPaths,decompiled
+0x8f3eb8,TurnFromIndex,decompiled
+0x8f488c,FindObjectOf,decompiled
+0x8f4d74,CObjectCells::FindSolidBuilding,decompiled
+0x8f4f80,CObjectCells::HasFenceInside,decompiled
+0x8f3e18,TurnToIndex,decompiled
+0x8f4c3c,BuildingsOf,decompiled
+0x8f4e44,CObjectCells::HasFence,decompiled
+0x8f5330,PathConfiguration,decompiled
+0x8f63ac,SetPathFrame,decompiled
+0x7eaa7c,CBloontoniumUpdated::~CBloontoniumUpdated,decompiled
+0x7eaa84,CActiveWallTypeUpdated::~CActiveWallTypeUpdated,decompiled
+0x7e6218,CCity::CCity,decompiled
+0x7e7088,CCity::SetProfile,decompiled
+0x7e7f98,CCity::AddTowerXP,decompiled
+0x7e88cc,CCity::AddQuest,decompiled
+0x7e8ec0,CCity::CompleteQuest,decompiled
+0x7e9464,CCity::LevelCash,decompiled
+0x7e9490,CCity::LevelBloonstones,decompiled
+0x7e96d0,CCity::SetTowerUpgrade,decompiled
+0x7e9c2c,CCity::HasUnknown1a0,decompiled
+0x7ea004,CCity::SpendBloontonium,decompiled
+0x7e6934,Obfuscated<unsigned long>::Obfuscated,decompiled
+0x7e77b4,CCity::TowerXP,decompiled
+0x7e81a4,CCity::HasQuest,decompiled
+0x7e83a0,CCity::GetQuestProgress,decompiled
+0x7e86f4,CCity::IsQuestCompleted,decompiled
+0x7e87e0,CCity::IsQuestRewarded,decompiled
+0x7e8b34,CCity::SetQuestProgress,decompiled
+0x7e9368,CCity::SetQuestRewarded,decompiled
+0x7e99d0,CCity::HasUnknown188,decompiled
+0x7e9a00,CCity::AddUnknown188,decompiled
+0x7e9a74,CCity::AddUnknown1a0,decompiled
+0x7ea18c,CCity::SetWallType,decompiled
+0x7ea21c,CCity::AddTile,decompiled
+0x7ea5c8,std::map<std::string; float>::find,decompiled
+0x7ea710,std::map<std::string; float>::__find_equal_key,decompiled
+0x7ea834,std::map<std::string; float>::__find_equal,decompiled
+0x7ea958,std::map<std::string; float>::__construct_node,decompiled
+0x7eace0,std::vector<QuestProgress>::__push_back_slow_path<QuestProgress>,decompiled
+0x7eaf50,std::vector<GridPoint>::__push_back_slow_path<GridPoint>,decompiled
+0x7eaa88,MaskedCopy<unsigned long>::Prepare,decompiled
+0x7eb0b4,std::vector<Obfuscated<unsigned long>>::__push_back_slow_path<Obfuscated<unsigned long>>,decompiled
+0x7eb260,Obfuscated<unsigned long>::Obfuscated,decompiled
+0x8a8ab8,CCollectionTimer::Draw,decompiled
+0x8f3304,CityState::TileInView,decompiled
+0x8f33c0,CityState::MiddleTile,decompiled
+0x8f33fc,CityState::TileOnScreen,decompiled
+0x8f3480,CityState::ScreenPosition,decompiled
+0x8f34ec,CityState::ScreenPosition,decompiled
+0x8f36cc,CityState::FadeBuildings,decompiled
+0x8f3820,CityState::FadeResources,decompiled
+0x7ea5c0,CCityLeveledUp::~CCityLeveledUp,decompiled
+0x7ea5c4,CRankUpdated::~CRankUpdated,decompiled
+0x7eaa78,CCityCashUpdated::~CCityCashUpdated,decompiled
+0x7eaa80,CHonorUpdated::~CHonorUpdated,decompiled
+0x8740d0,CCityCamera::Bounds,decompiled
+0x874c00,CCityCamera::ToScreen,decompiled
+0x874c8c,CCityCamera::ToWorld,decompiled
+0x681bd4,CITY_FORMULA::AddEventName,decompiled
+0x681cc8,CITY_FORMULA::GetEventNames,decompiled
+0x681d18,CITY_FORMULA::EvenHalf,decompiled
+0x681d98,std::basic_string<char; std::char_traits<char>> StringHelper::Format<unsigned int>,decompiled
+0x6821a4,CITY_FORMULA::BattleWorth,decompiled
+0x682850,CITY_FORMULA::GiveEventReward,decompiled
+0x682cf8,CITY_FORMULA::MonkeyTeamsReward,decompiled
+0x682350,CITY_FORMULA::CalculateEventReward,documented
+0x8edd9c,UpdateCorners,documented
+0x8ee5bc,RemoveFromMap,documented

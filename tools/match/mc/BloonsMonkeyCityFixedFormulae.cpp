@@ -1,6 +1,14 @@
 // Game/BloonsMonkeyCityFixedFormulae.cpp (path from the assert string). The
 // namespace CITY_FORMULA is in the binary; function names are ours. Arguments
 // are const references, as the loads show.
+// MATCH 0x681bd4 _ZN12CITY_FORMULA12AddEventNameERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x681cc8 _ZN12CITY_FORMULA13GetEventNamesEv
+// MATCH 0x681d18 _ZN12CITY_FORMULA8EvenHalfEj
+// MATCH 0x681d98 _ZN12StringHelper6FormatIjEENSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES7_T_
+// MATCH 0x6821a4 _ZN12CITY_FORMULA11BattleWorthEibjPiS0_S0_
+// NEAR  0x682350 _ZN12CITY_FORMULA20CalculateEventRewardERKN14CSpecialEvents12SpecialEventEP7Profile
+// MATCH 0x682850 _ZN12CITY_FORMULA15GiveEventRewardERKN14CSpecialEvents12SpecialEventEP7Profile
+// MATCH 0x682cf8 _ZN12CITY_FORMULA17MonkeyTeamsRewardERK12BattleTowersRK13BattleSystems
 // MATCH 0x6815d8 _ZN12CITY_FORMULA18BloonstoneSkipCostERKl
 // MATCH 0x6816f8 _ZN12CITY_FORMULA17BloonstonesToCashERKi
 // MATCH 0x68173c _ZN12CITY_FORMULA9CaptureXPERKiS1_RKfRKj
@@ -21,6 +29,11 @@
 // MATCH 0x6822b8 _ZN12CITY_FORMULA15BloontoniumMadeERKdf
 // MATCH 0x6822dc _ZN12CITY_FORMULA18DifficultyForLevelERKmRKb
 // MATCH 0x681d10 _ZN12CITY_FORMULA4FourEv
+// MATCH 0x682194 _ZN12CITY_FORMULA8HonorWonEv
+// MATCH 0x68219c _ZN12CITY_FORMULA9HonorLostEv
+// MATCH 0x682248 _ZN12CITY_FORMULA21BloontoniumForDefenceEbjj
+// MATCH 0x6822ac _ZN12CITY_FORMULA16CashPerCityLevelEm
+// MATCH 0x6822d4 _ZN12CITY_FORMULA7HundredEv
 // MATCH 0x1e61a0 _GLOBAL__sub_I_BloonsMonkeyCityFixedFormulae.cpp
 #include <boost/system/error_code.hpp>
 #include "constants/log_channels.h"
@@ -35,7 +48,13 @@
 #include "constants/link_names.h"
 #include "constants/attack_bonuses.h"
 #include "constants/timer_kinds.h"
+#include "bloon.h"
 #include "fixed_formulae.h"
+#include "logger.h"
+#include "profile.h"
+#include "special_events.h"
+#include "string_helper.h"
+#include "tower_manager.h"
 
 // Cash per Bloonstone, a protected value (0x1573f20).
 extern ObfuscatedUInt g_cashPerBloonstone;
@@ -43,6 +62,22 @@ extern ObfuscatedUInt g_cashPerBloonstone;
 extern ObfuscatedInt g_maxExtraDifficulty;
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
+
+typedef Profile CPlayerProfile;   // the real name
+// A member of the binary's library that starts with zeros and two factors of 1; what it is isn't traced.
+struct Unknown0xbd3b50 {
+  Unknown0xbd3b50();
+  void Clear();                     // 0xbd3b68
+  long pad0[4];
+  bool flag20;
+  float scaleX, scaleY;             // +0x24
+};
+struct BattleTowers {
+  char pad0[8];
+  bool unknown8;
+  char pad9[0x17];
+  std::set<unsigned long> towers;   // +0x20, the types that were used
+};
 
 namespace CITY_FORMULA {
 
@@ -152,5 +187,133 @@ int BloontoniumMade(const double &seconds, float multiplier) { return (int)(seco
 int DifficultyForLevel(const unsigned long &level, const bool &extra) {
   float more = MIN(g_maxExtraDifficulty.Get(), level * 0.2f);
   return level + (extra ? (int)more : 0);
+}
+
+int HonorWon() { return 10; }
+int HonorLost() { return 2; }
+
+// 50 to 55, or the part of it for the rounds that were beaten.
+unsigned BloontoniumForDefence(bool won, unsigned rounds, unsigned allRounds) {
+  unsigned full = rand() % 6 + 50;
+  return won ? full : full * rounds / allRounds;
+}
+
+int CashPerCityLevel(unsigned long level) { return level * 75; }
+int Hundred() { return 100; }   // use not traced
+
+// The list of game_constants.h, 0x1574118; use not traced.
+void AddEventName(const std::string &name) { s_strings.push_back(name); }
+const std::vector<std::string> GetEventNames() { return s_strings; }
+
+std::string EvenHalf(unsigned n) {
+  unsigned half = (n - 8) / 2;
+  return StringHelper::Format("%lu", half);
+}
+
+// What a battle against another player is worth. The boxed numbers are protected.
+extern ObfuscatedUInt g_bloontoniumWon, g_bloontoniumWonSmall;   // 0x1573fc0, 0x1573fd0
+void BattleWorth(int level, bool part, unsigned rounds, int *cash, int *bloontonium, int *honor) {
+  if (!part) {
+    *cash = level * 150;
+    *honor = 15;
+    *bloontonium = g_bloontoniumWon.Get();
+  } else if (rounds >= 6) {
+    *cash = level * 100;
+    *honor = 10;
+    *bloontonium = g_bloontoniumWonSmall.Get();
+  } else if (rounds >= 2) {
+    *cash = level * 75;
+    *honor = 5;
+    *bloontonium = 0;
+  } else {
+    *cash = 0;
+    *honor = 2;
+    *bloontonium = 0;
+  }
+}
+
+static PrizeType PrizeTypeFromString(const std::string &name) {
+  if (name == "cash") return kPrizeCash;
+  if (name == "bloonstones") return kPrizeBloonstones;
+  if (name == "pack") return kPrizePack;
+  if (name == "decoration") return kPrizeDecoration;
+  if (name == "RedHotSpikes") return kPrizeRedHotSpikes;
+  if (name == "TowerBoost") return kPrizeTowerBoost;
+  if (name == "crates") return kPrizeCrates;
+  if (name == "BonusSpin") return kPrizeBonusSpin;
+  if (name == "MonkeyKnowledge") return kPrizeMonkeyKnowledge;
+  return kNoPrize;
+}
+
+// The prize of an event: the first set whose city level is above the player's, or the last one.
+SRegularPrize CalculateEventReward(const BMCSpecialEvents::SpecialEvent &event, CPlayerProfile *const profile) {
+  try {
+    const BMCSpecialEvents::MiniPrefabEvent *mini = dynamic_cast<const BMCSpecialEvents::MiniPrefabEvent *>(&event);
+    SRegularPrize prize(kNoPrize, 0, 0, std::string(), 0, std::string());
+    if (!mini || mini->name == "") return std::move(prize);
+    Unknown0xbd3b50 unknown;
+    std::map<std::string, json_spirit::mValue> reward;
+    if (!mini->levels.empty() && !mini->rewards.empty()) {
+      size_t count = std::min(mini->rewards.size(), mini->levels.size());
+      for (size_t i = 0; i < count; ++i)
+        if ((int)profile->CurrentCity().level.Get() < mini->levels[i] || i == count - 1) {
+          reward = mini->rewards[i];
+          break;
+        }
+    }
+    unknown.Clear();
+    std::map<std::string, json_spirit::mValue>::const_iterator it = reward.begin();
+    if (it != reward.end()) {
+      prize.type = PrizeTypeFromString(it->first);
+      prize.amount = it->second.type() == json_spirit::int_type ? it->second.get_int() : 0;
+    }
+    return std::move(prize);
+  } catch (std::exception &e) {
+    Logger::Get().Log("Game/BloonsMonkeyCityFixedFormulae.cpp", __PRETTY_FUNCTION__, 438, e.what());
+  }
+  return SRegularPrize(kNoPrize, 0, 0, std::string(), 0, std::string());
+}
+
+inline int UnsignedProduct(unsigned a, unsigned b) { return a * b; }
+
+SRegularPrize GiveEventReward(const BMCSpecialEvents::SpecialEvent &event, CPlayerProfile *const profile) {
+  SRegularPrize prize = CalculateEventReward(event, profile);
+  switch (prize.type) {
+    case kPrizeCash: {
+      int cash = UnsignedProduct(prize.amount, profile->CurrentCity().level.Get());
+      profile->CurrentCity().AddCash(cash);
+      break;
+    }
+    case kPrizeBloonstones: profile->AddBloonstones(prize.amount); break;
+    case kPrizeRedHotSpikes: profile->redHotSpikes += prize.amount; break;
+    case kPrizeTowerBoost: profile->towerBoosts += prize.amount; break;
+    case kPrizeCrates: profile->crates += prize.amount; break;
+    case kPrizeBonusSpin: profile->bonusSpins += prize.amount; break;
+    case kPrizeMonkeyKnowledge: profile->packs += (unsigned)prize.amount; break;
+  }
+  return prize;
+}
+
+enum : unsigned long { kRoadSpikes = 1ul << 19, kExplodingPineapple = 1ul << 20, kRedHotSpikes = 1ul << 39, kBananaFarmer = 1ul << 63 };
+// The prize of the Monkey Teams event, for a tile won with the event's towers only. Spikes, pineapples and farmers don't count.
+SRegularPrize MonkeyTeamsReward(const BattleTowers &battle, const BattleSystems &systems) {
+  const CSpecialEvents::SpecialEvent *event = SpecialEventManager::Get()->FindActive(kMonkeyTeams, ServerClock::Get()->Now());
+  const BMCSpecialEvents::MonkeyTeamsPrefabEvent *teams = dynamic_cast<const BMCSpecialEvents::MonkeyTeamsPrefabEvent *>(event);
+  if (!battle.unknown8 && systems.online->EventsActive() && teams &&
+      (int)systems.profile->CurrentCity().level.Get() >= teams->minLevel) {
+    std::vector<unsigned long> allowed(teams->towers.size());
+    for (size_t i = 0; i < teams->towers.size(); ++i) allowed[i] = systems.towerTypes->Find(0, teams->towers[i]);
+    bool good = true;
+    for (std::set<unsigned long>::const_iterator it = battle.towers.begin(); it != battle.towers.end(); it++) {
+      unsigned long tower = *it;
+      if (tower == kRoadSpikes || tower == kExplodingPineapple || tower == kRedHotSpikes || tower == kBananaFarmer) continue;
+      bool found = false;
+      for (size_t i = 0; i < allowed.size(); ++i) found |= tower == allowed[i];
+      good &= found;
+      if (!found) break;
+    }
+    if (good) return GiveEventReward(*event, systems.profile);
+  }
+  return SRegularPrize();
 }
 }

@@ -1,5 +1,9 @@
 // CCity: XP and level-ups (rules in monkey-city/docs/rewards.md), cash, Bloontonium and
 // owned tower upgrades. CCity is in the binary, member names are ours.
+// MATCH 0x7ea5c0 _ZN14CCityLeveledUpD0Ev
+// MATCH 0x7ea5c4 _ZN12CRankUpdatedD0Ev
+// MATCH 0x7eaa78 _ZN16CCityCashUpdatedD0Ev
+// MATCH 0x7eaa80 _ZN13CHonorUpdatedD0Ev
 // MATCH 0x7e781c _ZN5CCity5AddXPERKfRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
 // MATCH 0x7e7f18 _ZN5CCity7AddCashEm
 // MATCH 0x7e9630 _ZNK5CCity19IsTowerUpgradeOwnedERKmji

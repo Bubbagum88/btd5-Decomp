@@ -65,13 +65,13 @@ public:
   void ReadElement(unsigned &out, int index);          // 0xbd4368
 
   // Names from a table in place of the numbers: one, or a list whose flags are combined. With adjustments, what is in `out` stays.
-  void Read(unsigned long &out, std::string name, const CFlagStringConvertor &names, unsigned category);  // 0x6c2ea4
-  void Read(unsigned &out, std::string name, const CFlagStringConvertor &names, unsigned category) {      // 0x6c1854
-    unsigned long value = out;
-    Read(value, name, names, category);
-    out = value;
+  void Read(unsigned long &out, std::string name, const CFlagStringConvertor &names, unsigned category);  // 0x3ba95c
+  void Read(unsigned &out, std::string name, const CFlagStringConvertor &names, unsigned category) {
+    unsigned long v = out;
+    Read(v, name, names, category);
+    out = v;
   }
-  bool TryRead(unsigned &out, const std::string &name, const CFlagStringConvertor &names, unsigned category);       // 0xbd3b74
+  bool TryRead(unsigned &out, std::string name, const CFlagStringConvertor &names, unsigned category);  // 0x7b3a84
   bool TryRead(unsigned long &out, const std::string &name, const CFlagStringConvertor &names, unsigned category);  // 0xbd3e30
   static json_spirit::Value_type TypeIn(const json_spirit::mObject *in, const std::string &name) {
     if (in) {
@@ -85,26 +85,45 @@ public:
     if (type == json_spirit::null_type) type = TypeIn(adjustments, name);
     return type;
   }
-  bool Has(const std::string &name) const {
-    return (object && object->find(name) != object->end()) ||
-           (adjustments && adjustments->find(name) != adjustments->end());
+  static bool IsIn(const json_spirit::mObject *in, const std::string &name) {
+    return in && in->find(name) != in->end();
   }
-  // Leaves out alone when there is no such value or it has another type.
-  template <class T> bool TryRead(T &out, const std::string &name) {
-    bool old = optional;
-    if (!Has(name)) return false;
-    bool ok;
-    try {
-      optional = false;
-      Read(out, name);
-      ok = true;
-    } catch (JSON_IncompatibleTypeException e) {
-      ok = false;
-    } catch (JSON_PropertyException e) {
-      ok = false;
+  bool HasElement(int index) const {
+    if (index < 0) return false;
+    if (array && index >= (int)array->size()) return false;
+    if (arrayAdjustments && index > (int)arrayAdjustments->size()) return false;  // > is right
+    return true;
+  }
+  template <class T> bool TryReadElement(T &out, int index) {
+    if (HasElement(index)) {
+      try {
+        ReadElement(out, index);
+        return true;
+      } catch (JSON_PropertyException e) {
+      }
     }
-    optional = old;
-    return ok;
+    return false;
+  }
+  bool Has(const std::string &name) const { return IsIn(object, name) || IsIn(adjustments, name); }
+  // Leaves out alone when there is no such value or it has another type.
+  template <class T> bool TryRead(T &out, std::string name) { return TryReadValue(out, name); }
+  template <class T> bool TryReadValue(T &out, const std::string &name) {
+    bool old = optional;
+    if (Has(name)) {
+      bool ok;
+      try {
+        optional = false;
+        Read(out, name);
+        ok = true;
+      } catch (JSON_IncompatibleTypeException e) {
+        ok = false;
+      } catch (JSON_PropertyException e) {
+        ok = false;
+      }
+      optional = old;
+      return ok;
+    }
+    return false;
   }
 
   const json_spirit::mObject *object;  // +0x0

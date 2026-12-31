@@ -60,7 +60,7 @@ class CBloonAbilityFactory : public CBaseFactory<SBloonAbilityInfo, SBloonAbilit
 public:
   CBloonAbilityFactory();
   virtual SBloonAbilityInfo *Create(const json_spirit::mObject &object);  // 0x6bf674
-  virtual SBloonAbilityInfo *Instantiate(SBloonAbilityInfo *);     // 0x6c0188
+  virtual SBloonAbilityInfo *Instantiate(SBloonAbilityInfo *info, int id);
   const SBloonAbilityInfo *GetByType(unsigned type);               // 0x6c2cdc
 };
 
@@ -68,10 +68,9 @@ class CBloonFactory : public CBaseFactory<SBloonInfo, CBloon>, public CFlagStrin
 public:
   CBloonFactory();                                         // 0x68e700
   virtual SBloonInfo *Create(const json_spirit::mObject &object);  // 0x6c0704
-  virtual CBloon *Instantiate(SBloonInfo *info);           // 0x6c1a48
+  virtual CBloon *Instantiate(SBloonInfo *info, int id);
 
   const SBloonInfo *GetByType(unsigned type);              // 0x6c2ae0, by flag
-  CBloon *Make(std::string file);                          // 0x6c2bb0
   void AddAbilities(CBloon *bloon);                        // 0x6c20ac
   void CreateChildren(const CBloon *bloon, std::vector<CBloon *> &out);  // 0x6c28c4
 };
@@ -103,7 +102,9 @@ struct BattleMode {
   char pad18[0x5c];
   int kind;                    // +0x74
   int event;                   // +0x78, 7 = The Crucible
-  char pad7c[0x74];
+  char pad7c[0x24];
+  int round;                   // +0xa0
+  char pada4[0x4c];
   bool paused;                 // +0xf0
   char padf1[0x67];
   std::vector<Vec2> placed;    // +0x158, where the player puts towers that a tower makes (offset from Monkey City, not checked)
@@ -126,12 +127,18 @@ struct CGameSystemPointers {        // CGameSystemPointers
   CTextureManager *textures;   // +0x8
   char pad10[8];
   class CTouchInput *touch;    // +0x18
-  char pad20[0x10];
-  void *unknown30;             // +0x30, the napalm, stun and daze effects get it
+  struct FrameCounter { char pad[0xfc]; int frame; } *display;  // +0x20
+  class CFontManager *fonts;   // +0x28
+  class CFileSystem *files;    // +0x30
   class CScreenManager *screens;  // +0x38
-  char pad40[0x38];
+  char pad40[0x10];
+  class CTransitions *transitions;  // +0x50
+  struct RewardSettings { char pad[0x2c]; bool normalRewards; } *settings;  // +0x58
+  char pad60[0x18];
   void *net;                   // +0x78, sends messages to the other player
-  char pad80[0x48];
+  char pad80[0x38];
+  class CLoc *loc;             // +0xb8
+  char padc0[8];
   CEventManager *events;       // +0xc8
   char padd0[0x10];
   CBloonManager *bloons;       // +0xe0
@@ -140,19 +147,27 @@ struct CGameSystemPointers {        // CGameSystemPointers
   CRoundManager *rounds;       // +0xf8
   class CPathManager *paths;   // +0x100
   class CAircraftManager *aircraft;  // +0x108
-  char pad110[0x28];
+  char pad110[0x18];
+  class CDailyQuestManager *quests;  // +0x128
+  char pad130[8];
   class CTowerFactory *towerTypes;  // +0x138
   class CWeaponFactory *weapons[2];  // +0x140, by player
   CBloonFactory *bloonTypes;   // +0x150
-  char pad158[0x28];
+  char pad158[0x10];
+  class CSpecialtyFactory *specialties;  // +0x168
+  class CLabFactory *labs;     // +0x170
+  char pad178[8];
   class CPlayerProfile *profile;  // +0x180
-  struct BattleMode *mode;     // +0x188
+  union { struct BattleMode *mode; class CGameData *game; };  // +0x188, the numbers of the running game
   const CGameRules *rules;     // +0x190
   class CMap *map;             // +0x198
   char pad1a0[0x10];
   class CGameScreen *screen;   // +0x1b0
-  char pad1b8[0x20];
-  const SBossSetup *boss;      // +0x1d8
+  char pad1b8[0x18];
+  class BloonAbilityList *bossAbilities;  // +0x1d0
+  union { const SBossSetup *boss; class CBossManager *bosses; };  // +0x1d8
+  char pad1e0[0x40];
+  class CTrackList *tracks;    // +0x220
 };
 
 class CStatusEffect;

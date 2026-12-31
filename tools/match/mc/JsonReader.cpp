@@ -65,25 +65,6 @@
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 #include "json_read.h"
 
-void JSON_PropertyReader::Read(unsigned long &out, std::string name, const CFlagStringConvertor &names,
-                               unsigned category) {
-  bool old = optional;
-  if (old && !Has(name)) return;
-  std::vector<std::string> all;
-  optional = false;
-  JSON_PropertyException error("", "");
-  if (GetType(name) == json_spirit::str_type) {
-    std::string one;
-    Read(one, name);
-    all.push_back(one);
-  } else {
-    Read(all, name);
-  }
-  if (!adjustments) out = 0;
-  for (std::vector<std::string>::const_iterator i = all.begin(); i != all.end(); ++i) out |= names.Find(category, *i);
-  optional = old;
-}
-
 // Has the compiler write the short one out.
 void (JSON_PropertyReader::*const kReadShort[])(unsigned &, std::string, const CFlagStringConvertor &, unsigned) = {
     &JSON_PropertyReader::Read};

@@ -57,14 +57,14 @@ public:
   CSprite(float x, float y, SSpriteInfo *info, bool centre);
   CSprite(Vec2 at, SSpriteInfo *info, bool centre);  // the same function, its parameters aren't known
   virtual ~CSprite();
-  virtual void Draw(int pass);
+  virtual void Draw(bool pass);
   virtual void sprite48();
   virtual void sprite49();
   virtual void sprite50();
   virtual void sprite51();
   virtual Vec2 GetTopLeft();
   virtual Vec2 GetBottomRight();
-  virtual void SetShader(struct CShader *shader);
+  virtual void SetShader(size_t shader);
   virtual void sprite55();
   virtual void sprite56();
   virtual void sprite57();
@@ -83,6 +83,7 @@ public:
   virtual void sprite70();
 
   void SetSprite(SSpriteInfo *info, bool force);   // 0xc7686c
+  void UseSpriteSize();                            // 0x8364c0, not traced
 
   SSpriteInfo *info;         // +0xc8
   char padd0[0x18];
@@ -99,10 +100,12 @@ class CCompoundSprite : public CSprite {
 public:
   CCompoundSprite(const Vec2 &at, SCompoundSpriteDef *def, void *unknown);
   virtual ~CCompoundSprite();
-  virtual void Draw(int pass);
+  virtual void Draw(bool pass);
   virtual void Update(const float &dt);
+  void RecalculateExtents(bool children);                                       // 0x763460
   void SetTime(const float &time);                                              // 0xb75e24
   CSprite *GetPart(const int &id) const;                                        // 0xb75e38
+  void GoTo(float time);                                                        // 0x7638e0
   void SetSprite(SCompoundSpriteDef *def, const bool &play, const bool &loop);  // 0xb748e0
 
   void SetTopLeft(Vec2 v) { topLeft = v; }

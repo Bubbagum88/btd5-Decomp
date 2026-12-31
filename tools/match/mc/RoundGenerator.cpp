@@ -384,7 +384,7 @@ Round CRoundGeneratorV2::GenerateRound(int budget, int round, const SMonkeyCityR
 
 // The rounds of a tile as {"Rounds": [{"Hint": name, "Waves": [...]}]}.
 json_spirit::mObject CRoundGeneratorV2::GenerateRounds(SMonkeyCityRoundsData data, SRoundMods mods) {
-  int rounds = mods.rounds;
+  int rounds = mods.numberOfRounds;
   if (rounds == 0) rounds = RoundCount(data.difficulty);
   if (data.contested || data.longGame) rounds += 200;
   int firstZOMG = 0;
@@ -406,10 +406,10 @@ json_spirit::mObject CRoundGeneratorV2::GenerateRounds(SMonkeyCityRoundsData dat
 
     random->Seed(data.seed);
     theme = themes[data.theme];
-    int end = rounds + 1 + mods.start;
-    std::vector<int> budgets = RoundBudgets(end, data.difficulty, mods.budgetScale);
+    int end = rounds + 1 + mods.startingRound;
+    std::vector<int> budgets = RoundBudgets(end, data.difficulty, mods.budgetMultiplier);
     std::vector<Round> made;
-    for (int i = mods.start; i < end; ++i) {
+    for (int i = mods.startingRound; i < end; ++i) {
       Round round = GenerateRound(budgets[i], i, data, mods, end, &firstZOMG);
       if (i == 0 || i == end - 1 || i % 2 != 0 || (!data.skipEven && !data.skipEven2)) made.push_back(round);
     }

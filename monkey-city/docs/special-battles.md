@@ -32,3 +32,33 @@ bosses, missions and the Beacon. Normal tiles are in battle-setup.md. Read from 
 - **`Setup` keys:** `Health`, `Money`, `BonusMoney` (always 0), `CratesUsed`, `ExtraTower`, then the JSON of owned special items.
 - **`Rules` keys:** `TargetRound`, `MOABHealthModifier`, then the mission's rules, or `LockedTowers` and
   `TowerCostModifier` of the terrain, then the rules of owned special items. A mission tile ignores its terrain's lists.
+
+## Mission file: `CSpecialMissionDefinitionFactory::Load` (0x6dd8b0)
+
+For each object in `Data` (`tools/match/mc/SpecialMissionFactory.cpp`, an exact match):
+
+| Key | Definition | Without the key |
+|---|---|---|
+| `_ID` | +0x00, the special terrain (0x861ac4). Unknown names are skipped | ends the load |
+| `mob_difficulty` | +0x04 | ends the load |
+| `mob_strongestBloon` | +0x08, bloon type | ends the load |
+| `themeOverride` | +0x0c (0x846e84) | 0, the theme of the terrain |
+| `mob_cashOverride` | +0x10 | ends the load |
+| `mob_bonusCash` | +0x20 | ends the load |
+| `mob_rulesModifications` | +0x30, JSON text for the `Rules` | empty |
+| `mob_roundModifications` | +0x48, a JSON text that is read here | the defaults below |
+
+`mob_roundModifications`:
+
+| Key | Offset | Default |
+|---|---|---|
+| `StartingRound` | +0x48 | 0 |
+| `NumberOfRounds` | +0x4c | 0 |
+| `BudgetMultiplier` | +0x50 | 1 |
+| `BloonTypeUpgrade` | +0x54 | 0 |
+| `CustomWaves` | +0x58, back to JSON text | `[]` |
+| `CustomRounds` | +0x70, back to JSON text | `[]` |
+| `BannedBloons` | +0x88, bloon types | empty |
+| `CamoOverride`, `RegenOverride` | +0xa0, +0xa4: `NONE` 0, `ALL` 2, all else 1 | 1 |
+
+The round generator uses them, see [rounds.md](rounds.md).

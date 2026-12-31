@@ -43,7 +43,7 @@
 // SYM 0x6e9448 _Z17ReadTowerModifier
 void ReadTowerModifier(const json_spirit::mObject &object, const CFlagStringConvertor &bloons,
                        const CFlagStringConvertor &towers, const CFlagStringConvertor &weapons, CTextureManager *textures,
-                       TowerModifier &out, CTowerTargetingFilter &filter);
+                       TowerModifier *out, CTowerTargetingFilter *filter);
 // Name is ours. From 0 to 1.
 struct ColourRatio {
   ColourRatio(float r, float g, float b) : r(r), g(g), b(b) {}
@@ -960,7 +960,7 @@ void CWeaponFactory::ReadTask(const json_spirit::mObject &object, WeaponTaskNode
       reader.TryRead(t->replaces, "ReplacesPriorityLevel");
       if (operation == 8) t->modifier = TowerModifier();
       ReadTowerModifier(object, *systems->bloonTypes, *systems->towerTypes, *this, systems->textures,
-                        t->modifier, t->filter);
+                        &t->modifier, &t->filter);
       reader.SetObject(object);
       task = t;
       break;

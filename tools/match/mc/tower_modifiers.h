@@ -17,6 +17,10 @@ struct StatChange {
   float scale, add;
 };
 struct OptionalBool {
+  void Set(bool p, bool v) {
+    present = p;
+    value = v;
+  }
   bool present, value;
 };
 
@@ -24,6 +28,9 @@ struct OptionalBool {
 struct SubtaskPath {
   SubtaskPath() : weapon(0) {}
   explicit SubtaskPath(unsigned w) : weapon(w) { indices.reserve(5); }
+  void Append(const std::vector<int> &all) {
+    for (std::vector<int>::const_iterator i = all.begin(), end = all.end(); i != end; ++i) indices.push_back(*i);
+  }
   bool operator==(const SubtaskPath &o) const {
     size_t n = indices.size();
     if (n != o.indices.size()) return false;
@@ -36,6 +43,11 @@ struct SubtaskPath {
 };
 // A subtask that a modifier turns on or off.
 struct SubtaskChange {
+  SubtaskChange() {}
+  SubtaskChange(int s, const SubtaskPath &p) {
+    slot = s;
+    path = p;
+  }
   bool operator==(const SubtaskChange &o) const { return slot == o.slot && path == o.path; }
   int slot;
   SubtaskPath path;                   // +0x8
@@ -46,12 +58,20 @@ struct ModifierFlags {
   char changesCamo, camo, changesPopAll, popAll;
 };
 
+struct PlacementRect {
+  PlacementRect() {}
+  PlacementRect(float l, float r, float b, float t) : left(l), right(r), top(t), bottom(b) {}
+  float left, right, top, bottom;
+};
+
 struct TowerModifier {
   TowerModifier();                    // 0x87d4a0
   TowerModifier &operator=(const TowerModifier &o);  // 0x6f06ec
   ~TowerModifier();                   // 0x87d534
   bool Matches(int slot) const;
   bool SubtaskEnabled(const bool &v, int slot, const SubtaskPath &path) const;  // 0x87dfac
+  void SetSubtask(const SubtaskChange &subtask, bool on);  // 0x87d740
+  void SetSlot(int slot, bool on);    // 0x87d708
   // What the modifier makes of a value.
   float Cost(const float &v) const;                 // 0x87dcb0
   float TargetRange(const float &v, int slot) const;  // 0x87dd18
@@ -106,8 +126,10 @@ struct TowerModifier {
   int selfTargetMode;                 // +0x134, 0 = no change
   OptionalBool canTargetCamo;         // +0x138
   OptionalBool canPopAllBloons;       // +0x13a
-  StatChange range;                   // +0x13c, of the tower
-  int unknown144[2];
+  union {
+    StatChange range;                 // +0x13c, 0x880608 changes a tower's footprint with it
+    PlacementRect placement;          // +0x13c, what the JSON files set
+  };
   unsigned upgradeMask;               // +0x14c
   unsigned long slotMask;             // +0x150
   class CCompoundSprite *sprite;      // +0x158, on the tower

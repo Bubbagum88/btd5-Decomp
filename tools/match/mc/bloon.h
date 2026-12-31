@@ -115,11 +115,13 @@ struct BattleSystems {
   CTextureManager *textures;   // +0x8
   char pad10[8];
   class CTouchInput *touch;    // +0x18
-  char pad20[8];
+  class OnlineStatus *online;  // +0x20
   class CFontManager *fonts;   // +0x28
   void *files;                 // +0x30
   class CScreenManager *screens;  // +0x38
-  char pad40[0x88];
+  char pad40[0x18];
+  struct { char pad0[0x2c]; bool flag2c; } *system58;  // +0x58
+  char pad60[0x68];
   CEventManager *events;       // +0xc8
   char padd0[0x10];
   CBloonManager *bloons;       // +0xe0
@@ -137,7 +139,7 @@ struct BattleSystems {
   struct Knowledge *knowledge; // +0x180
   char pad188[8];
   CBloonAbilityFactory *abilityTypes;  // +0x190
-  struct CityModifiers *items; // +0x198
+  struct CSpecialItemManager *items; // +0x198
   char pad1a0[8];
   struct Profile *profile;    // +0x1a8
   struct BattleMode *mode;     // +0x1b0
