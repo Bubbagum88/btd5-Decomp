@@ -18,6 +18,7 @@
 // MATCH 0x83e368 _Z11CountSpacesRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEjRi
 // MATCH 0x83e668 _Z16GetSpacesBetweenRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEjj
 // MATCH 0x83e970 _Z22generate_draw_verticesRKN5boost10shared_ptrI5CFontEERK4Vec216SPRITE_ALIGNMENTRK9STextLineS7_ifP13TextureVertexRjbRNSt6__ndk16vectorIN11CTextObject15SCharRenderInfoENSF_9allocatorISI_EEEE
+// MATCH 0x83efd0 _Z10SplitLinesRKN5boost10shared_ptrI5CFontEERKNSt6__ndk112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEE4Vec2fijbSD_RNS5_6vectorI9STextLineNS9_ISG_EEEEb
 // MATCH 0x8408fc _ZN11CTextObjectC2Ev
 // MATCH 0x840a3c _ZN11CTextObject24ErrorAndFixIfInvalidTextENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x840e28 _ZN11CTextObjectC2ERK4Vec2RKN5boost10shared_ptrI5CFontEERKNSt6__ndk112basic_stringIcNS9_11char_traitsIcEENS9_9allocatorIcEEEE
@@ -76,9 +77,6 @@ void GetTextCounters(int *into) {
 
 extern bool g_splitsAnywhere;  // reached through 0xb5dba8, lines may break at any character
 extern bool g_wholePixels;     // 0xbe87a3
-
-void SplitLines(const boost::shared_ptr<CFont> &font, const std::string &text, const Vec2 spacing, const float textScale, const int tabSize,
-                const unsigned width, const unsigned most, const std::string &ending, std::vector<STextLine> &lines, const bool orDefault);  // 0x83efd0
 
 static Vec2 GetSizeOf(const TextureVertex *v, unsigned n) {
   Vec2 size(0, 0);
@@ -195,6 +193,104 @@ void generate_draw_vertices(const boost::shared_ptr<CFont> &font, const CVec2 &a
     x += spacing.x;
   }
   characters = all - spaces;
+}
+
+static float GetCharacterWidth(const boost::shared_ptr<CFont> &font, unsigned c, unsigned previous, float scale, int tabSize, float spacing, bool orDefault) {
+  bool tab = IsTab(c);
+  if (IsTab(c)) c = ' ';
+  const SFontCharacter character = font->GetCharacter(c, orDefault);
+  return spacing + (character.GetKerning(previous) + character.xadvance * (tab ? tabSize : 1.0f)) * scale;
+}
+
+// Breaks a text into lines between words. With `cut` there is one line, which ends in `ending` where it is too long.
+void SplitLines(const boost::shared_ptr<CFont> &font, const std::string &text, const Vec2 spacing, const float textScale, const int tabSize,
+                const unsigned width, const bool cut, const std::string &ending, std::vector<STextLine> &lines, const bool orDefault) {
+  int length = utf8::distance(text.begin(), text.end());
+  if (length == 0) return;
+  float scale = font->scale * textScale;
+  std::string::const_iterator lineStart = text.begin(), breakAt = text.begin();
+  float endingWidth = 0;
+  if (cut && ending.length() > 1) {
+    std::string::const_iterator i = ending.begin(), end = ending.end();
+    unsigned previous = utf8::peek_next(i, end);
+    utf8::next(i, end);
+    while (i != end) {
+      unsigned c = utf8::peek_next(i, end);
+      utf8::advance(i, 1, end);
+      endingWidth += GetCharacterWidth(font, c, previous, scale, tabSize, spacing.x, orDefault);
+      previous = c;
+    }
+  }
+  float lineWidth = 0, sinceBreak = 0, y = 0;
+  unsigned previous = 0;
+  for (std::string::const_iterator i = text.begin(); i != text.end(); utf8::advance(i, 1, text.end())) {
+    unsigned c = utf8::peek_next(i, text.end());
+    if (IsNewline(c)) {
+      lines.push_back(STextLine{Vec2(0, y), (int)lineWidth, std::string(lineStart, i)});
+      breakAt = i;
+      utf8::advance(breakAt, 1, text.end());
+      y = y + font->GetLineHeight() + spacing.y;
+      lineStart = breakAt;
+      lineWidth = sinceBreak = 0;
+      previous = 0;
+      continue;
+    }
+    if (IsTab(c)) c = ' ';
+    if (IsSpace(c) || IsSpaceOrHyphen(previous)) {
+      breakAt = i;
+      sinceBreak = 0;
+    }
+    float w = GetCharacterWidth(font, c, previous, scale, tabSize, spacing.x, orDefault);
+    if (width) {
+      float endWidth = endingWidth;
+      if (cut && ending.length()) endWidth += GetCharacterWidth(font, utf8::peek_next(ending.begin(), ending.end()), previous, scale, tabSize, spacing.x, orDefault);
+      if (lineWidth + w + endWidth > (float)width) {
+        if (cut) {
+          std::string last(lineStart, i);
+          last += ending;
+          lines.push_back(STextLine{Vec2(0, y), (int)(lineWidth + endWidth), last});
+          return;
+        }
+        if (lineWidth != sinceBreak) {
+          lineWidth -= sinceBreak;
+        } else {
+          breakAt = i;
+          sinceBreak = 0;
+        }
+        std::string::const_iterator lineEnd = breakAt, before = breakAt;
+        utf8::prior(before, text.begin());
+        while (before != text.begin() && IsSpace((unsigned char)*before)) {
+          unsigned char at = *before;
+          std::string::const_iterator k = before;
+          unsigned left = utf8::prior(k, text.begin());
+          lineWidth -= GetCharacterWidth(font, at, left, scale, tabSize, spacing.x, orDefault);
+          lineEnd = before;
+          before = k;
+        }
+        lines.push_back(STextLine{Vec2(0, y), (int)lineWidth, std::string(lineStart, lineEnd)});
+        lineWidth = sinceBreak;
+        while (breakAt != text.end() && IsSpace((unsigned char)*breakAt)) {
+          unsigned char at = *breakAt;
+          std::string::const_iterator k = breakAt;
+          unsigned left = utf8::prior(k, text.begin());
+          float gone = GetCharacterWidth(font, at, left, scale, tabSize, spacing.x, orDefault);
+          utf8::advance(k, 2, text.end());
+          sinceBreak -= gone;
+          lineWidth -= gone;
+          breakAt = k;
+        }
+        y = y + font->GetLineHeight() + spacing.y;
+        lineStart = breakAt;
+      }
+    }
+    sinceBreak += w;
+    lineWidth += w;
+    previous = c;
+  }
+  if (utf8::distance(lineStart, text.end())) {
+    std::string::const_iterator end = text.end();
+    lines.push_back(STextLine{Vec2(0, y), (int)lineWidth, std::string(lineStart, end)});
+  }
 }
 
 CTextObject::CTextObject()
@@ -520,7 +616,7 @@ void CTextObject::RefreshVertices() {
   if (g_splitsAnywhere)
     SplitAnywhere(font, text, tabSize, spacing, textScale, (unsigned)wrapWidth, lines);
   else
-    SplitLines(font, text, spacing, textScale, tabSize, (unsigned)wrapWidth, 0, "", lines, defaultCharacter);
+    SplitLines(font, text, spacing, textScale, tabSize, (unsigned)wrapWidth, false, "", lines, defaultCharacter);
   float y = textScale * fontScale * (font->GetDefinition()->lineHeight * lines.size() * 0.5f);
   y += spacing.y * (lines.size() - 1);
   if (g_wholePixels) y = floorf(y);
