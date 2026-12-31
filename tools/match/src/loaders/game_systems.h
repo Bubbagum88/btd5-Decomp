@@ -12,7 +12,7 @@ class CBloonFactory;
 class CTowerUnlocks;
 class CTowerInventory;
 
-struct GameSettings {
+struct RewardSettings {
   char pad0[0x2c];
   bool normalRewards;          // +0x2c, without it the rewards are doubled
 };
@@ -24,7 +24,7 @@ public:
   char pad10[0x20];
   CFileSystem *files;          // +0x30
   char pad38[0x20];
-  GameSettings *settings;      // +0x58
+  RewardSettings *settings;      // +0x58
   char pad60[0x80];
   CBloonManager *bloons;       // +0xe0
   char pade8[8];

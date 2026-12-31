@@ -1224,3 +1224,17 @@ addr,name,level
 0x5867d8,CWeaponTask::SetTower,documented
 0x586828,CWeaponTask::~CWeaponTask,documented
 0x586930,CWeaponTask::~CWeaponTask,documented
+0x3ed89c,CWeaponFactory::ReadTasks,documented
+0x3edaa0,CWeaponFactory::UseSkin,documented
+0x3ede6c,CWeaponFactory::UseSkin,documented
+0x3ee354,CWeaponFactory::Instantiate,documented
+0x3f6e70,CWeaponFactory::FindSprites,documented
+0x3f72b4,CSacrificeTask::SetSprite,documented
+0x3f96b0,CWeaponFactory::Prepare,documented
+0x3fa63c,CWeaponFactory::~CWeaponFactory,documented
+0x3fa6ec,CWeaponFactory::~CWeaponFactory,documented
+0x3f9704,CWeaponFactory::SetSkin,documented
+0x3f9a80,CWeaponFactory::RemoveSkin,documented
+0x3f9de8,"CBaseFactory<SWeaponInfo, CWeapon>::GetInfos",documented
+0x3f9f54,SWeaponInfo::Clone,documented
+0x3fa4d0,CWeaponFactory::Clone,documented

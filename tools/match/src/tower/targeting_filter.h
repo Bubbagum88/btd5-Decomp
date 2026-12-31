@@ -16,7 +16,6 @@ class CTargetingFilter {
 public:
   CTargetingFilter();
   virtual unsigned long Get(const void *target, int property) const = 0;
-  ~CTargetingFilter() {}
   bool Accepts(const void *target) const;
   void Clear();
   void Remove(int list, const FilterRule &rule);

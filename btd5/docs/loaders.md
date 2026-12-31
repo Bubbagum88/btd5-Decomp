@@ -48,6 +48,22 @@ d1, d2 are two discounts for tower types (rules +0x158 and +0x168); who sets the
 - Upgrades are kept by name as JSON (`TowerUpgrade`, `WeaponUpgrade`, `WeaponUpgrades`) and applied later. This loader
   has no `try`: a missing `Name` throws out of it.
 
+## Weapons: `CWeaponFactory` 0x3ec284-0x3fb0d4 (source `tools/match/src/loaders/WeaponFactory.cpp`)
+- `Create` 0x3ec284 reads the weapon, `ReadTasks` 0x3ed89c its task tree and `ReadTask` 0x3ef814 one task of any of the 35
+  types (`Type`). All three are exact, so key names, defaults, units and order in the source are the game's.
+- Lengths are scaled by 0.625: `Range`, `Speed`, `CutOffDistance`, `TargetRange`. `Radius` and `MinimumRange` are not.
+- A projectile without `Radius` gets half of its sprite's height, or 5 without a sprite.
+- `SpriteFile` of effects, sacrifices and collectables may have folders in it; they replace `Assets/JSON/WeaponSprites/`.
+- Effects: `Explosion.json` always plays sound 1. The only other name `Audio` knows is `ANGRY_SQUIRREL` (sound 14).
+- `OnlyTargetPlacementLocations` of a random fire task counts only if there is no `OnlyTargetPathLocations`.
+- Subtasks with `DisabledTasks` start switched off.
+- Upgrades (`ApplyUpgrade` 0x3f8960): `TaskUpgrade` is kept per path (4 at most) and used when a task tree for that pair
+  of upgrade counts is first needed (`UpgradeTasks` 0x3ef190). `Operation` there: 4 adjusts the numbers of a task, 8
+  replaces them. `Replace` and `Adjust` change the weapon itself; `RequiresMinUpgradeCounters` can hold them back.
+- Skins: `SetSkin` 0x3f9704 swaps the sprites of every weapon that is loaded and remembers the old ones, `RemoveSkin`
+  0x3f9a80 puts them back. `Clone` 0x3fa4d0 makes a copy with its own weapons, probably for the second player and their skin.
+- NEAR: `ReadMovement` 0x3f7328 (registers only). `Speed` and the scale rule above are from it.
+
 ## Specialty buildings: `CSpecialtyFactory::Create` 0x3cec7c (NEAR: registers around `RelatedTower`)
 - Tiers I to IV and X, each with `TowerModifiers` and `InventoryBonuses` (`GameStart` or `EveryNthRound`).
 - A tower modifier may name one weapon slot (`WeaponSlotIndex`) and a `Period`. For a modifier of the whole tower
@@ -60,4 +76,4 @@ Rules are in `mechanics/placement.md` and `mechanics/terrain.md`; the matched so
 - With `WaterToCrucible` a tower that isn't a land tower can never be placed. A land tower fully on water counts the
   crucible users in `CrucibleRangeCheck` and is refused at `CrucibleLimit`. Partly on water is refused.
 - `LoadDefinition` 0x457020 catches a wrong path name and falls back to the first path.
-- NEAR: `IsOutside` 0x4569b4 and two circle tests of `CCircleMapMaskModifier` (0x555ad0, 0x555b3c), registers only.
+- NEAR: `IsOutside` 0x4569b4 and a circle test of `CCircleMapMaskModifier` (0x555b3c), registers only.

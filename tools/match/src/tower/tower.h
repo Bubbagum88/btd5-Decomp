@@ -76,6 +76,8 @@ public:
   void AddToBank(int money);                                 // 0x532970
   void PayBank();                                            // 0x53298c
 
+  void SetSprite(CCompoundSprite *s);                        // 0x532a04
+
   void SetTarget(CBloon *b) { target = b; }
   Vec2 GetDirection() const { return direction; }
   float GetCooldown() const;

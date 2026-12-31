@@ -122,4 +122,6 @@ public:
 class CTowerFactory : public CTowerFactoryBase, public CFlagStringConvertor {
 public:
   CBaseTower *Make(std::string file, int player);  // 0x3e2730
+  // Reads "Modifier" and its "TargetingFilter". 0x3dbe94
+  void ReadModifier(const json_spirit::mObject &object, CTowerStatModifier &modifier, CTowerTargetingFilter &filter);
 };

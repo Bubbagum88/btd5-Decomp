@@ -19,3 +19,4 @@
 -funwind-tables
 -std=c++11
 -w
+-g                         # changes schedules and block starts, see btd5/docs/matching.md

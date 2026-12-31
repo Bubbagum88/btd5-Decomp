@@ -4,14 +4,23 @@
 #include <vector>
 #include "positionable.h"
 
-struct CTexture;
+struct CTexture {
+  char pad0[0x18];
+  std::string name;                    // +0x18
+};
 struct SSpriteInfo {
   void *unknown0;
   CTexture *texture;
   char pad10[0x18];
   float width, height;                 // +0x28
+  char pad30[0x88];
+  std::string name;                    // +0xb8
 };
-struct SCompoundSpriteDef;
+struct SCompoundSpriteDef {
+  char pad0[0x28];
+  std::string path;                    // +0x28, with the file
+  std::string sheet;                   // +0x40
+};
 
 class CTextureManager {
 public:

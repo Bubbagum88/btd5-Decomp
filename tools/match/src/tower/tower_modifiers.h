@@ -37,6 +37,7 @@ struct OptionalBool {
 // Where a subtask sits in a weapon: the index in each level of its tasks.
 struct SubtaskPath {
   SubtaskPath() : weapon(0) {}
+  explicit SubtaskPath(unsigned w) : weapon(w) { indices.reserve(5); }
   bool operator==(const SubtaskPath &o) const {
     if (indices.size() != o.indices.size()) return false;
     for (size_t i = 0; i < indices.size(); ++i)

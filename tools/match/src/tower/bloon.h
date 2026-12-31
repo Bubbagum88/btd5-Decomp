@@ -119,7 +119,8 @@ struct BattleSystems {        // CGameSystemPointers
   CTextureManager *textures;   // +0x8
   char pad10[8];
   class CTouchInput *touch;    // +0x18
-  char pad20[0x10];
+  char pad20[8];
+  class CFontManager *fonts;   // +0x28
   void *unknown30;             // +0x30, the napalm, stun and daze effects get it
   class CScreenManager *screens;  // +0x38
   char pad40[0x38];

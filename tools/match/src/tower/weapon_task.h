@@ -4,6 +4,7 @@
 #include "path.h"
 #include "map.h"
 #include "status_effect.h"
+#include "../loaders/projectile_skin.h"
 #include <boost/random/linear_congruential.hpp>
 #include <boost/shared_ptr.hpp>
 #include <list>
@@ -12,7 +13,10 @@
 #include <vector>
 
 class CWeaponTaskMovement;
-enum { kProjectileTask = 0, kDamageTask = 2, kStatusEffectTask = 3, kTextEffectTask = 9, kCollectableTask = 0xd };
+enum {
+  kProjectileTask = 0, kDamageTask = 2, kStatusEffectTask = 3, kEffectTask = 8, kTextEffectTask = 9, kCollectableTask = 0xd,
+  kTowerModifierTask = 0xf, kSacrificeTask = 0x11, kAddChildSpriteTask = 0x12, kRBEProjectileTask = 0x1f
+};
 
 unsigned NextHitId();                 // 0xa3be8c, for CBloon::WasHitBy
 
@@ -37,6 +41,7 @@ public:
   void SetTower(CBaseTower *t);                    // 0x5867d8
   bool CanTargetCamo() const;                      // 0x5869c8
   void SetSystems(BattleSystems *s) { systems = s; }
+  SubtaskPath GetPath() const { return path; }
   // Calls through this one go through the vtable.
   const CModifierStack &GetModifiers() const { return modifiers; }
 
@@ -278,10 +283,10 @@ public:
   virtual void SetTime(float t);
   virtual void Draw();
   std::string FillIn(const std::string &s) const;
-  void SetUpText(const boost::shared_ptr<CFont> &font, const std::string &s, const CColour &colour);
+  void SetUpText(boost::shared_ptr<CFont> font, const std::string &s, const CColour &colour);
   void SetIcon(const std::string &texture, const std::string &sprite);
   void SetText(const std::string &s);
-  void SetFade(float time, float delay, bool on, bool eases);
+  void SetFade(bool on, float time, bool eases, float delay);
 
   CTextObject *text;                  // +0x1a0
   boost::shared_ptr<CFont> font;      // +0x1a8
@@ -367,12 +372,11 @@ public:
   void MakePath(FlightPath &p);
 
   std::string type;                   // +0x1a0
-  float duration;                     // +0x1b8, below 0 = the tower's own
-  Vec2 place;                         // +0x1bc
-  bool atPlace;                       // +0x1c4, else where the shot starts
-  int path;                           // +0x1c8
-  bool spreads;                       // +0x1cc, evenly on the path with those that fly already
-  bool reloads;                       // +0x1cd
+  Vec2 place;                         // +0x1b8
+  bool atPlace;                       // +0x1c0, else where the shot starts
+  int path;                           // +0x1c4
+  bool spreads;                       // +0x1c8, evenly on the path with those that fly already
+  bool reloads;                       // +0x1c9
   struct Area {
     Area(const Vec2 &x, const Vec2 &y) : x(x), y(y) {}
     Vec2 x, y;                        // from, to
@@ -381,6 +385,7 @@ public:
   bool ownPath;                       // +0x1e8
   int most;                           // +0x1ec, at once, -1 = no limit
   bool homing;                        // +0x1f0
+  boost::random::minstd_rand0 random;  // +0x1f4, seeds the aircraft
 };
 
 class CGameScreen;
@@ -576,7 +581,6 @@ public:
 };
 
 // Class of the functions that all shots share; hits what is in its way.
-struct CTexture;
 class CProjectile : public CWeaponTask,
                     public CObserver<CRoundEndedEvent>,
                     public CObserver<CTowerRemovedEvent> {
@@ -660,7 +664,7 @@ public:
 
   unsigned most;                      // +0x2a8, RBE
   unsigned taken;                     // +0x2ac
-  float cash;                         // +0x2b0
+
 };
 
 // A line through points, each with a width.
@@ -851,7 +855,7 @@ public:
   // What was added to which tower: list and id.
   std::map<CBaseTower *, std::vector<std::pair<int, int> > > applied;  // +0x358
   bool atPlace;                       // +0x370, around where it was fired and not around its tower
-  bool unknown401;
+  bool notOwnTower;                   // +0x371
   bool replaces;                      // +0x372, all others of the list
 };
 
@@ -876,7 +880,7 @@ class CBloonStore : public CWeapon,
                     public CObserver<CBloonPoppedEvent>,
                     public CObserver<CBloonLeftStoreEvent> {
 public:
-  explicit CBloonStore(BattleSystems *s);          // 0x8e6828
+  CBloonStore(BattleSystems *s, CWeaponFactory *f);          // 0x8e6828
   virtual ~CBloonStore();
   virtual CWeapon *Clone() const;                  // 0x8e7678
   virtual void SetTower(CBaseTower *t, bool observe);
@@ -914,13 +918,14 @@ struct SWeaponInfo {
   CBloonTargetingFilter filter;       // +0x20
   WeaponTaskNode *upgraded[5][5];     // +0x58, the tasks after so many upgrades of each path, made when first needed
   std::vector<json_spirit::mArray> upgrades[2];  // +0x120, of the tasks
+  SWeaponInfo *Clone() const;                                // 0x3f9f54
 };
 
 class CWeaponFactory : public CBaseFactory<SWeaponInfo, CWeapon>, public CFlagStringConvertor {
 public:
-  CWeaponFactory();                                                                            // 0x68a330
+  CWeaponFactory(DataPtr shared);                                                              // 0x387eb0
   virtual SWeaponInfo *Create(const json_spirit::mObject &object);
-  virtual CWeapon *Instantiate(SWeaponInfo *info);
+  virtual CWeapon *Instantiate(SWeaponInfo *info, int id);
 
   void ApplyUpgrade(CWeapon *weapon, const json_spirit::mObject &changes, unsigned path);      // 0x7018a4, in the binary
   SWeaponInfo *GetInfo(const unsigned long &tower, const unsigned &weapon);                    // 0x6f7f5c
@@ -934,10 +939,23 @@ public:
   void GetTasks(const CWeaponTask::Source &source, const SubtaskPath &path, std::vector<CWeaponTask *> &out,
                 const CEnabledSubtaskFilter *enabled);                                         // 0x6f7a24
   // Turns subtasks on and off as the modifiers say.
-  void EnableSubtasks(const CModifierStack &modifiers, CEnabledSubtaskFilter &enabled, int slot, const SubtaskPath &path);  // 0x6f7310
+  static void EnableSubtasks(const CModifierStack &modifiers, CEnabledSubtaskFilter &enabled, int slot, SubtaskPath path);  // 0x3ee370
   void ReadTasks(json_spirit::mArray tasks, WeaponTaskNode *under);                            // 0x6f6e50
   void ReadTask(const json_spirit::mObject &object, WeaponTaskNode *node, bool isUpgrade, unsigned operation);  // 0x6f8854
   CWeaponTaskMovement *ReadMovement(CWeaponTaskMovement *old, unsigned operation);             // 0x700110
   void FindSprites(std::vector<SSpriteInfo *> &out, const std::vector<std::string> &names, const char *sheet);  // 0x6fff88
   void UpgradeTasks(json_spirit::mArray &changes, WeaponTaskNode *tasks, const CWeaponTask::Source &source);  // 0x6f815c
+  // What a weapon can and can't aim at.
+  unsigned ReadTargetingFilter(const json_spirit::mObject &object, CTargetingFilter &filter, int mode);  // 0x3ee02c
+  void UseSkin(CSprite *sprite, const SkinSprites &skins);                                     // 0x3edaa0
+  void UseSkin(WeaponTaskNode *node, const SkinSprites &skins);                                // 0x3ede6c
+  void SetSkin(SProjectileSkinInfo *s);                                                       // 0x3f9704
+  void RemoveSkin();                                                                           // 0x3f9a80
+  CWeaponFactory *Clone(CGameSystemPointers *s, bool ownInfos) const;                          // 0x3fa4d0
+  // The same systems, as the towers know them.
+  BattleSystems *Battle() const { return (BattleSystems *)systems; }
+
+  bool unknowna0;                     // +0xa0
+  std::map<std::string, SpriteName> replaced;  // +0xa8, what the skin took the place of, by its new name
+  SProjectileSkinInfo *skin;          // +0xc0
 };

@@ -67,7 +67,7 @@ public:
   CGameRuleFactory();
   SGameRulesInfo *ApplyAdjustment(const json_spirit::mObject &object);
   virtual SGameRulesInfo *Create(const json_spirit::mObject &object);
-  virtual CGameRules *Instantiate(SGameRulesInfo *info, int id);
+  virtual CGameRules *Instantiate(SGameRulesInfo *info, int32 id);
 
   static int GetMonkeyMoney(CGameSystemPointers *systems, const GameSetup &setup);
 
@@ -263,7 +263,7 @@ SGameRulesInfo *CGameRuleFactory::ApplyAdjustment(const json_spirit::mObject &ob
   return 0;
 }
 
-CGameRules *CGameRuleFactory::Instantiate(SGameRulesInfo *info, int) {
+CGameRules *CGameRuleFactory::Instantiate(SGameRulesInfo *info, int32) {
   if (!info) {
     Logger::Get().Log("Game/Factories/GameRuleFactory.cpp", __PRETTY_FUNCTION__, 0x165, "Instantiate received NULL pointer");
     return 0;
