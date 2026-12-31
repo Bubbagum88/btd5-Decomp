@@ -20,7 +20,9 @@ public:
   char pad548[0x198];
   int side;                                        // +0x6e0, 0 = right
   bool coop;                                       // +0x6e4
-  char pad6e5[0xdb];
+  char pad6e5[0xd3];
+  float edge;                                      // +0x7b8, width of the border at each side
+  int unknown7bc;
   CColouredQuad *otherSide;                        // +0x7c0, blinks when a tower is held over it
   CTextObject *otherSideText;                      // +0x7c8
   char pad7d0[0x48];

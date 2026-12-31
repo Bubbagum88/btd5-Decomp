@@ -20,11 +20,7 @@ struct FloatRect {
   float left, right, top, bottom;
 };
 
-class CWeapon {
-public:
-  char pad0[0xef];
-  bool manual;                                     // +0xef, the player fires it
-};
+class CWeapon;
 class CWeaponSlot {
 public:
   CWeapon *GetWeapon() const;                      // 0x4befc4
@@ -37,7 +33,11 @@ public:
 class CModifierStack {
 public:
 #define V(n) virtual void vf##n();
-  V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
+  V(0) V(1) V(2) V(3) V(4) V(5) V(6)
+  virtual float GetCooldown(const float &v) const;
+  V(8)
+  virtual float GetAbilityCooldown(const float &v) const;
+  V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
   V(20) V(21) V(22) V(23) V(24) V(25) V(26)
 #undef V
   virtual bool IsWeaponActive(const bool &v, int slot, const CWeaponSlot *weapon) const;
@@ -79,7 +79,9 @@ public:
   unsigned upgradeBit;                             // +0x110
   bool active;
   std::vector<CAircraft *> made;                   // +0x118
-  char pad130[0x6c];
+  char pad130[0x60];
+  int upgrades[2];                                 // +0x190, left and right path
+  int unknown198;
   unsigned worth;                                  // +0x19c, what was paid
   CModifierStack modifiers;                        // +0x1a0
   bool changed;                                    // +0x1c8
@@ -95,11 +97,57 @@ public:
   boost::random::minstd_rand random;               // +0x2e8
   bool aimChanged, highlighted;
   bool onPlinth;                                   // +0x2ee, of The Crucible, guessed from its use
+  int unknown2f0;
+  int player;                                      // +0x2f4
 };
+class CMapMaskModifier;
 class CAircraft : public CBaseTower {
 public:
+  enum { CARRIES = 0x10 };
   void SetBase(CBaseTower *t);                     // 0x4b2d0c
   void DrawAll();                                  // 0x4b3b4c
+  void SetMode(int m);                             // 0x4b3e60
+  // Flies to the tower, picks it up and puts it down at `to`.
+  void Redeploy(CBaseTower *const &t, Vec2 to) {
+    modeBefore = mode;
+    carriedId = t->towerId;
+    carriedTo = to;
+    carrying = false;
+    waiting = false;
+    wait = 0;
+    reserved = 0;
+    carriedFlag = true;
+    SetMode(CARRIES);
+  }
+
+  int mode;                                        // +0x2f8, how it flies
+  int modeBefore;                                  // +0x2fc
+  char pad300[0x40];
+  int carriedId;                                   // +0x340
+  Vec2 carriedTo;                                  // +0x344
+  bool carrying, waiting;                          // +0x34c
+  float wait;                                      // +0x350, seconds
+  CMapMaskModifier *reserved;                      // +0x358, where the carried tower goes
+  bool carriedFlag;                                // +0x360
+  char pad364[0x6c];
+  CBaseTower *base;                                // +0x3d0
+};
+
+class CWeapon {
+public:
+  float GetCooldown() const {
+    return manual ? tower->GetModifiers().GetAbilityCooldown(cooldown) : tower->GetModifiers().GetCooldown(cooldown);
+  }
+  void ResetCooldown() { cooldownLeft = GetCooldown(); }
+
+  char pad0[0x50];
+  CBaseTower *tower;                               // +0x50
+  char pad58[8];
+  float cooldownLeft;                              // +0x60
+  char pad64[0x8b];
+  bool manual;                                     // +0xef, the player fires it
+  char padf0[0x88];
+  float cooldown;                                  // +0x178
 };
 
 struct SButtonTouch;
@@ -113,12 +161,16 @@ public:
   virtual void vf6();
   virtual void vf7();
   virtual void AddPassive(CBaseTower *t);          // slot 8, only drawn
+  void GetInRange(Vec2 at, float radius, std::vector<CBaseTower *> &out) const;  // 0x440e48
   void HideRanges();                               // 0x43f558
   void Build(CBaseTower *t, float until);          // 0x43f7b4
   void ClearPassive();                             // 0x43f9ec
   void SortTowers();                               // 0x440a44
   void AddTowerXP(unsigned long type, unsigned xp);  // 0x441360
   void PlayPlaceSound();                           // 0x44192c
+  const std::vector<CBaseTower *> &GetTowers() const { return list; }
+
+  std::vector<CBaseTower *> list;                  // +0x8
 };
 class CAircraftManager : public CTowerManager {
 public:
@@ -207,13 +259,27 @@ public:
   double cash;                                     // +0x98
 };
 
+// What fires while a tower picks another one, see src/tower/OverclockTowerTask.cpp.
+class COverclockTowerTask {
+public:
+  void SetTarget(Vec2 at) { target = at; }
+
+  char pad0[0x1a8];
+  bool hasTarget;                                  // +0x1a8
+  Vec2 target;                                     // +0x1ac
+};
+
 class CGameSystemPointers {
 public:
   void *unknown0;
   CTextureManager *textures;   // +0x8
-  char pad10[0x68];
+  void *unknown10;
+  class CInput *input;         // +0x18
+  char pad20[0x58];
   CConnection *connection;     // +0x78
-  char pad80[0x48];
+  char pad80[0x38];
+  class CLoc *loc;             // +0xb8
+  void *unknownc0;
   CEventManager *events;       // +0xc8
   char padd0[0x20];
   CTowerManager *towers;       // +0xf0

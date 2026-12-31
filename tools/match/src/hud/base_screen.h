@@ -22,7 +22,9 @@ public:
   CTextureManager *textures;                       // +0x8 of a screen
   void *unknown10;
   class CInput *input;                             // +0x18
-  void *unknown20, *unknown28, *unknown30;
+  void *unknown20;
+  class CFontManager *fonts;                       // +0x28
+  void *unknown30;
   CScreenManager *screens;                         // +0x38
   void *unknown40, *unknown48;
   class CSequencer *sequencer;                     // +0x50
@@ -39,7 +41,7 @@ public:
 // The files that a screen uses.
 class CAssetBag {
 public:
-  enum eAssetType { TEXTURE };                     // the values aren't traced
+  enum eAssetType { TEXTURE, FONT };                     // the values aren't traced
   CAssetBag(CScreenSystems *systems, const std::string &screen);
   ~CAssetBag();
   void StartUsing(const eAssetType &type, const std::string &name);

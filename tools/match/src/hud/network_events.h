@@ -14,6 +14,15 @@ struct SNetworkEventData {
 };
 void Send(SNetworkEventData *data, CConnection *connection);  // 0x3b2e48
 
+struct SOpponentRedeploy : public SNetworkEventData {
+  SOpponentRedeploy() : SNetworkEventData(0x21) {}
+  virtual void Write(void *out);
+  virtual void Read(void *in);
+  virtual void vf4();
+  int aircraftId;                                  // +0xc
+  int towerId;                                     // +0x10
+  Vec2 offset;                                     // +0x14, from the heli pad
+};
 struct SOpponentBuiltATower : public SNetworkEventData {
   SOpponentBuiltATower() : SNetworkEventData(0x12) {}
   virtual ~SOpponentBuiltATower() {}

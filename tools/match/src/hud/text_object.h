@@ -6,6 +6,17 @@
 #include "positionable.h"
 
 class CFont;
+class CFontManager {
+public:
+  const boost::shared_ptr<CFont> GetFont(const std::string &name) const;  // 0x79daa8
+};
+
+struct SLanguage;
+class CLoc {
+public:
+  std::string GetText(unsigned id, const SLanguage *language);  // 0x7d5b10, 0 = the one chosen
+};
+
 class CTextObject : public CBasePositionableObject {
 public:
   CTextObject(const Vec2 &at, const boost::shared_ptr<CFont> &font, const std::string &text);
