@@ -115,3 +115,8 @@ The pop-up for the tower that is earned by pops (type flag 0x800000). `tools/mat
 `tools/match/src/menu/PromoScreen.cpp` (touches, pausing the main menu and the buttons; the constructor, `Init` and the
 update aren't written yet). The "yes" button reports a "clicked" cross-promotion event ("promo_screen"), opens the link
 and closes; "no" and the close button only close.
+
+## Bloon Hunt information pop-up (`CBloonHuntInfoScreen`, 0x6034dc-0x604d24)
+
+`tools/match/src/menu/BloonHuntInfoScreen.cpp` (`Init` 0x603690 isn't written yet). Loads the sheets
+"bloonhunt_sheet" and "map_select"; the back button does nothing.

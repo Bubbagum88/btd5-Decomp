@@ -6226,3 +6226,10 @@ addr,name,level
 0x6acc04,CPromoScreen::vf6,documented
 0x6acc8c,CPromoScreen::vf10,documented
 0x6acce4,CPromoScreen::OnButton,documented
+0x6034dc,CBloonHuntInfoScreen::CBloonHuntInfoScreen,documented
+0x603580,CBloonHuntInfoScreen::~CBloonHuntInfoScreen,documented
+0x60358c,CBloonHuntInfoScreen::~CBloonHuntInfoScreen,documented
+0x6035c0,CBloonHuntInfoScreen::OnBack,documented
+0x6035c4,CBloonHuntInfoScreen::LoadAssets,documented
+0x604be0,CBaseScreen::OnChildScreen,documented
+0x604be4,CBaseScreen::screen13,documented
