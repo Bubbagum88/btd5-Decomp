@@ -31,5 +31,5 @@ Which tiles can be attacked, and skipping easy battles: [`docs/tile-attacks.md`]
 How a tile battle starts (track, lives, cash, rules, pop cash): [`docs/battle-setup.md`](docs/battle-setup.md).
 Store (StoreItems.json load, tab filter, sale offers, purchase grants): [`docs/store.md`](docs/store.md).
 Tower research rules (check, timers, Bloonstone finish price, rewarded-ad speedup): [`docs/research.md`](docs/research.md).
-Where towers fit (mask of a track): [`docs/placement.md`](docs/placement.md). What every tower does each tick, targets, buffs from other towers: [`docs/base-tower.md`](docs/base-tower.md).
+Where towers fit (mask of a track): [`docs/placement.md`](docs/placement.md). What every tower does each tick, targets, buffs from other towers: [`docs/base-tower.md`](docs/base-tower.md). Planes, helicopters and the Chinook: [`docs/aircraft.md`](docs/aircraft.md). Boxes, circles and rays: [`docs/hit-shapes.md`](docs/hit-shapes.md).
 Byte matching (NDK r13b compiler, matched functions, library identification): [`docs/matching.md`](docs/matching.md).

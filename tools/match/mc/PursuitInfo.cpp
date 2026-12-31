@@ -11,7 +11,7 @@
 // MATCH 0x878708 _ZThn16_N12SPursuitInfoD0Ev
 // MATCH 0x878730 _ZThn32_N12SPursuitInfoD1Ev
 // MATCH 0x878738 _ZThn32_N12SPursuitInfoD0Ev
-// MATCH 0x8785d4 _ZN12SPursuitInfo4StopEP13CEventManager
+// NEAR  0x8785d4 _ZN12SPursuitInfo4StopEP13CEventManager
 #include "status_effect.h"
 
 SPursuitInfo::SPursuitInfo() : target(0), aircraft(0) {}
@@ -22,6 +22,7 @@ void SPursuitInfo::Start(CEventManager *events, CAircraft *a) {
   CObserver<CBloonPoppedEvent>::Observe(events);
   CObserver<CBloonUpgradedEvent>::Observe(events);
 }
+// The same code. The original names its own source file in the message, that path is left out here.
 void SPursuitInfo::Stop(CEventManager *events) {
   if (!events) return;
   CObserver<CBloonEscapedEvent>::Unsubscribe(events);
