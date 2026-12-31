@@ -177,3 +177,31 @@ writes it with the towers as JSON to `Game.save`, `Odyssey.save` (type 4) or `Bl
 - Cooldowns: active time = cooldown - saved value, per weapon slot.
 - Banked money, bushes and creepers are put back in the first weapon of types 0x6b, 0xa2/0xa3 and 0xa4. Bird towers fire again.
 - IsInCrucible makes the event's dummy tower fire weapon 0xc4 (The Crucible) or 0xc5 (MixNMatch) at the tower.
+
+## Player profile: `CPlayerProfileV1` 0x474008-0x4ab00c (source `tools/match/src/profile/`)
+The object is 0x708 bytes. `player_profile.h` has the whole layout, member names follow the JSON keys. Exact so far: 0x474008-0x47dbf0
+without `Reset` 0x4746dc (NEAR, two registers), and 0x48913c-0x489224. Not written yet: `InternalLoad` 0x47dbf0, `Save` 0x48ab5c, the
+quests and the cloud code.
+- **Rank**: `RankXP` in `ProfileDefinitions/RankGateway.json` is a list of whole numbers, entry `rank` is the XP at which that rank ends
+  (0x47d8f0). `AddXP` 0x477b94 fills up to that number, raises the rank and goes on with what is left. It returns whether the rank went
+  up. Nothing is added while `canEarnXP` (+0x6f8) is off.
+- **Tower XP** (0x478110) is a float per tower. It can never fall: the larger of the old and the new sum is kept. A tower that was never
+  used starts at 0. `GetTowerXP` 0x47594c gives it as a whole number next to the XP for the first upgrade of the left path
+  (`UpgradeGateway`), 0x4759b0 compares both.
+- **Lab XP** (0x477a4c) is a float per lab item, `GetLabLevel` 0x4756a4 makes a missing one 0.
+- **Owned towers** (+0x238) are a count per tower; `ReplaceTowers` 0x47da34 turns all of one kind into another.
+- **Upgrades from the shop**: only one of a group can be on. `TurnOffOthers` 0x476318 switches off the others of the same group and
+  redraws the shop. It leaks one `SPremiumUpgradeInfo` per call.
+- **Special items** (+0x298) are bits, `AddSpecialItem` 0x476104 sets one.
+- A new profile has rank 1, 100 Monkey Money, no tokens, music, sound and hints on, auto start off. `Reset` 0x4746dc goes back to that.
+- The 58 store items (name, store ids, price) are at 0xb076d8 and 0xb078a8 (`store_items.h`), `FindStoreItem` 0x4766ec takes any of the ids.
+- The daily challenges have, per difficulty: done, seed, locked, count of this week and spins of today (+0x414, 0x14 bytes each).
+- **Special missions** (+0x1b0) keep six medals and two counts per mission (`SetQuestMedal` 0x48929c takes one bit, `SetQuestCounts` 0x489558).
+  **Daily quests** (+0x1c8) keep done, step and progress, `SetQuestState` 0x4897c0 returns whether something changed.
+- **Which kind of tower is bought**: `GetTowerByName` 0x489e54. While multiplier 0x70 is above 0.5 a tower with a Pro version is the Pro
+  one. Otherwise a Pro tower goes back to the plain one as long as the plain one has less XP than its first upgrade needs.
+- **Monkey Money** earned is multiplied by multiplier 0x65 and cut to a whole number (0x4a5898). `SpendMonkeyMoney` 0x4a5930 and
+  `SpendTokens` 0x4a5bbc refuse when there is too little. `UseTower` 0x4a5c1c takes one of the owned towers.
+- Saves of version 1.x get their seen upgrades from the unlocked ones (`FillLevelSeen` 0x48a5cc, tower bits 2 to 0x800000).
+- **Cloud**: `LoadFromCloud` 0x4a521c replaces the whole profile, `SaveToCloud` 0x4a5350 saves and uploads. `ReadCloudFileDateTime`
+  0x4a53d0 reads `DateTime` of the cloud file. `ShouldAskToSave` 0x4a5698 compares it, plus a number of days, with the clock.

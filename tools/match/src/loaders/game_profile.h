@@ -8,7 +8,7 @@
 #include "game_setup.h"
 #include "../tower/vec2.h"
 
-typedef std::map<unsigned long, int> TowerInventory;
+typedef std::map<unsigned long, unsigned> TowerInventory;
 
 // The event battles. An info without an event ID is empty, `cycle` then is -1.
 class CPreferredMonkeyInfo {
