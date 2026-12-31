@@ -30,7 +30,7 @@ CTowerSelectionButtons::CTowerSelectionButtons(unsigned long t, SSpriteInfo *ico
                                                const std::string &n, const boost::shared_ptr<CFont> &font,
                                                CBasePositionableObject *p, CGameSystemPointers *s)
     : systems(s), showsBox(true), cross(0), lock(0), icon(0), box(0), price(0), preferredIn(0), preferredOut(0), type(0),
-      unknown16c(false), freeOwned(0), freeHere(0), unknown180(0), unknown188(0) {
+      unknown16c(false), freeOwned(0), freeHere(0), normalIcon(0), greyIcon(0) {
   CTextureManager *textures = systems->textures;
   if (iconInfo) {
     icon = new CSprite(0, 0, iconInfo, false);

@@ -69,14 +69,13 @@
 #include "sprite.h"
 #include "sprite_button.h"
 #include "text_object.h"
+#include "tower_selection_screen.h"
 
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
 static Vec2 ToVec2(const Vec3 &v) { return Vec2(v.x, v.y); }
 
-void SetScissor(float x, float y, float width, float height);  // 0x8299ac
-void ClearScissor();                                           // 0x829a50
 float GetWidthScale(float width);                              // 0x458aac, that fills the screen
 void UpdateDoubleTouch(CGameSystemPointers *systems);          // 0x5af2ac, not traced
 
@@ -133,10 +132,6 @@ public:
   void Unmute();                                   // 0x416048
 };
 
-struct STowerSelectionData : public IScreenData {
-  CGameScreen *screen;
-  void *unknown10;
-};
 struct STowerUpgradeData : public IScreenData {
   CBaseTower *tower;
   void *unknown10;

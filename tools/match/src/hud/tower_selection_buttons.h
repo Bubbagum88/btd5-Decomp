@@ -35,7 +35,13 @@ public:
     hasKey = true;
   }
 
-private:
+  enum EState {
+    AVAILABLE,
+    TOO_EXPENSIVE,
+    NOT_ALLOWED,                                   // by the rules of the battle
+    LOCKED,
+  };
+
   bool CanShrink() const;
 
   CGameSystemPointers *systems;                    // +0xe8
@@ -51,6 +57,6 @@ private:
   bool unknown16c;
   CTextObject *freeOwned;                          // +0x170, free towers of the player
   CTextObject *freeHere;                           // +0x178, and of this battle
-  void *unknown180, *unknown188;
+  SSpriteInfo *normalIcon, *greyIcon;              // +0x180, found when they are needed
   TRANS_ID pop;                                    // +0x190, the scale of the icon
 };

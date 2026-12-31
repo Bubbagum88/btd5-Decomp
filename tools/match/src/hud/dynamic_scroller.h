@@ -61,12 +61,15 @@ public:
   void SetLimit(ELimit limit, Vec2 margin);        // 0x797818
   void SetOrder(IScrollerOrder *o);                // 0x797910, belongs to this afterwards
   void ScrollTo(float offset);                     // 0x797944
+  void SetDirection(Vec2 v) {
+    direction = v;
+    spacing = v.Length();
+  }
   void SetEnabled(bool on);                        // 0x797a90
   void SetCanScroll(bool on);                      // 0x797a98
   void StopAnimation();                            // 0x798830
   void Update(const float &dt, bool withItems);    // 0x798840
 
-protected:
   struct STap {
     STap(int i, double wait) {
       timer.StartIn(wait);

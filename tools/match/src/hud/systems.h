@@ -188,6 +188,7 @@ public:
   void SortTowers();                               // 0x440a44
   void AddTowerXP(unsigned long type, unsigned xp);  // 0x441360
   void PlayPlaceSound();                           // 0x44192c
+  int Count() const;                               // 0x441944, that no other tower made
   unsigned Count(const unsigned long &type) const; // 0x441998
   const std::vector<CBaseTower *> &GetTowers() const { return list; }
 
@@ -200,7 +201,9 @@ public:
 
 struct STowerInfo {
   CBaseTower *tower;                               // towers are copies of it
-  char pad8[0x388];
+  char pad8[0x34];
+  unsigned unlockLevel;                            // +0x3c, of the player
+  char pad40[0x350];
   bool isNew;                                      // +0x390, the shop marks it below level 20
   bool needsUnlock;                                // +0x391
 };
@@ -294,6 +297,8 @@ public:
   bool noPreferred;                                // +0x188, guessed from its use
   char pad189[0x1f];
   int side;                                        // +0x1a8, of a co-op game
+  char pad1ac[0xc8];
+  float shopOffset;                                // +0x274, how far the tower shop is scrolled
 };
 class CPlayerProfile {
 public:
@@ -303,9 +308,12 @@ public:
   const float &GetTowerXP(const unsigned long &type) const;  // 0x475828
   bool IsTowerUnlocked(const unsigned long &type) const;     // 0x48a834
 
-  char pad0[0x2a8];
+  char pad0[0x28];
+  unsigned long level;                             // +0x28
+  char pad30[0x278];
   bool showsTips;                                  // +0x2a8, a guess
-  char pad2a9[0x450];
+  char pad2a9[0x44f];
+  bool usesLevels;                                 // +0x6f8, the shop and the upgrades need levels and cash, a guess
   bool freeTowers;                                 // +0x6f9, everything costs nothing
 };
 class CGameRules {
@@ -315,9 +323,18 @@ public:
   bool canEarnMoney;                               // +0x5
   bool pauseBetweenRounds;
   int targetRound;                                 // +0x8
-  char padc[0x38];
+  char padc[0x2d];
+  bool freeTowersOnly;                             // +0x39, freeTowersSecondRound of the files
+  char pad3a[0xa];
   bool disableHints;                               // +0x44
   bool disableEveryplay;
+  char pad46[0xe];
+  int maxNumberOfEachTower, maxNumberOfTotalTowers;  // +0x54, -1 = any number
+  unsigned long lockedTowers;                      // +0x60, a bit per type
+  char pad68[0x100];
+  unsigned long discountTowers2;                   // +0x168, only these can be placed if there are any
+
+  bool CanAddTower(int ofThatType, int all) const;  // 0x4b1b50
   int GetTowerPrice(const CBaseTower *tower, const STowerInfo *info) const;  // 0x4b1c30
 };
 // What fires while a tower picks another one, see src/tower/OverclockTowerTask.cpp.
@@ -343,6 +360,10 @@ public:
 #undef V
 };
 class CBloon;
+class CDebugXml {
+public:
+  bool GetValue(const std::string &name);          // 0x778fc4
+};
 class CBloonManager {
 public:
   virtual ~CBloonManager();
@@ -383,7 +404,9 @@ public:
   class CFontManager *fonts;   // +0x28
   char pad30[0x20];
   class CTransitions *transitions;  // +0x50
-  char pad58[0x20];
+  char pad58[0x10];
+  class CDebugXml *debug;      // +0x68
+  void *unknown70;
   CConnection *connection;     // +0x78
   char pad80[0x18];
   IRecorder *recorder;         // +0x98

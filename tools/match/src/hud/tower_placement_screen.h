@@ -12,6 +12,7 @@ class CGameScreen;
 class CTextObject;
 
 struct STowerPlacementData : public IScreenData {
+  STowerPlacementData() : placesAtOnce(false), unknown29(false) {}
   std::string tower;                               // +0x8
   Vec2 at;                                         // +0x20
   bool placesAtOnce;                               // +0x28

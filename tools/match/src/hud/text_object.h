@@ -30,6 +30,7 @@ public:
   virtual void SetText(const std::string &s);      // 0x844bcc
   virtual void Build();                            // 0x844e20, puts the letters in their places
   void SetWrapWidth(float width, bool on);         // 0x844c88
+  void FitWidth(float width, float smallest);      // 0x844d14, makes it smaller, then wraps it
 #undef V
 
   char padc8[0x30];

@@ -21,7 +21,7 @@
 #include "text_object.h"
 
 CTowerSelectionScreen_Base::CTowerSelectionScreen_Base(const std::string &name, CGameSystemPointers *s)
-    : CBloonsBaseScreen(name, s), game(0), lists(), unknown1a0(0), unknown1a8(0) {}
+    : CBloonsBaseScreen(name, s), game(0), lists(), fixedLists() {}
 
 CTowerSelectionScreen_Base::~CTowerSelectionScreen_Base() {}
 

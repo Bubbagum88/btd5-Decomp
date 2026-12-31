@@ -40,4 +40,4 @@ public:
 };
 
 // Makes a screen by its name. The kind of device picks the one that a `$` stands for.
-CBaseScreen *CreateScreen(const std::string &name, int device, CGameSystemPointers *systems);  // 0x59bfd8
+CBloonsBaseScreen *CreateScreen(const std::string &name, int device, CGameSystemPointers *systems);  // 0x59bfd8

@@ -110,3 +110,7 @@ protected:
 public:
   static bool snapsByDefault;   // 0xc00928
 };
+
+// Only this part of the screen is drawn until it is cleared.
+void SetScissor(float x, float y, float width, float height);  // 0x8299ac
+void ClearScissor();                                           // 0x829a50
