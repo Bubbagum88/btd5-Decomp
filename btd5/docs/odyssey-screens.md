@@ -38,3 +38,8 @@ Addresses are image offsets. Sources: `tools/match/src/screen/`. The event data 
   the manager's 0x427cf8, saves the profile, then opens GameScreen the same way.
 - Start (0x69ded8) asks first, with the OdysseyConfirmationScreen pop-up (texts 311 and 312).
 - Reset (0x69e12c): tracks "OdysseyReset", resets (0x42859c) and starts (0x42641c) the odyssey, then reopens the screen.
+
+## The info panel (COdysseyInfoPanel)
+- While its items appear, each takes its scale from its own transition, then the last part (+0x158) from the fade at
+  +0x248; the panel is busy until both are over (`Update` 0x501a64).
+- The "locked" text fades in over 0.5 s, 1 s late when asked to (0x502648).

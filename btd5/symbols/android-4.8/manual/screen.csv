@@ -355,3 +355,11 @@ addr,name,level
 0x69e12c,COdysseyPathSelectionScreen::ResetRun,documented
 0x69e2c8,COdysseyPathSelectionScreen::NewRun,documented
 0x69ded8,COdysseyPathSelectionScreen::StartRun,named
+0x4ffd7c,COdysseyInfoPanel::Clear,documented
+0x501f9c,COdysseyInfoPanel::IsBusy,documented
+0x5025e4,COdysseyInfoPanel::SetShown,documented
+0x5025f8,COdysseyInfoPanel::ParkList,documented
+0x502624,COdysseyInfoPanel::UpdateList,documented
+0x502634,COdysseyInfoPanel::DrawOverlay,documented
+0x502648,COdysseyInfoPanel::SetLocked,documented
+0x5026e0,COdysseyInfoPanel::PlaceSigns,documented
