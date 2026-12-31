@@ -578,7 +578,7 @@ void CGameScreen::Init(IScreenData *packet) {
     sequencer->AddStep(flightAt, 0, 0, 0, 0);
     sequencer->AddStep(flightAt, 0, 0, 1, 0);
     sequencer->AddStep(flightAt, 0, 1, 1, 3);
-    sequencer->Start(flightAt);
+    sequencer->Pause(flightAt);
     flightScale = sequencer->Create(0, true);
     sequencer->AddStep(flightScale, 1, 1, 0, 0);
     sequencer->AddStep(flightScale, 1, 1, 0.7f, 0);
@@ -586,11 +586,11 @@ void CGameScreen::Init(IScreenData *packet) {
     sequencer->AddStep(flightScale, 1.6f, 1, 0.6f, 3);
     sequencer->AddStep(flightScale, 1, 0.7f, 0.3f, 3);
     sequencer->AddStep(flightScale, 0.7f, 0.5f, 0.1f, 3);
-    sequencer->Start(flightScale);
+    sequencer->Pause(flightScale);
     countHits = true;
   }
   unknown908 = sequencer->Create(0, 1, 1, Lerp(1.f, 2.f, rand() / (float)RAND_MAX), 0, 0, true);
-  sequencer->Start(unknown908);
+  sequencer->Pause(unknown908);
   spark = textures->GetSpriteInfoPtr("shared_sheet", "sparkle_shared");
   unknown8d8 = new PARTICLES::CFadeWithGrav();
   static_cast<PARTICLES::CFadeWithGrav *>(unknown8d8)->SetGravity(Vec2(0, CScreen::Instance()->GetHeight()));
@@ -1125,7 +1125,7 @@ void CGameScreen::Continue() {
   }
   sequencer->Set(unknown908, 1, 0, 0, 0, 1, Lerp(1.f, 2.f, rand() / (float)RAND_MAX), true);
   sequencer->Restart(unknown908);
-  sequencer->Start(unknown908);
+  sequencer->Pause(unknown908);
   unknown90c &= ~1;
   systems->abilities->Clear();
   DeleteAll(unknown870);
@@ -1683,18 +1683,18 @@ void CGameScreen::ProcessGame() {
       snow[i]->Update(t.seconds);
     }
   }
-  if (sequencer->IsRunning(unknown908)) {
-    if (unknown90c & 1) sequencer->Stop(unknown908);
+  if (sequencer->IsPaused(unknown908)) {
+    if (unknown90c & 1) sequencer->Resume(unknown908);
   } else if (sequencer->IsOver(unknown908)) {
     LaunchFirework();
     if (unknown90c & 1) {
       sequencer->Set(unknown908, 1, 0, 0, 0, 1, Lerp(0.125f, 0.345f, rand() / (float)RAND_MAX), true);
       sequencer->Restart(unknown908);
-      sequencer->Stop(unknown908);
+      sequencer->Resume(unknown908);
     } else {
       sequencer->Set(unknown908, 1, 0, 0, 0, 1, Lerp(1.f, 2.f, rand() / (float)RAND_MAX), true);
       sequencer->Restart(unknown908);
-      sequencer->Start(unknown908);
+      sequencer->Pause(unknown908);
     }
   }
   if (setup.kind == 3) {
@@ -2967,8 +2967,8 @@ void CGameScreen::On(CGiveAgentEvent *event, bool *stop) {
   sprite->SetScale(0.8f, 0.8f);
   sequencer->Restart(flightAt);
   sequencer->Restart(flightScale);
-  sequencer->Stop(flightAt);
-  sequencer->Stop(flightScale);
+  sequencer->Resume(flightAt);
+  sequencer->Resume(flightScale);
 }
 
 void CGameScreen::On(CBloonStunProjectileEvent *event, bool *stop) {

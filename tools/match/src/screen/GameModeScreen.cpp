@@ -450,7 +450,7 @@ void CGameModeScreen::vf18(const STimeStep &step) { CPopupScreenBase::vf18(step)
 
 void CGameModeScreen::vf10() {
   CBaseScreen::vf10();
-  if (!unknownf0 && popupState == 2 && !closing) {
+  if (!screenCount && popupState == 2 && !closing) {
     SButtonEvent event;
     OnButton(closeButton, event);
   }

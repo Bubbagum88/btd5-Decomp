@@ -562,9 +562,9 @@ void CGameModeAddonScreen::vf18(const STimeStep &step) { CPopupScreenBase::vf18(
 
 void CGameModeAddonScreen::vf10() {
   CBaseScreen::vf10();
-  if (!unknownf0 && popupState == 2 && !closing) {
+  if (!screenCount && popupState == 2 && !closing) {
     for (unsigned i = 0; i < transitions.size(); i++)
-      if (!sequencer->IsRunning(transitions[i])) return;
+      if (!sequencer->IsPaused(transitions[i])) return;
     SButtonEvent event;
     OnButton(closeButton, event);
   }

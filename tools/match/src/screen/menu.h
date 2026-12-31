@@ -21,7 +21,7 @@ public:
   bool IsKey(int key, int state) const;            // 0x7af32c
   bool IsTouched(int finger, int state) const;     // 0x7af2d0
   Vec2 GetPosition(int finger, int when) const;    // 0x7af2e8
-  float GetTime(int finger, int when) const;       // 0x7af30c, name is a guess
+  double GetTime(int finger, int when) const;       // 0x7af30c, name is a guess
   char pad0[0x54];
   int touches;                                     // +0x54, how many fingers; name is a guess
 };

@@ -64,6 +64,8 @@ public:
 #undef V
   float GetHalfScaledWidth() const { return halfWidth * scale.x; }
   void SetParent(CBasePositionableObject *o);    // 0x75c390
+  struct Vec3 GetTotalPosition() const;          // 0x361010, with the positions of its parents
+  Vec2 GetScreenPosition() const;                // 0x4c96b0, the same without the depth; name is a guess
   void AddChild(CBasePositionableObject *o);     // 0x75c304
   char pad8[0x18 - 0x8];
   bool visible;                                  // +0x18
@@ -86,6 +88,8 @@ public:
   virtual void SetAlpha(unsigned char alpha, int channels);  // slot 64
   V(65) V(66)
   virtual SSpriteInfo *GetSpriteInfo();          // slot 67, name is a guess
+  V(68) V(69)
+  virtual void SetTint(const SFloatColour &c);   // slot 70, name is a guess
 #undef V
   void SetSprite(SSpriteInfo *info, bool force);  // 0x83637c
   void UpdateTint();                             // 0x83690c
@@ -97,7 +101,8 @@ public:
   bool isMoving;                                 // +0xd0, name is a guess
   char padd1[0xe8 - 0xd1];
   STextureSheet *sheet;                          // +0xe8
-  char padf0[0x104 - 0xf0];
+  char padf0[0x100 - 0xf0];
+  int kind;                                      // +0x100, 2 = CCompoundSprite
   SFloatColour ownColour;                        // +0x104
   char pad114[0x138 - 0x114];
 };
@@ -119,7 +124,9 @@ public:
   CCompoundSprite(const Vec2 &at, SCompoundSpriteDef *def, void *unknown);  // 0x762c0c
   virtual ~CCompoundSprite();
   void SetDefinition(SCompoundSpriteDef *def, const bool &a, const bool &b);  // 0x762d28
-  char pad138[0x178 - 0x138];
+  void *pad138[2];
+  std::vector<CSprite *> sprites;                // +0x148
+  void *pad160[3];
   CSpriteTimeline *timeline;                     // +0x178
   char pad180[0x1a8 - 0x180];
 };

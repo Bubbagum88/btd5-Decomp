@@ -2115,3 +2115,8 @@ addr,name,level
 0x6f4330,CTrackSelectionScreen::OnTouch,documented
 0x6f43c8,CTrackSelectionScreen::ScrollToPack,documented
 0x6f4ba0,CTrackSelectionScreen::OnChildClosed,documented
+0x6ed184,CTrackSelectionScreen::UpdateEventButtons,documented
+0x6efcf4,CTrackSelectionScreen::AnimateButtons,documented
+0x6ed184,CTrackSelectionScreen::UpdateEventButtons,documented
+0x6edccc,CTrackSelectionScreen::UpdateFixedStep,documented
+0x6efcf4,CTrackSelectionScreen::AnimateButtons,documented

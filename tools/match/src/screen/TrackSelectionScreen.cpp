@@ -24,8 +24,12 @@
 // MATCH 0x6ec754 _ZN21CTrackSelectionScreen15RefreshCrucibleEb
 // MATCH 0x6ec9b4 _ZN21CTrackSelectionScreen16RefreshMixNMatchEb
 // MATCH 0x6ecec4 _ZN21CTrackSelectionScreen17RefreshMonkeyTeamEb
+// MATCH 0x6ed184 _ZN21CTrackSelectionScreen18UpdateEventButtonsERKf
+// MATCH 0x6ed868 _ZN21CTrackSelectionScreen4vf18ERK9STimeStep
+// NEAR  0x6edccc _ZN21CTrackSelectionScreen15UpdateFixedStepERKf
 // MATCH 0x6efb5c _ZNSt6__ndk1eqINS_9allocatorIcEEEEbRKNS_12basic_stringIcNS_11char_traitsIcEET_EES9_
 // MATCH 0x6efc14 _ZN21CTrackSelectionScreen14ScrollToTargetERKf
+// MATCH 0x6efcf4 _ZN21CTrackSelectionScreen14AnimateButtonsERKf
 // MATCH 0x6f08b0 _ZN21CTrackSelectionScreen15OpenBloonvasionEv
 // MATCH 0x6f0b48 _ZN21CTrackSelectionScreen6UninitEv
 // MATCH 0x6f27c8 _ZN21CTrackSelectionScreen10SetMasteryEb
@@ -89,6 +93,19 @@ public:
   virtual void Sort(const std::vector<CBaseScrollerItem *> &items, std::vector<unsigned> &order);
 };
 
+struct SBezier {
+  Vec2 p1, p2, p3, p4;
+  SBezier() : p1(0, 0), p2(0, 0), p3(0, 0), p4(0, 0) {}
+  Vec2 At(float t) const {
+    Vec2 a = Lerp(p1, p2, t);
+    Vec2 b = Lerp(p2, p3, t);
+    Vec2 c = Lerp(p3, p4, t);
+    Vec2 d = Lerp(a, b, t);
+    Vec2 e = Lerp(b, c, t);
+    return Lerp(d, e, t);
+  }
+};
+
 class CTrackSelectionScreen : public CBloonsBaseScreen,
                               public CDynamicScrollerDelegate,
                               public IButtonDelegate,
@@ -145,6 +162,7 @@ public:
   bool IsUnlocked(std::string track, int pack, int index, int requirement, const std::vector<std::string> &towers, const unsigned &rank);  // 0x6f36a0
   void ShowPack(const std::string &name, int pack, Vec3 colour);  // 0x6f3800
   void ScrollToPack(int pack);                     // 0x6f43c8
+  bool IsUnlocked(STrackInfo info) { return IsUnlocked(info.track, info.pack, info.index, info.requirement, info.towers, info.rank); }
   void ShowCollectibleInfo();                      // 0x6f4f8c
   CMapSelectItem *GetItem(int i) const { return dynamic_cast<CMapSelectItem *>(scroller->GetItem(i)); }
 
@@ -169,7 +187,7 @@ public:
   std::vector<int> unlocked;                       // +0x2d0, medals that were won, from CTrackSelectData
   int unknown2e8;
   int transition2ec, transition2f0, transition2f4, transition2f8;
-  Vec2 path1, path2, path3, path4;                 // +0x2fc, of a reward's icon
+  SBezier path;                                    // +0x2fc, of a reward's icon
   bool unknown31c, unknown31d, unknown31e, unknown31f, unknown320, unknown321;  // from CTrackSelectData
   boost::shared_ptr<CFont> mapNameFont, font36, font24, font30Black, font24Black, font22Grey;  // +0x328
   CTextObject *bestRound, *bestDifficulty;         // +0x388
@@ -197,8 +215,7 @@ public:
   CSpriteButton *collectibleButton;                // +0x5b0
   CSprite *collectibleSprite, *collectible5c0;
   CTextObject *collectibleTimer;                   // +0x5c8
-  CPoppingObject *collectible5d0, *collectible5d8;
-  void *collectible5e0;
+  CSprite *collectible5d0, *collectible5d8, *collectible5e0;  // +0x5d0, the reward that flies there
   int transition5e8, transition5ec, transition5f0;
   CPoppingObject *iconHolder;                      // +0x5f8
   CPoppingObject *leftHolder, *rightHolder;        // +0x600
@@ -254,7 +271,7 @@ CTrackSelectionScreen::CTrackSelectionScreen(CGameSystemPointers *s)
     : CBloonsBaseScreen("TrackSelectionScreen", s), bosses(s->bosses), bloonvasion(s->bloonvasion), crucible(s->crucible),
       mixNMatch(s->mixNMatch), preferredMonkeys(s->preferredMonkeys), monkeyTeams(s->monkeyTeams), profile(s->profile), rear(0),
       front(0), cogs(0), unknown290(0), scroller(0), unknown2a8(0), scrolling(false), target(0),
-      sinceMove(0), unknown2e8(0), transition2ec(-1), transition2f0(-1), transition2f4(-1), transition2f8(-1), path1(0, 0), path2(0, 0), path3(0, 0), path4(0, 0),
+      sinceMove(0), unknown2e8(0), transition2ec(-1), transition2f0(-1), transition2f4(-1), transition2f8(-1),
       unknown31c(false), unknown31d(false), unknown31e(false), unknown31f(false), unknown320(false), unknown321(false),
       bestRound(0), moneyBar(0), tokenBar(0), homeButton(0), unknown3b0(0), masteryHolder(0), masteryButton(0), light(0),
       lightOn(0), padlock(0), glow(0), coop(false), waiting(false), bossOpen(false), bloonvasionOpen(false), bossDone(false),
@@ -578,6 +595,435 @@ template <class T> static void Delete(T *&p) {
     p = 0;
   }
 }
+// The buttons of the events. One goes away when its event ends.
+void CTrackSelectionScreen::UpdateEventButtons(const float &dt) {
+  unsigned long now = CServerTime::Get()->Now();
+  CSpecialEvents *events = CSpecialEvents::Get();
+  bool hasCollectible = false;
+  if (collectibleButton) {
+    if (events->IsRunning(CBTD5SpecialEvents::kCollectible, now)) {
+      collectibleButton->Update(dt);
+      collectibleButton->UpdateTouches(dt);
+      hasCollectible = true;
+    } else {
+      collectibleSprite = 0;
+      collectibleButton->DeleteChildren();
+      Delete(collectibleButton);
+    }
+  }
+  bool hasBoss = false;
+  if (bossButton) {
+    if (events->IsRunning(CBTD5SpecialEvents::kBoss, now)) {
+      bossButton->Update(dt);
+      bossButton->UpdateTouches(dt);
+      hasBoss = true;
+    } else {
+      bossGlow = 0;
+      bossButton->DeleteChildren();
+      Delete(bossButton);
+    }
+  }
+  bool hasHunt = false;
+  if (huntButton) {
+    if (events->IsRunning(CBTD5SpecialEvents::kBloonHunt, now) && huntOn) {
+      huntButton->UpdateAll(dt);
+      huntButton->UpdateTouches(dt);
+      hasHunt = true;
+    } else {
+      huntSprite = 0;
+      huntButton->DeleteChildren();
+      Delete(huntButton);
+    }
+  }
+  bool hasPreferred = false;
+  if (preferredButton) {
+    if (preferredMonkeys->FindRunning("") && preferredMonkeyOn) {
+      preferredButton->UpdateAll(dt);
+      preferredButton->UpdateTouches(dt);
+      hasPreferred = true;
+    } else {
+      preferredSprite = 0;
+      preferredButton->DeleteChildren();
+      Delete(preferredButton);
+    }
+  }
+  bool hasTeam = false;
+  if (teamButton) {
+    if (monkeyTeams->FindRunning("") && monkeyTeamOn) {
+      teamButton->UpdateAll(dt);
+      teamButton->UpdateTouches(dt);
+      hasTeam = true;
+    } else {
+      teamSprite = 0;
+      teamButton->DeleteChildren();
+      Delete(teamButton);
+    }
+  }
+  bool hasCrucible = crucibleId != "" && crucibleIndex != -1;
+  bool hasMixNMatch = mixNMatchId != "" && mixNMatchIndex != -1;
+  hasTimers = hasCollectible || hasBoss || hasHunt || hasPreferred || hasTeam || hasCrucible || hasMixNMatch;
+}
+
+void CTrackSelectionScreen::vf18(const STimeStep &step) {
+  homeButton->Update(step.seconds);
+  homeButton->UpdateTouches(step.seconds);
+  if (masteryButton) masteryButton->UpdateTouches(step.seconds);
+  UpdateEventButtons(step.seconds);
+  if (tokenBar) tokenBar->Update(step.seconds);
+  if (tokenBar) tokenBar->UpdateTouches(step.seconds);
+  if (moneyBar) moneyBar->Update(step.seconds);
+  if (moneyBar) moneyBar->UpdateTouches(step.seconds);
+  if (stats) stats->UpdateInput(step.seconds);
+  if (touch->touches == 1) {
+    if (stats->open) {
+      SRect area = stats->GetArea();
+      Vec2 at = touch->GetPosition(0, 1);
+      if (touch->IsTouched(0, 2) && !area.Contains(at)) {
+        stats->open = false;
+        stats->SetOpen(false);
+      }
+      return;
+    }
+    if (previousButton) previousButton->UpdateTouches(step.seconds);
+    if (nextButton) nextButton->UpdateTouches(step.seconds);
+  }
+  for (unsigned i = 0; i < items.size(); i++) {
+    CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(i));
+    if (item) item->touched = false;
+  }
+  if (state != 3 && scroller) {
+    scroller->UpdateInput(step.seconds);
+    if (touch->IsTouched(0, 8) && scroller->middle == selected) {
+      float seconds = touch->GetTime(0, 3) - touch->GetTime(0, 0);
+      float moved = touch->GetPosition(0, 3).x - touch->GetPosition(0, 0).x;
+      float speed = moved / seconds;
+      if (speed >= 500) {
+        if (scroller->middle > 0) {
+          scrolling = true;
+          target = scroller->middle - 1;
+        }
+      } else if (speed <= -500) {
+        if (scroller->middle < scroller->GetCount() - 1) {
+          scrolling = true;
+          target = scroller->middle + 1;
+        }
+      }
+    }
+    if (scroller->dragging)
+      scrolling = false;
+    else
+      selected = scroller->middle;
+  }
+  lastStep = step;
+  if (previousButton && touch->IsKey(0x105, 8)) {
+    SButtonEvent event;
+    OnButton(previousButton, event);
+  }
+  if (nextButton && touch->IsKey(0x106, 8)) {
+    SButtonEvent event;
+    OnButton(nextButton, event);
+  }
+  if (touch->IsKey(0x109, 8) || touch->IsKey(0x10b, 8)) OnTap(scroller, selected);
+}
+
+static void Enable(CSpriteButton *&button, bool on) {
+  if (!button->IsDisabled() && !on) {
+    button->SetDisabled(true);
+    button->SetAlpha((unsigned char)125, 4);
+  } else if (button->IsDisabled() && on) {
+    button->SetDisabled(false);
+    button->SetAlpha((unsigned char)255, 4);
+  }
+}
+void CTrackSelectionScreen::UpdateFixedStep(const float &dt) {
+  CBaseScreen::UpdateFixedStep(dt);
+  if (masteryHolder) masteryHolder->UpdateAll(dt);
+  scroller->SetEnabled(!scrolling && !movingByItself);
+  if (previousButton) previousButton->Update(dt);
+  if (nextButton) nextButton->Update(dt);
+  ShowPopups();
+  for (size_t i = 0; i < unlocked.size(); i++) {
+    if (unlocked[i] != 0 && !GetScreenCount()) {
+      unlocked.pop_back();
+      for (unsigned j = 0; j < items.size(); j++) {
+        CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(j));
+        if (item->GetTrack() == startTrack) {
+          item->StartUnlock();
+          unknown770 = j;
+          break;
+        }
+      }
+    }
+  }
+  if (unknown764 && unknown770 == scroller->middle) {
+    for (unsigned i = 0; i < items.size(); i++) {
+      CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(i));
+      if (item->GetTrack() == startTrack && item->IsUnlocking() && unknown780) {
+        unknown764 = false;
+        unknown780 = false;
+      }
+    }
+  }
+  if (rear) rear->Update(dt);
+  if (cogs) cogs->Update(dt);
+  if (front) front->Update(dt);
+  if (stats) stats->Update(dt);
+  if (scroller) {
+    if (scrolling)
+      ScrollToTarget(dt);
+    else
+      scroller->Update(dt);
+    float moved = scroller->pixels - lastPixels;
+    float seconds = dt;
+    lastPixels = scroller->pixels;
+    if (cogs) {
+      for (unsigned i = 0; i < cogs->sprites.size(); i++) {
+        if (cogs->sprites[i]->kind == 2) {
+          CSpriteTimeline *timeline = dynamic_cast<CCompoundSprite *>(cogs->sprites[i])->timeline;
+          timeline->SetTime(1 - fmodf(scroller->offset, 1), false);
+        }
+      }
+    }
+    for (unsigned i = 0; i < items.size(); i++)
+      dynamic_cast<CMapSelectItem *>(scroller->GetItem(i))->Rock(seconds * (moved * 0.25f) * 100);
+  }
+  sinceMove += dt;
+  for (size_t i = 0; i < items.size(); i++) {
+    CMapSelectItem *item = items[i];
+    if (item->isShown) {
+      if ((!scrolling && !scroller->animating) || sinceMove > 0.5f) {
+        if (item->animation && item->animation->sheet && (item->animation->sheet->state == 0 || item->animation->sheet->state == 5))
+          STextureSheet::Load(item->animation->sheet->name);
+        if (i == (unsigned)scroller->middle && items[i]->IsNew() && IsUnlocked(items[i]->GetInfo())) {
+          items[i]->PlayUnlock();
+          std::string id = items[i]->GetTrack() + (coop ? "_coop" : "");
+          profile->SetViewedScreenHelp(id + "_fade", true);
+          profile->SaveTo(files, true, true);
+        }
+      }
+    } else if (item->animation && item->animation->sheet && item->animation->sheet->state == 3 && item->animation->sheet->users != 1) {
+      STextureSheet::Unload(item->animation->sheet->name);
+    }
+  }
+  if (!screens->FindBelow("GameModeScreen") && !screens->FindBelow("GameModeAddonScreen")) {
+    homeButton->visible = true;
+    if (packName->IsHidden() && !movingByItself) {
+      packName->Show();
+      if (iconHolder) {
+        CMapSelectItem *item = items[scroller->middle];
+        if (item->GetIcon()) {
+          leftHolder->Show();
+          rightHolder->Show();
+          leftIcon->SetSprite(item->GetIcon(), true);
+          rightIcon->SetSprite(item->GetIcon(), true);
+        }
+      }
+    }
+    for (size_t i = 0; i < items.size(); i++) {
+      float low = items[i]->touched ? 0.2f : 0;
+      items[i]->darkness = Clampf(items[i]->darkness + -3 * dt, low, 1);
+    }
+  } else {
+    float darkness = items[scroller->middle]->darkness + 3 * dt;
+    darkness = Clampf(darkness, 0, 1);
+    items[scroller->middle]->darkness = darkness;
+    CBaseScreen *mode = screens->FindWithSelf("GameModeScreen");
+    CBaseScreen *addon = screens->FindWithSelf("GameModeAddonScreen");
+    if (mode) {
+      if (mode->state == 2) homeButton->visible = false;
+    } else if (addon) {
+      if (addon->state == 2) homeButton->visible = false;
+    } else {
+      homeButton->visible = true;
+    }
+  }
+  packName->Update(dt);
+  if (iconHolder) iconHolder->UpdateAll(dt);
+  if (glow) {
+    glow->Update(dt);
+    CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(scroller->middle));
+    float away = Abs(item->GetScroller()->GetTotalPosition().x - item->GetTotalPosition().x);
+    float part = Clamp((double)(away / 60), 0.0, 1.0);
+    glow->SetAlpha(Lerp(1, 0, part), 4);
+    if (item->unlocking) {
+      glow->SetPosition(item->glowPoint->GetScreenPosition());
+      glow->visible = true;
+    } else {
+      glow->visible = false;
+    }
+    if (packName->IsShown() && item->unlocking) {
+      if (!packName->IsFading()) packName->FadeIn();
+    } else if (packName->IsFading()) {
+      packName->Stop();
+      packName->FadeOut();
+    }
+  }
+  bool mouse = touch->HasMouse();
+  int count = scroller->GetCount();
+  if (previousButton) {
+    previousButton->visible = mouse;
+    Enable(previousButton, scroller->middle != 0 && mouse);
+  }
+  if (nextButton) {
+    nextButton->visible = mouse;
+    Enable(nextButton, scroller->middle != count - 1 && mouse);
+  }
+  if (card) {
+    card->Update(dt);
+    if (card->IsOver()) unknown780 = true;
+  }
+  AnimateButtons(dt);
+  sinceTimers += dt;
+  if (hasTimers && sinceTimers >= timersEvery) {
+    UpdateTimers();
+    if (collectibleOn) RefreshCollectibles(false);
+    if (huntOn) RefreshHunt(false);
+    if (crucibleOn) RefreshCrucible(false);
+    if (mixNMatchOn) RefreshMixNMatch(false);
+    RefreshBossButton(false);
+    sinceTimers = 0;
+  }
+  if (!bossOpen) bosses->Update(dt);
+  if (!bloonvasionOpen) bloonvasion->Update(dt);
+  crucible->Update(dt);
+  mixNMatch->Update(dt);
+  preferredMonkeys->Update(dt);
+  monkeyTeams->Update(dt);
+  SPreferredMonkeyInfo preferred = preferredMonkeys->GetPreferredMonkeyInfo(0, "");
+  if (preferred.IsActive() && (preferred.id != preferredId || preferred.index != preferredIndex)) {
+    preferredId = preferred.id;
+    preferredIndex = preferred.index;
+    RefreshPreferredMonkey(false);
+  }
+  SCrucibleInfo crucibleInfo = crucible->GetRunning(0, "");
+  if (crucibleInfo.IsActive() && (crucibleInfo.id != crucibleId || crucibleInfo.index != crucibleIndex)) {
+    crucibleId = crucibleInfo.id;
+    crucibleIndex = crucibleInfo.index;
+    hasTimers = true;
+    sinceTimers = timersEvery + 10;
+    RefreshCrucible(false);
+  }
+  SMixNMatchInfo mix = mixNMatch->GetRunning(0, "");
+  if (mix.IsActive() && (mix.id != mixNMatchId || mix.index != mixNMatchIndex)) {
+    mixNMatchId = mix.id;
+    mixNMatchIndex = mix.index;
+    hasTimers = true;
+    sinceTimers = timersEvery + 10;
+    RefreshMixNMatch(false);
+  }
+  SMonkeyTeamInfo team = monkeyTeams->GetMonkeyTeamInfo(0, "");
+  if (team.IsActive() && (team.id != teamId || team.index != teamIndex)) {
+    teamId = team.id;
+    teamIndex = team.index;
+    RefreshMonkeyTeam(false);
+  }
+}
+
+// Moves what stands on the events' buttons.
+void CTrackSelectionScreen::AnimateButtons(const float &dt) {
+  if (collectibleSprite) collectibleSprite->Update(dt);
+  if (sequencer->IsMoving(transition2f8) && collectible5c0) {
+    float scale = sequencer->Value(transition2f8);
+    collectible5c0->SetScale(scale, scale);
+  }
+  if (transition5e8 != -1 && collectibleSprite) {
+    if (sequencer->IsPaused(transition5e8)) {
+      if (collectibleSprite->visible) {
+        CBTD5SpecialEvents::CollectibleEvent *event = dynamic_cast<CBTD5SpecialEvents::CollectibleEvent *>(
+            CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kCollectible, CServerTime::Get()->Now()));
+        if (event && !profile->HasCollected(event->rewardLevels)) {
+          sequencer->Restart(transition5e8);
+          sequencer->Resume(transition5e8);
+          sequencer->Update(transition5e8, 1);
+        }
+      }
+    } else {
+      float alpha = sequencer->Value(transition5e8);
+      collectibleSprite->SetTint({1, 1, 1, alpha});
+      if (sequencer->IsOver(transition5e8)) {
+        sequencer->Pause(transition5e8);
+        collectibleSprite->visible = false;
+      }
+    }
+  }
+  if (unknown2e8) {
+    if (GetScreenCount()) {
+      sequencer->Pause(transition2ec);
+      sequencer->Pause(transition2f4);
+      sequencer->Pause(transition2f0);
+    } else if (sequencer->IsDone(transition2ec)) {
+      unknown2e8 = 0;
+      collectible5d0->visible = false;
+      sequencer->Resume(transition2f8);
+      if (collectibleSprite) {
+        collectibleSprite->visible = true;
+        CBTD5SpecialEvents::CollectibleEvent *event = dynamic_cast<CBTD5SpecialEvents::CollectibleEvent *>(
+            CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kCollectible, CServerTime::Get()->Now()));
+        if (event && profile->HasCollected(event->rewardLevels)) {
+          collectibleSprite->SetTint({1, 1, 1, 1});
+        } else {
+          sequencer->Restart(transition5e8);
+          sequencer->Resume(transition5e8);
+          collectibleSprite->SetTint({1, 1, 1, 0});
+        }
+      }
+    } else if (sequencer->IsMoving(transition2ec)) {
+      if (collectible5d8) collectible5d8->Update(dt);
+      float part = sequencer->Value(transition2ec);
+      Vec2 at = path.At(part);
+      collectible5d0->SetPosition(at);
+      float alpha = sequencer->Value(transition2f4);
+      collectible5d8->SetAlpha(alpha, 4);
+      float scale = sequencer->Value(transition2f0);
+      collectible5e0->SetScale(scale, scale);
+    } else {
+      sequencer->Resume(transition2ec);
+      sequencer->Resume(transition2f4);
+      sequencer->Resume(transition2f0);
+      collectible5d0->visible = true;
+    }
+  }
+  if (bossGlow) bossGlow->Update(dt);
+  if (huntSprite) huntSprite->Update(dt);
+  if (transition660 != -1 && transition65c != -1) {
+    if (sequencer->IsMoving(transition660)) {
+      float scale = sequencer->Value(transition660);
+      bossIcon->SetScale(scale, scale);
+      bossTick->SetScale(scale, scale);
+      bossGlow->SetScale(scale * 0.65, scale * 0.65);
+      bossText->SetScale(scale, scale);
+    } else {
+      if (sequencer->IsMoving(transition65c)) {
+        float scale = sequencer->Value(transition65c);
+        bossIcon->SetScale(scale, scale);
+        bossTick->SetScale(scale, scale);
+        bossGlow->SetScale(scale * 0.65, scale * 0.65);
+        bossText->SetScale(scale, scale);
+      }
+      if (sequencer->IsDone(transition65c)) {
+        RefreshBossButton(true);
+        sequencer->Resume(transition660);
+      }
+    }
+  }
+  if (unknown31c) {
+    if (sequencer->IsMoving(transition6a0)) {
+      float scale = sequencer->Value(transition6a0);
+      hunt680->SetScale(scale, scale);
+      hunt688->SetScale(scale, scale);
+    } else if (sequencer->IsDone(transition6a0)) {
+      unknown31c = false;
+    } else {
+      sequencer->Resume(transition6a0);
+      hunt678->visible = true;
+    }
+  }
+  if (unknown31d && !GetScreenCount()) {
+    unknown31d = false;
+    if (profile->GetBloonvasionId() == bloonvasion->GetRunningId()) OpenBloonvasion();
+  }
+}
+
 #define STOP(t) if (t != -1) sequencer->DeleteTransition(t)
 void CTrackSelectionScreen::Uninit() {
   CBaseScreen::Uninit();
@@ -753,7 +1199,7 @@ std::string CTrackSelectionScreen::GetTrackUnlockText(int32 pack, int32 index, i
 
 void CTrackSelectionScreen::vf10() {
   CBloonsBaseScreen::vf10();
-  if (unknownf0) return;
+  if (screenCount) return;
   if (screens->FindBelow("AlertScreen")) return;
   if (screens->FindBelow("GameModeScreen")) return;
   if (screens->FindBelow("LoadingScreen")) return;
@@ -937,7 +1383,7 @@ void CTrackSelectionScreen::On(CMonkeyMoneyUpdated *event) {
 void CTrackSelectionScreen::On(CTokensUpdated *event) {
   if (GetShared178() && tokenBar) tokenBar->SetText(StringHelper::Format("%llu", profile->tokens).c_str());
 }
-void CTrackSelectionScreen::On(CBossUpdatedEvent *event, bool *stop) { sequencer->Stop(transition65c); }
+void CTrackSelectionScreen::On(CBossUpdatedEvent *event, bool *stop) { sequencer->Resume(transition65c); }
 void CTrackSelectionScreen::On(CollectibleRewardIndexUpdated *event) {
   if (!coop && !systems->profile->masteryOn) {
     for (int i = 0; i < scroller->GetCount(); i++) {

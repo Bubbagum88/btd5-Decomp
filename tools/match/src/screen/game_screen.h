@@ -730,12 +730,13 @@ class CBloonvasionManager {
 public:
   void OnPlayed();                                          // 0x40971c, name is a guess
   void Update(const float &dt);                             // 0x405f54
+  std::string GetRunningId() const;                         // 0x406cd8, name is a guess
 };
 class CBossManager {
 public:
   bool IsWaiting() const;                                   // 0x40cd9c, the next attack hasn't started
   CColour GetTextColour(int type);                          // 0x40cee8, name is a guess
-  void Update(const float &dt, const struct STimeStep &step);  // 0x40b290, not traced
+  void Update(const float &dt);                             // 0x40b290
   char pad0[0x40];
   std::string name;                                         // +0x40
   char pad58[8];
@@ -755,14 +756,14 @@ public:
   SPreferredMonkeyInfo GetInfo(int index, std::string id);  // 0x42e420
   SPreferredMonkeyInfo GetPreferredMonkeyInfo(uint64_t time, std::string id);  // 0x42e600, this name is in the binary, 0 = now
   void Update(const float &dt);                             // 0x42d138
-  bool IsRunning(const std::string &id);                    // 0x42d7f8, name is a guess
+  void *FindRunning(std::string id);                  // 0x42d7f8, name is a guess
 };
 class CMonkeyTeamManager {
 public:
   SMonkeyTeamInfo GetInfo(int index, std::string id);       // 0x4208c8
   SMonkeyTeamInfo GetMonkeyTeamInfo(uint64_t time, std::string id);  // 0x420a54, this name is in the binary
   void Update(const float &dt);                             // 0x41f68c
-  bool IsRunning(const std::string &id);                    // 0x41fd4c, name is a guess
+  void *FindRunning(std::string id);                  // 0x41fd4c, name is a guess
 };
 
 // The numbers of the running game.
@@ -917,7 +918,11 @@ public:
   char pad464[0x4f0 - 0x464];
   int masteryPacks;                              // +0x4f0, how many packs of maps have their mastery mode
   bool masteryOn;                                // +0x4f4, as it was chosen last
-  char pad4f5[0x500 - 0x4f5];
+  bool HasCollected(const std::vector<int> &levels) const {
+    return collectReward < levels.size() && collected >= (unsigned)levels[collectReward];
+  }
+  unsigned collected;                            // +0x4f8
+  unsigned collectReward;                        // +0x4fc, the next one
   int collectDay;                                // +0x500, whose maps give collectibles now
   long nextCollectDay;                           // +0x508, seconds
   long collectEventEnd;                 // +0x510, seconds
@@ -926,6 +931,7 @@ public:
   int bossAttempt;                               // +0x570
   int bossIndex;                                 // +0x574
   char pad578[0x590 - 0x578];
+  std::string GetBloonvasionId() const { return bloonvasionId; }
   std::string bloonvasionId;                     // +0x590
   unsigned long bloonvasionPlayed;               // +0x5a8, server time
   int bloonvasionDay;                            // +0x5b0
@@ -971,6 +977,7 @@ public:
   void AddTokens(unsigned long n);               // 0x4a7dc0
   bool HasBuilding(const std::string &name);     // 0x4a74fc
   bool SaveTo(CFileSystem *files, bool unknown2, bool unknown3);  // 0x48ab5c
+  void SetViewedScreenHelp(const std::string &id, bool on);       // 0x476f9c
   bool HasSeen(const std::string &popup);        // 0x475d20
   bool HasAgents();                              // 0x4a5c78
   void SetCollectEventEnd();                     // 0x4a8f20, name is a guess
@@ -1015,9 +1022,10 @@ class CTransitions {
 public:
   struct Step {
     char pad0[0x1c];
-    int state;                                   // +0x1c, 1 = running, 2 = done
+    int state;                                   // +0x1c, 0 = moving, 1 = paused, 2 = done
   };
   struct Sequence {
+    void Update(float seconds);                  // 0x85d960
     char pad0[0x28];
     std::vector<Step *> steps;                   // +0x28
     int current;                                 // +0x40
@@ -1029,16 +1037,22 @@ public:
   float Value(int id);                           // 0x8622d8
   void Set(int id, int curve, int unknown3, int unknown4, float from, float to, float seconds, bool unknown5);  // 0x862a00
   void Restart(int id);                          // 0x86239c
-  void Start(int id);                            // 0x862300
-  void Stop(int id);                             // 0x862348
+  void Pause(int id);                            // 0x862300
+  void Resume(int id);                           // 0x862348
   void DeleteTransition(int id);                 // 0x862b68
   int State(int id) {
-    if (!Resolve(&id, false)) return 0;
+    if (!Resolve(&id, false)) return -1;
     Sequence *s = sequences[id];
-    if (s->current < 0 || s->current >= (int)s->steps.size()) return 0;
+    if (s->current < 0 || s->current >= (int)s->steps.size()) return -1;
     return s->steps[s->current]->state;
   }
-  bool IsRunning(int id) { return State(id) == 1; }
+  bool IsMoving(int id) { return State(id) == 0; }
+  bool IsPaused(int id) { return State(id) == 1; }
+  bool IsDone(int id) { return State(id) == 2; }
+  void Update(int id, float seconds) {
+    Resolve(&id, false);
+    sequences[id]->Update(seconds);
+  }
   bool IsOver(int id) {
     if (!Resolve(&id, false)) return false;
     Sequence *s = sequences[id];
@@ -1136,6 +1150,7 @@ public:
   CBaseScreen *Find(const std::string &name);  // 0x75d7c8, among its own screens
   template <class T> T *FindScreen(const std::string &name) { return dynamic_cast<T *>(Find(name)); }
   CBaseScreen *FindBelow(const std::string &name);  // 0x75e8f0
+  CBaseScreen *FindWithSelf(const std::string &name);  // 0x75db58, name is a guess
   void Remove(CBaseScreen *screen);  // 0x75d8e8
   void Add(CBaseScreen *screen, IScreenData *data, float z, const SAddFlags &flags);  // 0x75dcf4
   class CTextureManager *textures;  // +0x8
@@ -1154,10 +1169,13 @@ public:
   char padb0[0xb8 - 0xb0];
   class CLoc *loc;                  // +0xb8
   char padc0[0xf0 - 0xc0];
-  void *unknownf0;                  // +0xf0, a pop-up doesn't close while it is set
+  int GetScreenCount() const { return screenCount; }
+  size_t screenCount;               // +0xf0, on this one; a pop-up doesn't close while it isn't 0
   char padf8[0x110 - 0xf8];
   unsigned flags;                   // +0x110
-  char pad114[0x158 - 0x114];
+  char pad114[0x138 - 0x114];
+  int state;                        // +0x138, 2 and 3 = closing; name is a guess
+  char pad13c[0x158 - 0x13c];
 };
 // What the picture between two screens has to know.
 struct STransitionScreenData : public IScreenData {

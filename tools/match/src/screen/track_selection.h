@@ -8,11 +8,13 @@ struct Vec3 {
   float x, y, z;
 };
 class CDynamicScroller;
+float Lerp(const float &from, const float &to, const float &t);  // 0x821f4c
 
 class CBaseScrollerItem : public CBasePositionableObject {
 public:
   virtual ~CBaseScrollerItem();
   virtual void UpdateTouch(const float &dt, const Vec2 &at);  // slot 48
+  CDynamicScroller *GetScroller() const { return scroller; }
   char key;                                        // +0xc8
   bool hasKey;
   float pixels;                                    // +0xcc, from the middle of the list
@@ -71,13 +73,14 @@ public:
 class CSpriteButton : public CBaseButton, public CSprite {
 public:
   virtual void Draw(int layer);                    // slot 20
-  virtual void Update(const float &dt);            // slot 21
   CSpriteButton(CTouchInput *input, const std::string &name, Vec2 at, SSpriteInfo *info, bool scales);  // 0x8371f8
   virtual ~CSpriteButton();
 };
 class CSpriteButtonExtra : public CSpriteButton {
 public:
   virtual ~CSpriteButtonExtra();
+  virtual void Draw(int layer);                    // slot 20
+  virtual void Update(const float &dt);            // slot 21
   void SetText(const std::string &s);              // 0x51aa80
   void PlaceInCorner();                            // 0x51ac5c
 };
@@ -105,9 +108,21 @@ public:
   void FadeOut();                                  // 0x4cdae4
   void FadeIn();                                   // 0x4ce57c
   char pad1a8[0x1e8 - 0x1a8];
+  bool IsFading() const { return !transitions.empty() && transitions[0] != -1; }
   std::vector<int> transitions;                    // +0x1e8
 };
-struct SRect { float left, right, top, bottom; };
+struct SRect {
+  bool Contains(const Vec2 &at) const {
+    float low = left < right ? left : right, high = left > right ? left : right;
+    if (at.x > low && at.x <= high) {
+      low = top < bottom ? top : bottom;
+      high = top > bottom ? top : bottom;
+      return at.y > low && at.y <= high;
+    }
+    return false;
+  }
+  float left, right, top, bottom;
+};
 // The panel with the medals.
 class CStatsPanel {
 public:
@@ -149,6 +164,7 @@ public:
   void CreateCollectible();                        // 0x4edd54
   void SetLocked(CGameSystemPointers *systems, bool locked, int requirement);  // 0x4eedbc, not traced
   void Rock(float by);                             // 0x4ef3f0
+  void StartUnlock();                              // 0x4ef39c
   void SetUnlockText(std::string text);            // 0x4ef180
   void AddMedal(int medal);                        // 0x4ef688
   void UpdateMarks();                              // 0x4ef85c
