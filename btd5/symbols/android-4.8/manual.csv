@@ -906,3 +906,54 @@ addr,name,level
 0x554a18,CWeaponStatusEffect::~CWeaponStatusEffect,named
 0x554adc,CWeaponStatusEffect::Draw,named
 0x554ba8,CWeaponStatusEffect::GetFlag,named
+0x36a808,JSON_PropertyException::JSON_PropertyException,documented
+0x36aaf8,JSON_IncompatibleTypeException::JSON_IncompatibleTypeException,documented
+0x36ac20,JSON_PropertyException::~JSON_PropertyException,documented
+0x36cf54,JSON_PropertyException::JSON_PropertyException,documented
+0x36cfa0,JSON_IncompatibleTypeException::JSON_IncompatibleTypeException,documented
+0x36d43c,JSON_PropertyReader::ReadElementValue<string >,documented
+0x36d5c4,GetValueFromArray<string >,documented
+0x375b44,JSON_PropertyReader::Read<int>,documented
+0x3760e0,JSON_PropertyReader::TryReadValue<string >,documented
+0x37739c,StringHelper::Format<unsigned int>,documented
+0x3780a8,JSON_PropertyReader::TryReadValue<unsigned long>,documented
+0x3799ac,JSON_PropertyReader::TryReadValue<unsigned int>,documented
+0x37f5b4,CFlagStringConvertor::GetCategoryPtr,documented
+0x37f730,CFlagStringConvertor::ValidateState,documented
+0x37f970,StringHelper::Format<int>,documented
+0x37fbe4,CFlagStringConvertor::tCategory::tCategory,documented
+0x37fd0c,CFlagStringConvertor::tCategory::~tCategory,documented
+0x37fd88,CFlagStringConvertor::tCategory::tCategory,documented
+0x38169c,JSON_PropertyReader::ReadValue<string >,documented
+0x381828,GetValueFromObject<string >,documented
+0x381ab4,GetValueFromObject<bool>,documented
+0x381f4c,JSON_PropertyReader::Read<string >,documented
+0x38253c,JSON_PropertyReader::ReadValue<unsigned long>,documented
+0x382688,GetValueFromObject<unsigned long>,documented
+0x3b7308,JSON_PropertyReader::ReadElementValue<int>,documented
+0x3bc040,"CBaseFactory<SGameRulesInfo, CGameRules>::CBaseFactory",documented
+0x3be7d4,SGameRulesInfo::SGameRulesInfo,documented
+0x3bea34,SGameRulesInfo::SGameRulesInfo,documented
+0x3bee84,StringHelper::Format<unsigned long>,documented
+0x3bf120,CGameRuleFactory::GetMonkeyMoney,documented
+0x3bf4c8,CGameRuleFactory::~CGameRuleFactory,documented
+0x3bf550,"CBaseFactory<SGameRulesInfo, CGameRules>::GetInfo",documented
+0x3bf64c,"CBaseFactory<SGameRulesInfo, CGameRules>::ReadAll",documented
+0x3c03b4,"CBaseFactory<SGameRulesInfo, CGameRules>::~CBaseFactory",documented
+0x3c042c,"CBaseFactory<SGameRulesInfo, CGameRules>::~CBaseFactory",documented
+0x3c048c,SFactoryData<SGameRulesInfo>::~SFactoryData,documented
+0x3c057c,SGameRulesInfo::~SGameRulesInfo,documented
+0x3c3260,JSON_PropertyReader::Read<double>,documented
+0x3e6748,JSON_PropertyReader::Read<bool>,documented
+0x3e6e10,JSON_PropertyReader::ReadElementValue<bool>,documented
+0x3e6f44,GetValueFromArray<bool>,documented
+0x4085dc,JSON_PropertyReader::TryReadValue<long>,documented
+0x40a2e8,JSON_PropertyReader::ReadValue<long>,documented
+0x40a434,GetValueFromObject<long>,documented
+0x4b1740,CGameRules::~CGameRules,documented
+0x4b1b50,CGameRules::CanAddTower,documented
+0x7b3e4c,JSON_PropertyReader::ReadElement,documented
+0x7b3f6c,JSON_PropertyReader::ReadElement,documented
+0x7b3f9c,JSON_PropertyReader::Adjust,documented
+0x7b466c,JSON_PropertyReader::ReadElementValue<double>,documented
+0x7b47c0,GetValueFromArray<double>,documented
