@@ -18,6 +18,7 @@
 // MATCH 0x63aa80 _ZN21CDailyChallengeScreen4vf19Ev
 // MATCH 0x63ad00 _ZN21CDailyChallengeScreen4vf10Ev
 // MATCH 0x63adc8 _ZN21CDailyChallengeScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// MATCH 0x63b570 _ZN21CDailyChallengeScreen9CloseMenuEi
 // MATCH 0x63c730 _ZThn392_N21CDailyChallengeScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x63c968 _ZThn504_N21CDailyChallengeScreen2OnEP19CMonkeyMoneyUpdatedPb
 // MATCH 0x63d6e0 _ZN9CObserverI19CMonkeyMoneyUpdatedE7ReceiveEP6IEventPb
@@ -35,6 +36,7 @@
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 #include "menu.h"
 #include "string_helper.h"
+#include "analytics.h"
 #include <boost/random/linear_congruential.hpp>
 #include "main_menu.h"
 
@@ -75,8 +77,8 @@ public:
   boost::random::minstd_rand rng;                            // +0x208
   unsigned day;                                    // +0x20c
   bool done;                                       // +0x210
-  int difficulty;                                  // +0x214
-  int pad218[(0x238 - 0x218) / 4];
+  unsigned difficulty;                             // +0x214
+  unsigned long cheapTower, camoTower, leadTower, otherTower;  // +0x218
   std::string map;                                 // +0x238
   bool unknown250;
   bool pad251;
@@ -254,6 +256,38 @@ void CDailyChallengeScreen::Shake() {
   systems->sequencer->AddStep(transition, 0.5f, -0.5f, 0.05f, 3);
   systems->sequencer->AddStep(transition, -0.5f, 0, 0.025f, 1);
   StartConfetti();
+}
+
+static const char *const kDifficultyNames[] = {"Easy", "Medium", "Hard", "Impoppable"};  // at 0xb22010
+
+void CDailyChallengeScreen::CloseMenu(int how) {
+  if (state != 3) return;
+  std::map<std::string, std::string> values;
+  bool replay;
+  switch (difficulty) {
+  case 0: replay = systems->profile->wonNormal; break;
+  case 1: replay = systems->profile->wonHard; break;
+  case 2: replay = systems->profile->wonExtreme; break;
+  case 3: replay = systems->profile->wonWeekly; break;
+  default: replay = false; break;
+  }
+  std::string result = "unknown";
+  switch (how) {
+  case 0: result = "Play"; break;
+  case 1: result = "ReSpin"; break;
+  case 2: result = "Cancel"; break;
+  }
+  CTracking::Get()->Send(CTrackingEvent("Challenge Spin")
+                             .Add("Difficulty", std::string(kDifficultyNames[difficulty]))
+                             .Add("Map", map)
+                             .Add("Cheap Tower", systems->towerFactory->GetName(cheapTower))
+                             .Add("Camo Tower", systems->towerFactory->GetName(camoTower))
+                             .Add("Lead Tower", systems->towerFactory->GetName(leadTower))
+                             .Add("Other Tower", systems->towerFactory->GetName(otherTower))
+                             .Add("IsReplay", std::string(replay ? "True" : "False"))
+                             .Add("NoOfRespins", StringHelper::Format("%u", spins))
+                             .Add("Result", std::string(result.c_str())),
+                         true, 0, 2);
 }
 
 void CDailyChallengeScreen::UpdateFixedStep(const float &dt) {
