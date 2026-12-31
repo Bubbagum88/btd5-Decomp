@@ -161,3 +161,12 @@ and closes; "no" and the close button only close.
 - Other yes/no and OK boxes: texts 96/98 (`0x661714`), 336/337 (`0x6618fc`) and 319/320 (`0x66206c`, both OK only).
 - While the Odyssey is about to end, its button gets a "new" sash with "!" at (25, -25), at 0.65 scale (`0x6623ac`).
 - `Init` (`0x65db10`), the button handler (`0x662668`), `0x660450`, `0x660c40` and `0x661aec` are not matched yet.
+
+## Friends' challenges (`CChallengeSelectionScreen`, `src/menu/ChallengeSelectionScreen.cpp`)
+- One card at a time, in a list that scrolls sideways. The arrows are hidden and disabled on the first and last card
+  (`0x61a1c8`).
+- A swipe changes the card when its speed is 500 per second or more (`0x619f20`).
+- A move by arrow or swipe steps the list each frame by `offset * -5 * dt`, held within the card's distance (`0x61a0e4`).
+- Pictures of cards that are seen are marked as used each frame (`0x619958`). Closing releases the other loaded textures
+  when the screen was opened with its flag set (`0x6182b4`).
+- Filling the list (`0x61858c`), a tap on a card (`0x61a328`) and the loading of pictures (`0x619a24`) are not matched yet.
