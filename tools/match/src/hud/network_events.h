@@ -1,0 +1,27 @@
+// What the two players of a battle tell each other. SNetworkEventData and the structs are in the binary, member names are ours.
+#pragma once
+#include <vector>
+#include "vec2.h"
+
+class CConnection;
+struct SNetworkEventData {
+  SNetworkEventData(int k) : kind(k) {}
+  virtual ~SNetworkEventData() {}
+  virtual void Write(void *out);
+  virtual void Read(void *in);
+  virtual void vf4() = 0;
+  int kind;                                        // +0x8
+};
+void Send(SNetworkEventData *data, CConnection *connection);  // 0x3b2e48
+
+struct SOpponentBuiltATower : public SNetworkEventData {
+  SOpponentBuiltATower() : SNetworkEventData(0x12) {}
+  virtual ~SOpponentBuiltATower() {}
+  virtual void vf4();
+  int towerId;                                     // +0xc
+  unsigned long type;                              // +0x10
+  Vec2 offset;                                     // +0x18, from the middle of the map
+  int seed;                                        // +0x20
+  double until;                                    // +0x28, below 0 = is ready now
+  std::vector<unsigned> made;                      // +0x30, ids of what the tower made
+};

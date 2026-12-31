@@ -5,7 +5,7 @@
 // MATCH 0x83729c _ZThn264_N13CSpriteButtonD1Ev
 // MATCH 0x8372c8 _ZN13CSpriteButtonD0Ev
 // MATCH 0x837300 _ZThn264_N13CSpriteButtonD0Ev
-// MATCH 0x837334 _ZN13CSpriteButton6UpdateERKf
+// MATCH 0x837334 _ZN13CSpriteButton13UpdateTouchesERKf
 // MATCH 0x83741c _ZN13CSpriteButton6OnOverEv
 // MATCH 0x837490 _ZN13CSpriteButton5OnOutEv
 // MATCH 0x8374e8 _ZN13CSpriteButton10UpdateAreaEv
@@ -23,9 +23,9 @@ CSpriteButton::CSpriteButton(float x, float y, CInput *input, const std::string 
 
 CSpriteButton::~CSpriteButton() { ; }
 
-void CSpriteButton::Update(const float &dt) {
+void CSpriteButton::UpdateTouches(const float &dt) {
   UpdateArea();
-  CBaseButton::Update(dt);
+  CBaseButton::UpdateTouches(dt);
   if (!scalesHovered) return;
   if (isOver && !isHovered && !flags.disabled) {
     SetScale(CSprite::scale * hoverScale);

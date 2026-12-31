@@ -78,14 +78,18 @@ class CBloonUpgradedEvent : public CBaseBloonEvent {
 public:
   CBloon *next;               // +0x10, what it became
 };
-class CTowerRemovedEvent : public IEvent {
+class CBaseTowerEvent : public IEvent {
 public:
-  CBaseTower *tower;
+  CBaseTowerEvent(CBaseTower *t) : tower(t) {}
+  CBaseTower *tower;           // +0x8
 };
-class CTowerMovedEvent : public IEvent {
+class CTowerRemovedEvent : public CBaseTowerEvent {
 public:
-  CTowerMovedEvent(CBaseTower *t, bool c, float x) : tower(t), carried(c), fromX(x) {}
-  CBaseTower *tower;
+  CTowerRemovedEvent(CBaseTower *t) : CBaseTowerEvent(t) {}
+};
+class CTowerMovedEvent : public CBaseTowerEvent {
+public:
+  CTowerMovedEvent(CBaseTower *t, bool c, float x) : CBaseTowerEvent(t), carried(c), fromX(x) {}
   bool carried;                // +0x10, by a Chinook
   float fromX;                 // +0x14
 };
@@ -106,4 +110,21 @@ public:
   CBloonSparkEvent(CBloon *b, Vec2 p, float a) : CBaseBloonEvent(b), at(p), angle(a) {}
   Vec2 at;                     // +0x10
   float angle;                 // +0x18, degrees
+};
+class CLostGameEvent : public IEvent {};
+class CTowerPlacementDone : public CBaseTowerEvent {
+public:
+  CTowerPlacementDone(CBaseTower *t, bool p, bool a) : CBaseTowerEvent(t), placed(p), again(a) {}
+  bool placed;                 // +0x10, else given up or too expensive
+  bool again;                  // +0x11, the player holds the next one already
+};
+class CPopupEvent : public IEvent {
+public:
+  CPopupEvent(int k) : kind(k) {}
+  int kind;                    // +0x8
+};
+class CTipPopupEvent : public CPopupEvent {
+public:
+  CTipPopupEvent(unsigned t) : CPopupEvent(11), tip(t) {}
+  unsigned tip;                // +0xc, a bit
 };

@@ -8,7 +8,7 @@
 // MATCH 0x756f20 _ZN11CBaseButtonD0Ev
 // MATCH 0x756f38 _ZN11CBaseButton11AddDelegateERK15SButtonDelegate
 // MATCH 0x756fc0 _ZN11CBaseButton11DrawOutlineEP23CBasePositionableObject
-// MATCH 0x756fc4 _ZN11CBaseButton6UpdateERKf
+// MATCH 0x756fc4 _ZN11CBaseButton13UpdateTouchesERKf
 // MATCH 0x7576d0 _ZN11CBaseButton11OnTouchDownEiRK4Vec2
 // MATCH 0x7578ac _ZN11CBaseButton11OnTouchMoveEiRK4Vec2
 // MATCH 0x757ab8 _ZN11CBaseButton9OnTouchUpEiRK4Vec2
@@ -99,7 +99,7 @@ static unsigned ToBit(int touch) {
 
 static inline bool IsIn(const CBoundingGeometryBase *box, const Vec2 &p) { return box && box->Contains(p); }
 
-void CBaseButton::Update(const float &dt) {
+void CBaseButton::UpdateTouches(const float &dt) {
   CBoundingGeometryBase *box = area ? area : defaultArea;
   box = box->GetScaled(scale, box);
   const CInput *in = input;
@@ -296,7 +296,7 @@ void IButtonDelegate::RemovePointer(IButtonDelegate **p) {
 
 void IButtonDelegate::UpdateButtons(const float &dt) {
   updating = true;
-  for (std::vector<CBaseButton *>::reverse_iterator i = buttons.rbegin(); i != buttons.rend(); ++i) (*i)->Update(dt);
+  for (std::vector<CBaseButton *>::reverse_iterator i = buttons.rbegin(); i != buttons.rend(); ++i) (*i)->UpdateTouches(dt);
   updating = false;
   if (toAdd.size()) {
     for (std::vector<CBaseButton *>::iterator i = toAdd.begin(); i != toAdd.end(); ++i) AddButton(*i);

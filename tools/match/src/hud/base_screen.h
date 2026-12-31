@@ -11,7 +11,6 @@
 
 class CTextureManager;
 class CScreenManager;
-class CTouchInput;
 class CBaseScreen;
 
 // What every screen gets from the one that holds it. The members of a battle are in CGameSystemPointers.
@@ -21,7 +20,9 @@ public:
   CScreenSystems &operator=(const CScreenSystems &o);  // 0x75b91c
 
   CTextureManager *textures;                       // +0x8 of a screen
-  void *unknown10, *unknown18, *unknown20, *unknown28, *unknown30;
+  void *unknown10;
+  class CInput *input;                             // +0x18
+  void *unknown20, *unknown28, *unknown30;
   CScreenManager *screens;                         // +0x38
   void *unknown40, *unknown48;
   class CSequencer *sequencer;                     // +0x50
@@ -84,7 +85,7 @@ public:
   virtual void UpdateOpening(const float &dt);     // 0x75e19c
   virtual void UpdateClosing(const float &dt);     // 0x75e234
   virtual void Update(const float &dt);            // 0x75e25c
-  virtual void UpdateInput(CTouchInput *input) {}
+  virtual void UpdateInput(const float &dt) {}
   virtual void Draw() {}
   virtual void DrawLast() {}
   virtual bool IsLoaded();                         // 0x75ecb4
@@ -103,7 +104,7 @@ public:
   void SendBack(void (CBaseScreen::*f)());         // 0x75df60
   bool Stops(unsigned flags);                      // 0x75e110
   void UpdateTree(const float &dt);                // 0x75e260
-  void UpdateInputTree(CTouchInput *input);        // 0x75e5c0
+  void UpdateInputTree(const float &dt);        // 0x75e5c0
   void DrawTree();                                 // 0x75e704
   void RemoveClosed();                             // 0x75e85c
   CBaseScreen *FindAny(const std::string &name);   // 0x75e8f0, the same as Find
@@ -132,8 +133,8 @@ protected:
   void DrawSelf() {
     if (!(flags & NO_DRAW) && !IsRoot() && state == ACTIVE) Draw();
   }
-  void UpdateSelfInput(CTouchInput *input) {
-    if (!(flags & NO_INPUT) && !IsRoot() && state == ACTIVE) UpdateInput(input);
+  void UpdateSelfInput(const float &dt) {
+    if (!(flags & NO_INPUT) && !IsRoot() && state == ACTIVE) UpdateInput(dt);
   }
 
 public:
@@ -147,3 +148,6 @@ public:
   bool showsWhenLoaded;                            // +0x140
   boost::shared_ptr<CAssetBag> assets;             // +0x148
 };
+
+// The root of all screens.
+class CScreenManager : public CBaseScreen {};

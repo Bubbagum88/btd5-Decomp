@@ -21,7 +21,8 @@ public:
   float scale;                  // +0x30, pixels of the screen per pixel of the game
   float unknown34, unknown38;
   int unknown3c;
-  int unknown40[3];
+  int device;                   // +0x40, 0 = phone, 1 = tablet, by the names of the screens
+  int unknown44[2];
   int unknown4c;
   int unknown50, unknown54;
   int unknown58, unknown5c;

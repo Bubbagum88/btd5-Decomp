@@ -1,27 +1,227 @@
-// The parts of a battle that the interface uses. CGameSystemPointers is in the binary, member names are ours.
+// The parts of a battle that the interface uses, with only the members it needs. src/tower/, src/loaders/ and src/screen/
+// have the whole classes. Class names are in the binary, member names are ours.
 #pragma once
+#include <boost/random/linear_congruential.hpp>
 #include <string>
 #include <vector>
+#include "../tower/flag_string_convertor.h"
+#include "colour.h"
+#include "events.h"
+#include "geometry.h"
+#include "positionable.h"
 
 class CTextureManager;
 class CEventManager;
+class CConnection;
+class CPath;
 
-struct BattleMode {
-  char pad0[0x78];
-  int map;                     // +0x78
+struct FloatRect {
+  FloatRect(float l, float r, float t, float b) : left(l), right(r), top(t), bottom(b) {}
+  float left, right, top, bottom;
+};
+
+class CWeapon {
+public:
+  char pad0[0xef];
+  bool manual;                                     // +0xef, the player fires it
+};
+class CWeaponSlot {
+public:
+  CWeapon *GetWeapon() const;                      // 0x4befc4
+  void *vtable;
+  CWeapon *weapon;                                 // +0x8
+  bool enabled;                                    // +0x10
+  int index;
+};
+
+class CModifierStack {
+public:
+#define V(n) virtual void vf##n();
+  V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19)
+  V(20) V(21) V(22) V(23) V(24) V(25) V(26)
+#undef V
+  virtual bool IsWeaponActive(const bool &v, int slot, const CWeaponSlot *weapon) const;
+  char pad8[0x20];
+};
+
+class CAircraft;
+class CBaseTower : public CBasePositionableObject, public CObserver<CBloonEscapedEvent>, public CObserver<CTowerRemovedEvent> {
+public:
+  enum { AIMS_UP = 0x40, AIMS_RIGHT = 0x80 };      // target modes: a mortar at a place, a dartling gun
+
+  virtual ~CBaseTower();                           // 0x4b6b50
+  virtual void OnRemoved();                        // 0x4b997c
+  virtual int GetPops() const;                     // 0x4b99a8
+  virtual void On(CBloonEscapedEvent *event, bool *stop);
+  virtual void On(CTowerRemovedEvent *event, bool *stop);
+
+  void MoveMade(Vec2 to);                          // 0x4b7894
+  void TurnMade(float degrees);                    // 0x4b78ec
+  void ShowRange(bool on);                         // 0x4b793c
+  void SetRangeColour(CColour c);                  // 0x4b7944
+  void SetAim(Vec2 at);                            // 0x4b7b64
+  void DrawSprite();                               // 0x4b8f20
+  void PlaceMade();                                // 0x4b93c0
+  // Calls through this one go through the vtable.
+  const CModifierStack &GetModifiers() const { return modifiers; }
+  void SetSeed(unsigned s) {
+    random.seed(s);
+    seed = s;
+  }
+
+  unsigned seed;                                   // +0xe8
+  void *systems;
+  bool isAircraft;                                 // +0xf8
+  bool noUpgrades;                                 // +0xf9
+  int users;
+  int towerId;                                     // +0x100
+  unsigned long type;                              // +0x108
+  unsigned upgradeBit;                             // +0x110
+  bool active;
+  std::vector<CAircraft *> made;                   // +0x118
+  char pad130[0x6c];
+  unsigned worth;                                  // +0x19c, what was paid
+  CModifierStack modifiers;                        // +0x1a0
+  bool changed;                                    // +0x1c8
+  bool inWater, onLand, onTrack;                   // +0x1c9, where it can stand
+  bool ignoredByOthers;                            // +0x1cc
+  bool canStack;                                   // +0x1cd, CanBePlacedMultipleTimes
+  bool isRound;
+  float radius, width, height;                     // +0x1d0
+  std::vector<CWeaponSlot *> weapons;              // +0x1e0
+  bool isPreview;
+  int targetMode;                                  // +0x1fc
+  char pad200[0xe8];
+  boost::random::minstd_rand random;               // +0x2e8
+};
+class CAircraft : public CBaseTower {
+public:
+  void SetBase(CBaseTower *t);                     // 0x4b2d0c
+  void DrawAll();                                  // 0x4b3b4c
+};
+
+struct SButtonTouch;
+class CTowerManager {
+public:
+  virtual ~CTowerManager();
+  virtual void Add(CBaseTower *t);                 // slot 2
+  virtual void vf3();
+  virtual void vf4();
+  virtual void vf5();
+  virtual void vf6();
+  virtual void vf7();
+  virtual void AddPassive(CBaseTower *t);          // slot 8, only drawn
+  void HideRanges();                               // 0x43f558
+  void Build(CBaseTower *t, float until);          // 0x43f7b4
+  void ClearPassive();                             // 0x43f9ec
+  void SortTowers();                               // 0x440a44
+  void AddTowerXP(unsigned long type, unsigned xp);  // 0x441360
+  void PlayPlaceSound();                           // 0x44192c
+};
+class CAircraftManager : public CTowerManager {
+public:
+  void AddMade();                                  // 0x3fd064
+};
+
+struct STowerInfo {
+  CBaseTower *tower;                               // towers are copies of it
+};
+class CTowerFactoryBase {
+public:
+  virtual ~CTowerFactoryBase();
+  virtual void vf2();
+  virtual STowerInfo *Load(std::string file);      // slot 3
+  char pad8[0x78];
+};
+class CTowerFactory : public CTowerFactoryBase, public CFlagStringConvertor {
+public:
+  STowerInfo *GetInfoByType(unsigned long type);   // 0x390d24
+  CBaseTower *Make(std::string file, int player);  // 0x3e2730
+};
+
+class CMapMaskModifier {
+public:
+  virtual ~CMapMaskModifier();
+  Vec2 at;                                         // +0x8
+  unsigned ground;
+  std::vector<CBaseTower *> towers;                // +0x18, on it
 };
 class CMap {
 public:
-  char pad0[0xb8];
-  unsigned effects;            // +0xb8, bits by kEffectNames
+  bool Fits(CBaseTower *t, CMapMaskModifier **on) const;  // 0x4563b4
+  bool IsOutside(const Vec2 &at, float radius) const;     // 0x4569b4
+  const FloatRect &GetBounds() const { return bounds; }
+
+  char pad0[0x48];
+  FloatRect bounds;                                // +0x48
+  char pad58[0x60];
+  unsigned effects;                                // +0xb8, bits by kEffectNames
 };
+struct CPathPosition {
+  CPathPosition();
+  Vec2 step;
+  Vec2 position;                                   // +0x8
+  float unknown10[11];
+};
+class CPath {
+public:
+  CPathPosition GetPosition(const float &distance) const;  // 0x5578e0
+};
+class CPathManager {
+public:
+  bool FindClosest(const Vec2 &to, CPath *&path, float &distance, float most, bool notHidden) const;  // 0x559758
+};
+
+// What the menus hand to a battle.
+struct BattleMode {
+  char pad0[0x78];
+  int map;                     // +0x78
+  int unknown7c;
+  int unknown80;
+  char pad84[0x124];
+  int side;                    // +0x1a8, of a co-op game
+};
+class CPlayerProfile {
+public:
+  int GetInputMode() const;                        // 0x4a7d88, 1 = two buttons confirm, 2 = mouse
+  bool TakeFreeTower(unsigned long type);          // 0x4a5c1c
+  int CountFreeTowers(const unsigned long &type);  // 0x4757d8
+
+  char pad0[0x6f9];
+  bool freeTowers;                                 // +0x6f9, everything costs nothing
+};
+class CGameRules {
+public:
+  int GetTowerPrice(const CBaseTower *tower, const STowerInfo *info) const;  // 0x4b1c30
+};
+// Cash, lives and free towers of a battle.
+class CGameData {
+public:
+  bool TakeFreeTower(unsigned long type);          // 0x471444
+  int CountFreeTowers(unsigned long type);         // 0x45f804
+  void SpendCash(double cash);                     // 0x4713f0
+
+  char pad0[0x98];
+  double cash;                                     // +0x98
+};
+
 class CGameSystemPointers {
 public:
   void *unknown0;
   CTextureManager *textures;   // +0x8
-  char pad10[0xb8];
+  char pad10[0x68];
+  CConnection *connection;     // +0x78
+  char pad80[0x48];
   CEventManager *events;       // +0xc8
-  char padd0[0xb8];
+  char padd0[0x20];
+  CTowerManager *towers;       // +0xf0
+  void *unknownf8;
+  CPathManager *paths;         // +0x100
+  CAircraftManager *aircraft;  // +0x108
+  char pad110[0x28];
+  CTowerFactory *towerFactory; // +0x138
+  char pad140[0x40];
+  CPlayerProfile *profile;     // +0x180
   BattleMode *mode;            // +0x188
   char pad190[8];
   CMap *map;                   // +0x198

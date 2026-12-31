@@ -39,7 +39,7 @@
 // MATCH 0x75ee44 _ZNSt6__ndk14listIP11CBaseScreenNS_9allocatorIS2_EEE6__sortIPFbPKS1_S8_EEENS_15__list_iteratorIS2_PvEESD_SD_mRT_
 // NEAR  0x75df60 _ZN11CBaseScreen8SendBackEMS_FvvE
 // NEAR  0x75e260 _ZN11CBaseScreen10UpdateTreeERKf
-// NEAR  0x75e5c0 _ZN11CBaseScreen15UpdateInputTreeEP11CTouchInput
+// NEAR  0x75e5c0 _ZN11CBaseScreen15UpdateInputTreeERKf
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
@@ -223,20 +223,20 @@ void CBaseScreen::UpdateTree(const float &dt) {
   if (!done) UpdateSelf(dt);
 }
 
-void CBaseScreen::UpdateInputTree(CTouchInput *input) {
+void CBaseScreen::UpdateInputTree(const float &dt) {
   Sort();
   bool done = false;
   for (size_t i = 0, n = order.size(); i < n; ++i) {
     CBaseScreen *s = order[i];
     if (s->z > 0 && !done) {
-      UpdateSelfInput(input);
+      UpdateSelfInput(dt);
       if (Stops(STOPS_INPUT)) return;
       done = true;
     }
-    s->UpdateInputTree(input);
+    s->UpdateInputTree(dt);
     if (s->Stops(STOPS_INPUT)) return;
   }
-  if (!done) UpdateSelfInput(input);
+  if (!done) UpdateSelfInput(dt);
 }
 
 void CBaseScreen::DrawTree() {
