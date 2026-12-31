@@ -19,7 +19,7 @@ name` marks a function that computes the same thing but is not byte-equal yet; i
 is listed and does not count.
 
 Usage:  match.py [--game btd5|mc] [--so lib.so] [--cc clang++] [--diff] [--syms] [src.cpp ...]
-Env:    BTD5_SO, BTD5_NDK (android-ndk-r25b), MATCH_CC; MC_SO, MC_NDK (android-ndk-r13b),
+Env:    BTD5_SO, BTD5_NDK (android-ndk-r25b), BTD5_UTF8 (utf8cpp 2.3), MATCH_CC; MC_SO, MC_NDK (android-ndk-r13b),
         MC_BOOST (unpacked boost_1_63_0), MC_JSON_SPIRIT (dir with
         json_spirit_value.h 4.06), MC_TICPP (dir with ticpp.h 2009, after
         ticpp_mc.py), MC_CC
@@ -34,6 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # A `__FILE__` of the original names the developer's folder, which stays out of the sources.
 # They write "$BUILD/JSON_Read.h" instead: only the part after $BUILD has to be the same.
 BUILD = b'$BUILD/'
+LEFT_OUT = b'<left out>\0'
 
 # AArch64 relocation type -> instruction bits the linker fills in.
 MASKS = {}
@@ -65,8 +66,14 @@ NDK = os.environ.get('MC_NDK', TOOLS + 'android-ndk-r13b')
 R25 = os.environ.get('BTD5_NDK', TOOLS + 'android-ndk-r25b')
 BOOST = os.environ.get('MC_BOOST', TOOLS + 'boost_1_63_0')
 TICPP = os.environ.get('MC_TICPP', TOOLS + 'ticpp')
-JSON_SPIRIT = os.environ.get('MC_JSON_SPIRIT', TOOLS + 'json_spirit')
+UTF8 = os.environ.get('BTD5_UTF8', TOOLS + 'utf8')
 JSONCPP = os.environ.get('MC_JSONCPP', TOOLS + 'jsoncpp')
+JPEG = os.environ.get('BTD5_JPEG', TOOLS + 'jpeg')
+HASHLIB = os.environ.get('BTD5_HASHLIB', TOOLS + 'hashlib')
+LUA = os.environ.get('BTD5_LUA', TOOLS + 'lua')
+CURL = os.environ.get('BTD5_CURL', TOOLS + 'curl')
+PNG = os.environ.get('BTD5_PNG', TOOLS + 'png')
+JSON_SPIRIT = os.environ.get('MC_JSON_SPIRIT', TOOLS + 'json_spirit')
 
 
 def read_flags(name):
@@ -74,7 +81,7 @@ def read_flags(name):
     for line in open(os.path.join(HERE, name)):
         line = line.split('#', 1)[0].strip()
         if line:
-            out += line.replace('{NDK}', NDK).replace('{R25}', R25).replace('{BOOST}', BOOST).replace('{JSON_SPIRIT}', JSON_SPIRIT).replace('{TICPP}', TICPP).replace('{JSONCPP}', JSONCPP).split()
+            out += line.replace('{NDK}', NDK).replace('{R25}', R25).replace('{BOOST}', BOOST).replace('{JSON_SPIRIT}', JSON_SPIRIT).replace('{TICPP}', TICPP).replace('{UTF8}', UTF8).replace('{JSONCPP}', JSONCPP).replace('{JPEG}', JPEG).replace('{HASHLIB}', HASHLIB).replace('{LUA}', LUA).replace('{CURL}', CURL).replace('{PNG}', PNG).split()
     return out
 
 
@@ -108,8 +115,19 @@ def mac_env():
     return _mac_env
 
 
-def compile_src(cc, flags, src, obj):
-    cmd = [cc] + flags + ['-c', src, '-o', obj]
+def binary_texts(src, img):
+    """-D options for BINARY_TEXT(0x...): the text at an address of the original, for keys that must not be in git."""
+    marks = sorted(set(re.findall(r'\bBINARY_TEXT\((0x[0-9a-f]+)\)', open(src).read())))
+    if not marks:
+        return []
+    texts = {m: img.read(int(m, 16), 4096).split(b'\0')[0].decode('latin1') for m in marks}
+    return ['-DBINARY_TEXT_%s="%s"' % (m, t.replace('\\', '\\\\').replace('"', '\\"')) for m, t in texts.items()]
+
+
+def compile_src(cc, flags, src, obj, img=None):
+    if src.endswith('.c'):  # Libraries written in C: calls then have no noundef marks, which allows more tail calls.
+        flags = [f for f in flags if not f.startswith('-std=')] + ['-x', 'c']
+    cmd = [cc] + flags + binary_texts(src, img) + ['-c', src, '-o', obj]
     r = subprocess.run(cmd, capture_output=True, text=True, env=mac_env())
     if r.returncode:
         sys.stderr.write(r.stderr)
@@ -188,7 +206,7 @@ def resolve(relocs, orig, addr, img):
         if t in (275, 276, 311):
             w = word(i)
             imm = sext((w >> 5 & 0x7FFFF) << 2 | w >> 29 & 3, 21)
-            pages.setdefault((sym, add), set()).add(((addr + i) & ~0xFFF) + (imm << 12))
+            pages.setdefault((sym, add), []).append((i, w & 31, ((addr + i) & ~0xFFF) + (imm << 12)))
     for i, (t, sym, add) in sorted(relocs.items()):
         w = word(i)
         if t == 273:
@@ -197,12 +215,15 @@ def resolve(relocs, orig, addr, img):
             tgt = addr + i + 4 * sext(w & 0x3FFFFFF, 26)
             yield i, t, sym, add, img.plt.get(tgt, tgt)
         elif t in (277, 278, 284, 285, 286, 299, GOT_LO12):
-            page = pages.get((sym, add), ())
+            page = {p for _, _, p in pages.get((sym, add), ())}
             if t == GOT_LO12 and len(page) == 2 and w >> 22 in (0x3E5, 0x244):
                 # LLD turned only some loads of this symbol's GOT slot into adds: both kinds must give the same address
                 both = got_slot(relocs, sym, add, orig, page, img)
-                yield i, t, sym, add, both.pop() if len(both) == 1 else None
-                continue
+                if len(both) == 1:
+                    yield i, t, sym, add, both.pop()
+                    continue
+            if len(page) > 1:    # else take the last adrp into this register before the use
+                page = {p for _, p in [(j, p) for j, rd, p in pages[sym, add] if j < i and rd == w >> 5 & 31][-1:]}
             if len(page) != 1:
                 yield i, t, sym, add, None
                 continue
@@ -243,6 +264,8 @@ def check_refs(obj, allsyms, relocs, orig, addr, img):
             if want.startswith(BUILD):       # path on the build machine: compare its end only
                 path = img.read(tgt, 512).split(b'\0')[0] + b'\0'
                 ok = path.startswith(b'/') and path.endswith(want[len(BUILD) - 1:])
+            elif want == LEFT_OUT:           # a password: only that there is a text
+                ok = img.read(tgt, 1).isalnum()
             else:
                 ok = img.read(tgt, n) == want
             if not ok:
@@ -423,7 +446,7 @@ def main():
         objs = {src: os.path.join(td, '%d_%s.o' % (k, os.path.basename(src))) for k, src in enumerate(srcs)}
         mac_env()
         with ThreadPoolExecutor(os.cpu_count()) as ex:
-            list(ex.map(lambda src: compile_src(cc, flags, src, objs[src]), srcs))
+            list(ex.map(lambda src: compile_src(cc, flags, src, objs[src], img), srcs))
         for src in srcs:
             objp = objs[src]
             obj = Elf(objp)

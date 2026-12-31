@@ -24,7 +24,7 @@
 const float kTimeSlack = 0.0001f;
 
 CNapalmStatusEffect::CNapalmStatusEffect(CTextureManager *t, void *u, float d, float i)
-    : CStatusEffect(-1), CCompoundSprite(Vec2(0, 0), 0, 0), textures(t), unknown1e8(u), interval(i), time(0) {
+    : CStatusEffect(-1), CCompoundSprite(CVec2(0, 0), 0, 0), textures(t), unknown1e8(u), interval(i), time(0) {
   duration = d;
   left = d;
   unknown30 = 1;
@@ -35,7 +35,7 @@ void CNapalmStatusEffect::OnApply() {
     SetSprite(def, true, true);
     timeline->Loop(false);
   }
-  if (bloon->Has(kRegen)) SetScale(Vec2(1.25f, 1.25f));
+  if (bloon->Has(kRegen)) SetScale(CVec2(1.25f, 1.25f));
 }
 void CNapalmStatusEffect::OnRemove() { UseMatrixOf(0); }
 void CNapalmStatusEffect::Update(const float &dt) {
@@ -55,7 +55,7 @@ void CNapalmStatusEffect::Draw() {
   if (!bloon->visible || bloon->GetTypeFlag() >= 0x1000) return;
   SetScale(bloon->scale);
   float y = (bloon->GetBottomRight().y - bloon->GetTopLeft().y) * -0.5f - 3;
-  MoveTo(bloon->GetPosition() + Vec2(0, y));
+  MoveTo(bloon->GetPosition() + CVec2(0, y));
   CCompoundSprite::Draw(1);
 }
 CStatusEffect *CNapalmStatusEffect::Clone() const {

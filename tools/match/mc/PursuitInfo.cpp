@@ -1,9 +1,9 @@
 // The bloon that an aircraft hunts: what happens to it when the bloon is popped, upgraded or gone.
-// MATCH 0x8783c8 _ZN12SPursuitInfo2OnEP18CBloonEscapedEventPb
-// MATCH 0x878454 _ZN12SPursuitInfo2OnEP17CBloonPoppedEventPb
-// MATCH 0x878470 _ZThn16_N12SPursuitInfo2OnEP17CBloonPoppedEventPb
-// MATCH 0x87848c _ZN12SPursuitInfo2OnEP19CBloonUpgradedEventPb
-// MATCH 0x8784a8 _ZThn32_N12SPursuitInfo2OnEP19CBloonUpgradedEventPb
+// MATCH 0x8783c8 _ZN12SPursuitInfo11HandleEventEP18CBloonEscapedEventRb
+// MATCH 0x878454 _ZN12SPursuitInfo11HandleEventEP17CBloonPoppedEventRb
+// MATCH 0x878470 _ZThn16_N12SPursuitInfo11HandleEventEP17CBloonPoppedEventRb
+// MATCH 0x87848c _ZN12SPursuitInfo11HandleEventEP19CBloonUpgradedEventRb
+// MATCH 0x8784a8 _ZThn32_N12SPursuitInfo11HandleEventEP19CBloonUpgradedEventRb
 // MATCH 0x8784c4 _ZN12SPursuitInfoC2Ev
 // MATCH 0x8784f8 _ZN12SPursuitInfo5StartEP13CEventManagerP9CAircraft
 // MATCH 0x8786dc _ZN12SPursuitInfoD0Ev
@@ -28,7 +28,7 @@ void SPursuitInfo::Stop(CEventManager *events) {
   CObserver<CBloonPoppedEvent>::Unsubscribe(events);
   CObserver<CBloonUpgradedEvent>::Unsubscribe(events);
 }
-void SPursuitInfo::On(CBloonEscapedEvent *event, bool *stop) {
+void SPursuitInfo::HandleEvent(CBloonEscapedEvent *event, bool &stop) {
   if (event->bloon == target) target = 0;
   CAircraft *a = aircraft;
   if (a) {
@@ -38,9 +38,9 @@ void SPursuitInfo::On(CBloonEscapedEvent *event, bool *stop) {
     }
   }
 }
-void SPursuitInfo::On(CBloonPoppedEvent *event, bool *stop) {
+void SPursuitInfo::HandleEvent(CBloonPoppedEvent *event, bool &stop) {
   if (event->bloon == target) target = event->next;
 }
-void SPursuitInfo::On(CBloonUpgradedEvent *event, bool *stop) {
+void SPursuitInfo::HandleEvent(CBloonUpgradedEvent *event, bool &stop) {
   if (event->bloon == target) target = event->next;
 }

@@ -42,9 +42,9 @@ struct TowerToCome {
 // Where towers were aimed since it was last sent.
 struct AimList {
   struct Aim {
-    Aim(int i, Vec2 o) : id(i), offset(o) {}
+    Aim(int i, CVec2 o) : id(i), offset(o) {}
     int id;
-    Vec2 offset;
+    CVec2 offset;
   };
   char pad0[0x18];
   std::vector<Aim> aims;              // +0x18
@@ -60,12 +60,13 @@ public:
   virtual void AddPassive(CBaseTower *t);                                             // 0x76dbc0
   virtual void AddLater(CBaseTower *t);                                               // 0x76dc08, in the next update
   virtual void OnTouch(void *unknown, const TouchEvent &event);                       // 0x76ef84
+  virtual void WriteTick(struct SGameNetTick &tick) const;                            // 0x76fd5c, a guess
 
   void SetFilter(const CTowerTargetingFilter &f) { filter = f; }
   void ClearFilter() { filter.Clear(); }
-  CBaseTower *GetAt(Vec2 at, bool selected) const;                                    // 0x76d4f8
+  CBaseTower *GetAt(CVec2 at, bool selected) const;                                    // 0x76d4f8
   // `at` is at most `extra` pixels from the tower. The radius of a round one counts `scale` times. Gives the square of the distance.
-  bool IsAt(Vec2 at, CBaseTower *t, float scale, float extra, float &distance) const;  // 0x76d65c
+  bool IsAt(CVec2 at, CBaseTower *t, float scale, float extra, float &distance) const;  // 0x76d65c
   bool IsTaken(const CBaseTower *t) const;                                            // 0x76d900, its place overlaps another tower
   void HideRanges();                                                                  // 0x76db84
   void Build(CBaseTower *t, float until);                                             // 0x76dc50
@@ -78,6 +79,10 @@ public:
       }
     }
   }
+  void OnRoundEnded(int round, int count);                                            // 0x76f78c
+  bool PaysInterest() const;                                                          // 0x76fd00, a guess
+  void LoadSounds();                                                                  // 0x76fab0
+  void PlayUpgradeSound();                                                            // 0x76fc28
   void ClearPassive();                                                                // 0x76ddd8
   void RemovePassive(CBaseTower *t);                                                  // 0x76de00
   void DeleteRemoved();                                                               // 0x76dfd4
@@ -88,8 +93,8 @@ public:
   void SortTowers();                                                                  // 0x76eee8
   CBaseTower *Find(int id) const;                                                     // 0x76ef10
   CBaseTower *FindToCome(int id) const;                                               // 0x76ef48
-  void GetInArea(Vec2 at, float width, float height, std::vector<CBaseTower *> &out) const;  // 0x76f180
-  void GetInRange(Vec2 at, float radius, std::vector<CBaseTower *> &out) const;       // 0x76f278
+  void GetInArea(CVec2 at, float width, float height, std::vector<CBaseTower *> &out) const;  // 0x76f180
+  void GetInRange(CVec2 at, float radius, std::vector<CBaseTower *> &out) const;       // 0x76f278
   void GetByCost(std::vector<CBaseTower *> &out) const;                               // 0x76f34c, most valuable first
   void Upgrade(CBaseTower *t, unsigned path, bool paid);                              // 0x76f394
 
@@ -158,6 +163,8 @@ public:
   virtual void KeepShared();                       // 0x6ec674
   virtual void ForgetShared();                     // 0x6ec680
 
+  static CTowerTargetingFilter *const ReadTowerTargetingFilter(const json_spirit::mObject &object, CFlagStringConvertor &bloons,
+                                                               CFlagStringConvertor &towers, CFlagStringConvertor &weapons);  // 0x6e9144
   CWeapon *AddWeapon(STowerInfo *info, CBaseTower *t, std::string type, std::string name, unsigned slot, bool on);  // 0x6e8a60
   CBaseTower *MakeAircraft(CBaseTower *t, std::string type, std::string name);  // 0x6e8d30
   bool IsPro(unsigned long type) const;            // 0x6ecdb8
@@ -179,5 +186,10 @@ public:
   int side;                                        // +0xd8, of the next tower
   boost::shared_ptr<void> shared;                  // +0xe0
   boost::mutex mutex;                              // +0xf0
-  bool keepsShared, unknown119;                    // +0x118
+  struct Reading {
+    Reading() : now(false), list(false) {}
+    unsigned char now, list;                             // `list`: every file still has to be read
+  };
+  Reading GetReading() const { return reading; }
+  Reading reading;                                 // +0x118
 };

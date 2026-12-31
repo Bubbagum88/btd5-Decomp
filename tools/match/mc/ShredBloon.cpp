@@ -30,16 +30,16 @@ void CShredBloon::OnApply() {
     std::string folder = "Assets/JSON/WeaponSprites/";
     if (bloon->GetTypeFlag() == 0x1000) {
       SCompoundSpriteDef *def = tower->systems->textures->GetCompoundSprite(folder, "moab_destruction.json", true);
-      sprite = new CCompoundSprite(Vec2(0, 0), def, 0);
+      sprite = new CCompoundSprite(CVec2(0, 0), def, 0);
     } else if (bloon->GetTypeFlag() == 0x2000) {
       SCompoundSpriteDef *def = tower->systems->textures->GetCompoundSprite(folder, "bfb_destruction.json", true);
-      sprite = new CCompoundSprite(Vec2(0, 0), def, 0);
+      sprite = new CCompoundSprite(CVec2(0, 0), def, 0);
     } else if (bloon->GetTypeFlag() == 0x4000) {
       SCompoundSpriteDef *def = tower->systems->textures->GetCompoundSprite(folder, "zomg_destruction.json", true);
-      sprite = new CCompoundSprite(Vec2(0, 0), def, 0);
+      sprite = new CCompoundSprite(CVec2(0, 0), def, 0);
     } else if (bloon->GetTypeFlag() == 0x8000) {
       SCompoundSpriteDef *def = tower->systems->textures->GetCompoundSprite(folder, "ddt_destruction.json", true);
-      sprite = new CCompoundSprite(Vec2(0, 0), def, 0);
+      sprite = new CCompoundSprite(CVec2(0, 0), def, 0);
     }
     if (sprite) {
       sprite->UseMatrixOf(tower->sprite->GetPart(1));

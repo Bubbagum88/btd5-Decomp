@@ -22,6 +22,10 @@
 // MATCH 0x8532b8 _ZNSt6__ndk17__sort4IRPFb10RoundThemeS1_EPS1_EEjT0_S6_S6_S6_T_
 // MATCH 0x853bd8 _ZNSt6__ndk17__sort5IRPFb10RoundThemeS1_EPS1_EEjT0_S6_S6_S6_S6_T_
 // MATCH 0x848fac _ZL9ThemeLess10RoundThemeS_
+// MATCH 0x669028 _ZNSt6__ndk113basic_istreamIcNS_11char_traitsIcEEErsERf
+// MATCH 0x669128 _ZNSt6__ndk113basic_istreamIcNS_11char_traitsIcEEE6sentryC2ERS3_b
+// MATCH 0x66b128 _ZNSt6__ndk113basic_istreamIcNS_11char_traitsIcEEErsERi
+// MATCH 0x672968 _ZNKSt6__ndk121__basic_string_commonILb1EE20__throw_out_of_rangeEv
 // SYM 0x14fa898 g_themeNames
 #include <algorithm>
 #include <ticpp.h>
@@ -277,7 +281,7 @@ bool CRoundGeneratorV2::ParseGeneratorXML(ticpp::Document &document) {
 
 void CRoundGeneratorV2::LoadLocalGeneratorXML(std::string path, CFilePolicy policy) {
   std::string text;
-  CFile *file = systems->files->Open(path, policy, 1);
+  IFile *file = systems->files->OpenFile(path, policy, 1);
   if (!file) {
     Logger::Get().Log("Game/Objects/Rounds/RoundGeneratorV2.cpp", __PRETTY_FUNCTION__, 162,
                       "RoundGenerator: Couldn't load local XML file (%s)", path.c_str());

@@ -3,7 +3,7 @@
 // MATCH 0xa382b0 _ZN25CEnableNextWeaponSlotTaskD2Ev
 // MATCH 0xa382b4 _ZN25CEnableNextWeaponSlotTaskD0Ev
 // MATCH 0xa382d8 _ZNK25CEnableNextWeaponSlotTask5CloneEv
-// MATCH 0xa38358 _ZN25CEnableNextWeaponSlotTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa38358 _ZN25CEnableNextWeaponSlotTask4FireEP6CBloon5CVec2S2_
 // MATCH 0x4f8a98 _GLOBAL__sub_I_EnableNextWeaponSlotTask.cpp
 #include <boost/system/error_code.hpp>
 #include "constants/pixel_formats.h"
@@ -17,7 +17,7 @@ CEnableNextWeaponSlotTask::~CEnableNextWeaponSlotTask() {}
 
 CWeaponTask *CEnableNextWeaponSlotTask::Clone() const { return new CEnableNextWeaponSlotTask(*this); }
 
-void CEnableNextWeaponSlotTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CEnableNextWeaponSlotTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   CBaseTower *t = tower;
   if (t) {
     CWeaponSlot *slot = t->GetSlot(weapon);

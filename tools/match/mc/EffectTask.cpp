@@ -5,16 +5,16 @@
 // MATCH 0xa378b4 _ZThn400_N11CEffectTaskD1Ev
 // MATCH 0xa37938 _ZN11CEffectTaskD0Ev
 // MATCH 0xa379c0 _ZThn400_N11CEffectTaskD0Ev
-// MATCH 0xa37a4c _ZN11CEffectTask8SetPlaceE4Vec2
+// MATCH 0xa37a4c _ZN11CEffectTask8SetPlaceE5CVec2
 // MATCH 0xa37a60 _ZNK11CEffectTask5CloneEv
 // MATCH 0xa37c38 _ZN11CEffectTask4DrawEv
-// MATCH 0xa37c8c _ZN11CEffectTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa37c8c _ZN11CEffectTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa37f08 _ZN11CEffectTask9SetSpriteEP18SCompoundSpriteDef
 // MATCH 0xa37f5c _ZN11CEffectTask9SetSpriteEP11SSpriteInfo
 // MATCH 0xa37f98 _ZN11CEffectTask6FinishEv
 // MATCH 0xa3811c _ZN11CEffectTask6UpdateERKf
-// MATCH 0xa38234 _ZN11CEffectTask2OnEP18CTowerRemovedEventPb
-// MATCH 0xa38254 _ZThn400_N11CEffectTask2OnEP18CTowerRemovedEventPb
+// MATCH 0xa38234 _ZN11CEffectTask11HandleEventEP18CTowerRemovedEventRb
+// MATCH 0xa38254 _ZThn400_N11CEffectTask11HandleEventEP18CTowerRemovedEventRb
 // MATCH 0x4f774c _GLOBAL__sub_I_EffectTask.cpp
 #include <boost/system/error_code.hpp>
 #include "constants/log_channels.h"
@@ -27,12 +27,12 @@
 #include "tower_manager.h"
 
 void PlaySound(int id);                       // 0x768c0c
-Vec2 FromAngle(float degrees, float length);  // 0xca6524
+CVec2 FromAngle(float degrees, float length);  // 0xca6524
 
 CEffectTask::CEffectTask(SCompoundSpriteDef *def)
     : sprite(0), duration(-1), place(0, 0), size(1), start(0), times(1), loops(false), hasDuration(false),
       turns(false), atPlace(false), fires(true), onTower(false), target(0), sound(-1) {
-  sprite = new CCompoundSprite(Vec2(0, 0), def, 0);
+  sprite = new CCompoundSprite(CVec2(0, 0), def, 0);
 }
 
 CEffectTask::CEffectTask(SSpriteInfo *info)
@@ -48,12 +48,12 @@ CEffectTask::~CEffectTask() {
   }
 }
 
-void CEffectTask::SetPlace(Vec2 p) {
+void CEffectTask::SetPlace(CVec2 p) {
   atPlace = true;
   place = p;
 }
 
-inline void CEffectTask::SetSprite(SCompoundSpriteDef *def, Vec2 topLeft, Vec2 bottomRight) {
+inline void CEffectTask::SetSprite(SCompoundSpriteDef *def, CVec2 topLeft, CVec2 bottomRight) {
   if (sprite->kind == 2) {
     CCompoundSprite *s = static_cast<CCompoundSprite *>(sprite);
     s->SetSprite(def, false, true);
@@ -68,7 +68,7 @@ CWeaponTask *CEffectTask::Clone() const {
   if (sprite) {
     if (sprite->kind == 2) {
       CCompoundSprite *from = static_cast<CCompoundSprite *>(sprite);
-      t->sprite = new CCompoundSprite(Vec2(0, 0), 0, 0);
+      t->sprite = new CCompoundSprite(CVec2(0, 0), 0, 0);
       t->SetSprite(from->def, from->GetTopLeft(), from->GetBottomRight());
     } else {
       t->sprite = new CSprite(0, 0, sprite->GetSprite(), 0);
@@ -84,12 +84,12 @@ void CEffectTask::Draw() {
   if (sprite && !onTower) sprite->Draw(1);
 }
 
-void CEffectTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CEffectTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   if (!sprite) return;
   if (atPlace) MoveTo(place);
   else MoveTo(at);
   sprite->UseMatrixOf(this);
-  sprite->SetScale(Vec2(size, size));
+  sprite->SetScale(CVec2(size, size));
   sprite->visible = true;
   if (turns) sprite->SetAngle(ToDegrees(direction.Angle()) + 90);
   PlaySound(sound);
@@ -111,7 +111,7 @@ void CEffectTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
     if (t) {
       target = t;
       sprite->UseMatrixOf(t);
-      sprite->MoveTo(Vec2(0, 0));
+      sprite->MoveTo(CVec2(0, 0));
       Observe(systems->events);
     }
   }
@@ -140,7 +140,7 @@ void CEffectTask::Finish() {
       CWeaponTask *child = *i;
       SetUp(child);
       systems->tasks->Add(child);
-      Vec2 direction = FromAngle(sprite->angle - 90, 1);
+      CVec2 direction = FromAngle(sprite->angle - 90, 1);
       child->Fire(0, GetPosition(), direction);
     }
   }
@@ -171,6 +171,6 @@ void CEffectTask::Update(const float &dt) {
   }
 }
 
-void CEffectTask::On(CTowerRemovedEvent *event, bool *stop) {
+void CEffectTask::HandleEvent(CTowerRemovedEvent *event, bool &stop) {
   if (event->tower == target) Finish();
 }

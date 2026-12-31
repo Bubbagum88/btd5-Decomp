@@ -3,34 +3,20 @@
 #pragma once
 #include <string>
 #include <vector>
+#include "attack_context.h"
 #include "buildings.h"
 #include "json_reader.h"
 #include "round_generator.h"
 #include "tile_grid.h"
+#include "special_missions.h"
 
-enum BattleSource { kTileBattle = 1, kBeaconBattle = 2, kCustomBattle = 3 };
 
 // The screen with the city map.
-struct TileReward {
-  ObfuscatedUInt cash;             // +0x0
-  ObfuscatedUInt xp;               // +0x10
-  ObfuscatedUInt bloonstones;      // +0x20
-  ObfuscatedUInt bloontonium;      // +0x30
-  ObfuscatedUInt honor;            // +0x40
-  char pad50[0x20];
-  unsigned item;                   // +0x70, one bit; 1 = a chest with city cash
-  ObfuscatedUInt honorLoss;        // +0x74
-  ObfuscatedUInt cashLoss;         // +0x84
-  ObfuscatedUInt damage;           // +0x94, for buildings
-};
-
-struct SAttackResults;
-
 struct CityScreen {
   GridPoint TappedTile() const { return GridPoint(tapX / (float)grid->tileSize, tapY / (float)grid->tileSize); }
 
   char pad0[0xc8];
-  EventBus *bus;                    // +0xc8
+  CEventManager *bus;                    // +0xc8
   char padd0[0x88];
   GameSystems *systems;             // +0x158
   char pad160[0xd0];
@@ -59,7 +45,7 @@ struct SGameScreenPacket {
     unknown10 = 0;
     unknowna1 = false;
     unknowna2 = false;
-    unknowna4 = 0;
+    side = 0;
     unknowna8 = false;
     theme = 0;
     contested = false;
@@ -80,7 +66,7 @@ struct SGameScreenPacket {
   std::vector<std::string> modeFiles;  // +0x70
   std::string track;                // +0x88
   bool unknowna0, unknowna1, unknowna2;  // +0xa0
-  int unknowna4;
+  int side;                         // +0xa4, that this player has
   bool unknowna8;
   void *unknownb0;
   PacketExtra extra;                // +0xb8
@@ -93,17 +79,6 @@ struct CustomBattle {
   std::string track;                // +8
   int theme;                        // +0x20, 16 = pick one
   float difficulty;                 // +0x24
-};
-
-struct SpecialMission {
-  int id;
-  int difficulty;
-  int maxBloon;
-  int theme;
-  ObfuscatedInt cash;               // +0x10, negative = as usual
-  ObfuscatedInt extraCash;          // +0x20
-  std::string rules;                // +0x30, JSON members for Rules
-  SRoundMods mods;                  // +0x48
 };
 
 struct TowerCostModifier {
@@ -131,15 +106,22 @@ struct ContestedAttack {
   char pad3c[0x14];
 };
 // The tile of a contested territory.
-class ContestedManager {
+// What beating a round of a contested territory pays, once.
+struct ContestedMilestone {
+  int round, cash, bloonstones, bonusSpins, redHotSpikes, towerBoosts, crates;
+  int packs, ancientPacks, wildCardPacks;  // +0x1c, Monkey Knowledge packs, from city level 12
+};
+class CContestedTerritoriesManager {
 public:
   int GetRoundsToBeat() const;                        // 0x732bc0
   json_spirit::mObject GetRounds();                   // 0x734ca8
   void SetRounds(const json_spirit::mObject &rounds); // 0x735078
   const ContestedAttack *BestAttack() const { return bestAttack >= 0 ? &attacks[bestAttack] : 0; }
-  void Load();                                        // 0x734dd0
+  bool Load();                                        // 0x734dd0
   void Save();                                        // 0x7350b4
+  template <class A> void Serialize(A &a, A &);
   std::string GetTrack() const { return track; }
+  std::string GetEventName() const { return eventName; }
 
   GameSystems *systems;
   char pad8[0x10];
@@ -150,6 +132,9 @@ public:
   char pad6c[0x3c];
   std::vector<ContestedAttack> attacks;  // +0xa8
   int bestAttack;                   // +0xc0, -1 = none
-  char padc4[0x54];
+  char padc4[0x1c];
+  std::vector<ContestedMilestone> milestones;  // +0xe0
+  char padf8[8];
+  std::string eventName;            // +0x100
   json_spirit::mObject rounds;      // +0x118
 };

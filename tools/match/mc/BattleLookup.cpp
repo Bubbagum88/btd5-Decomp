@@ -1,6 +1,6 @@
 // Small lookups of the battle setup. Names are ours.
 // MATCH 0x71cac0 _ZNK12CCityManager11FindMissionEi
-// MATCH 0x7ea1fc _ZN5CCity14StartMVMBattleE9GridPointii
+// MATCH 0x7ea1fc _ZN12CCityProfile14StartMVMBattleE9GridPointii
 // MATCH 0x8618ac _Z21TerrainTypeFromStringRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
 // SYM 0x15bc120 g_terrainStatics
 // MATCH 0x2f5454 _GLOBAL__sub_I_BattleLookup.cpp
@@ -16,23 +16,19 @@ struct TerrainStatics {
 };
 extern TerrainStatics g_terrainStatics;
 
-struct SpecialMissions {
-  char pad0[0x10];
-  boost::unordered_map<MissionId, SpecialMission> map;  // +0x10
-};
-
-const SpecialMission *CCityManager::FindMission(int special) const {
-  boost::unordered_map<MissionId, SpecialMission>::const_iterator it = missions->map.find((MissionId)special);
-  if (it == missions->map.end()) return 0;
+const SSpecialMissionDefinition *CCityManager::FindMission(int special) const {
+  boost::unordered_map<eSpecialTerrainType, SSpecialMissionDefinition>::const_iterator it =
+      missions->infos.find((eSpecialTerrainType)special);
+  if (it == missions->infos.end()) return 0;
   return &it->second;
 }
 
-void CCity::StartMVMBattle(GridPoint tile, int round, int rounds) {
+void CCityProfile::StartMVMBattle(GridPoint tile, int round, int rounds) {
   mvmStarted = true;
-  mvmTile.x = tile.x;
-  mvmTile.y = tile.y;
-  mvmRound = round;
-  mvmRounds = rounds;
+  defense.tile.x = tile.x;
+  defense.tile.y = tile.y;
+  defense.roundReached = round;
+  defense.totalRounds = rounds;
 }
 
 int TerrainTypeFromString(const std::string &name) {

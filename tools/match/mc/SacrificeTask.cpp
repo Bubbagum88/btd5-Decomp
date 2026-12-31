@@ -4,7 +4,7 @@
 // MATCH 0xa40344 _ZN14CSacrificeTaskD0Ev
 // MATCH 0xa40394 _ZNK14CSacrificeTask5CloneEv
 // MATCH 0xa40450 _ZN14CSacrificeTask4DrawEv
-// MATCH 0xa404c0 _ZN14CSacrificeTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa404c0 _ZN14CSacrificeTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa40844 _ZN14CSacrificeTask14DisableWeaponsEv
 // MATCH 0xa40934 _ZN14CSacrificeTask13RestartSpriteEv
 // NEAR  0xa40a04 _ZN14CSacrificeTask13EnableWeaponsEv
@@ -33,7 +33,7 @@ CSacrificeTask::~CSacrificeTask() {
 
 CWeaponTask *CSacrificeTask::Clone() const {
   CSacrificeTask *t = new CSacrificeTask(*this);
-  if (sprite) t->sprite = new CCompoundSprite(Vec2(0, 0), sprite->def, 0);
+  if (sprite) t->sprite = new CCompoundSprite(CVec2(0, 0), sprite->def, 0);
   return t;
 }
 
@@ -44,7 +44,7 @@ void CSacrificeTask::Draw() {
   }
 }
 
-void CSacrificeTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CSacrificeTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   MoveTo(at);
   CWeapon *w = weapon;
   if (!w || !tower || !tower->unknown138) {
@@ -87,7 +87,7 @@ void CSacrificeTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
       CWeaponTask *t = *j;
       SetUp(t);
       systems->tasks->Add(t);
-      t->Fire(0, (*i)->GetPosition(), Vec2(1, 0));
+      t->Fire(0, (*i)->GetPosition(), CVec2(1, 0));
     }
     (*i)->removed = true;
   }

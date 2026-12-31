@@ -1,7 +1,7 @@
 // The towers of a battle.
 // MATCH 0x76d358 _ZN13CTowerManager3AddEP10CBaseTower
-// MATCH 0x76d4f8 _ZNK13CTowerManager5GetAtE4Vec2b
-// NEAR  0x76d65c _ZNK13CTowerManager4IsAtE4Vec2P10CBaseTowerffRf
+// MATCH 0x76d4f8 _ZNK13CTowerManager5GetAtE5CVec2b
+// NEAR  0x76d65c _ZNK13CTowerManager4IsAtE5CVec2P10CBaseTowerffRf
 // MATCH 0x76d900 _ZNK13CTowerManager7IsTakenEPK10CBaseTower
 // MATCH 0x76db84 _ZN13CTowerManager10HideRangesEv
 // MATCH 0x76dbc0 _ZN13CTowerManager10AddPassiveEP10CBaseTower
@@ -17,8 +17,8 @@
 // MATCH 0x76ef10 _ZNK13CTowerManager4FindEi
 // MATCH 0x76ef48 _ZNK13CTowerManager10FindToComeEi
 // NEAR  0x76ef84 _ZN13CTowerManager7OnTouchEPvRK10TouchEvent
-// MATCH 0x76f180 _ZNK13CTowerManager9GetInAreaE4Vec2ffRNSt6__ndk16vectorIP10CBaseTowerNS1_9allocatorIS4_EEEE
-// MATCH 0x76f278 _ZNK13CTowerManager10GetInRangeE4Vec2fRNSt6__ndk16vectorIP10CBaseTowerNS1_9allocatorIS4_EEEE
+// MATCH 0x76f180 _ZNK13CTowerManager9GetInAreaE5CVec2ffRNSt6__ndk16vectorIP10CBaseTowerNS1_9allocatorIS4_EEEE
+// MATCH 0x76f278 _ZNK13CTowerManager10GetInRangeE5CVec2fRNSt6__ndk16vectorIP10CBaseTowerNS1_9allocatorIS4_EEEE
 // MATCH 0x76e8a0 _ZN13CTowerManager6UpdateERKf
 // MATCH 0x76f34c _ZNK13CTowerManager9GetByCostERNSt6__ndk16vectorIP10CBaseTowerNS0_9allocatorIS3_EEEE
 // MATCH 0x76f394 _ZN13CTowerManager7UpgradeEP10CBaseTowerjb
@@ -27,6 +27,9 @@
 // MATCH 0x7707cc _ZNSt6__ndk17__sort4IR9WorthMorePP10CBaseTowerEEjT0_S6_S6_S6_T_
 // MATCH 0x7708cc _ZNSt6__ndk17__sort5IR9WorthMorePP10CBaseTowerEEjT0_S6_S6_S6_S6_T_
 // MATCH 0x770a0c _ZNSt6__ndk127__insertion_sort_incompleteIR9WorthMorePP10CBaseTowerEEbT0_S6_T_
+// MATCH 0x76fe14 _ZNSt6__ndk16vectorI11TowerToComeNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
+// MATCH 0x76ff70 _ZNSt6__ndk16vectorIP10CBaseTowerNS_9allocatorIS2_EEE6assignIPS2_EENS_9enable_ifIXaasr21__is_forward_iteratorIT_EE5valuesr16is_constructibleIS2_NS_15iterator_traitsIS9_E9referenceEEE5valueEvE4typeES9_S9_
+#include "game_profile.h"
 #include "math_helper.h"
 #include "status_effect.h"
 #include "tower_manager.h"
@@ -46,12 +49,12 @@ void CTowerManager::Add(CBaseTower *t) {
     CWeaponSlot *slot = t->weapons[i];
     if (slot && slot->GetWeapon() && slot->GetWeapon()->manual) {
       if (t->modifiers.SlotEnabled(slot->IsEnabled(), i, slot) && t->type != 1ul << 50 && t->type != 1ul << 51)
-        systems->events->Send(new CTipPopupEvent(9, 0x100));
+        systems->events->Send(new CTipPopupEvent(0x100));
     }
   }
 }
 
-CBaseTower *CTowerManager::GetAt(Vec2 at, bool selected) const {
+CBaseTower *CTowerManager::GetAt(CVec2 at, bool selected) const {
   CBaseTower *best = 0;
   float distance = 1e37f, least = 1e37f;
   for (std::vector<CBaseTower *>::const_iterator i = objects.begin(); i != objects.end(); ++i) {
@@ -65,7 +68,7 @@ CBaseTower *CTowerManager::GetAt(Vec2 at, bool selected) const {
   return best;
 }
 
-bool CTowerManager::IsAt(Vec2 at, CBaseTower *t, float scale, float extra, float &distance) const {
+bool CTowerManager::IsAt(CVec2 at, CBaseTower *t, float scale, float extra, float &distance) const {
   if (t->isRound) {
     if (IsInCircle(at, t->GetRadius() * scale + extra, t->GetPosition())) {
       distance = (at - t->GetPosition()).LengthSquared();
@@ -74,12 +77,12 @@ bool CTowerManager::IsAt(Vec2 at, CBaseTower *t, float scale, float extra, float
   } else {
       PlaceRect p = t->GetPlace();
       float right = p.x + p.width;
-    std::vector<Vec2> points;
+    std::vector<CVec2> points;
     if ((at.x > p.x && at.x < right && at.y > p.y && at.y < p.y + p.height) ||
-        LineMeetsCircle(Vec2(p.x, p.y), Vec2(right, p.y), true, at, extra, points) ||
-        LineMeetsCircle(Vec2(p.x, p.y), Vec2(p.x, p.y + p.height), true, at, extra, points) ||
-        LineMeetsCircle(Vec2(right, p.y), Vec2(right, p.y + p.height), true, at, extra, points) ||
-        LineMeetsCircle(Vec2(p.x, p.y + p.height), Vec2(right, p.y + p.height), true, at, extra, points)) {
+        LineMeetsCircle(CVec2(p.x, p.y), CVec2(right, p.y), true, at, extra, points) ||
+        LineMeetsCircle(CVec2(p.x, p.y), CVec2(p.x, p.y + p.height), true, at, extra, points) ||
+        LineMeetsCircle(CVec2(right, p.y), CVec2(right, p.y + p.height), true, at, extra, points) ||
+        LineMeetsCircle(CVec2(p.x, p.y + p.height), CVec2(right, p.y + p.height), true, at, extra, points)) {
       distance = (at - t->GetPosition()).LengthSquared();
       return true;
     }
@@ -263,7 +266,7 @@ CBaseTower *CTowerManager::FindToCome(int id) const {
 }
 
 void CTowerManager::OnTouch(void *unknown, const TouchEvent &event) {
-  Vec2 at = event.input->GetPosition(0, 1);
+  CVec2 at = event.input->GetPosition(0, 1);
   for (std::vector<CBaseTower *>::iterator i = objects.begin(); i != objects.end(); ++i) (*i)->Highlight(false);
   if (event.input->IsState(0, 4)) {
     at = event.input->GetPosition(0, 2);
@@ -313,7 +316,7 @@ void CTowerManager::Update(const float &dt) {
           bool left = false;
           for (std::vector<CBaseTower *>::iterator j = objects.begin(); j != objects.end(); ++j)
             if (*j != t) left = (*j)->eatenByBoss || left;
-          if (!left && systems->mode->placed.empty()) systems->events->Send(new CLostGameEvent(6, 4, 3, 3, 1));
+          if (!left && systems->mode->placed.empty()) systems->events->Send(new CLostGameEvent(4, 3, 3, 1));
         }
       }
     }
@@ -370,23 +373,23 @@ void CTowerManager::Upgrade(CBaseTower *t, unsigned path, bool paid) {
   C_GameSFXManager::Get()->Play(upgradeSound);
   if (t->type == 1ul << 23 && systems->mode && t->side == systems->mode->side &&
       std::find(t->targetModes.begin(), t->targetModes.end(), 0x400) != t->targetModes.end())
-    systems->events->Send(new CTipPopupEvent(9, 0x4000));
+    systems->events->Send(new CTipPopupEvent(0x4000));
   for (unsigned i = 0; i < t->weapons.size(); ++i) {
     CWeaponSlot *slot = t->weapons[i];
     if (slot && slot->GetWeapon() && slot->IsEnabled() && slot->GetWeapon()->manual && t->side == systems->mode->side &&
         t->type != 1ul << 50 && t->type != 1ul << 51)
-      systems->events->Send(new CTipPopupEvent(9, 0x100));
+      systems->events->Send(new CTipPopupEvent(0x100));
   }
 }
-void CTowerManager::GetInArea(Vec2 at, float width, float height, std::vector<CBaseTower *> &out) const {
+void CTowerManager::GetInArea(CVec2 at, float width, float height, std::vector<CBaseTower *> &out) const {
   float w = width * 0.5f, h = height * 0.5f;
   for (std::vector<CBaseTower *>::const_iterator i = objects.begin(); i != objects.end(); ++i) {
     // The original forgets to take `at` off, so this only finds towers near the top left corner.
-    Vec2 d = (*i)->GetPosition();
+    CVec2 d = (*i)->GetPosition();
     if (Abs((double)d.x) <= w && Abs((double)d.y) <= h && filter.Accepts(*i)) out.push_back(*i);
   }
 }
-void CTowerManager::GetInRange(Vec2 at, float radius, std::vector<CBaseTower *> &out) const {
+void CTowerManager::GetInRange(CVec2 at, float radius, std::vector<CBaseTower *> &out) const {
   float most = radius * radius;
   for (std::vector<CBaseTower *>::const_iterator i = objects.begin(); i != objects.end(); ++i)
     if (((*i)->GetPosition() - at).LengthSquared() < most && filter.Accepts(*i)) out.push_back(*i);

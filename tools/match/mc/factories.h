@@ -31,7 +31,7 @@ inline CBloonAbilityFactory::CBloonAbilityFactory() {
   RegisterCategory(4, abilities, 4, kFlags);
 }
 
-inline CTowerFactory::CTowerFactory() : unknownc0(""), side(0), keepsShared(false), unknown119(false) {
+inline CTowerFactory::CTowerFactory() : unknownc0(""), side(0) {
   SetFolder("Assets/JSON/TowerDefinitions/");
   const std::string types[] = {"TestTower", "DartMonkey", "TackTower", "SniperMonkey", "BoomerangThrower", "NinjaMonkey",
       "BombTower", "IceTower", "GlueGunner", "MonkeyBuccaneer", "MonkeyAce", "SuperMonkey", "MonkeyApprentice", "MonkeyVillage",

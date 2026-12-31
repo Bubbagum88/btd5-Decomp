@@ -19,7 +19,7 @@
 #include "status_effect.h"
 
 CStunStatusEffect::CStunStatusEffect(CTextureManager *t, void *u, float d, int n)
-    : CModifySpeedStatusEffect(kStun, 0, d, n), CCompoundSprite(Vec2(0, 0), 0, 0), textures(t), unknown1f0(u) {
+    : CModifySpeedStatusEffect(kStun, 0, d, n), CCompoundSprite(CVec2(0, 0), 0, 0), textures(t), unknown1f0(u) {
   duration = d;
   left = d;
 }
@@ -39,7 +39,7 @@ void CStunStatusEffect::Update(const float &dt) {
 }
 void CStunStatusEffect::Draw() {
   if (!bloon->visible) return;
-  MoveTo(bloon->GetPosition() + Vec2(0, (bloon->GetBottomRight().y - bloon->GetTopLeft().y) * -0.5f));
+  MoveTo(bloon->GetPosition() + CVec2(0, (bloon->GetBottomRight().y - bloon->GetTopLeft().y) * -0.5f));
   SetScale(bloon->scale);
   CCompoundSprite::Draw(1);
 }

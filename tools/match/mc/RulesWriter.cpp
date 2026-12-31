@@ -14,6 +14,9 @@
 // MATCH 0x858884 _ZN12CRulesWriter8EndArrayEv
 // MATCH 0x858894 _ZNK12CRulesWriter5ParseEv
 // MATCH 0x2e98ec _GLOBAL__sub_I_RulesWriter.cpp
+// MATCH 0x668e80 _ZNSt6__ndk113basic_ostreamIcNS_11char_traitsIcEEElsEf
+// MATCH 0x8589d8 _ZN5boost2io6detail13call_put_headIcNSt6__ndk111char_traitsIcEEfEEvRNS3_13basic_ostreamIT_T0_EEPKv
+// MATCH 0x8589dc _ZN5boost2io6detail13call_put_lastIcNSt6__ndk111char_traitsIcEEfEEvRNS3_13basic_ostreamIT_T0_EEPKv
 #include <boost/system/error_code.hpp>
 #include "constants/log_channels.h"
 #include "constants/empty_string.h"

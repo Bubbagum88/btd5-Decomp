@@ -43,8 +43,10 @@ Values in the struct are stored twice, each XORed with a key picked by `rand() %
   `mob_bloonstonesFixed`, +0x88 `mob_bloonstonesDiff` (float), +0x98 `mob_bloontoniumFixed`,
   +0xa8 `mob_xpFixed`, +0xb8 `mob_xpDiff`.
 * Track list: 0x860948 reads `TrackDifficulty.json`; each entry goes to the terrain named by
-  `mob_terrainType`, or the special named by `mob_terrainSpecial` when the type is empty; 0x85bcd4
-  updates an entry with the same `_ID` or appends one, so the list is in file order.
+  `mob_terrainType`, or the special named by `mob_terrainSpecial` when the type is empty. `difficulty` is 1 when it is missing.
+  0x85bcd4 updates an entry with the same `_ID` or appends one, and **then sorts the list by difficulty, easiest first**
+  (`std::stable_sort`), so tracks of the same difficulty stay in file order. (An earlier version of this page said that the list is in
+  file order.) The source matches byte for byte: `SetTrackDifficulty` in `tools/match/mc/TerrainDefinitions.cpp`.
 * City level: city +0x30 (also sent with `new_city_level`).
 * `ExtraCaptureReward`: 0x86bd94 sums `Value` over owned items (city +0x240) whose effect `Type`
   is "ExtraCaptureReward" and whose second key is empty. Only Logistical Boots has it (0.1).
@@ -99,7 +101,7 @@ so always 0.
 
 ## City XP and levels
 
-`CCity::AddXP` (0x7e781c, `this` = city, XP as a float pointer). Port: BTD5-bot
+`CCityProfile::AddXP` (0x7e781c, `this` = city, XP as a float pointer). Port: BTD5-bot
 `monkey-city/sim/src/level.rs`.
 
 Tables: `ProfileDefinitions/RankGateway.json`, loaded by 0x7e7104 into city +0x110 `RankXP`, +0x128
@@ -126,6 +128,39 @@ is 1e37, the float at 0xf6d620 widened, or the same value as a double at 0xf797c
 
 So `RankXP[i]` is the total XP that ends level i, and leaving level i pays `RewardCash[i]` and
 `RewardBloonstones[i]` (1→2 pays 100 cash and 4 Bloonstones; `RewardCash[0]` = 300 is never paid).
+
+## Attacks on the city and Monkey vs Monkey (`RewardForBattle` 0x67f71c)
+
+The battle's source is 0 for bloons that attack the city, 1 for Monkey vs Monkey, 2 for a beacon and 3 for a custom battle.
+Nothing is paid when the battle wasn't played.
+
+- **Monkey vs Monkey:** Bloontonium 50 + `rand() % 6` for a win; a loser gets `rounds / allRounds` of it. A win adds 10 honor, a loss
+  takes 2. A loss also costs 75 cash per city level (0x7208d8). What the city can't pay becomes damage to its buildings.
+- **Any other battle that is won:** `cashPerRound` × rounds beaten. At most `level * 5 + 15` rounds are paid, and never more than 300.
+  Bloonstones (one fixed number, 0x1572e20) come on top, except for beacons and source 4.
+- **500 cash more** for a win with the second endless flag of the attack (`endless2`; its meaning isn't traced).
+
+`operator+=` (0x67ffec) adds rewards field by field and keeps the first item.
+
+## What a player battle is worth (`0x6821a4`)
+Arguments: city level, whether it is a part result, rounds survived.
+
+| Result | Cash | Honor | Bloontonium |
+|---|---|---|---|
+| full | level × 150 | 15 | protected value at 0x1573fc0 |
+| part, 6 rounds or more | level × 100 | 10 | protected value at 0x1573fd0 |
+| part, 2 to 5 rounds | level × 75 | 5 | 0 |
+| part, fewer | 0 | 2 | 0 |
+
+That the first argument pair means "full" and "part" is our reading; the numbers are from the code.
+
+## Prizes of events (`CalculateEventReward` 0x682350, `GiveEventReward` 0x682850)
+An event has a list of city levels and a list of prizes. The prize is the first whose level is **above** the city's level, or
+the last one. `cash` pays **city level × amount**. `bloonstones`, `RedHotSpikes`, `TowerBoost`, `crates`, `BonusSpin` and
+Monkey Knowledge packs add the amount. Other kinds (`pack`, `decoration`) are only returned to the caller here.
+
+**Monkey Teams** (0x682cf8) pays its prize when a tile is won with the event's towers only. Road Spikes, Exploding Pineapples,
+Red Hot Spikes and Banana Farmers don't count against it. The city needs the event's lowest level, and events must be on.
 
 ## Not traced
 
