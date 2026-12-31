@@ -7,6 +7,7 @@
 #include "../loaders/json_reader.h"
 #include "../proj/texture_manager.h"
 #include "../proj/file_io.h"
+#include "../proj/zip_archive.h"
 
 struct SNewsImage;
 struct SNewsItem {
@@ -30,6 +31,8 @@ struct SNewsImage {
 class CBaseFileIO;
 class CNewsFeed {
 public:
+  void LoadLocal(CBaseFileIO *unused, const int &version);        // 0x3a3fcc, name is a guess
+  void ParseJSONIntoList(std::string text, tNewsItemList &list);   // 0x3a42dc
   void UnloadImages();                                             // 0x3a7144, name is a guess
   tNewsItemList GetNewEvents();                                    // 0x3a6ae4, name is a guess
   tNewsItemList GetNews();                                         // 0x3a6c40, name is a guess
@@ -46,6 +49,7 @@ private:
   CTextureManager *textures;                                      // +0x30
   tNewsItemList news;                                              // +0x38
   tNewsItemList events;                                            // +0x50
-  char pad68[0x24];
+  char pad68[0x20];
+  int minVersion;                                                  // +0x88
   int lastSeen;                                                    // +0x8c
 };

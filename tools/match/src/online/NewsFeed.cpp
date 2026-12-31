@@ -1,6 +1,7 @@
 // The news in the main menu.
 // MATCH 0x3a3cac _ZNK5boost6system12system_error4whatEv
 // MATCH 0x3a3f70 _ZNSt6__ndk110__list_impIP9SNewsItemNS_9allocatorIS2_EEED2Ev
+// NEAR  0x3a3fcc _ZN9CNewsFeed9LoadLocalEP11CBaseFileIORKi
 // MATCH 0x3a4b10 _ZN5boost11unique_lockINS_5mutexEED2Ev
 // MATCH 0x3a5220 _ZN9CNewsFeed20AddEventDataFromJSONENSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEES7_S7_
 // MATCH 0x3a5f24 _ZN9CNewsFeed7AddItemEP9SNewsItemRNSt6__ndk14listIS1_NS2_9allocatorIS1_EEEE
@@ -127,4 +128,25 @@ void CNewsFeed::UnloadImages() {
     for (SNewsImage *image : item->images) UnloadTexture(image->name);
   for (SNewsItem *item : news)
     for (SNewsImage *image : item->images) UnloadTexture(image->name);
+}
+
+static C_ZipArchive *FindArchive(CZipManager &zips, std::string name) {
+  return zips.FindFile(name);
+}
+
+void CNewsFeed::LoadLocal(CBaseFileIO *unused, const int &version) {
+  minVersion = version;
+  lastSeen = 0;
+  std::string name = "localfeed_android_google.json";
+  std::string path = "Assets/JSON/NewsFeed/" + name;
+  C_ZipArchive *archive = FindArchive(CZipManager::Instance(), path);
+  if (archive) {
+    std::string problem;
+    IFile *file = archive->Open(path, problem);
+    std::string text = *(const char **)((char *)file + 8);
+    delete file;
+    ParseJSONIntoList(text, news);
+    boost::unique_lock<boost::mutex> lock(mutex);
+    if (events.begin() != events.end()) lastSeen = events.front()->newsID;
+  }
 }

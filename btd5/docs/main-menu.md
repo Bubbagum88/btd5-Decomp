@@ -68,3 +68,5 @@ the same kind of leftover (a button that gives Monkey Money). A debug app can us
 The news and the event news are two lists (+0x38, +0x50) under one mutex, each sorted by `NewsID`, highest first
 (0x3a5f24, 0x3a6bf8). Event data adds an item (0x3a5220) from `Title`, `Text`, `URL`, `Image`, `ImageContent` and
 `NewsID`, with the event's name and type; one without `Image` is reported and dropped.
+Before anything is downloaded the game reads `Assets/JSON/NewsFeed/localfeed_android_google.json` from its own files
+(0x3a3fcc), and remembers the highest `NewsID` of the event list as the last one seen.
