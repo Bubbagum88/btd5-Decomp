@@ -220,7 +220,7 @@ public:
   void ApplyStatus(CStatusEffect *effect, const bool &force);  // 0x779d08
   void RemoveStatus(unsigned flags);                           // 0x779ef8
   void PopLayer(bool onlyUsedUp);                              // 0x779944
-  void DrawWithEffects();                                      // 0x77a060
+  void Draw();                                      // 0x77a060
   void MoveAlongPath(float dt, float speed);                   // 0x77a3e8
   void TakeDamage(float damage, unsigned types, bool force);   // 0x77a6d0
   void SetProperties(unsigned properties);                     // 0x77abc0

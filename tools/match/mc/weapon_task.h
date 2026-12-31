@@ -40,7 +40,7 @@ public:
   bool done;                          // +0xd8
   CEnabledSubtaskFilter enabled;      // +0xe0
   int kind;                           // +0x118
-  int unknown11c;
+  unsigned layer;                     // +0x11c, a bit: when it is drawn
   // Where the task is from.
   struct Source {
     struct Type {
@@ -863,11 +863,19 @@ public:
   bool replaces;                      // +0x403, all others of the list
 };
 
-class CWeaponTaskManager {
+class CWeaponTaskManager : public ObjectManager<CWeaponTask *> {
 public:
-  virtual ~CWeaponTaskManager();
+  CWeaponTaskManager();                            // 0x7758d4
   virtual void Add(CWeaponTask *task);
+  virtual void Remove(CWeaponTask *task);
+  virtual void Clear();
+  virtual void Update(const float &dt);
+  void DrawLayers(unsigned layers);                // 0x775e04
+  void ForgetGoneTargets();                        // 0x775e60
   void GetInRange(int kind, const Vec2 &at, float radius, std::vector<CWeaponTask *> &out) const;  // 0x775eb4
+
+  std::vector<CWeaponTask *> added;                // +0x28, during an update
+  bool updating;                                   // +0x40
 };
 
 class CWeaponFactory {

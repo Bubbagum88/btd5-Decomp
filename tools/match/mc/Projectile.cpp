@@ -111,7 +111,7 @@ static void Copy(const CProjectile &from, CProjectile *p) {
   p->source = from.source;
   p->onlyTarget = from.onlyTarget;
   p->timesByPierce = from.timesByPierce;
-  p->unknown11c = from.unknown11c;
+  p->layer = from.layer;
   p->hitsAfterArrival = from.hitsAfterArrival;
   p->arrived = from.arrived;
   p->loops = from.loops;

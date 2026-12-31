@@ -36,7 +36,7 @@ public:
 // All places of `what` in `s` changed to `with`.
 std::string ReplaceAll(const std::string &s, const std::string &what, const std::string &with);
 
-CTextEffectTask::CTextEffectTask() : text(0), icon(0), time(0) { unknown11c = 8; }
+CTextEffectTask::CTextEffectTask() : text(0), icon(0), time(0) { layer = 8; }
 
 CTextEffectTask::CTextEffectTask(const CTextEffectTask &o) : CWeaponTask(o), text(0), font(o.font), icon(0) {
   if (o.text && font) {
@@ -46,7 +46,7 @@ CTextEffectTask::CTextEffectTask(const CTextEffectTask &o) : CWeaponTask(o), tex
     text->SetColour(o.text->colour, 0);
   }
   if (o.icon) icon = new CSprite(o.icon->GetPosition(), o.icon->GetSprite(), 0);
-  unknown11c = 8;
+  layer = 8;
 }
 
 CTextEffectTask::~CTextEffectTask() {

@@ -10,10 +10,10 @@
 #include "movement.h"
 
 CWeaponTask::CWeaponTask()
-    : weapon(0), tower(0), done(false), kind(0), unknown11c(2), systems(0), movement(0), canTargetCamo(false) {}
+    : weapon(0), tower(0), done(false), kind(0), layer(2), systems(0), movement(0), canTargetCamo(false) {}
 
 CWeaponTask::CWeaponTask(const CWeaponTask &o)
-    : weapon(0), tower(0), done(o.done), enabled(o.enabled), kind(o.kind), unknown11c(o.unknown11c),
+    : weapon(0), tower(0), done(o.done), enabled(o.enabled), kind(o.kind), layer(o.layer),
       source(o.source), unknown138(o.unknown138), 
       systems(o.systems), movement(o.movement), modifiers(o.modifiers),
       canTargetCamo(o.canTargetCamo) {
