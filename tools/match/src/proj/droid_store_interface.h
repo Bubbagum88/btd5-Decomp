@@ -6,12 +6,12 @@
 #include <vector>
 #include "store_interface.h"
 
-// Only the parts that this file reads are laid out.
+// A purchase as the Java side hands it over.
 struct DroidStoreOrder {
-  std::string unknown0, unknown18, unknown30;
-  int unknown48;
-  std::string token;  // +0x50
-  int unknown68;
+  std::string product;                  // +0
+  int state;                            // +0x18
+  std::string json, signature, token;   // +0x20, +0x38, +0x50
+  bool unknown68;
 };
 static_assert(sizeof(DroidStoreOrder) == 0x70, "size read from the order loops");
 
@@ -30,11 +30,13 @@ public:
 
   void ConsumeOrders(const std::vector<DroidStoreOrder> &orders);      // 0x7921a4
   void AcknowledgeOrders(const std::vector<DroidStoreOrder> &orders);  // 0x793004
+  bool ValidateSignature(const DroidStoreOrder &order);             // 0x791a5c
+  void TestValidation();                                              // 0x7924d0, name is ours
   void SetLicenseKey(const std::string &key) { licenseKey = key; }
 
   int store;                // +0xe8, an eStore
   jclass type;              // +0xf0
   std::string licenseKey;   // +0xf8
-  bool restoring;           // +0x110
+  bool restoring;           // +0x110, also the result of the last TestValidation
   bool unknown111;
 };

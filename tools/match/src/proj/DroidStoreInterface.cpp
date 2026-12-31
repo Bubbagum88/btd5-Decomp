@@ -9,6 +9,9 @@
 // MATCH 0x7948d0 _ZN19DroidStoreInterface18CheckSubscriptionsEv
 // MATCH 0x794a3c _ZN19DroidStoreInterface16RefreshPurchasesEv
 // MATCH 0x7946ec _ZN11SStoreErrorD2Ev
+// MATCH 0x7924d0 _ZN19DroidStoreInterface14TestValidationEv
+// NEAR 0x793638 _ZN19DroidStoreInterface18_UpdateProductDataEv
+// MATCH 0x791a5c _ZN19DroidStoreInterface17ValidateSignatureERK15DroidStoreOrder
 // MATCH 0x7935cc _ZN7_JNIEnv9NewObjectEP7_jclassP10_jmethodIDz
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
@@ -26,6 +29,14 @@ struct SStoreError {
 };
 
 static inline void Fail(CStoreInterface *store, std::string why) { store->Unknown40(why); }
+
+// Test data of one order: match.py reads the long ones from the binary.
+#define BINARY_TEXT(address) BINARY_TEXT_##address
+#ifndef BINARY_TEXT_0x242e00
+#define BINARY_TEXT_0x242e00 ""
+#define BINARY_TEXT_0x2368f9 ""
+#define BINARY_TEXT_0x20fd70 ""
+#endif
 
 #define STORE_FILE "Platform/Droid/IAP/DroidStoreInterface.cpp"
 
@@ -202,4 +213,70 @@ void DroidStoreInterface::RefreshPurchases() {
       Unknown20(&error);
     }
   }
+}
+
+// Checks the signature of a made up order for one of the products.
+void DroidStoreInterface::TestValidation() {
+  if (store != kGoogle) return;
+  if (products.empty()) return;
+  int pick = rand() % products.size();
+  std::string product = products[pick].platformId.c_str();
+  DroidStoreOrder order;
+  order.product = product;
+  order.state = 0;
+  order.json = "{\"orderId\":\"4153479769294683808\",\"packageName\":\"" + name + "\",\"productId\":\"" + product +
+               BINARY_TEXT(0x242e00);
+  order.signature = BINARY_TEXT(0x2368f9);
+  order.token = BINARY_TEXT(0x20fd70);
+  order.unknown68 = true;
+  restoring = ValidateSignature(order);
+}
+
+// NEAR: the block that fills ids is placed before the loop test in the original.
+void DroidStoreInterface::_UpdateProductData() {
+  JNIEnv *env = GetJNIEnv();
+  if (!env || !gStore || !gRequestProductInfo) {
+    NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x32c,
+                                        "Request product data error - environment, object or pointer NULL\n env: %p\n "
+                                        "gStoreObject: %p\n gRequestProductInfo: %p",
+                                        env, gStore, gRequestProductInfo);
+    Unknown38();
+    return;
+  }
+  std::vector<std::string> ids, subscriptionIds;
+  for (SProductDefinition &product : products) {
+    if (product.subscription) subscriptionIds.push_back(product.platformId);
+    else ids.push_back(product.platformId);
+  }
+  jobjectArray names = env->NewObjectArray(ids.size(), env->FindClass("java/lang/String"), env->NewStringUTF(""));
+  jobjectArray subscriptionNames =
+      env->NewObjectArray(subscriptionIds.size(), env->FindClass("java/lang/String"), env->NewStringUTF(""));
+  for (unsigned i = 0; i < ids.size(); ++i) {
+    ScopedLocalRef<jstring> id(env->NewStringUTF(ids[i].c_str()));
+    env->SetObjectArrayElement(names, i, id.object);
+  }
+  for (unsigned i = 0; i < subscriptionIds.size(); ++i) {
+    ScopedLocalRef<jstring> id(env->NewStringUTF(subscriptionIds[i].c_str()));
+    env->SetObjectArrayElement(subscriptionNames, i, id.object);
+  }
+  if (env->CallIntMethod(gStore, gRequestProductInfo, names, subscriptionNames)) {
+    NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x353,
+                                        "Request product data error - requestProductInfo returned error");
+    Unknown38();
+  }
+  unknown111 = true;
+  TestValidation();
+}
+
+bool DroidStoreInterface::ValidateSignature(const DroidStoreOrder &order) {
+  if (store != kGoogle) return true;
+  JNIEnv *env = GetJNIEnv();
+  if (env && gStore && gVerifyPayload) {
+    ScopedLocalRef<jstring> key(env->NewStringUTF(licenseKey.c_str()));
+    ScopedLocalRef<jstring> json(env->NewStringUTF(order.json.c_str()));
+    ScopedLocalRef<jstring> signature(env->NewStringUTF(order.signature.c_str()));
+    return env->CallIntMethod(gStore, gVerifyPayload, key.object, json.object, signature.object) != 0;
+  }
+  NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x1ee, "0x84 Error - environment, object or pointer NULL");
+  return false;
 }

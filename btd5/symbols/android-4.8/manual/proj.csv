@@ -2036,3 +2036,6 @@ addr,name,level
 0x7948d0,DroidStoreInterface::CheckSubscriptions,ported
 0x794a3c,DroidStoreInterface::RefreshPurchases,ported
 0x7946ec,SStoreError::~SStoreError,ported
+0x7924d0,DroidStoreInterface::TestValidation,ported
+0x793638,DroidStoreInterface::_UpdateProductData,documented
+0x791a5c,DroidStoreInterface::ValidateSignature,ported
