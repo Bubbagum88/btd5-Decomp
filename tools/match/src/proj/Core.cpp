@@ -1,5 +1,8 @@
 // BTD5
 // MATCH 0x76e964 __cxx_global_array_dtor
+// MATCH 0x361b8c _ZN5boost16exception_detail20copy_boost_exceptionEPNS_9exceptionEPKS1_
+// MATCH 0x36205c _ZN5boost16exception_detail10clone_baseD2Ev
+// MATCH 0x362060 _ZN5boost16exception_detail10clone_baseD0Ev
 // MATCH 0x3a3cac _ZNK5boost6system12system_error4whatEv
 // MATCH 0x3a73c0 _ZN5boost6system12system_errorD0Ev
 // MATCH 0x3a7544 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_21thread_resource_errorEEEED1Ev
@@ -34,6 +37,7 @@
 // MATCH 0x3a8814 _ZThn56_N5boost16exception_detail19error_info_injectorINS_10lock_errorEED1Ev
 // MATCH 0x3a887c _ZThn56_N5boost16exception_detail19error_info_injectorINS_10lock_errorEED0Ev
 // MATCH 0x3a88ec _ZN5boost10lock_errorD0Ev
+// MATCH 0x3d45c0 _ZN5boost5mutexD2Ev
 // MATCH 0x76ea88 _GLOBAL__sub_I_Core.cpp
 // MATCH 0x76ec9c _ZN5CCore11SetThreadIDE9THREAD_ID
 // MATCH 0x76ed34 _ZN5CCore12ForgetThreadEv

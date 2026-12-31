@@ -75,6 +75,7 @@
 // MATCH 0x880bac _ZL19ui_refresh_verticesP9lua_State
 // MATCH 0x880d7c _ZL15window_get_sizeP9lua_State
 // MATCH 0x880dc0 _ZL19window_get_top_leftP9lua_State
+// MATCH 0x4c96b0 _ZNK23CBasePositionableObject17GetTotalPosition2Ev
 // The functions that the game gives its Lua scripts. Their Lua names are the binary's, the C++ names are ours.
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"

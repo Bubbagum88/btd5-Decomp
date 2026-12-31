@@ -1,4 +1,8 @@
 // BTD5
+// MATCH 0x8394a8 _ZN15CRollingAverageC2Ej
+// MATCH 0x8394c0 _ZN15CRollingAverageD2Ev
+// NEAR  0x8394d8 _ZN15CRollingAverage3AddERKd
+// MATCH 0x8396a4 _ZNSt6__ndk16vectorIdNS_9allocatorIdEEE8__appendEm
 #include <cstring>
 #include <vector>
 

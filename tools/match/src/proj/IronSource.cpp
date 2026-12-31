@@ -1,5 +1,39 @@
 // BTD5
+// MATCH 0x7b0b90 _ZN18C_IronSourceNative18LookForRewardedAdsERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7b17dc _ZN21C_IronSourceInterface9_FetchAdsERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7b1270 _ZN18C_IronSourceNative13InitAdQualityENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x7aff38 __cxx_global_array_dtor
+// MATCH 0x7b0684 _ZN18C_IronSourceNative4InitENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE14sAdPrivacyData
+// MATCH 0x7b0e98 _ZN18C_IronSourceNative21LookForNonRewardedAdsEv
+// MATCH 0x7b10d0 _ZN18C_IronSourceNative16LookForOfferwallEv
+// MATCH 0x7b1520 _ZN21C_IronSourceInterfaceC2EP11C_AdManagerRK13sCurrencyData
+// MATCH 0x7b005c _GLOBAL__sub_I_IronSource.cpp
+// MATCH 0x749a20 _ZN13C_AdInterface7IsReadyEv
+// MATCH 0x749a2c _ZN13C_AdInterface7OnPauseEv
+// MATCH 0x749a30 _ZN13C_AdInterface8OnResumeEv
+// MATCH 0x749a44 _ZN13C_AdInterface9Unknown58Ev
+// MATCH 0x7b16cc _ZN21C_IronSourceInterface16ShowInterstitialEv
+// MATCH 0x7b17a8 _ZN21C_IronSourceInterface13ShowOfferwallEv
+// MATCH 0x7b17d8 _ZN21C_IronSourceInterface6UpdateEf
+// MATCH 0x7b18f0 _ZN21C_IronSourceInterface9Unknown18Ev
+// MATCH 0x7b18f4 _ZN21C_IronSourceInterface13ShowTestSuiteEv
+// MATCH 0x7b1934 _ZN21C_IronSourceInterfaceD0Ev
+// MATCH 0x7b04bc _Z29nativeOnRewardedVideoAdOpenedP7_JNIEnvP8_jobject
+// MATCH 0x7b04c0 _Z29nativeOnRewardedVideoAdClosedP7_JNIEnvP8_jobject
+// MATCH 0x7b04d4 _Z40nativeOnRewardedVideoAvailabilityChangedP7_JNIEnvP8_jobjecth
+// MATCH 0x7b04d8 _Z33nativeOnRewardedVideoAdShowFailedP7_JNIEnvP8_jobject
+// MATCH 0x7b0504 _Z31nativeOnRewardedVideoAdRewardedP7_JNIEnvP8_jobjectP8_jstringi
+// MATCH 0x7b061c _Z27nativeOnInterstitialAdReadyP7_JNIEnvP8_jobject
+// MATCH 0x7b062c _Z32nativeOnInterstitialAdLoadFailedP7_JNIEnvP8_jobject
+// MATCH 0x7b063c _Z28nativeOnInterstitialAdOpenedP7_JNIEnvP8_jobject
+// MATCH 0x7b0640 _Z28nativeOnInterstitialAdClosedP7_JNIEnvP8_jobject
+// MATCH 0x7b0654 _Z35nativeOnInterstitialAdShowSucceededP7_JNIEnvP8_jobject
+// MATCH 0x7b0658 _Z32nativeOnInterstitialAdShowFailedP7_JNIEnvP8_jobject
+// MATCH 0x7b0a48 _ZN18C_IronSourceNative14ShowRewardedAdERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7b0d98 _ZN18C_IronSourceNative17ShowNonRewardedAdEv
+// MATCH 0x7b0fc8 _ZN18C_IronSourceNative13ShowOfferwallEv
+// MATCH 0x7b16fc _ZN21C_IronSourceInterface12ShowRewardedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7b15a4 _ZN21C_IronSourceInterface4InitENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // The ironSource advertisements: the game's side and the calls into its Java library.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"

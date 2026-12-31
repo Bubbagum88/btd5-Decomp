@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x37f970 _ZN12StringHelper6FormatIiEENSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES7_T_
 // MATCH 0x83d7e8 _ZN4utf84nextINSt6__ndk111__wrap_iterIPcEEEEjRT_S5_
 // MATCH 0x83d8b8 _ZN4utf88internal13validate_nextINSt6__ndk111__wrap_iterIPcEEEENS0_9utf_errorERT_S7_Rj
 // MATCH 0x85db38 __cxx_global_array_dtor

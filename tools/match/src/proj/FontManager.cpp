@@ -45,6 +45,7 @@
 // MATCH 0x79fef0 _ZN5boost6detail18sp_counted_impl_pdIP5CFontNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
 // MATCH 0x79ff0c _ZN5boost6detail18sp_counted_impl_pdIP5CFontNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
 // MATCH 0x7a00f4 _ZN5boost9unordered6detail10table_implINS1_3setINSt6__ndk19allocatorINS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEEESA_NS_4hashISA_EENS4_8equal_toISA_EEEEE12emplace_implIJRKSA_EEENS4_4pairINS0_15iterator_detail10c_iteratorINS1_8ptr_nodeISA_EEEEbEESK_DpOT_
+// MATCH 0x363b6c _ZN5boost10shared_ptrI5CFontED2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"
 #include "../constants/log_channels.h"

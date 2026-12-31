@@ -1,4 +1,7 @@
 // BTD5
+// MATCH 0x37fd00 _ZN5boost2io6detail13call_put_headIcNSt6__ndk111char_traitsIcEEiEEvRNS3_13basic_ostreamIT_T0_EEPKv
+// MATCH 0x37fd04 _ZN5boost2io6detail13call_put_lastIcNSt6__ndk111char_traitsIcEEiEEvRNS3_13basic_ostreamIT_T0_EEPKv
+// MATCH 0x408c9c _ZN12StringHelper6FormatIiiEENSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES7_T_T0_
 // MATCH 0x786f30 __cxx_global_array_dtor
 // MATCH 0x787054 __cxx_global_array_dtor.54
 // MATCH 0x787178 __cxx_global_array_dtor.76
