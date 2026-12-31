@@ -161,7 +161,7 @@ CMainButton *CGameModeScreen::CreateButtonForGameMode(std::string name, std::str
           Logger::Get().Log(MENU_FILE, __PRETTY_FUNCTION__, 0xa7, "Couldnt find a sprite image for this reward amount (%s)",
                             path.c_str());
         }
-        std::string count = StringHelper::Format("x%d", reward);
+        std::string count = StringHelper::Format("x%d", (int)reward);
         button->AddText(font, count, Vec2(10, 86), CColour::kReward);
       }
     }

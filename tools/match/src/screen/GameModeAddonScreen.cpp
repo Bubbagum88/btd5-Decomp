@@ -10,7 +10,7 @@
 // MATCH 0x650af0 _ZN20CGameModeAddonScreen3vf2Ev
 // NEAR  0x650c80 _ZN20CGameModeAddonScreen4InitEP11IScreenData
 // MATCH 0x653b34 _ZN20CGameModeAddonScreen11UpdateMoneyEv
-// MATCH 0x653d98 _ZN20CGameModeAddonScreen12GetMoneyTextEib
+// MATCH 0x653d98 _ZN20CGameModeAddonScreen12GetMoneyTextEjb
 // MATCH 0x65403c _ZN20CGameModeAddonScreen15UpdateFixedStepERKf
 // MATCH 0x654040 _ZN20CGameModeAddonScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x6549f4 _ZN20CGameModeAddonScreen4PlayEiibb
@@ -79,7 +79,7 @@ public:
   virtual void OnButton(CBaseButton *button, const SButtonEvent &event);  // 0x654040
 
   void UpdateMoney();                              // 0x653b34
-  std::string GetMoneyText(int money, bool dollar);  // 0x653d98
+  std::string GetMoneyText(unsigned money, bool dollar);  // 0x653d98
   void Play(int difficulty, int kind, bool reverse, bool classic);  // 0x6549f4
   void OpenShop(int);                              // 0x654d20
   void OpenBuyFastTrack(int);                      // 0x654ddc
@@ -415,7 +415,7 @@ void CGameModeAddonScreen::UpdateMoney() {
   }
 }
 
-std::string CGameModeAddonScreen::GetMoneyText(int money, bool dollar) {
+std::string CGameModeAddonScreen::GetMoneyText(unsigned money, bool dollar) {
   if (dollar) return "$" + FormatNumber(money, loc->GetText(2, 0));
   return FormatNumber(StringHelper::Format("%lu", money), loc->GetText(2, 0)) + loc->GetText(0xc58, 0);
 }

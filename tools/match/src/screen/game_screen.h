@@ -1453,6 +1453,7 @@ public:
   virtual void vf7();                           // 0x5c4b00
   virtual void vf10();                          // 0x5c3dd0, the back button
   virtual void UpdateFixedStep(const float &dt);  // 0x5ce0a8
+  virtual void vf18();
   virtual void vf19();                          // 0x5c516c, draws
   bool CanSave();                               // 0x5c04cc
   void StartMusic();                            // 0x5c2988

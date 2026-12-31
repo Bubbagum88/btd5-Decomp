@@ -40,7 +40,7 @@
 // MATCH 0x5c4e30 _Z11PartnerNameRKNSt6__ndk13mapIiP7CFriendNS_4lessIiEENS_9allocatorINS_4pairIKiS2_EEEEEE
 // MATCH 0x5c5098 _ZN12CBaseFactoryI10SGameSetupS0_E19InstantiateFromJSONENSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEES9_i
 // MATCH 0x5c516c _ZN11CGameScreen4vf19Ev
-// MATCH 0x5c54c8 _ZN5boost2io6detail13call_put_headIcNSt6__ndk111char_traitsIcEEPKcEEvRNS3_13basic_ostreamIT_T0_EEPKv
+// MATCH 0x5c54c8 _ZN11CGameScreen4vf18Ev
 // MATCH 0x5c54cc _ZN11CGameScreen11ProcessGameEv
 // MATCH 0x5c6488 _ZN11CGameScreen9BringBossEv
 // MATCH 0x5c6a5c _ZN11CGameScreen16BringHuntedBloonEv
@@ -1581,6 +1581,8 @@ public:
   float Find(int kind);        // 0x43594c
 };
 #define kCollectible "btd5_collectible"
+
+void CGameScreen::vf18() {}
 
 void CGameScreen::ProcessGame() {
   STimeStep t;
