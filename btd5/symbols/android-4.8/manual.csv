@@ -6170,3 +6170,15 @@ addr,name,level
 0x689b38,CMapUnlockPopup::GetTrackTexts,documented
 0x68a318,CMapUnlockPopup::GetMissionTexts,documented
 0x68a63c,CMapUnlockPopup::Uninit,documented
+0x5f56ec,CTowerUnlockScreen::CTowerUnlockScreen,documented
+0x5f5788,CTowerUnlockScreen::LoadAssets,documented
+0x5f5958,CTowerUnlockScreen::Init,documented
+0x5f6840,CTowerUnlockScreen::GetAvatarName,documented
+0x5f6974,CTowerUnlockScreen::Uninit,documented
+0x5f6a14,CTowerUnlockScreen::Update,documented
+0x5f6a64,CTowerUnlockScreen::SetState,documented
+0x5f6ad4,CTowerUnlockScreen::Draw,documented
+0x5f6ad8,CTowerUnlockScreen::UpdateInput,documented
+0x5f6adc,CTowerUnlockScreen::OnButton,documented
+0x5f6b08,CTowerUnlockScreen::OnBack,documented
+0x5f6b54,CTowerUnlockScreen::~CTowerUnlockScreen,documented

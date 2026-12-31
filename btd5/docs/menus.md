@@ -69,3 +69,11 @@ All derive from `CPopupScreenBase` (`src/coop/popup.h`) and pass every button on
 * GetTrackTexts 0x689b38 reads `Assets/JSON/tracklist.json`: in `Tracks`, entry `[1]` is the id, `[2]` the name key and
   `[0]` the pack; `DifficultyDescriptions` and `DifficultyColours` are indexed by the pack. GetMissionTexts 0x68a318 reads
   `nk_title` and `nk_description` of `special_missions/<map>.mode`.
+* `CTowerUnlockScreen` 0x5f56ec: pop-up for a newly unlocked tower (level below 3) or fourth tier (level 3 and above).
+  The data is the tower's type flag and the level. It loads `upgrades_popup`, `InGame` and three fonts. Init 0x5f5958:
+  * sign with text 0x156, "Level %lu" text 0x1a0 with the player's level, the tower's avatar (`<type name>_avatar`) over
+    `spinning_flare.json`, and a sparkle emitter (3 particles, upwards, 0.8 ± 0.3 s, speed 75 ± 20).
+  * level below 3 shows the tower's name and description; 3 and above shows text 0x159.
+  * it unlocks the tower (profile 0x4a5f68) or its fourth tier (0x4a6064), saves the profile and clears the input.
+  SetState(1) 0x5f6a64 plays sound 10, shows the sign and runs the sparkles 0.4 s ahead. Uninit 0x5f6974 resumes the
+  game screen.
