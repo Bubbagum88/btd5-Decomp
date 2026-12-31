@@ -6194,3 +6194,5 @@ addr,name,level
 0x3a6bf8,IsNewer,documented
 0x3a6c40,CNewsFeed::GetNews,documented
 0x3a694c,CNewsFeed::LoadImage,documented
+0x3a6ae4,CNewsFeed::GetNewEvents,documented
+0x3a7144,CNewsFeed::UnloadImages,documented

@@ -6,8 +6,10 @@
 // MATCH 0x3a5f24 _ZN9CNewsFeed7AddItemEP9SNewsItemRNSt6__ndk14listIS1_NS2_9allocatorIS1_EEEE
 // NEAR  0x3a682c _ZN9CNewsFeed14GetTexturePathERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x3a694c _ZN9CNewsFeed9LoadImageEP10SNewsImageRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+// MATCH 0x3a6ae4 _ZN9CNewsFeed12GetNewEventsEv
 // MATCH 0x3a6bf8 _ZL7IsNewerP9SNewsItemS0_
 // MATCH 0x3a6c40 _ZN9CNewsFeed7GetNewsEv
+// MATCH 0x3a7144 _ZN9CNewsFeed12UnloadImagesEv
 // MATCH 0x3a73c0 _ZN5boost6system12system_errorD0Ev
 // MATCH 0x3a7fe4 _ZN5boost11unique_lockINS_5mutexEE4lockEv
 // MATCH 0x3a80a0 _ZN5boost15throw_exceptionINS_10lock_errorEEEvRKT_
@@ -40,6 +42,7 @@
 #include <boost/algorithm/string/case_conv.hpp>
 
 std::string ReplaceAll(const std::string &s, const std::string &from, const std::string &to);  // 0x83c254
+void UnloadTexture(const std::string &name);                                                  // 0x8298d4
 std::string GetQualityName(const eTextureSize &quality);                                        // 0x8460b8
 
 #define SOURCE "Game/NewsFeed.cpp"
@@ -107,4 +110,21 @@ void CNewsFeed::LoadImage(SNewsImage *image, const std::string &folder) {
   } else {
     image->frame = NULL;
   }
+}
+
+tNewsItemList CNewsFeed::GetNewEvents() {
+  boost::unique_lock<boost::mutex> lock(mutex);
+  tNewsItemList newer;
+  for (tNewsItemList::iterator it = events.begin(); it != events.end(); ++it)
+    if ((*it)->newsID > lastSeen) newer.push_back(*it);
+  newer.sort(IsNewer);
+  return newer;
+}
+
+void CNewsFeed::UnloadImages() {
+  boost::unique_lock<boost::mutex> lock(mutex);
+  for (SNewsItem *item : events)
+    for (SNewsImage *image : item->images) UnloadTexture(image->name);
+  for (SNewsItem *item : news)
+    for (SNewsImage *image : item->images) UnloadTexture(image->name);
 }

@@ -2,17 +2,20 @@
 #pragma once
 #include <string>
 #include <list>
+#include <vector>
 #include <boost/thread/mutex.hpp>
 #include "../loaders/json_reader.h"
 #include "../proj/texture_manager.h"
 #include "../proj/file_io.h"
 
+struct SNewsImage;
 struct SNewsItem {
   std::string title, text, imageContent, url;      // +0x0
   int unknown60;
   std::string image;                               // +0x68
   int newsID, unknown84;                           // +0x80
-  std::string event, type, unknownB8;              // +0x88
+  std::string event, type;                         // +0x88
+  std::vector<SNewsImage *> images;                // +0xb8
 };
 typedef std::list<SNewsItem *> tNewsItemList;
 
@@ -27,6 +30,8 @@ struct SNewsImage {
 class CBaseFileIO;
 class CNewsFeed {
 public:
+  void UnloadImages();                                             // 0x3a7144, name is a guess
+  tNewsItemList GetNewEvents();                                    // 0x3a6ae4, name is a guess
   tNewsItemList GetNews();                                         // 0x3a6c40, name is a guess
   bool AddEventDataFromJSON(json_spirit::mObject object, std::string event, std::string type);  // 0x3a5220
 
@@ -41,4 +46,6 @@ private:
   CTextureManager *textures;                                      // +0x30
   tNewsItemList news;                                              // +0x38
   tNewsItemList events;                                            // +0x50
+  char pad68[0x24];
+  int lastSeen;                                                    // +0x8c
 };
