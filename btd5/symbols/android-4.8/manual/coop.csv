@@ -182,3 +182,12 @@ addr,name,level
 0x631be8,CCoopQuickMatchScreen::PickDifficulty,documented
 0x631f24,CCoopQuickMatchScreen::PickTrack,documented
 0x4c1a70,CCard::vf49,documented
+0x4d7cf4,CCoopAllyInfoSlider::SlideOut,documented
+0x4d855c,CCoopAllyInfoSlider::SlideIn,documented
+0x4d7dac,CCoopAllyInfoSlider::Update,documented
+0x4d8608,CCoopAllyInfoSlider::OnDeleteChildren,documented
+0x4d8620,CCoopAllyInfoSlider::OnButton,documented
+0x4d882c,CCoopAllyInfoSlider::OnMoneyUpdate,documented
+0x4d8928,CCoopAllyInfoSlider::OnCashRequest,documented
+0x4d8a78,CCoopAllyInfoSlider::OnGaveMoney,documented
+0x4d8c24,CCoopAllyInfoSlider::OnDisconnectGame,documented
