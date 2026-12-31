@@ -2068,3 +2068,5 @@ addr,name,level
 0x792f0c,DroidStoreInterface::CompleteOrder,ported
 0x781f38,CheckForHighDataUsage,ported
 0x784204,CFrameworkAnalyticsEvent::~CFrameworkAnalyticsEvent_delete,ported
+0x78339c,MainActivity_nativeNotificationReceived,ported
+0x78346c,SNotification::~SNotification,ported
