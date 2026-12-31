@@ -4,9 +4,11 @@
 // NEAR 0x501184 _ZN17COdysseyInfoPanel10UpdateTimeEv
 // Only the small methods are written; the constructor (0x4ff294), Build (0x4ffe6c), Fill (0x500730) and others aren't.
 // MATCH 0x4ffd7c _ZN17COdysseyInfoPanel5ClearEv
+// NEAR  0x5005e4 _ZN17COdysseyInfoPanel11RebuildListEv
 // MATCH 0x501034 _ZN17COdysseyInfoPanelD2Ev
 // MATCH 0x50116c _ZN17COdysseyInfoPanelD0Ev
 // MATCH 0x501f9c _ZNK17COdysseyInfoPanel6IsBusyEv
+// MATCH 0x50236c _ZN17COdysseyInfoPanel6ReplayEv
 // MATCH 0x5025e4 _ZN17COdysseyInfoPanel8SetShownEb
 // MATCH 0x5025f8 _ZN17COdysseyInfoPanel8ParkListEv
 // MATCH 0x502624 _ZN17COdysseyInfoPanel10UpdateListEv
@@ -20,6 +22,10 @@
 // The list of maps beside the panel (COdysseyPathDisplay), only what the panel calls.
 class COdysseyPathDisplay : public CBasePositionableObject {
 public:
+  COdysseyPathDisplay(CGameSystemPointers *systems, void *owner, int difficulty, boost::shared_ptr<CFont> font);  // 0x503d4c
+  int GetWidth() const;                            // 0x504f88, name is a guess
+  void Appear();                                   // 0x505098, name is a guess
+  char padc8[0x1b0 - 0xc8];
   bool IsStopped() const;                          // 0x505470, name is a guess
   void SetDimmed(bool on);                         // 0x504fac, name is a guess
   void RefreshEnd();                               // 0x505074, name is a guess
@@ -30,6 +36,8 @@ public:
 class COdysseyManager {
 public:
   std::string GetTimeLeftText() const;             // 0x429fd4, name is a guess
+  char pad0[0x38];
+  int difficulty;                                  // +0x38, name is a guess
 };
 
 class COdysseyInfoPanel : public CBasePositionableObject {
@@ -38,6 +46,8 @@ public:
   virtual void Update(const float &dt);            // 0x501a64
   void Clear();                                    // 0x4ffd7c
   void UpdateTime();                               // 0x501184, name is a guess
+  void RebuildList();                              // 0x5005e4, name is a guess
+  void Replay();                                   // 0x50236c, name is a guess
   bool IsBusy() const;                             // 0x501f9c
   void SetShown(bool on);                          // 0x5025e4
   void ParkList();                                 // 0x5025f8, name is a guess
@@ -61,7 +71,9 @@ public:
   CTextObject *bottomSign;                         // +0x178
   char pad180[0x198 - 0x180];
   COdysseyPathDisplay *path;                       // +0x198
-  char pad1a0[0x1b8 - 0x1a0];
+  char pad1a0[0x1a8 - 0x1a0];
+  void *owner;                                     // +0x1a8, what it is isn't traced
+  char pad1b0[0x1b8 - 0x1b0];
   CTextObject *locked;                             // +0x1b8
   char pad1c0[0x1e8 - 0x1c0];
   std::vector<CBasePositionableObject *> items;    // +0x1e8
@@ -219,4 +231,39 @@ void COdysseyInfoPanel::UpdateTime() {
     locked->SetWrap(CScreen::Instance()->width - 20, true);
     locked->SetText(text);
   }
+}
+
+void COdysseyInfoPanel::RebuildList() {
+  int difficulty = odyssey->difficulty;
+  if (path) {
+    RemoveChild(path);
+    if (path) {
+      delete path;
+      path = NULL;
+    }
+  }
+  path = new COdysseyPathDisplay(systems, owner, difficulty, smallFont);
+  path->SetParent(list);
+  path->SetPosition(path->GetWidth() / 2, -20);
+}
+
+void COdysseyInfoPanel::Replay() {
+  state = -1;
+  for (size_t i = 0; i < itemMoves.size(); ++i) systems->sequencer->DeleteTransition(itemMoves[i]);
+  itemMoves.clear();
+  float delay = 0;
+  for (size_t i = 0; i < items.size(); ++i) {
+    items[i]->SetScale(1, 1);
+    int id = systems->sequencer->Create(1, 0, 0.15f, 5, 0, true);
+    systems->sequencer->SetDelay(id, delay, 1);
+    itemMoves.push_back(id);
+    delay += 0.1f;
+  }
+  if (pulse) {
+    pulse->SetScale(1, 1);
+    systems->sequencer->DeleteTransition(move);
+    move = systems->sequencer->Create(1, 0, 0.15f, 5, 0, true);
+    systems->sequencer->SetDelay(move, delay, 1);
+  }
+  path->Appear();
 }
