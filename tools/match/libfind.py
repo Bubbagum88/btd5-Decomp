@@ -5,8 +5,8 @@ image and name them (std only).
 A function is found when its bytes equal the image's at a function start from
 functions.csv with the same size, relocated fields masked (see match.py), its
 constants agree, and it is not ambiguous: either one address fits, or an already
-found function refers to it at that address. Names spread that way until nothing
-changes. Functions under MIN_WORDS unmasked words are only named by reference.
+found function refers to it at that address, or the functions it calls rule out the
+other addresses. Names spread that way until nothing changes. Functions under MIN_WORDS unmasked words are only named by reference.
 
 Usage: libfind.py --game mc [--out names.csv] name=dir-or-object [...]
        (objects are the .o files below a directory, e.g. an unpacked .a)
@@ -108,6 +108,11 @@ def main():
             if i in done or not cands[i]:
                 continue
             at = by_name.get(name) if not local else None
+            # The functions it calls may be known already: that tells equal instances apart.
+            for addr in [x for x in cands[i] if len(cands[i]) > 1 and x != at]:
+                if any(isinstance(t, int) and not y.startswith('.') and by_name.get(y, t) != t
+                       for y, t in cands[i][addr]):
+                    del cands[i][addr]
             if at is not None:
                 if at in cands[i] and at not in found:
                     accept(i, at)
