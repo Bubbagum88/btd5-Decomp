@@ -39,6 +39,8 @@ public:
   const bool CallStatic(const std::string &name, const std::string &signature, bool *result, ...);
   const bool CallStatic(const std::string &name, const std::string &signature, jlong *result, ...);
 
+  jclass GetClass() const { return type; }
+
 private:
   jclass type;     // +0x0, a global reference like the next one
   jobject object;  // +0x8

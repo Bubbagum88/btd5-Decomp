@@ -5,6 +5,7 @@
 # {HASHLIB} by BTD5_HASHLIB: trunk/src of hashlib2plus 0.3.4 (SourceForge).
 # {LUA} by BTD5_LUA: lua.h, luaconf.h, lualib.h and lauxlib.h of Lua 5.3 (the game has 5.3.2; Ubuntu's lua5.3_5.3.6.orig.tar.gz does), and a
 # lua.hpp that includes the last three in extern "C".
+# {CURL} by BTD5_CURL: the include folder of curl (the game has 7.57.0; Ubuntu's curl_7.58.0.orig.tar.gz does).
 # {JPEG} by BTD5_JPEG (jpeglib.h, jmorecfg.h, jerror.h of libjpeg 9a, and its jconfig.txt as jconfig.h) and {PNG} by BTD5_PNG (png.h, pngconf.h
 # of libpng 1.6.17, and its scripts/pnglibconf.h.prebuilt as pnglibconf.h).
 # Each flag below is backed by a matched function, see btd5/docs/matching.md.
@@ -17,6 +18,7 @@
 -isystem {JPEG}
 -isystem {HASHLIB}
 -isystem {LUA}
+-isystem {CURL}
 -isystem {PNG}
 -DTIXML_USE_TICPP
 -DNDEBUG
