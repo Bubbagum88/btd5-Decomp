@@ -563,6 +563,47 @@ addr,name,level
 0x5923ac,CReturnToSenderMovement::CReturnToSenderMovement,documented
 0x592534,CReturnToSenderMovement::Clone,named
 0x5925d0,CReturnToSenderMovement::OnBloonPopped,documented
+0x79c9e4,CFont::CFont,documented
+0x79caf8,CFont::~CFont,documented
+0x79cb5c,CFont::~CFont,documented
+0x79cbcc,CFont::GetCharacter,documented
+0x79cd98,CFont::GetDefinition,documented
+0x79ce08,CFont::GetLineHeight,documented
+0x79cf0c,CFont::HasCharacter,documented
+0x79d4f4,CFontManager::CFontManager,documented
+0x79daa8,CFontManager::GetFont,documented
+0x79db38,CFontManager::SetFonts,documented
+0x79dcc4,CFontManager::AddFont,documented
+0x79deb8,CFontManager::UpdateFont,documented
+0x79e2d4,CFontManager::Release,documented
+0x79e78c,CFontManager::Retain,documented
+0x79e978,CFontManager::GetTextureName,documented
+0x79ea3c,CFontManager::LoadIfNeeded,documented
+0x79ec3c,CFontManager::GetTextureName,documented
+0x79ed40,CFontManager::ImportFontDefinition,documented
+0x79f358,OpenFontFile,documented
+0x7d4d88,ticpp::NodeImp<TiXmlDocument>::~NodeImp,documented
+0x7d73c8,ticpp::Base::BuildDetailedErrorString,documented
+0x7d7630,ticpp::NodeImp<TiXmlDocument>::~NodeImp,documented
+0x7d765c,ticpp::Node::GetBasePointer,documented
+0x7d7668,ticpp::Node::IterateFirst,documented
+0x7d7ca4,ticpp::NodeImp<TiXmlDocument>::GetTiXmlPointer,documented
+0x7d7cbc,ticpp::NodeImp<TiXmlDocument>::operator=,documented
+0x7d7cf0,ticpp::Base::ValidatePointer,documented
+0x845f88,CTexture::CTexture,documented
+0x84aae0,void ticpp::Element::GetAttribute<int>,documented
+0x84e93c,void ticpp::Element::GetAttribute<float>,documented
+0x881308,CXmlFontImporter::CXmlFontImporter,documented
+0x881318,CXmlFontImporter::~CXmlFontImporter,documented
+0x88131c,CXmlFontImporter::~CXmlFontImporter,documented
+0x881320,CXmlFontImporter::CanImport,documented
+0x8813b4,CXmlFontImporter::Import,documented
+0x882af0,void ticpp::Element::GetAttribute<unsigned int>,documented
+0x882e2c,void ticpp::Element::GetAttribute<bool>,documented
+0x8832e4,SFontDefinition::~SFontDefinition,documented
+0x88336c,void ticpp::Base::FromString<unsigned int>,documented
+0x883914,SFontDefinition::SFontDefinition,documented
+0x8d8474,void ticpp::Base::FromString<float>,documented
 0x8394a8,CRollingAverage::CRollingAverage,documented
 0x8394c0,CRollingAverage::~CRollingAverage,documented
 0x83d424,HashString,documented
