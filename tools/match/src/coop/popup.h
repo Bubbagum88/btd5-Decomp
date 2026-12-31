@@ -42,7 +42,9 @@ public:
   void SetLocked(int unknown, bool locked);        // 0x4eadb4
   void SetLockSprite(int kind, SSpriteInfo *info, Vec2 at);  // 0x4eaaf4, name is a guess, shown while that kind is locked
   void SetLooksEnabled(bool on);                   // 0x4ead30, name is a guess
-  char pad240[0x2e0 - 0x240];
+  char pad23d[0x2d8 - 0x23d];
+  bool looksEnabled;                               // +0x2d8, name is a guess
+  char pad2d9[7];
 };
 
 // A check box.
@@ -98,6 +100,7 @@ public:
   void AddCorner(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
                  unsigned flips);                  // 0x6a2d84, name is a guess
   void AddRow(CBasePositionableObject *object, void *unknown);  // 0x6a1528, name is a guess
+  void SetRow(int row, int unknown2, int unknown3, float unknown4);  // 0x6a3f20, name is a guess
   void Layout();                                   // 0x6a43ac, name is a guess
   void LayoutRow(SLayout layout, CBasePositionableObject *row);  // 0x6a40e8, name is a guess
   void RemoveObject(CBasePositionableObject *object);            // 0x6a3ffc, name is a guess

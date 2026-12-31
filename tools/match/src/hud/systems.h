@@ -343,7 +343,8 @@ public:
   int map;                                         // +0x78
   int unknown7c;
   int unknown80;                                   // 3 = nothing is counted, see CTowerSelectionButtons::Update
-  char pad84[0xc];
+  int difficulty;                                  // +0x84
+  char pad88[8];
   int lives;                                       // +0x90
   double cash;                                     // +0x98
   int round;                                       // +0xa0
@@ -393,7 +394,7 @@ public:
   char pad2a9[0x57];
   std::vector<std::string> labs;                   // +0x300, name is a guess
   char pad318[0xe8];
-  int losses;                                      // +0x400, name is a guess
+  int coopGames;                                   // +0x400, won and lost, name is a guess
   char pad404[0x2f4];
   bool usesLevels;                                 // +0x6f8, the shop and the upgrades need levels and cash, a guess
   bool freeTowers;                                 // +0x6f9, everything costs nothing
@@ -444,6 +445,9 @@ public:
   virtual void Start(bool on);                     // slot 14
   virtual void Stop();
   virtual bool IsRecording();
+  V(17) V(18) V(19)
+  virtual void ShowLast();                         // slot 20
+  virtual bool HasRecording();
 #undef V
 };
 class CBloon;

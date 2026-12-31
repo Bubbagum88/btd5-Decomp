@@ -139,7 +139,7 @@ void CCoopGameOverScreen::Init(IScreenData *data) {
   AddRow(object2, unknown228);
   other = object2;
   Layout();
-  ++systems->profile->losses;
+  ++systems->profile->coopGames;
   systems->profile->Save(files, true, true);
 }
 
