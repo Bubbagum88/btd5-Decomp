@@ -32,7 +32,8 @@ class CRoundManager {
 public:
   char pad0[0x50];
   ObfuscatedInt round;         // +0x50
-  char pad60[8];
+  char pad60[4];
+  float length;                // +0x64, seconds
   bool playing;                // +0x68
 };
 class CEventManager;

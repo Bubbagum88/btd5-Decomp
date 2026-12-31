@@ -63,7 +63,7 @@ void CTargetMovement::Start(CWeaponTask *t, CBloon *bloon, Vec2 &at, Vec2 &dir) 
     rangeSquared = r * r;
   }
   if (task) {
-    if (task->weapon) mode = task->weapon->ownTargetMode ? task->weapon->targetMode : task->tower->targetMode;
+    if (task->weapon) mode = task->weapon->targetMode.set ? task->weapon->targetMode.value : task->tower->targetMode;
     CObserver<CBloonPoppedEvent>::Observe(task->systems->events);
     CObserver<CBloonEscapedEvent>::Observe(task->systems->events);
     CObserver<CBloonUpgradedEvent>::Observe(task->systems->events);

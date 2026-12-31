@@ -103,6 +103,7 @@ class CBloonLeftStoreEvent : public CBaseBloonEvent {
 public:
   CBloonLeftStoreEvent(CBloon *b) : CBaseBloonEvent(b) {}
 };
+class CRoundStartedEvent;     // game_event.h has the members
 class CRoundEndedEvent : public IEvent {
 };
 class CBloonSparkEvent : public CBaseBloonEvent {
@@ -124,6 +125,12 @@ public:
 class CTowerAddedManualWeaponEvent : public IEvent {
 public:
   CTowerAddedManualWeaponEvent(CBaseTower *t, class CWeapon *w) : tower(t), weapon(w) {}
+  CBaseTower *tower;          // +0x8
+  CWeapon *weapon;            // +0x10
+};
+class CTowerRemovedManualWeaponEvent : public IEvent {
+public:
+  CTowerRemovedManualWeaponEvent(CBaseTower *t, CWeapon *w) : tower(t), weapon(w) {}
   CBaseTower *tower;          // +0x8
   CWeapon *weapon;            // +0x10
 };

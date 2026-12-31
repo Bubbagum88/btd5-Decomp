@@ -119,7 +119,7 @@ void CBeeMovement::Update(const float &dt) {
   if (state == kReturning) {
     step = direction * returnSpeed * dt;
     if ((home - task->GetPosition()).Dot(direction) <= 0) {
-      if (task->weapon) --task->weapon->beesOut;
+      if (task->weapon) --task->weapon->shotsOut;
       task->Finish();
     }
   }

@@ -874,5 +874,6 @@ class CWeaponFactory {
 public:
   const CWeaponDefinition *Find(const unsigned long &type, const int &level);                 // 0x6f7f5c
   // The tasks under `task` in the weapon's tree.
+  void GetTasks(const CWeapon *weapon, std::vector<CWeaponTask *> &out);                       // 0x6f759c
   void GetChildren(const CWeaponTask *task, std::vector<CWeaponTask *> &out, void *unknown);  // 0x6f7cb0
 };

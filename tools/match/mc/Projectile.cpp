@@ -148,11 +148,11 @@ void CProjectile::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
   target = bloon;
   radius = modifiers.ProjectileRadius(radius);
   if (pierce != -1 && !fixedPierce) {
-    float left = weapon ? weapon->pierceLeft : 0;
+    float left = weapon ? weapon->left.pierce : 0;
     int slot = weapon ? weapon->slot : 0;
     float p = modifiers.PoppingPower(left + pierce, slot) + systems->rules->extraPierce;
     pierce = p;
-    if (weapon) weapon->pierceLeft = p - pierce;
+    if (weapon) weapon->left.pierce = p - pierce;
     pierce = modifiers.Pierce(pierce);
   }
   if (endsWithRound || refills) CObserver<CRoundEndedEvent>::Observe(systems->events);

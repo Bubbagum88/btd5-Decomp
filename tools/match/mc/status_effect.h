@@ -3,6 +3,8 @@
 // monkey-city/docs/status-effects.md says otherwise.
 #pragma once
 #include <deque>
+#include <list>
+#include <map>
 #include "bezier_curve.h"
 #include "bloon.h"
 #include "bloon_manager.h"
@@ -15,79 +17,144 @@ struct CColour;
 class CWeaponTask;
 class CWeaponDefinition;
 
-class CWeapon {
-public:
-  virtual ~CWeapon();
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
-  virtual void vf5();
-  virtual CWeapon *Clone() const;     // slot 6
-  virtual void vf7();
-  virtual void vf8();
-  virtual void vf9();
-  virtual void Update(const float &dt);  // slot 10
-  virtual void vf11();
-  virtual void vf12();
-  virtual void Fire();                // slot 13
-  void GetTasks(int kind, std::vector<CWeaponTask *> &out);  // 0x8eac1c
+// A value that a weapon can have instead of its tower's.
+template <class T> struct Own {
+  Own() : set(false), value(T()) {}
+  Own &operator=(const Own &o) {
+    set = o.set;
+    value = o.value;
+    return *this;
+  }
+  bool set;
+  T value;
+};
 
-  float GetTargetRange() const;
-  void StartReload();                                        // 0x8ea354
+class CWeapon : public CObserver<CRoundStartedEvent>,
+                public CObserver<CRoundEndedEvent>,
+                public CObserver<CTowerSpawnedEvent> {
+public:
+  explicit CWeapon(BattleSystems *s);                        // 0x8e8ed8
+  virtual ~CWeapon();
+  virtual void On(CRoundStartedEvent *event, bool *stop);
+  virtual CWeapon *Clone() const;                            // slot 6
+  virtual void On(CRoundEndedEvent *event, bool *stop);
+  virtual void On(CTowerSpawnedEvent *event, bool *stop);
+  virtual void SetTower(CBaseTower *t, bool observe);
+  virtual bool Update(const float &dt);                      // slot 10, true if it was fired
+  virtual void Draw();
+  virtual void DrawRange();
+  virtual void Fire();                                       // slot 13
+  virtual bool CanFire(CBloon *b);                           // and gets ready to
+
+  int GetMostAmmo() const;                                   // 0x8e9964
   void ResetCooldown();                                      // 0x8e99c0
+  bool IsHeld() const;                                       // 0x8e9dc4
+  void Announce();                                           // 0x8e9edc
+  void AimAtTarget();                                        // 0x8e9f58
+  void StartReload();                                        // 0x8ea354
+  void UpdateSprite(const float &dt);                        // 0x8ea444
+  void PlaySprite();                                         // 0x8ea754
+  float GetCooldown() const;                                 // 0x8ea7f4
+  void AddTask(CWeaponTask *task);                           // 0x8eabc8
+  void GetTasks(int kind, std::vector<CWeaponTask *> &out);  // 0x8eac1c
+  void RemoveTask(CWeaponTask *task);                        // 0x8eaca4
   void EnableSubtask(unsigned id);                           // 0x8eacf8
   void DisableSubtask(unsigned id);                          // 0x8ead38
+  Vec2 GetMuzzle() const;                                    // 0x8ead78
+  void AddModifier(int every, const TowerModifier &m);       // 0x8eae34, for every n-th shot
   void AddToBank(int money);                                 // 0x8eb4c4
-  void AddModifier(int source, const TowerModifier &m);      // 0x8eae34
+  void PayBank();                                            // 0x8eb6bc
+  void SetSprite(CCompoundSprite *s);                        // 0x8eb818
+
+  float GetTargetRange() const;
   void SetTarget(CBloon *b) { target = b; }
   void SetTime(float t) { activeTime = t; }
-
-  float GetCooldown() const;                                 // 0x8ea7f4
   bool IsShort() const { return ammo < GetMostAmmo(); }
-  int GetMostAmmo() const;                                   // 0x8e9964
+  bool CanTargetCamo() const;
+  float CooldownForRound() const {
+    float length = systems->rounds->length;
+    return length == 0 ? 0 : length / ammo;
+  }
 
-  char pad8[0x30];
-  bool hasAmmo;                       // +0x38
-  char pad39[0xf];
+  enum { kFiring, kCooling, kReady };
+  BattleSystems *systems;             // +0x30
+  bool automatic;                     // +0x38, fires without the player
+  Vec2 spriteOffset;                  // +0x3c, from the tower
   CBaseTower *tower;                  // +0x48
   int slot;                           // +0x50, 0 = the tower's main weapon
-  int state;                          // +0x54, 1 = cooling down
+  int state;                          // +0x54
   int type;                           // +0x58
-  float activeTime;                   // +0x5c
-  char pad60[0x58];
+  float activeTime;                   // +0x5c, in this state
+  std::list<CWeaponTask *> tasks;     // +0x60, under way
+  int mostTasks;                      // +0x78, below 0 = any number
+  CEnabledSubtaskFilter enabled;      // +0x80
   CBloon *target;                     // +0xb8
-  char padc0[0xc];
-  bool hasTarget;                     // +0xcc
-  char padcd[0xf];
-  bool ownTargetMode;                 // +0xdc
-  int targetMode;                     // +0xe0
-  char pade4[3];
+  Vec2 direction;                     // +0xc0, of the last shot
+  int unknownc8;
+  bool hasTarget;                     // +0xcc, shots start at the target
+  Vec2 unknownd0;
+  Own<bool> camo;                     // +0xd8, whether it sees them
+  Own<int> targetMode;                // +0xdc
+  bool alongTower;                    // +0xe4, fires where the tower looks
+  bool turnsSprite;                   // +0xe5
+  bool needsTarget;                   // +0xe6
   bool manual;                        // +0xe7, the player fires it
   bool runsBetweenRounds;             // +0xe8, tasks count down without a round
-  char pade9[0x13];
+  bool announced;                     // +0xe9, as a manual weapon
+  bool reloadsEachRound;              // +0xea, and spreads the shots over the round
+  ObfuscatedInt mostAmmo;             // +0xec, below 0 = no limit
   int ammo;                           // +0xfc
-  char pad100[0x24];
-  int beesOut;                        // +0x124
-  char pad128[0x3c];
+  CCompoundSprite *sprite;            // +0x100
+  bool animatesParts;                 // +0x108
+  bool playing;                       // +0x109
+  bool keepsFrame;                    // +0x10a, after the animation
+  bool drawnEmpty;                    // +0x10b, also without ammunition
+  bool animatesManual, animatesTower; // +0x10c
+  Vec2 muzzle;                        // +0x110, relative to the sprite
+  float muzzleAngle;                  // +0x118
+  bool aimsItself;                    // +0x11c, not the tower
+  bool firesInRounds;                 // +0x11d, without a target
+  unsigned mostShots;                 // +0x120, out at once, 0 = any number
+  unsigned shotsOut;                  // +0x124
+  std::map<unsigned, TowerModifier> everyNth;  // +0x128
+  bool firesByRounds;                 // +0x140, at the end of every n-th round
+  unsigned roundsBetween, roundsWaited;  // +0x144
+  unsigned bankSize;                  // +0x14c
+  ObfuscatedUInt bank;                // +0x150
+  float interest;                     // +0x160, factor per round
   unsigned tiers;                     // +0x164, that sacrifices gave
-  char pad168[0x14];
+  ObfuscatedUInt unknown168;
+  bool startsCooling;                 // +0x178, and only counts in rounds
   float targetRange;                  // +0x17c
-  char pad180[0x14];
-  float pierceLeft;                   // +0x194, below 1, for the next shot
-  float damageLeft;                   // +0x198, below 1, for the next hit
-  float shotsLeft;                    // +0x19c, below 1, for the next shot
-  CWeaponDefinition *def;              // +0x1a0
+  float fireDelay;                    // +0x180
+  float cooldown;                     // +0x184
+  bool goesWhenEmpty;                 // +0x188
+  bool unknown189;
+  bool spriteAims;                    // +0x18a
+  bool unknown18b;
+  int heldModes;                      // +0x18c, target modes in which it doesn't fire
+  bool isBaseWeapon;                  // +0x190
+  struct {
+    float pierce;                     // +0x194, below 1, for the next shot
+    float damage;                     // +0x198, below 1, for the next hit
+    float shots;                      // +0x19c, below 1, for the next shot
+  } left;
+  CWeaponDefinition *def;             // +0x1a0
 };
 
 class CWeaponSlot {
 public:
+  CWeaponSlot(CWeapon *w, int i);     // 0x881bd0
+  virtual ~CWeaponSlot();
   CWeapon *GetWeapon() const;         // 0x881dbc
   void SetEnabled(bool on) { enabled = on; }
   bool IsEnabled() const { return enabled; }
   void Remove();                      // 0x881c90, its weapon
+  void Set(CWeapon *w);               // 0x881dc4, removes the one before
 
-  char pad0[0x10];
+  CWeapon *weapon;                    // +0x8
   bool enabled;                       // +0x10
+  int index;                          // +0x14
 };
 
 class CWeaponDefinition {
@@ -117,8 +184,14 @@ public:
   virtual void AddPops(int pops);     // 0x8795e8
   CWeaponSlot *GetSlot(CWeapon *weapon) const;               // 0x879fa0
   int IndexOf(CWeaponSlot *slot) const;                      // 0x879f6c
+  void WeaponFires(CWeaponSlot *slot);    // 0x87933c, starts the animation
+  void WeaponReady(CWeaponSlot *slot);    // 0x8794b0, resets it
+  void WeaponCools(CWeaponSlot *slot);    // 0x8795e4, empty
+  Vec2 GetMuzzle() const;             // 0x879ffc
   int GetSide() const { return side; }
   Vec2 GetAim() const { return aim; }
+  Vec2 GetTrackPlace() const { return trackPlace; }
+  bool CanTargetCamo() const { return modifiers.CanTargetCamo(canTargetCamo); }
   float GetWeaponRange() const;       // 0x87b2a4, the longest
   void AddMade(CBaseTower *t);        // 0x87bc5c
   void SetSystems(BattleSystems *s);  // 0x879b84
@@ -150,7 +223,7 @@ public:
   char pad100[8];
   std::vector<CBaseTower *> made;     // +0x108, by this tower
   int popCount;                       // +0x120
-  char pad124;
+  bool showsRange;                    // +0x124
   bool unknown125, unknown126;        // used by CChangeTerrainTask
   char pad127[9];
   CBaseTower *carrier;                // +0x130, the tower this one belongs to
@@ -158,7 +231,10 @@ public:
   char pad139[0xf];
   CCompoundSprite *sprite;            // +0x148
   unsigned colour;                    // +0x150
-  char pad154[0x17];
+  unsigned rangeColour;               // +0x154
+  bool ownRange;                      // +0x158, the circle shows this one
+  float shownRange;                   // +0x15c
+  char pad160[0xb];
   bool removed;                       // +0x16b
   char pad16c[0xc];
   int upgrades[2];                    // +0x178, left and right path
@@ -171,13 +247,15 @@ public:
   float range;                        // +0x1d4
   char pad1d8[8];
   std::vector<CWeaponSlot *> weapons; // +0x1e0
-  char pad1f8[4];
+  bool isPreview;                     // +0x1f8
   int targetMode;                     // +0x1fc
   char pad200[0x18];
   bool canTargetCamo;                 // +0x218
+  bool turns;                         // +0x219, to its target
   Vec2 aim;                           // +0x21c, where the player points
   Vec2 trackPlace;                    // +0x224, last place on the track that a random shot found, x -1 = none
-  char pad22c[0xb4];
+  bool firesFromTarget;               // +0x22c
+  char pad22d[0xb3];
   float duration;                     // +0x2e0, below 0 = stays
   char pad2e4[4];
   int side;                           // +0x2e8
@@ -203,6 +281,7 @@ public:
   bool homing;                        // +0x3e0, flies to bloons
 };
 inline CBaseTower *CBaseTower::GetBase() { return isAircraft ? static_cast<CAircraft *>(this)->base : this; }
+inline bool CWeapon::CanTargetCamo() const { return camo.set ? camo.value : tower->CanTargetCamo(); }
 inline float CWeapon::GetTargetRange() const { return tower->modifiers.TargetRange(targetRange, slot); }
 
 class CStatusEffect {

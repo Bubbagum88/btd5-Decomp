@@ -18,12 +18,18 @@ public:
   SCompoundSpriteDef *GetCompoundSprite(const std::string &folder, const std::string &file, bool keep);  // 0xc8accc
 };
 
+struct CSpriteTrack {
+  std::string name;
+  char pad18[8];
+  struct Point { Vec2 at; } *points;               // +0x20
+};
 // Clock of an animated sprite.
 struct CSpriteTimeline {
   void SetTime(const float &time, bool children);  // 0xb60598
   void Play(bool children);                        // 0xb610b4
   void GoTo(float time);                           // 0xb6109c
   void Loop(bool children);                        // 0xb611b0
+  CSpriteTrack *Find(const std::string &name);     // 0xb61344
   float length, time;
   char pad8[0x68];
   void GoToEnd() {

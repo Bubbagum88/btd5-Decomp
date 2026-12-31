@@ -28,12 +28,12 @@ void CApplyDamageTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
     }
     bool force = modifiers.CanPopAllBloons(false);
     bloon->SetCash(modifiers);
-    float total = modifiers.Damage((weapon ? weapon->damageLeft : 0) + damage);
+    float total = modifiers.Damage((weapon ? weapon->left.damage : 0) + damage);
     float whole = (int)total;
     int slot = 0;
     if (weapon) {
       slot = weapon->slot;
-      weapon->damageLeft = total - whole;
+      weapon->left.damage = total - whole;
     }
     if (bloon->GetTypeFlag() == 0x800)
       whole = modifiers.CeramicDamage(whole * modifiers.CeramicScale(ceramicScale, slot), slot);
