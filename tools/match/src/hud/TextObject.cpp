@@ -477,8 +477,102 @@ void CTextObject::FitWidth(float width, float smallest) {
   }
 }
 
-void SplitLinesByPictures(CTextObject *object, const boost::shared_ptr<CFont> &font, const std::string &text,
-                                 Vec2 spacing, float scale, unsigned width, std::vector<STextLine> &lines);
+// As SplitLines, for old settings: a line is as wide as its words with the spaces between them, and spaces count as
+// one word. The tab width is not used.
+void SplitLinesByPictures(CTextObject *object, const boost::shared_ptr<CFont> &font, const std::string &text, Vec2 spacing,
+                          int, float scale, unsigned width, std::vector<STextLine> &lines) {
+  std::string s;
+  s = text;
+  float size = font->scale * scale;
+  std::string::iterator i = s.begin(), end = s.end();
+  int length = utf8::distance(i, end);
+  if (length == 0) return;
+  SGlyph space = font->GetGlyph(' ', true);
+  float spaceAdvance = space.advance;
+  std::string::iterator wordStart = i;
+  std::string::iterator lineStart = i;
+  std::string::iterator lineEnd = end;
+  float lineWidth = 0;
+  float wordWidth = 0;
+  float spaceWidth = 0;                            // of the spaces before the word
+  float y = 0;
+  unsigned spaces = 0;
+  unsigned previous = 0;
+  for (; i != end; utf8::advance(i, 1, end)) {
+    unsigned c = utf8::peek_next(i, end);
+    SGlyph glyph;
+    switch (c) {
+      case ' ': {
+        glyph = font->GetGlyph(' ', true);
+        float kerning = glyph.GetKerning(previous);
+        float kerningBetween = glyph.GetKerning(' ');
+        wordStart = i;
+        lineEnd = i;
+        std::string::iterator next = i;
+        utf8::advance(next, 1, end);
+        lineWidth += wordWidth;
+        wordWidth = spacing.x + (spaceAdvance + kerning) * size;
+        spaces = 1;
+        previous = ' ';
+        while (next != end && utf8::next(next, end) == ' ') {
+          wordWidth += spacing.x + (spaceAdvance + kerningBetween) * size;
+          ++spaces;
+          ++i;
+        }
+        spaceWidth = wordWidth;
+        break;
+      }
+      case '\n':
+        lines.push_back(STextLine{Vec2(0, y), int(lineWidth + wordWidth), std::string(lineStart, i)});
+        lineStart = i;
+        utf8::advance(lineStart, 1, end);
+        lineEnd = lineStart;
+        wordStart = lineStart;
+        y += font->GetLineHeight() + spacing.y;
+        lineWidth = 0;
+        wordWidth = 0;
+        spaceWidth = 0;
+        previous = 0;
+        break;
+      default:
+        if (width) {
+          glyph = font->GetGlyph(c, true);
+          float kerning = glyph.GetKerning(previous);
+          if (lineWidth + wordWidth + (spacing.x + (kerning + glyph.advance) * size) > width) {
+            if (lineWidth == 0 && object->wraps) {
+              lines.push_back(STextLine{Vec2(0, y), int(lineWidth + wordWidth), std::string(lineStart, i)});
+              lineStart = i;
+              lineEnd = i;
+              wordStart = i;
+              y += font->GetLineHeight() + spacing.y;
+              lineWidth = 0;
+              wordWidth = 0;
+              spaceWidth = 0;
+              spaces = 0;
+              previous = 0;
+            } else if (lineWidth != 0) {
+              lines.push_back(STextLine{Vec2(0, y), int(lineWidth), std::string(lineStart, lineEnd)});
+              while (spaces) {
+                utf8::advance(wordStart, 1, end);
+                --spaces;
+              }
+              lineStart = wordStart;
+              lineEnd = wordStart;
+              y += font->GetLineHeight() + spacing.y;
+              wordWidth -= spaceWidth;
+              lineWidth = 0;
+              spaceWidth = 0;
+              previous = glyph.character;
+            }
+          }
+        }
+        glyph = font->GetGlyph(c, true);
+        wordWidth += (spacing.x + (glyph.GetKerning(previous) + glyph.advance)) * size;
+        previous = glyph.character;
+    }
+  }
+  lines.push_back(STextLine{Vec2(0, y), int(lineWidth + wordWidth), std::string(lineStart, end)});
+}
 
 void CTextObject::RefreshVertices() {
   if (!font) return;
@@ -497,7 +591,7 @@ void CTextObject::RefreshVertices() {
   float pictureScale = GetQualityScale(font->GetSheet()->textures[0]->quality);
   float fontScale = font->scale;
   if (measuresPictures) {
-    SplitLinesByPictures(this, font, text, spacing, pictureScale, wrapWidth, lines);
+    SplitLinesByPictures(this, font, text, spacing, tabWidth, pictureScale, wrapWidth, lines);
   } else {
     SplitLines(font, text, spacing, tabWidth, pictureScale, wrapWidth, false, "", lines, canReplace);
   }

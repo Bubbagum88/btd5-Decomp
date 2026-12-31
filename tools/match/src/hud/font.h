@@ -15,8 +15,31 @@ struct SFontTexture : public CTexture {
 
 // How a letter is drawn.
 struct SGlyph {
-  void *unknown0;
-  int unknown8;
+  SGlyph()
+      : character(0), unknown4(0), unknown8(0), width(0), height(0), x(0), y(0), advance(0), corners() {}
+  SGlyph &operator=(const SGlyph &o) {
+    character = o.character;
+    unknown4 = o.unknown4;
+    unknown8 = o.unknown8;
+    width = o.width;
+    height = o.height;
+    x = o.x;
+    y = o.y;
+    advance = o.advance;
+    corners[0].x = o.corners[0].x;
+    corners[0].y = o.corners[0].y;
+    corners[1].x = o.corners[1].x;
+    corners[1].y = o.corners[1].y;
+    corners[2].x = o.corners[2].x;
+    corners[2].y = o.corners[2].y;
+    corners[3].x = o.corners[3].x;
+    corners[3].y = o.corners[3].y;
+    kerning = o.kerning;
+    return *this;
+  }
+
+  unsigned character;
+  float unknown4, unknown8;
   float width, height;                             // +0xc
   float x, y;                                      // +0x14
   float advance;                                   // +0x1c, to the next letter
