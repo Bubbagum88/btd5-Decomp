@@ -19,7 +19,7 @@ item offset:
 | `value_bloonstones` | +0x1c | obfuscated int |
 | `value_bloonstones_sku_key` | +0x30 | remote-config key used when `value_bloonstones` ≤ 0 |
 | `value_citycash` | +0x48 | obfuscated int |
-| `value_mk_pack`, `value_ancient_mk_pack`, `value_wildcard_mk_pack` | | obfuscated ints |
+| `value_mk_pack`, `value_ancient_mk_pack`, `value_wildcard_mk_pack` | +0x58, +0x68, +0x78 | obfuscated ints |
 | `offer_time` | +0x88 | seconds |
 | `store_type` | +0x8c | tab: 0 currency, 1 buildings/walls, 2 Monkey Knowledge |
 | `minLevel` | +0x90 | city level |
@@ -33,6 +33,9 @@ Not read on Android: `name`, `description`, `platform_id_ios/amazon/winrt/steam`
 localisation (`LOC_STORE_<id>`, 0x75f3b8). Every item with a Google SKU is registered with the store
 backend (0x75e3d0: id, SKU, consumable, price); the price shown later is the platform's localized
 price (product +0x48), not the JSON `price` (a platform price of `"0"` shows a localized "free" text).
+The whole read is inside one `try`: a parse error logs "Failed to parse store data" and the items
+read so far are still registered. `is_premium` is the only flag that defaults to true.
+
 Item lookup by id: 0x75e658 (returns a sentinel when missing, 0x75e640 tests it).
 
 ## Tab build: `CStorePanel::BuildItems` (0x9f1968)
