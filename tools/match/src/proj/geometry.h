@@ -70,6 +70,7 @@ public:
 };
 bool BoxMeetsCircle(const AABoundingBox2D &box, const BoundingCircle2D &circle);
 bool CirclesTouch(const Vec2 &a, const float &ra, const Vec2 &b, const float &rb);
+bool CirclesOverlap(const Vec2 &a, const float &ra, const Vec2 &b, const float &rb);  // 0x76122c, false if they only touch
 bool IsInCircle(const Vec2 &p, const float &radius, const Vec2 &centre);
 bool IsInRect(const float &x, const float &y, const FloatRect &rect);
 bool IsInRect(const Vec2 &p, const FloatRect &rect);

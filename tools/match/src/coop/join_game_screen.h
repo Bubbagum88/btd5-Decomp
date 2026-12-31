@@ -75,9 +75,9 @@ private:
   CTextObject *status;                             // +0x438
   float timeLeft, searchIn;                        // +0x440, seconds
   unsigned short searches;                         // +0x448, that found nothing
-  std::vector<SAvailableGame> games;               // +0x450
+  std::vector<SPrivateGameReqData> games;               // +0x450
 public:
-  SAvailableGame game;                             // +0x468, that was chosen, CCoopAvailableGameScreen sets it
+  SPrivateGameReqData game;                             // +0x468, that was chosen, CCoopAvailableGameScreen sets it
 
 private:
   bool hasSearched, asksForUpdate, isConnected;    // +0x4a0

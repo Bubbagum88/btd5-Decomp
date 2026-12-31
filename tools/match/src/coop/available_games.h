@@ -8,7 +8,7 @@
 #include "matchmaking.h"
 
 struct SCoopAvailableGameScreenData : public IScreenData {
-  std::vector<SAvailableGame> games;
+  std::vector<SPrivateGameReqData> games;
 };
 
 class ICoopEnterCodeScreenDelegate {

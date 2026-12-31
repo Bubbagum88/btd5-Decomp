@@ -3,7 +3,7 @@
 // MATCH 0x760c6c _GLOBAL__sub_I_ShapeHelper.cpp
 // NEAR  0x760da8 _Z14BoxMeetsCircleRK15AABoundingBox2DRK16BoundingCircle2D
 // NEAR  0x760f40 _Z15LineMeetsCircleRK4Vec2S1_bS1_RKfRNSt6__ndk16vectorIS_NS4_9allocatorIS_EEEE
-// MATCH 0x76122c _Z12CirclesTouchRK4Vec2RKfS1_S3_
+// MATCH 0x76122c _Z14CirclesOverlapRK4Vec2RKfS1_S3_
 // MATCH 0x761284 _Z10IsInCircleRK4Vec2RKfS1_
 // MATCH 0x7612b4 _Z8IsInRectRKfS0_RK9FloatRect
 // MATCH 0x7612f0 _Z8IsInRectRK4Vec2RK9FloatRect
@@ -73,7 +73,7 @@ bool LineMeetsCircle(const Vec2 &a, const Vec2 &b, bool segment, const Vec2 &cen
   return meets;
 }
 
-bool CirclesTouch(const Vec2 &a, const float &ra, const Vec2 &b, const float &rb) { return (b - a).Length() < ra + rb; }
+bool CirclesOverlap(const Vec2 &a, const float &ra, const Vec2 &b, const float &rb) { return (b - a).Length() < ra + rb; }
 bool IsInCircle(const Vec2 &p, const float &radius, const Vec2 &centre) {
   return (centre - p).LengthSquared() < radius * radius;
 }

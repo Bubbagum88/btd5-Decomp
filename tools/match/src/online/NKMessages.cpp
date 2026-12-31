@@ -455,7 +455,7 @@ bool NKJSONCPP::GetBool(const Json::Value &object, std::string key) {
 void NKJSONCPP::Write(const NKRequestPushRegister &message, Json::Value &object) {
   object["accessToken"] = message.accessToken;
   Json::Value cohort;
-  for (std::map<std::string, uint64_t>::const_iterator it = message.cohort.begin(); it != message.cohort.end(); ++it) cohort[it->first] = (Json::UInt64)it->second;
+  for (std::map<std::string, int64_t>::const_iterator it = message.cohort.begin(); it != message.cohort.end(); ++it) cohort[it->first] = it->second;
   object["cohort"] = cohort;
   object["identifier"] = message.identifier;
 }

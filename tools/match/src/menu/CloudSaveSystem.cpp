@@ -13,47 +13,19 @@
 // MATCH 0x760aa4 _ZN16CCloudSaveSystem11IsAvailableEv
 // MATCH 0x760aac _ZN16CCloudSaveSystem11SynchroniseEv
 // MATCH 0x760ab0 _ZN16CCloudSaveSystem6UploadEPhj
-// MATCH 0x760ab8 _ZN16CCloudSaveSystem8DownloadEv
-// MATCH 0x760ac0 _ZN16CCloudSaveSystem7ResolveEv
-// MATCH 0x760ac4 _ZN16CCloudSaveSystem10GetVersionEv
+// MATCH 0x760ab8 _ZN16CCloudSaveSystem6IsBusyEv
+// MATCH 0x760ac0 _ZN16CCloudSaveSystem8DownloadEv
+// MATCH 0x760ac4 _ZN16CCloudSaveSystem12GetErrorTextEv
 // MATCH 0x4c34c8 _ZN12StringHelper6FormatIjjEENSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES7_T_T0_
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
 #include "../loaders/string_helper.h"
 #include "../loaders/json_file.h"
-
-class CCloudSaveSystem {
-public:
-  CCloudSaveSystem(CBaseFileIO *files);
-  virtual ~CCloudSaveSystem();
-  virtual std::string GetFileName();
-  virtual bool SignIn(void *user);
-  virtual bool IsAvailable();
-  virtual void Synchronise();
-  virtual bool Upload(byte *data, unsigned bytes);
-  virtual bool Download();
-  virtual void Resolve();
-
-  void Start(const std::string &file, void *user);
-  void Update(float dt);
-  void UploadFile(const std::string &file);
-  bool WriteFile(byte *data, unsigned bytes);
-  std::string GetVersion();
-
-private:
-  bool isSignedIn, isReady, unknowna;              // +0x8
-  float wait;                                      // +0xc, seconds
-  std::string fileName;                            // +0x10
-  int unknown28;
-  unsigned versionHigh, versionLow;                // +0x2c
-  void *unknown38;
-  float interval;                                  // +0x40, seconds
-  CBaseFileIO *files;                              // +0x48
-};
+#include "cloud_save.h"
 
 CCloudSaveSystem::CCloudSaveSystem(CBaseFileIO *f)
-    : isSignedIn(false), isReady(false), unknowna(false), wait(0), versionHigh(0), versionLow(0), unknown38(0), files(f) {
+    : isSignedIn(false), isReady(false), unknowna(false), wait(0), saveError(0), loadError(0), unknown38(0), files(f) {
   fileName = "";
 }
 
@@ -110,10 +82,10 @@ bool CCloudSaveSystem::SignIn(void *user) { return false; }
 bool CCloudSaveSystem::IsAvailable() { return true; }
 void CCloudSaveSystem::Synchronise() {}
 bool CCloudSaveSystem::Upload(byte *data, unsigned bytes) { return false; }
-bool CCloudSaveSystem::Download() { return false; }
-void CCloudSaveSystem::Resolve() {}
+bool CCloudSaveSystem::IsBusy() { return false; }
+void CCloudSaveSystem::Download() {}
 
-std::string CCloudSaveSystem::GetVersion() {
-  if (!versionHigh && !versionLow) return "";
-  return StringHelper::Format<unsigned, unsigned>("0x%x:0x%x", versionHigh, versionLow);
+std::string CCloudSaveSystem::GetErrorText() {
+  if (!saveError && !loadError) return "";
+  return StringHelper::Format<unsigned, unsigned>("0x%x:0x%x", saveError, loadError);
 }

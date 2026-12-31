@@ -15,22 +15,7 @@ public:
   static const std::string Sign(const std::string &session, const std::string &secret, const std::string &data, const std::string &nonce);        // 0x819c54
   static bool Verify(const std::string &session, const std::string &secret, const std::string &data, const std::string &signature);  // 0x819dc4
 };
-class NKSKUSettings {
-public:
-  typedef boost::function<void(bool)> LoadCallback;
-  static NKSKUSettings *Get();     // 0x8102a4
-  NKSKUSettings();                 // 0x810310
-  const SNKSession &GetSession();  // 0x8103a0
-  const std::string &GetUserID();  // 0x8103ac
-  int GetAppID();                  // 0x8103cc
-  int GetSkuID();                  // 0x8103d8
-  int GetState();                  // 0x8103e4, 1 = the player is known
-  int GetEnvironment();            // 0x8103f0
-  const std::string &GetSecret();  // 0x8104ec
-  void Load(const int &appID, const int &skuID, const std::string &secret, void *unknown, int environment, LoadCallback callback);  // 0x8103fc
-private:
-  class NKSKUSettingsImpl *impl;
-};
+#include "nk_session.h"
 
 // The modules, made when they are used first.
 struct NKModules {
@@ -39,10 +24,28 @@ struct NKModules {
     return utility;
   }
 
+  NKModulePush *GetPush() {
+    if (push == NULL) push = new NKModulePush;
+    return push;
+  }
+
+  NKModuleStorage *GetStorage() {
+    if (storage == NULL) storage = new NKModuleStorage;
+    return storage;
+  }
+
+  NKModuleUser *GetUser() {
+    if (user == NULL) user = new NKModuleUser;
+    return user;
+  }
+
   void *unknown0;
   NKModuleUtility *utility;  // +0x8
-  void *unknown10[8];
-  void *unknown50;
+  NKModuleStorage *storage;  // +0x10
+  NKModuleUser *user;        // +0x18
+  void *unknown20[3];
+  NKModulePush *push;        // +0x38
+  void *unknown40[3];
 };
 
 struct SNKManagerBlackboard : SNKErrorBlackboard {
@@ -62,8 +65,8 @@ public:
     return instance;
   }
   void Init(const int &appID, const int &skuID, const std::string &secret, int environment, CFileSystem *files, CTextureManager *textures, void *unknown8,
-            const std::string &platform, const NKSKUSettings::LoadCallback &callback);  // 0x7f6788
-  NKSKUSettings *GetSettings();      // 0x7f69b4
+            const std::string &platform, const NKSession::LoadCallback &callback);  // 0x7f6788
+  NKSession *GetSettings();      // 0x7f69b4
   NKCrossPromo *GetCrossPromo();     // 0x7f6a10
   NKModules *GetModules();           // 0x7f6a18
   const std::string &GetSecret();    // 0x7f6a20
@@ -97,7 +100,7 @@ private:
   bool synced;                       // +0x50
   bool syncing;                      // +0x51
   int attempts;                      // +0x54
-  NKSKUSettings *settings;           // +0x58
+  NKSession *settings;           // +0x58
   NKCrossPromo *crossPromo;          // +0x60
   NKModules *modules;                // +0x68
   SNKManagerBlackboard *blackboard;  // +0x70
