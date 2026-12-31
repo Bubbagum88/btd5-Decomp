@@ -5,6 +5,12 @@
 // MATCH 0x77c904 _Z12FinishRepairR11GameSystemsP13CBuildingData
 // MATCH 0x77cbf8 _Z19FinishBloonResearchR11GameSystemsP13CBuildingData
 // MATCH 0x77cf2c _Z21FinishResourceUpgradeR11GameSystemsP13CBuildingData
+// MATCH 0x722244 _ZN13CPowerUpdatedD0Ev
+// MATCH 0x7814a0 _ZN22CBuildingBuildCompleteD0Ev
+// MATCH 0x7814a4 _ZN22CUpdateBuildingGraphicD0Ev
+// MATCH 0x7814a8 _ZN29CBuildingRepairDamageCompleteD0Ev
+// MATCH 0x7814ac _ZN22CBloonResearchCompleteD0Ev
+// MATCH 0x7814b0 _ZN24CResourceUpgradeCompleteD0Ev
 #include "buildings.h"
 #include "profile.h"
 

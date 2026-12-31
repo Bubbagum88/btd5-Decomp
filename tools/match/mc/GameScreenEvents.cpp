@@ -422,6 +422,27 @@
 // MATCH 0xaed074 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType17EEE11HandleEventEPS2_Rb
 // MATCH 0xaed0cc _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType42EEED0Ev
 // MATCH 0xaed118 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType42EEE11HandleEventEPS2_Rb
+// MATCH 0x669fe0 _ZN11IScreenDataD2Ev
+// MATCH 0x6b4d38 _ZN17SNetworkEventDataD2Ev
+// MATCH 0x6b5a9c _ZN20SAllySentMoneyUpdateD0Ev
+// MATCH 0x6b5f6c _ZN17CGameNetworkEventIL17eNetworkEventType39EED0Ev
+// MATCH 0x76fe04 _ZN14CTipPopupEventD0Ev
+// MATCH 0x76fe0c _ZN14CLostGameEventD0Ev
+// MATCH 0x7b3090 _ZN27CGameTutorialPopupOpenEventD0Ev
+// MATCH 0x968810 _ZN22SNotificationPopupDataD2Ev
+// MATCH 0x96a680 _ZN22SNotificationPopupDataD0Ev
+// MATCH 0xa7a930 _ZN17ITransitionLoader8Unknown6Ev
+// MATCH 0xa7dc18 _ZN25CTutorialPopupUpdateEventD0Ev
+// MATCH 0xae9fa4 _ZN11CGameScreen8Unknown5Ev
+// MATCH 0xaea6fc _ZThn808_N11CGameScreen8Unknown5Ev
+// MATCH 0xaeb338 _ZN19CFastForwardUpdatedD0Ev
+// MATCH 0xaeb348 _ZN22CCloseGameScreensEventD0Ev
+// MATCH 0xaeb34c _ZN13CWonGameEventD0Ev
+// MATCH 0xaeb3b0 _ZN21SMapTutorialPopupDataD0Ev
+// MATCH 0xaeb4c4 _ZN19CTowerUnlockedEventD0Ev
+// MATCH 0xaeb4c8 _ZN20CTowerLeveledUpEventD0Ev
+// MATCH 0xaeb4cc _ZN20CDisconnectGameEventD2Ev
+// MATCH 0xaeb4f0 _ZN20CDisconnectGameEventD0Ev
 #include <boost/none.hpp>
 #include <boost/system/error_code.hpp>
 #include "constants/log_channels.h"

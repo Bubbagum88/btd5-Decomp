@@ -5542,3 +5542,4 @@ addr,name,level
 0x704268,CAircraftManager::AddPassive,named
 0x7042a8,CAircraftManager::AddMade,named
 0x704454,CAircraftManager::MakePath,named
+0x7042f4,CAircraftManager::Steer,named

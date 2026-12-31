@@ -17,6 +17,7 @@
 // MATCH 0xb705a4 _ZN23CBasePositionableObject14AddChildBeforeEPS_S0_
 // MATCH 0xb70660 _ZN23CBasePositionableObject13AddChildAfterEPS_S0_
 // MATCH 0xb70728 _ZN23CBasePositionableObject14DeleteChildrenEv
+// MATCH 0xb6ffe8 _ZN23CBasePositionableObjectD0Ev
 #include "positionable.h"
 
 extern int kMatricesBuilt;

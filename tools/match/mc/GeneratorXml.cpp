@@ -26,6 +26,12 @@
 // MATCH 0x669128 _ZNSt6__ndk113basic_istreamIcNS_11char_traitsIcEEE6sentryC2ERS3_b
 // MATCH 0x66b128 _ZNSt6__ndk113basic_istreamIcNS_11char_traitsIcEEErsERi
 // MATCH 0x672968 _ZNKSt6__ndk121__basic_string_commonILb1EE20__throw_out_of_rangeEv
+// MATCH 0x846e54 _ZN5ticpp7NodeImpI13TiXmlDocumentED2Ev
+// MATCH 0x84dfd4 _ZN5ticpp7NodeImpI13TiXmlDocumentED0Ev
+// MATCH 0x84e010 _ZNK5ticpp4Node14GetBasePointerEv
+// MATCH 0x84e484 _ZNK5ticpp7NodeImpI13TiXmlDocumentE15GetTiXmlPointerEv
+// MATCH 0x84e4a8 _ZN5ticpp7NodeImpI13TiXmlDocumentEaSERKS2_
+// MATCH 0x84e7cc _ZNK5ticpp4Base15ValidatePointerEv
 // SYM 0x14fa898 g_themeNames
 #include <algorithm>
 #include <ticpp.h>
