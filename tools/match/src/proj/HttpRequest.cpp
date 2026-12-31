@@ -6,7 +6,7 @@
 // MATCH 0x7a56fc _ZN12SHttpRequestC2Ev
 // MATCH 0x7a5760 _ZNK12SHttpRequest7GetBodyEv
 // MATCH 0x7a5864 _ZNK12SHttpRequest10GetHeadersEv
-// MATCH 0x7a5c54 _ZNSt6__ndk14pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES6_ED2Ev
+// MATCH 0x7a5c54 _ZNSt6__ndk14pairIKNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES6_ED2Ev
 // MATCH 0x7a5c88 _ZNSt6__ndk118basic_stringstreamIwNS_11char_traitsIwEENS_9allocatorIwEEED1Ev
 // MATCH 0x7a5d10 _ZNSt6__ndk114basic_iostreamIwNS_11char_traitsIwEEED1Ev
 // MATCH 0x7a5d4c _ZNSt6__ndk114basic_iostreamIwNS_11char_traitsIwEEED0Ev
@@ -51,7 +51,7 @@ std::string SHttpRequest::GetBody() const { return std::string(response.begin(),
 
 std::string SHttpRequest::GetHeaders() const {
   std::string text = "";
-  for (std::pair<std::string, std::string> header : responseHeaders) text += header.first + "," + header.second + ",";
+  for (std::pair<const std::string, std::string> header : responseHeaders) text += header.first + "," + header.second + ",";
   std::string encoded;
   if (EncodeText(text, encoded)) return encoded;
   return "FAILED TO TRANSLATE HEADERS";
