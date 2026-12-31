@@ -121,7 +121,7 @@ public:
   CGameRules(struct SGameRulesInfo *info);                         // 0x8589e4
 
   float scale0;                // +0x0, 1, or 2 when systems +0x58 has its flag +0x2c off
-  bool pauseBetweenRounds, canEarnMoney, canSave;  // +0x4, the order of the first and last is a guess
+  bool canSave, canEarnMoney, pauseBetweenRounds;  // +0x4
   int targetRound;             // +0x8
   float costScale;             // +0xc
   float sellPriceScale;        // +0x10

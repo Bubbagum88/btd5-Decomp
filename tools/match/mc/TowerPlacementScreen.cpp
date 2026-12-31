@@ -292,7 +292,7 @@ void CTowerPlacementScreen::TryPlaceTower(bool fits, CMapMaskModifier *const on)
   if (t->targetMode == 0x40) {
     SManualTargetData data(t);
     data.unknown10 = unknown2e0;
-    game->Open(CreateScreen("ManualTargetScreen", GetScreenSize().device, systems), data, ScreenChange(0), -1);
+    game->Open(CreateScreen("ManualTargetScreen", GetScreenSize().device, systems), &data, ScreenChange(0), -1);
   }
   systems->events->Send(new CTowerPlacementDone(tower, true));
 }

@@ -111,7 +111,10 @@ struct BattleSystems {
   class CScreenManager *screens;  // +0x38
   char pad40[0x18];
   struct { char pad0[0x2c]; bool flag2c; } *system58;  // +0x58
-  char pad60[0x68];
+  char pad60[8];
+  class CDebugXml *debug;      // +0x68
+  char pad70[0x58];
+  void Update(const float &dt);  // 0x6a1b08, bloons, tasks, towers, rounds, aircraft and abilities
   CEventManager *events;       // +0xc8
   char padd0[0x10];
   CBloonManager *bloons;       // +0xe0

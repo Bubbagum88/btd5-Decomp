@@ -57,6 +57,12 @@ public:
   char pad80[0x38];
   float angle, angleSpread;   // +0xb8, radians
   char padc0[0x10];
+  bool IsDone() const { return unknowne0->count == 0; }
   bool unknownd0;
-  char padd1[0x27];
+  char padd1[0xf];
+  struct Living {
+    char pad0[0x10];
+    size_t count;
+  } *unknowne0;                // +0xe0, the particles
+  char pade8[0x10];
 };

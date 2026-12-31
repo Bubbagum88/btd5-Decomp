@@ -44,6 +44,8 @@
 #include "json_wrapper.h"
 #include "file_system.h"
 #include "game_screen.h"
+#include "transitions.h"
+#include "boss_stun.h"
 #include "game_rule_factory.h"
 #include "game_setup_factory.h"
 #include "knowledge.h"
@@ -111,13 +113,6 @@ public:
   virtual bool IsSignedIn();                       // slot 12
   virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
   virtual SUserData GetUser();                     // slot 18
-};
-class CTransitions {
-public:
-  void Start(int effect, bool loops, bool unknown3, float a, float b, bool unknown4, bool unknown5, float speed);  // 0xc9590c
-  void Stop(int effect);                           // 0xc9521c
-  void DeleteTransition(int effect);               // 0xc95a84
-  void Clear(int effect);                          // 0xc95120
 };
 class CAnalytics {
 public:
@@ -260,7 +255,7 @@ void CGameScreen::MakeProfile() {
 
 void CGameScreen::OpenHud(const SGameScreenPacket &packet) {
   SGameHudData data(this, packet);
-  Open(CreateScreen("GameHudScreen", GameSettings::Get()->unknown40, systems), data, ScreenChange(1), -1);
+  Open(CreateScreen("GameHudScreen", GameSettings::Get()->unknown40, systems), &data, ScreenChange(1), -1);
 }
 
 void CGameScreen::StartMusic() {
@@ -279,9 +274,9 @@ void CGameScreen::ResetGame() {
   flags &= ~0x80u;
   Rounds()->spawner = 0;
   fast = false;
-  wasFast = Game()->profile->autoRoundStart && packet.gameMode != 1 && keepsFast;
+  autoStarts = Game()->profile->autoRoundStart && packet.gameMode != 1 && canAutoStart;
   speed = 1;
-  systems->events->Send(new CFastForwardUpdated(false, wasFast, packet.gameMode != 1));
+  systems->events->Send(new CFastForwardUpdated(false, autoStarts, packet.gameMode != 1));
   std::string save("Game.save");
   if (Game()->files->Exists(save, Game()->files->userPolicy) && packet.gameMode != 3 && !packet.unknowna8)
     Game()->files->FileDelete(save, Game()->files->userPolicy);
@@ -327,7 +322,7 @@ void CGameScreen::ResetGame() {
   }
   transitions->Start(effect, true, false, 0, 1, false, true, Lerp(1.f, 2.f, RandomUnit()));
   transitions->Stop(effect);
-  transitions->Clear(effect);
+  transitions->Resume(effect);
   unknown75c &= ~1u;
   if (!packet.contested && Game()->cityManager->attack.source != 1 && Game()->cityManager->attack.source != 2) {
     ++Game()->profile->battles;
@@ -344,7 +339,7 @@ void CGameScreen::HandleEvent(CRoundStartedEvent *event, bool &stop) {
   }
   over = false;
   profile->paused = false;
-  if (fast && !wasFast) {
+  if (fast && !autoStarts) {
     speed = 4;
     systems->events->Send(new CFastForwardUpdated(true, false, packet.gameMode != 1));
   }
@@ -426,7 +421,7 @@ void CGameScreen::HandleEvent(CBloonPoppedEvent *event, bool &stop) {
     bossDeath->timeline->Unknownb61140(true);
     bossDeath->MoveTo(event->bloon->GetPosition());
     speed = 1;
-    systems->events->Send(new CFastForwardUpdated(false, wasFast, packet.gameMode != 1));
+    systems->events->Send(new CFastForwardUpdated(false, autoStarts, packet.gameMode != 1));
     CBaseScreen *hud = screens->Find("GameHudScreen");
     hud->flags |= 0x28;
   }
@@ -476,12 +471,12 @@ void CGameScreen::Uninit() {
   if (bossDeathSprite) { delete bossDeathSprite; bossDeathSprite = 0; }
   if (targetMark) { delete targetMark; targetMark = 0; }
   StartCityMusic();
-  if (unknown6e8.size() > 0) {
-    for (size_t i = 0; i < unknown6e8.size(); ++i) {
-      if (unknown6e8[i]) { delete unknown6e8[i]; unknown6e8.at(i) = 0; }
+  if (stunShots.size() > 0) {
+    for (size_t i = 0; i < stunShots.size(); ++i) {
+      if (stunShots[i]) { delete stunShots[i]; stunShots.at(i) = 0; }
     }
   }
-  unknown6e8.clear();
+  stunShots.clear();
   Unknownb88cd0(1);
   systems->mode = 0;
   systems->track = 0;
@@ -502,7 +497,7 @@ void CGameScreen::ShowSmoke(CBaseTower *t) {
 void CGameScreen::HandleEvent(CRoundEndedEvent *event, bool &stop) {
   roundRuns = false;
   if (over) return;
-  if (packet.gameMode != 1 && !wasFast) {
+  if (packet.gameMode != 1 && !autoStarts) {
     speed = 1;
     SendSpeed(false);
   }
@@ -530,8 +525,8 @@ void CGameScreen::HandleEvent(CRoundEndedEvent *event, bool &stop) {
           systems->profile->Save(0);
           const ContestedMilestone *next = i + 1 < (int)Game()->contested->milestones.size() ? &Game()->contested->milestones[i + 1] : 0;
           popups.push(new CCTMilestoneRewardPopupEvent(&m, next));
-          wasFast = false;
-          systems->events->Send(new CFastForwardUpdated(fast, wasFast, packet.gameMode != 1));
+          autoStarts = false;
+          systems->events->Send(new CFastForwardUpdated(fast, autoStarts, packet.gameMode != 1));
         }
       }
     }

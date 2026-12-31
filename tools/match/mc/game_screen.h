@@ -27,9 +27,9 @@ struct STowerTargetScreenData : public IScreenData {
 
 class CFastForwardUpdated : public IEvent {
 public:
-  CFastForwardUpdated(bool a, bool b, bool c) : on(a), wanted(b), allowed(c) {}
+  CFastForwardUpdated(bool a, bool b, bool c) : on(a), autoStarts(b), allowed(c) {}
   bool on;                                         // +0x8
-  bool wanted;                                     // +0x9, starts with the next round
+  bool autoStarts;                                 // +0x9, the next round starts by itself
   bool allowed;                                    // +0xa, not in Apopalypse
 };
 class CBloonPoppedEvent;
@@ -214,12 +214,13 @@ public:
   bool HasPopup();                    // 0xadc4cc
   FloatRect GetArea(const int &side) const;  // 0xadc944, the player's half in a live battle
   void Step();                        // 0xadd3bc, one 60th of a second
+  void SpawnBoss();                   // 0xaddfd8, a guess
   void Win();                         // 0xade53c
   void SendTick();                    // 0xade72c, to the other player
   void ProcessPopUps();               // 0xade8dc
   void StartRound(bool ahead);        // 0xade614
   double GetNetTime() const;          // 0xae57c4, when the other player has what happens now
-  void SendSpeed(bool on) { systems->events->Send(new CFastForwardUpdated(on, wasFast, packet.gameMode != 1)); }
+  void SendSpeed(bool on) { systems->events->Send(new CFastForwardUpdated(on, autoStarts, packet.gameMode != 1)); }
   void SetupGame(const SGameScreenPacket &packet, bool resumed);  // 0xad7b28
   void RestartRound();                // 0xad892c, a guess
   void ResetGame();                   // 0xad80e4
@@ -241,15 +242,17 @@ public:
   float timeLeft;                     // +0x614, not simulated yet
   float speed;                        // +0x618, 4 while fast forward is on
   bool fast;                          // +0x61c
-  bool wasFast;                       // +0x61d, starts fast forward with the round
-  bool keepsFast;                     // +0x61e
+  bool autoStarts;                       // +0x61d, the next round starts by itself
+  bool canAutoStart;                     // +0x61e
   bool over;                          // +0x61f
   bool losesLives;                    // +0x620, after some time
   float livesTimer;                   // +0x624
   std::string unknown628;
   float pierceTimer, cooldownTimer;   // +0x640, how long an ability changes the towers
   float cooldownScale;                // +0x648
-  char pad64c[0xc];
+  float bossTimer;                    // +0x64c, until the boss comes, below 0 after that
+  float bossDeathTimer;               // +0x650
+  char pad654[4];
   bool bossBattle;                    // +0x658
   bool bossDead;                      // +0x659
   bool roundRuns;                     // +0x65a
@@ -266,18 +269,20 @@ public:
   CCompoundSprite *bossDeath;         // +0x6b8
   CCompoundSprite *unknown6c0;
   CCompoundSprite *bossDeathSprite;   // +0x6c8
-  char pad6d0[8];
+  CCompoundSprite *bossEffect;        // +0x6d0
   CTargetMark *targetMark;            // +0x6d8
-  int pad6e0;
+  bool unknown6e0;
+  bool bossAnnounced;                 // +0x6e1
+  bool bossSpawned;                   // +0x6e2
   unsigned bossType;                  // +0x6e4
-  std::vector<CBasePositionableObject *> unknown6e8;
+  std::vector<class CBossStunProjectile *> stunShots;  // +0x6e8
   std::vector<CCompoundSprite *> objects;  // +0x700, effects that play once
   std::vector<class CParticleEmitter *> emitters;  // +0x718
   CBasePositionableObject *unknown730, *unknown738;
   char pad740[8];
   bool unknown748;
   int opponentRound;                  // +0x74c
-  int unknown750;
+  float tickTimer;                    // +0x750, until the other player gets the next state
   bool unknown754;
   int effect;                         // +0x758
   unsigned unknown75c;                // +0x75c, flags

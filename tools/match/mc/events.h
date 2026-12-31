@@ -182,9 +182,9 @@ class CBlockAutoStartRound : public IEvent {};
 class CCloseGameScreensEvent : public IEvent {};
 class CAbilityFiredEvent : public IEvent {};
 class CRoundStartedEvent;     // game_event.h has the members
-class CRoundEndedEvent : public IEvent {
+class CRoundEndedEvent : public CBaseRoundEvent {
 public:
-  int round;                   // +0x8
+  CRoundEndedEvent(int r, float d) : CBaseRoundEvent(r, d) {}
 };
 class CBloonSparkEvent : public CBaseBloonEvent {
 public:

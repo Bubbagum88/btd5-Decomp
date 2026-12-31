@@ -99,7 +99,7 @@
 // MATCH 0xae7cc8 _ZN11CGameScreen11HandleEventEP17CGameNetworkEventIL17eNetworkEventType42EERb
 // MATCH 0x6a0400 _ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6insertEmPKcm
 // MATCH 0xaed71c _ZNSt6__ndk16vectorINS_4pairIP11CPopupEventyEENS_9allocatorIS4_EEE21__push_back_slow_pathIS4_EEvOT_
-// MATCH 0xaed9dc _ZNSt6__ndk16vectorIP23CBasePositionableObjectNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
+// MATCH 0xaed9dc _ZNSt6__ndk16vectorIP19CBossStunProjectileNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
 // MATCH 0xae9fac _ZThn392_N11CGameScreenD1Ev
 // MATCH 0xae9fb4 _ZThn392_N11CGameScreenD0Ev
 // MATCH 0xae9fdc _ZThn504_N11CGameScreenD1Ev
@@ -447,6 +447,7 @@
 #include "game_event.h"
 #include "events.h"
 #include "profile.h"
+#include "boss_stun.h"
 
 // A generator that all clients of a battle share, 0x1695c98.
 struct SharedRandom {
@@ -493,12 +494,6 @@ public:
   std::string GetText(int id, void *unknown) const;  // 0xbe9d58
 };
 
-class CBossStunProjectile : public CBasePositionableObject {
-public:
-  CBossStunProjectile(BattleSystems *s, CVec2 from, CVec2 to);  // 0x7bddc0
-  virtual ~CBossStunProjectile();
-  char padc8[0x80];
-};
 class RoundManager {
 public:
   bool IsDone() const;                             // 0x767aac
@@ -521,8 +516,8 @@ void CGameProfile::AddLives(int n) {
 CGameScreen::~CGameScreen() {}
 
 void CGameScreen::HandleEvent(CAutoRoundStartUpdatedEvent *event, bool &stop) {
-  wasFast = event->on && packet.gameMode != 1 ? keepsFast : false;
-  systems->events->Send(new CFastForwardUpdated(fast, wasFast, packet.gameMode != 1));
+  autoStarts = event->on && packet.gameMode != 1 ? canAutoStart : false;
+  systems->events->Send(new CFastForwardUpdated(fast, autoStarts, packet.gameMode != 1));
 }
 
 // Only bosses pay for damage.
@@ -539,8 +534,8 @@ void CGameScreen::HandleEvent(CBloonDamagedEvent *event, bool &stop) {
 }
 
 void CGameScreen::HandleEvent(CBloonStunProjectileEvent *event, bool &stop) {
-  CBasePositionableObject *p = new CBossStunProjectile(systems, event->from, event->to);
-  unknown6e8.push_back(p);
+  CBossStunProjectile *p = new CBossStunProjectile(systems, event->from, event->to);
+  stunShots.push_back(p);
 }
 
 void CGameScreen::HandleEvent(CGiveMoneyEvent *event, bool &stop) {
@@ -590,7 +585,7 @@ void CGameScreen::HandleEvent(CTipPopupEvent *event, bool &stop) { popups.push(n
 void CGameScreen::HandleEvent(CLostGameEvent *event, bool &stop) {
   popups.push(new CLostGameEvent(event->why, event->health, event->livesLost, event->round));
   fast = false;
-  wasFast = false;
+  autoStarts = false;
   speed = 1;
   SendSpeed(false);
   over = true;
@@ -599,7 +594,7 @@ void CGameScreen::HandleEvent(CLostGameEvent *event, bool &stop) {
 }
 
 void CGameScreen::HandleEvent(CWonGameEvent *event, bool &stop) {
-  wasFast = false;
+  autoStarts = false;
   if (!packet.contested && Game()->cityManager->attack.source != 1 && Game()->cityManager->attack.source != 2) {
     ++Game()->profile->battlesWon;
     Game()->profile->Save(0);
@@ -666,7 +661,7 @@ void CGameScreen::HandleEvent(CDisconnectGameEvent *event, bool &stop) {
 void CGameScreen::HandleEvent(CMoneyUpdatedEvent *event, bool &stop) {
   if (packet.unknowna8) unknown754 = true;
 }
-void CGameScreen::HandleEvent(CBlockAutoStartRound *event, bool &stop) { keepsFast = false; }
+void CGameScreen::HandleEvent(CBlockAutoStartRound *event, bool &stop) { canAutoStart = false; }
 
 void CGameScreen::HandleEvent(CAchievementCompleteEvent *event, bool &stop) {
   Achievement *a = systems->achievements->Find(event->id);
@@ -674,7 +669,7 @@ void CGameScreen::HandleEvent(CAchievementCompleteEvent *event, bool &stop) {
   data.title = texts->GetText(0x97b, 0);
   data.text = texts->GetText("LOC_ACHIEVE_" + a->GetName() + "_NAME", 0);
   data.icon = systems->textures->GetSpriteInfoPtr("city_ui", "genericAchievementIcon");
-  Open(CreateScreen("NotificationPopup", GameSettings::Get()->unknown40, systems), data, ScreenChange(0), -10);
+  Open(CreateScreen("NotificationPopup", GameSettings::Get()->unknown40, systems), &data, ScreenChange(0), -10);
   systems->achievements->SetShown(a);
 }
 

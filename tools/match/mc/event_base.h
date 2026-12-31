@@ -25,3 +25,10 @@ public:
   void Post(IEvent *event);                                           // 0xbaf75c, sent by the next update
 };
 #endif
+class CBaseRoundEvent : public IEvent {
+public:
+  CBaseRoundEvent(int r, const float &d) : round(r), duration(d) {}
+  virtual ~CBaseRoundEvent() {}
+  int round;                                       // +0x8
+  float duration;                                  // +0xc
+};

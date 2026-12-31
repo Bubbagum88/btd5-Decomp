@@ -45,7 +45,7 @@ public:
   CBaseScreen *Find(const std::string &name);      // 0xb70f98
   CBaseScreen *FindBelow(const std::string &name);  // 0xb721f0, a guess: also what its screens opened
   void Close(CBaseScreen *screen);                 // 0xb710b4
-  void Open(CBaseScreen *screen, const IScreenData &data, const ScreenChange &change, float time);  // 0xb71388
+  void Open(CBaseScreen *screen, IScreenData *data, const ScreenChange &change, float time);  // 0xb71388
 
   enum { kOpen = 2 };
   class CTextureManager *textures;                 // +0x8

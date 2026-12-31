@@ -8,6 +8,7 @@
 // MATCH 0xadc99c _ZN11CGameScreen11ToggleSpeedEv
 // MATCH 0xadcadc _ZN11CGameScreen3vf7Ev
 // MATCH 0xadd3b8 _ZN11CGameScreen5InputERKf
+// MATCH 0xadd3bc _ZN11CGameScreen4StepEv
 // MATCH 0xade53c _ZN11CGameScreen3WinEv
 // MATCH 0xade614 _ZN11CGameScreen10StartRoundEb
 // MATCH 0xade72c _ZN11CGameScreen8SendTickEv
@@ -37,6 +38,11 @@
 #include "game_event.h"
 #include "events.h"
 #include "profile.h"
+#include "particles.h"
+#include "transitions.h"
+#include "boss_stun.h"
+#include <time.h>
+#include <stdlib.h>
 
 struct SharedRandom {
   char pad0[0x18];
@@ -52,9 +58,13 @@ public:
 };
 class RoundManager {
 public:
+  bool IsDone() const;                             // 0x767aac
   void NextRound();                                // 0x7681a8
   char pad0[0x50];
   ObfuscatedInt round;                             // +0x50
+  char pad60[4];
+  float duration;                                  // +0x64
+  bool running;                                    // +0x68
 };
 class CScreenTicker {
 public:
@@ -64,6 +74,23 @@ class CFontManager {
 public:
   void *Find(const std::string &name);
 };
+class CDebugXml {
+public:
+  bool GetValue(const std::string &name) const;    // 0xb86ac4
+};
+struct CBeatBossEvent : public IEvent {};
+void PlaySound(int id);                            // 0x768c0c
+float Lerp(const float &from, const float &to, const float &t);  // 0xc4c4e8
+// What every Update really gets: the sources take its first member.
+struct GameTime {
+  GameTime() : dt(0), total(0), unknown10(false), now(time(0)), unknown20(0), unknown28(0) {}
+  float dt;
+  double total;
+  bool unknown10;
+  time_t now;                                      // +0x18
+  long unknown20, unknown28;
+};
+#define SAFE_DELETE(x) if (x) { delete x; x = 0; }
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 extern bool gamePaused;                            // 0x166f528
 
@@ -124,13 +151,13 @@ void CGameScreen::ToggleSpeed() {
     speed = 4;
     fast = true;
     systems->events->Send(new CFastForwardUpdated(true, false, packet.gameMode != 1));
-  } else if (!wasFast && packet.gameMode != 1 && keepsFast) {
-    wasFast = true;
+  } else if (!autoStarts && packet.gameMode != 1 && canAutoStart) {
+    autoStarts = true;
     systems->events->Send(new CFastForwardUpdated(true, true, true));
   } else {
     speed = 1;
     fast = false;
-    wasFast = systems->profile->autoRoundStart;
+    autoStarts = systems->profile->autoRoundStart;
     SendSpeed(false);
   }
 }
@@ -153,6 +180,186 @@ void CGameScreen::vf7() {
 }
 
 void CGameScreen::Input(const float &dt) {}
+
+void CGameScreen::Step() {
+  GameTime tick;
+  const float &dt = tick.dt;
+  tick.dt = stepTime;
+  systems->Update(dt);
+  map->Update(dt);
+  profile->AddTime(dt);
+  crateTower->Update(dt);
+  RoundManager *rounds = Rounds();
+  if (rounds->running) {
+    bossTimer -= dt;
+    if (pierceTimer >= 0) {
+      pierceTimer -= dt;
+      if (pierceTimer <= 0) {
+        pierceTimer = -1;
+        rules->extraPierce = 0;
+      }
+    }
+    if (cooldownTimer >= 0) {
+      cooldownTimer -= dt;
+      if (cooldownTimer <= 0) {
+        cooldownTimer = -1;
+        rules->cooldownScale = 1;
+      }
+    }
+    if (bossBattle) {
+      for (std::vector<CBossStunProjectile *>::iterator i = stunShots.begin(); i != stunShots.end();) {
+        if ((*i)->IsDone()) {
+          SAFE_DELETE(*i);
+          i = stunShots.erase(i);
+        } else {
+          (*i)->Update(dt);
+          ++i;
+        }
+      }
+      switch (bossType) {
+      case 0x10000:
+        if (!bossAnnounced && bossTimer <= .3) {
+          bossAnnounced = true;
+          bossDeath->timeline->Play(true);
+          bossDeath->visible = true;
+          PlaySound(0x25);
+        }
+        break;
+      case 0x40000:
+        if (bossTimer <= 3 && !bossAnnounced && !bossDead && !bossEffect->timeline->IsPlaying() &&
+            !(bossEffect->timeline->time >= bossEffect->timeline->length)) {
+          bossEffect->visible = true;
+          bossEffect->timeline->Play(true);
+        }
+        if (bossTimer <= 2.85 && !bossAnnounced) {
+          bossAnnounced = true;
+          bossDeath->timeline->Loop(true);
+          bossDeath->visible = true;
+          unknown6c0->timeline->Loop(true);
+          unknown6c0->visible = true;
+          PlaySound(0x26);
+        }
+        if (bossTimer <= -3 && !bossEffect->timeline->IsPlaying() && bossDeath->visible && !bossDead) {
+          bossEffect->timeline->SetTime(0, false);
+          bossEffect->timeline->Play(true);
+        }
+        if (bossTimer <= -3.15 && !bossDead && bossDeath->visible) {
+          bossDeath->timeline->state = 0;
+          bossDeath->visible = false;
+          unknown6c0->timeline->state = 0;
+          bossDeath->timeline->state = 0;
+        }
+      case 0x20000:
+        if (!bossAnnounced && bossTimer <= .3) {
+          bossAnnounced = true;
+          PlaySound(0x2c);
+          PlaySound(0x32);
+        }
+        if (targetMark && bossTimer <= -6) targetMark->shown = false;
+        break;
+      case 0x80000:
+        if (!bossAnnounced && bossTimer <= .3) {
+          bossAnnounced = true;
+          bossDeath->timeline->Play(true);
+          bossDeath->visible = true;
+          PlaySound(0x2c);
+        }
+        break;
+      }
+      if (bossTimer <= 0 && !bossSpawned) SpawnBoss();
+    }
+  }
+  for (unsigned i = 0; i < objects.size();) {
+    objects[i]->Update(dt);
+    if (objects[i]->timeline->state == 0) {
+      delete objects[i];
+      objects.erase(objects.begin() + i);
+    } else {
+      ++i;
+    }
+  }
+  // The macro counts three times: it deletes the emitter before the one that is done.
+  for (unsigned i = 0; i < emitters.size(); ++i) {
+    if (emitters[i]->IsDone()) {
+      SAFE_DELETE(emitters[i--]);
+    } else {
+      emitters[i]->Update(dt);
+    }
+  }
+  if (transitions->IsPlaying(effect)) {
+    if (unknown75c & 1) transitions->Pause(effect);
+  } else if (transitions->IsStopped(effect)) {
+    if (unknown75c & 1) {
+      transitions->Start(effect, true, false, 0, 1, false, true, Lerp(.125f, .345f, rand() / (float)RAND_MAX));
+      transitions->Stop(effect);
+      transitions->Pause(effect);
+    } else {
+      transitions->Start(effect, true, false, 0, 1, false, true, Lerp(1, 2, rand() / (float)RAND_MAX));
+      transitions->Stop(effect);
+      transitions->Resume(effect);
+    }
+  }
+  if (packet.gameMode == 3) {
+    rounds->running = true;
+    return;
+  }
+  if (rounds->round.Get() >= 0 && rounds->IsDone() && rounds->running && !profile->paused && !bossDead) {
+    bool empty = systems->bloons->objects.empty();
+    bool waits = rules->pauseBetweenRounds;
+    if (!waits || empty) {
+      CRoundEndedEvent *ended = new CRoundEndedEvent(rounds->round.Get(), rounds->duration);
+      systems->events->Send(ended);
+      bool last = systems->mode->unknown70 == 1 && Rounds()->round.Get() == rules->targetRound;
+      if (!empty && !waits && !last) {
+        if (!over && Rounds()->round.Get() != rules->targetRound) rounds->NextRound();
+      } else if (empty || last) {
+        rounds->running = false;
+        if (!packet.contested && !packet.boss &&
+            (Rounds()->round.Get() == rules->targetRound || systems->debug->GetValue("ForceWinAfterRound")))
+          Win();
+      }
+      if (autoStarts && !bossBattle) StartRound(false);
+    }
+  }
+  if (bossBattle) {
+    if (bossDeath) {
+      bossDeath->Update(dt);
+      if (bossDeath->timeline->IsPlaying()) {
+        bossDeath->visible = true;
+      } else {
+        bossDeath->visible = false;
+        if (bossType == 0x80000 && !bossSpawned) bossDeath->visible = true;
+      }
+    }
+    if (unknown6c0) {
+      unknown6c0->Update(dt);
+      if (unknown6c0->timeline->IsPlaying()) unknown6c0->visible = true;
+      else unknown6c0->visible = false;
+    }
+    if (targetMark) targetMark->Update(dt);
+    if (bossEffect) bossEffect->Update(dt);
+    if (bossDead) {
+      if (bossDeath->timeline->time >= 2.16) bossDeathSprite->visible = false;
+      if (bossDeathTimer == 3) systems->bloons->PopWholes();
+      if (bossDeathTimer >= 0) {
+        bossDeathTimer -= dt;
+        if (bossDeathTimer <= 0) {
+          bossDeathTimer = -1;
+          CBaseScreen *hud = screens->Find("GameHudScreen");
+          hud->Open(CreateScreen("BossEnd", GameSettings::Get()->unknown40, systems), 0, ScreenChange(0), -3);
+          events->Send(new CBeatBossEvent());
+        }
+      }
+    }
+  }
+  if (packet.unknowna8) {
+    tickTimer -= dt;
+    if (tickTimer <= 0) {
+      tickTimer = .1f;
+      SendTick();
+    }
+  }
+}
 
 void CGameScreen::Win() {
   systems->events->Send(new CCloseGameScreensEvent());

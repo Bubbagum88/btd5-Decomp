@@ -141,23 +141,14 @@ public:
   virtual ~CFreezeHUDBarsEvent() {}
   bool freeze;
 };
-class CRoundSetEvent : public IEvent {
+class CRoundSetEvent : public CBaseRoundEvent {
 public:
-  CRoundSetEvent(int r) : round(r), b(0) {}
+  CRoundSetEvent(int r) : CBaseRoundEvent(r, 0) {}
   virtual ~CRoundSetEvent() {}
-  int round, b;
 };
-// Both values are stored before the vtable pointer, so they belong to a base class (name ours).
-class CRoundEvent : public IEvent {
+class CRoundStartedEvent : public CBaseRoundEvent {
 public:
-  CRoundEvent(int r, const float &d) : round(r), duration(d) {}
-  virtual ~CRoundEvent() {}
-  int round;
-  float duration;
-};
-class CRoundStartedEvent : public CRoundEvent {
-public:
-  CRoundStartedEvent(int r, const float &d) : CRoundEvent(r, d) {}
+  CRoundStartedEvent(int r, const float &d) : CBaseRoundEvent(r, d) {}
   virtual ~CRoundStartedEvent() {}
 };
 class CActiveWallTypeUpdated : public IEvent {
