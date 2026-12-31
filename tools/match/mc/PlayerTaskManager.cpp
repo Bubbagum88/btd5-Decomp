@@ -6,6 +6,7 @@
 // MATCH 0x7578f8 _ZN18CPlayerTaskManager7RefreshEv
 // MATCH 0x754750 _ZN18CPlayerTaskManager5ClearEv
 // MATCH 0x757988 _ZN18CPlayerTaskManager14CompleteQuestsEb
+// MATCH 0x759254 _ZN18CPlayerTaskManager3AddEP6CQuest
 // MATCH 0x757344 _ZN18CPlayerTaskManager11HandleEventEP16CCityLoadedEventRb
 // MATCH 0x757350 _ZN18CPlayerTaskManager11HandleEventEP24CCityPlacedBuildingEventRb
 // MATCH 0x7575e8 _ZN18CPlayerTaskManager11HandleEventEP22CBuildingBuildCompleteRb
@@ -149,6 +150,7 @@ struct CQuest {
   std::string id;              // +0x10
   std::string Id() const { return id; }
   bool IsComplete() const;      // 0x7a38a0
+  void Start();                 // 0x7a385c
   char pad28[0x98];
   std::vector<QuestGoal *> goals;  // +0xc0
   QuestGoal *GetGoal(int i) const { return goals[i]; }
@@ -206,6 +208,7 @@ public:
 
   void Refresh();                                  // 0x7578f8
   void Clear();                                    // 0x754750
+  void Add(CQuest *q);                             // 0x759254
   void CompleteQuests(bool changedAnyway);         // 0x757988
   void Count(int kind, IEvent *event);             // 0x7573a0
 
@@ -290,6 +293,25 @@ void CPlayerTaskManager::CompleteQuests(bool changedAnyway) {
   if (!completed && !changedAnyway) return;
   systems->profile->Save(0);
   systems->events->Send(new CQuestsUpdatedEvent());
+}
+
+void CPlayerTaskManager::Add(CQuest *q) {
+  CPlayerProfile *p = systems->profile;
+  CCityProfile &city = p->cities[p->currentCity];
+  if (!city.HasQuest(q->Id()) && !city.IsQuestCompleted(q->Id())) {
+    quests.push_back(q);
+    CPlayerProfile *profile = systems->profile;
+    profile->cities[profile->currentCity].AddQuest(q->Id());
+    q->Start();
+    for (int i = 0; i < (int)q->goals.size(); ++i) {
+      CPlayerProfile *pp = systems->profile;
+      CCityProfile &c = pp->cities[pp->currentCity];
+      std::string id = q->Id();
+      QuestGoal *g = q->goals[i];
+      c.SetQuestProgress(id, g->id, g->task->GetProgress());
+    }
+    CompleteQuests(true);
+  }
 }
 
 void CPlayerTaskManager::Refresh() {
