@@ -58,3 +58,65 @@ All derive from `CPopupScreenBase` (`src/coop/popup.h`) and pass every button on
   for y as well (0x4fe6b0).
 * `CMasteryUnlockPopup` 0x68b060: one page for each mastery level from `before + 1` to `level`, with the texts
   `LOC_MASTERY_LEVEL_%d` and `LOC_MASTERY_LEVEL_%d_UNLOCKED`. Arrows only when more than one level was reached.
+* `CMapUnlockPopup` 0x6886a4: one page for each unlocked map of the bundle (`SMapUnlock`: kind, name). Init 0x688778 loads
+  `random_mission_map_thumbs` for kind 0 and `special_mission_map_thumbs` for kind 1 (it stops looking once it has both)
+  and adds the arrows for two or more maps. AddMaps 0x688a34 builds a page:
+  * kind 0 (track): picture `random_<map>_thumb`, title text 0xa4 with the track's name, then the difficulty text in the
+    difficulty's colour and the pack name `LOC_PACK_<Beginner|Intermediate|Advanced|Expert|Extreme>_CAPS` in white.
+  * kind 1 (special mission): picture `special_<map>_thumb`, title and description from the mission file.
+  * kind 2: picture `random_icon_shared`, texts 0x94 and 0x96, red title, no scroll picture.
+  Kinds 0 and 1 get `map_unlock_scroll_layout.json` behind; every page spins `spinning_flare.json`.
+* GetTrackTexts 0x689b38 reads `Assets/JSON/tracklist.json`: in `Tracks`, entry `[1]` is the id, `[2]` the name key and
+  `[0]` the pack; `DifficultyDescriptions` and `DifficultyColours` are indexed by the pack. GetMissionTexts 0x68a318 reads
+  `nk_title` and `nk_description` of `special_missions/<map>.mode`.
+* `CTowerUnlockScreen` 0x5f56ec: pop-up for a newly unlocked tower (level below 3) or fourth tier (level 3 and above).
+  The data is the tower's type flag and the level. It loads `upgrades_popup`, `InGame` and three fonts. Init 0x5f5958:
+  * sign with text 0x156, "Level %lu" text 0x1a0 with the player's level, the tower's avatar (`<type name>_avatar`) over
+    `spinning_flare.json`, and a sparkle emitter (3 particles, upwards, 0.8 ± 0.3 s, speed 75 ± 20).
+  * level below 3 shows the tower's name and description; 3 and above shows text 0x159.
+  * it unlocks the tower (profile 0x4a5f68) or its fourth tier (0x4a6064), saves the profile and clears the input.
+  SetState(1) 0x5f6a64 plays sound 10, shows the sign and runs the sparkles 0.4 s ahead. Uninit 0x5f6974 resumes the
+  game screen.
+* `CFakeSubscriptionAwardScreen` 0x6484bc: hands out a subscription's rewards. AddRewards 0x6488b4 (not exact yet) shows
+  the title 0x54a, the `monkey_money_saver_icon` of `premium_store_building` at 0.7 scale, the icons of
+  `CFakeSubscriptions` GetRewards (0x413ec0, name read from the symbol) and a button with text 0xb98. The button, the
+  "Close" button and Back all confirm the rewards (0x4141b8), close the pop-up and clear the input. Back does nothing
+  while a child screen is open.
+* `CEveryplayPopup` 0x6475b8: swaps textures around the Everyplay video overlay. Show 0x6475e4 pauses the music. Update
+  0x6475fc: a touch hides and stops a busy overlay. Once it is not busy and Show was called, it first unloads the listed
+  textures, prepares and opens the overlay and clears the input; on later updates it loads the textures again, and when all
+  are in (state 3) it marks itself done and resumes the music.
+
+## Parcel pop-up (`CPresentPopUp`, 0x6a7f64-0x6a9c20)
+
+The pop-up for the tower that is earned by pops (type flag 0x800000). `tools/match/src/menu/PresentPopUp.cpp`.
+
+- `have` = the profile's pops of that tower (`CPlayerProfile::GetTowerPops` 0x4a6b2c), `need` = the tower info's +0x40.
+- While `need > have` it shows a tag: "N to go" (N = `need - have`; text 0x3c for 1, else text 0x3b with the number
+  formatted), scaled to 0.6 of the tag's width, turned 5 degrees.
+- Once `have >= need` it shows the parcel. When the pop-up has opened, the parcel plays to its end; touches are ignored
+  from then until the last fade is over.
+- At 1.2 s (`>= 1.199999`) of the parcel's animation: a white flash of 0.3 s, then two upgrade thumbs grow in, then the
+  tower. The tower is unlocked at that moment (`UnlockTower`), `CTowerUnlockedEvent` is sent, the profile is saved and
+  the event "OpenParcel" is reported with the tower's name.
+
+## "More games" pop-up (`CMoreGamesScreen`, 0x696fe4-0x698640)
+
+`tools/match/src/menu/MoreGamesScreen.cpp` (`Init` 0x6971e8 isn't written yet).
+
+- Data (`CMoreGamesData`): title, text, the link to open, a cross-promotion number (-1 = none), the picture, and two
+  flags: close when the close button is pressed, and close after the link is opened.
+- The picture is a button. It opens the link and, with a promotion number, reports a "clicked" cross-promotion event
+  ("more_games_screen", app, SKU, number).
+- While it is shown the main menu is paused (slots 26 and 27 of the main menu; what they do isn't traced).
+
+## Promo pop-up (`CPromoScreen`, 0x6ab858-0x6ace80)
+
+`tools/match/src/menu/PromoScreen.cpp` (touches, pausing the main menu and the buttons; the constructor, `Init` and the
+update aren't written yet). The "yes" button reports a "clicked" cross-promotion event ("promo_screen"), opens the link
+and closes; "no" and the close button only close.
+
+## Bloon Hunt information pop-up (`CBloonHuntInfoScreen`, 0x6034dc-0x604d24)
+
+`tools/match/src/menu/BloonHuntInfoScreen.cpp` (`Init` 0x603690 isn't written yet). Loads the sheets
+"bloonhunt_sheet" and "map_select"; the back button does nothing.
