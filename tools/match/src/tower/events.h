@@ -170,3 +170,9 @@ public:
   CBaseTower *tower;          // +0x8
   CWeapon *weapon;            // +0x10
 };
+class SFiredSpecialAbilityEvent : public IEvent {
+public:
+  SFiredSpecialAbilityEvent(unsigned long t) : type(t) {}
+  unsigned long type;         // +0x8, WeaponType
+};
+class CRoundStartedEvent : public IEvent {};

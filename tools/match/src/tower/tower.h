@@ -62,11 +62,16 @@ public:
   virtual bool CanFire(CBloon *b);                           // 0x5318fc, and gets ready to
 
   void ResetCooldown();                                      // 0x530fc0
-  bool IsHeld() const;                                       // 0x531300
+  void ForgetAnnounced();                                    // 0x531300
   void Announce();                                           // 0x531308
   CBaseTower *GetTower() const;                              // 0x531380
+  void AimAtTarget();                                        // 0x531388
   void StartReload();                                        // 0x531730
+  void UpdateSprite(const float &dt);                        // 0x53181c
+  void PlaySprite();                                         // 0x531b54
+  void SetSprite(CCompoundSprite *s);                        // 0x532a04
   void AddTask(CWeaponTask *task);                           // 0x531f48
+  void GetTasks(int kind, std::vector<CWeaponTask *> &out);  // 0x531f8c
   void RemoveTask(CWeaponTask *task);                        // 0x5320c8
   void EnableSubtask(unsigned id);                           // 0x532124
   void DisableSubtask(unsigned id);                          // 0x53215c
@@ -79,6 +84,7 @@ public:
   void SetTarget(CBloon *b) { target = b; }
   Vec2 GetDirection() const { return direction; }
   float GetCooldown() const;
+  bool IsHeld() const;                // the tower's mode keeps it from firing
   bool IsEmpty() const { return mostAmmo > 0 && ammo == 0; }
   bool AimsItself() const { return aimsItself; }
   float GetTargetRange() const;
@@ -92,7 +98,7 @@ public:
   Vec2 spriteOffset;                  // +0x44, from the tower
   CBaseTower *tower;                  // +0x50
   int state;                          // +0x58
-  int type;                           // +0x5c
+  unsigned type;                      // +0x5c, WeaponType
   float activeTime;                   // +0x60, in this state
   std::list<CWeaponTask *> tasks;     // +0x68, under way
   int mostTasks;                      // +0x80, below 0 = any number
@@ -108,8 +114,8 @@ public:
   bool turnsSprite;                   // +0xed
   bool needsTarget;                   // +0xee
   bool manual;                        // +0xef, the player fires it
-  bool runsBetweenRounds;             // +0xf0, tasks count down without a round
-  bool announced;                     // +0xf1, as a manual weapon
+  bool announced;                     // +0xf0, as a manual weapon
+  bool reloadsEachRound;              // +0xf1
   int mostAmmo;                       // +0xf4, below 0 = no limit
   int ammo;                           // +0xf8
   CCompoundSprite *sprite;            // +0x100
@@ -129,9 +135,9 @@ public:
   unsigned bankSize;                  // +0x14c
   unsigned bank;                      // +0x150
   float interest;                     // +0x154, factor per round
-  int unknown158;
-  int slot;                           // +0x15c
-  int unknown160[2];
+  unsigned monkeyMoney;               // +0x158, that its collectables still hold
+  int drops;                          // +0x15c, over which it is spread, below 1 = random amounts
+  float leastDrop, mostDrop;          // +0x160
   unsigned tiers;                     // +0x168, that sacrifices gave
   bool startsCooling;                 // +0x16c, and only counts in rounds
   float targetRange;                  // +0x170
@@ -143,14 +149,14 @@ public:
   bool sharesRanges;                  // +0x17f
   int heldModes;                      // +0x180, target modes in which it doesn't fire
   unsigned cost;                      // +0x184, CostToFire
-  int unknown188;
+  int slot;                           // +0x188
   SWeaponInfo *def;                   // +0x190
 };
 
 class CWeaponSlot {
 public:
-  CWeaponSlot(CWeapon *w);            // 0x4beea8
-  CWeaponSlot(CWeapon *w, bool on);   // 0x4beec4
+  CWeaponSlot(int i);                 // 0x4beea8
+  CWeaponSlot(CWeapon *w, int i);     // 0x4beec4
   virtual ~CWeaponSlot();             // 0x4beee8
   void Remove();                      // 0x4bef08, its weapon
   CWeapon *GetWeapon() const;         // 0x4befc4
@@ -160,6 +166,7 @@ public:
 
   CWeapon *weapon;                    // +0x8
   bool enabled;                       // +0x10
+  int index;                          // +0x14
 };
 
 struct CColour {
@@ -213,7 +220,7 @@ public:
   void WeaponCools(CWeaponSlot *slot);         // 0x4b7188, empty
   void SetTargetMode(int mode, bool fire);     // 0x4b72a0
   void FireHeldWeapons(bool unknown); // 0x4b7320
-  void CheckHeld() const;             // 0x4b73fc, does nothing with what it asks
+  void ForgetAnnounced();             // 0x4b73fc, its manual weapons
   void Announce();                    // 0x4b7448, its manual weapons
   bool HasManualWeapon() const;       // 0x4b7494
   void Start();                       // 0x4b74f4, after it is placed
@@ -252,6 +259,7 @@ public:
   // Calls through this one go through the vtable.
   const CModifierStack &GetModifiers() const { return modifiers; }
   int GetPlayer() const { return player; }
+  unsigned long GetType() const { return type; }
   Vec2 GetAim() const { return aim; }
   Vec2 GetTrackPlace() const { return trackPlace; }
   bool CanTargetCamo() const { return modifiers.CanTargetCamo(canTargetCamo); }
@@ -346,6 +354,7 @@ public:
   int player;                         // +0x2f4
 };
 
+inline bool CWeapon::IsHeld() const { return (heldModes & tower->targetMode) != 0; }
 inline float CWeapon::GetCooldown() const {
   return manual ? tower->GetModifiers().GetAbilityCooldown(cooldown) : tower->GetModifiers().GetCooldown(cooldown);
 }

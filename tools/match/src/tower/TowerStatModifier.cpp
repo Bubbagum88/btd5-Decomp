@@ -69,6 +69,7 @@
 // MATCH 0x4bdc98 _ZNK18CTowerStatModifier18HasEnabledSubtasksEv
 // MATCH 0x4bdca8 _ZNK14CModifierStack19HasDisabledSubtasksEv
 // MATCH 0x4bdd5c _ZNK18CTowerStatModifier19HasDisabledSubtasksEv
+// MATCH 0x4bdd6c _ZN14CModifierStack7PrepareEv
 // MATCH 0x4bdd70 _ZN14CModifierStackD0Ev
 // MATCH 0x4bdddc _ZN14CModifierStack7OnAddedEP10CBaseTower
 // MATCH 0x4bdde0 _ZN14CModifierStack13DeleteSpritesEv
@@ -323,3 +324,4 @@ bool CModifierStack::HasDisabledSubtasks() const {
   }
   return false;
 }
+void CModifierStack::Prepare() {}

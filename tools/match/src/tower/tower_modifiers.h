@@ -203,6 +203,7 @@ public:
 
   int Add(const CTowerStatModifier &m, unsigned group);  // 0x4bc0f0, returns its id
   void Remove(unsigned group, unsigned id);        // 0x4bc210
+  void Prepare();                                  // 0x4bdd6c, empty
   void Clear(unsigned group);                      // 0x4bc348
   float GetProjectileCutOff(const float &v) const;  // 0x4bc7c4
 

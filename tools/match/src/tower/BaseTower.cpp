@@ -21,7 +21,7 @@
 // MATCH 0x4b718c _ZN10CBaseTower7AddPopsEiP6CBloon
 // MATCH 0x4b72a0 _ZN10CBaseTower13SetTargetModeEib
 // MATCH 0x4b7320 _ZN10CBaseTower15FireHeldWeaponsEb
-// MATCH 0x4b73fc _ZNK10CBaseTower9CheckHeldEv
+// MATCH 0x4b73fc _ZN10CBaseTower15ForgetAnnouncedEv
 // MATCH 0x4b7448 _ZN10CBaseTower8AnnounceEv
 // MATCH 0x4b7494 _ZNK10CBaseTower15HasManualWeaponEv
 // MATCH 0x4b74f4 _ZN10CBaseTower5StartEv
@@ -77,6 +77,7 @@
 #include "../constants/social_urls.h"
 #include <algorithm>
 #include <string.h>
+#include "debug_circle.h"
 #include "math_helper.h"
 #include "status_effect.h"
 #include "tower_manager.h"
@@ -88,26 +89,6 @@ void FlyAround(CAircraft *a, Vec2 at);                      // 0x4b3cb8
 void UpdateGraphic(CTowerFactory *f, CBaseTower *t, void *unknown);  // 0x3e0d78
 unsigned UpgradeStateBit(unsigned char first, unsigned char second);  // 0x4bb510
 
-class CDebugCircle : public CBasePositionableObject {
-public:
-  CDebugCircle(const Vec2 &at, const float &radius, const CColour &colour, const float &degrees);  // 0x6778c4
-  void SetColour(const CColour &c) {
-    colour = c;
-    edge = c;
-    changed = true;
-  }
-  void SetRadius(float r) {
-    radius = r;
-    changed = true;
-    Build();
-  }
-  void Build();                       // 0x7779cc
-  char padc8[0xc];
-  float radius;                       // +0xd4
-  unsigned colour, edge;              // +0xd8
-  float degrees;                      // +0xe0
-  bool changed;                       // +0xe4
-};
 struct NetSyncList {
   struct Aim {
     Aim(int i, Vec2 o) : id(i), offset(o) {}
@@ -267,10 +248,10 @@ void CBaseTower::FireHeldWeapons(bool unknown) {
     }
   }
 }
-void CBaseTower::CheckHeld() const {
-  for (std::vector<CWeaponSlot *>::const_iterator i = weapons.begin(); i != weapons.end(); ++i) {
+void CBaseTower::ForgetAnnounced() {
+  for (std::vector<CWeaponSlot *>::iterator i = weapons.begin(); i != weapons.end(); ++i) {
     CWeapon *w = (*i)->GetWeapon();
-    if (w) w->IsHeld();
+    if (w) w->ForgetAnnounced();
   }
 }
 void CBaseTower::Announce() {
