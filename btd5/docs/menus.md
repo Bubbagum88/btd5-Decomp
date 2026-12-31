@@ -170,3 +170,12 @@ and closes; "no" and the close button only close.
 - Pictures of cards that are seen are marked as used each frame (`0x619958`). Closing releases the other loaded textures
   when the screen was opened with its flag set (`0x6182b4`).
 - Filling the list (`0x61858c`), a tap on a card (`0x61a328`) and the loading of pictures (`0x619a24`) are not matched yet.
+
+## Win screen (`CWinScreen`, `src/menu/WinScreen.cpp`)
+- The buttons stay hidden while the rewards fly in. They come in when every reward has landed, or at once on a touch or a
+  key (`0x5fd2a4`, `0x5fd358`).
+- A button comes in by scaling from 0 to 0 for 0.25 s, then from 0 to 1 for 0.2 s (curve 6), and takes touches when
+  that ends (`0x5fd6f8`, `0x5fd580`).
+- Rewards start one after another, each when the one before it is done (`0x5fd358`).
+- `Init` (`0x5f95f0`), the functions that add the rewards (`0x5face8`, `0x5fc348`, `0x5ff440`, `0x6001a0`), the button
+  handler (`0x5fd980`) and the reward's picture and text (`0x5fe874`, `0x5ff028`) are not matched yet.
