@@ -91,6 +91,7 @@ public:
   int GetTowerPrice(const Tower &tower, const STowerInfo &def) const;
   float GetSpeedMultiplier() const;
   float GetCashMultiplier() const;                                 // 0x859688
+  signed char GetBloonShift(unsigned bloon) const;                 // 0x859614, by flag
   float BloonHealthMultiplier(unsigned bloon, int round) const;
   void AddTowerCostModifier(TowerId id, float scale);
   void AddRoundEndCashBoost(float v);
@@ -116,12 +117,17 @@ public:
     return cost;
   }
 
-  char pad0[0xc];
+  CGameRules(struct SGameRulesInfo *info);                         // 0x8589e4
+
+  float scale0;                // +0x0, 1, or 2 when systems +0x58 has its flag +0x2c off
+  char pad4[8];
   float costScale;             // +0xc
   char pad10[4];
   float speedBonusScale;       // +0x14
   float speedMultiplier;       // +0x18
-  char pad1c[0x3c];
+  char pad1c[0x34];
+  unsigned camoBloons;         // +0x50, these bloons are always camo
+  bool noRegen;                // +0x54
   float moabHealth, moabHealthBonus;  // +0x58, multipliers for MOAB-class bloons, not for bosses
   float moabSpeed;             // +0x60, for MOAB-class bloons
   float roundEndCashBoost;     // +0x64
@@ -133,7 +139,8 @@ public:
   std::map<unsigned, float> bloonHealth;                            // +0xc8
   std::map<TowerId, float> priceMultipliers;                        // +0xe0
   std::vector<std::string> unlockedUpgrades;                        // +0xf8
-  char pad110[0x48];
+  char pad110[0x30];
+  std::vector<signed char> bloonShifts;                             // +0x140, by bloon: how many kinds stronger or weaker
   std::map<std::string, std::vector<unsigned char> > upgradeCaps;   // +0x158
   std::map<TowerId, std::vector<CostModifier> > upgradeModifiers;   // +0x170
   std::map<TowerId, std::vector<float> > towerModifiers;            // +0x188

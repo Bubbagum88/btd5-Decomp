@@ -158,6 +158,8 @@ public:
   virtual void KeepShared();                       // 0x6ec674
   virtual void ForgetShared();                     // 0x6ec680
 
+  static CTowerTargetingFilter *const ReadTowerTargetingFilter(const json_spirit::mObject &object, CFlagStringConvertor &bloons,
+                                                               CFlagStringConvertor &towers, CFlagStringConvertor &weapons);  // 0x6e9144
   CWeapon *AddWeapon(STowerInfo *info, CBaseTower *t, std::string type, std::string name, unsigned slot, bool on);  // 0x6e8a60
   CBaseTower *MakeAircraft(CBaseTower *t, std::string type, std::string name);  // 0x6e8d30
   bool IsPro(unsigned long type) const;            // 0x6ecdb8

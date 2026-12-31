@@ -90,7 +90,7 @@ void RoundManager::StartRound(const int &r) {
   std::map<unsigned, CRoundBonus *>::iterator it = bonuses.begin(), end = bonuses.end();
   for (; it != end; ++it)
     if (now % it->first == 0) it->second->Apply();
-  CRoundSpawner *next = loader->Create(rounds, "Generator.rounds");
+  CRound *next = loader->Create(rounds, "Generator.rounds");
   if (!next) next = loader->Create("Generator.rounds");
   if (next) {
     delete spawner;
@@ -106,12 +106,12 @@ void RoundManager::StartRound(const int &r) {
   systems->bus->Post(e);
 }
 
-CRoundSpawner *CRoundLoaderFactory::Create(json_spirit::mObject rounds, std::string file) {
+CRound *CRoundLoaderFactory::Create(json_spirit::mObject rounds, std::string file) {
   RoundDefinition *definition = Parse(rounds, file);
   return definition ? Build(definition) : 0;
 }
 
-CRoundSpawner *CRoundLoaderFactory::Create(std::string file) {
+CRound *CRoundLoaderFactory::Create(std::string file) {
   RoundDefinition *definition = Load(file);
   return definition ? Build(definition) : 0;
 }
