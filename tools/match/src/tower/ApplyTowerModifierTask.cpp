@@ -22,7 +22,7 @@
 // MATCH 0x563628 _ZThn432_N23CApplyTowerModifierTask2OnEP18CTowerSpawnedEventPb
 // MATCH 0x56369c _ZN23CApplyTowerModifierTask2OnEP18CTowerRemovedEventPb
 // MATCH 0x5637d0 _ZThn448_N23CApplyTowerModifierTask2OnEP18CTowerRemovedEventPb
-// NEAR  0x5637d8 _ZN23CApplyTowerModifierTask2OnEP16CTowerMovedEventPb
+// MATCH 0x5637d8 _ZN23CApplyTowerModifierTask2OnEP16CTowerMovedEventPb
 // MATCH 0x563b50 _ZThn464_N23CApplyTowerModifierTask2OnEP16CTowerMovedEventPb
 // MATCH 0x563b58 _ZN23CApplyTowerModifierTask4FireEP6CBloon4Vec2S2_
 // MATCH 0x563edc _ZN23CApplyTowerModifierTask6UpdateERKf
@@ -160,6 +160,8 @@ void CApplyTowerModifierTask::On(CTowerRemovedEvent *event, bool *stop) {
   }
 }
 
+template <class Map> static inline bool IsApplied(Map &applied, CBaseTower *t) { return applied.find(t) != applied.end(); }
+
 void CApplyTowerModifierTask::On(CTowerMovedEvent *event, bool *stop) {
   CBaseTower *t = event->tower;
   if (t == tower) return;
@@ -167,14 +169,14 @@ void CApplyTowerModifierTask::On(CTowerMovedEvent *event, bool *stop) {
     if (systems->rules->unknown3a && t->needsWater) {
       CMapMaskModifier *on = 0;
       if (!systems->map->FitsWater(t, &on)) {
-        Applied::iterator i = applied.find(t);
-        if (i != applied.end()) {
+        if (IsApplied(applied, t)) {
           RemoveFrom(t);
           t->needsWater = false;
-          for (size_t j = 0; j < t->made.size(); ++j) {
-            RemoveFrom(t->made[j]);
-            t->made.at(j)->needsWater = false;
-          }
+          if (!t->made.empty())
+            for (size_t j = 0; j < t->made.size(); ++j) {
+              RemoveFrom(t->made[j]);
+              t->made.at(j)->needsWater = false;
+            }
           if (systems->mode->event == 7 && event->at.x != -9999) {
             CPropManager *props = systems->map->props;
             if (event->at.x <= ScreenWidth() / 2) {

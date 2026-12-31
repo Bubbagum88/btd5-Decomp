@@ -42,7 +42,7 @@
 // MATCH 0x38e78c _ZN18SProductDefinitionC2ENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES6_bS6_bib
 // MATCH 0x38e920 _ZN18SProductDefinitionD2Ev
 // MATCH 0x38e9ec _ZN5boost10shared_ptrI10SFontPagesED2Ev
-// MATCH 0x38ea4c _ZN5boost9function0IvED2Ev
+// MATCH 0x38ea4c _ZN5boost9function1IvbED2Ev
 // MATCH 0x38ea8c _ZN14CBloonsTD5Game14SettingsLoadedEPK7NKError
 // MATCH 0x38ec08 _ZN5boost9function1IvPK7NKErrorED2Ev
 // MATCH 0x38ec48 _ZN14CTrackingEvent3AddERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
@@ -540,7 +540,7 @@ public:
   unsigned long GetTime();                // 0x7f6cf0
   void Pause() { active = false; }
   void Init(const int &app, const int &sku, const std::string &key, int unknown4, CFileSystem *files, CTextureManager *textures,
-            CEventManager *events, const std::string &store, boost::function<void()> done);  // 0x7f6788, what `done` gets is not known, name is a guess
+            CEventManager *events, const std::string &store, boost::function<void(bool)> done);  // 0x7f6788, what `done` gets is not known (not void(): that destructor is 0x767738), name is a guess
   static CNinjaKiwi *instance;            // 0xbf9e20
   char pad0[0x50];
   bool active;                            // +0x50
@@ -624,12 +624,6 @@ public:
   void StartUsing(const eAssetType &type, const std::string &name);  // 0x753f34
   void *unknown8[0xb8 / 8];
 };
-struct SGlobalData { char pad0[0x18]; std::string name; };
-struct SFontPages { std::vector<SGlobalData *> textures; };
-class CFont {
-public:
-  boost::shared_ptr<SFontPages> GetPages() const;  // 0x79cd98, name is a guess
-};
 class CTimerTrackerGraph { public: CTimerTrackerGraph(boost::shared_ptr<CFont> font); char pad0[200]; class ITimerListener { public: long unknown0; } listener; char padd0[0x118 - 0xd0]; };  // 0x85b7c0
 class CTimerTracker { public: void AddListener(CTimerTrackerGraph::ITimerListener *listener); };  // 0x85b1bc, name is a guess
 class CInterface { public: virtual ~CInterface(); };
@@ -689,7 +683,7 @@ void ReportNetworkFailure(void *&failure);  // 0x3a068c
 std::string GetDeviceName();               // 0x77cae0, name is a guess
 std::string GetSystemVersion();            // 0x77ccf8, name is a guess
 std::string GetSystemLanguage();           // 0x77d170, name is a guess
-const char *GetStoreName();                // 0x74e4f8, "google"
+const char *GetMarketName();                // 0x74e4f8, "google", name is a guess
 void SetHttp(CHttp *http);                 // 0x7e1564
 void SetDownloadFiles(CFileSystem *files); // 0x810a7c
 void RegisterScripts(void *state);         // 0x596b94, name is a guess
@@ -923,8 +917,8 @@ bool CBloonsTD5Game::Setup() {
       const int app = 9, sku = 901;
       SetHttp(http);
       SetDownloadFiles(files);
-      std::string platform = GetStoreName();
-      CNinjaKiwi::Get()->Init(app, sku, BINARY_TEXT(0x21465a), 3, files, textures, events, platform, boost::function<void()>());
+      std::string platform = GetMarketName();
+      CNinjaKiwi::Get()->Init(app, sku, BINARY_TEXT(0x21465a), 3, files, textures, events, platform, boost::function<void(bool)>());
       CNinjaKiwi::Get()->SetActive(true);
       store->SetProducts(products);
       CAdManager *ads = systems->ads;

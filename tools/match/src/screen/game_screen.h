@@ -1273,7 +1273,7 @@ public:
   template <class T> T *FindScreen(const std::string &name) { return dynamic_cast<T *>(Find(name)); }
   CBaseScreen *FindBelow(const std::string &name);  // 0x75e8f0
   CBaseScreen *FindWithSelf(const std::string &name);  // 0x75db58, name is a guess
-  void Remove(CBaseScreen *screen);  // 0x75d8e8
+  void Close(CBaseScreen *screen);  // 0x75d8e8, with the ones below it
   void Add(CBaseScreen *screen, IScreenData *data, float z, const SAddFlags &flags);  // 0x75dcf4
   class CTextureManager *textures;  // +0x8
   char pad10[0x18 - 0x10];

@@ -56,7 +56,7 @@ def main():
     def build(f):
         obj = os.path.join(match.tempfile.gettempdir(), 'prop_%d_%s.o' % (os.getpid(), os.path.basename(f)))
         try:
-            match.compile_src(cc, flags, f, obj)
+            match.compile_src(cc, flags, f, obj, img)
         except SystemExit as e:
             print(e)
             return f, None

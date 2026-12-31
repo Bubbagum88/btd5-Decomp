@@ -170,3 +170,21 @@ public:
   CBaseTower *tower;          // +0x8
   CWeapon *weapon;            // +0x10
 };
+class SFiredSpecialAbilityEvent : public IEvent {
+public:
+  SFiredSpecialAbilityEvent(unsigned long t) : type(t) {}
+  unsigned long type;         // +0x8, WeaponType
+};
+class CRoundStartedEvent : public IEvent {};
+class CTowerUnlockedEvent : public CPopupEvent {
+public:
+  CTowerUnlockedEvent(unsigned long t, int p, int l) : CPopupEvent(1), tower(t), path(p), level(l) {}
+  unsigned long tower;        // +0x10
+  int path, level;            // +0x18
+};
+class CTowerLeveledUpEvent : public CPopupEvent {
+public:
+  CTowerLeveledUpEvent(unsigned long t, int p, int l) : CPopupEvent(2), tower(t), path(p), level(l) {}
+  unsigned long tower;        // +0x10
+  int path, level;            // +0x18
+};

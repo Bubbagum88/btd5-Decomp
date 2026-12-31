@@ -21,19 +21,19 @@ struct BattleSetup {
   CTowerPool pool;                  // +0x118
 };
 
-enum { kBananaFarm = 0, kMADB = 4 };
+
 extern ObfuscatedUInt g_redHotSpikes;  // 0x1656d40, 10
 
 void BuildTowerPool(const CityScreen &screen, BattleSetup &setup) {
   setup.pool.Clear();
   setup.blockedTowers.clear();
   const CityState &city = *screen.city;
-  const Building *madb = city.FindBuildingById(GetSpecialBuildingId(kMADB));
+  const Building *madb = city.FindBuildingById(GetSpecialBuildingId(kMicroAgriculture));
   bool hasMADB = madb && madb->built;
   BuildingId farm = GetSpecialBuildingId(kBananaFarm);
   for (unsigned i = 0; i < city.buildings.size(); ++i) {
     const Building &b = *city.buildings[i];
-    const BuildingDefinition *def = b.def;
+    const CBuildingDefinition *def = b.def;
     if (def->category == 0 || (b.id == farm && hasMADB)) {
       if (!b.built) continue;
       TowerId type = def->kind;
@@ -46,9 +46,9 @@ void BuildTowerPool(const CityScreen &screen, BattleSetup &setup) {
       }
     } else if (def->category == 1) {
       if (b.abducted && def->towerNames.size() > 0) {
-        const TowerUpgrades *tower = screen.systems->cityManager->FindTower(def->towerNames[0]);
+        const CTowerBuildingUpgradeDefinition *tower = screen.systems->cityManager->FindTower(def->towerNames[0]);
         if (tower) {
-          TowerId id = tower->id;
+          TowerId id = tower->tower;
           if (id != kNoTower) setup.blockedTowers.insert(id);
         }
       }

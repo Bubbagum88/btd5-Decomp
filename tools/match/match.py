@@ -19,7 +19,7 @@ name` marks a function that computes the same thing but is not byte-equal yet; i
 is listed and does not count.
 
 Usage:  match.py [--game btd5|mc] [--so lib.so] [--cc clang++] [--diff] [--syms] [src.cpp ...]
-Env:    BTD5_SO, BTD5_NDK (android-ndk-r25b), MATCH_CC; MC_SO, MC_NDK (android-ndk-r13b),
+Env:    BTD5_SO, BTD5_NDK (android-ndk-r25b), BTD5_UTF8 (utf8cpp 2.3), MATCH_CC; MC_SO, MC_NDK (android-ndk-r13b),
         MC_BOOST (unpacked boost_1_63_0), MC_JSON_SPIRIT (dir with
         json_spirit_value.h 4.06), MC_TICPP (dir with ticpp.h 2009, after
         ticpp_mc.py), MC_CC
@@ -66,6 +66,8 @@ R25 = os.environ.get('BTD5_NDK', TOOLS + 'android-ndk-r25b')
 BOOST = os.environ.get('MC_BOOST', TOOLS + 'boost_1_63_0')
 TICPP = os.environ.get('MC_TICPP', TOOLS + 'ticpp')
 JSON_SPIRIT = os.environ.get('MC_JSON_SPIRIT', TOOLS + 'json_spirit')
+UTF8 = os.environ.get('BTD5_UTF8', TOOLS + 'utf8')
+JSONCPP = os.environ.get('MC_JSONCPP', TOOLS + 'jsoncpp')
 
 
 def read_flags(name):
@@ -73,7 +75,7 @@ def read_flags(name):
     for line in open(os.path.join(HERE, name)):
         line = line.split('#', 1)[0].strip()
         if line:
-            out += line.replace('{NDK}', NDK).replace('{R25}', R25).replace('{BOOST}', BOOST).replace('{JSON_SPIRIT}', JSON_SPIRIT).replace('{TICPP}', TICPP).split()
+            out += line.replace('{NDK}', NDK).replace('{R25}', R25).replace('{BOOST}', BOOST).replace('{JSON_SPIRIT}', JSON_SPIRIT).replace('{TICPP}', TICPP).replace('{UTF8}', UTF8).replace('{JSONCPP}', JSONCPP).split()
     return out
 
 
@@ -196,7 +198,7 @@ def resolve(relocs, orig, addr, img):
         if t in (275, 276, 311):
             w = word(i)
             imm = sext((w >> 5 & 0x7FFFF) << 2 | w >> 29 & 3, 21)
-            pages.setdefault((sym, add), set()).add(((addr + i) & ~0xFFF) + (imm << 12))
+            pages.setdefault((sym, add), []).append((i, w & 31, ((addr + i) & ~0xFFF) + (imm << 12)))
     for i, (t, sym, add) in sorted(relocs.items()):
         w = word(i)
         if t == 273:
@@ -205,18 +207,15 @@ def resolve(relocs, orig, addr, img):
             tgt = addr + i + 4 * sext(w & 0x3FFFFFF, 26)
             yield i, t, sym, add, img.plt.get(tgt, tgt)
         elif t in (277, 278, 284, 285, 286, 299, GOT_LO12):
-            page = pages.get((sym, add), ())
+            page = {p for _, _, p in pages.get((sym, add), ())}
             if t == GOT_LO12 and len(page) == 2 and w >> 22 in (0x3E5, 0x244):
                 # LLD turned only some loads of this symbol's GOT slot into adds: both kinds must give the same address
                 both = got_slot(relocs, sym, add, orig, page, img)
-                yield i, t, sym, add, both.pop() if len(both) == 1 else None
-                continue
-            if len(page) > 1:  # some uses read the GOT and the linker relaxed others: take the adrp that sets this register
-                before = [j for j, (u, s, a) in relocs.items() if j < i and u in (275, 276, 311) and (s, a) == (sym, add)
-                          and word(j) & 31 == w >> 5 & 31]
-                if before:
-                    v = word(max(before))
-                    page = {((addr + max(before)) & ~0xFFF) + (sext((v >> 5 & 0x7FFFF) << 2 | v >> 29 & 3, 21) << 12)}
+                if len(both) == 1:
+                    yield i, t, sym, add, both.pop()
+                    continue
+            if len(page) > 1:    # else take the last adrp into this register before the use
+                page = {p for _, p in [(j, p) for j, rd, p in pages[sym, add] if j < i and rd == w >> 5 & 31][-1:]}
             if len(page) != 1:
                 yield i, t, sym, add, None
                 continue

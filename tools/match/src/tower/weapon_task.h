@@ -934,7 +934,7 @@ public:
   SWeaponInfo *GetInfo(const unsigned long &tower, const unsigned &weapon);                    // 0x6f7f5c
   using CBaseFactory<SWeaponInfo, CWeapon>::GetInfo;
   // The tasks under `task` in the weapon's tree.
-  void GetTasks(CWeapon *weapon, std::vector<CWeaponTask *> &out);                       // 0x6f759c
+  void GetTasks(CWeapon *weapon, std::vector<CWeaponTask *> &out);                       // 0x3ee644
   void Prepare(CWeapon *weapon);                                                               // 0x702474, unused here
   void GetChildren(const CWeaponTask *task, std::vector<CWeaponTask *> &out,
                    const CEnabledSubtaskFilter *enabled);                                      // 0x6f7cb0

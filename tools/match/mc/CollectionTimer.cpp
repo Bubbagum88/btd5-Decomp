@@ -8,38 +8,29 @@
 // MATCH 0x8a808c _ZL9GetIncomeRKmP8BuildingiRiS3_ibi
 // NEAR 0x8a8b30 _ZN11ReportEvent3AddERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEm
 // NEAR 0x8a8d7c _ZN11ReportEvent3AddERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
+// MATCH 0x8a856c _ZN16CCollectionTimer6UpdateERKfb
+// MATCH 0x8a8ab8 _ZN16CCollectionTimer4DrawEi
 // MATCH 0x8a7ad4 _ZN16CCollectionTimer11CollectCashEi
 #include "buildings.h"
 #include "fixed_formulae.h"
 #include "profile.h"
 #include "special_events.h"
+#include "collection_timer.h"
+#include "text_object.h"
 
 using BMCSpecialEvents::MultiplierPrefabEvent;
 
 void PlaySoundEffect(SoundPlayer *player, int sound);   // 0xc9521c
+float GetLoudness(SoundPlayer *player, int sound);      // 0xc950f8, 0 when it isn't playing; the meaning is a guess
 void *GetLogger();                                      // 0xbec934
 void LogError(void *logger, const char *file, const char *function, int line, const char *text);  // 0xbeca2c
 
-enum IncomeKind { kFarm = 0, kFactory = 1 };
-
-class CCollectionTimer {
+class CLoc {
 public:
-  void Reset();
-  bool Collect();
-  int GetPending(const unsigned long &now) const;
-  bool CollectCash(int amount);
-  void SetRemainder(int amount);
-
-  char pad0[0xc8];
-  GameSystems *systems;              // +0xc8
-  int sound;                         // +0xd0
-  char padd4[0x2c];
-  Building *building;                // +0x100
-  ObfuscatedInt factoryLimit;        // +0x108
-  ObfuscatedInt farmLimit;           // +0x118
-  char pad128[4];
-  int kind;                          // +0x12c, IncomeKind
+  std::string GetText(int id, void *unknown) const;   // 0xbe9d58, named in the binary
 };
+
+enum IncomeKind { kFarm = 0, kFactory = 1 };
 
 template <class T> std::string Format(const std::string &format, T value);   // 0x69165c u64, 0x697650 int
 template <> std::string Format(const std::string &format, unsigned long value);
@@ -125,7 +116,7 @@ bool CCollectionTimer::Collect() {
     case kFarm:
       return CollectCash(amount);
     case kFactory: {
-      CCity &city = systems->profile->CurrentCity();
+      CCityProfile &city = systems->profile->CurrentCity();
       int free = systems->cityManager->bloontoniumCapacity.Get() - (int)city.bloontonium.Get();
       Building *b = building;
       b->lastCollected = g_clock.Seconds();
@@ -157,23 +148,23 @@ int CCollectionTimer::GetPending(const unsigned long &now) const {
 }
 
 bool CCollectionTimer::CollectCash(int amount) {
-  CCity &city = systems->profile->CurrentCity();
+  CCityProfile &city = systems->profile->CurrentCity();
   int room = systems->cityManager->GetCashCapacity() - (int)city.cash.Get();
   if (room < amount) {
     if (room > 0) {
-      systems->bus->Post(new CFreezeHUDBarsEvent(true));
+      systems->bus->Send(new CFreezeHUDBarsEvent(true));
       city.AddCash(room);
       SetRemainder(amount - room);
-      systems->bus->Post(new CFreezeHUDBarsEvent(false));
+      systems->bus->Send(new CFreezeHUDBarsEvent(false));
     } else {
-      systems->bus->Post(new CCityCashUpdated(true));
+      systems->bus->Send(new CCityCashUpdated(true));
       return false;
     }
   } else {
-    systems->bus->Post(new CFreezeHUDBarsEvent(true));
+    systems->bus->Send(new CFreezeHUDBarsEvent(true));
     city.AddCash(amount);
     building->lastCollected = g_clock.Seconds();
-    systems->bus->Post(new CFreezeHUDBarsEvent(false));
+    systems->bus->Send(new CFreezeHUDBarsEvent(false));
   }
   return true;
 }
@@ -188,4 +179,49 @@ void CCollectionTimer::SetRemainder(int amount) {
   if (e && (int)systems->profile->CurrentCity().level.Get() >= e->minLevel && systems->online->EventsActive() != 0)
     perCash /= e->multiplier;
   b->lastCollected = now - (long)(int)(amount * perCash);
+}
+
+// The sign over the building: how much waits, and whether the store is full. A Bloontonium factory shows the city's
+// Bloontonium instead, and counts as full from 100.
+void CCollectionTimer::Update(const float &dt, bool collect) {
+  int produced, unused;
+  std::string text;
+  switch (kind) {
+    case kFarm:
+      text = Format(std::string("%i"), GetPending(g_clock.Seconds()));
+      break;
+    case kFactory:
+      text = Format(systems->texts->GetText(0x9c9, 0), systems->profile->CurrentCity().bloontonium.Get());
+      break;
+  }
+  amount->SetText(text);
+  working->SetY(-15.f - GetLoudness(systems->sound, sound));
+  working->Update(dt);
+  full->SetY(-15.f - GetLoudness(systems->sound, sound));
+  full->Update(dt);
+  if (automatic) {
+    produced = unused = 0;
+    GetIncome(g_clock.Seconds(), building, kind, produced, unused, systems->profile->CurrentCity().level.Get(),
+              systems->online->EventsActive() != 0, systems->cityManager->bananaBarns.Get());
+    if (produced > 0 && collect) Collect();
+  }
+  int pending = GetPending(g_clock.Seconds());
+  bool ready = pending >= factoryLimit.Get();
+  if (kind == kFarm) {
+    int more = factoryLimit.Get() * (float)systems->cityManager->bananaBarns.Get() * 0.1f;
+    farmLimit = factoryLimit.Get() + more;
+    ready = pending >= farmLimit.Get();
+  } else if (kind == kFactory) {
+    ready = systems->profile->CurrentCity().bloontonium.Get() >= 100;
+  }
+  working->visible = !ready;
+  full->visible = ready;
+}
+
+void CCollectionTimer::Draw(int pass) {
+  if (!visible) return;
+  CBasePositionableObject::Draw(0);
+  working->Draw(1);
+  full->Draw(1);
+  amount->Draw(1);
 }

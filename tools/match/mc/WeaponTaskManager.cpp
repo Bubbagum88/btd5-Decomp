@@ -6,7 +6,7 @@
 // MATCH 0x775cac _ZN18CWeaponTaskManager6RemoveEP11CWeaponTask
 // MATCH 0x775e04 _ZN18CWeaponTaskManager10DrawLayersEj
 // MATCH 0x775e60 _ZN18CWeaponTaskManager17ForgetGoneTargetsEv
-// MATCH 0x775eb4 _ZNK18CWeaponTaskManager10GetInRangeEiRK4Vec2fRNSt6__ndk16vectorIP11CWeaponTaskNS3_9allocatorIS6_EEEE
+// MATCH 0x775eb4 _ZNK18CWeaponTaskManager10GetInRangeEiRK5CVec2fRNSt6__ndk16vectorIP11CWeaponTaskNS3_9allocatorIS6_EEEE
 // MATCH 0x775f98 _ZN18CWeaponTaskManagerD2Ev
 // MATCH 0x7760a4 _ZN18CWeaponTaskManagerD0Ev
 // MATCH 0x7759e4 _ZN13ObjectManagerIP11CWeaponTaskE5ClearEv
@@ -82,7 +82,7 @@ void CWeaponTaskManager::ForgetGoneTargets() {
     if (!(*i)->done) CBloonManager::ForgetGone((*i)->GetTarget());
 }
 
-void CWeaponTaskManager::GetInRange(int kind, const Vec2 &at, float radius, std::vector<CWeaponTask *> &out) const {
+void CWeaponTaskManager::GetInRange(int kind, const CVec2 &at, float radius, std::vector<CWeaponTask *> &out) const {
   for (unsigned i = 0; i < objects.size(); ++i) {
     CWeaponTask *t = objects[i];
     if (t->kind == kind && (t->GetPosition() - at).LengthSquared() <= radius * radius) out.push_back(t);

@@ -11,8 +11,9 @@
 // MATCH 0x8fefac _ZN18CSlowTowersAbility10DrawTowersEv
 // MATCH 0x8ff010 _ZN18CSlowTowersAbility4DrawEv
 // MATCH 0x8ff024 _ZN18CSlowTowersAbility4SlowEP10CBaseTower
-// MATCH 0x8ff244 _ZN18CSlowTowersAbility2OnEP18CTowerRemovedEventPb
-// MATCH 0x8ff30c _ZThn32_N18CSlowTowersAbility2OnEP18CTowerRemovedEventPb
+// MATCH 0x8ff244 _ZN18CSlowTowersAbility11HandleEventEP18CTowerRemovedEventRb
+// MATCH 0x8ff30c _ZThn32_N18CSlowTowersAbility11HandleEventEP18CTowerRemovedEventRb
+// MATCH 0x8ff3d4 _ZNSt6__ndk16vectorI13AffectedTowerNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 #include "bloon_ability.h"
 #include "profile.h"
 #include "weapon_task.h"
@@ -46,9 +47,9 @@ CSlowTowersAbility::CSlowTowersAbility(BattleSystems *s, CBloon *b, unsigned t, 
   for (size_t i = 0; i < scales.size(); ++i) scales[i] += round / 100.f;
   LoadShader("default_cutout", "", "");
   sprite.reset(new CCompoundSprite(
-      Vec2(0, 0), s->textures->GetCompoundSprite("Assets/JSON/WeaponSprites/", "SupplyDropAbility.json", true), 0));
+      CVec2(0, 0), s->textures->GetCompoundSprite("Assets/JSON/WeaponSprites/", "SupplyDropAbility.json", true), 0));
   sprite->visible = false;
-  sprite->SetScale(Vec2(2, 2));
+  sprite->SetScale(CVec2(2, 2));
   sprite->SetShader(shaders.cutout);
 }
 
@@ -134,13 +135,13 @@ void CSlowTowersAbility::Slow(CBaseTower *tower) {
   t.modifier = tower->modifiers.Add(m, 1);
   t.left = kSlowTime;
   t.effect = new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonAbilitySprites/", "slow_fx.json", true), 0);
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonAbilitySprites/", "slow_fx.json", true), 0);
   t.effect->timeline->Loop(false);
   t.effect->MoveTo(tower->GetPosition());
   slowed.push_back(t);
 }
 
-void CSlowTowersAbility::On(CTowerRemovedEvent *event, bool *stop) {
+void CSlowTowersAbility::HandleEvent(CTowerRemovedEvent *event, bool &stop) {
   for (std::vector<AffectedTower>::iterator i = slowed.begin(); i != slowed.end(); ++i)
     if (i->tower == event->tower) {
       CCompoundSprite *effect = i->effect;

@@ -43,8 +43,8 @@ public:
   ~CBloonEffects();                                // 0x75bb6c
   void Update(const float &dt);                    // 0x75bc90
   void Draw();                                     // 0x75bd28
-  void AddPop(const Vec2 &at);                     // 0x75bdc0
-  void AddSpark(const Vec2 &at, float angle);      // 0x75be7c
+  void AddPop(const CVec2 &at);                     // 0x75bdc0
+  void AddSpark(const CVec2 &at, float angle);      // 0x75be7c
   void Clear();                                    // 0x75bf38
 private:
   struct Effect {
@@ -59,6 +59,7 @@ class C_GameSFXManager {
 public:
   static C_GameSFXManager *Get();                  // 0x768ab8
   int Find(const std::string &name);               // 0x76991c
+  void SetUnknown(int kind, bool on);              // 0x768fa8
   void Play(int sound);                            // 0x768c74
 };
 struct ScreenSize {
@@ -68,7 +69,7 @@ struct ScreenSize {
   char pad30[0x10];
   int device;                  // +0x40, 0 = phone, 1 = iPad
   int unknown44;               // a width
-  char pad48[4];
+  int unknown48;               // a height
   int wideWidth;               // +0x4c, name guessed
   char pad50[0x10];
   bool unknown60;
@@ -104,13 +105,13 @@ public:
   void MakeEffects();                              // 0x7073b8
   void LoadSounds();                               // 0x70b550
   // The furthest, the least far, the strongest and the closest bloon that the filter accepts.
-  CBloon *FindFirst(const Vec2 &at, float range);      // 0x707410
-  CBloon *FindLast(const Vec2 &at, float range);       // 0x707788
-  CBloon *FindStrongest(const Vec2 &at, float range);  // 0x707b18
-  CBloon *FindClosest(const Vec2 at, float range);     // 0x708000
+  CBloon *FindFirst(const CVec2 &at, float range);      // 0x707410
+  CBloon *FindLast(const CVec2 &at, float range);       // 0x707788
+  CBloon *FindStrongest(const CVec2 &at, float range);  // 0x707b18
+  CBloon *FindClosest(const CVec2 at, float range);     // 0x708000
   CBloon *FindFirstOnScreen();                         // 0x707df0
   CBloon *FindStrongestOnScreen();                     // 0x708848
-  void GetBloonsInRange(const Vec2 at, float range, std::vector<CBloon *> &out);  // 0x708278
+  void GetBloonsInRange(const CVec2 at, float range, std::vector<CBloon *> &out);  // 0x708278
   void RemoveAll();                                // 0x708c74
   void Draw(unsigned layers);                  // 0x708d48
   void DrawEffects();                              // 0x708da0
@@ -124,7 +125,7 @@ public:
   ByStrength byStrength[24][16];      // +0x1870
   ByDistance bigByDistance;           // +0x3070, bloons that are larger than a cell
   ByStrength bigByStrength;           // +0x3080
-  Vec2 cell;                          // +0x3090
+  CVec2 cell;                          // +0x3090
   int popSound;                       // +0x3098
   int frozenHitSound, ceramicHitSound, metalHitSound, moabHitSound;
   int moabPopSound;                   // +0x30ac

@@ -10,8 +10,8 @@
 enum eReachability { kUnknown, kWiFi, kCellular };
 
 typedef unsigned short tPortNumber;
-bool AssertFailed(int a, const char *message, const char *file, const char *function, int line);  // 0x752920
-#define CHECK(condition, message, line) ((condition) || AssertFailed(0, message, SOURCE, __PRETTY_FUNCTION__, line))
+bool _NKAssert(bool condition, const char *message, const char *file, const char *function, int line);  // 0x752920
+#define CHECK(condition, message, line) ((condition) || _NKAssert(0, message, SOURCE, __PRETTY_FUNCTION__, line))
 
 class CLegacyNetworkQueueImpl : public CLegacyNetConnectionManager::IConnectionDelegate {
 public:
@@ -56,22 +56,7 @@ public:
   bool watchReachability;                           // +0x14a
 };
 
-class CTransitionalNetworkQueueImpl {
-public:
-  CTransitionalNetworkQueueImpl(std::shared_ptr<class CConnectionManager> manager, const float receiveTimeout, const float pingInterval,
-                                const tPortNumber port, const bool watchReachability);  // 0x860344
-  void Disconnect(int reason, bool now);            // 0x8605a8
-  bool IsConnected() const;                         // 0x860f70
-  SNetworkHost GetHost() const;                     // 0x860f80
-  void Send(const CNetworkMessage &message);        // 0x860fd8
-  void Update(int s, const float &dt);              // 0x860fe0
-  void SetReachability(eReachability now);          // 0x861204
-  bool Receive(CNetworkMessage &message);           // 0x86128c
-  bool PopLatency(double &seconds);                 // 0x86138c
-
-  char unknown[0x200];
-};
-
+class CTransitionalNetworkQueueImpl;                // transitional_queue.h
 struct SImpl;                                       // in LegacyNetworkQueue.cpp
 
 class CLegacyNetworkQueue {

@@ -45,6 +45,7 @@ public:
   float RoundSpeedBonus(int round) const;
   unsigned char GetUpgradeCap(const std::string &tower, unsigned char path) const;
   bool IsUpgradeUnlocked(const std::string &name) const;
+  int GetUpgradePrice(const class CBaseTower *tower, int base) const;  // 0x4b1b84
   int GetUpgradePrice(const Tower &tower, unsigned pathA, unsigned pathB, unsigned base) const;
   int GetTowerPrice(const Tower &tower, const STowerInfo &def) const;
   float GetSpeedMultiplier() const;

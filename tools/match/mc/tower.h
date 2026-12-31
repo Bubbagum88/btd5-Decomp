@@ -11,7 +11,7 @@ struct Tower {
   V8(1) V8(2) V8(3) V8(4) V(50) V(51)
 #undef V8
 #undef V
-  virtual const Vec2 &GetPosition() const = 0;  // +0x118
+  virtual const CVec2 &GetPosition() const = 0;  // +0x118
   unsigned NextRandom();
 
   char pad8[0xf0];

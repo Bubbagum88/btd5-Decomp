@@ -1050,7 +1050,7 @@ void CGameScreen::Continue() {
     if (!profile->HasSeen(popup)) popups.push(new CPopupEvent(9));
   }
   CBaseScreen *hud = screens->Find("GameHudScreen");
-  if (hud) hud->Remove(hud);
+  if (hud) hud->Close(hud);
   speed = 1;
   systems->events->Dispatch(new CFastForwardUpdated(false));
   std::string file = CGameData::GetFileName(setup.mode);
@@ -1143,7 +1143,7 @@ void CGameScreen::Continue() {
 // Starts the round again from the saved game.
 void CGameScreen::ResetRound() {
   CBaseScreen *hud = screens->Find("GameHudScreen");
-  if (hud) hud->Remove(hud);
+  if (hud) hud->Close(hud);
   systems->Clear();
   LoadMap(setup.track, 0, true, setup.reverse, setup.classic);
   SetupGameRules(setup);

@@ -7,6 +7,7 @@
 // MATCH 0x6c2ae0 _ZN13CBloonFactory9GetByTypeEj
 // MATCH 0x6c2bb0 _ZN13CBloonFactory4MakeENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x6c2cdc _ZN20CBloonAbilityFactory9GetByTypeEj
+// MATCH 0x6c3a24 _ZNSt6__ndk16vectorIP6CBloonNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
 #include "bloon.h"
 #include "status_effect.h"
 #include "logger.h"
@@ -46,7 +47,7 @@ SBloonInfo *CBloonFactory::Create(const json_spirit::mObject &object) {
   SBloonInfo *info = 0;
   try {
     reader.SetObject(object);
-    CBloon *bloon = new CBloon(0, Vec2(0, 0));
+    CBloon *bloon = new CBloon(0, CVec2(0, 0));
     info = new SBloonInfo;
     bloon->def = info;
     info->prototype = bloon;
@@ -84,7 +85,7 @@ SBloonInfo *CBloonFactory::Create(const json_spirit::mObject &object) {
     }
 
     float scale = 1;
-    if (reader.TryRead(scale, "Scale")) bloon->SetScale(Vec2(scale, scale));
+    if (reader.TryRead(scale, "Scale")) bloon->SetScale(CVec2(scale, scale));
     if (!reader.TryRead(info->radius, "Radius")) info->radius = scale * 13;
     reader.adjustmentScale = 0.625f;
     reader.propertyScale = 0.625f;
@@ -111,7 +112,7 @@ SBloonInfo *CBloonFactory::Create(const json_spirit::mObject &object) {
           health = whole / (files.size() + 1) * (files.size() - i);
         }
         info->damageSprites[health] =
-            new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite(folder, file, true), 0);
+            new CCompoundSprite(CVec2(0, 0), textures->GetCompoundSprite(folder, file, true), 0);
       }
       picture = (--info->damageSprites.end())->second->def;
     } else {
@@ -141,7 +142,7 @@ SBloonInfo *CBloonFactory::Create(const json_spirit::mObject &object) {
 CBloon *CBloonFactory::Instantiate(SBloonInfo *info) {
   if (!info) return 0;
   CBloon *from = info->prototype;
-  CBloon *b = new CBloon(0, Vec2(0, 0));
+  CBloon *b = new CBloon(0, CVec2(0, 0));
   b->def = info;
   b->systems = systems;
   b->SetSprite(from->CCompoundSprite::def, false, true);

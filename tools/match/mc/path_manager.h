@@ -28,14 +28,14 @@ public:
   void Clear();                                              // 0x90bf2c
   void AddModifier(IPathModifier *modifier);                 // 0x90c0d4
   // The path and the distance on it closest to `to`, at most `most` away.
-  bool FindClosest(const Vec2 &to, CPath *&path, float &distance, float most, bool notHidden) const;  // 0x90c154
+  bool FindClosest(const CVec2 &to, CPath *&path, float &distance, float most, bool notHidden) const;  // 0x90c154
   CPath *GetPath();                                          // 0x90c254, from the current entrance
   CPath *GetPath(const int &from, const int &to = -1, const bool &keep = true);  // 0x90c294
   CPath *GetKept(const int &from) const;
-  virtual void On(CBloonSpawnedEvent *event, bool *stop);    // 0x90c494
-  virtual void On(CRoundEndedEvent *event, bool *stop);      // 0x90c594
-  virtual void On(CRoundSetEvent *event, bool *stop);        // 0x90c5f8
-  bool Load(const std::string &name, const Vec2 &offset, bool reversed);  // 0x90c6c0
+  virtual void HandleEvent(CBloonSpawnedEvent *event, bool &stop);    // 0x90c494
+  virtual void HandleEvent(CRoundEndedEvent *event, bool &stop);      // 0x90c594
+  virtual void HandleEvent(CRoundSetEvent *event, bool &stop);        // 0x90c5f8
+  bool Load(const std::string &name, const CVec2 &offset, bool reversed);  // 0x90c6c0
   void SetSpawnNode(const int &index);                       // 0x90cba0
 
   BattleSystems *systems;                  // +0x30

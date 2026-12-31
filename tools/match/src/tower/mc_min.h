@@ -49,6 +49,9 @@ template <class T> struct MaskedCopy {
   static unsigned char kKeys[16][sizeof(T)];
 };
 
+template <class T> bool MaskedCopy<T>::ready;
+template <class T> unsigned char MaskedCopy<T>::kKeys[16][sizeof(T)];
+
 template <class T> class Obfuscated {
 public:
   Obfuscated() { Set(T()); }

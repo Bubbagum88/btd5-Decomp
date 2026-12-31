@@ -70,6 +70,7 @@ private:
   char pad8[0x10];
 public:
   bool visible;              // +0x18
+  void Show(bool v) { visible = v; }
 private:
   char pad19[7];
   CBasePositionableObject *parent;          // +0x20

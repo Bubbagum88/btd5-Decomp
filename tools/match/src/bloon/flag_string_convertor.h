@@ -61,13 +61,13 @@ inline std::string CFlagStringConvertor::Name(unsigned category, unsigned long v
   if (!c) return "";
   int i = -1;
   switch (c->kind) {
-  case kNumbers: i = value; break;
   case kFlags:
     while (value) {
-      value >>= 1;
       ++i;
+      value >>= 1;
     }
     break;
+  case kNumbers: i = value; break;
   }
   if (i < 0 || (size_t)i >= c->names.size()) return "INVALID";
   return c->names[i];

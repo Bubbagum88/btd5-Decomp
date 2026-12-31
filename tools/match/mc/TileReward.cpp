@@ -24,7 +24,7 @@ std::string SpecialItemName(const unsigned &item) {
 }
 
 void ApplyReward(CityScreen *screen, TileReward &reward) {
-  Profile *profile = screen->systems->profile;
+  CPlayerProfile *profile = screen->systems->profile;
   profile->CurrentCity().AddCash(reward.cash.Get());
   profile->CurrentCity().AddXP(reward.xp.Get(), "TileCapture");
   profile->AddBloonstones(reward.bloonstones.Get());
@@ -40,6 +40,6 @@ void ApplyReward(CityScreen *screen, TileReward &reward) {
   profile->CurrentCity().AddHonor(reward.honor.Get());
   profile->CurrentCity().SpendCash(reward.cashLoss.Get(), "PVP Loss");
   screen->systems->cityManager->BreakBuildings(reward.damage.Get());
-  screen->systems->cityManager->UpdateAfterBattle();
+  screen->systems->cityManager->ApplyCapacityItems();
   profile->Save(false);
 }

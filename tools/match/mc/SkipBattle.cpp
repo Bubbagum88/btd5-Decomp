@@ -17,17 +17,6 @@
 
 SGameScreenPacket::~SGameScreenPacket() {}
 
-struct SAttackResults {
-  SAttackResults()
-      : skipped(false), won(false), unknown4(0), unknown8(0), unknownc(0), unknown10(0), unknown14(0) {
-    memset(rest, 0, sizeof rest);
-  }
-  bool skipped, won;
-  int unknown4, unknown8, unknownc, unknown10, unknown14;
-  std::map<int, int> unknown18;     // its types are not known
-  char rest[0x54];                  // the first word is the source of the battle
-};
-
 struct SPanelData {
   SPanelData() : unknown8(true) {}
   virtual ~SPanelData() {}
@@ -44,7 +33,7 @@ struct SVictoryPanelData : SPanelData {
   std::vector<int> unknown30;       // its type is not known
 };
 
-class CPanelInitEvent : public GameEvent {
+class CPanelInitEvent : public IEvent {
 public:
   CPanelInitEvent(int p, boost::shared_ptr<SPanelData> d) : panel(p), data(d), unknown20(false), unknown21(false) {}
   virtual ~CPanelInitEvent() {}
@@ -59,37 +48,37 @@ void OpenBattle(CityScreen *screen, int);  // 0xa65360
 void StartOrSkipBattle(CityScreen *screen, bool skip) {
   if (skip) {
     CCityManager *m = screen->systems->cityManager;
-    const CTile *tile = screen->grid->GetTile(GridPoint(m->position));
+    const CTile *tile = screen->grid->GetTile(GridPoint(m->attack.position));
     SGameScreenPacket packet;
     SetupTileBattle(screen, packet, false, 0);
     screen->results = boost::make_shared<SAttackResults>();
     screen->results->skipped = true;
     screen->results->won = true;
-    screen->results->unknown4 = 1;
+    screen->results->roundsBeaten = 1;
     screen->results->unknown8 = 1;
-    screen->results->unknownc = 0;
+    screen->results->rounds = 0;
     screen->results->unknown14 = 1;
-    *(int *)screen->results->rest = m->battleSource;
+    *(int *)screen->results->rest = m->attack.source;
 
     boost::shared_ptr<SVictoryPanelData> data = boost::make_shared<SVictoryPanelData>();
     data->setup = (char *)m + 8;
     data->results = screen->results.get();
-    if (tile && tile->Chest() && !m->endless2) {
+    if (tile && tile->Chest() && !m->attack.endless2) {
       *(unsigned *)(data->setup + 0x78) = screen->systems->modifiers->PickRandomItem(tile->Chest())->bit;
       if (screen->systems->profile->CityLevel() >= 12) {
         float roll = rand() / (RAND_MAX + 1.0);
         if (roll <= 0.1f) {
-          screen->systems->profile->ancientPacks += 1;
-          screen->systems->profile->packs += 1;
+          screen->systems->profile->packs[1] += 1;
+          screen->systems->profile->packs[0] += 1;
           data->packs = 1;
           data->ancientPacks = 1;
         } else {
-          screen->systems->profile->packs += 1;
+          screen->systems->profile->packs[0] += 1;
           data->packs = 1;
         }
       }
     }
-    screen->bus->Post(new CPanelInitEvent(2, data));
+    screen->bus->Send(new CPanelInitEvent(2, data));
   } else {
     screen->unknown928 = false;
     OpenBattle(screen, 0);

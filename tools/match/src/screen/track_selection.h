@@ -8,6 +8,7 @@ float Lerp(const float &from, const float &to, const float &t);  // 0x821f4c
 
 class CBaseScrollerItem : public CBasePositionableObject {
 public:
+  CBaseScrollerItem();                             // 0x75fd04
   virtual ~CBaseScrollerItem();
   virtual void UpdateTouch(const float &dt, const Vec2 &at);  // slot 48
   CDynamicScroller *GetScroller() const { return scroller; }

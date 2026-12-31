@@ -117,7 +117,7 @@
 // MATCH 0x3b4900 _ZN15CNetworkMessage5WriteERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x3b4a88 _ZN9LegacyNet24CGameEventNetworkMessageD0Ev
 // MATCH 0x3b4ad4 _ZN9LegacyNet24CGameEventNetworkMessage6DecodeERK15CNetworkMessage
-// MATCH 0x3b4d34 _ZNSt6__ndk16vectorIcNS_9allocatorIcEEE6assignIPcEENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIcNS_15iterator_traitsIS7_E9referenceEEE5valueEvE4typeES7_S7_
+// MATCH 0x3b4d34 _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6assignIPhEENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIhNS_15iterator_traitsIS7_E9referenceEEE5valueEvE4typeES7_S7_
 // MATCH 0x3b4e74 _ZNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEE3strERKNS_12basic_stringIcS2_S4_EE
 // MATCH 0x3b4f98 _ZN17CGameNetworkEventIL17eNetworkEventType1EED0Ev
 // MATCH 0x3b4f9c _ZN17CGameNetworkEventIL17eNetworkEventType2EED0Ev
@@ -177,21 +177,14 @@
 #include "network_message.h"
 #include "network_events.h"
 
+class CLegacyNetworkQueue {                         // legacy_queue.h has the whole class
+public:
+  void Send(const CNetworkMessage &message);        // 0x7cb2e8
+};
+
 #define LOG(line, ...) Logger::Get().Log(SOURCE, __PRETTY_FUNCTION__, line, __VA_ARGS__)
 
 namespace LegacyNet {
-class CGameEventNetworkMessage : public CNetworkMessage {
-public:
-  CGameEventNetworkMessage(const std::string &p) {
-    CNetworkMessage::Write("GE", p);
-  }
-  virtual bool Decode(const CNetworkMessage &message) {
-    data = message.data;
-    std::string kind;
-    return Read(kind) && kind == "GE" && Read(payload);
-  }
-  std::string payload;                              // +0x40
-};
 // A message of a kind, from the bytes of any message.
 template <class T> struct CReceived {
   CReceived(const CNetworkMessage &raw) : message("") { valid = message.Decode(raw); }

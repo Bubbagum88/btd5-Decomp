@@ -6,7 +6,7 @@
 // MATCH 0x56d13c _ZN16CCreateTowerTaskD0Ev
 // NEAR  0x56d1a0 _ZThn416_N16CCreateTowerTaskD0Ev
 // MATCH 0x56d210 _ZN16CCreateTowerTask4DrawEv
-// NEAR  0x56d214 _ZN16CCreateTowerTask4FireEP6CBloon4Vec2S2_
+// MATCH 0x56d214 _ZN16CCreateTowerTask4FireEP6CBloon4Vec2S2_
 // MATCH 0x56d690 _ZN16CCreateTowerTask2OnEP18CTowerRemovedEventPb
 // MATCH 0x56d6b0 _ZThn416_N16CCreateTowerTask2OnEP18CTowerRemovedEventPb
 // MATCH 0x56d6d4 _ZN16CCreateTowerTask6UpdateERKf
@@ -61,7 +61,8 @@ void CCreateTowerTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
   towers->changed = true;
   std::vector<CWeaponTask *> tasks;
   factory->GetChildren(this, tasks, 0);
-  for (std::vector<CWeaponTask *>::iterator i = tasks.begin(), end = tasks.end(); i != end; ++i) {
+  std::vector<CWeaponTask *>::iterator i = tasks.begin(), end = tasks.end();
+  for (; i != end; ++i) {
     CWeaponTask *t = *i;
     SetUp(t);
     systems->tasks->Add(t);

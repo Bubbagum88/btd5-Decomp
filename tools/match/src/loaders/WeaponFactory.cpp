@@ -76,7 +76,7 @@ SWeaponInfo *CWeaponFactory::Create(const json_spirit::mObject &object) {
     reader.TryRead(w->manual, "ManuallyFired");
     reader.TryRead(w->needsTarget, "RequiresTargetToFire");
     reader.TryRead(w->mostTasks, "TaskLimit");
-    reader.TryRead(w->announced, "AllowFiringOnlyOnRoundStart");
+    reader.TryRead(w->reloadsEachRound, "AllowFiringOnlyOnRoundStart");
     reader.TryRead(w->mostAmmo, "TotalAmmo");
     reader.TryRead(w->ammo, "RemainingAmmo");
     reader.TryRead(w->bankSize, "MaxMoney");
@@ -1215,7 +1215,7 @@ void CWeaponFactory::FindSprites(std::vector<SSpriteInfo *> &out, const std::vec
 void CWeaponFactory::ApplyUpgrade(CWeapon *weapon, const json_spirit::mObject &changes, uint32 path) {
   if (!weapon) return;
   // The casts make the copies that the game has.
-  SWeaponInfo *info = GetInfo((unsigned long)weapon->GetTower()->type, weapon->type);
+  SWeaponInfo *info = GetInfo((unsigned long)weapon->GetTower()->type, (uint32)weapon->type);
   try {
     reader.SetObject(changes);
     json_spirit::mArray tasks;

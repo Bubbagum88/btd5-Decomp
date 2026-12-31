@@ -1,16 +1,16 @@
-// MATCH 0xb1ce28 _Z12CirclesTouchRK4Vec2RKfS1_S3_
-// MATCH 0xb1ce58 _Z10RayTouchesRK4Vec2S1_S1_RKf
+// MATCH 0xb1ce28 _Z12CirclesTouchRK5CVec2RKfS1_S3_
+// MATCH 0xb1ce58 _Z10RayTouchesRK5CVec2S1_S1_RKf
 #include "vec2.h"
 
-bool CirclesTouch(const Vec2 &a, const float &radiusA, const Vec2 &b, const float &radiusB) {
+bool CirclesTouch(const CVec2 &a, const float &radiusA, const CVec2 &b, const float &radiusB) {
   float distance = (a - b).LengthSquared();
   float r = radiusA + radiusB;
   return distance <= r * r;
 }
 
 // The line from `from` to `from + step` and a circle.
-bool RayTouches(const Vec2 &from, const Vec2 &step, const Vec2 &at, const float &radius) {
-  Vec2 d = from - at;
+bool RayTouches(const CVec2 &from, const CVec2 &step, const CVec2 &at, const float &radius) {
+  CVec2 d = from - at;
   float a = step.LengthSquared();
   float b = 2 * d.Dot(step);
   float c = d.LengthSquared() - radius * radius;

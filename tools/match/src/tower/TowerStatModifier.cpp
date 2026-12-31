@@ -62,6 +62,7 @@
 // MATCH 0x4bd2bc _ZNK14CModifierStack10GetDisplayEP15CCompoundSprite
 // MATCH 0x4bd368 _ZNK14CModifierStack14GetBaseDisplayEP15CCompoundSprite
 // MATCH 0x4bd4ec _ZNK14CModifierStack14IsWeaponActiveERKbiPK11CWeaponSlot
+// NEAR  0x4bd414 _ZNK14CModifierStack10HasDisplayERKb
 // NEAR  0x4bd764 _ZNK14CModifierStack16IsSubtaskEnabledERKbiRK11SubtaskPath
 // MATCH 0x4bda84 _ZNK14CModifierStack17GetPlacementWidthERKf
 // MATCH 0x4bdb34 _ZNK14CModifierStack18GetPlacementHeightERKf
@@ -69,6 +70,7 @@
 // MATCH 0x4bdc98 _ZNK18CTowerStatModifier18HasEnabledSubtasksEv
 // MATCH 0x4bdca8 _ZNK14CModifierStack19HasDisabledSubtasksEv
 // MATCH 0x4bdd5c _ZNK18CTowerStatModifier19HasDisabledSubtasksEv
+// MATCH 0x4bdd6c _ZN14CModifierStack7PrepareEv
 // MATCH 0x4bdd70 _ZN14CModifierStackD0Ev
 // MATCH 0x4bdddc _ZN14CModifierStack7OnAddedEP10CBaseTower
 // MATCH 0x4bdde0 _ZN14CModifierStack13DeleteSpritesEv
@@ -323,3 +325,4 @@ bool CModifierStack::HasDisabledSubtasks() const {
   }
   return false;
 }
+void CModifierStack::Prepare() {}

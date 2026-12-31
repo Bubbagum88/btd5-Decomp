@@ -4,7 +4,7 @@
 // MATCH 0x779c90 _ZNK6CBloon8GetSpeedEv
 // MATCH 0x77ab10 _ZNK6CBloon8WasHitByERK10Projectile
 // MATCH 0x77ab94 _ZNK6CBloon13HasReachedEndEv
-// MATCH 0x779654 _ZN6CBloonC2EP18SCompoundSpriteDef4Vec2
+// MATCH 0x779654 _ZN6CBloonC2EP18SCompoundSpriteDef5CVec2
 // MATCH 0x77982c _ZN6CBloonD2Ev
 // MATCH 0x779c3c _ZN6CBloonD0Ev
 // MATCH 0x779944 _ZN6CBloon8PopLayerEb
@@ -19,6 +19,9 @@
 // NEAR  0x77a6d0 _ZN6CBloon10TakeDamageEfjb
 // MATCH 0x77ab54 _ZNK6CBloon8WasHitByEj
 // MATCH 0x77abc0 _ZN6CBloon13SetPropertiesEj
+// MATCH 0x69ab94 _ZNSt6__ndk16__treeINS_12__value_typeIiP15CCompoundSpriteEENS_19__map_value_compareIiS4_NS_4lessIiEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
+// MATCH 0x69abe0 _ZNSt6__ndk16__treeINS_12__value_typeIifEENS_19__map_value_compareIiS2_NS_4lessIiEELb1EEENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
+// MATCH 0x77aec4 _ZNSt6__ndk16__treeINS_12__value_typeIjP13CStatusEffectEENS_19__map_value_compareIjS4_NS_4lessIjEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
 #include "bloon.h"
 #include "status_effect.h"
 
@@ -52,7 +55,7 @@ bool CBloon::HasReachedEnd() const { return distance >= path->Length(); }
 
 static int bloonCount;  // 0x15a19a0
 
-CBloon::CBloon(SCompoundSpriteDef *d, Vec2 at)
+CBloon::CBloon(SCompoundSpriteDef *d, CVec2 at)
     : CCompoundSprite(at, d, 0), def(0), regrowType(0), statusFlags(0),
       statusImmunity(0), damageImmunity(0), abilities(0), layer(1), properties(0),
       offTrack(false), flag297(false), popped(false), givesCash(true), flag29a(true), health(1),

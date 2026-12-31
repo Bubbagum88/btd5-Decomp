@@ -208,8 +208,8 @@ public:
   void RemoveFakeSubscription(int type);                                  // 0x4a9358
   FakeSubscription *GetFakeSubscription(int type) const;                       // 0x4a9438
 
-  std::string GetAchievementId(std::string name) const {
-    std::map<std::string, std::string>::const_iterator i = achievementIds.find(name);
+  std::string GetAchievementId(std::string name) {
+    std::map<std::string, std::string>::iterator i = achievementIds.find(name);
     if (i != achievementIds.end()) return i->second;
     return name;
   }

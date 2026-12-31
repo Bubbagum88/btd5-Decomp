@@ -69,7 +69,7 @@ struct STowerInfo {
   std::vector<UpgradeLevel> levels[2];         // +0x80, UpgradeGateway
   std::vector<std::string> weapons;            // +0xb0, DefaultWeapons
   std::vector<bool> activeWeapons;             // +0xc8, ActiveWeaponSlots, all if there is no list
-  std::vector<Vec2> weaponOffsets;             // +0xe0, WeaponOffsets
+  std::vector<CVec2> weaponOffsets;             // +0xe0, WeaponOffsets
   std::vector<std::string> upgrades[2];        // +0xf8, Upgrades, names
   std::vector<std::string> aircraft;           // +0x128, AircraftList
   std::vector<unsigned> targetModes;           // +0x140, that the player can choose
@@ -91,9 +91,11 @@ public:
   int GetTowerPrice(const Tower &tower, const STowerInfo &def) const;
   float GetSpeedMultiplier() const;
   float GetCashMultiplier() const;                                 // 0x859688
+  signed char GetBloonShift(unsigned bloon) const;                 // 0x859614, by flag
   float BloonHealthMultiplier(unsigned bloon, int round) const;
   void AddTowerCostModifier(TowerId id, float scale);
   void AddRoundEndCashBoost(float v);
+  double GetRoundEndCash(double money) const;                       // 0x859b98, parameter guessed
   void AddUpgradeCostModifier(TowerId id, CostModifier m);
 
   float PriceMultiplier(TowerId id) const {
@@ -116,24 +118,38 @@ public:
     return cost;
   }
 
-  char pad0[0xc];
+  CGameRules(struct SGameRulesInfo *info);                         // 0x8589e4
+
+  float scale0;                // +0x0, 1, or 2 when systems +0x58 has its flag +0x2c off
+  bool canSave, canEarnMoney, pauseBetweenRounds;  // +0x4
+  int targetRound;             // +0x8
   float costScale;             // +0xc
-  char pad10[4];
+  float sellPriceScale;        // +0x10
   float speedBonusScale;       // +0x14
   float speedMultiplier;       // +0x18
-  char pad1c[0x3c];
+  char pad1c[4];
+  int towerLifespan;           // +0x20, rounds, -1 = no limit
+  int consumeMostExpensiveTowerRounds;  // +0x24, -1 = never
+  int moneyPerRound;           // +0x28
+  bool towersAutoUpgrade;      // +0x2c
+  int loseLivesGracePeriod, loseLivesTimer;  // +0x30
+  char pad38[0x18];
+  unsigned camoBloons;         // +0x50, these bloons are always camo
+  bool noRegen;                // +0x54
   float moabHealth, moabHealthBonus;  // +0x58, multipliers for MOAB-class bloons, not for bosses
   float moabSpeed;             // +0x60, for MOAB-class bloons
   float roundEndCashBoost;     // +0x64
-  char pad68[8];
+  float abilityBoostChance;    // +0x68
+  int abilityBoostTier;        // +0x6c
   float extraPierce;           // +0x70
-  char pad74[4];
+  float extraPierceDuration;   // +0x74
   float cooldownScale;         // +0x78
   char pad7c[0x4c];
   std::map<unsigned, float> bloonHealth;                            // +0xc8
   std::map<TowerId, float> priceMultipliers;                        // +0xe0
   std::vector<std::string> unlockedUpgrades;                        // +0xf8
-  char pad110[0x48];
+  char pad110[0x30];
+  std::vector<signed char> bloonShifts;                             // +0x140, by bloon: how many kinds stronger or weaker
   std::map<std::string, std::vector<unsigned char> > upgradeCaps;   // +0x158
   std::map<TowerId, std::vector<CostModifier> > upgradeModifiers;   // +0x170
   std::map<TowerId, std::vector<float> > towerModifiers;            // +0x188

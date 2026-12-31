@@ -182,8 +182,11 @@ public:
   CColour colours[4];                            // +0x20
   char pad30[8];
 };
+struct SGlobalData { char pad0[0x18]; std::string name; };
+struct SFontPages { std::vector<SGlobalData *> textures; };
 class CFont {
 public:
+  boost::shared_ptr<SFontPages> GetPages() const;  // 0x79cd98, name is a guess
   float GetLineHeight() const;                     // 0x79ce08, name is a guess
 };
 class CFontManager {

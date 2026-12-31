@@ -2,7 +2,7 @@
 // MATCH 0xa48c8c _ZN20CMoveToTouchMovementD2Ev
 // MATCH 0xa48ce8 _ZN20CMoveToTouchMovementD0Ev
 // MATCH 0xa48d4c _ZNK20CMoveToTouchMovement5CloneEv
-// MATCH 0xa48d9c _ZN20CMoveToTouchMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
+// MATCH 0xa48d9c _ZN20CMoveToTouchMovement5StartEP11CWeaponTaskP6CBloonR5CVec2S5_
 // MATCH 0xa48e5c _ZN20CMoveToTouchMovement6UpdateERKf
 #include "movement.h"
 
@@ -47,7 +47,7 @@ CMoveToTouchMovement::~CMoveToTouchMovement() {
 }
 CWeaponTaskMovement *CMoveToTouchMovement::Clone() const { return new CMoveToTouchMovement(*this); }
 
-void CMoveToTouchMovement::Start(CWeaponTask *t, CBloon *bloon, Vec2 &at, Vec2 &dir) {
+void CMoveToTouchMovement::Start(CWeaponTask *t, CBloon *bloon, CVec2 &at, CVec2 &dir) {
   CWeaponTaskMovement::Start(t, bloon, at, dir);
   if (task && !task->done) {
     CGameHudScreen *h = task->systems->screens->Find("GameHudScreen");
@@ -59,10 +59,10 @@ void CMoveToTouchMovement::Start(CWeaponTask *t, CBloon *bloon, Vec2 &at, Vec2 &
 void CMoveToTouchMovement::Update(const float &dt) {
   if (task && !task->done) {
     goal = task->tower->GetAim();
-    Vec2 d = goal - task->GetPosition();
+    CVec2 d = goal - task->GetPosition();
     d.Normalise();
-    Vec2 step = d * speed * dt;
-    Vec2 to = step + task->GetPosition();
+    CVec2 step = d * speed * dt;
+    CVec2 to = step + task->GetPosition();
     if (d.Dot(goal - to) < 0) to = goal;
     task->MoveTo(to);
   }

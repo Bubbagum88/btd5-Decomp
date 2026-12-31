@@ -3,9 +3,9 @@
 // MATCH 0xa310b0 _ZN16CChainWeaponTaskD2Ev
 // MATCH 0xa31260 _ZN16CChainWeaponTaskD0Ev
 // MATCH 0xa31284 _ZN16CChainWeaponTask4JumpEPNS_4LinkE
-// MATCH 0xa317a0 _ZN16CChainWeaponTask7AddLineE4Vec2S0_P6CBloonP11CThickLines
-// MATCH 0xa3192c _ZN16CChainWeaponTask3HitEP6CBloonPNS_4LinkE4Vec2
-// MATCH 0xa31c48 _ZN16CChainWeaponTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa317a0 _ZN16CChainWeaponTask7AddLineE5CVec2S0_P6CBloonP11CThickLines
+// MATCH 0xa3192c _ZN16CChainWeaponTask3HitEP6CBloonPNS_4LinkE5CVec2
+// MATCH 0xa31c48 _ZN16CChainWeaponTask4FireEP6CBloon5CVec2S2_
 // NEAR  0xa31e54 _ZN16CChainWeaponTask6UpdateERKf
 // MATCH 0xa31f78 _ZN16CChainWeaponTask6FinishEv
 // MATCH 0xa31f84 _ZN16CChainWeaponTask4DrawEv
@@ -56,24 +56,24 @@ void CChainWeaponTask::Jump(Link *from) {
     if (!b->WasHitBy(hitId)) next = b;
   }
   if (next) {
-    Vec2 last = from->line->points.back().at;
+    CVec2 last = from->line->points.back().at;
     AddLine(last, next->GetPosition(), next, from->line);
     for (int i = 0; i < jumps; ++i) {
       --from->jumps;
-      Hit(next, from, Vec2(0, 0));
+      Hit(next, from, CVec2(0, 0));
     }
   }
 }
 
-void CChainWeaponTask::AddLine(Vec2 from, Vec2 to, CBloon *bloon, CThickLines *line) {
+void CChainWeaponTask::AddLine(CVec2 from, CVec2 to, CBloon *bloon, CThickLines *line) {
   static const float kWidth = 4;
-  Vec2 d = to - from;
+  CVec2 d = to - from;
   float distance = d.x * d.x + d.y * d.y;
   line->Add(from, kWidth);
   unsigned parts = distance < 200 ? 1 : 3;
   CBaseTower *t = tower;
   for (unsigned i = 1; i < parts; ++i) {
-    Vec2 p = from + (to - from) * ((float)i / (float)parts);
+    CVec2 p = from + (to - from) * ((float)i / (float)parts);
     p.x += (int)t->NextRandom() % 12 - 6;
     p.y += (int)t->NextRandom() % 12 - 6;
     line->Add(p, kWidth);
@@ -81,13 +81,13 @@ void CChainWeaponTask::AddLine(Vec2 from, Vec2 to, CBloon *bloon, CThickLines *l
   line->Add(to, kWidth);
 }
 
-void CChainWeaponTask::Hit(CBloon *bloon, Link *from, Vec2 at) {
+void CChainWeaponTask::Hit(CBloon *bloon, Link *from, CVec2 at) {
   if (!HasHit(bloon)) {
     for (std::vector<CWeaponTask *>::iterator i = children.begin(); i != children.end(); ++i) {
       CWeaponTask *t = (*i)->Clone();
       SetUp(t);
       systems->tasks->Add(t);
-      t->Fire(bloon, bloon->GetPosition(), Vec2(1, 1));
+      t->Fire(bloon, bloon->GetPosition(), CVec2(1, 1));
     }
     if (bloon->GetTypeFlag() < 0x1000) bloon->hitBy.Add(hitId);
     hitBloons.push_back(int(bloon->id));
@@ -101,7 +101,7 @@ void CChainWeaponTask::Hit(CBloon *bloon, Link *from, Vec2 at) {
     link->line = from->line;
     link->line->Build();
   } else {
-    link->line = new CThickLines(Vec2(0, 0), CColour(255, 255, 255, 255));
+    link->line = new CThickLines(CVec2(0, 0), CColour(255, 255, 255, 255));
     link->line->SetTexture(sprite->texture);
     link->line->SetInfo(sprite->GetSprite());
     AddLine(at, link->at, bloon, link->line);
@@ -111,7 +111,7 @@ void CChainWeaponTask::Hit(CBloon *bloon, Link *from, Vec2 at) {
   links.push_back(link);
 }
 
-void CChainWeaponTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CChainWeaponTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   hitId = NextHitId();
   if (!bloon) {
     Finish();

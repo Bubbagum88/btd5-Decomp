@@ -39,7 +39,7 @@
 // MATCH 0x7c3c50 _ZN5boost6threadC2INS_3_bi6bind_tIvNS_4_mfi3mf2IvN11CNetMgrImpl11CConnectionEmjEENS2_5list3INS2_5valueIPS7_EENSA_ImEENSA_IjEEEEEEEEOT_
 // MATCH 0x7c3d7c _ZL9LogPacketmPKhm
 // MATCH 0x7c41c0 _ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2EPKcm
-// MATCH 0x7c4254 _ZNSt6__ndk16vectorIcNS_9allocatorIcEEE6resizeEm
+// MATCH 0x7c4254 _ZNSt6__ndk16vectorIhNS_9allocatorIhEEE6resizeEm
 // MATCH 0x7c4370 _ZNSt6__ndk14listINS_6vectorIhNS_9allocatorIhEEEENS2_IS4_EEE9push_backERKS4_
 // MATCH 0x7c4430 _ZN11CNetMgrImpl11CConnection8SendDataERNSt6__ndk16vectorIhNS1_9allocatorIhEEEE
 // MATCH 0x7c4644 _ZN5boost4asio5writeINS0_19basic_stream_socketINS0_2ip3tcpENS0_21stream_socket_serviceIS4_EEEENS0_17mutable_buffers_1ENS0_6detail14transfer_all_tEEEmRT_RKT0_T1_RNS_6system10error_codeE
@@ -190,8 +190,8 @@
 
 #define SOURCE "Networking/Legacy/Multiplayer/LegacyNetConnectionManagerImpl.cpp"
 #define LOG(line, ...) Logger::Get().Log(SOURCE, __PRETTY_FUNCTION__, line, __VA_ARGS__)
-bool AssertFailed(int a, const char *message, const char *file, const char *function, int line);  // 0x752920
-#define CHECK(condition, message, line) ((condition) || AssertFailed(0, message, SOURCE, __PRETTY_FUNCTION__, line))
+bool _NKAssert(bool condition, const char *message, const char *file, const char *function, int line);  // 0x752920
+#define CHECK(condition, message, line) ((condition) || _NKAssert(0, message, SOURCE, __PRETTY_FUNCTION__, line))
 #define SAFE_DELETE(object) if (object) { delete object; object = NULL; }
 using boost::asio::ip::tcp;
 
@@ -498,7 +498,7 @@ uint32_t CNetMgrImpl::CConnection::Receive() {
           CNetworkMessage message;
           while (NKMulti::V1::DecodeNextMessage(buffer, sizeof(buffer), buffered, message)) {
             message.time = GetTime() * 1000.0;
-            message.id = ++s_messageCount;
+            message.id = CNetworkMessage::NextId();
             if (delegate) {
               delegate->OnMessage(handle, message);
               ++messages;
