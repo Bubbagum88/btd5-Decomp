@@ -21,7 +21,9 @@
 // MATCH 0x794e64 _ZN21CIAPSubscriptionEventD0Ev
 // MATCH 0x794ea0 _ZN21CIAPSubscriptionEvent7CanWaitEv
 // NEAR 0x790278 _ZN19DroidStoreInterface25UpdateTransactionCallbackERKNSt6__ndk16vectorI15DroidStoreOrderNS0_9allocatorIS2_EEEEb
-// SYM 0x791e2c _ZN19DroidStoreInterface16CompletePurchaseERK15DroidStoreOrderb
+// MATCH 0x791e2c _ZN19DroidStoreInterface16CompletePurchaseERK15DroidStoreOrderb
+// MATCH 0x792a18 _ZN19DroidStoreInterface18OnPurchaseVerifiedEPS_15DroidStoreOrderPK7NKError30NKResponsePaymentVerifyAndroid
+// MATCH 0x792f0c _ZN19DroidStoreInterface13CompleteOrderERK15DroidStoreOrder
 // MATCH 0x791cf0 _ZN19IAPCompletePurchaseC2ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_iS8_S8_S8_
 // MATCH 0x794cfc _ZN19IAPCompletePurchaseD2Ev
 // MATCH 0x794d8c _ZN19IAPCompletePurchaseD0Ev
@@ -52,6 +54,8 @@
 #include <map>
 #include "../loaders/md5wrapper.h"
 #include <cstdlib>
+#include <string>
+#include <boost/bind.hpp>
 #include "analytics.h"
 #include "app.h"
 #include "droid_store_interface.h"
@@ -105,6 +109,12 @@ public:
 };
 
 std::string gPayloadSalt;  // 0xbe6950, its value is set by the file's start-up code, which is not matched yet
+
+static inline bool Accepted(const NKError *error) {
+  if (!error) return true;
+  if (error->type == 3 && error->message == "ERR_PAYMENT_NOT_VALID") return false;
+  return error->type != 8;
+}
 
 static inline void Fail(CStoreInterface *store, std::string why) { store->Unknown40(why); }
 
@@ -617,4 +627,52 @@ bool DroidStoreInterface::_BuyProduct(const SProductDefinition &product, const s
     Unknown20(&error);
   }
   return success;
+}
+
+bool DroidStoreInterface::CompletePurchase(const DroidStoreOrder &order, bool restored) {
+  NKRequestPaymentVerifyAndroid request;
+  request.receipt = order.payload;
+  request.signature = order.signature;
+  request.isRestore = restored;
+  request.itemid = order.product;
+  request.nexusCreator = unknown90;
+  SProductDefinition *product = GetProduct(order.product);
+  if (product) {
+    request.currency = product->unknown60;
+    if (!product->unknown78.empty()) request.price = std::stoi(product->unknown78);
+  }
+  NKManager::Get()->GetModules()->GetIAPVerification()->VerifyAndroid(
+      request, boost::bind(&DroidStoreInterface::OnPurchaseVerified, this, order, _1, _2));
+  return true;
+}
+
+void DroidStoreInterface::OnPurchaseVerified(DroidStoreInterface *store, DroidStoreOrder order, const NKError *error,
+                                             NKResponsePaymentVerifyAndroid response) {
+  if (!store->unknown2b) {
+    store->ProductPurchased(order.product);
+    store->CompleteOrder(order);
+    return;
+  }
+  bool accepted = Accepted(error);
+  if (response.receipt.valid && accepted) {
+    if ((unsigned)order.state < 2) {
+      store->ProductPurchased(order.product);
+      store->CompleteOrder(order);
+    } else {
+      Failed(store, "Cancelled");
+    }
+  } else {
+    store->Unknown30();
+    Failed(store, "Cancelled");
+  }
+}
+
+void DroidStoreInterface::CompleteOrder(const DroidStoreOrder &order) {
+  SProductDefinition *product = GetProduct(order.product);
+  if (!product) return;
+  if (product->consumable) {
+    ConsumeOrders(std::vector<DroidStoreOrder>(1, order));
+  } else if (store == kGoogle && !order.acknowledged) {
+    AcknowledgeOrders(std::vector<DroidStoreOrder>(1, order));
+  }
 }
