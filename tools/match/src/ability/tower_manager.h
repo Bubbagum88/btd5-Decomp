@@ -125,4 +125,5 @@ public:
   CBaseTower *Make(std::string file, int player);  // 0x3e2730
   STowerInfo *GetInfoByType(unsigned long type);   // 0x390d24
   unsigned long GetProVersion(unsigned long type);  // 0x3df134
+  bool HasProVersion(unsigned long type);          // 0x3def70
 };

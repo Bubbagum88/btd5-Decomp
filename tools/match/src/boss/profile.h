@@ -22,6 +22,7 @@ class CLoc {
 public:
   std::string GetText(const std::string &key, const SLanguage *language = 0) const;  // 0x7d56e8
   std::string GetText(unsigned id, const SLanguage *language = 0) const;  // 0x7d5b10
+  bool HasText(const std::string &key) const;       // 0x7d5e10
   std::string FormatTime(unsigned long seconds) const;  // 0x7d5ecc
 };
 
@@ -61,6 +62,11 @@ public:
   void AddAgent(unsigned long type);                // 0x4778ac
   const float &GetTowerXP(const unsigned long &type) const;  // 0x475828
   const float &GetLabLevel(const std::string &name) const;   // 0x4756a4
+  void ClearQuests();                               // 0x4a6fd4
+  void RemoveQuest(std::string id);                 // 0x4a6fe0
+  void SetQuest(std::string id, bool rewarded, int startDay, int progress);  // 0x4897c0
+  struct SQuestProgress *GetQuest(std::string id) const;  // 0x4a70d8
+  int GetSpecialtyLevel(const std::string &file) const;      // 0x4a762c, 0 to 4
   bool IsTowerUnlocked(const unsigned long &type) const;     // 0x48a834
   char pad0[0x28];
   unsigned long rank;                               // +0x28

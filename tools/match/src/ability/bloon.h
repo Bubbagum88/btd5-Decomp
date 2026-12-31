@@ -147,7 +147,9 @@ struct CGameSystemPointers {        // CGameSystemPointers
   CRoundManager *rounds;       // +0xf8
   class CPathManager *paths;   // +0x100
   class CAircraftManager *aircraft;  // +0x108
-  char pad110[0x28];
+  char pad110[0x18];
+  class CDailyQuestManager *quests;  // +0x128
+  char pad130[8];
   class CTowerFactory *towerTypes;  // +0x138
   class CWeaponFactory *weapons[2];  // +0x140, by player
   CBloonFactory *bloonTypes;   // +0x150
