@@ -363,7 +363,8 @@ public:
 struct STrackProgress {
   char pad0[0x18];
   bool wonImpoppable, wonHard, wonMedium, wonEasy;  // +0x18, names are guesses
-  char pad1c[4];
+  bool wonReverse, wonClassic;                     // +0x1c, co-op only, from the medals of the track list
+  char pad1e[2];
   int plays;                                       // +0x20, a guess, 0 = the map counts as new
 };
 class CPlayerProfile {

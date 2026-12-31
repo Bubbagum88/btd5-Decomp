@@ -3,7 +3,7 @@
 // MATCH 0x61c1ac _GLOBAL__sub_I_CoopAvailableGameScreen.cpp
 // MATCH 0x61c6f8 _ZN24CCoopAvailableGameScreenC2EP19CGameSystemPointers
 // NEAR  0x61c7ac _ZN24CCoopAvailableGameScreen4InitEP11IScreenData
-// MATCH 0x61ced4 _ZN18CAvailableGameCardC2EP7CSpriteN5boost10shared_ptrI5CFontEEP15CCompoundSpriteP19CGameSystemPointersP15IButtonDelegateiNSt6__ndk112basic_stringIcNSC_11char_traitsIcEENSC_9allocatorIcEEEESI_S1_S5_
+// MATCH 0x61ced4 _ZN18CAvailableGameCardC2EP7CSpriteN5boost10shared_ptrI5CFontEEP15CCompoundSpriteP19CGameSystemPointersP15IButtonDelegateiNSt6__ndk112basic_stringIcNSC_11char_traitsIcEENSC_9allocatorIcEEEESI_P11SSpriteInfoS5_
 // MATCH 0x61d134 _ZN24CCoopAvailableGameScreen11UpdateInputERKf
 // MATCH 0x61d174 _ZN24CCoopAvailableGameScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x61d2d0 _ZThn392_N24CCoopAvailableGameScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
@@ -31,7 +31,7 @@ extern const CColour kColourWhite;                 // 0xb85208, name is a guess
 class CAvailableGameCard : public CCardUpgrades {
 public:
   CAvailableGameCard(CSprite *icon, boost::shared_ptr<CFont> font, CCompoundSprite *background, CGameSystemPointers *systems,
-                     IButtonDelegate *delegate, int index, std::string title, std::string text, CSprite *unknown,
+                     IButtonDelegate *delegate, int index, std::string title, std::string text, SSpriteInfo *unknown,
                      boost::shared_ptr<CFont> unknownFont)
       : CCardUpgrades(icon, font, background, systems, delegate, title, text, unknown, unknownFont, Vec2(0, -40)) {
     button->visible = false;
@@ -102,7 +102,7 @@ void CCoopAvailableGameScreen::UpdateInput(const float &dt) {
 
 void CCoopAvailableGameScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
   if (!button) return;
-  if (deck) deck->OnButton(button, event);
+  if (deck) deck->OnArrow(button, event);
   if (closeButton != button) {
     if (button->name != "CardButton") return;
     CBasePositionableObject *object = dynamic_cast<CBasePositionableObject *>(button)->GetParent();

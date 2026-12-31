@@ -12,6 +12,7 @@
 #include "../hud/screen.h"
 #include "../hud/systems.h"
 #include "../hud/text_object.h"
+#include "../hud/toggle_button.h"
 
 class CDeviceInfo {
 public:
@@ -53,19 +54,6 @@ public:
   char pad2d9[7];
 };
 
-// A check box.
-class CToggleButton : public CSpriteButton {
-public:
-  CToggleButton(CInput *input, IButtonDelegate *delegate, const std::string &name, SSpriteInfo *info, SSpriteInfo *icon,
-                SSpriteInfo *onIcon, bool on, const Vec2 &at, const Vec2 &unknown);  // 0x51e5f8
-  virtual ~CToggleButton();                        // 0x51e76c
-  virtual void SetAnchor(int place);               // 0x51e9e4
-  virtual void OnDeleteChildren();                 // 0x51e84c
-  bool IsOn() const;                               // 0x51e974
-  void SetOn(bool on);                             // 0x51e998
-  char pad240[0x290 - 0x240];
-};
-
 class CPopupScreenBase : public CBloonsBaseScreen, public IButtonDelegate {
 public:
   // How the buttons stand and look. Only what the menus set is known.
@@ -105,6 +93,8 @@ public:
   void AddOnTop(CBasePositionableObject *object, void *unknown2, bool unknown3, bool unknown4);  // 0x6a2c28, name is a guess
   void AddCorner(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
                  unsigned flips);                  // 0x6a2d84, name is a guess
+  void AddCornerBehind(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
+                       unsigned flips);            // 0x6a3084, name is a guess, the difference to AddCorner isn't traced
   void AddRow(CBasePositionableObject *object, void *unknown);  // 0x6a1528, name is a guess
   void SetRow(int row, int unknown2, int unknown3, float unknown4);  // 0x6a3f20, name is a guess
   void Layout();                                   // 0x6a43ac, name is a guess
