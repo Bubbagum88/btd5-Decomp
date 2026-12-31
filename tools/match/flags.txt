@@ -19,4 +19,4 @@
 -funwind-tables
 -std=c++11
 -w
--g                         # changes the place of nops and branches (CInput::Update 0x7afb38)
+-g                         # changes schedules and block starts, see btd5/docs/matching.md

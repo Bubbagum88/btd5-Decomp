@@ -8,20 +8,20 @@ inline float Positive(float v) { return v > 0 ? v : 0; }
 
 class CBloonAbility {
 public:
-  CBloonAbility(BattleSystems *systems, CBloon *bloon, unsigned type);  // 0x8fb5cc
+  CBloonAbility(CGameSystemPointers *systems, CBloon *bloon, unsigned type);  // 0x8fb5cc
   virtual ~CBloonAbility();
   virtual void Update(const float &dt) = 0;
   virtual void DrawTowers() = 0;
   virtual void Draw();
 
   CBloon *bloon;               // +0x8
-  BattleSystems *systems;      // +0x10
+  CGameSystemPointers *systems;      // +0x10
   unsigned type;               // +0x18
 };
 
 class CSpawnBloonAbility : public CBloonAbility {
 public:
-  CSpawnBloonAbility(BattleSystems *systems, CBloon *bloon, unsigned type, int count,
+  CSpawnBloonAbility(CGameSystemPointers *systems, CBloon *bloon, unsigned type, int count,
                      std::vector<unsigned> types);  // 0x8ff538
   virtual ~CSpawnBloonAbility();
   virtual void Update(const float &dt);
@@ -46,7 +46,7 @@ struct AffectedTower {
 class CStunTowersAbility : public CBloonAbility, public CObserver<CTowerRemovedEvent>,
                            public CObserver<CTowerSoldEvent> {
 public:
-  CStunTowersAbility(BattleSystems *systems, CBloon *bloon, unsigned type, int count,
+  CStunTowersAbility(CGameSystemPointers *systems, CBloon *bloon, unsigned type, int count,
                      std::vector<float> delays);  // 0x8ff990
   virtual ~CStunTowersAbility();
   virtual void Update(const float &dt);
@@ -76,7 +76,7 @@ public:
 
 class CSlowTowersAbility : public CBloonAbility, public CObserver<CTowerRemovedEvent> {
 public:
-  CSlowTowersAbility(BattleSystems *systems, CBloon *bloon, unsigned type, int count,
+  CSlowTowersAbility(CGameSystemPointers *systems, CBloon *bloon, unsigned type, int count,
                      std::vector<float> scales, std::vector<int> radii);  // 0x8fe3c0
   virtual ~CSlowTowersAbility();
   virtual void Update(const float &dt);
@@ -101,7 +101,7 @@ public:
 class CBossEmitter : public CBasePositionableObject {
 public:
   // CBossShieldEmitter, 0x7bd904
-  CBossEmitter(BattleSystems *systems, float interval, float b, float c, float d, float e, int count, bool inwards);
+  CBossEmitter(CGameSystemPointers *systems, float interval, float b, float c, float d, float e, int count, bool inwards);
   virtual ~CBossEmitter();
   void AddSprite(SSpriteInfo *s) { sprites.push_back(s); }
 
@@ -115,7 +115,7 @@ public:
 class CShieldAbility : public CBloonAbility, public CObserver<CBloonDamagedEvent>,
                        public CObserver<CBloonSparkEvent> {
 public:
-  CShieldAbility(BattleSystems *systems, CBloon *bloon, unsigned type, int count,
+  CShieldAbility(CGameSystemPointers *systems, CBloon *bloon, unsigned type, int count,
                  std::vector<float> shares);  // 0x8fb5f4
   virtual ~CShieldAbility();
   virtual void Update(const float &dt);

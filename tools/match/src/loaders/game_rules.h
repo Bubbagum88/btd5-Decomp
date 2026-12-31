@@ -1,6 +1,7 @@
 // The rules of a game mode: SGameRulesInfo is what its file holds, CGameRules is what a battle uses. The class names are in the
 // binary, member names follow the names in the files.
 #pragma once
+#include "tower.h"
 #include <algorithm>
 #include <map>
 #include <string>
@@ -85,21 +86,6 @@ struct SGameRulesInfo {
   float towerDiscount2, upgradeDiscount2;
 };
 
-struct TowerPriceModifier {
-  virtual ~TowerPriceModifier();
-  virtual void unknown2();
-  virtual void unknown3();
-  virtual float Apply(const float &price) const;    // vf4
-};
-class CBaseTower {
-public:
-  const TowerPriceModifier &Price() const { return price; }
-  char pad0[0x108];
-  unsigned long type;                               // +0x108, one bit
-  char pad110[0x8c];
-  unsigned worth;                                   // +0x19c, what has been paid for it
-  TowerPriceModifier price;                         // +0x1a0
-};
 struct STowerInfo {
   char pad0[0x38];
   unsigned cost;                                    // +0x38, BaseCost

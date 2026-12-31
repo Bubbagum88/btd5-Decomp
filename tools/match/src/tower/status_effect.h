@@ -1,0 +1,449 @@
+// What a tower's shot leaves on a bloon. Class names are in the binary, member names are ours.
+// Rules: btd5/docs/mechanics/status-effects.md, which holds for Monkey City unless
+// monkey-city/docs/status-effects.md says otherwise.
+#pragma once
+#include "geometry.h"
+#include <deque>
+#include <list>
+#include <map>
+#include "bezier_curve.h"
+#include "bezier_curve.h"
+#include "bloon.h"
+#include "bloon_manager.h"
+#include "events.h"
+#include "targeting_filter.h"
+#include "tower_modifiers.h"
+
+#include "tower.h"
+
+class CStatusEffect {
+public:
+  CStatusEffect(int layers);                       // 0x907624
+  virtual ~CStatusEffect();                        // 0x907654
+  virtual CStatusEffect *Clone() const = 0;
+  virtual unsigned GetFlag() const = 0;
+  virtual void OnApply() = 0;
+  virtual void OnRemove() = 0;
+  virtual void Update(const float &dt) = 0;
+  virtual void Draw() = 0;
+  virtual float ModifySpeed(float speed) const { return speed; }
+  virtual void AddPops(int pops);                  // 0x90770c
+  void SetTower(CBaseTower *t);                    // 0x9076c8
+  void SetLeft(float t) { left = t; }
+  void SetLayers(int n) {
+    layers = n;
+    layersLeft = n;
+  }
+
+  CBloon *bloon;              // +0x8
+  bool stopsBloon;            // +0x10
+  float duration;             // +0x14
+  float left;                 // +0x18
+  bool expired;               // +0x1c
+  CBaseTower *tower;          // +0x20
+  int layers;                 // +0x28, pops the effect goes through, -1 = no limit
+  int layersLeft;             // +0x2c
+  int unknown30;              // +0x30
+};
+
+class CModifySpeedStatusEffect : public CStatusEffect {
+public:
+  CModifySpeedStatusEffect(unsigned flag, float speed, float duration, int layers);  // 0x903d44
+  virtual ~CModifySpeedStatusEffect();             // 0x903d9c
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return flag; }
+  virtual void OnApply() {}
+  virtual void OnRemove() {}
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+  virtual float ModifySpeed(float s) const { return s * speed; }
+  void CopyLayers(CStatusEffect *to) const;        // 0x903e64
+
+  unsigned flag;              // +0x34
+  float speed;                // +0x38
+  float time;                 // +0x3c
+};
+
+// An effect that shows an animation on the bloon has the sprite as second base.
+class CBeeTarget : public CStatusEffect {
+public:
+  CBeeTarget();                                    // 0x900fe0
+  virtual ~CBeeTarget();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kBeeTarget; }
+  virtual void OnApply() {}
+  virtual void OnRemove() {}
+  virtual void Update(const float &dt) {}
+  virtual void Draw() {}
+};
+
+class CBloonChipperSuckStatusEffect : public CStatusEffect {
+public:
+  CBloonChipperSuckStatusEffect(int layers);       // 0x9010a8
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kBloonChipperSuck; }
+  virtual void OnApply() {}
+  virtual void OnRemove() {}
+  virtual void Update(const float &dt) {}
+  virtual void Draw() {}
+};
+
+class CCamoStatusEffect : public CStatusEffect {
+public:
+  CCamoStatusEffect();                             // 0x901178
+  virtual ~CCamoStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kCamo; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt) {}
+  virtual void Draw() {}
+};
+
+class CFoamStatusEffect : public CStatusEffect {
+public:
+  CFoamStatusEffect();                             // 0x902c58
+  virtual ~CFoamStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kSignalFlare; }  // both have this bit
+  virtual void OnApply();
+  virtual void OnRemove() {}
+  virtual void Update(const float &dt) {}
+  virtual void Draw() {}
+};
+
+class CSignalFlareStatusEffect : public CStatusEffect {
+public:
+  CSignalFlareStatusEffect();                      // 0x907540
+  virtual ~CSignalFlareStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kSignalFlare; }
+  virtual void OnApply();
+  virtual void OnRemove() {}
+  virtual void Update(const float &dt) {}
+  virtual void Draw() {}
+};
+
+class CDamageOverTimeStatusEffect : public CStatusEffect {
+public:
+  CDamageOverTimeStatusEffect(int layers, float interval, float range);  // 0x9024f0
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kDamageOverTime; }
+  virtual void OnApply() {}
+  virtual void OnRemove() {}
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+
+  float interval;             // +0x34
+  float time;                 // +0x38
+  float range;                // +0x3c, ends when the tower is farther away, -1 = no limit
+};
+
+class CMultiLayerDamageEffect : public CStatusEffect {
+public:
+  CMultiLayerDamageEffect(bool f) : CStatusEffect(1000), killsAll(f) { SetLayers(1000); }
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kMultiLayerDamage; }
+  virtual void OnApply();
+  virtual void OnRemove() {}
+  virtual void Update(const float &dt) {}
+  virtual void Draw() {}
+
+  bool killsAll;              // +0x34, nothing comes out when the damage is enough for all layers
+};
+
+class CNapalmStatusEffect : public CStatusEffect, public CCompoundSprite {
+public:
+  CNapalmStatusEffect(CTextureManager *textures, void *unknown, float duration, float interval);  // 0x905200
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kNapalm; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw();
+
+  CTextureManager *textures;  // +0x1e0
+  void *unknown1e8;
+  float interval;             // +0x1f0
+  float time;                 // +0x1f4
+};
+
+class CBeeSting : public CStatusEffect, public CCompoundSprite {
+public:
+  CBeeSting(CTextureManager *textures, float duration, float interval);
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kBeeSting; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+
+  CTextureManager *textures;  // +0x1e0
+  char pad1e8[8];
+  float interval;             // +0x1f0
+  float time;                 // +0x1f4
+};
+
+class CStunStatusEffect : public CModifySpeedStatusEffect, public CCompoundSprite {
+public:
+  CStunStatusEffect(CTextureManager *textures, void *unknown, float duration, int layers);  // 0x907724
+  virtual CStatusEffect *Clone() const;
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw();
+
+  CTextureManager *textures;  // +0x1e8
+  void *unknown1f0;
+};
+
+class CDazeStatusEffect : public CModifySpeedStatusEffect, public CCompoundSprite {
+public:
+  CDazeStatusEffect(CTextureManager *textures, void *unknown, float duration, int layers);  // 0x902704
+  virtual CStatusEffect *Clone() const;
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw();
+
+  CTextureManager *textures;  // +0x1e8
+  void *unknown1f0;
+};
+
+class CParticleEmitter;
+namespace PARTICLES { class CFadeWithGrav; }
+
+class CCrippleMOABEffect : public CStatusEffect {
+public:
+  CCrippleMOABEffect(float duration);              // 0x901814
+  virtual ~CCrippleMOABEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kCrippleMOAB; }
+  virtual void OnApply();
+  virtual void OnRemove() {}
+  virtual void Update(const float &dt);
+  virtual void Draw();
+  virtual float ModifySpeed(float s) const;
+
+  CParticleEmitter *snow;     // +0x38, bosses only
+  PARTICLES::CFadeWithGrav *gravity;
+};
+
+class CDamageMultiplierStatusEffect : public CStatusEffect {
+public:
+  CDamageMultiplierStatusEffect(float duration);   // 0x901e20
+  virtual ~CDamageMultiplierStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kDamageMultiplier; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw();
+
+  std::vector<CCompoundSprite *> skulls;  // +0x38, the first `playing` are in use
+  size_t playing;             // +0x50
+  float time;                 // +0x58
+  SCompoundSpriteDef *def;    // +0x60
+};
+
+class CGlueStatusEffect : public CModifySpeedStatusEffect, public CSprite {
+public:
+  CGlueStatusEffect(CTextureManager *t, float d, float s, int n, float i, float at)
+      : CModifySpeedStatusEffect(kGlue, s, d, n), CSprite(0, 0, 0, 0), textures(t), regrow(false), interval(i),
+        time(at), speed18c(s) {
+    duration = d;
+    left = d;
+  }
+  virtual CStatusEffect *Clone() const;
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw();
+  void UpdatePicture();                            // 0x902da8
+
+  CTextureManager *textures;  // +0x178
+  bool regrow;                // +0x180, which picture shows
+  float interval;             // +0x184, 1 damage each, -1 = none
+  float time;                 // +0x188
+  float speed18c;             // +0x18c, same as speed
+};
+
+class CIceStatusEffect : public CStatusEffect, public CSprite {
+public:
+  CIceStatusEffect(CTextureManager *t, float d, int n)
+      : CStatusEffect(n), CSprite(0, 0, 0, 0), textures(t), regrow(false), wasImmune(false) {
+    duration = d;
+    left = d;
+  }
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kIce; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw();
+
+  CTextureManager *textures;  // +0x170
+  bool regrow;                // +0x178
+  bool wasImmune;             // +0x179, to sharp hits before the ice
+};
+
+// Slows bosses. Clone is not overridden: a copy is a plain CModifySpeedStatusEffect.
+class CBossModifySpeedStatusEffect : public CModifySpeedStatusEffect {
+public:
+  CBossModifySpeedStatusEffect(unsigned flag, float speed, float duration, int layers);  // 0x903eb0
+  virtual ~CBossModifySpeedStatusEffect();
+  virtual void OnApply();
+  virtual void Update(const float &dt);
+  virtual void Draw();
+  virtual float ModifySpeed(float s) const;
+
+  std::vector<CCompoundSprite *> sprites;  // +0x40, the first `playing` are in use
+  std::vector<Vec2> directions;            // +0x58
+  size_t playing;             // +0x70
+  float spriteTime;           // +0x78
+  SCompoundSpriteDef *defs[4];             // +0x80
+};
+
+// The Bloonchipper spits the bloon out: it flies from the tower to the track.
+class CMoveOnCurveStatusEffect : public CStatusEffect {
+public:
+  CMoveOnCurveStatusEffect(float duration);        // 0x9047d4
+  virtual ~CMoveOnCurveStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kMoveOnCurve; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+
+  CBezierCurve curve;         // +0x38
+  int layer;              // +0x78, the bloon's before the effect
+  float time;                 // +0x7c
+};
+
+// Moves the bloon in a straight line to a point farther back on its track.
+class CMoveToPathStatusEffect : public CStatusEffect {
+public:
+  CMoveToPathStatusEffect(unsigned removes = 0, float from = 0, float to = 1);  // 0x904da4
+  virtual ~CMoveToPathStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kMoveToPath; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+  void ChooseTarget();                             // 0x904eb0
+
+  Vec2 position, target, direction;  // +0x34
+  bool hasTarget;             // +0x4c
+  int layer;              // +0x50, the bloon's before the effect
+  unsigned removes;           // +0x54, effects that end when it starts
+  float from, to;             // +0x58, the new distance as a part of the old one
+};
+
+// Lets the bloon grow back one type at a time.
+class CRegenStatusEffect : public CStatusEffect {
+public:
+  CRegenStatusEffect();                            // 0x905834
+  virtual ~CRegenStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kRegen; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+
+  std::deque<unsigned> types; // +0x38, what the bloon was, its type now last
+  unsigned lowest;            // +0x68, the lowest type it has been
+  float time;                 // +0x6c
+  float interval;             // +0x70, seconds per type, -1 = never
+};
+
+// The Bloonchipper holds the bloon and damages it.
+class CShredBloon : public CStatusEffect {
+public:
+  CShredBloon(float duration, float interval, unsigned damage, bool allLayers);  // 0x906b08
+  virtual ~CShredBloon();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kShredBloon; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+
+  float baseInterval;         // +0x34
+  float interval;             // +0x38, seconds between hits
+  float time;                 // +0x3c
+  unsigned hits;              // +0x40, still to come
+  unsigned damage;            // +0x44, per hit
+  bool allLayers;             // +0x48
+  CCompoundSprite *sprite;    // +0x50, MOABs only
+};
+
+// The vacuum pulls the bloon to the tower.
+class CVacStatusEffect : public CStatusEffect,
+                         public CObserver<CBloonPoppedEvent>,
+                         public CObserver<CTowerRemovedEvent> {
+public:
+  CVacStatusEffect(float duration, int layers);    // 0x907c64
+  virtual ~CVacStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kVac; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+  virtual void On(CBloonPoppedEvent *event, bool *stop);
+  virtual void On(CTowerRemovedEvent *event, bool *stop);
+  void Release(float from);
+
+  Vec2 offset;                // +0x58, from the tower to where the bloon is held
+  bool arrived;               // +0x60
+  int layer;              // +0x64, the bloon's before the effect
+};
+
+// Fires a weapon at the bloon when something happens to it.
+class CWeaponStatusEffect : public CStatusEffect {
+public:
+  enum { kOnApply = 1, kOnPop = 2, kOnRemove = 4, kOnUpdate = 8, kOnLastPop = 0x20, kLastLayerOnly = 0x40 };
+  CWeaponStatusEffect(unsigned flag, int when, CWeapon *weapon, const int &layers = -1, const int &delay = 0);
+  virtual ~CWeaponStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return flag; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw() {}
+  virtual void Fire();
+
+  unsigned flag;              // +0x34
+  CWeapon *weapon;            // +0x38, not deleted, clones share it
+  int when;                   // +0x40
+  int delay;                  // +0x44, how many times it is applied without firing
+  bool wasPopped;             // +0x48, when applied
+};
+
+class CViralFrostStatusEffect : public CWeaponStatusEffect {
+public:
+  CViralFrostStatusEffect(CWeapon *weapon, float duration, int spreads);  // 0x9085cc
+  virtual ~CViralFrostStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual void Update(const float &dt);
+  virtual void Fire();
+
+  int spreads;                // +0x4c, bloons it can still jump to
+};
+
+class CAbsoluteZeroStatusEffect : public CIceStatusEffect {
+public:
+  CAbsoluteZeroStatusEffect(CTextureManager *textures, float duration, int layers)
+      : CIceStatusEffect(textures, duration, layers) {}
+  virtual CStatusEffect *Clone() const {
+    CAbsoluteZeroStatusEffect *e = new CAbsoluteZeroStatusEffect(textures, duration, layers);
+    e->layers = layers;
+    e->layersLeft = layersLeft;
+    e->wasImmune = wasImmune;
+    return e;
+  }
+  virtual unsigned GetFlag() const { return kAbsoluteZero; }
+};

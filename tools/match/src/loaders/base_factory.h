@@ -79,6 +79,12 @@ public:
     InfoType *info = GetInfo(file);
     return info ? Instantiate(info, id) : 0;
   }
+  // All that was read, with the names.
+  void GetInfos(std::vector<std::pair<std::string, InfoType *> > &out) {
+    typename Data::Infos::iterator i = data->infos.begin();
+    out.clear();
+    for (; i != data->infos.end(); ++i) out.push_back(*i);
+  }
   void SetSystems(CGameSystemPointers *s) {
     systems = s;
     json.files = s->files;

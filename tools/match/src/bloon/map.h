@@ -4,7 +4,7 @@
 #include "json_wrapper.h"
 #include "map_mask.h"
 
-struct BattleSystems;
+struct CGameSystemPointers;
 
 // Draws the parts of a track. The first part of its layout only.
 class CPropManager {
@@ -16,7 +16,7 @@ public:
   void Unknown90f04c();
 
   char pad8[0x28];
-  BattleSystems *systems;                          // +0x30
+  CGameSystemPointers *systems;                          // +0x30
   char pad38[0x68];
 };
 
@@ -28,7 +28,7 @@ public:
     Vec2 at;
     float angle;
   };
-  CMap(BattleSystems *s);                          // 0x7b9a68
+  CMap(CGameSystemPointers *s);                          // 0x7b9a68
   ~CMap();                                         // 0x7b9ca8
   void AddModifier(CMapMaskModifier *m);           // 0x7b9e6c
   // Whether the tower can stand where it is. `on` gets what it stands on.
@@ -63,7 +63,7 @@ private:
   std::string name;
   std::string music;                               // +0x18
   std::vector<std::string> textures;               // +0x30
-  BattleSystems *systems;                          // +0x48
+  CGameSystemPointers *systems;                          // +0x48
   CPropManager *props;                             // +0x50
   CMapMask *mask;                                  // +0x58
   FloatRect bounds;                                // +0x60

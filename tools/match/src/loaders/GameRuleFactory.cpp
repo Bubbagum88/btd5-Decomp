@@ -25,7 +25,6 @@
 // MATCH 0x3c028c _ZNSt6__ndk13mapINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEN11json_spirit10Value_implINS7_10Config_mapIS6_EEEENS_4lessIS6_EENS4_INS_4pairIKS6_SB_EEEEE6insertINS_20__map_const_iteratorINS_21__tree_const_iteratorINS_12__value_typeIS6_SB_EEPNS_11__tree_nodeISN_PvEElEEEEEEvT_SU_
 // MATCH 0x3c03a8 _ZN5boost2io6detail13call_put_headIcNSt6__ndk111char_traitsIcEEmEEvRNS3_13basic_ostreamIT_T0_EEPKv
 // MATCH 0x3c03ac _ZN5boost2io6detail13call_put_lastIcNSt6__ndk111char_traitsIcEEmEEvRNS3_13basic_ostreamIT_T0_EEPKv
-// NEAR  0x3c03ac _ZN5boost6detail7variant13forced_returnIvEET_v
 // MATCH 0x3c03b4 _ZN12CBaseFactoryI14SGameRulesInfo10CGameRulesED2Ev
 // MATCH 0x3c042c _ZN12CBaseFactoryI14SGameRulesInfo10CGameRulesED0Ev
 // MATCH 0x3c0430 _ZNSt6__ndk120__shared_ptr_emplaceI12SFactoryDataI14SGameRulesInfoENS_9allocatorIS3_EEED2Ev
@@ -68,7 +67,7 @@ public:
   CGameRuleFactory();
   SGameRulesInfo *ApplyAdjustment(const json_spirit::mObject &object);
   virtual SGameRulesInfo *Create(const json_spirit::mObject &object);
-  virtual CGameRules *Instantiate(SGameRulesInfo *info, int id);
+  virtual CGameRules *Instantiate(SGameRulesInfo *info, int32 id);
 
   static int GetMonkeyMoney(CGameSystemPointers *systems, const GameSetup &setup);
 
@@ -264,7 +263,7 @@ SGameRulesInfo *CGameRuleFactory::ApplyAdjustment(const json_spirit::mObject &ob
   return 0;
 }
 
-CGameRules *CGameRuleFactory::Instantiate(SGameRulesInfo *info, int) {
+CGameRules *CGameRuleFactory::Instantiate(SGameRulesInfo *info, int32) {
   if (!info) {
     Logger::Get().Log("Game/Factories/GameRuleFactory.cpp", __PRETTY_FUNCTION__, 0x165, "Instantiate received NULL pointer");
     return 0;

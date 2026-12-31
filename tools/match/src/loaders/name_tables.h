@@ -14,6 +14,7 @@ public:
   virtual CBaseTower *Instantiate(STowerInfo *info, int id);
   // Reads "Modifier" and its "TargetingFilter". 0x3dbe94
   void ReadModifier(const json_spirit::mObject &object, CTowerStatModifier &modifier, CTowerTargetingFilter &filter);
+  CBaseTower *Make(std::string file, int id);  // 0x3e2730
   unsigned long GetProVersion(unsigned long type) const;
   CFlagStringConvertor names;  // +0x80, tower types
 };

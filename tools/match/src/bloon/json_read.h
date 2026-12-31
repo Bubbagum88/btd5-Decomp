@@ -5,21 +5,25 @@
 #include "logger.h"
 
 template <class T> bool GetValueFromObject(const json_spirit::mObject *const object, T &out, std::string name) {
-  try {
-    if (!object) return false;
+  if (object) {
     json_spirit::mObject::const_iterator it = object->find(name);
-    if (it == object->end()) return false;
-    out = it->second.get_value<T>();
-    return true;
-  } catch (std::runtime_error &) {
-    throw JSON_IncompatibleTypeException(name.c_str(), "");
+    if (it != object->end()) {
+      try {
+        out = it->second.get_value<T>();
+      } catch (std::runtime_error &) {
+        throw JSON_IncompatibleTypeException(name.c_str(), "");
+      }
+      return true;
+    }
   }
+  return false;
 }
 
 template <class T> void JSON_PropertyReader::ReadValue(T &out, std::string name) {
   T by;
   bool found = GetValueFromObject(object, out, name);
-  if (GetValueFromObject(adjustments, by, name))
+  bool adjusted = GetValueFromObject(adjustments, by, name);
+  if (adjusted)
     Adjust(out, by);
   else if (!found && !optional)
     throw JSON_PropertyException(name.c_str(), "No property or adjustment could be found by this name");
@@ -39,7 +43,8 @@ template <class T> bool GetValueFromArray(const json_spirit::mArray *const array
 template <class T> void JSON_PropertyReader::ReadElementValue(T &out, int index) {
   T by;
   bool found = GetValueFromArray(array, out, index);
-  if (GetValueFromArray(arrayAdjustments, by, index)) {
+  bool adjusted = GetValueFromArray(arrayAdjustments, by, index);
+  if (adjusted) {
     Adjust(out, by);
   } else if (!found && !optional) {
     std::stringstream at;

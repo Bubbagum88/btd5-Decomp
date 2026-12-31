@@ -51,7 +51,7 @@ public:
   CGameSetupFactory();
   SGameSetup *ApplyAdjustment(const json_spirit::mObject &object);
   virtual SGameSetup *Create(const json_spirit::mObject &object);
-  virtual SGameSetup *Instantiate(SGameSetup *info, int id);
+  virtual SGameSetup *Instantiate(SGameSetup *info, int32 id);
 
   void Use(const json_spirit::mObject &o) {
     if (adjusting) reader.adjustments = const_cast<json_spirit::mObject *>(&o);
@@ -155,7 +155,7 @@ SGameSetup *CGameSetupFactory::Create(const json_spirit::mObject &object) {
   return info;
 }
 
-SGameSetup *CGameSetupFactory::Instantiate(SGameSetup *info, int) {
+SGameSetup *CGameSetupFactory::Instantiate(SGameSetup *info, int32) {
   if (!info) {
     Logger::Get().Log("Game/Factories/GameSetupFactory.cpp", __PRETTY_FUNCTION__, 0xc5, "Instantiate given NULL pointer");
     return 0;

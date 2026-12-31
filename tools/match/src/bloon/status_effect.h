@@ -9,6 +9,7 @@
 #include "bezier_curve.h"
 #include "bezier_curve.h"
 #include "bloon.h"
+#include "round_manager.h"
 #include "bloon_manager.h"
 #include "events.h"
 #include "targeting_filter.h"
@@ -46,7 +47,7 @@ class CWeapon : public CObserver<CRoundStartedEvent>,
                 public CObserver<CRoundEndedEvent>,
                 public CObserver<CTowerSpawnedEvent> {
 public:
-  explicit CWeapon(BattleSystems *s);                        // 0x8e8ed8
+  explicit CWeapon(CGameSystemPointers *s);                        // 0x8e8ed8
   virtual ~CWeapon();
   virtual void On(CRoundStartedEvent *event, bool *stop);
   virtual CWeapon *Clone() const;                            // slot 6
@@ -89,12 +90,12 @@ public:
   bool IsShort() const { return ammo < GetMostAmmo(); }
   bool CanTargetCamo() const;
   float CooldownForRound() const {
-    float length = systems->rounds->length;
+    float length = systems->rounds->duration;
     return length == 0 ? 0 : length / ammo;
   }
 
   enum { kFiring, kCooling, kReady };
-  BattleSystems *systems;             // +0x30
+  CGameSystemPointers *systems;             // +0x30
   bool automatic;                     // +0x38, fires without the player
   Vec2 spriteOffset;                  // +0x3c, from the tower
   char pad48[8];                      // BTD5 only, not traced
@@ -231,7 +232,7 @@ public:
   TowerGround GetGround() const { return ground; }
   float GetWeaponRange() const;       // 0x87b2a4, the longest
   void AddMade(CBaseTower *t);        // 0x87bc5c
-  void SetSystems(BattleSystems *s);  // 0x879b84
+  void SetSystems(CGameSystemPointers *s);  // 0x879b84
   const int &GetUpgrades(int path) const { return upgrades[path]; }
   CBaseTower *GetBase();              // the tower that an aircraft is from, else this one
   void MarkChanged() {
@@ -288,7 +289,7 @@ public:
 
   unsigned seed;                      // +0xd8
   char paddc[0x14];
-  BattleSystems *systems;             // +0xf0
+  CGameSystemPointers *systems;             // +0xf0
   bool isAircraft;                    // +0xe8
   bool noUpgrades;                    // +0xe9
   int users;                          // +0xec, who point to it
@@ -618,6 +619,22 @@ public:
   char pad1e8[8];
   float interval;             // +0x1f0
   float time;                 // +0x1f4
+};
+
+// Of bloons past the last round.
+class CFreeplayStatusEffect : public CStatusEffect {
+public:
+  CFreeplayStatusEffect(CTextureManager *t);
+  virtual ~CFreeplayStatusEffect();
+  virtual CStatusEffect *Clone() const;
+  virtual unsigned GetFlag() const { return kFreeplay; }
+  virtual void OnApply();
+  virtual void OnRemove();
+  virtual void Update(const float &dt);
+  virtual void Draw();
+
+  CTextureManager *textures;  // +0x38
+  CCompoundSprite *sprite;    // +0x40, nothing sets it
 };
 
 class CStunStatusEffect : public CModifySpeedStatusEffect, public CCompoundSprite {
