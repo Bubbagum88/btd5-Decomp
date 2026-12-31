@@ -113,7 +113,8 @@ public:
   void AddMade();                                  // 0x7042a8
   CPath *MakePath();                               // 0x704454
 };
-// Makes the towers. Only the parts that its users need are here, the loaders have the whole class.
+#ifndef WHOLE_TOWER_FACTORY  // src/loaders/tower_factory.h has the whole class
+// Makes the towers. Only the parts that its users need are here.
 class CTowerFactoryBase {
 public:
   virtual ~CTowerFactoryBase();
@@ -125,3 +126,4 @@ public:
   // Reads "Modifier" and its "TargetingFilter". 0x3dbe94
   void ReadModifier(const json_spirit::mObject &object, CTowerStatModifier &modifier, CTowerTargetingFilter &filter);
 };
+#endif

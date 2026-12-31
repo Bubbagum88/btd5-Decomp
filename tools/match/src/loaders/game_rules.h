@@ -2,6 +2,7 @@
 // binary, member names follow the names in the files.
 #pragma once
 #include "tower.h"
+#include "tower_info.h"
 #include <algorithm>
 #include <map>
 #include <string>
@@ -84,11 +85,6 @@ struct SGameRulesInfo {
   float towerDiscount, upgradeDiscount;
   unsigned long discountTowers2;                    // +0x158, a second discount on top
   float towerDiscount2, upgradeDiscount2;
-};
-
-struct STowerInfo {
-  char pad0[0x38];
-  unsigned cost;                                    // +0x38, BaseCost
 };
 
 class CGameRules {

@@ -33,7 +33,7 @@ public:
   typedef std::shared_ptr<Data> DataPtr;
 
   // `systems` is set later, by the owner.
-  CBaseFactory(const DataPtr &shared) : textures(0), json(0), data(shared) {
+  CBaseFactory(DataPtr shared) : textures(0), json(0), data(shared) {
     if (!data) data = std::make_shared<Data>();
   }
   virtual ~CBaseFactory() {}
@@ -90,7 +90,7 @@ public:
     json.files = s->files;
     textures = s->textures;
   }
-  void SetFolder(std::string f) { folder = f; }
+  void SetFolder(const std::string &f) { folder = f; }
 
   JSON_PropertyReader reader;    // +0x8
   CGameSystemPointers *systems;  // +0x38

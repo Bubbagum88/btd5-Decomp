@@ -1378,3 +1378,32 @@ addr,name,level
 0x5393c4,CSlowTowersAbility::On,named
 0x3fb6ac,WeaponTaskNode::~WeaponTaskNode,documented
 0x3fb75c,WeaponTaskNode::SetPath,documented
+0x3d4490,"CBaseFactory<STowerInfo, CBaseTower>::CBaseFactory",documented
+0x3d4668,CTowerFactory::~CTowerFactory,documented
+0x3d48a0,CTowerFactory::~CTowerFactory,documented
+0x3d48d4,CTowerFactory::GetInfo,documented
+0x3d4934,"CBaseFactory<STowerInfo, CBaseTower>::GetInfo",documented
+0x3d7ddc,JSON_PropertyReader::ReadElement<double>,documented
+0x3d813c,JSON_PropertyReader::ReadElement<string >,documented
+0x3d8648,CTowerFactory::FindSprites,documented
+0x3d8880,CTowerFactory::LoadSprites,documented
+0x3dba90,Loadout::~Loadout,documented
+0x3dd7c8,CTowerFactory::StartCaching,documented
+0x3de0a0,CTowerFactory::KeepShared,documented
+0x3de0ac,CTowerFactory::ForgetShared,documented
+0x3de0b4,CTowerFactory::StopCaching,documented
+0x3e2618,CBaseTower::AddTargetMode,documented
+0x3e2820,CTowerFactory::AnnounceUnlocks,documented
+0x3e2f24,CTowerFactory::SetSkin,documented
+0x3e37d0,"CBaseFactory<STowerInfo, CBaseTower>::GetInfos",documented
+0x3e38c0,CTowerFactory::RemoveSkins,documented
+0x3e3b34,CTowerFactory::GetPopUnlocks,documented
+0x3e3ca8,"CBaseFactory<STowerInfo, CBaseTower>::GetInfo",documented
+0x3e3da4,"CBaseFactory<STowerInfo, CBaseTower>::ReadAll",documented
+0x3e4730,CTowerStatModifier::operator=,documented
+0x3e5334,CTowerUnlockedEvent::~CTowerUnlockedEvent,documented
+0x3e5338,CTipPopupEvent::~CTipPopupEvent,documented
+0x3e533c,CTowerLeveledUpEvent::~CTowerLeveledUpEvent,documented
+0x3e5660,"CBaseFactory<STowerInfo, CBaseTower>::~CBaseFactory",documented
+0x3e56d8,"CBaseFactory<STowerInfo, CBaseTower>::~CBaseFactory",documented
+0x3e5738,SFactoryData<STowerInfo>::~SFactoryData,documented

@@ -138,7 +138,9 @@ struct BattleSystems {        // CGameSystemPointers
   class CTowerFactory *towerTypes;  // +0x138
   class CWeaponFactory *weapons[2];  // +0x140, by player
   CBloonFactory *bloonTypes;   // +0x150
-  char pad158[0x28];
+  char pad158[8];
+  class CUpgradeFactory *upgrades;  // +0x160
+  char pad168[0x18];
   class CPlayerProfile *profile;  // +0x180
   struct BattleMode *mode;     // +0x188
   const CGameRules *rules;     // +0x190

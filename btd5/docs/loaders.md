@@ -48,6 +48,22 @@ d1, d2 are two discounts for tower types (rules +0x158 and +0x168); who sets the
 - Upgrades are kept by name as JSON (`TowerUpgrade`, `WeaponUpgrade`, `WeaponUpgrades`) and applied later. This loader
   has no `try`: a missing `Name` throws out of it.
 
+## Towers: `CTowerFactory` 0x3d2e30-0x3e7fc8 (source `tools/match/src/loaders/TowerFactory.cpp`)
+- `Create` 0x3d4a9c reads a tower file into a prototype, `Instantiate` 0x3d9b40 makes a tower on the map from it. Both are
+  exact, so the key names, defaults and order in the source are the game's.
+- The prototype gets tiers I and X of every specialty building, and each tower copies the prototype's modifiers
+  (`mechanics/modifiers.md`). In co-op the other player's specialties, premium upgrades and labs come from the battle mode.
+- The only premium upgrade that changes a tower here is `btd5biggerbeacons`: Monkey Village (type 0x2000) gets +104 range.
+- `ReadModifier` 0x3dbe94 reads a `TowerModifier` of labs and specialties: 18 numbers as (scale, add), camo, popping all types,
+  `PlacementRect`, `EnabledSubtasks`, sprites and `ActiveWeapon`, and a `TargetingFilter` with `Include` and `Exclude`.
+- `UpgradeTower` 0x3e08c0: a weapon that an upgrade puts into a slot first gets all upgrades that the tower already has.
+- A thread named `Weapon Caching` (0x3dd7c8, 0x3ddd68) builds every tower with every allowed pair of upgrades once and throws it
+  away, so the changed weapon tasks are ready when a player buys the upgrade.
+- `AnnounceUnlocks` 0x3e2820 sends the pop-ups for towers and upgrades that a new rank, pops or tower XP unlock.
+- Skins (`SetSkin` 0x3e2f24, `RemoveSkins` 0x3e38c0) swap the sprites of the loaded towers per player and keep the old ones.
+- NEAR: `LoadSprites` 0x3d8880 and `UpgradeTower` 0x3e08c0 (clean-up code only), `GetActiveTiers` 0x3dbbd0 (one load reads a
+  signed instead of an unsigned byte), `CacheWeapons` 0x3ddd68 (one extra null check).
+
 ## Weapons: `CWeaponFactory` 0x3ec284-0x3fb0d4 (source `tools/match/src/loaders/WeaponFactory.cpp`)
 - `Create` 0x3ec284 reads the weapon, `ReadTasks` 0x3ed89c its task tree and `ReadTask` 0x3ef814 one task of any of the 35
   types (`Type`). All three are exact, so key names, defaults, units and order in the source are the game's.

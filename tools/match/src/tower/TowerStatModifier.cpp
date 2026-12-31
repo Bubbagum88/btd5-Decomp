@@ -168,7 +168,7 @@ bool CTowerStatModifier::HasDisplay(const bool &v) const { return display ? true
 
 struct IsSlot {
   static int slot;
-  static bool Test(const SlotChange &c) { return c.slot == slot; }
+  static bool Test(const SlotChange &c) { return c.first == slot; }
 };
 int IsSlot::slot;
 
@@ -176,7 +176,7 @@ bool CTowerStatModifier::IsWeaponActive(const bool &v, int slot, const CWeaponSl
   if (!weapon || !weapon->GetWeapon()) return false;
   IsSlot::slot = slot;
   std::vector<SlotChange>::const_iterator i = std::find_if(activeWeapons.begin(), activeWeapons.end(), IsSlot::Test);
-  return i != activeWeapons.end() ? i->on : v;
+  return i != activeWeapons.end() ? i->second : v;
 }
 
 bool CTowerStatModifier::IsSubtaskEnabled(const bool &v, int slot, const SubtaskPath &path) const {
