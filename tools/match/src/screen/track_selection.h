@@ -342,6 +342,10 @@ public:
   void FillRewards(CBasePositionableObject *on);   // 0x607458
   void UpdateTimes();                              // 0x60805c
   void UpdateButtons();                            // 0x608478
+  void AddRewardIcons(const CGameRewardData &reward, CBasePositionableObject *on);  // 0x608680
+  class CRewardItem *MakeItem(std::string sheet, std::string name, float scale, int count,
+                              SFloatColour colour, std::string format, int place,
+                              bool unknown);          // 0x60908c, name is a guess
   void Play();                                     // 0x6093d4
   SGameScreenPacket *BuildPacket();                // 0x609ab0, name is a guess
 

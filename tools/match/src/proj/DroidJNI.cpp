@@ -1,4 +1,7 @@
 // BTD5
+// MATCH 0x780a90 _GLOBAL__sub_I_DroidJNI.cpp
+// MATCH 0x781728 _ZN16SGraphicsContextC2Ev
+// MATCH 0x7817dc _ZN16SGraphicsContextD2Ev
 // MATCH 0x78339c _Z39MainActivity_nativeNotificationReceivedP7_JNIEnvP8_jobjecth
 // MATCH 0x78346c _ZN13SNotificationD2Ev
 // MATCH 0x781f38 _Z21CheckForHighDataUsageP13CEventManager
@@ -51,9 +54,23 @@
 // MATCH 0x784a2c _ZNSt6__ndk114__split_bufferIP11STouchEventNS_9allocatorIS2_EEE9push_backEOS2_
 // MATCH 0x784bd8 _ZNSt6__ndk114__split_bufferIP11STouchEventNS_9allocatorIS2_EEE10push_frontEOS2_
 // MATCH 0x784f90 _ZNSt6__ndk16__treeINS_12__value_typeIjiEENS_19__map_value_compareIjS2_NS_4lessIjEELb1EEENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
+// MATCH 0x784148 _ZNSt6__ndk112__deque_baseI11STouchEventNS_9allocatorIS1_EEED2Ev
+// MATCH 0x784208 _ZNSt6__ndk16__treeINS_12__value_typeIi11STouchEventEENS_19__map_value_compareIiS3_NS_4lessIiEELb1EEENS_9allocatorIS3_EEE7destroyEPNS_11__tree_nodeIS3_PvEE
+// MATCH 0x784244 _ZNSt6__ndk15dequeI11STouchEventNS_9allocatorIS1_EEE13shrink_to_fitEv
+// MATCH 0x784310 _ZNSt6__ndk114__split_bufferIP11STouchEventNS_9allocatorIS2_EEE13shrink_to_fitEv
+// MATCH 0x782294 _ZN14CTrackingEventC2ERKS_
+// MATCH 0x7805bc __cxx_global_array_dtor
+// MATCH 0x7806e0 __cxx_global_array_dtor.54
+// MATCH 0x780804 __cxx_global_array_dtor.76
 // (same calls and logic; the cancelled-touch block and some registers sit differently)
 // Platform/Droid/DroidJNI.cpp: the calls into Java, loading and registration. MainActivity's other native methods are
 // only declared.
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/shaders.h"
+#include "../constants/pixel_formats.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
 #include <android/asset_manager_jni.h>
 #include "app.h"
 #include <EGL/egl.h>
@@ -61,6 +78,7 @@
 #include <boost/thread/locks.hpp>
 #include <boost/thread/mutex.hpp>
 #include <deque>
+#include <queue>
 #include <map>
 #include <string>
 #include <vector>
@@ -184,13 +202,12 @@ jobject activity;
 jclass activityClass;
 CApp *app;
 SGraphicsContext graphics;
-boost::mutex touchMutex;
-std::deque<STouchEvent> touches;
-std::string deepLink;  // waits for the next frame
-bool active;
-
 typedef void (*ActivityResultHandler)(jobject thiz, jint request, jint result, jobject data);
 std::vector<ActivityResultHandler> activityResultHandlers;
+boost::mutex touchMutex;
+std::queue<STouchEvent> touches;
+std::string deepLink;  // waits for the next frame
+bool active;
 
 // Android's key codes of the keys that the game knows by number: left, right, delete, escape, enter, tab and space.
 static std::map<unsigned, int> specialKeys = {{261, 21}, {262, 22}, {263, 67}, {264, 111},
@@ -404,20 +421,20 @@ static Vec2 ToGamePosition(float x, float y) {
 }
 
 void MainActivity_nativeTouchStarted(JNIEnv *, jobject, jfloat x, jfloat y, jint id) {
-  touches.push_back(STouchEvent(ToGamePosition(x, y), id, false, STouchEvent::kStarted));
+  touches.push(STouchEvent(ToGamePosition(x, y), id, false, STouchEvent::kStarted));
 }
 
 void MainActivity_nativeTouchHeld(JNIEnv *, jobject, jfloat x, jfloat y, jint id, jboolean held) {
   boost::unique_lock<boost::mutex> lock(touchMutex);
-  if (touches.size() < 200) touches.push_back(STouchEvent(ToGamePosition(x, y), id, held, STouchEvent::kHeld));
+  if (touches.size() < 200) touches.push(STouchEvent(ToGamePosition(x, y), id, held, STouchEvent::kHeld));
 }
 
 void MainActivity_nativeTouchEnded(JNIEnv *, jobject, jfloat x, jfloat y, jint id) {
-  touches.push_back(STouchEvent(ToGamePosition(x, y), id, false, STouchEvent::kEnded));
+  touches.push(STouchEvent(ToGamePosition(x, y), id, false, STouchEvent::kEnded));
 }
 
 void MainActivity_nativeTouchCancelled(JNIEnv *, jobject, jfloat x, jfloat y, jint id) {
-  touches.push_back(STouchEvent(ToGamePosition(x, y), id, false, STouchEvent::kCancelled));
+  touches.push(STouchEvent(ToGamePosition(x, y), id, false, STouchEvent::kCancelled));
 }
 
 void MainActivity_nativeGainedAudioFocus(JNIEnv *, jobject) {
@@ -582,7 +599,7 @@ void MainActivity_nativeInputKeyUp(JNIEnv *, jobject, jint keyCode, jint charact
 void MainActivity_nativeTick(JNIEnv *, jobject) {
   if (!app) {
     boost::unique_lock<boost::mutex> lock(touchMutex);
-    touches = std::deque<STouchEvent>();
+    touches = std::queue<STouchEvent>();
     return;
   }
   if (!deepLink.empty()) {
@@ -596,9 +613,9 @@ void MainActivity_nativeTick(JNIEnv *, jobject) {
     boost::unique_lock<boost::mutex> lock(touchMutex);
     while (!touches.empty()) {
       STouchEvent event = touches.front();
-      touches.pop_front();
+      touches.pop();
       if (event.type == STouchEvent::kCancelled) {
-        while (!touches.empty()) touches.pop_front();
+        while (!touches.empty()) touches.pop();
         changes.clear();
         dispatch = false;
         break;

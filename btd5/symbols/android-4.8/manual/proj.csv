@@ -2070,3 +2070,21 @@ addr,name,level
 0x784204,CFrameworkAnalyticsEvent::~CFrameworkAnalyticsEvent_delete,ported
 0x78339c,MainActivity_nativeNotificationReceived,ported
 0x78346c,SNotification::~SNotification,ported
+0x780a90,_GLOBAL__sub_I_DroidJNI.cpp,ported
+0x781728,SGraphicsContext::SGraphicsContext,ported
+0x7817dc,SGraphicsContext::~SGraphicsContext,ported
+0x784148,std::deque<STouchEvent>::~deque_base,named
+0x784208,std::map<int STouchEvent>::destroy,named
+0x784244,std::deque<STouchEvent>::shrink_to_fit,named
+0x784310,std::split_buffer<STouchEvent*>::shrink_to_fit,named
+0x784f90,std::map<unsigned int>::destroy,named
+0x782294,CTrackingEvent::CTrackingEvent_copy,ported
+0x7805bc,DroidJNI_array_dtor_1,named
+0x7806e0,DroidJNI_array_dtor_2,named
+0x780804,DroidJNI_array_dtor_3,named
+0x8a018c,_GLOBAL__sub_I_LuaHelper.cpp,ported
+0x878118,constants_startup_878118,named
+0x878ef8,constants_and_vector_startup_878ef8,named
+0x82dda8,ScriptingSystem_array_dtor_1,named
+0x82decc,ScriptingSystem_array_dtor_2,named
+0x82dff0,ScriptingSystem_array_dtor_3,named

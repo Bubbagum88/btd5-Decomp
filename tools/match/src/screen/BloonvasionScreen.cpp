@@ -12,10 +12,13 @@
 // MATCH 0x605f60 _ZThn392_N18CBloonvasionScreenD0Ev
 // MATCH 0x605f7c _ZThn1024_N18CBloonvasionScreenD0Ev
 // MATCH 0x605f98 _ZThn1040_N18CBloonvasionScreenD0Ev
+// NEAR  0x606d08 _ZN18CBloonvasionScreen7FillDayEP23CBasePositionableObject
 // MATCH 0x60805c _ZN18CBloonvasionScreen11UpdateTimesEv
 // MATCH 0x608678 _ZN18CBloonvasionScreen6UninitEv
 // MATCH 0x60867c _ZN18CBloonvasionScreen3vf5Ev
+// NEAR  0x608680 _ZN18CBloonvasionScreen14AddRewardIconsERK15CGameRewardDataP23CBasePositionableObject
 // MATCH 0x609018 _ZN5boost15optional_detail13optional_baseINSt6__ndk16vectorINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEENS7_IS9_EEEEED2Ev
+// NEAR  0x60908c _ZN18CBloonvasionScreen8MakeItemENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES6_fi12SFloatColourS6_ib
 // MATCH 0x609324 _ZN18CBloonvasionScreen4vf10Ev
 // MATCH 0x609338 _ZN18CBloonvasionScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x60995c _ZThn392_N18CBloonvasionScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
@@ -74,8 +77,8 @@ struct SBloonvasionProgress {
 };
 
 // Names of the fonts the screen loads.
-extern const std::string kBloonvasionFont1, kBloonvasionFont2, kBloonvasionFont3;  // 0xbc2360, 0xbc2378, 0xbc2390
-extern const std::string kBloonvasionFont4, kBloonvasionFont5, kBloonvasionFont6;  // 0xbc23b0, 0xbc23d0, 0xbc23f0
+extern __attribute__((visibility("hidden"))) const std::string kBloonvasionFont1, kBloonvasionFont2, kBloonvasionFont3;  // 0xbc2360, 0xbc2378, 0xbc2390
+extern __attribute__((visibility("hidden"))) const std::string kBloonvasionFont4, kBloonvasionFont5, kBloonvasionFont6;  // 0xbc23b0, 0xbc23d0, 0xbc23f0
 
 CBloonvasionScreen::CBloonvasionScreen(CGameSystemPointers *s)
     : CPopupScreenBase("CBloonvasionScreen", s), manager(s->bloonvasion), profile(s->profile), day(NULL), rewards(NULL),
@@ -91,6 +94,22 @@ CBloonvasionScreen::~CBloonvasionScreen() {
     delete helper;
     helper = NULL;
   }
+}
+
+class CMultipliers {
+public:
+  static CMultipliers *Get();                      // 0x435530
+  float Find(int kind);                            // 0x43594c
+};
+class CRewardItem : public CBasePositionableObject {  // a picture with a number
+public:
+  CRewardItem(CGameSystemPointers *systems, CSprite *picture, boost::shared_ptr<CFont> font, SFloatColour colour,
+              int count, const std::string &format, void *unknown, int place, bool unknown2);  // 0x5107d4
+  int padc8[(0x120 - 0xc8) / 4];
+};
+static inline SFloatColour ToFloat(const CColour &c) {
+  SFloatColour f = {c.r / 255.f, c.g / 255.f, c.b / 255.f, c.a / 255.f};
+  return f;
 }
 
 void CBloonvasionScreen::vf2() {
@@ -218,4 +237,95 @@ void CBloonvasionScreen::Play() {
     screens->Add(GetScreenForParadigm("AlertScreen", CScreen::Instance()->device, systems), &data, -2, 0);
     ClosePopup();
   }
+}
+
+void CBloonvasionScreen::FillDay(CBasePositionableObject *on) {
+  on->DeleteChildren();
+  icons.clear();
+  boost::shared_ptr<CFont> font = fonts->Get(kBloonvasionFont3);
+  std::vector<CGameRewardData> prizes = manager->GetRewardDataForCurrentEvent(-1);
+  CBasePositionableObject *row = new CBasePositionableObject;
+  row->SetY(-75);
+  row->SetParent(on);
+  for (unsigned i = 0; i < 7; ++i) {
+    unsigned last = i / 4 * 4 == 4 ? 2 : 3;        // of its row
+    Vec2 at((float(i % 4) - 0.5f * last) * 70, float(i / 4) * 70);
+    CBasePositionableObject *cell = new CBasePositionableObject;
+    cell->SetPosition(Vec2(RoundHalfUp(at.x), RoundHalfUp(at.y)));
+    cell->SetParent(row);
+    CSprite *circle = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("prize_sheet", "reward_circle"), false);
+    circle->SetParent(cell);
+    CSprite *button = new CSprite(Vec2(0, 35), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
+    button->SetScale(0.45f, 0.5f);
+    button->SetParent(cell);
+    static const int kDays[] = {5, 10, 15, 20, 25, 30, 35};
+    CTextObject *text = new CTextObject(button->GetPosition(), font,
+                                        StringHelper::Format(loc->GetText(242, 0), kDays[i]));
+    text->SetScale(0.8f, 0.8f);
+    text->SetParent(cell);
+    text->FitWidth(button->GetScaledWidth() - 10, 0);
+    AddRewardIcons(prizes[std::min<size_t>(i, prizes.size() - 1)], cell);
+    CSprite *tick = new CSprite(Vec2(20, 10), textures->GetSpriteInfoPtr("shared_sheet", "daily_challenge_complete"), false);
+    tick->SetParent(cell);
+    tick->visible = false;
+    icons.push_back(tick);
+  }
+  unknown484 = manager->dayIndex;
+}
+
+void CBloonvasionScreen::AddRewardIcons(const CGameRewardData &reward, CBasePositionableObject *on) {
+  unsigned money = reward.monkeyMoney;
+  if (money != 0) {
+    float factor = CMultipliers::Get()->Find(0x65);
+    CRewardItem *item = MakeItem("prize_sheet", "prize_money", 1.67f, factor * money, ToFloat(CColour::kMoney), "$%d", 0,
+                                 false);
+    item->SetParent(on);
+  }
+  if (reward.tokens != 0) {
+    CRewardItem *item = MakeItem("prize_sheet", "prize_token", 1.67f, reward.tokens, ToFloat(CColour::kLabel), "%d", 0,
+                                 false);
+    item->SetParent(on);
+  }
+  for (CGameRewardData::Counts::const_iterator i = reward.agents.begin(); i != reward.agents.end(); ++i) {
+    unsigned long type = CGameRewardData::GetProAgentIfUnlocked(i->first, *systems);
+    CTowerFactory::Info *info = systems->towerFactory->GetInfoByType(type);
+    if (info) {
+      int count = i->second;
+      std::string icon = info->avatar;
+      if (icon == "") {
+        NKAssertReporter::Instance()->Report("Game/Screens/Generic/Menu/BloonvasionScreen.cpp", __PRETTY_FUNCTION__, 456,
+                                             "NO ICON FOUND FOR AGENT %s", icon.c_str());
+      } else {
+        CRewardItem *item = MakeItem("special_agent_hut_avatars_icons", icon, 1, count, ToFloat(CColour::kWhite), "x%d",
+                                     0, false);
+        item->SetParent(on);
+      }
+    }
+  }
+  for (CGameRewardData::Counts::const_iterator i = reward.towers.begin(); i != reward.towers.end(); ++i) {
+    unsigned long type = i->first;
+    CTowerFactory::Info *info = systems->towerFactory->GetInfoByType(type);
+    if (info) {
+      int count = i->second;
+      std::string icon = systems->towerFactory->names.Name(0, type) + "_avatar";
+      if (icon == "") {
+        NKAssertReporter::Instance()->Report("Game/Screens/Generic/Menu/BloonvasionScreen.cpp", __PRETTY_FUNCTION__, 476,
+                                             "NO ICON FOUND FOR TOWER %s", icon.c_str());
+      } else {
+        CRewardItem *item = MakeItem("basic_avatars", icon, 1, count, ToFloat(CColour::kWhite), "x%d", 0, false);
+        item->SetParent(on);
+      }
+    }
+  }
+}
+
+CRewardItem *CBloonvasionScreen::MakeItem(std::string sheet, std::string name, float scale, int count,
+                                          SFloatColour colour, std::string format, int place, bool unknown) {
+  boost::shared_ptr<CFont> font = fonts->Get("oetztype_30_black_stroke");
+  SSpriteInfo *info = textures->GetSpriteInfoPtr(sheet, name);
+  CSprite *picture = new CSprite(Vec2(0, 0), info, false);
+  CRewardItem *item = new CRewardItem(systems, picture, font, colour, count, format, 0, place, unknown);
+  float x = picture->scale.x * scale, y = picture->scale.y * scale;
+  picture->SetScale(x, y);
+  return item;
 }
