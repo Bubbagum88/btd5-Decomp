@@ -1,6 +1,27 @@
 // CGameScreen's handlers (Game/Screens/Generic/Game/GameScreen.cpp). Clang puts the whole body of
 // a small handler in its thunk too, so most of them stand twice in the library.
-// NEAR  0x5c54c8 _ZN9CObserverI17CBloonPoppedEventE2OnEPS0_
+// MATCH 0x5c04cc _ZN11CGameScreen7CanSaveEv
+// MATCH 0x5c2870 _ZN11CGameScreen10AddScreensEPv
+// MATCH 0x5c2988 _ZN11CGameScreen10StartMusicEv
+// MATCH 0x5c39a4 _ZN11CGameScreen10ResetMusicEv
+// MATCH 0x5c3a2c _ZN11CGameScreen12SendPopCountEv
+// MATCH 0x5c3c08 _ZN11CGameScreen3vf5Ev
+// MATCH 0x5c3ce4 _ZN11CGameScreen5PauseEb
+// MATCH 0x5c4968 _ZN11CGameScreen11GetPlayAreaERKi
+// MATCH 0x5c499c _ZN11CGameScreen6ResumeEv
+// MATCH 0x5c49b8 _ZN11CGameScreen17ToggleFastForwardEv
+// MATCH 0x5c4abc _ZN11CGameScreen4SaveEv
+// MATCH 0x5c4b00 _ZN11CGameScreen3vf7Ev
+// NEAR  0x5c4b4c _ZN11CGameScreen14LostConnectionEv
+// MATCH 0x5c4d40 _ZN11CGameScreen14ReloadProfilesEv
+// NEAR  0x5c54c8 _ZN11IScreenDataD2Ev
+// NEAR  0x5ca25c _ZN11CGameScreen10StartRoundEb
+// MATCH 0x5ca7d0 _ZN11CGameScreen11SendNetTickEv
+// MATCH 0x5ccf2c _ZN6SScoreD2Ev
+// MATCH 0x5cd25c _ZN11CGameScreen18CanGiveAchievementERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x5cd4fc _ZN11CGameScreen13TrackProgressEv
+// MATCH 0x5cd5e8 _ZN11CGameScreen13BadgeProgressEPNSt6__ndk16vectorI20SAchievementProgressNS0_9allocatorIS2_EEEE
+// NEAR  0x5ce0a8 _ZN11CGameScreen15UpdateFixedStepERKf
 // NEAR  0x5ced90 _ZN11CGameScreen2OnEP18CBloonDamagedEventPb
 // MATCH 0x5cee20 _ZN11CGameScreen16OnSuperMonkeyHitEf
 // NEAR  0x5cef24 _ZThn752_N11CGameScreen2OnEP18CBloonDamagedEventPb
@@ -65,10 +86,13 @@
 // MATCH 0x5d59ec _ZN11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType21EEPb
 // MATCH 0x5d5b54 _ZThn1104_N11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType21EEPb
 // MATCH 0x5d5b5c _ZN11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType27EEPb
+// MATCH 0x5d5bdc _ZThn1072_N11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType27EEPb
 // MATCH 0x5d5c64 _ZN11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType30EEPb
 // MATCH 0x5d5d24 _ZThn1088_N11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType30EEPb
 // MATCH 0x5d5d2c _ZN11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType17EEPb
 // MATCH 0x5d5e38 _ZThn1184_N11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType17EEPb
+// MATCH 0x5d5e40 _ZN11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType29EEPb
+// MATCH 0x5d5ee8 _ZThn1120_N11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType29EEPb
 // MATCH 0x5d5f94 _ZN11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType38EEPb
 // MATCH 0x5d5fdc _ZThn1136_N11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType38EEPb
 // MATCH 0x5d6024 _ZN11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType40EEPb
@@ -267,9 +291,12 @@
 // MATCH 0x5d7f18 _ZN19CTowerUnlockedEventD0Ev
 // MATCH 0x5d7f1c _ZN20CTowerLeveledUpEventD0Ev
 // MATCH 0x5d7f20 _ZN19CFastForwardUpdatedD0Ev
-// MATCH 0x5d7f24 _ZN14CTipPopupEventD0Ev
-// MATCH 0x5d7f28 _ZN17CGameNetworkEventIL17eNetworkEventType39EED0Ev
+// MATCH 0x5d7f24 _ZN12SGameHudDataD0Ev
+// MATCH 0x5d7f28 _ZN18SInGameBordersDataD0Ev
 // MATCH 0x5d7f2c _ZN14CLostGameEventD0Ev
+// MATCH 0x5d7f30 _ZN14CTipPopupEventD0Ev
+// NEAR  0x5d7f34 _ZN17CGameNetworkEventIL17eNetworkEventType39EED0Ev
+// MATCH 0x5d8068 _ZN24CTowerPurchaseAgentEventD0Ev
 // MATCH 0x5d8074 _ZN19SCollectedCashEventD0Ev
 // MATCH 0x5d807c _ZN20CDisconnectGameEventD2Ev
 // MATCH 0x5d809c _ZN20CDisconnectGameEventD0Ev
@@ -366,6 +393,8 @@
 // MATCH 0x5d9044 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType42EEED2Ev
 // MATCH 0x5d9080 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType42EEED0Ev
 // MATCH 0x5d90bc _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType42EEE2OnEPS2_Pb
+// MATCH 0x5d922c _ZNSt6__ndk16vectorI20SAchievementProgressNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
+// MATCH 0x5d93c8 _ZNSt6__ndk114__split_bufferI20SAchievementProgressRNS_9allocatorIS1_EEED2Ev
 #include "game_screen.h"
 #include <algorithm>
 #include <ctime>
@@ -378,15 +407,252 @@ template <class T, class E> inline T *As(E *event) { return dynamic_cast<T *>(ev
 
 CGameScreen::CGameScreen(CGameSystemPointers *s)
     : CBloonsBaseScreen("GameScreen", s), unknown4c0(false), lostIsQuit(false), unknown4c5(true), unknown4c8(0), unknown4d0(false),
-      unknown4d1(false), unknown4d4(20), unknown4d8(3), unknown4dc(10), hitBloon(0), unknown4e8(0), unknown4f0(0),
-      unknown4f8(-1), unknown4fc(-1), unknown500(0), unknown508(0), unknown510(0), unknown518(0), countHits(false),
+      unknown4d1(false), unknown4d4(20), unknown4d8(3), unknown4dc(10), hitBloon(0), unknown4e8(0), flyingAgent(0),
+      flightAt(-1), flightScale(-1), flight{Vec2(0, 0), Vec2(0, 0), Vec2(0, 0), Vec2(0, 0)}, countHits(false),
       unknown529(false), unknown52a(false), unknown52c(20), hitDamage(0), hitLimit(10), unknown7b8(0), unknown7bc(0),
-      step(1.0f / 60), unknown7d4(0), speed(1), paused(false), fast(false), unknown7df(false), unknown7e0(0),
+      step(1.0f / 60), left(0), speed(1), paused(false), fast(false), unknown7df(false), unknown7e0(0),
       unknown800(false), unknown808(0), unknown810(0), unknown818(0), mode(0), unknown828(0), data(0),  unknown840(0), unknown848(0), unknown850(0), unknown858(0), unknown860(0), unknown868(0), unknown86c(1), hero(0),
       profile(s->profile), profiles(), unknown8d8(0), unknown8e0(0), unknown8e8(0), partnerReady(false),
       partnerRound(0), unknown900(0.1f), moneyChanged(true), unknown908(-1), unknown90c(0), unknown910(-1) {}
 
 CGameScreen::~CGameScreen() {}
+
+bool CGameScreen::CanSave() {
+  if (setup.kind == 3 || setup.mode == 5 || setup.coop || setup.mode == 7 || setup.mode == 8) return false;
+  return true;
+}
+
+void CGameScreen::AddScreens(void *unknown) {
+  SGameHudData hud(this, unknown);
+  Add(CreateScreen("GameHudScreen", CScreen::Instance()->device, systems), &hud, -1, 1);
+  SInGameBordersData borders(this);
+  Add(new CInGameBorders(systems), &borders, -1, 0);
+}
+
+void CGameScreen::StartMusic() {
+  CMusic::Get()->Play(unknown818->music);
+  CSound::Get()->SetGroup(2, true);
+  systems->bloons->LoadSounds();
+  systems->towers->LoadSounds();
+}
+
+void CGameScreen::ResetMusic() {
+  CMusic::Get()->speed = 1;
+  CMusic::Get()->Play("main.mp3");
+  CSound::Get()->SetGroup(1, true);
+}
+
+void CGameScreen::SendPopCount() {
+  CPlayerProfile *p = profile;
+  CSocial *social = systems->social;
+  SScore s;
+  s.board = "BTD5_Popped";
+  s.score = p->popped;
+  social->SendScore(s);
+}
+
+void CGameScreen::vf5() {
+  CBaseScreen::vf5();
+  unknown838 = textures->GetGroup("InGame");
+  CMusic::Get()->speed = 1;
+}
+
+void CGameScreen::ContinueAfterLoss() {
+  ResetRound();
+  if (setup.mode != 4 && setup.unknown8 != 3) data->lives += 100;
+  data->AddCash(5000);
+}
+
+void CGameScreen::Pause(bool menu) {
+  if (paused) return;
+  paused = true;
+  CMusic::Get()->speed = 0.25f;
+  if (!menu) return;
+  CGameHudScreen_Phone *hud = dynamic_cast<CGameHudScreen_Phone *>(screens->Find("GameHudScreen"));
+  if (hud) hud->ShowPause();
+}
+
+// In co-op each player builds on their own half.
+PlayArea CGameScreen::GetPlayArea(const int &side) {
+  PlayArea a = unknown818->area;
+  if (setup.coop) {
+    float middle = (a.left + a.right) * 0.5f;
+    if (side == 0) a.right = middle;
+    else a.left = middle;
+  }
+  return a;
+}
+
+void CGameScreen::Resume() {
+  paused = false;
+  CMusic::Get()->speed = 1;
+}
+
+void CGameScreen::ToggleFastForward() {
+  if (setup.coop && setup.side) {
+    SendNetworkEvent(SRequestFastForward(speed < 2), connection);
+  } else {
+    speed = speed > 1 ? 1 : 3;
+    fast = speed > 2;
+    systems->events->Dispatch(new CFastForwardUpdated(speed > 2));
+    SendNetworkEvent(SFastForward(speed > 2, true), connection);
+  }
+}
+
+void CGameScreen::Save() {
+  if (CanSave() && !lostIsQuit) data->Save();
+}
+
+void CGameScreen::vf7() {
+  CBaseScreen::vf7();
+  if (!TryResume()) Pause(true);
+  if (setup.coop) {
+    connection->Close(true);
+    LostConnection();
+  }
+}
+
+void CGameScreen::LostConnection() {
+  systems->events->Dispatch(new CDisconnectGameEvent(loc->GetText(260, 0)));
+  std::map<int, CFriend *>::iterator i = friends->find(setup.unknown1b0);
+  if (i != friends->end() && i->second) i->second->Left();
+}
+
+void CGameScreen::ReloadProfiles() {
+  if (systems->weaponFactory) systems->weaponFactory->Clear();
+  if (systems->upgradeFactory) systems->upgradeFactory->Clear();
+  if (systems->towerFactory) systems->towerFactory->Clear();
+  if (profiles[0]) {
+    delete profiles[0];
+    profiles[0] = 0;
+    profiles[0] = GetSkinData(0);
+    systems->weaponFactory->ApplyProfile(profiles[0]);
+    systems->towerFactory->ApplyProfile(profiles[0], 0);
+  }
+  if (profiles[1]) {
+    delete profiles[1];
+    profiles[1] = 0;
+    profiles[1] = GetSkinData(1);
+    systems->upgradeFactory->ApplyProfile(profiles[1]);
+    systems->towerFactory->ApplyProfile(profiles[1], 1);
+  }
+}
+
+void CGameScreen::StartRound(bool wait) {
+  if (setup.coop && setup.side) {
+    SRequestStartRound m(systems->rounds->round);
+    SendNetworkEvent(m, connection);
+    CGameHudScreen_Phone *hud = dynamic_cast<CGameHudScreen_Phone *>(screens->Find("GameHudScreen"));
+    if (hud) hud->ShowWaiting(true);
+  } else {
+    if (!wait) systems->rounds->StartNextRound();
+    if (setup.coop) {
+      SHostStartingARound m;
+      m.roundSeed = systems->roundFactory->seed;
+      m.towerSeed = time(0);
+      m.time = data->time;
+      SendNetworkEvent(m, connection);
+      for (unsigned i = 0; i < systems->towers->towers.size(); i++) {
+        CBaseTower *tower = systems->towers->towers[i];
+        if (tower) tower->SeedAll(m.towerSeed);
+      }
+    }
+  }
+  if (unknown529) hitBloon = 0;
+}
+
+void CGameScreen::SendNetTick() {
+  SGameNetTick tick;
+  tick.money = data->cash;
+  systems->towers->AddTargetPoints(&tick);
+  systems->aircraft->AddTargetPoints(&tick);
+  if (moneyChanged || !tick.towers.empty() || !tick.aircraft.empty()) SendNetworkEvent(tick, connection);
+  moneyChanged = false;
+}
+
+// Some achievements need a rank too. False: given here, or already there.
+bool CGameScreen::CanGiveAchievement(const std::string &id) {
+  if (profile->HasAchievement(id)) return false;
+  size_t rank;
+  if (id == "CgkIg-LfnpgSEAIQXA" || id == "CgkIg-LfnpgSEAIQXQ" || id == "CgkIg-LfnpgSEAIQXw" || id == "CgkIg-LfnpgSEAIQXg" ||
+      id == "CgkIg-LfnpgSEAIQYA") {
+    rank = 15;
+  } else if (id == "CgkIg-LfnpgSEAIQYw") {
+    rank = 21;
+  } else if (id == "CgkIg-LfnpgSEAIQYQ" || id == "CgkIg-LfnpgSEAIQYg") {
+    rank = 30;
+  } else if (id == "CgkIg-LfnpgSEAIQZA") {
+    rank = 51;
+  } else {
+    return true;
+  }
+  if (profile->rank > rank) {
+    profile->GiveAchievement(id, true);
+    return false;
+  }
+  return true;
+}
+
+float CGameScreen::TrackProgress() {
+  float n = 0;
+  const NamePair *track = TrackNames();
+  for (long i = 0; i < TrackCount() && i < 22; i++, track++) {
+    CPlayerProfile::Medals *m = profile->GetTrack(track->name);
+    if (m && (m->unknown1b || m->unknown1a || m->unknown19)) n += 1;
+  }
+  return n / 22;
+}
+
+void CGameScreen::BadgeProgress(std::vector<SAchievementProgress> *out) {
+  SAchievementProgress a;
+  float n = 0;
+  const NamePair *badge = Badges();
+  for (long i = 0; i < BadgeCount(); i++, badge++) {
+    if (!profile->HasBadge(badge->name)) continue;
+    a.percent = 100;
+    a.unknown1c = -1;
+    a.id = badge->value;
+    out->push_back(a);
+    n += 1;
+  }
+  if (n > 0) {
+    a.percent = n / 10 * 100;
+    a.id = "CgkIg-LfnpgSEAIQGQ";
+    out->push_back(a);
+  }
+}
+
+void CGameScreen::UpdateFixedStep(const float &dt) {
+  systems->profile->Update(unknown30);
+  left = std::min(dt * speed + left, step * 6);
+  while (left >= step) {
+    if (!setup.coop && paused) break;
+    ProcessGame();
+    left -= step;
+  }
+  if (setup.coop && !connection->IsAlive()) LostConnection();
+  if (left < 0.001f) left = 0;
+  if (sequencer->State(flightAt) != 1) {
+    if (sequencer->State(flightAt) == 2) {
+      systems->events->Dispatch(new CTowerPurchaseAgentEvent(flyingAgentType));
+      flyingAgent->visible = false;
+      delete flyingAgent;
+      flyingAgent = 0;
+    } else if (flyingAgent) {
+      float t = sequencer->Value(flightAt);
+      Vec2 a = Lerp(flight[0], flight[1], t);
+      Vec2 b = Lerp(flight[1], flight[2], t);
+      Vec2 c = Lerp(flight[2], flight[3], t);
+      Vec2 d = Lerp(a, b, t);
+      Vec2 e = Lerp(b, c, t);
+      Vec2 at = Lerp(d, e, t);
+      flyingAgent->SetPosition(at);
+      float scale = sequencer->Value(flightScale);
+      flyingAgent->SetScale(scale, scale);
+    }
+  }
+  ProcessPopUps();
+}
 
 void CGameScreen::On(CGiveMoneyEvent *event, bool *stop) {
   if (over || !mode->canEarn) return;
@@ -486,7 +752,7 @@ void CGameScreen::OnButton(CBaseButton *button) {
     QuitBloonHunt();
   } else if (button->name == "BloonHuntPoppedContinue") {
     paused = false;
-    CSettings::Get()->speed = 1;
+    CMusic::Get()->speed = 1;
   }
 }
 

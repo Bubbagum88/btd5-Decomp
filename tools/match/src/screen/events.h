@@ -151,9 +151,16 @@ public:
   int why;  // +0xc
 };
 class CWonGameEvent : public CPopupEvent {};
-class CTowerPurchaseAgentEvent : public IEvent {};
+class CTowerPurchaseAgentEvent : public IEvent {
+public:
+  CTowerPurchaseAgentEvent(unsigned long a) : unknown8(0), agent(a), arrived(true) {}
+  void *unknown8;       // +0x8
+  unsigned long agent;  // +0x10
+  bool arrived;         // +0x18
+};
 class CDisconnectGameEvent : public CPopupEvent {
 public:
+  CDisconnectGameEvent(const std::string &r) : CPopupEvent(4), reason(r) {}
   std::string reason;  // +0x10
 };
 class CFastForwardUpdated : public IEvent {

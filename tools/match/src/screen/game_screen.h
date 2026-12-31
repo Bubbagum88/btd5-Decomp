@@ -10,6 +10,7 @@
 typedef std::linear_congruential_engine<unsigned, 48271, 0, 2147483647> MinStd;
 
 class CTowerFactory;
+class CSocial;
 class CWeapon {
 public:
   virtual ~CWeapon();
@@ -25,7 +26,7 @@ public:
   virtual void vf11();
   virtual void vf12();
   virtual void Fire();                   // slot 13
-  virtual void Activate(CBloon *target);  // slot 14
+  virtual bool Activate(CBloon *target);  // slot 14
   char pad8[0x5c - 0x8];
   int kind;  // +0x5c
 };
@@ -154,9 +155,14 @@ class CTowerManager {
 public:
   CBaseTower *Find(int id);         // 0x440a60
   CBaseTower *FindWaiting(int id);  // 0x440a8c
+  void LoadSounds();                // 0x44178c
   void UpgradeTower(CBaseTower *tower, int path, bool free);          // 0x441010
   void ApplyPlinthBoost(CBaseTower *tower, CBaseTower *hero);         // 0x43cf48
   virtual ~CTowerManager();
+#define V(n) virtual void vf##n();
+  V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10)
+#undef V
+  virtual void AddTargetPoints(SGameNetTick *tick);  // slot 11
   std::vector<CBaseTower *> towers;  // +0x8
   char pad20[0x58 - 0x20];
   std::vector<NewTower> waiting;     // +0x58
@@ -182,6 +188,7 @@ public:
 class CSparkEffect;
 class CBloonManager {
 public:
+  void LoadSounds();                // 0x4046bc
   virtual ~CBloonManager();
   std::vector<CBloon *> bloons;  // +0x8
   char pad20[0x30d0 - 0x20];
@@ -230,12 +237,15 @@ public:
 struct RoundSeed {
   void SeedAll(const unsigned &s) { random.seed(s); }
   char pad0[0xa4];
-  MinStd random;  // +0xa4
+  MinStd random;        // +0xa4
+  unsigned seed;        // +0xa8
 };
 
 class CGameSystemPointers {
 public:
-  char pad0[0x78];
+  char pad0[0x60];
+  CSocial *social;                    // +0x60
+  char pad68[0x78 - 0x68];
   CConnection *connection;            // +0x78
   char pad80[0xc8 - 0x80];
   CEventManager *events;              // +0xc8
@@ -269,12 +279,14 @@ public:
   bool HasAgents();                          // 0x45f84c
   void SetLives(int n) { lives = n; }
   char pad0[0x18];
+  bool Save();                               // 0x465c08
   void SetTime(double t) { time = t; }
   double time;           // +0x18
   bool unknown20;        // +0x20
   char pad21[0x90 - 0x21];
   int lives;             // +0x90
-  char pad94[0xa0 - 0x94];
+  char pad94[0x98 - 0x94];
+  double cash;           // +0x98
   int round;             // +0xa0
   char pada4[0x1a8 - 0xa4];
   int side;              // +0x1a8, this player's number
@@ -286,19 +298,114 @@ public:
 class CPlayerProfile {
 public:
   void GiveFreeTower(unsigned long type);        // 0x4778ac
+  ~CPlayerProfile();                             // 0x39c1a4
+  void Update(void *unknown);                    // 0x48ab20
+  bool HasAchievement(const std::string &id);    // 0x475a38
+  void GiveAchievement(const std::string &id, bool save);  // 0x47696c
+  struct Medals {
+    char pad0[0x19];
+    bool unknown19, unknown1a, unknown1b;
+  };
+  Medals *GetTrack(std::string track);           // 0x4a6598
+  bool HasBadge(const std::string &name);        // 0x4a6ef0
+  char pad0[0x28];
+  size_t rank;                                   // +0x28
+  char pad30[0x348 - 0x30];
+  long popped;                                   // +0x348
   void GiveMonkeyMoney(int amount, bool save);   // 0x4a5898
   bool HasPremium(const std::string &name);      // 0x476008
   bool HasAgents();                              // 0x4a5c78
 };
 
-struct CSettings {
-  static CSettings *Get();                       // 0x415970
+struct CMusic {
+  static CMusic *Get();                          // 0x415970
+  void Play(std::string file);                   // 0x415f10
   char pad0[0x54];
   float speed;                                   // +0x54
 };
 
+class CSound {
+public:
+  static CSound *Get();                          // 0x433664
+  void SetGroup(int group, bool unknown);        // 0x4339fc
+};
+class CConnection {
+public:
+  bool IsAlive();                                // 0x7cb290
+  void Close(bool unknown);                      // 0x7cb2ac
+};
+class CTextureManager {
+public:
+  void *GetGroup(const std::string &name);       // 0x84d848
+};
+class CSequencer {
+public:
+  struct Step {
+    char pad0[0x1c];
+    int state;                                   // +0x1c, 1 = running, 2 = done
+  };
+  struct Sequence {
+    char pad0[0x28];
+    std::vector<Step *> steps;                   // +0x28
+    int current;                                 // +0x40
+  };
+  bool Resolve(int *id, bool create);            // 0x862238
+  float Value(int id);                           // 0x8622d8
+  int State(int id) {
+    if (!Resolve(&id, false)) return 0;
+    Sequence *s = sequences[id];
+    if (s->current < 0 || s->current >= (int)s->steps.size()) return 0;
+    return s->steps[s->current]->state;
+  }
+  char pad0[0x10];
+  Sequence **sequences;                          // +0x10
+};
+class CFriend {
+public:
+  virtual ~CFriend();
+  virtual void vf2();
+  virtual void vf3();
+  virtual void vf4();
+  virtual void Left();                           // slot 5
+};
+struct SLanguage;
+class CLoc {
+public:
+  std::string GetText(unsigned id, const SLanguage *language);  // 0x7d5b10
+};
+Vec2 Lerp(const Vec2 &a, const Vec2 &b, float t);  // 0x879b80
+
+// What a leaderboard or an achievement is sent as.
+struct SScore {
+  SScore() : score(0), unknown50(0), unknown54(false) {}
+  std::string board;
+  long score;             // +0x18
+  std::string unknown20, unknown38;
+  int unknown50;          // +0x50
+  bool unknown54;         // +0x54
+};
+struct SAchievementProgress {
+  SAchievementProgress() : percent(0), unknown1c(-1) {}
+  std::string id;
+  float percent;          // +0x18
+  int unknown1c;          // +0x1c
+};
+class CSocial {
+public:
+#define V(n) virtual void vf##n();
+  virtual ~CSocial();
+  V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19) V(20) V(21)
+  V(22) V(23) V(24) V(25) V(26) V(27)
+#undef V
+  virtual void SendScore(SScore score);          // slot 28
+};
+
 struct IScreenData {
   virtual ~IScreenData() {}
+};
+struct SAddFlags {  // 1 = close the others, 16 = sets +0x110 of the screen
+  SAddFlags(int f) : flags(f) {}
+  int flags, unused;
 };
 class CBaseScreen {
 public:
@@ -319,7 +426,7 @@ public:
   virtual void vf14();
   virtual void vf15();
   virtual void vf16();
-  virtual void UpdateFixedStep(float dt);  // slot 17
+  virtual void UpdateFixedStep(const float &dt);  // slot 17
   virtual void vf18();
   virtual void vf19();
   virtual void vf20();
@@ -327,9 +434,20 @@ public:
   virtual void vf22();
   virtual void vf23();
   virtual void vf24();
-  char pad8[0x38 - 0x8];
+  void Add(CBaseScreen *screen, IScreenData *data, float z, const SAddFlags &flags);  // 0x75dcf4
+  class CTextureManager *textures;  // +0x8
+  char pad10[0x30 - 0x10];
+  void *unknown30;                  // +0x30
   class CScreenManager *screens;    // +0x38
-  char pad40[0x158 - 0x40];
+  char pad40[0x50 - 0x40];
+  class CSequencer *sequencer;      // +0x50
+  char pad58[0x78 - 0x58];
+  CConnection *connection;          // +0x78
+  char pad80[0xa8 - 0x80];
+  std::map<int, class CFriend *> *friends;  // +0xa8
+  char padb0[0xb8 - 0xb0];
+  class CLoc *loc;                  // +0xb8
+  char padc0[0x158 - 0xc0];
 };
 class CScreenManager {
 public:
@@ -339,6 +457,7 @@ class CGameHudScreen_Phone : public CBaseScreen {
 public:
   virtual ~CGameHudScreen_Phone();
   void ShowWaiting(bool waiting);              // 0x71bd50
+  void ShowPause();                            // 0x720dd8
 };
 class CBloonsBaseScreen : public CBaseScreen {
 public:
@@ -359,11 +478,11 @@ public:
   IButtonDelegate();                           // 0x757f10
   virtual ~IButtonDelegate();
   virtual void OnButton(CBaseButton *button) = 0;
-  virtual void vf3();                          // 0x758304
-  virtual void vf4();                          // 0x7583c0
-  virtual void vf5();                          // 0x758658
-  virtual void vf6();                          // 0x75817c
-  virtual void vf7();                          // 0x75828c
+  virtual void button3();                          // 0x758304
+  virtual void button4();                          // 0x7583c0
+  virtual void button5();                          // 0x758658
+  virtual void button6();                          // 0x75817c
+  virtual void button7();                          // 0x75828c
   char pad8[0x70 - 0x8];
 };
 class ITransitionLoader {
@@ -371,8 +490,8 @@ public:
   virtual ~ITransitionLoader() {}
   virtual bool IsLoaded() = 0;
   virtual bool IsReady() = 0;
-  virtual void vf4() {}
-  virtual void vf5() {}
+  virtual void loader4() {}
+  virtual void loader5() {}
   virtual void OnTransitionDone() = 0;
 };
 
@@ -387,7 +506,7 @@ struct SGameScreenPacket : public IScreenData {
   virtual ~SGameScreenPacket();        // 0x41dec4
   int unknown8;                        // +0x8
   int kind;                            // +0xc, 3 = no real game
-  void *unknown10;                     // +0x10
+  int mode;                            // +0x10
   boost::optional<Int3> unknown18;   // +0x18
   std::string unknown28, unknown40, unknown58;
   std::vector<std::string> unknown70;
@@ -413,6 +532,48 @@ struct SGameScreenPacket : public IScreenData {
 };
 
 #define NET(n) CObserver<CGameNetworkEvent<(eNetworkEventType)n> >
+struct PlayArea { float left, right, top, bottom; };
+class CSprite {
+public:
+#define V(n) virtual void vf##n();
+  virtual ~CSprite();
+  V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10)
+  virtual void SetPosition(Vec2 at);             // slot 11
+  V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19) V(20) V(21)
+  virtual void SetScale(float x, float y);       // slot 22
+#undef V
+  char pad8[0x18 - 0x8];
+  bool visible;                                  // +0x18
+};
+class CInGameBorders : public CBaseScreen {
+public:
+  CInGameBorders(CGameSystemPointers *systems);  // 0x5db2e8
+  char pad158[0x1b8 - 0x158];
+};
+class CScreenFactory;
+CBaseScreen *CreateScreen(const std::string &name, int device, CGameSystemPointers *systems);  // 0x59bfd8
+class CScreen {
+public:
+  static CScreen *Instance();                    // 0x7a4e2c
+  char pad0[0x40];
+  int device;                                    // +0x40
+};
+struct NamePair { std::string name, value; };
+int BadgeCount();                                // 0x3affb8
+const NamePair *Badges();                        // 0x3affc0
+int TrackCount();                                // 0x3afe8c
+const NamePair *TrackNames();                    // 0x3afe94
+class CGameScreen;
+struct SGameHudData : public IScreenData {
+  SGameHudData(CGameScreen *s, void *u) : screen(s), unknown10(u) {}
+  CGameScreen *screen;
+  void *unknown10;
+};
+struct SInGameBordersData : public IScreenData {
+  SInGameBordersData(CGameScreen *s) : screen(s) {}
+  CGameScreen *screen;
+};
+
 class CGameScreen : public CBloonsBaseScreen,
                     public IButtonDelegate,
                     public CObserver<CBloonPoppedEvent>,
@@ -478,6 +639,30 @@ public:
   double WhenToStart();                         // 0x5d3b88
   void AddPopup(CPopupEvent *event) { popups.push(event); }
   void Continue();                              // 0x5be81c
+  virtual void vf5();                           // 0x5c3c08
+  virtual void vf7();                           // 0x5c4b00
+  virtual void UpdateFixedStep(const float &dt);  // 0x5ce0a8
+  bool CanSave();                               // 0x5c04cc
+  void StartMusic();                            // 0x5c2988
+  void AddScreens(void *unknown);                            // 0x5c2870
+  void ResetMusic();                            // 0x5c39a4
+  void SendPopCount();                          // 0x5c3a2c
+  void ResetRound();                            // 0x5bf6b0
+  void ContinueAfterLoss();                     // 0x5c3c8c
+  void Pause(bool menu);                        // 0x5c3ce4
+  bool TryResume();                             // 0x5c4058
+  PlayArea GetPlayArea(const int &side);        // 0x5c4968
+  void Resume();                                // 0x5c499c
+  void Save();                                  // 0x5c4abc
+  void LostConnection();                        // 0x5c4b4c
+  void ReloadProfiles();                        // 0x5c4d40
+  void ProcessGame();                           // 0x5c54cc
+  void SendNetTick();                           // 0x5ca7d0
+  void ProcessPopUps();                         // 0x5ca8bc
+  bool CanGiveAchievement(const std::string &id);  // 0x5cd25c
+  float TrackProgress();                        // 0x5cd4fc
+  void BadgeProgress(std::vector<SAchievementProgress> *out);  // 0x5cd5e8
+  CPlayerProfile *GetSkinData(int side);        // 0x5be108
   void ContinueAlone();                         // 0x5d3d98
   void QuitBloonHunt();                         // 0x5d3f24
   void StartRound(bool wait);                   // 0x5ca25c
@@ -485,7 +670,6 @@ public:
   void SellTower(CBaseTower *tower);            // 0x5cdbc8
   void SaveResult(int round, bool won);         // 0x5ccccc
   void OnSuperMonkeyHit(float damage);          // 0x5cee20
-  void ResetSpeed();                            // 0x5c39a4
   static void SendTowerUpgraded(CGameSystemPointers *systems, CBaseTower *tower);  // 0x5d5928
   static void Overclock(CGameSystemPointers *systems, CBaseTower *tower, CWeapon *weapon, const Vec2 &at);  // 0x5d526c
 
@@ -501,10 +685,11 @@ public:
   bool unknown4d0, unknown4d1;        // +0x4d0
   float unknown4d4, unknown4d8, unknown4dc;  // +0x4d4
   CBloon *hitBloon;                   // +0x4e0
-  void *unknown4e8, *unknown4f0;
-  int unknown4f8, unknown4fc;
-  void *unknown500, *unknown508, *unknown510, *unknown518;
-  void *unknown520;                   // not set by the constructor
+  void *unknown4e8;
+  class CSprite *flyingAgent;         // +0x4f0
+  int flightAt, flightScale;          // +0x4f8, sequences
+  Vec2 flight[4];                     // +0x500, the flying agent's curve
+  unsigned long flyingAgentType;      // +0x520, not set by the constructor
   bool countHits;                     // +0x528
   bool unknown529, unknown52a;
   float unknown52c, hitDamage, hitLimit;  // +0x52c
@@ -512,7 +697,7 @@ public:
   float unknown7b8, unknown7bc;       // +0x7b8
   char pad7c0[0x7d0 - 0x7c0];
   float step;                         // +0x7d0, seconds in a tick
-  float unknown7d4;                   // +0x7d4
+  float left;                         // +0x7d4, time not run yet
   float speed;                        // +0x7d8
   bool paused;                        // +0x7dc
   bool fast;                          // +0x7dd
@@ -521,7 +706,13 @@ public:
   int unknown7e0;                     // +0x7e0
   std::string unknown7e8;             // +0x7e8
   bool unknown800;                    // +0x800
-  void *unknown808, *unknown810, *unknown818;
+  void *unknown808, *unknown810;
+  struct Map {
+    char pad0[0x18];
+    std::string music;                // +0x18
+    char pad30[0x48 - 0x30];
+    PlayArea area;                    // +0x48
+  } *unknown818;
   struct Mode {
     char pad0[5];
     bool canEarn;                     // +0x5

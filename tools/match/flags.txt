@@ -15,7 +15,7 @@
 -fvisibility=hidden        # vtable refs are adrp+add, not GOT loads
 -fno-strict-aliasing       # loads are not hoisted past stores of another type
 -fomit-frame-pointer       # non-leaf functions save x30 without x29
--fno-stack-protector       # no canary anywhere in the game code (e.g. 0x5d062c, 0x5d4ddc)
+-fstack-protector          # only functions with char arrays have a canary (198 of them, e.g. CGameProfile::Save 0x465c08); -strong gives far more
 -funwind-tables
 -std=c++11
 -w
