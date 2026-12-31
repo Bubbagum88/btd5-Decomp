@@ -116,7 +116,7 @@ struct BattleSystems {
   char pad10[8];
   class CTouchInput *touch;    // +0x18
   char pad20[0x10];
-  void *unknown30;
+  void *files;                 // +0x30
   class CScreenManager *screens;  // +0x38
   char pad40[0x88];
   CEventManager *events;       // +0xc8

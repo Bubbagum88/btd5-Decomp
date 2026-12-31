@@ -39,13 +39,13 @@ void CApplyStatusEffectTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
                                   tower->weapons.at(2)->GetWeapon()->Clone());
       break;
     case kNapalm:
-      e = new CNapalmStatusEffect(systems->textures, systems->unknown30, time, interval);
+      e = new CNapalmStatusEffect(systems->textures, systems->files, time, interval);
       break;
     case kMoveToPath:
       if (tower->NextRandomUnit() <= chance) e = new CMoveToPathStatusEffect(kIce | kGlue | kStun, 0.05f, 0.7f);
       break;
     case kStun:
-      e = new CStunStatusEffect(systems->textures, systems->unknown30, time, layers);
+      e = new CStunStatusEffect(systems->textures, systems->files, time, layers);
       break;
     case kCrippleMOAB:
       bloon->RemoveStatus(kCrippleMOAB);
@@ -100,7 +100,7 @@ void CApplyStatusEffectTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
       e = new CMoveOnCurveStatusEffect(time);
       break;
     case kDaze:
-      e = new CDazeStatusEffect(systems->textures, systems->unknown30, time, layers);
+      e = new CDazeStatusEffect(systems->textures, systems->files, time, layers);
       break;
     case kVac:
       e = new CVacStatusEffect(time, layers);

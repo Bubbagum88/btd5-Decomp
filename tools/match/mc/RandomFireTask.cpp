@@ -52,12 +52,12 @@ void CRandomFireTask::Shoot() {
     CPath *path = 0;
     float distance;
     Vec2 to = at + offset;
-    bool found = paths->FindClosest(to, 15, path, distance, true);
+    bool found = paths->FindClosest(to, path, distance, 15, true);
     unsigned tries = 0;
     while (!found && tries <= 100) {
       offset = RandomOffset(most);
       to = at + offset;
-      found = paths->FindClosest(to, 15, path, distance, true);
+      found = paths->FindClosest(to, path, distance, 15, true);
       ++tries;
     }
     if (path) {

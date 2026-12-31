@@ -105,6 +105,8 @@ public:
 };
 class CRoundStartedEvent;     // game_event.h has the members
 class CRoundEndedEvent : public IEvent {
+public:
+  int round;                   // +0x8
 };
 class CBloonSparkEvent : public CBaseBloonEvent {
 public:
