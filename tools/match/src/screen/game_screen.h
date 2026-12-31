@@ -778,7 +778,8 @@ public:
 class CBossManager {
 public:
   bool IsWaiting() const;                                   // 0x40cd9c, the next attack hasn't started
-  CColour GetTextColour(int type);                          // 0x40cee8, name is a guess
+  CColour GetTextColourForBossType(int type);               // 0x40ce08
+  CColour GetDefaultTextColour(int type);                   // 0x40cee8
   void Update(const float &dt);                             // 0x40b290
   BossEventPtr GetEvent() const;          // 0x40bbf4, name is a guess
   char pad0[9];

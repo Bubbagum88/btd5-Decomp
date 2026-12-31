@@ -21,10 +21,10 @@
 // MATCH 0x6e74dc _ZN21CTrackSelectionScreen11AddCrucibleEPN18CBTD5SpecialEvents16TheCrucibleEventE
 // MATCH 0x6e8248 _ZN21CTrackSelectionScreen12AddMixNMatchEPN18CBTD5SpecialEvents14MixNMatchEventE
 // MATCH 0x6e910c _ZN21CTrackSelectionScreen14AddBloonvasionEPN18CBTD5SpecialEvents16BloonvasionEventE
-// NEAR  0x6e9db8 _ZN21CTrackSelectionScreen14CreateScrollerEv
+// MATCH 0x6e9db8 _ZN21CTrackSelectionScreen14CreateScrollerEv
 // MATCH 0x6ea41c _ZN21CTrackSelectionScreen17PlaceEventButtonsEv
 // MATCH 0x6ea79c _ZN21CTrackSelectionScreen12UpdateTimersEv
-// NEAR  0x6ebc04 _ZN21CTrackSelectionScreen19RefreshCollectiblesEb
+// MATCH 0x6ebc04 _ZN21CTrackSelectionScreen19RefreshCollectiblesEb
 // MATCH 0x6ebd10 _ZN21CTrackSelectionScreen17RefreshBossButtonEb
 // MATCH 0x6ec2fc _ZN21CTrackSelectionScreen11RefreshHuntEb
 // MATCH 0x6ec438 _ZN21CTrackSelectionScreen22RefreshPreferredMonkeyEb
@@ -44,7 +44,7 @@
 // MATCH 0x6f27c8 _ZN21CTrackSelectionScreen10SetMasteryEb
 // MATCH 0x6f2888 _ZN18ScriptedScreenDataD2Ev
 // MATCH 0x6f28a8 _ZThn400_N21CTrackSelectionScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
-// NEAR  0x6f28b0 _ZN21CTrackSelectionScreen12RefreshItemsEb
+// MATCH 0x6f28b0 _ZN21CTrackSelectionScreen12RefreshItemsEb
 // MATCH 0x6f3008 _ZN21CTrackSelectionScreen10IsPlayableE10STrackInfob
 // MATCH 0x6f3140 _ZN21CTrackSelectionScreen18GetTrackUnlockTextEiiib
 // MATCH 0x6f3518 _ZN21CTrackSelectionScreen4vf10Ev
@@ -74,7 +74,7 @@
 // MATCH 0x6f542c _ZN9CObserverI29CollectibleRewardIndexUpdatedE11ManagerGoneEv
 // MATCH 0x6f5438 _ZN18ScriptedScreenDataD0Ev
 // MATCH 0x6f5468 _ZN18SMasteryUnlockDataD0Ev
-// NEAR  0x6f546c _ZN23CCenterDistScrollSorter4SortERKNSt6__ndk16vectorIP17CBaseScrollerItemNS0_9allocatorIS3_EEEERNS1_IjNS4_IjEEEE
+// MATCH 0x6f546c _ZN23CCenterDistScrollSorter4SortERKNSt6__ndk16vectorIP17CBaseScrollerItemNS0_9allocatorIS3_EEEERNS1_IjNS4_IjEEEE
 // MATCH 0x6f5720 _ZN14IScrollerOrderD2Ev
 // MATCH 0x6f5724 _ZN23CCenterDistScrollSorterD0Ev
 // MATCH 0x6f5728 _ZNSt6__ndk16vectorIjNS_9allocatorIjEEE8__appendEm
@@ -781,7 +781,7 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     bossText->SetPosition(Vec2(-10, 0));
     SetScaleTo(bossText, 0.9f);
     bossText->SetWrap(55, true);
-    bossText->SetColour(bosses->GetTextColour(type), 0);
+    bossText->SetColour(bosses->GetTextColourForBossType(type), 0);
     bossText->SetLayer(0);
     SetScaleTo(bossText, 0.9f);
     bossText->Layout();
@@ -1270,9 +1270,7 @@ void CTrackSelectionScreen::AddBloonvasion(CBTD5SpecialEvents::BloonvasionEvent 
 }
 
 void CTrackSelectionScreen::CreateScroller() {
-  scroller = new CDynamicScroller((CGameSystemPointers *)&textures,
-                                  Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2),
-                                  Vec2(CScreen::Instance()->GetWidth(), CScreen::Instance()->GetHeight() / 2));
+scroller = new CDynamicScroller((CGameSystemPointers *)&textures, Vec2((float)(CScreen::Instance()->GetWidth() / 2), CScreen::Instance()->GetHeight() / 2), Vec2(CScreen::Instance()->GetWidth(), CScreen::Instance()->GetHeight() / 2));
   scroller->SetLimit(1, Vec2(0.5f, 0));
   scroller->snaps = true;
   scroller->AddDelegate(this);
@@ -1485,9 +1483,9 @@ void CTrackSelectionScreen::RefreshCollectibles(bool force) {
   if (!collectibleOn) return;
   long now = serverClock.time / 1000;
   long next = profile->nextCollectDay;
-  bool due = profile->collectEventEnd < now;
-  if (next > now) due = false;
-  if (!due || !profile->collectEventEnd) return;
+  long end = profile->collectEventEnd;
+  bool started = (end != 0) & (next <= now);
+  if (!started || end >= now) return;
   profile->UpdateCollectDay();
   if (!coop && !systems->profile->masteryOn) {
     for (int i = 0; i < scroller->GetCount(); i++) {
@@ -1532,7 +1530,7 @@ void CTrackSelectionScreen::RefreshBossButton(bool force) {
     bossText->SetColour(CColour(0x60, 0x84, 0x1a, 0xff), 0);
   } else {
     bossText->SetText(systems->loc->GetText(0xbba, 0));
-    bossText->SetColour(bosses->GetTextColour(type), 0);
+    bossText->SetColour(bosses->GetDefaultTextColour(type), 0);
   }
   float width = 55;
   bossText->SetWrap(width, true);
@@ -2498,12 +2496,15 @@ void CTrackSelectionScreen::RefreshItems(bool mastery) {
     if (item->isHunt) item->SetHunt(showsHunt && !unknown31c);
     CPlayerProfile::Medals *medals = profile->GetTrack(track);
     bool playable = isBloonvasion || isCrucible || isMixNMatch || IsPlayable(item->GetInfo(), mastery);
-    bool impoppable = medals && medals->impoppable;
-    bool hard = medals && medals->hard;
-    int unknown1c = medals && medals->unknown1c;
-    bool medium = medals && medals->medium;
-    bool easy = medals && medals->easy;
-    int unknown1d = medals && medals->unknown1d;
+    bool impoppable = false, hard = false, medium = false, easy = false, unknown1c = false, unknown1d = false;
+    if (medals) {
+      impoppable = medals->impoppable;
+      hard = medals->hard;
+      medium = medals->medium;
+      easy = medals->easy;
+      unknown1c = medals->unknown1c;
+      unknown1d = medals->unknown1d;
+    }
     counts.maps++;
     unsigned pack = item->GetPack();
     if (pack < 5) {
@@ -2840,7 +2841,7 @@ void CCenterDistScrollSorter::Sort(const std::vector<CBaseScrollerItem *> &items
   size_t n = items.size();
   if (n == 0) return;
   order.resize(n);
-  for (size_t at = 0; used.size() < n; at++) {
+  for (int at = 0; used.size() < n; at++) {
     int best = 0;
     float most = 0;
     for (size_t i = 0; i < items.size(); i++) {
