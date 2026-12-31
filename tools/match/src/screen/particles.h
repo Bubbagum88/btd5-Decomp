@@ -2,6 +2,7 @@
 #pragma once
 #include <vector>
 #include "sprite.h"
+#include "colour.h"
 
 float Lerp(const float &from, const float &to, const float &t);  // 0x821f4c
 float ToRadians(const float &degrees);           // 0x821eec
@@ -32,6 +33,7 @@ class CParticleEmitter {
 public:
   CParticleEmitter(const Vec2 &position, SSpriteInfo *sprite, void *unknown);  // 0x81fc08
   ~CParticleEmitter();                             // 0x81fda4
+  void Draw();                                     // 0x82074c
   void Update(const double &dt);                   // 0x81ff28
   void SetInterval(const float &seconds, bool randomStart);  // 0x820708
   bool Has(PARTICLES::CParticleModifier *m) const;  // 0x81fee8
@@ -43,6 +45,7 @@ public:
   void SetUnknown78(const float &v, const float &s) { unknown78 = v; unknown7c = s; }
   void SetSize(const float &v, const float &s) { size = v; sizeSpread = s; }
   void SetSpin(const float &v, const float &s) { spin = v; spinSpread = s; }
+  void SetColour(const CColour &c) { colour = c; }
   void SetCount(int n) { count = n; }              // not traced
   void SetAngle(const float &degrees, const float &s) {
     angle = ToRadians(degrees);
@@ -75,7 +78,33 @@ public:
   float angle, angleSpread;   // +0xb8, radians
   char padc0[0x10];
   bool unknownd0;
-  char padd1[7];
+  char padd1[3];
+  CColour colour;             // +0xd4
   bool unknownd8;
-  char padd9[0x1f];
+  char padd9[7];
+  struct Particles {
+    char pad0[0x10];
+    size_t count;
+  } *particles;               // +0xe0
+  char pade8[0x10];
+};
+
+class CGameSystemPointers;
+// What bosses leave behind them. Class names are in the binary, the arguments' are not known.
+class CBossEmitter : public CBasePositionableObject {
+public:
+  virtual ~CBossEmitter();
+  void AddSprite(SSpriteInfo *s);                  // 0x45b8b4
+  char padc8[0xd0 - 0xc8];
+  bool on;                                         // +0xd0
+  char padd1[0x150 - 0xd1];
+};
+class CBossTrailEmitter : public CBossEmitter {
+public:
+  CBossTrailEmitter(CGameSystemPointers *systems, float interval, float b, float c, float d, float e, float f);  // 0x45c6b8
+};
+class CBossIntroEmitter : public CBossEmitter {
+public:
+  CBossIntroEmitter(CGameSystemPointers *systems, float interval, float b, float c, float d, float e, float f, int count);  // 0x459530
+  char pad150[8];
 };

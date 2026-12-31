@@ -53,3 +53,69 @@ for every tower and its clock. The guest seeds the round factory only at round 0
 
 ## Continue after a loss (0x5c3c8c)
 Continuing after a loss gives $5000, and 100 lives unless the mode is 4 or packet +0x8 is 3.
+
+## One tick (ProcessGame 0x5c54cc)
+Order: `CGameSystemPointers`, map, player data, hero, then bosses, the hunted bloon, effects, fireworks, lives, the round.
+- A boss comes when its wait (+0x4d4) is over. The wait only runs while a round is on.
+- The hunted bloon comes when its own wait (+0x52c) is over, from the round `packet +0xe8` on.
+- Lives going by themselves: only while there are bloons. Every time the wait ends, lives -= `loseLivesAmount` and the wait
+  is `loseLivesTimer`. At 0 the game is lost (reason 0).
+- The code that removes finished snow emitters deletes the wrong ones: a delete macro names `i--` three times.
+
+## Lives and losing
+- Escape (0x5d0cf0): a bloon takes its RBE from the lives if its health is above 0. The hunted bloon takes none. A boss sets
+  the lives to 0. The guest of a co-op game doesn't count, the host sends the lives (message 9). Bloons below type flag 0x2000
+  also fire the hero's escape slots.
+- At 0 lives: the best round saved is `round - 1` (0 stays 0), then the lost event. In mode 4 the hunt's health becomes 0.
+- At the start of a round the wait for lives going by themselves is `loseLivesGracePeriod + loseLivesTimer`.
+
+## Pops (0x5cf40c)
+    pops = bloon.RBE if the pop left nothing, else 1
+    cash = 1                                  (rules.CanEarnMoney and bloon.givesCash)
+    in a boss battle with boss 0x80000: cash = 1.5; if level >= 10: cash = max((20 - level / 2) / 10, 1)
+    outside boss battles: cash = bloon.cashWithBonus * pops * CashRoundModifier(round), twice with Double Cash
+    cash *= rules.cashPerPopModifier * (0.5 in co-op)
+    player XP = pops * (0.3 from round 70 on, else 1)
+A pop of the hunted bloon turns its trail off and puts the hero's mark where it was.
+
+## Rounds
+Start (0x5cefb4):
+1. With fast forward on, the speed goes to 4 (alone: only if rounds don't start by themselves). The host sends it.
+2. The game is saved (not in co-op, not in modes 5, 7 and 8), and the profile too.
+3. `GiveRoundBonuses(round)`.
+4. In mode 0, tips by round: 17, 20, 24, 28, 40, 46, 85 and the round after the target round.
+
+End (0x5ce354), in this order:
+1. Best round saved (0x5ccccc). It is kept per track and only replaced by a harder difficulty or a later round, and only from
+   the rules' target round on.
+2. Speed 1, unless rounds start by themselves (alone, auto start on, rules kind +0x80 not 3).
+3. `TowerLifespan`: every tower gets one round older and goes at that age.
+4. `ConsumeMostExpensiveTowerRounds`: every n-th round the tower with the highest worth (+0x19c) goes, not the Wizard Lord and
+   not towers with +0x2d8 set. No tower left = game lost (reason 1).
+5. Free towers of the round.
+6. `TowersAutoUpgraded`: every tower that wasn't free gets one upgrade: the higher path, or the lower one once a path is at 4;
+   not above 4, and not a third one on both paths.
+7. Healthy Bananas (premium, not on Impoppable): lives += both upgrade levels + 1 for every Banana Farm (type 0x4000).
+8. Money: `MoneyPerRound + round + 99`, twice with Double Cash.
+9. In co-op the finished round is sent (17).
+
+## What winning pays (0x5cc19c, 0x5c75a4)
+    monkey money = MonkeyMoneyMultiplier * scale at the start * ModeMonkeyMoneyMultiplier * MonkeyMoney
+    XP           = XPMultiplier * ModeXPMultiplier * XP
+- Mode 0: the first medal of a difficulty (easy 1, medium 4, hard 8, impoppable 32) pays all and the tokens of the difficulty
+  times ModeTokensMultiplier. After that it is money * 0.4 and XP * 0.2, no tokens. Medals 16 and 64 are extra ones.
+- Mode 2 (Special): the first win gives the rules' tokens, repeats money * 0.4 and XP * 0.2, with two exceptions by name.
+- Mode 3 (Challenge): repeats money * 0.4. Mode 5 asks the boss manager. Modes 7 and 8 pay the event's rewards, no money.
+- Preferred Monkey and Monkey Team scale the result.
+
+## Building in co-op (message 18, 0x5d47a8)
+Positions are sent from the middle of the map. The host checks the place and answers (19) with
+`time + ping * 0.5 * speed + 0.2`, when the tower starts to work on both sides.
+
+## Drawing order (0x5c516c)
+Border, map bottom, boss effect, bloons in tunnels (layer 8), map layer 2, bloons 1, map layer 4, bloons 2, projectiles 1,
+towers, projectiles 2, map layer 8, abilities, bloons 4, hits, aircraft, projectiles 4 and 8, effects, screen effects.
+
+## Not known
+Functions marked NEAR in `GameScreen.cpp` have the right size and content but differ in the order of a few instructions.
+Names marked "is a guess" there are ours.

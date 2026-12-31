@@ -9,6 +9,12 @@ struct Vec2 {
   Vec2() {}
   Vec2(float a, float b) : x(a), y(b) {}
   template <class T> Vec2(const T &a, const T &b) : x(a), y(b) {}
+  Vec2(const Vec2 &o) = default;
+  Vec2 &operator=(const Vec2 &o) {
+    x = o.x;
+    y = o.y;
+    return *this;
+  }
   Vec2 operator*(float k) const { return Vec2(x * k, y * k); }
   Vec2 operator+(const Vec2 &o) const { return Vec2(x + o.x, y + o.y); }
   float x, y;
@@ -89,6 +95,7 @@ public:
 class CTowerMovedEvent : public IEvent {
 public:
   CBaseTower *tower;
+  bool done;  // +0x10
 };
 class CRoundSetEvent : public IEvent {
 public:
@@ -100,9 +107,21 @@ class CRoundStartedEvent : public IEvent {
 public:
   int round;
 };
-class CRoundEndedEvent : public IEvent {
+// Base of the round events.
+class CRoundEvent : public IEvent {
 public:
+  CRoundEvent(int r, float l) : round(r), length(l) {}
   int round;
+  float length;  // +0xc, of the round in seconds
+};
+class CRankUpEvent : public IEvent {
+public:
+  CRankUpEvent(int r) : rank(r) {}
+  int rank;
+};
+class CRoundEndedEvent : public CRoundEvent {
+public:
+  CRoundEndedEvent(int r, float l) : CRoundEvent(r, l) {}
 };
 class CGiveMoneyEvent : public IEvent {
 public:
@@ -127,7 +146,7 @@ public:
 };
 class CGiveAgentEvent : public IEvent {
 public:
-  std::string agent;
+  Vec2 at;
 };
 class CMoneyUpdatedEvent : public IEvent {};
 // Something the screen has to show. The queue is a heap on `kind`: the lowest number comes first.
@@ -153,12 +172,31 @@ public:
   CTipPopupEvent(int t) : CPopupEvent(11), tip(t) {}
   int tip;  // +0xc
 };
+class CHintEvent : public CPopupEvent {
+public:
+  CHintEvent(int r) : CPopupEvent(10), round(r) {}
+  int round;  // +0xc
+};
 class CLostGameEvent : public CPopupEvent {
 public:
   CLostGameEvent(int w) : CPopupEvent(7), why(w) {}
   int why;  // +0xc
 };
-class CWonGameEvent : public CPopupEvent {};
+class CWonGameEvent : public CPopupEvent {
+public:
+  CWonGameEvent(int m, unsigned long t, unsigned long mm, unsigned x, int c, bool e, bool e2)
+      : CPopupEvent(6), medal(m), tokens(t), monkeyMoney(mm), xp(x), collectibles(c), extraMedal(e), extraMedal2(e2) {}
+  int medal;                         // +0xc
+  unsigned long tokens, monkeyMoney;  // +0x10
+  unsigned xp;                       // +0x20
+  int collectibles;                  // +0x24
+  bool extraMedal, extraMedal2;      // +0x28
+};
+class CTrackCompletedEvent : public IEvent {
+public:
+  CTrackCompletedEvent(int m, int d, int u) : mode(m), difficulty(d), unknown10(u) {}
+  int mode, difficulty, unknown10;   // +0x8
+};
 class CTowerPurchaseAgentEvent : public IEvent {
 public:
   CTowerPurchaseAgentEvent(unsigned long a) : unknown8(0), agent(a), arrived(true) {}
@@ -226,8 +264,19 @@ struct SOpponentRoundComplete : public SNetworkEventData {
   MESSAGE(SOpponentRoundComplete, 17)
   unsigned round;  // +0xc
 };
+struct SOpponentBuiltATower : public SNetworkEventData {
+  SOpponentBuiltATower() : SNetworkEventData(18) {}
+  MESSAGE(SOpponentBuiltATower, 18)
+  int tower;               // +0xc
+  unsigned long type;      // +0x10
+  Vec2 at;                 // +0x18, from the middle of the map
+  unsigned seed;           // +0x20
+  double time;             // +0x28
+  std::vector<int> parts;  // +0x30
+};
 struct SOpponentConfirmBuiltATower : public SNetworkEventData {
   SOpponentConfirmBuiltATower() : SNetworkEventData(19) {}
+  SOpponentConfirmBuiltATower(int t, double when, bool v) : SNetworkEventData(19), tower(t), time(when), valid(v) {}
   MESSAGE(SOpponentConfirmBuiltATower, 19)
   int tower;    // +0xc
   double time;  // +0x10, when it starts to work

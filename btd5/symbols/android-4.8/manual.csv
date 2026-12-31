@@ -1303,3 +1303,17 @@ addr,name,level
 0x5c0510,CGameScreen::LoadMap,documented
 0x5c2a20,CGameScreen::StartSnow,documented
 0x5c4b4c,CGameScreen::LostConnection,documented
+0x5c2e44,CGameScreen::Uninit,documented
+0x5c4058,CGameScreen::IsPopupOpen,documented
+0x5c6488,CGameScreen::BringBoss,documented
+0x5c6a5c,CGameScreen::BringHuntedBloon,documented
+0x5c6f38,CGameScreen::LaunchFirework,documented
+0x5ca468,CGameScreen::OnBossGone,documented
+0x5ccccc,CGameScreen::SaveResult,documented
+0x5ccf80,CGameScreen::SendScore,documented
+0x5cd770,CGameScreen::MedalProgress,documented
+0x5cdbc8,CGameScreen::SellTower,documented
+0x5cde28,CGameScreen::ShowPlaced,documented
+0x5d12ec,CGameScreen::OnBossLost,documented
+0x5d38f0,CGameScreen::IsPartnerDone,documented
+0x5d3f24,CGameScreen::QuitBloonHunt,documented
