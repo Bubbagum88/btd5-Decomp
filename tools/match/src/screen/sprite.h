@@ -220,6 +220,7 @@ public:
   virtual int CountLines();                      // slot 64, name is a guess
 #undef V
   void SetWrap(float w, bool unknown);           // 0x844c88, name is a guess
+  void FitWidth(float width, float smallest);    // 0x844d14, makes it smaller, then wraps it
   char padc8[0x110 - 0xc8];
   boost::shared_ptr<CFont> font;                 // +0x110
   char pad120[0x1a8 - 0x120];

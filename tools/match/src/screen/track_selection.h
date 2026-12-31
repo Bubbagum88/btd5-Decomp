@@ -342,6 +342,7 @@ public:
   void FillRewards(CBasePositionableObject *on);   // 0x607458
   void UpdateTimes();                              // 0x60805c
   void UpdateButtons();                            // 0x608478
+  void AddRewardIcons(const CGameRewardData &reward, CBasePositionableObject *on);  // 0x608680
   void Play();                                     // 0x6093d4
   SGameScreenPacket *BuildPacket();                // 0x609ab0, name is a guess
 

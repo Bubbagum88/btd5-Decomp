@@ -788,6 +788,7 @@ public:
   std::string GetTimeLeftTodayText() const;                 // 0x408eb4
   std::string GetTimeToNextTryText() const;                 // 0x4090cc
   void CacheCurrentPrizes();                                // 0x4092f8
+  std::vector<class CGameRewardData> GetRewardDataForCurrentEvent(int day);  // 0x407ba0
 };
 class CBossManager {
 public:
