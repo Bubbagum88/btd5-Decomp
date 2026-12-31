@@ -43,3 +43,14 @@ server time, saving and loading storage, uploads, Google Play link, purchase che
    (`url`, `tags`, `name`). A picture is wanted if its tags name this platform and `appid-<running game>`.
 3. `{{RES}}` in a picture's address is the texture size in capitals. If a download fails, the next smaller size is tried.
 The first game with pictures ends the search.
+
+## Files on the server
+`NKFileClient` (0x7e22a0) hands everything to `NKFileClientImpl` (0x7e2ae0 to 0x7ea09c). A download or an upload is a small **behaviour tree**
+(`BehaviourTree.cpp`, 0x7ea09c: sequences and choices of steps, each running, done or failed). One tree per file at a time: a second request
+for the same file is refused, except that an upload during an upload waits in a queue.
+
+- Download step `BA_DownloadFile` (0x7ebb48), header check `BA_DownloadFileHeader` (0x7eb210), request `BA_FileWebRequest` (0x7edd04), upload `BA_UploadFile` (0x7f2c78).
+- A **conflict** (the server has a newer file) keeps both copies, ending in `.theirs` and `.mine`, and asks the game which one to use.
+- `cache.files` holds an etag and a checksum for each file, as JSON `{path: {"Etag", "Data"}}`. It is read at start (0x7e5914); an entry counts only
+  if the file is there and has that checksum. If the JSON cannot be read, the whole cache is dropped.
+- With the option for it, a file is stored encrypted with the `DGDATA` header and checksum, like the game's own JSON files.

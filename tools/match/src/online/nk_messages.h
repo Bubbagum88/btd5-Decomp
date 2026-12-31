@@ -13,7 +13,7 @@
 struct SNKSession {
   SNKSession();  // 0x810304
   std::string token;
-  long expires;
+  long expires;    // +0x18
 };
 
 struct NKRequestAuth {
