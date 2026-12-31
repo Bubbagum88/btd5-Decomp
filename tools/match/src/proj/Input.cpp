@@ -1,33 +1,33 @@
 // BTD5
+// MATCH 0x7aedd8 _GLOBAL__sub_I_Input.cpp
 // MATCH 0x7aef14 _ZN6CInputC2Ev
 // NEAR  0x7af008 _ZN6CInput5ResetEv
 // MATCH 0x7af2d0 _ZNK6CInput7IsTouchEjj
-// MATCH 0x7af3cc _ZN6CInput11AddListenerEP14IInputListener
-// MATCH 0x7afd58 _ZNK6CInput8HasMouseEv
-// MATCH 0x7afd68 _ZNK6CInput6IsHeldEjff
-// MATCH 0x7af488 _ZN6CInput9TouchDownE4Vec2iPvfi
-// MATCH 0x7af718 _ZN6CInput7TouchUpE4Vec2iPvi
-// MATCH 0x7af828 _ZN6CInput11TouchCancelEiPvi
-// MATCH 0x7af904 _ZN6CInput7KeyDownEj
-// MATCH 0x7af980 _ZN6CInput14SpecialKeyDownEj
-// MATCH 0x7afb38 _ZN6CInput6UpdateEv
 // MATCH 0x7af2e8 _ZNK6CInput16GetTouchPositionEjj
 // MATCH 0x7af30c _ZNK6CInput12GetTouchTimeEjj
 // MATCH 0x7af32c _ZNK6CInput12IsSpecialKeyEjj
 // MATCH 0x7af354 _ZNK6CInput5IsKeyEjj
 // MATCH 0x7af388 _ZNK6CInput8IsAnyKeyEj
+// MATCH 0x7af3cc _ZN6CInput11AddListenerEP14IInputListener
 // MATCH 0x7af414 _ZN6CInput14RemoveListenerEP14IInputListener
+// MATCH 0x7af488 _ZN6CInput9TouchDownE4Vec2iPvfi
 // NEAR  0x7af5b4 _ZN6CInput9TouchMoveE4Vec2iPvfi
+// MATCH 0x7af718 _ZN6CInput7TouchUpE4Vec2iPvi
+// MATCH 0x7af828 _ZN6CInput11TouchCancelEiPvi
+// MATCH 0x7af904 _ZN6CInput7KeyDownEj
+// MATCH 0x7af980 _ZN6CInput14SpecialKeyDownEj
 // MATCH 0x7af9f0 _ZN6CInput5KeyUpEj
 // MATCH 0x7afa60 _ZN6CInput12SpecialKeyUpEj
 // MATCH 0x7afac4 _ZN6CInput4IdleEf
 // MATCH 0x7afb20 _ZN6CInput16UpdateControllerEv
+// MATCH 0x7afb38 _ZN6CInput6UpdateEv
+// MATCH 0x7afd58 _ZNK6CInput8HasMouseEv
+// MATCH 0x7afd68 _ZNK6CInput6IsHeldEjff
 // MATCH 0x7afda0 _ZN6CInputD2Ev
 // MATCH 0x7afe10 _ZN6CInputD0Ev
 // MATCH 0x7afe84 _ZN6CInput9Unknown11Ev
 // MATCH 0x7afe88 _ZN6CInput9Unknown12Ev
 // MATCH 0x7afe8c _ZN6CInput9Unknown13Ev
-// MATCH 0x7aedd8 _GLOBAL__sub_I_Input.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "input.h"

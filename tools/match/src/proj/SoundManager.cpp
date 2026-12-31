@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x78d8a4 _ZN13CSoundManager12ForgetPlayedEv
 // MATCH 0x832eb8 _GLOBAL__sub_I_SoundManager.cpp
 // MATCH 0x832ff4 _ZN13CSoundManagerC2EP11CBaseFileIO
 // MATCH 0x833028 _ZN13CSoundManagerD2Ev

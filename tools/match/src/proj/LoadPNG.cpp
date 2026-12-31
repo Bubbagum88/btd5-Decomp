@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x89f49c _GLOBAL__sub_I_LoadPNG.cpp
 // MATCH 0x89f5fc _Z14png_error_funcP14png_struct_defPKc
 // MATCH 0x89f630 _Z13png_read_funcP14png_struct_defPhm
 // MATCH 0x89f660 _Z7ReadPNGP5IFilePiS1_bbb
@@ -18,7 +19,7 @@
 // MATCH 0x89fc74 _ZN13PNG_In_Memory21WriteStringWithResultERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN5IFile19eWriteSyncBehaviourE
 // MATCH 0x89fc90 _ZN13PNG_In_Memory10WriteBytesEPhmN5IFile19eWriteSyncBehaviourE
 // MATCH 0x89fc98 _ZN13PNG_In_Memory20WriteBytesWithResultEPhmN5IFile19eWriteSyncBehaviourE
-// MATCH 0x89f49c _GLOBAL__sub_I_LoadPNG.cpp
+// MATCH 0x89fcb4 _ZN5IFileD2Ev
 //
 // PNG pictures, with libpng 1.6.17. PNG_In_Memory, png_error_func and load_png are in the binary, the other names are ours.
 #include <boost/system/error_code.hpp>

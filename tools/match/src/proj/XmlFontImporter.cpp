@@ -1,7 +1,44 @@
 // BTD5
+// MATCH 0x3620e4 _ZN5boost6detail15sp_counted_base7destroyEv
+// MATCH 0x362e30 _ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2IDnEEPKc
+// MATCH 0x369250 _ZNSt6__ndk124__put_character_sequenceIcNS_11char_traitsIcEEEERNS_13basic_ostreamIT_T0_EES7_PKS4_m
+// MATCH 0x3693a8 _ZNSt6__ndk116__pad_and_outputIcNS_11char_traitsIcEEEENS_19ostreambuf_iteratorIT_T0_EES6_PKS4_S8_S8_RNS_8ios_baseES4_
+// MATCH 0x36aed4 _ZNSt6__ndk119basic_ostringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEEC1Ej
+// MATCH 0x36b100 _ZNSt6__ndk119basic_ostringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEED1Ev
+// MATCH 0x36b174 _ZNSt6__ndk119basic_ostringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEED0Ev
+// MATCH 0x36b1f0 _ZTv0_n24_NSt6__ndk119basic_ostringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEED1Ev
+// MATCH 0x36b270 _ZTv0_n24_NSt6__ndk119basic_ostringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEED0Ev
+// MATCH 0x36b2f8 _ZNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev
+// MATCH 0x36b32c _ZNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEED0Ev
+// MATCH 0x36b368 _ZNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEE7seekoffExNS_8ios_base7seekdirEj
+// MATCH 0x36b48c _ZNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEE7seekposENS_4fposI9mbstate_tEEj
+// MATCH 0x36b4a0 _ZNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEE9underflowEv
+// MATCH 0x36b4f0 _ZNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEE9pbackfailEi
+// MATCH 0x36b560 _ZNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEE8overflowEi
+// MATCH 0x36b704 _ZNKSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEE3strEv
+// MATCH 0x36c170 _ZNSt6__ndk127__tree_balance_after_insertIPNS_16__tree_node_baseIPvEEEEvT_S5_
+// MATCH 0x3b4e74 _ZNSt6__ndk115basic_stringbufIcNS_11char_traitsIcEENS_9allocatorIcEEE3strERKNS_12basic_stringIcS2_S4_EE
+// MATCH 0x3bf9c8 _ZNSt6__ndk13mapIjfNS_4lessIjEENS_9allocatorINS_4pairIKjfEEEEE6insertINS_20__map_const_iteratorINS_21__tree_const_iteratorINS_12__value_typeIjfEEPNS_11__tree_nodeISD_PvEElEEEEEEvT_SK_
+// MATCH 0x3bfae8 _ZNSt6__ndk16__treeINS_12__value_typeIjfEENS_19__map_value_compareIjS2_NS_4lessIjEELb1EEENS_9allocatorIS2_EEE12__find_equalIjEERPNS_16__tree_node_baseIPvEENS_21__tree_const_iteratorIS2_PNS_11__tree_nodeIS2_SC_EElEERPNS_15__tree_end_nodeISE_EESF_RKT_
+// MATCH 0x3f711c _ZNKSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE12find_last_ofEPKcm
+// MATCH 0x7d4d88 _ZN5ticpp7NodeImpI13TiXmlDocumentED2Ev
+// MATCH 0x7d73c8 _ZNK5ticpp4Base24BuildDetailedErrorStringEv
+// MATCH 0x7d7630 _ZN5ticpp7NodeImpI13TiXmlDocumentED0Ev
+// MATCH 0x7d765c _ZNK5ticpp4Node14GetBasePointerEv
+// MATCH 0x7d7668 _ZNK5ticpp4Node12IterateFirstERKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEPPNS_9AttributeE
+// MATCH 0x7d7ca4 _ZNK5ticpp7NodeImpI13TiXmlDocumentE15GetTiXmlPointerEv
+// MATCH 0x7d7cbc _ZN5ticpp7NodeImpI13TiXmlDocumentEaSERKS2_
+// MATCH 0x7d7cf0 _ZNK5ticpp4Base15ValidatePointerEv
+// MATCH 0x7d827c _ZNSt6__ndk119basic_istringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEED1Ev
+// MATCH 0x7d82f0 _ZNSt6__ndk119basic_istringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEED0Ev
+// MATCH 0x7d836c _ZTv0_n24_NSt6__ndk119basic_istringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEED1Ev
+// MATCH 0x7d83ec _ZTv0_n24_NSt6__ndk119basic_istringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEED0Ev
 // MATCH 0x7d8474 _ZNK5ticpp4Base10FromStringIfEEvRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPT_
+// MATCH 0x845590 _ZNSt6__ndk16__treeINS_12__value_typeIjfEENS_19__map_value_compareIjS2_NS_4lessIjEELb1EEENS_9allocatorIS2_EEE14__assign_multiINS_21__tree_const_iteratorIS2_PNS_11__tree_nodeIS2_PvEElEEEEvT_SH_
+// MATCH 0x84a790 _ZNK5ticpp7Element12GetAttributeINSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEEEvRKS8_PT_b
 // MATCH 0x84aae0 _ZNK5ticpp7Element12GetAttributeIiEEvRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPT_b
 // MATCH 0x84e93c _ZNK5ticpp7Element12GetAttributeIfEEvRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPT_b
+// MATCH 0x881088 _GLOBAL__sub_I_XmlFontImporter.cpp
 // MATCH 0x881308 _ZN16CXmlFontImporterC2EP15CTextureManager
 // MATCH 0x881318 _ZN16CXmlFontImporterD2Ev
 // MATCH 0x88131c _ZN16CXmlFontImporterD0Ev
@@ -23,7 +60,6 @@
 // MATCH 0x883b74 _ZN5boost6detail18sp_counted_impl_pdIPK15SFontDefinitionNS0_13sp_ms_deleterIS3_EEE11get_deleterERKSt9type_info
 // MATCH 0x883b90 _ZN5boost6detail18sp_counted_impl_pdIPK15SFontDefinitionNS0_13sp_ms_deleterIS3_EEE19get_untyped_deleterEv
 // MATCH 0x883b98 _ZNSt6__ndk16__treeINS_12__value_typeIj14SFontCharacterEENS_19__map_value_compareIjS3_NS_4lessIjEELb1EEENS_9allocatorIS3_EEE30__emplace_hint_unique_key_argsIjJRKNS_4pairIKjS2_EEEEENS_15__tree_iteratorIS3_PNS_11__tree_nodeIS3_PvEElEENS_21__tree_const_iteratorIS3_SL_lEERKT_DpOT0_
-// MATCH 0x881088 _GLOBAL__sub_I_XmlFontImporter.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"
 #include "../constants/log_channels.h"
@@ -86,7 +122,7 @@ const boost::shared_ptr<const SFontDefinition> CXmlFontImporter::Import(IFile *c
       eTextureType format = GetFormat(p.file.substr(p.file.rfind(".") + 1));
       p.file = p.file.substr(0, p.file.rfind("."));
       p.texture = textures->AddTexture("Assets/Fonts/", p.file, format, false);
-      if (sdf) p.texture->format = 7;
+      if (sdf) p.texture->format = GA_88_PreMult;
       p.size = size;
       pages.push_back(p);
       definition.pages.push_back(p.texture);

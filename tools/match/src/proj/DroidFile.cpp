@@ -1,5 +1,6 @@
 // BTD5
 // MATCH 0x3620e4 _ZN5boost6detail15sp_counted_base7destroyEv
+// MATCH 0x77d510 _GLOBAL__sub_I_DroidFile.cpp
 // MATCH 0x77d670 _ZN11CBaseFileIO5CFileC2EPv
 // MATCH 0x77d8cc _ZN11CBaseFileIO5CFileD2Ev
 // MATCH 0x77d980 _ZN11CBaseFileIO5CFileD0Ev
@@ -25,7 +26,6 @@
 // MATCH 0x77f64c _ZN5boost6detail18sp_counted_impl_pdIP17CFilePlatformDataNS0_13sp_ms_deleterIS2_EEE7disposeEv
 // MATCH 0x77f65c _ZN5boost6detail18sp_counted_impl_pdIP17CFilePlatformDataNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
 // MATCH 0x77f678 _ZN5boost6detail18sp_counted_impl_pdIP17CFilePlatformDataNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
-// MATCH 0x77d510 _GLOBAL__sub_I_DroidFile.cpp
 // A file on Android: of the APK (its path starts with "Asset") or of the disk.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"

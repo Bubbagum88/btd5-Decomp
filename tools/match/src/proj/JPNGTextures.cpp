@@ -1,6 +1,6 @@
 // BTD5
-// MATCH 0x848770 _Z15LoadJPNGTextureP11CBaseFileIORKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEPiSA_Pj
 // MATCH 0x8484f0 _GLOBAL__sub_I_JPNGTextures.cpp
+// MATCH 0x848770 _Z15LoadJPNGTextureP11CBaseFileIORKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEPiSA_Pj
 //
 // Pictures whose colours are a JPEG and whose alpha is a PNG, one after the other in a file, with their sizes at its end.
 #include <boost/system/error_code.hpp>

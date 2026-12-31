@@ -1,10 +1,11 @@
 // BTD5
+// MATCH 0x362c14 _ZN11SSpriteInfoD2Ev
+// MATCH 0x837710 _GLOBAL__sub_I_SpriteInfo.cpp
 // NEAR  0x837870 _Z16CreateSpriteInfoffff4Vec2S_S_jj
 // MATCH 0x838510 _ZN11SSpriteInfoC2ERKS_
 // NEAR  0x8386dc _ZN11SSpriteInfo6RotateEj
 // MATCH 0x8387b8 _Z5FlipX11SSpriteInfo
 // MATCH 0x838844 _Z5FlipY11SSpriteInfo
-// MATCH 0x837710 _GLOBAL__sub_I_SpriteInfo.cpp
 // The rectangle of a picture in its texture.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"

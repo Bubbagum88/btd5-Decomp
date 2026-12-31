@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x7d962c _GLOBAL__sub_I_Matrix.cpp
 // MATCH 0x7d9768 _ZN6MatrixC2Ei
 // MATCH 0x7d97a4 _ZN6Matrix11SetIdentityEv
 // MATCH 0x7d97d0 _ZN6MatrixC2ERKS_
@@ -14,7 +15,6 @@
 // MATCH 0x7d9f18 _ZN6Matrix11SetRotationERKf
 // MATCH 0x7d9f90 _ZN6Matrix5ScaleERK4Vec2
 // MATCH 0x7da004 _ZN6Matrix9TranslateERK4Vec2
-// MATCH 0x7d962c _GLOBAL__sub_I_Matrix.cpp
 // 4 by 4 matrices, by columns.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"

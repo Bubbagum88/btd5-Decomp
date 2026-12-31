@@ -1,8 +1,10 @@
 // BTD5
+// MATCH 0x36c170 _ZNSt6__ndk127__tree_balance_after_insertIPNS_16__tree_node_baseIPvEEEEvT_S5_
 // MATCH 0x36cde0 _ZNSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEE21__push_back_slow_pathIS6_EEvOT_
 // MATCH 0x36ebc4 _ZNSt6__ndk1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EERKS9_SB_
 // MATCH 0x37ff3c _ZNSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEE21__push_back_slow_pathIRKS6_EEvOT_
 // MATCH 0x3800e0 _ZNSt6__ndk114__split_bufferINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEERNS4_IS6_EEED2Ev
+// MATCH 0x7589b0 _GLOBAL__sub_I_BaseFileIO.cpp
 // MATCH 0x758b10 _ZN11CBaseFileIOC2Ev
 // MATCH 0x758e08 _ZN11CFilePolicyD2Ev
 // MATCH 0x758e84 _ZNK11CBaseFileIO7GetPathE11eFileFolderRKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE
@@ -24,7 +26,6 @@
 // MATCH 0x75a718 _ZNK11CBaseFileIO5CFile7GetSizeEv
 // MATCH 0x75a730 _ZN11CBaseFileIOD2Ev
 // MATCH 0x75a8e8 _ZN11CBaseFileIOD0Ev
-// MATCH 0x7589b0 _GLOBAL__sub_I_BaseFileIO.cpp
 // Finds the game's files: in the APK, in the folders of the phone or in an archive.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"

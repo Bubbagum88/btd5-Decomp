@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x848b38 _GLOBAL__sub_I_JPEGTextures.cpp
 // MATCH 0x848c98 _Z15LoadJPEGTextureP11CBaseFileIORKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEER11CFilePolicyPiSC_Pj
 // MATCH 0x849054 _ZL7OnErrorP18jpeg_common_struct
 // MATCH 0x849070 _ZL9OnMessageP18jpeg_common_struct
@@ -7,7 +8,6 @@
 // MATCH 0x849354 _ZL10FillBufferP22jpeg_decompress_struct
 // MATCH 0x84937c _ZL8SkipDataP22jpeg_decompress_structl
 // MATCH 0x84939c _ZL9EndSourceP22jpeg_decompress_struct
-// MATCH 0x848b38 _GLOBAL__sub_I_JPEGTextures.cpp
 //
 // JPEG pictures, with libjpeg 9a.
 #include <boost/system/error_code.hpp>

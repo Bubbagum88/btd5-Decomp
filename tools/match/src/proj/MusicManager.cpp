@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x786cbc _ZN13CMusicManager6UpdateEv
 // MATCH 0x7db53c _GLOBAL__sub_I_MusicManager.cpp
 // MATCH 0x7dd494 _ZN13CMusicManagerC2EP11CBaseFileIO
 // MATCH 0x7dd4b4 _ZN13CMusicManagerD2Ev

@@ -1,6 +1,6 @@
 // BTD5
-// MATCH 0x849868 _Z14LoadPVRTexturePKcPiS1_S1_Pj
 // MATCH 0x8495e8 _GLOBAL__sub_I_PVRTextures.cpp
+// MATCH 0x849868 _Z14LoadPVRTexturePKcPiS1_S1_Pj
 //
 // PVR pictures. File, function and field names are ours, the header is the one of the PVR format, version 2.
 #include <boost/system/error_code.hpp>

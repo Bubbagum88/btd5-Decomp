@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x879990 _GLOBAL__sub_I_Colour.cpp
 // MATCH 0x879acc _ZN4Vec49TransformERK6Matrix
 // MATCH 0x879af4 _ZN7CColourC2Ev
 // MATCH 0x879afc _ZN7CColourC2Ehhhh
@@ -7,7 +8,6 @@
 // MATCH 0x879b30 _ZN7CColourC2ERK12SFloatColour
 // MATCH 0x879b7c _ZN7CColourD2Ev
 // MATCH 0x879b80 _Z4LerpRK4Vec2S1_f
-// MATCH 0x879990 _GLOBAL__sub_I_Colour.cpp
 // Colours and a few leftovers of the vector file.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"

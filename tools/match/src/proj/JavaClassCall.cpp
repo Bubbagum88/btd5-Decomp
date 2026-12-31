@@ -1,10 +1,10 @@
 // BTD5
+// MATCH 0x7b5434 _GLOBAL__sub_I_JavaClassCall.cpp
 // MATCH 0x7b5570 _ZN10CJavaClass4CallERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_Pvz
 // MATCH 0x7b576c _ZN10CJavaClass4CallERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_Pbz
 // MATCH 0x7b598c _ZN10CJavaClass4CallERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_Piz
 // MATCH 0x7b5ba4 _ZN10CJavaClass4CallERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_Pdz
 // MATCH 0x7b5dc4 _ZN10CJavaClass4CallERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_PS6_z
-// MATCH 0x7b5434 _GLOBAL__sub_I_JavaClassCall.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "assert_reporter.h"

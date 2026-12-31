@@ -1,6 +1,6 @@
 // BTD5
-// MATCH 0x76ef00 _Z9ErrorTexti
 // MATCH 0x76e938 _GLOBAL__sub_I_ErrorText.cpp
+// MATCH 0x76ef00 _Z9ErrorTexti
 #include <boost/system/error_code.hpp>
 #include <cstring>
 #include <string>

@@ -1,4 +1,8 @@
 // BTD5
+// MATCH 0x3620e4 _ZN5boost6detail15sp_counted_base7destroyEv
+// MATCH 0x36c170 _ZNSt6__ndk127__tree_balance_after_insertIPNS_16__tree_node_baseIPvEEEEvT_S5_
+// MATCH 0x4302a4 _ZNSt6__ndk113__tree_removeIPNS_16__tree_node_baseIPvEEEEvT_S5_
+// MATCH 0x79d274 _GLOBAL__sub_I_FontManager.cpp
 // MATCH 0x79d4f4 _ZN12CFontManagerC2EP15CTextureManagerP11CBaseFileIO
 // MATCH 0x79d81c _ZN5boost11make_sharedI16CXmlFontImporterJRP15CTextureManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
 // MATCH 0x79d9e0 _ZNSt6__ndk16vectorIN5boost10shared_ptrI13IFontImporterEENS_9allocatorIS4_EEED2Ev
@@ -28,7 +32,6 @@
 // MATCH 0x79fef0 _ZN5boost6detail18sp_counted_impl_pdIP5CFontNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
 // MATCH 0x79ff0c _ZN5boost6detail18sp_counted_impl_pdIP5CFontNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
 // MATCH 0x7a00f4 _ZN5boost9unordered6detail10table_implINS1_3setINSt6__ndk19allocatorINS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEEESA_NS_4hashISA_EENS4_8equal_toISA_EEEEE12emplace_implIJRKSA_EEENS4_4pairINS0_15iterator_detail10c_iteratorINS1_8ptr_nodeISA_EEEEbEESK_DpOT_
-// MATCH 0x79d274 _GLOBAL__sub_I_FontManager.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"
 #include "../constants/log_channels.h"

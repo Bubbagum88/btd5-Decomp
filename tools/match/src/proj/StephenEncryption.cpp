@@ -1,10 +1,10 @@
 // BTD5
+// MATCH 0x8397cc _GLOBAL__sub_I_StephenEncryption.cpp
 // MATCH 0x8397f8 _ZN18CStephenEncryptionC2Ev
 // MATCH 0x83987c _ZN18CStephenEncryptionD2Ev
 // MATCH 0x839880 _ZN18CStephenEncryptionD0Ev
 // MATCH 0x839898 _ZN18CStephenEncryption7EncryptEPhm
 // MATCH 0x839b28 _ZN18CStephenEncryption7DecryptEPhm
-// MATCH 0x8397cc _GLOBAL__sub_I_StephenEncryption.cpp
 // The encryption of the profile and of the game's data files.
 #include <boost/system/error_code.hpp>
 #include "encryption.h"

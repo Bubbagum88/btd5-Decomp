@@ -404,8 +404,8 @@ CTexture *CTextureManager::CreateTexture(const std::string &name, const std::str
   texture->quality = size;
   texture->type = type;
   if (type == FORMAT_JPG) {
-    texture->unknown78 = 4;
-    texture->format = 4;
+    texture->pixelFormat = RGB_888;
+    texture->format = RGB_888;
   }
   texture->SetPremultiply(premultiply);
   texture->shared = shared;
@@ -718,7 +718,7 @@ void CTextureManager::ParseSpriteXmlDoc(std::string &folder, ticpp::Document &do
           } else if (format == "") {
             if (compact) {
               if (texture->type == FORMAT_PNG || texture->type == FORMAT_JPNG)
-                texture->format = 2;
+                texture->format = RGBA_4444;
               else if (texture->type == FORMAT_JPG)
                 texture->format = RGB_565;
             }

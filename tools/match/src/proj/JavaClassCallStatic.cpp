@@ -1,8 +1,8 @@
 // BTD5
+// MATCH 0x7b4c18 _GLOBAL__sub_I_JavaClassCallStatic.cpp
 // MATCH 0x7b4d54 _ZN10CJavaClass10CallStaticERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_Pvz
 // MATCH 0x7b4f28 _ZN10CJavaClass10CallStaticERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_Pbz
 // MATCH 0x7b5120 _ZN10CJavaClass10CallStaticERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_Plz
-// MATCH 0x7b4c18 _GLOBAL__sub_I_JavaClassCallStatic.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "assert_reporter.h"

@@ -1,6 +1,6 @@
 // BTD5
-// MATCH 0x878b48 _Z9SwapBytesPhjj
 // MATCH 0x8789e8 _GLOBAL__sub_I_ByteSwap.cpp
+// MATCH 0x878b48 _Z9SwapBytesPhjj
 //
 // Turns the bytes of each number around, on a machine whose numbers end with their low byte. File and names are ours.
 #include <boost/system/error_code.hpp>

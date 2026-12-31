@@ -1,7 +1,10 @@
 // BTD5
+// MATCH 0x36c170 _ZNSt6__ndk127__tree_balance_after_insertIPNS_16__tree_node_baseIPvEEEEvT_S5_
+// MATCH 0x36ebc4 _ZNSt6__ndk1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EERKS9_SB_
 // MATCH 0x36edb4 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES7_EENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE7destroyEPNS_11__tree_nodeIS8_PvEE
 // MATCH 0x3a7304 _ZN4Json6ReaderD2Ev
 // MATCH 0x3a7ddc _ZNSt6__ndk112__deque_baseIN4Json6Reader9ErrorInfoENS_9allocatorIS3_EEE5clearEv
+// MATCH 0x854160 _GLOBAL__sub_I_StageLoader.cpp
 // MATCH 0x8543e0 _ZN12CStageLoaderC2Ev
 // MATCH 0x8543e4 _ZN12CStageLoaderD2Ev
 // MATCH 0x8543e8 _ZN12CStageLoader4LoadEP15CTextureManagerP11CBaseFileIORKNSt6__ndk112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEESC_R15SCompoundSpriteb
@@ -11,15 +14,14 @@
 // MATCH 0x858a50 _ZN13CSpriteObjectD0Ev
 // MATCH 0x858a74 _ZNK13CSpriteObject9HasSourceEv
 // MATCH 0x858a84 _ZN12CStageObjectD0Ev
-// MATCH 0x858aac _ZNK15CCompoundObject9HasSourceEv
 // MATCH 0x858a88 _ZN15CCompoundObjectD0Ev
+// MATCH 0x858aac _ZNK15CCompoundObject9HasSourceEv
 // MATCH 0x858abc _ZN9SKeyframeD2Ev
 // MATCH 0x858acc _ZN9SKeyframeD0Ev
 // MATCH 0x858af0 _ZNSt6__ndk16__sortIR16IsKeyframeBeforePP9SKeyframeEEvT0_S6_T_
 // MATCH 0x85910c _ZNSt6__ndk17__sort3IR16IsKeyframeBeforePP9SKeyframeEEjT0_S6_S6_T_
 // MATCH 0x859238 _ZNSt6__ndk17__sort5IR16IsKeyframeBeforePP9SKeyframeEEjT0_S6_S6_S6_S6_T_
 // MATCH 0x85943c _ZNSt6__ndk127__insertion_sort_incompleteIR16IsKeyframeBeforePP9SKeyframeEEbT0_S6_T_
-// MATCH 0x854160 _GLOBAL__sub_I_StageLoader.cpp
 // Loads the JSON files of sprites made of parts. The names of the class, its functions and SCompoundSprite are in the binary, LoadVersion2
 // and the members are ours.
 #include <boost/system/error_code.hpp>
