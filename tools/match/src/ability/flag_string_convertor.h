@@ -34,6 +34,10 @@ public:
   }
 
   const tCategory *GetCategoryPtr(unsigned category) const;                 // 0x6834f8, in the binary
+  void GetNames(unsigned category, std::vector<std::string> &names) const {
+    const tCategory *c = GetCategoryPtr(category);
+    if (c) names.insert(names.end(), c->names.begin(), c->names.end());
+  }
   std::string Name(unsigned category, unsigned long value) const;           // 0x69d620
   unsigned long Find(unsigned category, const std::string &name) const;     // 0x6831f8, 0 if there is none
   void RegisterCategory(unsigned category, const std::string *names, unsigned count, Kind kind) {  // 0x696140

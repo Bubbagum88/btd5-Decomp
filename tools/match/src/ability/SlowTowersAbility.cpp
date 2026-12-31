@@ -23,11 +23,11 @@
 #include "weapon_task.h"
 #include "tower_manager.h"
 
-struct CShader;
-CShader *LoadShader(const std::string &name, const std::string &vertex, const std::string &fragment);  // 0xc6da64
+typedef size_t CShader;                                              // hash of its name
+void LoadShader(const std::string &name, const std::string &vertex, const std::string &fragment);  // 0xc6da64
 struct Shaders {
   void *unknown0[4];
-  CShader *cutout;             // +0x20
+  CShader cutout;              // +0x20
 };
 extern __attribute__((visibility("hidden"))) Shaders shaders;        // 0xba6d50
 
@@ -58,7 +58,7 @@ CSlowTowersAbility::CSlowTowersAbility(CGameSystemPointers *s, CBloon *b, unsign
       Vec2(0, 0), s->textures->GetCompoundSprite("Assets/JSON/WeaponSprites/", "SupplyDropAbility.json", true), 0));
   sprite->visible = false;
   sprite->SetScale(Vec2(2, 2));
-  CShader *shader = shaders.cutout;
+  CShader shader = shaders.cutout;
   sprite->SetShader(shader);
 }
 

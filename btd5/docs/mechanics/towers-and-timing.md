@@ -289,7 +289,7 @@ Manual (ability) weapons use the AbilityCooldown modifier (vtable +0x48) instead
   while no round is running (`[systems+0xf8]+0x34`). Cooldown uses `AbilityCooldown` (stack vtable
   +0x48). At the end of cooldown, and in idle, a manual weapon never calls `TryEngage`: it waits.
 * Activation `CWeapon::ActivateAbility` (0x5f0d24), reached from the ability button bar
-  (`AbilityBar::OnButtonPressed` 0x4c93f8, mislabelled `CBossAbilitiesContainer::vf48` in the generated
+  (`CBossAbilitiesContainer::OnButton` 0x4c93f8, `CBossAbilitiesContainer::vf48` in the generated
   names, through 0x725c60): returns 0 unless state == 2 (idle), the weapon has a target (+0xc0) or
   `RequiresTargetToFire` (+0xee) is off, and the round is running. Then `TryEngage(target)` (vf 0x70, its
   result ignored) and returns 1; the bar then refreshes its buttons. The weapon fires from its next
