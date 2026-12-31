@@ -73,6 +73,7 @@
 // MATCH 0x82e298 _ZN5boost6detail18sp_counted_impl_pdIPN14CPlayerProfile18SPlayerProfileLockENS0_13sp_ms_deleterIS3_EEED2Ev
 // MATCH 0x6a1f54 _ZN5CCityD2Ev
 // MATCH 0x82d8f8 _ZN5CCityC2EOS_
+// MATCH 0x7fe8a0 _ZN5boost11make_sharedIN14CPlayerProfile18SPlayerProfileLockEJPS1_EEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
 #include <algorithm>
 #include <boost/make_shared.hpp>
 #include "json_wrapper.h"

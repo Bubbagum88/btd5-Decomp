@@ -9,6 +9,10 @@
 // MATCH 0xa399f0 _ZN19CLaunchAircraftTask12FireChildrenEP6CBloon5CVec2S2_
 // MATCH 0xa39b48 _ZN19CLaunchAircraftTask8MakePathER10FlightPath
 // MATCH 0x4f9e40 _GLOBAL__sub_I_LaunchAircraftTask.cpp
+// MATCH 0x92bbb4 _ZNSt6__ndk16vectorIfNS_9allocatorIfEEE7reserveEm
+// MATCH 0xa39c64 _ZNSt6__ndk16__sortIRNS_6__lessIffEEPfEEvT0_S5_T_
+// MATCH 0xa3a1c0 _ZNSt6__ndk17__sort5IRNS_6__lessIffEEPfEEjT0_S5_S5_S5_S5_T_
+// MATCH 0xa3a348 _ZNSt6__ndk127__insertion_sort_incompleteIRNS_6__lessIffEEPfEEbT0_S5_T_
 #include <boost/system/error_code.hpp>
 #include "constants/pixel_formats.h"
 #include "constants/log_channels.h"

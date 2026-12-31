@@ -8,6 +8,7 @@
 // MATCH 0xa2cc04 _ZN15CAddChildSprite4DrawEv
 // MATCH 0xa2cc44 _ZN15CAddChildSprite6UpdateERKf
 // MATCH 0x4e2bdc _GLOBAL__sub_I_AddChildSprite.cpp
+// MATCH 0x65c5a8 _ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEED2Ev
 #include <boost/system/error_code.hpp>
 #include "constants/pixel_formats.h"
 #include "constants/log_channels.h"

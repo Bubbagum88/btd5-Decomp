@@ -18,6 +18,7 @@
 // MATCH 0x8fe018 _ZThn48_N14CShieldAbility2OnEP16CBloonSparkEventPb
 // MATCH 0x8fe06c _ZN14CShieldAbility10DrawTowersEv
 // MATCH 0x8fe080 _ZN14CShieldAbility4DrawEv
+// MATCH 0x6f3d80 _ZNSt6__ndk16vectorIP11SSpriteInfoNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
 #include "bloon_ability.h"
 #include "bloon_manager.h"
 #include "profile.h"

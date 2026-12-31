@@ -8,6 +8,7 @@
 // MATCH 0xa48798 _ZN20CMotionCurveMovement6UpdateERKf
 // MATCH 0xa4899c _ZNSt6__ndk16vectorI12CBezierCurveNS_9allocatorIS1_EEEC2ERKS4_
 // MATCH 0xa48a9c _ZNSt6__ndk16vectorI12CBezierCurveNS_9allocatorIS1_EEE18__construct_at_endIPS1_EENS_9enable_ifIXsr21__is_forward_iteratorIT_EE5valueEvE4typeES8_S8_m
+// MATCH 0x878090 _ZNSt6__ndk16vectorI12CBezierCurveNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 #include "movement.h"
 
 unsigned NextHitId();                              // 0xa3be8c

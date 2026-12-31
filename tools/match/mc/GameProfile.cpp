@@ -12,6 +12,7 @@
 // MATCH 0x7ef2f0 _ZN10ObfuscatedIdEC2ERKdPKc
 // MATCH 0x7f3954 _ZNK12CGameProfile14GetAllowedTypeERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x7f3c18 _ZN12CGameProfile5StartERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_S8_iiiRK10SGameSetupb
+// MATCH 0x6e9048 _ZN8OpponentD2Ev
 #include <algorithm>
 #include "events.h"
 #include "game_event.h"

@@ -10,6 +10,8 @@
 // MATCH 0xa3b4b8 _ZN14CMultiFireTask10NextTargetEv
 // MATCH 0xa3b8a4 _ZN14CMultiFireTask9GetTargetEv
 // MATCH 0x4fa7b4 _GLOBAL__sub_I_MultiFireTask.cpp
+// MATCH 0xa3b8ac _ZNSt6__ndk16__treeIP6CBloonNS_4lessIS2_EENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
+// MATCH 0xa3b8f8 _ZNSt6__ndk16__treeIP6CBloonNS_4lessIS2_EENS_9allocatorIS2_EEE12__find_equalIS2_EERPNS_16__tree_node_baseIPvEENS_21__tree_const_iteratorIS2_PNS_11__tree_nodeIS2_SA_EElEESD_RKT_
 #include <boost/system/error_code.hpp>
 #include "constants/pixel_formats.h"
 #include "constants/log_channels.h"

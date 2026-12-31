@@ -33,6 +33,8 @@
 // MATCH 0x877da8 _ZN9CObserverI18CBloonEscapedEventED0Ev
 // MATCH 0x877df4 _ZN9CObserverI18CBloonEscapedEventE7ReceiveEP6IEventPb
 // MATCH 0x877e4c _ZNSt6__ndk16vectorI12CBezierCurveNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
+// MATCH 0x65e0c4 _ZNSt6__ndk16vectorIiNS_9allocatorIiEEE21__push_back_slow_pathIiEEvOT_
+// MATCH 0x6b6568 _ZNSt6__ndk16vectorIN7AimList3AimENS_9allocatorIS2_EEE21__push_back_slow_pathIS2_EEvOT_
 #include "map.h"
 #include "math_helper.h"
 #include "path.h"

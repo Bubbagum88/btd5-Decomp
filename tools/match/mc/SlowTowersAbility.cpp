@@ -13,6 +13,7 @@
 // MATCH 0x8ff024 _ZN18CSlowTowersAbility4SlowEP10CBaseTower
 // MATCH 0x8ff244 _ZN18CSlowTowersAbility2OnEP18CTowerRemovedEventPb
 // MATCH 0x8ff30c _ZThn32_N18CSlowTowersAbility2OnEP18CTowerRemovedEventPb
+// MATCH 0x8ff3d4 _ZNSt6__ndk16vectorI13AffectedTowerNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 #include "bloon_ability.h"
 #include "profile.h"
 #include "weapon_task.h"

@@ -17,6 +17,7 @@
 // MATCH 0x90437c _ZNK28CBossModifySpeedStatusEffect11ModifySpeedEf
 // MATCH 0x904394 _ZN28CBossModifySpeedStatusEffect4DrawEv
 // MATCH 0x9043e4 _ZN28CBossModifySpeedStatusEffect6UpdateERKf
+// MATCH 0x66b26c _ZNSt6__ndk16vectorI5CVec2NS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
 #include "status_effect.h"
 
 CModifySpeedStatusEffect::CModifySpeedStatusEffect(unsigned f, float s, float d, int n)

@@ -9,6 +9,7 @@
 // MATCH 0x901c04 _ZN18CCrippleMOABEffect4DrawEv
 // MATCH 0x901c14 _ZN18CCrippleMOABEffect8OnRemoveEv
 // MATCH 0x901c18 _ZN18CCrippleMOABEffect6UpdateERKf
+// MATCH 0x901cbc _ZNSt6__ndk16vectorIPN9PARTICLES17CParticleModifierENS_9allocatorIS3_EEE21__push_back_slow_pathIRKS3_EEvOT_
 #include <math.h>
 #include <stdlib.h>
 #include "status_effect.h"

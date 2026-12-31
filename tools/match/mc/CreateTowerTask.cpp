@@ -12,6 +12,7 @@
 // MATCH 0xa35e68 _ZN16CCreateTowerTask6FireAtERK5CVec2
 // MATCH 0xa35fa8 _ZNK16CCreateTowerTask5CloneEv
 // MATCH 0x4efb88 _GLOBAL__sub_I_CreateTowerTask.cpp
+// MATCH 0x65e228 _ZNSt6__ndk16vectorI5CVec2NS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 #include "game_profile.h"
 #include <boost/system/error_code.hpp>
 #include "constants/pixel_formats.h"

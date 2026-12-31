@@ -9,6 +9,10 @@
 // MATCH 0xa36948 _ZN17CDamageSpreadTask4DrawEv
 // MATCH 0xa3694c _ZN17CDamageSpreadTaskD0Ev
 // MATCH 0x4f3c4c _GLOBAL__sub_I_DamageSpreadTask.cpp
+// MATCH 0xa36970 _ZNSt6__ndk16__sortIRPFbP6CBloonS2_EPS2_EEvT0_S7_T_
+// MATCH 0xa36fd4 _ZNSt6__ndk17__sort4IRPFbP6CBloonS2_EPS2_EEjT0_S7_S7_S7_T_
+// MATCH 0xa37160 _ZNSt6__ndk118__insertion_sort_3IRPFbP6CBloonS2_EPS2_EEvT0_S7_T_
+// MATCH 0xa372a8 _ZNSt6__ndk127__insertion_sort_incompleteIRPFbP6CBloonS2_EPS2_EEbT0_S7_T_
 #include <boost/system/error_code.hpp>
 #include "constants/pixel_formats.h"
 #include "constants/log_channels.h"

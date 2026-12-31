@@ -10,6 +10,7 @@
 // MATCH 0x76cfa8 _ZN21CBloonTargetingFilterD0Ev
 // MATCH 0x76d058 _ZN21CTowerTargetingFilterD0Ev
 // MATCH 0x76d108 _ZN21CEnabledSubtaskFilterD0Ev
+// MATCH 0x76d1b8 _ZNSt6__ndk16vectorI10FilterRuleNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 #include "targeting_filter.h"
 #include "status_effect.h"
 #include <algorithm>

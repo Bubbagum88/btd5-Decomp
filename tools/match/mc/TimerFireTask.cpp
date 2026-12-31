@@ -10,6 +10,7 @@
 // MATCH 0xa41ec8 _ZNK14CTimerFireTask5CloneEv
 // MATCH 0xa41f24 _ZN14CTimerFireTask9GetTargetEv
 // MATCH 0x513484 _GLOBAL__sub_I_TimerFireTask.cpp
+// MATCH 0x790244 _ZNSt6__ndk16vectorIP11SSpriteInfoNS_9allocatorIS2_EEE6assignIPS2_EENS_9enable_ifIXaasr21__is_forward_iteratorIT_EE5valuesr16is_constructibleIS2_NS_15iterator_traitsIS9_E9referenceEEE5valueEvE4typeES9_S9_
 #include <boost/system/error_code.hpp>
 #include "constants/pixel_formats.h"
 #include "constants/log_channels.h"

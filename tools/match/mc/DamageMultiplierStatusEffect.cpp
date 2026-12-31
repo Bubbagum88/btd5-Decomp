@@ -8,6 +8,7 @@
 // MATCH 0x9023a0 _ZN29CDamageMultiplierStatusEffect8OnRemoveEv
 // MATCH 0x9023b4 _ZNK29CDamageMultiplierStatusEffect5CloneEv
 // MATCH 0x9024e8 _ZNK29CDamageMultiplierStatusEffect7GetFlagEv
+// MATCH 0x8fe25c _ZNSt6__ndk16vectorIP15CCompoundSpriteNS_9allocatorIS2_EEE21__push_back_slow_pathIS2_EEvOT_
 #include <stdlib.h>
 #include "status_effect.h"
 #include "particles.h"

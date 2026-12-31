@@ -35,6 +35,7 @@
 // MATCH 0x7eaa88 _ZN10MaskedCopyImE7PrepareEv
 // MATCH 0x7eb0b4 _ZNSt6__ndk16vectorI10ObfuscatedImENS_9allocatorIS2_EEE21__push_back_slow_pathIS2_EEvOT_
 // MATCH 0x7eb260 _ZN10ObfuscatedImEC2ERKS0_
+// MATCH 0x6665cc _ZN22JSON_PropertyExceptionD2Ev
 #include "json_wrapper.h"
 #include "json_reader.h"
 #include "buildings.h"

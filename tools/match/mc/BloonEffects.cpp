@@ -6,6 +6,7 @@
 // MATCH 0x75bdc0 _ZN13CBloonEffects6AddPopERK5CVec2
 // MATCH 0x75be7c _ZN13CBloonEffects8AddSparkERK5CVec2f
 // MATCH 0x75bf38 _ZN13CBloonEffects5ClearEv
+// MATCH 0x75bf40 _ZNSt6__ndk16vectorIN13CBloonEffects6EffectENS_9allocatorIS2_EEE8__appendEm
 #include "bloon_manager.h"
 #include "sprite.h"
 #include <cstdlib>

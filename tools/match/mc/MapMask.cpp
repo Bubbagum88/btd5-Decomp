@@ -24,6 +24,7 @@
 // MATCH 0x90a180 _ZN16CMapMaskModifierD2Ev
 // MATCH 0x90a1c8 _ZN20CAreaMapMaskModifierD0Ev
 // MATCH 0x90a228 _ZN16CMapMaskModifierD0Ev
+// MATCH 0x90a288 _ZNSt6__ndk16vectorIP16CMapMaskModifierNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
 #include "map_mask.h"
 #include "logger.h"
 #include <algorithm>
