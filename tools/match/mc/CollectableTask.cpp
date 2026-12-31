@@ -183,7 +183,7 @@ void CCollectableTask::Collect() {
     if (levelMoney != 0) {
       int each = systems->profile->CurrentCity().level.Get() * 100 + 250;
       float amount = levelMoney * each;
-      systems->events->Send(new CGiveMoneyEvent(amount));
+      systems->events->Send(new CGiveMoneyEvent((int)amount));
     }
     if (money.Get() != 0) systems->events->Send(new CGiveMoneyEvent((unsigned)(money.Get() * moneyScale.Get())));
     if (lives != 0) systems->events->Send(new CGiveLivesEvent((unsigned)(lives * livesScale)));

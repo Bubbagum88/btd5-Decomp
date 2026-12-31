@@ -33,7 +33,7 @@ struct SVictoryPanelData : SPanelData {
   std::vector<int> unknown30;       // its type is not known
 };
 
-class CPanelInitEvent : public GameEvent {
+class CPanelInitEvent : public IEvent {
 public:
   CPanelInitEvent(int p, boost::shared_ptr<SPanelData> d) : panel(p), data(d), unknown20(false), unknown21(false) {}
   virtual ~CPanelInitEvent() {}
@@ -78,7 +78,7 @@ void StartOrSkipBattle(CityScreen *screen, bool skip) {
         }
       }
     }
-    screen->bus->Post(new CPanelInitEvent(2, data));
+    screen->bus->Send(new CPanelInitEvent(2, data));
   } else {
     screen->unknown928 = false;
     OpenBattle(screen, 0);

@@ -295,7 +295,7 @@ public:
   virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Finish();
   virtual void Draw();
-  virtual void On(CTowerRemovedEvent *event, bool *stop);
+  virtual void HandleEvent(CTowerRemovedEvent *event, bool &stop);
   void SetPlace(CVec2 p);                           // 0xa37a4c
   void SetSprite(SCompoundSpriteDef *def);         // 0xa37f08
   void SetSprite(SSpriteInfo *info);               // 0xa37f5c
@@ -328,8 +328,8 @@ public:
   virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Finish();
   virtual void Draw();
-  virtual void On(CTowerRemovedEvent *event, bool *stop);
-  virtual void On(CTowerSpawnedEvent *event, bool *stop);
+  virtual void HandleEvent(CTowerRemovedEvent *event, bool &stop);
+  virtual void HandleEvent(CTowerSpawnedEvent *event, bool &stop);
   void Change(const CVec2 &at);                     // 0xa32b9c
   void FireAt(CBaseTower *t);                      // 0xa32e80
 
@@ -495,7 +495,7 @@ public:
   virtual CWeaponTask *Clone() const;
   virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual CBloon **GetTarget();
-  virtual void On(CBloonSpawnedEvent *event, bool *stop);
+  virtual void HandleEvent(CBloonSpawnedEvent *event, bool &stop);
 
   bool active;                        // +0x1a0
   float time;                         // +0x1a4, left
@@ -510,7 +510,7 @@ public:
   virtual ~CResetCooldownWeaponTask() {}
   virtual CWeaponTask *Clone() const;
   virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
-  virtual void On(CTowerRemovedEvent *event, bool *stop);
+  virtual void HandleEvent(CTowerRemovedEvent *event, bool &stop);
 
   CBaseTower *made;                   // +0x1a0
 };
@@ -586,8 +586,8 @@ public:
   virtual void Arrive();
   virtual void Draw();
   virtual CBloon **GetTarget();
-  virtual void On(CRoundEndedEvent *event, bool *stop);
-  virtual void On(CTowerRemovedEvent *event, bool *stop);
+  virtual void HandleEvent(CRoundEndedEvent *event, bool &stop);
+  virtual void HandleEvent(CTowerRemovedEvent *event, bool &stop);
   virtual void Hit(CBloon *bloon);
 
   void GetSubtasks(const std::vector<int> &ids, std::vector<CWeaponTask *> &out);  // 0xa3d124
@@ -782,7 +782,7 @@ public:
   virtual CWeaponTask *Clone() const;
   virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Draw();
-  virtual void On(CTowerRemovedEvent *event, bool *stop);
+  virtual void HandleEvent(CTowerRemovedEvent *event, bool &stop);
   void FireAt(const CVec2 &at);                     // 0xa35e68
 
   unsigned long towerType;            // +0x1a0
@@ -811,10 +811,10 @@ public:
   virtual CWeaponTask *Clone() const;
   virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Draw();
-  virtual void On(CTowerUpgradedEvent *event, bool *stop);
-  virtual void On(CTowerSpawnedEvent *event, bool *stop);
-  virtual void On(CTowerRemovedEvent *event, bool *stop);
-  virtual void On(CTowerMovedEvent *event, bool *stop);
+  virtual void HandleEvent(CTowerUpgradedEvent *event, bool &stop);
+  virtual void HandleEvent(CTowerSpawnedEvent *event, bool &stop);
+  virtual void HandleEvent(CTowerRemovedEvent *event, bool &stop);
+  virtual void HandleEvent(CTowerMovedEvent *event, bool &stop);
 
   void Apply(CBaseTower *t);                       // 0xa2e5dc
   void FireAt(const CVec2 &at);                     // 0xa2e96c
@@ -875,9 +875,9 @@ public:
   virtual void DrawRange();
   virtual void Fire();
   virtual bool CanFire(CBloon *b);
-  virtual void On(CBloonEscapedEvent *event, bool *stop);
-  virtual void On(CBloonPoppedEvent *event, bool *stop);
-  virtual void On(CBloonLeftStoreEvent *event, bool *stop);
+  virtual void HandleEvent(CBloonEscapedEvent *event, bool &stop);
+  virtual void HandleEvent(CBloonPoppedEvent *event, bool &stop);
+  virtual void HandleEvent(CBloonLeftStoreEvent *event, bool &stop);
   char pad1d8[0x18];
   unsigned size;                      // +0x1f0, BloonStoreCap
 };

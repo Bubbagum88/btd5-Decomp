@@ -59,6 +59,7 @@ class C_GameSFXManager {
 public:
   static C_GameSFXManager *Get();                  // 0x768ab8
   int Find(const std::string &name);               // 0x76991c
+  void SetUnknown(int kind, bool on);              // 0x768fa8
   void Play(int sound);                            // 0x768c74
 };
 struct ScreenSize {

@@ -43,7 +43,7 @@
 // MATCH 0x8013f4 _ZN14CPlayerProfile11CountMvMEndEbbbi
 // MATCH 0x801450 _ZN14CPlayerProfile12CountDefenseEb
 // MATCH 0x801488 _ZN14CPlayerProfile19SetAchievementValueERK16AchievementValue
-// MATCH 0x65d718 _ZN9GameEventD2Ev
+// MATCH 0x65d718 _ZN6IEventD2Ev
 // MATCH 0x65e064 _ZNKSt6__ndk120__vector_base_commonILb1EE20__throw_length_errorEv
 // MATCH 0x65e8c0 _ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKcm
 // MATCH 0x65ea08 _ZNKSt6__ndk121__basic_string_commonILb1EE20__throw_length_errorEv
@@ -227,7 +227,7 @@ bool CPlayerProfile::SpendBloonstones(const unsigned &amount, const std::string 
   if (amount == 0) return true;
   if (bloonstones.Get() < amount) return false;
   bloonstones -= amount;
-  systems->bus->Post(new CBloonstonesUpdated());
+  systems->bus->Send(new CBloonstonesUpdated());
   Reporter::Get()->Send(ReportEvent("usedBloonstones") << "amount_used" << amount << "use_type" << type << "used_from" << from
                                                        << "used_on" << on << "city_level" << CityLevel() << "city_index"
                                                        << currentCity,
@@ -273,19 +273,19 @@ void CPlayerProfile::GiveFestivalPacks() {
   }
   packs[0] += count;
   packs[1] += ancient;
-  if (count + ancient > 0) systems->bus->Post(new CShowBloonstoneEventRewardPanel());
+  if (count + ancient > 0) systems->bus->Send(new CShowBloonstoneEventRewardPanel());
 }
 
 void CPlayerProfile::AddEventCurrency(int amount) {
   eventCurrency += amount;
-  systems->bus->Post(new CEventCurrencyUpdated());
+  systems->bus->Send(new CEventCurrencyUpdated());
 }
 
 bool CPlayerProfile::SpendEventCurrency(unsigned amount) {
   if (amount == 0) return true;
   if (eventCurrency.Get() < amount) return false;
   eventCurrency -= amount;
-  systems->bus->Post(new CEventCurrencyUpdated());
+  systems->bus->Send(new CEventCurrencyUpdated());
   return true;
 }
 

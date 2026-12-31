@@ -8,27 +8,27 @@
 #include "buildings.h"
 #include "profile.h"
 
-class CBuildingBuildComplete : public GameEvent {
+class CBuildingBuildComplete : public IEvent {
 public:
   CBuildingBuildComplete(BuildingId i, Building *b) : id(i), building(b) {}
   virtual ~CBuildingBuildComplete() {}
   BuildingId id;
   Building *building;
 };
-class CBuildingRepairDamageComplete : public GameEvent {
+class CBuildingRepairDamageComplete : public IEvent {
 public:
   CBuildingRepairDamageComplete(BuildingId i) : id(i) {}
   virtual ~CBuildingRepairDamageComplete() {}
   BuildingId id;
 };
-class CBloonResearchComplete : public GameEvent {
+class CBloonResearchComplete : public IEvent {
 public:
   CBloonResearchComplete(int l, Building *b) : level(l), building(b) {}
   virtual ~CBloonResearchComplete() {}
   int level;
   Building *building;
 };
-class CResourceUpgradeComplete : public GameEvent {
+class CResourceUpgradeComplete : public IEvent {
 public:
   CResourceUpgradeComplete(Building *b) : building(b) {}
   virtual ~CResourceUpgradeComplete() {}
@@ -40,12 +40,12 @@ void FinishConstruction(GameSystems &systems, Building *b) {
   b->built = 1;
   systems.cityManager->AddBuildingEffects(b);
   systems.cityManager->CountBananaBarns();
-  systems.bus->Post(new CPowerUpdated);
+  systems.bus->Send(new CPowerUpdated);
   boost::shared_ptr<CityState> city = systems.cityManager->state.lock();
   city->RemoveTimer(b);
   b->lastCollected = g_clock.Seconds();
-  systems.bus->Post(new CBuildingBuildComplete(b->def->id, b));
-  systems.bus->Post(new CUpdateBuildingGraphic(b));
+  systems.bus->Send(new CBuildingBuildComplete(b->def->id, b));
+  systems.bus->Send(new CUpdateBuildingGraphic(b));
   SaveBuildingTimer(systems, b, city.get(), 0);
 }
 
@@ -53,8 +53,8 @@ void FinishRepair(GameSystems &systems, Building *b) {
   b->end = g_clock.Seconds();
   b->damaged = 0;
   systems.cityManager->state.lock()->RemoveTimer(b);
-  systems.bus->Post(new CBuildingRepairDamageComplete(b->def->id));
-  systems.bus->Post(new CUpdateBuildingGraphic(b));
+  systems.bus->Send(new CBuildingRepairDamageComplete(b->def->id));
+  systems.bus->Send(new CUpdateBuildingGraphic(b));
   SaveBuildingTimer(systems, b, systems.cityManager->state.lock().get(), 1);
 }
 
@@ -63,10 +63,10 @@ void FinishBloonResearch(GameSystems &systems, Building *b) {
   b->researching = 0;
   b->upgrading = 0;
   int level = systems.profile->CurrentCity().bloonResearch.Get() + 1;
-  systems.bus->Post(new CBloonResearchComplete(level, b));
+  systems.bus->Send(new CBloonResearchComplete(level, b));
   systems.cityManager->SetBuildingLevel(b->def->id, level + 2);
   systems.cityManager->state.lock()->RemoveTimer(b);
-  systems.bus->Post(new CUpdateBuildingGraphic(b));
+  systems.bus->Send(new CUpdateBuildingGraphic(b));
   SaveBuildingTimer(systems, b, systems.cityManager->state.lock().get(), 4);
 }
 
@@ -75,8 +75,8 @@ void FinishResourceUpgrade(GameSystems &systems, Building *b) {
   b->end = g_clock.Seconds();
   b->improving = 0;
   systems.cityManager->state.lock()->RemoveTimer(b);
-  systems.bus->Post(new CPowerUpdated);
-  systems.bus->Post(new CResourceUpgradeComplete(b));
-  systems.bus->Post(new CUpdateBuildingGraphic(b));
+  systems.bus->Send(new CPowerUpdated);
+  systems.bus->Send(new CResourceUpgradeComplete(b));
+  systems.bus->Send(new CUpdateBuildingGraphic(b));
   SaveBuildingTimer(systems, b, systems.cityManager->state.lock().get(), 3);
 }

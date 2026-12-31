@@ -16,6 +16,8 @@ struct SCompoundSpriteDef;
 class CTextureManager {
 public:
   SSpriteInfo *GetSpriteInfoPtr(const std::string &texture, const std::string &sprite);
+  void BeginDraw();                                                                          // 0xc8bffc
+  void EndDraw();                                                                            // 0xc8c008
   // Loads a sprite made of parts from a JSON file.
   SCompoundSpriteDef *GetCompoundSprite(const std::string &folder, const std::string &file, bool keep);  // 0xc8accc
 };
@@ -30,6 +32,7 @@ struct CSpriteTimeline {
   void SetTime(const float &time, bool children);  // 0xb60598
   void Play(bool children);                        // 0xb610b4
   void GoTo(float time);                           // 0xb6109c
+  void Unknownb61140(bool children);               // 0xb61140
   void Loop(bool children);                        // 0xb611b0
   CSpriteTrack *Find(const std::string &name);     // 0xb61344
   float length, time;

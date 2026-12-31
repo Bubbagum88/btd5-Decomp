@@ -13,7 +13,7 @@ public:
   virtual ~CPropManager();
   void Draw(unsigned layers);                      // 0x90e028
   bool Load(const std::string &name, const CVec2 &offset);  // 0x90e708
-  void Unknown90f04c();
+  void Unknown90f04c(const float &dt);
 
   char pad8[0x28];
   BattleSystems *systems;                          // +0x30
@@ -44,8 +44,12 @@ public:
   CVec2 GetOrigin() const;                          // 0x7ba440
   bool Load(const std::string &name, int resumed, const CVec2 &offset, bool reversed);  // 0x7ba44c
   FloatRect GetBounds() const;                     // 0x7ba6a4
-  void Unknown7bab40();
+  void Update(const float &dt);                     // 0x7bab40
   void RemoveModifier(CMapMaskModifier *m);        // 0x7bab48
+  std::string GetName() const { return name; }
+  const std::string &GetMusic() const { return music; }
+  const FloatRect &GetRect() const { return bounds; }
+  unsigned GetEffects() const { return effects; }
   static float GetGap();                           // 0x7bab58
 
 private:

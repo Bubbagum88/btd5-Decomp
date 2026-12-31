@@ -64,7 +64,7 @@ struct RoundRules {
 
 struct BattleSystems {
   char pad0[0xc8];
-  EventBus *bus;            // +0xc8
+  CEventManager *bus;            // +0xc8
   char padd0[0xa0];
   CRoundLoaderFactory *loader;  // +0x170
   char pad178[0x38];

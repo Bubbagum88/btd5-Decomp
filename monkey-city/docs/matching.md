@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-31: 3,014 game functions (1,303.8 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-31: 5,367 game functions (1,446.3 KB) match byte for byte, and 5,671
 library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
 apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
@@ -69,6 +69,9 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `PlayerProfile.cpp`, `SavedProfile.cpp`, `SavedCity.cpp`, `SavedParts.cpp`, `JSONArchive*.cpp` | the player's profile, reading it and its cities from JSON |
 | `SavedProfileWriter.cpp`, `SavedPartsWriter.cpp`, `SavedProfileFile.cpp`, `CityStateFile.cpp`, `ProfileCopy.cpp` | writing the profile, its encrypted text, the city's binary file |
 | `ProfileControl.cpp`, `ProfileLoad.cpp`, `ProfileUpload.cpp`, `CloudCallbacks.cpp`, `SettingsFiles.cpp` | the thread that saves the profile, loading it, its upload, the settings files |
+| `GameScreenStart.cpp`, `GameScreenEvents.cpp`, `GameScreenUpdate.cpp` | the game screen: setup of a tile battle, every event, the step of 1/60 s, drawing ([battle-screen.md](battle-screen.md)) |
+| `GameProfileLoad.cpp`, `BinaryHeap.cpp` | reading `Game.save`; the queue of popups |
+| `Observers.cpp`, `SharedData.cpp` | templates only: the listener of each event type, `boost::make_shared` for each kind of data |
 | `GameProfile.cpp`, `TowerPlacementScreen.cpp` | a battle's state, placing towers |
 | `CityState.cpp`, `ObjectCells.cpp`, `CityCamera.cpp`, `CityView.cpp`, `PlaceOnMap.cpp` | a city's state and cells, path pictures, tiles in view, fog, taking a building off the map |
 | `CityManagerMain.cpp`, `CityManagerTiles.cpp`, `CityManagerBuildings.cpp`, `CityManagerLoad.cpp`, `CityManagerPlace.cpp`, `CityManagerCounts.cpp`, `CityManagerTileCounts.cpp`, `CityManagerItems.cpp` | `CCityManager`: loading of a city, attacks on it, placing, removing and upgrading of buildings, the counts behind quests, limits and research |
@@ -123,6 +126,9 @@ Same logic, not the same bytes yet (`NEAR`):
 | `CRoundFactory::Create` 0x6db16c | 8 of 660, two registers swapped |
 | `CTowerFactory::ReadTowerTargetingFilter` 0x6e9144 | 2 of 193, which register holds the 0 |
 | `CMonkeyKnowledgeFactory::Load` 0x6d57b4, its map node 0x6d7c70 | 247 of 1,687, same instructions with other registers; 32 of 86, order |
+| `CGameScreen::HandleEvent(CRoundEndedEvent)` 0xae1c4c | about 60 of 1,433, other registers and block order |
+| `CGameScreen::IsLoaded` 0xae55dc | 4, `ccmp` instead of two branches |
+| `CGameProfile::Load` 0x7efdd4, `SetupGameRules` 0xad8f08, `MakeProfile` 0xad93cc | order of blocks and stack slots |
 | `CTowerFactory::Instantiate` 0x6e7d80 | same instructions, 24 bytes longer: copies between registers and the order of blocks |
 
 Seen on the way:
@@ -402,6 +408,24 @@ What usually decided the last differing words:
 - **An explicit template specialization** drops unused parameters at its calls unless it is marked `inline`.
 - **boost::bind functors** need `typedef void result_type;` and a constructor in another source, or it gets inlined.
 - **Include order:** boost thread and chrono before `mc_min.h`, `json_reader.h` before anything that includes json_spirit.
+- **A name lookup by length and `memcmp`** is a loop over `static const char *const names[]` with `if (name == names[i])`.
+- **`and w8, w0, #1` before `tbz`:** the condition is written negated.
+- **A member that is read once** is a by-value parameter, read twice a `const T &`. The same holds for a getter that returns a small
+  struct: call it twice to keep the order of the stores.
+- **`size_t n = v.size(); i < n`** gives `sub`/`asr`/`cbz`, `i < v.size()` gives `cmp`/`b.eq`.
+- **`cmp` + `ccmp`** on a pointer: `cond ? static_cast<T *>(p) : 0` with a test after it.
+- **A null check left around `dynamic_cast`:** the cast sits in a small template member of the event.
+- **Two loads merge** into a wider one unless a loop (`for (path = 0; path < 2; ++path)`) unrolls late. Two stores of `false` merge too:
+  the source has them apart.
+- **`a - CVec2(0, 1)`** adds only y, **`a + CVec2(1, 0)`** also adds 0 to y.
+- **Fields stored before the vtable pointer:** a base class holds them (`CBaseRoundEvent`).
+- **A `case` that falls through** keeps the order of the blocks: `ProcessGame` 0xadd3bc has one.
+- **Stores of a local that nothing reads:** the local is a struct whose first member is passed on. All `Update(const float &)` get such a time
+  struct; the sources name only its first member.
+- **`delete` macros** take their argument three times, so `SAFE_DELETE(v[i--])` counts three.
+- **One vtable offset too few in a destructor:** a base class has one more virtual function than declared.
+- **`extern` through the GOT** needs default visibility; type info is hidden once the class has only inline virtual functions.
+- **Observer base:** `HandleEvent(T *, bool &)` calls `HandleEvent(T *)`, both virtual with a body. `Observers.cpp` has all event types.
 
 ## Start-up code
 Nearly every file of the game has a function that fills the constants of the headers it includes (`_GLOBAL__sub_I_<file>`), at

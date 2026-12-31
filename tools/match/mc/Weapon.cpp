@@ -2,11 +2,11 @@
 // MATCH 0x8e8ed8 _ZN7CWeaponC2EP13BattleSystems
 // MATCH 0x8e9494 _ZN7CWeaponD2Ev
 // MATCH 0x8e9824 _ZN7CWeaponD0Ev
-// MATCH 0x8e9898 _ZN7CWeapon2OnEP18CRoundStartedEventPb
+// MATCH 0x8e9898 _ZN7CWeapon11HandleEventEP18CRoundStartedEventRb
 // MATCH 0x8e9964 _ZNK7CWeapon11GetMostAmmoEv
 // MATCH 0x8e99c0 _ZN7CWeapon13ResetCooldownEv
-// MATCH 0x8e9a10 _ZN7CWeapon2OnEP16CRoundEndedEventPb
-// MATCH 0x8e9cd0 _ZN7CWeapon2OnEP18CTowerSpawnedEventPb
+// MATCH 0x8e9a10 _ZN7CWeapon11HandleEventEP16CRoundEndedEventRb
+// MATCH 0x8e9cd0 _ZN7CWeapon11HandleEventEP18CTowerSpawnedEventRb
 // MATCH 0x8e9dc4 _ZNK7CWeapon6IsHeldEv
 // MATCH 0x8e9ddc _ZN7CWeapon8SetTowerEP10CBaseTowerb
 // MATCH 0x8e9edc _ZN7CWeapon8AnnounceEv
@@ -60,7 +60,7 @@ CWeapon::~CWeapon() {
   }
 }
 
-void CWeapon::On(CRoundStartedEvent *event, bool *stop) {
+void CWeapon::HandleEvent(CRoundStartedEvent *event, bool &stop) {
   if (reloadsEachRound) {
     ammo = GetMostAmmo();
     cooldown = CooldownForRound();
@@ -79,7 +79,7 @@ void CWeapon::ResetCooldown() {
   if (tower) tower->WeaponCools(tower->GetSlot(this));
 }
 
-void CWeapon::On(CRoundEndedEvent *event, bool *stop) {
+void CWeapon::HandleEvent(CRoundEndedEvent *event, bool &stop) {
   target = 0;
   unsigned money = bank.Get();
   if (interest > 0) bank = unsigned(money * tower->modifiers.InterestMultiplier(interest));
@@ -94,7 +94,7 @@ void CWeapon::On(CRoundEndedEvent *event, bool *stop) {
   }
 }
 
-void CWeapon::On(CTowerSpawnedEvent *event, bool *stop) {
+void CWeapon::HandleEvent(CTowerSpawnedEvent *event, bool &stop) {
   if (reloadsEachRound && systems->rounds->playing && tower == event->tower) {
     ammo = GetMostAmmo();
     cooldown = CooldownForRound();

@@ -24,7 +24,7 @@
 
 CGameProfile::CGameProfile(BattleSystems *s)
     : systems(s), loaded(false), time(0), counts(true), version(s->online->version), unknown28(""), unknown40(""), unknown58(""), unknown70(0), kind(4), unknown78(6), health(0),
-      unknown8c(0), money(0.0, "Player Money"), startRound(0), crates(0), paused(false), unknown198(false),
+      livesLost(0), money(0.0, "Player Money"), startRound(0), crates(0), paused(false), unknown198(false),
       unknown199(false), side(0),
       unknown1d8("") {
   std::fill(counts110, counts110 + 20, 0);
@@ -106,7 +106,7 @@ void CGameProfile::Start(const std::string &a, const std::string &b, const std::
   unknown78 = e;
   if (!loaded) {
     health.Set(setup.health);
-    unknown8c = 0;
+    livesLost = 0;
     money.Set(setup.money + setup.bonusMoney);
     startRound.Set(setup.startRound);
     crates.Set(setup.cratesUsed);

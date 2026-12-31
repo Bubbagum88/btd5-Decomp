@@ -6,8 +6,8 @@
 // MATCH 0xa3fbec _ZThn400_N24CResetCooldownWeaponTaskD0Ev
 // MATCH 0xa3fc48 _ZNK24CResetCooldownWeaponTask5CloneEv
 // MATCH 0xa3fcb4 _ZN24CResetCooldownWeaponTask4FireEP6CBloon5CVec2S2_
-// MATCH 0xa3fd2c _ZN24CResetCooldownWeaponTask2OnEP18CTowerRemovedEventPb
-// MATCH 0xa3fd78 _ZThn400_N24CResetCooldownWeaponTask2OnEP18CTowerRemovedEventPb
+// MATCH 0xa3fd2c _ZN24CResetCooldownWeaponTask11HandleEventEP18CTowerRemovedEventRb
+// MATCH 0xa3fd78 _ZThn400_N24CResetCooldownWeaponTask11HandleEventEP18CTowerRemovedEventRb
 // MATCH 0x510f38 _GLOBAL__sub_I_ResetCooldownWeaponTask.cpp
 #include <boost/system/error_code.hpp>
 #include "constants/pixel_formats.h"
@@ -25,7 +25,7 @@ void CResetCooldownWeaponTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   Observe(systems->events);
 }
 
-void CResetCooldownWeaponTask::On(CTowerRemovedEvent *event, bool *stop) {
+void CResetCooldownWeaponTask::HandleEvent(CTowerRemovedEvent *event, bool &stop) {
   if (event->tower == made) {
     weapon->ResetCooldown();
     Finish();

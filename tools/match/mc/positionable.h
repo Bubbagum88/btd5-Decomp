@@ -28,15 +28,15 @@ public:
   virtual void vf20();
   virtual void SetScale(float x, float y);
   virtual void SetScale(CVec2 s);            // 0x65c71c
-  virtual void vf23();
-  virtual void vf24();
+  virtual void SetScaleX(float x);
+  virtual void SetScaleY(float y);
   virtual void SetAngle(float degrees);     // 0x65c734
   virtual void vf26();
   virtual void vf27();
   virtual void vf28();
   virtual void SetAnchor(int place);         // 2 = right or left edge, not traced
   virtual void vf30();
-  virtual void vf31();
+  virtual void SetAnchors(int x, int y);     // slot 31, which numbers mean what isn't traced
   virtual void vf32();
   virtual const CVec2 &GetPosition() const;
   virtual const float &GetX() const;

@@ -60,6 +60,7 @@ public:
   virtual void AddPassive(CBaseTower *t);                                             // 0x76dbc0
   virtual void AddLater(CBaseTower *t);                                               // 0x76dc08, in the next update
   virtual void OnTouch(void *unknown, const TouchEvent &event);                       // 0x76ef84
+  virtual void WriteTick(struct SGameNetTick &tick) const;                            // 0x76fd5c, a guess
 
   void SetFilter(const CTowerTargetingFilter &f) { filter = f; }
   void ClearFilter() { filter.Clear(); }
@@ -78,6 +79,10 @@ public:
       }
     }
   }
+  void OnRoundEnded(int round, int count);                                            // 0x76f78c
+  bool PaysInterest() const;                                                          // 0x76fd00, a guess
+  void LoadSounds();                                                                  // 0x76fab0
+  void PlayUpgradeSound();                                                            // 0x76fc28
   void ClearPassive();                                                                // 0x76ddd8
   void RemovePassive(CBaseTower *t);                                                  // 0x76de00
   void DeleteRemoved();                                                               // 0x76dfd4
@@ -181,5 +186,10 @@ public:
   int side;                                        // +0xd8, of the next tower
   boost::shared_ptr<void> shared;                  // +0xe0
   boost::mutex mutex;                              // +0xf0
-  bool keepsShared, unknown119;                    // +0x118
+  struct Reading {
+    Reading() : now(false), list(false) {}
+    unsigned char now, list;                             // `list`: every file still has to be read
+  };
+  Reading GetReading() const { return reading; }
+  Reading reading;                                 // +0x118
 };

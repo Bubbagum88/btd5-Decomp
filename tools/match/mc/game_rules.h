@@ -95,6 +95,7 @@ public:
   float BloonHealthMultiplier(unsigned bloon, int round) const;
   void AddTowerCostModifier(TowerId id, float scale);
   void AddRoundEndCashBoost(float v);
+  double GetRoundEndCash(double money) const;                       // 0x859b98, parameter guessed
   void AddUpgradeCostModifier(TowerId id, CostModifier m);
 
   float PriceMultiplier(TowerId id) const {
@@ -120,20 +121,28 @@ public:
   CGameRules(struct SGameRulesInfo *info);                         // 0x8589e4
 
   float scale0;                // +0x0, 1, or 2 when systems +0x58 has its flag +0x2c off
-  char pad4[8];
+  bool canSave, canEarnMoney, pauseBetweenRounds;  // +0x4
+  int targetRound;             // +0x8
   float costScale;             // +0xc
-  char pad10[4];
+  float sellPriceScale;        // +0x10
   float speedBonusScale;       // +0x14
   float speedMultiplier;       // +0x18
-  char pad1c[0x34];
+  char pad1c[4];
+  int towerLifespan;           // +0x20, rounds, -1 = no limit
+  int consumeMostExpensiveTowerRounds;  // +0x24, -1 = never
+  int moneyPerRound;           // +0x28
+  bool towersAutoUpgrade;      // +0x2c
+  int loseLivesGracePeriod, loseLivesTimer;  // +0x30
+  char pad38[0x18];
   unsigned camoBloons;         // +0x50, these bloons are always camo
   bool noRegen;                // +0x54
   float moabHealth, moabHealthBonus;  // +0x58, multipliers for MOAB-class bloons, not for bosses
   float moabSpeed;             // +0x60, for MOAB-class bloons
   float roundEndCashBoost;     // +0x64
-  char pad68[8];
+  float abilityBoostChance;    // +0x68
+  int abilityBoostTier;        // +0x6c
   float extraPierce;           // +0x70
-  char pad74[4];
+  float extraPierceDuration;   // +0x74
   float cooldownScale;         // +0x78
   char pad7c[0x4c];
   std::map<unsigned, float> bloonHealth;                            // +0xc8

@@ -152,19 +152,19 @@ bool CCollectionTimer::CollectCash(int amount) {
   int room = systems->cityManager->GetCashCapacity() - (int)city.cash.Get();
   if (room < amount) {
     if (room > 0) {
-      systems->bus->Post(new CFreezeHUDBarsEvent(true));
+      systems->bus->Send(new CFreezeHUDBarsEvent(true));
       city.AddCash(room);
       SetRemainder(amount - room);
-      systems->bus->Post(new CFreezeHUDBarsEvent(false));
+      systems->bus->Send(new CFreezeHUDBarsEvent(false));
     } else {
-      systems->bus->Post(new CCityCashUpdated(true));
+      systems->bus->Send(new CCityCashUpdated(true));
       return false;
     }
   } else {
-    systems->bus->Post(new CFreezeHUDBarsEvent(true));
+    systems->bus->Send(new CFreezeHUDBarsEvent(true));
     city.AddCash(amount);
     building->lastCollected = g_clock.Seconds();
-    systems->bus->Post(new CFreezeHUDBarsEvent(false));
+    systems->bus->Send(new CFreezeHUDBarsEvent(false));
   }
   return true;
 }

@@ -16,13 +16,13 @@ struct NKError {
 typedef boost::function<void(int)> ResolveConflict;   // the argument isn't traced
 class NKFile;                                 // not traced
 
-class ProfileUploadStarted : public GameEvent {
+class ProfileUploadStarted : public IEvent {
 public:
   ProfileUploadStarted(const std::string &i) : id(i) {}
   virtual ~ProfileUploadStarted() {}
   std::string id;
 };
-class ProfileUploadCompleted : public GameEvent {
+class ProfileUploadCompleted : public IEvent {
 public:
   ProfileUploadCompleted(const std::string &i, bool o, const NKError *e);   // 0x6b3620
   virtual ~ProfileUploadCompleted() {}
@@ -30,7 +30,7 @@ public:
   bool ok;                                    // +0x20
   NKError error;                              // +0x28
 };
-class ProfileUploadConflicted : public GameEvent {
+class ProfileUploadConflicted : public IEvent {
 public:
   ProfileUploadConflicted(const std::string &a, const std::string &b, ResolveConflict r);   // 0x6b389c
   virtual ~ProfileUploadConflicted() {}

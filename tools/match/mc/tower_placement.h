@@ -11,140 +11,13 @@
 #include <string>
 #include <vector>
 
-struct IScreenData {
-  virtual ~IScreenData() {}
-};
-struct ScreenChange {
-  ScreenChange(int k) : kind(k) {}
-  int kind;
-  float unknown4;
-};
-class CBaseScreen {
-public:
-  CBaseScreen(const std::string &name);            // 0xb707dc
-  virtual ~CBaseScreen();                          // 0xb70978
-  virtual void vf2();
-  virtual void Init(const IScreenData &data);      // 0xb70b64
-  virtual void Uninit();                           // 0xb70dec
-  virtual void OnOpened();                         // 0xb70e1c
-  virtual void vf6();
-  virtual void vf7();                              // 0xb70e34
-  virtual void vf8();
-  virtual void vf9();
-  virtual void vf10();                             // 0xb70ef4
-  virtual void vf11();
-  virtual void vf12();
-  virtual void vf13();
-  virtual void vf14();
-  virtual void vf15();
-  virtual void vf16();
-  virtual void Update(const float &dt);            // 0xb7187c
-  virtual void Input(const float &dt);             // 0x669f80
-  virtual void Draw();                             // 0xa4c7a0
-  virtual void vf20();
-  virtual void vf21();
-  virtual void vf22();
-  virtual void vf23();
-  virtual void vf24();
-  CBaseScreen *Find(const std::string &name);      // 0xb70f98
-  void Close(CBaseScreen *screen);                 // 0xb710b4
-  void Open(CBaseScreen *screen, const IScreenData &data, const ScreenChange &change, float time);  // 0xb71388
-
-  enum { kOpen = 2 };
-  class CTextureManager *textures;                 // +0x8
-  char pad10[8];
-  class CTouchInput *touch;                        // +0x18
-  char pad20[8];
-  class CFontManager *fonts;                       // +0x28
-  char pad30[8];
-  CBaseScreen *screens;                            // +0x38
-  char pad40[0xd0];
-  unsigned flags;                                  // +0x110
-  char pad114[0x24];
-  int state;                                       // +0x138
-  char pad13c[0x1c];
-};
-class CBloonsBaseScreen : public CBaseScreen {
-public:
-  CBloonsBaseScreen(const std::string &name, BattleSystems *s) : CBaseScreen(name), systems(s) {}
-  virtual ~CBloonsBaseScreen() {}
-  virtual void Init(const IScreenData &data);
-  virtual void Uninit();
-  BattleSystems *systems;                          // +0x158
-  std::vector<void *> unknown160;
-  boost::shared_ptr<void> font;                    // +0x178
-};
-CBaseScreen *CreateScreen(const std::string &name, int device, BattleSystems *systems);  // 0xa4cb2c
-
-class CGameScreen : public CBaseScreen {
-public:
-  void RemoveGhost();                              // 0x9e8080, name guessed
-
-  char pad158[0x38c];
-  int mode;                                        // +0x4e4, 3 = towers cost nothing
-  char pad4e8[0x50];
-  int unknown538;
-  bool contested;                                  // +0x53c
-  char pad53d[0x3f];
-  int side;                                        // +0x57c
-  bool unknown580;
-  char pad581[0x107];
-  CMap *map;                                       // +0x688
-  CGameRules *rules;                               // +0x690
-  struct SGameSetup *setup;                        // +0x698
-  CGameProfile *profile;                           // +0x6a0
-};
-
-class CSpriteButton;
-class IButtonDelegate {
-public:
-  IButtonDelegate();                               // 0xb6b738
-  virtual ~IButtonDelegate();                      // 0xb6b774
-  virtual void OnButton(CSpriteButton *button);
-  virtual void vf3();
-  virtual void vf4();
-  virtual void vf5();
-  virtual void vf6();
-  virtual void vf7();
-  char pad8[0x68];
-};
-class CBaseButton {
-public:
-  virtual ~CBaseButton();
-  virtual void button_vf2();
-  virtual void button_vf3();
-  virtual void button_vf4();
-  virtual void button_vf5();
-  virtual void button_vf6();
-  virtual void button_vf7();
-  virtual void button_vf8();
-  virtual void button_vf9();
-  virtual void button_vf10();
-  virtual void InputButton(const float &dt);
-  virtual void AddDelegate(void *delegate);
-  virtual void button_vf13();
-  virtual void button_vf14();
-  virtual void button_vf15();
-  virtual void button_vf16();
-  virtual void button_vf17();
-  virtual void button_vf18();
-  virtual void button_vf19();
-  virtual void DrawButton(int pass);
-  char pad8[0x100];
-};
-class CSpriteButton : public CBaseButton, public CBasePositionableObject {
-public:
-  virtual ~CSpriteButton();
-};
-
+#include "game_screen.h"
 class CTowerPlacementDone : public IEvent {
 public:
   CTowerPlacementDone(CBaseTower *t, bool p) : tower(t), placed(p) {}
   CBaseTower *tower;                               // +0x8
   bool placed;                                     // +0x10
 };
-class CCloseGameScreensEvent : public IEvent {};
-class CWonGameEvent : public IEvent {};
 class CBeatBossEvent : public IEvent {};
 struct SManualTargetData : public IScreenData {
   SManualTargetData(CBaseTower *t) : tower(t), unknown10(false) {}
@@ -172,7 +45,7 @@ public:
   virtual ~CTowerPlacementScreen() {}              // 0xb044fc
   // Uninit stands first so that the vtable is made where it is defined: Init isn't matched yet.
   virtual void Uninit();                           // 0xb024b8
-  virtual void Init(const IScreenData &data);      // 0xb0028c
+  virtual void Init(IScreenData *data);      // 0xb0028c
   virtual void OnOpened();                         // 0xb01378
   virtual void vf7();                              // 0xb03a04
   virtual void vf10();                             // 0xb044d8
@@ -180,10 +53,10 @@ public:
   virtual void Input(const float &dt);             // 0xb027a8
   virtual void Draw();                             // 0xb02560
   virtual void OnButton(CSpriteButton *button);    // 0xb0390c
-  virtual void On(CCloseGameScreensEvent *event, bool *stop);  // 0xb04350
-  virtual void On(CLostGameEvent *event, bool *stop);          // 0xb043a4
-  virtual void On(CBeatBossEvent *event, bool *stop);          // 0xb043fc
-  virtual void On(CWonGameEvent *event, bool *stop);           // 0xb043d0
+  virtual void HandleEvent(CCloseGameScreensEvent *event, bool &stop);  // 0xb04350
+  virtual void HandleEvent(CLostGameEvent *event, bool &stop);          // 0xb043a4
+  virtual void HandleEvent(CBeatBossEvent *event, bool &stop);          // 0xb043fc
+  virtual void HandleEvent(CWonGameEvent *event, bool &stop);           // 0xb043d0
 
   void AddForbidden(const FloatRect &area);        // 0xb01194
   void Follow(bool fits);                          // 0xb011c4, the mouse
@@ -203,7 +76,7 @@ public:
     if (GetScreenSize().device == 0 && GetScreenSize().width / GetScreenSize().scale >= GetScreenSize().wideWidth) return false;
     return true;
   }
-  bool IsFree(const CBaseTower *t) const { return game->mode == 3 || systems->mode->GetFreeTowers(t->type) != 0; }
+  bool IsFree(const CBaseTower *t) const { return game->packet.gameMode == 3 || systems->mode->GetFreeTowers(t->type) != 0; }
   // Whether the battle has a number of them.
   bool IsLimited(const CBaseTower *t) const { return systems->mode->GetFreeTowers(t->type) != 0 || systems->mode->IsInPool(t->type); }
   bool IsLeft(const CBaseTower *t) const { return systems->mode->GetFreeTowers(t->type) != 0 || systems->mode->GetInPool(t->type) != 0; }

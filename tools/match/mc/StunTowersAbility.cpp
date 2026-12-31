@@ -8,10 +8,10 @@
 // MATCH 0x900638 _ZN18CStunTowersAbility10DrawTowersEv
 // MATCH 0x90069c _ZN18CStunTowersAbility4DrawEv
 // MATCH 0x9006b8 _ZN18CStunTowersAbility4StunEP10CBaseTower
-// MATCH 0x9008b0 _ZN18CStunTowersAbility2OnEP18CTowerRemovedEventPb
-// MATCH 0x9009e8 _ZThn32_N18CStunTowersAbility2OnEP18CTowerRemovedEventPb
-// MATCH 0x9009f0 _ZN18CStunTowersAbility2OnEP15CTowerSoldEventPb
-// MATCH 0x9009f4 _ZThn48_N18CStunTowersAbility2OnEP15CTowerSoldEventPb
+// MATCH 0x9008b0 _ZN18CStunTowersAbility11HandleEventEP18CTowerRemovedEventRb
+// MATCH 0x9009e8 _ZThn32_N18CStunTowersAbility11HandleEventEP18CTowerRemovedEventRb
+// MATCH 0x9009f0 _ZN18CStunTowersAbility11HandleEventEP15CTowerSoldEventRb
+// MATCH 0x9009f4 _ZThn48_N18CStunTowersAbility11HandleEventEP15CTowerSoldEventRb
 // MATCH 0x900aec _ZNSt6__ndk16vectorIN18CStunTowersAbility4ShotENS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
 #include "bloon_ability.h"
 #include "profile.h"
@@ -135,7 +135,7 @@ void CStunTowersAbility::Stun(CBaseTower *tower) {
   stunned.push_back(t);
 }
 
-void CStunTowersAbility::On(CTowerRemovedEvent *event, bool *stop) {
+void CStunTowersAbility::HandleEvent(CTowerRemovedEvent *event, bool &stop) {
   for (std::vector<AffectedTower>::iterator i = stunned.begin(); i != stunned.end(); ++i)
     if (i->tower == event->tower) {
       CCompoundSprite *effect = i->effect;
@@ -153,4 +153,4 @@ void CStunTowersAbility::On(CTowerRemovedEvent *event, bool *stop) {
 }
 
 // Selling a tower brings the next shots at once.
-void CStunTowersAbility::On(CTowerSoldEvent *event, bool *stop) { Shoot(); }
+void CStunTowersAbility::HandleEvent(CTowerSoldEvent *event, bool &stop) { Shoot(); }

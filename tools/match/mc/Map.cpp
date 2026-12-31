@@ -15,7 +15,7 @@
 // MATCH 0x7ba44c _ZN4CMap4LoadERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEiRK5CVec2b
 // NEAR  0x7ba6a4 _ZNK4CMap9GetBoundsEv
 // NEAR  0x7ba8a0 _ZN4CMap14LoadDefinitionER12CJSONWrapperib
-// MATCH 0x7bab40 _ZN4CMap13Unknown7bab40Ev
+// MATCH 0x7bab40 _ZN4CMap6UpdateERKf
 // MATCH 0x7bab48 _ZN4CMap14RemoveModifierEP16CMapMaskModifier
 // MATCH 0x7bab58 _ZN4CMap6GetGapEv
 // MATCH 0x7bac34 _ZN4CMap13LoadModifiersER19JSON_PropertyReaderRKNSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEEb
@@ -150,7 +150,7 @@ FloatRect CMap::GetBounds() const {
   return b;
 }
 
-void CMap::Unknown7bab40() { props->Unknown90f04c(); }
+void CMap::Update(const float &dt) { props->Unknown90f04c(dt); }
 void CMap::RemoveModifier(CMapMaskModifier *m) {
   if (mask) mask->RemoveModifier(m);
 }

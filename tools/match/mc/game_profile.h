@@ -28,6 +28,8 @@ public:
   bool Load(bool unknown);                         // 0x7efdd4
   unsigned long GetAllowedType(const std::string &name) const;  // 0x7f3954, the Pro version only if it is researched
   void AddTime(const float &dt);                   // 0x7f3a34
+  void AddMoney(double amount);                    // 0x7f4538
+  void AddLives(int n);                            // 0xae32b0, below 0 = loses them
   void SpendMoney(double amount);                  // 0x7f45dc
   bool TakeFreeTower(unsigned long type);   // 0x7f469c
   bool TakeCrate();                                // 0x7f482c
@@ -35,6 +37,7 @@ public:
   void Start(const std::string &a, const std::string &b, const std::string &c, int d, int e, int kind, const struct SGameSetup &setup,
              bool f);                              // 0x7f3c18
 
+  void SetName(const std::string &n) { unknown1d8 = n; }
   bool IsInPool(unsigned long type) const { return pool.Contains(type); }
   int GetInPool(unsigned long type) const { return pool.GetAvailable(type); }
 
@@ -47,7 +50,7 @@ public:
   int unknown70;
   int kind;                        // +0x74
   int unknown78;
-  ObfuscatedInt health, unknown8c;
+  ObfuscatedInt health, livesLost;
   ObfuscatedDouble money;          // +0xa0
   ObfuscatedInt startRound;
   std::map<unsigned long, ObfuscatedUInt> freeTowers;  // +0xd0
@@ -56,6 +59,8 @@ public:
   int counts110[20];               // +0x110
   std::vector<std::string> unknown160;
   bool paused;                     // +0x178
+  void SetTime(double t) { time = t; }
+  void AddPlaced(CVec2 at) { placed.push_back(at); }
   std::vector<CVec2> placed;        // +0x180, where the player puts towers that a tower makes
   bool unknown198, unknown199;
   CTowerPool pool;                 // +0x1a0
