@@ -41,6 +41,7 @@
 // MATCH 0x55ad64 _ZN9CObserverI18CBloonSpawnedEventED0Ev
 // MATCH 0x55ada0 _ZN9CObserverI18CBloonSpawnedEventE2OnEPS0_Pb
 // MATCH 0x55adac _ZNSt6__ndk16__treeINS_12__value_typeIiP5CPathEENS_19__map_value_compareIiS4_NS_4lessIiEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
+// MATCH 0x4b2b88 _ZNSt6__ndk16vectorIiNS_9allocatorIiEEED2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

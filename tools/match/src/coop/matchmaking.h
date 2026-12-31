@@ -11,6 +11,18 @@
 class CEventManager;
 class ILegacyConnection;
 
+// src/net/ has the whole classes.
+class CLegacyNetConnectionManager {
+public:
+  class IConnectionDelegate;
+};
+class CLegacyNetworkQueue {
+public:
+  void Send(const CNetworkMessage &message);        // 0x7cb2e8
+  void Disconnect(bool unknown);                    // 0x7cb2ac, name is a guess
+  CLegacyNetConnectionManager::IConnectionDelegate *GetLegacyConnectionDelegate();  // 0x7cb374, in the binary
+};
+
 void NetworkMessageTranslator(CEventManager *events, CNetworkMessage &message);  // 0x3b022c
 
 // Friends of a service that the player can ask to a game: Game Center, Steam or by a code that they send themselves.

@@ -20,6 +20,7 @@
 // MATCH 0x4c93f8 _ZN23CBossAbilitiesContainer8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x4c96b0 _ZNK23CBasePositionableObject17GetScreenPositionEv
 // MATCH 0x4c9718 _ZThn200_N23CBossAbilitiesContainer8OnButtonEP11CBaseButtonRK12SButtonEvent
+// MATCH 0x363b6c _ZN5boost10shared_ptrI5CFontED2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"

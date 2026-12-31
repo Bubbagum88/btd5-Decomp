@@ -178,6 +178,11 @@
 #include "network_message.h"
 #include "network_events.h"
 
+class CLegacyNetworkQueue {                         // legacy_queue.h has the whole class
+public:
+  void Send(const CNetworkMessage &message);        // 0x7cb2e8
+};
+
 #define LOG(line, ...) Logger::Get().Log(SOURCE, __PRETTY_FUNCTION__, line, __VA_ARGS__)
 
 namespace LegacyNet {
