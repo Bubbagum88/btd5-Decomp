@@ -92,6 +92,7 @@
 #include "../constants/link_error.h"
 #include "../constants/link_names.h"
 #include <cstdlib>
+#include "debug_xml.h"
 #include "app.h"
 #include "assert_reporter.h"
 #include "droid_file_io.h"
@@ -164,11 +165,6 @@ public:
   virtual ~CPlayServicesInterface();
   void SignInAgain();                              // 0x824ad0
   char unknown8[0x1a8];
-};
-class CDebugXml {
-public:
-  explicit CDebugXml(CBaseFileIO *files);          // 0x778fac
-  char unknown0[0x20];
 };
 class CStoreInterface {
 public:

@@ -1165,6 +1165,13 @@ addr,name,level
 0x5923ac,CReturnToSenderMovement::CReturnToSenderMovement,documented
 0x592534,CReturnToSenderMovement::Clone,named
 0x5925d0,CReturnToSenderMovement::OnBloonPopped,documented
+0x76efc4,__cxx_global_array_dtor,documented
+0x76f0e8,__cxx_global_array_dtor.23,documented
+0x76fb40,CEvent_HackDetected::~CEvent_HackDetected,documented
+0x76fb80,CEvent_HackDetected::~CEvent_HackDetected,documented
+0x778d28,__cxx_global_array_dtor,documented
+0x778fac,CDebugXml::CDebugXml,documented
+0x778fc4,CDebugXml::GetValue,documented
 0x794cf4,CStoreInterface::Unknown3,documented
 0x839e98,__cxx_global_array_dtor,documented
 0x839fbc,__cxx_global_array_dtor.23,documented
