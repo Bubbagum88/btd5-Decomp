@@ -46,7 +46,7 @@ void CLaunchAircraftTask::Launch(CAircraft *a) {
   unsigned seed = tower->NextRandom();
   a->random.seed(seed);
   a->seed = seed;
-  systems->placed->Add(a);
+  systems->aircraft->Add(a);
   if (duration >= 0) a->duration = modifiers.TowerDuration(duration);
   if (ownPath) {
     FlightPath p;

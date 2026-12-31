@@ -10,6 +10,10 @@ struct StatChange {
   StatChange() {}
   StatChange(float s, float a) : scale(s), add(a) {}
   float Apply(float v) const { return v * scale + add; }
+  void Set(const StatChange &o) {
+    scale = o.scale;
+    add = o.add;
+  }
   float scale, add;
 };
 struct OptionalBool {
@@ -35,12 +39,28 @@ struct SubtaskChange {
   SubtaskPath path;                   // +0x8
 };
 
+// Both OptionalBools of a modifier.
+struct ModifierFlags {
+  char changesCamo, camo, changesPopAll, popAll;
+};
+
 struct TowerModifier {
   TowerModifier();                    // 0x87d4a0
   TowerModifier &operator=(const TowerModifier &o);  // 0x6f06ec
   ~TowerModifier();                   // 0x87d534
   bool Matches(int slot) const;
   bool SubtaskEnabled(const bool &v, int slot, const SubtaskPath &path) const;  // 0x87dfac
+  // What the modifier makes of a value.
+  float Cost(const float &v) const;                 // 0x87dcb0
+  float TargetRange(const float &v, int slot) const;  // 0x87dd18
+  float FireDelay(const float &v) const;            // 0x87dd8c
+  float Cooldown(const float &v, int slot) const;   // 0x87ddf4
+  float AbilityCooldown(const float &v) const;      // 0x87de68
+  float PoppingPower(const float &v, int slot) const;  // 0x87ded0
+  float CashPerPop(const float &v) const;           // 0x87df44
+  ModifierFlags GetFlags() const { return reinterpret_cast<const ModifierFlags &>(canTargetCamo); }
+  const ModifierFlags &Flags() const { return reinterpret_cast<const ModifierFlags &>(canTargetCamo); }
+  ModifierFlags &Flags() { return reinterpret_cast<ModifierFlags &>(canTargetCamo); }
 
   int pad0;
   StatChange cost;                  // +0x4

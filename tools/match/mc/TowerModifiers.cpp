@@ -41,6 +41,13 @@
 // MATCH 0x881014 _ZNK14TowerModifiers15CashPerPopScaleEf
 // MATCH 0x8810e8 _ZNK14TowerModifiers8NumLoopsEf
 // MATCH 0x8811bc _ZNK14TowerModifiers14AnimationLoopsEf
+// MATCH 0x87dcb0 _ZNK13TowerModifier4CostERKf
+// MATCH 0x87dd18 _ZNK13TowerModifier11TargetRangeERKfi
+// MATCH 0x87dd8c _ZNK13TowerModifier9FireDelayERKf
+// MATCH 0x87ddf4 _ZNK13TowerModifier8CooldownERKfi
+// MATCH 0x87de68 _ZNK13TowerModifier15AbilityCooldownERKf
+// MATCH 0x87ded0 _ZNK13TowerModifier12PoppingPowerERKfi
+// MATCH 0x87df44 _ZNK13TowerModifier10CashPerPopERKf
 // MATCH 0x87dfac _ZNK13TowerModifier14SubtaskEnabledERKbiRK11SubtaskPath
 // MATCH 0x880508 _ZNK14TowerModifiers14SubtaskEnabledERKbiRK11SubtaskPath
 // MATCH 0x881294 _ZNK14TowerModifiers15EnablesSubtasksEv
@@ -51,6 +58,49 @@
 inline bool TowerModifier::Matches(int slot) const {
   if (tower) return (slotMask & 1ul << slot) && (upgradeMask & 1 << (tower->upgradeA * 5 + tower->upgradeB));
   return (slotMask & 1ul << slot) && (upgradeMask & 1);
+}
+
+float TowerModifier::Cost(const float &v) const {
+  bool matches = Matches(0);
+  float r = v;
+  if (matches) r = cost.Apply(r);
+  return r;
+}
+float TowerModifier::TargetRange(const float &v, int slot) const {
+  bool matches = Matches(slot);
+  float r = v;
+  if (matches) r = targetRange.Apply(r);
+  return r;
+}
+float TowerModifier::FireDelay(const float &v) const {
+  bool matches = Matches(0);
+  float r = v;
+  if (matches) r = fireDelay.Apply(r);
+  return r;
+}
+float TowerModifier::Cooldown(const float &v, int slot) const {
+  bool matches = Matches(slot);
+  float r = v;
+  if (matches) r = cooldown.Apply(r);
+  return r;
+}
+float TowerModifier::AbilityCooldown(const float &v) const {
+  bool matches = Matches(0);
+  float r = v;
+  if (matches) r = abilityCooldown.Apply(r);
+  return r;
+}
+float TowerModifier::PoppingPower(const float &v, int slot) const {
+  bool matches = Matches(slot);
+  float r = v;
+  if (matches) r = poppingPower.Apply(r);
+  return r;
+}
+float TowerModifier::CashPerPop(const float &v) const {
+  bool matches = Matches(0);
+  float r = v;
+  if (matches) r = cashPerPop.Apply(r);
+  return r;
 }
 
 // The original helpers take a lambda: they only match when the running value is captured

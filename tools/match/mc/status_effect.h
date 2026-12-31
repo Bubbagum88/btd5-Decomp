@@ -2,6 +2,7 @@
 // Rules: btd5/docs/mechanics/status-effects.md, which holds for Monkey City unless
 // monkey-city/docs/status-effects.md says otherwise.
 #pragma once
+#include "geometry.h"
 #include <deque>
 #include <list>
 #include <map>
@@ -175,9 +176,6 @@ struct CColour {
   int unknown4;
 };
 
-struct PlaceRect {
-  float x, y, width, height;
-};
 // Where a tower can stand.
 struct TowerGround {
   char land;
@@ -185,8 +183,8 @@ struct TowerGround {
 };
 class CBaseTower : public CBasePositionableObject {
 public:
-  virtual void vf48();
-  virtual void vf49();
+  virtual void DrawTower();
+  virtual void OnRemoved();
   virtual void vf50();
   virtual void vf51();
   virtual void AddPops(int pops);     // 0x8795e8
@@ -219,6 +217,29 @@ public:
   void SetTrackPlace(Vec2 at);        // 0x879f60
   void PlaceMade();                   // 0x87bd38
   void AddPop();                      // 0x8793e8
+  void Start();                       // 0x87988c, after it is placed
+  void Announce();                    // 0x879844, its manual weapons
+  void Unknown87976c(bool unknown);
+  void UpdateTimer(const float &dt);  // 0x87a0a4
+  void ShowRange(bool on);            // 0x879c84
+  void Highlight(bool on);            // 0x87c108, larger
+  void SetAim(Vec2 at);               // 0x879e8c, turns to it
+  void DrawRange();                   // 0x87b3d0
+  void CountUpgrade(unsigned path);   // 0x87bda0
+  // Shows how long it takes to build.
+  unsigned GetWorth() const { return worth.Get(); }
+  void SetTimer(CBasePositionableObject *t) {
+    if (made.empty()) timer = t;
+    else made[0]->timer = t;
+  }
+  void RemoveTimer() {
+    CBasePositionableObject *t = timer;
+    timer = 0;
+    if (t) {
+      t->vf9();
+      delete t;
+    }
+  }
   void AddUser();                     // 0x878760, counts who points to the tower
   void RemoveUser();                  // 0x878770
   unsigned NextRandom();              // 0x87c06c
@@ -229,7 +250,10 @@ public:
   char paddc[4];
   BattleSystems *systems;             // +0xe0
   bool isAircraft;                    // +0xe8
-  char pade9[0xf];
+  char pade9[3];
+  int users;                          // +0xec, who point to it
+  int towerId;                        // +0xf0
+  char padf4[4];
   unsigned long type;                 // +0xf8
   char pad100[8];
   std::vector<CBaseTower *> made;     // +0x108, by this tower
@@ -239,7 +263,8 @@ public:
   char pad127[9];
   CBaseTower *carrier;                // +0x130, the tower this one belongs to
   bool unknown138;                    // cleared for a tower that makes others
-  char pad139[0xf];
+  char pad139[7];
+  CBasePositionableObject *timer;     // +0x140, while it is being built
   CCompoundSprite *sprite;            // +0x148
   unsigned colour;                    // +0x150
   unsigned rangeColour;               // +0x154
@@ -257,14 +282,16 @@ public:
   bool inWater;                       // +0x1b9, it can stand in water
   TowerGround ground;                 // +0x1ba
   bool ignoredByOthers;               // +0x1bc, they can stand where it is
-  char pad1bd[0x13];
+  char pad1bd[0xb];
+  bool eatenByBoss;                   // +0x1c8, a bloon at `eatRadius` removes it
+  float eatRadius;                    // +0x1cc
   bool isRound;                       // +0x1d0, else its place is width by height
   float radius;                       // +0x1d4, of its place
   float width, height;                // +0x1d8
   std::vector<CWeaponSlot *> weapons; // +0x1e0
   bool isPreview;                     // +0x1f8
   int targetMode;                     // +0x1fc
-  char pad200[0x18];
+  std::vector<int> targetModes;       // +0x200, it can be set to
   bool canTargetCamo;                 // +0x218
   bool turns;                         // +0x219, to its target
   Vec2 aim;                           // +0x21c, where the player points
@@ -275,6 +302,10 @@ public:
   char pad2e4[4];
   int side;                           // +0x2e8
   boost::random::minstd_rand0 random; // +0x2ec, of NextRandom
+  char pad2f0[4];
+  unsigned drawPasses;                // +0x2f4, in which it is drawn, one bit each
+  bool highlighted;                   // +0x2f8, drawn larger
+  float highlightScale;               // +0x2fc
 };
 class CAircraft : public CBaseTower {
 public:
@@ -288,7 +319,7 @@ public:
   float GetPathLength() const;        // 0x876d7c
   float GetAlong() const { return along; }
 
-  char pad2f0[0x38];
+  char pad300[0x28];
   float along;                        // +0x328, place on the path
   char pad32c[0xa4];
   CBaseTower *base;                   // +0x3d0

@@ -158,7 +158,7 @@ void CChainWeaponTask::Draw() {
 CWeaponTask *CChainWeaponTask::Clone() const {
   CChainWeaponTask *t = new CChainWeaponTask(*this);
   t->chains = chains;
-  t->radius = range;
+  t->range = range;
   t->unknown1e0 = unknown1e0;
   t->unknown1e4 = 0;
   return t;

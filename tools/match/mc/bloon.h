@@ -103,7 +103,9 @@ public:
   std::vector<class CBloonAbility *> abilities;     // +0x8
 };
 struct BattleMode {
-  char pad0[0x74];
+  char pad0[0x10];
+  double time;                 // +0x10
+  char pad18[0x5c];
   int kind;                    // +0x74
   char pad78[0x108];
   std::vector<Vec2> placed;    // +0x180, where the player puts towers that a tower makes
@@ -126,7 +128,7 @@ struct BattleSystems {
   class CTowerManager *towers; // +0xf0
   CRoundManager *rounds;       // +0xf8
   class CPathManager *paths;   // +0x100
-  class CTowerList *placed;    // +0x108
+  class CAircraftManager *aircraft;  // +0x108
   char pad110[0x48];
   class CTowerFactory *towerTypes;  // +0x158
   CWeaponFactory *weapons;     // +0x160
