@@ -4,7 +4,6 @@
 #include "systems.h"
 
 class CCompoundSprite;
-class CGameScreen;
 
 class CTowerUpgradeScreen : public CBloonsBaseScreen {
 public:
@@ -17,6 +16,6 @@ public:
 
 protected:
   CBaseTower *tower;                               // +0x188, the picked one
-  CGameScreen *screen;                             // +0x190, a guess
+  STowerInfo *info;                                // +0x190, of its kind
   CCompoundSprite *reticule;                       // +0x198
 };

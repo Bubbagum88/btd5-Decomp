@@ -52,3 +52,26 @@ struct SOpponentCollectedCollectable : public SNetworkEventData {
   Vec2 offset;                                     // +0x10, from the tower
   bool isAircraft;                                 // +0x18
 };
+struct SOpponentSoldATower : public SNetworkEventData {
+  SOpponentSoldATower() : SNetworkEventData(0x14) {}
+  virtual void Write(void *out);
+  virtual void Read(void *in);
+  virtual void vf4();
+  int towerId;                                     // +0xc
+};
+struct SOpponentTowerTargetModeChanged : public SNetworkEventData {
+  SOpponentTowerTargetModeChanged() : SNetworkEventData(0x1b) {}
+  virtual void Write(void *out);
+  virtual void Read(void *in);
+  virtual void vf4();
+  int towerId;                                     // +0xc
+  int mode;                                        // +0x10
+};
+struct SOpponentFlightPathChanged : public SNetworkEventData {
+  SOpponentFlightPathChanged() : SNetworkEventData(0x1c) {}
+  virtual void Write(void *out);
+  virtual void Read(void *in);
+  virtual void vf4();
+  int aircraftId;                                  // +0xc
+  int path;                                        // +0x10, or its mode
+};

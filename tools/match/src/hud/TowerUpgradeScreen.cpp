@@ -16,7 +16,7 @@
 #include "sprite.h"
 
 CTowerUpgradeScreen::CTowerUpgradeScreen(const std::string &name, CGameSystemPointers *s)
-    : CBloonsBaseScreen(name, s), tower(0), screen(0), reticule(0) {}
+    : CBloonsBaseScreen(name, s), tower(0), info(0), reticule(0) {}
 
 CTowerUpgradeScreen::~CTowerUpgradeScreen() {}
 

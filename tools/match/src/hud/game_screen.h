@@ -17,6 +17,9 @@ public:
   double GetBuildTime();                           // 0x5d3b88, when a tower placed now is ready for both players
   void OnTowerPlaced(CBaseTower *t);               // 0x5cde28
   void Pause(bool menu);                           // 0x5c3ce4
+  void Resume();                                   // 0x5c499c
+  void OnTowerSold(CBaseTower *t);                 // 0x5cdbc8
+  static void SendTowerUpgraded(CGameSystemPointers *systems, CBaseTower *t);  // 0x5d5928, to the other player
   void StartRound(bool wait);                      // 0x5ca25c
   void ToggleFastForward();                        // 0x5c49b8
   bool IsPartnerDone();                            // 0x5d38f0

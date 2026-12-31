@@ -28,7 +28,8 @@ public:
   CScreenManager *screens;                         // +0x38
   void *unknown40, *unknown48;
   class CTransitions *transitions;                    // +0x50
-  void *unknown58, *unknown60, *unknown68, *unknown70;
+  class CStoreInterface *store;                    // +0x58
+  void *unknown60, *unknown68, *unknown70;
   class CConnection *connection;                   // +0x78
   void *unknown80;
   std::shared_ptr<void> unknown88;

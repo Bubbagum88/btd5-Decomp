@@ -12,8 +12,14 @@ public:
 };
 
 struct SLanguage;
+struct SText {
+  unsigned short id;                               // its number in the language file
+  std::string key;                                 // +0x8
+};
 class CLoc {
 public:
+  SText *Find(const std::string &key, const SLanguage *language) const;  // 0x7d532c, or 0
+  SText *Find(unsigned short id, const SLanguage *language) const;       // 0x7d5a1c
   std::string GetText(const std::string &key, const SLanguage *language) const;  // 0x7d56e8
   std::string GetText(unsigned id, const SLanguage *language);  // 0x7d5b10, 0 = the one chosen
 };

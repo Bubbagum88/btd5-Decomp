@@ -103,6 +103,8 @@ public:
 
   void DrawOutline(CBasePositionableObject *object);  // 0x756fc0, nothing in this build
 
+  void SetTouchScale(const Vec2 &v) { scale = v; }
+
   CBoundingGeometryBase *area;                     // +0x8, instead of the default one
   CBoundingGeometryBase *defaultArea;              // +0x10
   Vec2 unknown18, unknown20, unknown28, unknown30;

@@ -23,6 +23,11 @@ public:
   void Open(float seconds);                        // 0x527540, and close again after `seconds` if that is above 0
   void Close();                                    // 0x527638
 
+  float GetLength() const { return length; }
+  float GetHeight() const { return panel->GetScaledHeight(); }
+  bool IsOpen() const { return state == OPEN; }
+  bool IsClosed() const { return state == CLOSED; }
+
 private:
   enum { CLOSED, OPENS, OPEN, CLOSES };
   static Vec2 startMargin;                         // 0xba4468

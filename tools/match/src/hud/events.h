@@ -87,6 +87,10 @@ class CTowerRemovedEvent : public CBaseTowerEvent {
 public:
   CTowerRemovedEvent(CBaseTower *t) : CBaseTowerEvent(t) {}
 };
+class CTowerSoldEvent : public CBaseTowerEvent {
+public:
+  CTowerSoldEvent(CBaseTower *t) : CBaseTowerEvent(t) {}
+};
 class CTowerSpawnedEvent : public CBaseTowerEvent {
 public:
   CTowerSpawnedEvent(CBaseTower *t) : CBaseTowerEvent(t) {}

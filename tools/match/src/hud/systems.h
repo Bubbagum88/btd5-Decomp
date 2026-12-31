@@ -69,6 +69,10 @@ public:
   void PlaceMade();                                // 0x4b93c0
   // Calls through this one go through the vtable.
   const CModifierStack &GetModifiers() const { return modifiers; }
+  bool HasManualWeapon() const;                    // 0x4b7494
+  void SetTargetMode(int mode, bool byPlayer);     // 0x4b72a0
+  unsigned long GetType() const { return type; }
+  bool CanSell() const { return sellable && !unknown136; }
   void SetSeed(unsigned s) {
     random.seed(s);
     seed = s;
@@ -84,7 +88,13 @@ public:
   unsigned upgradeBit;                             // +0x110
   bool active;
   std::vector<CAircraft *> made;                   // +0x118
-  char pad130[0x60];
+  char pad130[5];
+  bool sellable, unknown136;                       // +0x135
+  bool isOwn;                                      // +0x137, this player can upgrade it, a guess
+  char pad138[0x4c];
+  bool removed;                                    // +0x184
+  char pad185[7];
+  int roundsLived;                                 // +0x18c, a guess
   int upgrades[2];                                 // +0x190, left and right path
   int unknown198;
   unsigned worth;                                  // +0x19c, what was paid
@@ -98,7 +108,8 @@ public:
   std::vector<CWeaponSlot *> weapons;              // +0x1e0
   bool isPreview;
   int targetMode;                                  // +0x1fc
-  char pad200[0x1c];
+  std::vector<int> targetModes;                    // +0x200, it can be set to, those of its kind if empty
+  int unknown218;
   Vec2 aim;                                        // +0x21c, of a mortar
   char pad224[0xc4];
   boost::random::minstd_rand random;               // +0x2e8
@@ -110,10 +121,11 @@ public:
 class CMapMaskModifier;
 class CAircraft : public CBaseTower {
 public:
-  enum { CARRIES = 0x10 };
+  enum { ON_PATH = 1, PATROLS = 2, STAYS = 4, FOLLOWS = 8, CARRIES = 0x10, HUNTS = 0x20 };
   void SetBase(CBaseTower *t);                     // 0x4b2d0c
   void DrawAll();                                  // 0x4b3b4c
   void SetMode(int m);                             // 0x4b3e60
+  void SetPath(int kind, bool restart);            // 0x4b3d94
   // Flies to the tower, picks it up and puts it down at `to`.
   void Redeploy(CBaseTower *const &t, Vec2 to) {
     modeBefore = mode;
@@ -129,7 +141,9 @@ public:
 
   int mode;                                        // +0x2f8, how it flies
   int modeBefore;                                  // +0x2fc
-  char pad300[0x40];
+  char pad300[0x18];
+  int kind;                                        // +0x318, of its path
+  char pad31c[0x24];
   int carriedId;                                   // +0x340
   Vec2 carriedTo;                                  // +0x344
   bool carrying, waiting;                          // +0x34c
@@ -138,12 +152,15 @@ public:
   bool carriedFlag;                                // +0x360
   char pad364[0x6c];
   CBaseTower *base;                                // +0x3d0
+  char pad3d8[0x30];
+  std::vector<int> allowedModes;                   // +0x408
 };
 
 class CGameSystemPointers;
 class CWeapon {
 public:
   enum { COOLS_DOWN = 1, IS_READY = 2 };
+  enum { BANK = 0x6b };
 #define V(n) virtual void vf##n();
   V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13)
 #undef V
@@ -159,6 +176,7 @@ public:
     return manual ? tower->GetModifiers().GetAbilityCooldown(cooldown) : tower->GetModifiers().GetCooldown(cooldown);
   }
   void ResetCooldown() { cooldownLeft = GetCooldown(); }
+  void BankWithdraw();                             // 0x53298c
 
   char pad8[0x28];
   CGameSystemPointers *systems;                    // +0x30
@@ -169,7 +187,9 @@ public:
   float cooldownLeft;                              // +0x60
   char pad64[0x8b];
   bool manual;                                     // +0xef, the player fires it
-  char padf0[0x88];
+  char padf0[0x60];
+  int balance;                                     // +0x150, of a bank
+  char pad154[0x24];
   float cooldown;                                  // +0x178
 };
 
@@ -195,6 +215,8 @@ public:
   void ClearPassive();                             // 0x43f9ec
   void SortTowers();                               // 0x440a44
   void AddTowerXP(unsigned long type, unsigned xp);  // 0x441360
+  void UpgradeTower(CBaseTower *t, int path, bool byPlayer);  // 0x441010
+  void PlaySellSound();                            // 0x441914
   void PlayPlaceSound();                           // 0x44192c
   int Count() const;                               // 0x441944, that no other tower made
   unsigned Count(const unsigned long &type) const; // 0x441998
@@ -207,11 +229,27 @@ public:
   void AddMade();                                  // 0x3fd064
 };
 
+struct UpgradeChoice {
+  UpgradeChoice(unsigned p, int l) : path(p), level(l) {}
+  unsigned path;                                   // 0 = left
+  int level;
+};
+struct SUpgradeLevel {
+  unsigned level;                                  // of the player
+  float xp;                                        // of the tower
+};
 struct STowerInfo {
   CBaseTower *tower;                               // towers are copies of it
-  char pad8[0x34];
+  std::string icon;                                // +0x8
+  char pad20[0x1c];
   unsigned unlockLevel;                            // +0x3c, of the player
-  char pad40[0x350];
+  char pad40[8];
+  std::vector<int> costs[2];                       // +0x48, of the upgrades
+  std::vector<SUpgradeLevel> levels[2];            // +0x78, that the upgrades need
+  char pada8[0x90];
+  std::vector<int> targetModes;                    // +0x138, that the player can choose
+  bool confirmsUpgrade;                            // +0x150, the left one to the fourth tier
+  char pad151[0x23f];
   bool isNew;                                      // +0x390, the shop marks it below level 20
   bool needsUnlock;                                // +0x391
 };
@@ -227,6 +265,11 @@ public:
   STowerInfo *GetInfoByType(unsigned long type);   // 0x390d24
   std::string GetFile(unsigned long type);         // 0x3de6a4
   CBaseTower *Make(std::string file, int player);  // 0x3e2730
+  std::string GetUpgradeDescriptionKey(unsigned long type, const UpgradeChoice &u) const;  // 0x3dfda0, of the language file
+  std::string GetUpgradeTitleKey(unsigned long type, const UpgradeChoice &u) const;        // 0x3e0480
+  struct SSpriteInfo *GetUpgradeIcon(unsigned long type, const UpgradeChoice &u) const;    // 0x3e06c0
+  SSpriteInfo *GetUpgradeAvatar(unsigned long type, const UpgradeChoice &u) const;         // 0x3e074c
+  float GetUpgradeProgress(CBaseTower *t, STowerInfo *info, unsigned path) const;          // 0x3e07d8, of the XP
 };
 
 class CMapMaskModifier {
@@ -291,6 +334,7 @@ public:
   bool TakeFreeTower(unsigned long type);          // 0x471444
   int CountFreeTowers(unsigned long type);         // 0x45f804
   void SpendCash(double cash);                     // 0x4713f0
+  void AddCash(double cash);
   void SetAgentsOffset(float v) { agentsOffset = v; }
   void SetAbilitiesOffset(float v) { abilitiesOffset = v; }
   const SPreferredMonkeyInfo *GetPreferredMonkey() const;  // 0x4719e8
@@ -318,10 +362,16 @@ public:
   int CountFreeTowers(const unsigned long &type);  // 0x4757d8
   const float &GetTowerXP(const unsigned long &type) const;  // 0x475828
   bool IsTowerUnlocked(const unsigned long &type) const;     // 0x48a834
+  bool IsUpgradeUnlocked(const unsigned long &type, unsigned path, unsigned tier) const;  // 0x48a8c4
+  bool HasAllUpgrades(const unsigned long &type) const;      // 0x4a5ed8, bought
+  void Save(class CFileSystem *files, bool unknown1, bool unknown2);  // 0x48ab5c
+  void SetUnlocking(unsigned long v) { unlocking = v; }
 
   char pad0[0x28];
   unsigned long level;                             // +0x28
-  char pad30[0x278];
+  char pad30[0x178];
+  unsigned long unlocking;                         // +0x1a8, the tower whose upgrades the player is buying
+  char pad1b0[0xf8];
   bool showsTips;                                  // +0x2a8, a guess
   char pad2a9[0x44f];
   bool usesLevels;                                 // +0x6f8, the shop and the upgrades need levels and cash, a guess
@@ -334,7 +384,9 @@ public:
   bool canEarnMoney;                               // +0x5
   bool pauseBetweenRounds;
   int targetRound;                                 // +0x8
-  char padc[0x2d];
+  char padc[0x18];
+  int roundsToLive;                                // +0x24, of a tower, -1 = any number, a guess
+  char pad28[0x11];
   bool freeTowersOnly;                             // +0x39, freeTowersSecondRound of the files
   char pad3a[0xa];
   bool disableHints;                               // +0x44
@@ -347,6 +399,9 @@ public:
 
   bool CanAddTower(int ofThatType, int all) const;  // 0x4b1b50
   int GetTowerPrice(const CBaseTower *tower, const STowerInfo *info) const;  // 0x4b1c30
+  signed char GetLockedUpgradeCap(const std::string &tower, unsigned char path) const;  // 0x4b1a0c, -1 = none
+  int GetUpgradePrice(const CBaseTower *tower, int cost) const;  // 0x4b1b84
+  unsigned GetSellPrice(const CBaseTower *tower, const STowerInfo *info) const;  // 0x4b1cc8
 };
 // What fires while a tower picks another one, see src/tower/OverclockTowerTask.cpp.
 class COverclockTowerTask {
@@ -410,6 +465,7 @@ public:
 // The weapons that the player fires, by their type.
 class CManualWeaponManager {
 public:
+  const std::set<CWeapon *> GetWeapons(CBaseTower *t) const;  // 0x52fba4
   char pad0[0x38];
   std::map<unsigned, std::set<CWeapon *> > weapons;  // +0x38
 };
@@ -428,9 +484,12 @@ public:
   class CInput *input;         // +0x18
   void *unknown20;
   class CFontManager *fonts;   // +0x28
-  char pad30[0x20];
+  void *unknown30;
+  class CScreenManager *screens;  // +0x38
+  char pad40[0x10];
   class CTransitions *transitions;  // +0x50
-  char pad58[0x10];
+  class CStoreInterface *store;  // +0x58
+  char pad60[8];
   class CDebugXml *debug;      // +0x68
   void *unknown70;
   CConnection *connection;     // +0x78

@@ -23,6 +23,13 @@ public:
   // The signature is in the binary, except that the place is before the parent there.
   void SetupFontObject(CTextObject **text, CBasePositionableObject *parent, boost::shared_ptr<CFont> font, Vec2 at,
                        int anchorX, int anchorY, const std::string &s, CColour colour);  // 0x5a0050
+  // In the binary, with the numbers as SPRITE_ALIGNMENT.
+  void SetupButtonCentered(const std::string &name, class CSpriteButton **button, CBasePositionableObject *parent, Vec2 at,
+                           const std::string &texture, const std::string &sprite, int alignX, int alignY, bool scales);  // 0x59b0b0
+  void SetupSprite(class CSprite **sprite, CBasePositionableObject *parent, Vec2 at, const std::string &texture,
+                   const std::string &name, int alignX, int alignY);
+  void SetupButton(const std::string &name, CSpriteButton **button, CBasePositionableObject *parent, Vec2 at,
+                   const std::string &texture, const std::string &sprite, int alignX, int alignY, bool scales);
   // The names and the text are in the binary.
   inline void UpdateTextObject(CTextObject *object, const std::string &s) {
     try {
