@@ -11,7 +11,8 @@ public:
 
 class EventBus {
 public:
-  void Post(GameEvent *e);  // 0xbaf478
+  void Post(GameEvent *e);   // 0xbaf478, sent at once
+  void Later(GameEvent *e);  // 0xbaf75c, sent by the next update
 };
 
 class CCityManager;
@@ -186,8 +187,7 @@ public:
 // The game's clock object; the pointer comes from the GOT.
 struct GameClock {
   char pad0[0x18];
-  int seed;                 // +0x18, what srand gets
-  char pad1c[4];
+  long now;                 // +0x18, seconds; also what srand gets
   long offset;              // +0x20, kept in the profile; a guess
   unsigned long nowMs;      // +0x28
   unsigned long Seconds() const { return nowMs / 1000; }

@@ -74,11 +74,14 @@
 // MATCH 0x6a1f54 _ZN5CCityD2Ev
 // MATCH 0x82d8f8 _ZN5CCityC2EOS_
 // MATCH 0x7fe8a0 _ZN5boost11make_sharedIN14CPlayerProfile18SPlayerProfileLockEJPS1_EEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+#include <boost/thread/lock_types.hpp>
+#include <boost/thread/mutex.hpp>
 #include <algorithm>
 #include <boost/make_shared.hpp>
 #include "json_wrapper.h"
 #include "file_system.h"
 #include "profile.h"
+#include "profile_control.h"
 #include "report.h"
 #include "special_events.h"
 
@@ -93,19 +96,6 @@ public:
 struct AchievementValue {
   std::string id;
   float value;                      // +0x18
-};
-
-class CProfileControl {
-public:
-  void SaveNow(CFileSystem *files, EventBus *bus);   // 0x7f5b30
-  void Request(int u) {
-    requested = true;
-    urgency = std::max(urgency, u);
-  }
-  char pad0[8];
-  bool requested;                   // +0x8
-  char pad9[0x3f];
-  int urgency;                      // +0x48
 };
 
 class CTouchInput {

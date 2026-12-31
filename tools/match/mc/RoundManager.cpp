@@ -21,7 +21,7 @@
 RoundManager::RoundManager()
     : spawner(0), unknown28(0), random(0), round(0), spawnCount(0), duration(0), running(false),
       unknown69(false), cratesUsed(0), unknown70(""), extraTowers(1), unknown8c(0) {
-  srand(g_clock.seed);
+  srand(g_clock.now);
   random = new CRndm(rand());
 }
 

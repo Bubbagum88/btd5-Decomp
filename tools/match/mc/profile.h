@@ -165,6 +165,8 @@ public:
   }
   void WriteJSON(JSONOutArchive &a, JSONOutArchive &);  // 0x804aa0
   void ReadJSON(JSONInArchive &a, JSONInArchive &);  // 0x80b03c
+  bool Save(CFile *file) const;                     // 0x7f9814
+  bool Upload(bool now);                            // 0x7f9aa0
   void SetSystems(GameSystems *systems);            // 0x7fd90c
   void AddCity();                                   // 0x7fd930
   bool Load(CFile *file, bool now);                 // 0x7fe3fc

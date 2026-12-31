@@ -20,5 +20,6 @@ public:
 class Reporter {
 public:
   static Reporter *Get();                            // 0xb7e248
+  void SetFlag(const std::string &name, const std::string &value);   // 0xb7edfc, for crash reports; a guess
   void Send(ReportEvent &event, int, int, int);      // 0xb7ee5c
 };
