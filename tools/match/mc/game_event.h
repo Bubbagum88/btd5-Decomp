@@ -50,7 +50,8 @@ struct GameSystems : SystemsHead, AssetSystems {
   class CScreenManager *screens;  // +0x38
   char pad40[0x10];
   SoundPlayer *sound;       // +0x50
-  char pad58[0x60];
+  class CStoreInterface *store;  // +0x58
+  char pad60[0x58];
   class CLoc *texts;        // +0xb8
   char padc0[8];
   CEventManager *bus;            // +0xc8

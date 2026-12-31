@@ -67,6 +67,9 @@ class CCompoundSpriteButton : public CBaseButton, public CCompoundSprite {
 public:
   CCompoundSpriteButton(CTouchInput *input, const std::string &name, SCompoundSpriteDef *def, bool unknown, float x, float y);  // 0x764858
   virtual ~CCompoundSpriteButton();
+  virtual void Update(const float &dt);            // slot 20
+  virtual void button21();
+  virtual void Draw(int layer);                    // slot 22
 };
 class CColouredButton : public CBaseButton, public CColouredQuad {
 public:

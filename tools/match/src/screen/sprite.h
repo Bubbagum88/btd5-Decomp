@@ -70,7 +70,8 @@ public:
   V(32)
   virtual const Vec2 &GetPosition() const;       // slot 33
   virtual Vec2 &GetOwnPosition();                // slot 34, the same; name is a guess
-  V(35) V(36)
+  virtual float &GetOwnY();                      // slot 35, name is a guess
+  V(36)
   virtual Vec2 GetScaledSize() const;            // slot 37
   virtual float GetScaledWidth() const;          // slot 38
   virtual float GetScaledHeight() const;         // slot 39
@@ -89,12 +90,19 @@ public:
   bool visible;                                  // +0x18
   void SetUnknown19(bool on) { unknown19 = on; }
   bool unknown19;                                // +0x19
-  short pad1a[(0x28 - 0x1a) / 2];  // not char: the game has no stack protector around these
+  short pad1a[(0x20 - 0x1a) / 2];  // not char: the game has no stack protector around these
+  CBasePositionableObject *parent;               // +0x20
   Children children;                             // +0x28
   int pad38;
   Vec2 size;                   // +0x3c
   Vec2 half;                   // +0x44
-  int pad4c[(0xc0 - 0x4c) / 4];
+  int pad4c[(0xb4 - 0x4c) / 4];
+  float positionX, positionY, positionZ;         // +0xb4
+  void MarkMoved();                              // 0x75bfd4
+  void MoveZ(float by) {
+    positionZ += by;
+    MarkMoved();
+  }
   Vec2 scale;                                    // +0xc0
 };
 class CSprite : public CBasePositionableObject {
@@ -136,6 +144,7 @@ public:
 struct CSpriteTimeline {
   void SetTime(const float &time, bool children);  // 0x74bcf4
   void Play(bool children);                        // 0x74c854
+  void PlayToStart(float speed, bool children);    // 0x74ca0c
   void Loop(bool children);                        // 0x74c940
   void LoopChildren(bool children);                // 0x74c8dc, name is a guess
   void SetStart(float time);                       // 0x74c83c, name is a guess
@@ -179,6 +188,7 @@ public:
   virtual void DrawParts(int layer);             // slot 16
   void SetColour(const CColour &c, int corner);  // 0x76231c
   void SetAlpha(float alpha, int corner);        // 0x76243c
+  void SetColour(float r, float g, float b, float a, int corner);  // 0x762388
   CColour colours[4];                            // +0x20
   char pad30[8];
 };

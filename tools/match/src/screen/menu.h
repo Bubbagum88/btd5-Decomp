@@ -74,6 +74,8 @@ public:
   CSprite *AddSprite(SSpriteInfo *info, int unknown2, int unknown3, Vec2 at);  // 0x4eabe0
   CTextObject *AddText(boost::shared_ptr<CFont> font, std::string text, Vec2 at, CColour colour);  // 0x4eac78
   void SetLocked(int unknown, bool locked);        // 0x4eadb4
+  void SetText(std::string text);                  // 0x4eaea8, name is a guess
+  void SetLooksEnabled(bool on);                   // 0x4ead30, name is a guess
   void SetLockSprite(int kind, SSpriteInfo *info, Vec2 at);  // 0x4eaaf4, name is a guess, shown while that kind is locked
   CSprite *icon;                                   // +0x240
   char pad248[0x2e0 - 0x248];
@@ -195,10 +197,11 @@ struct SGameModeScreenPacket : public IScreenData {
 };
 struct SConfirmationScreenData : public IScreenData {
   SConfirmationScreenData(IButtonDelegate *d, std::string a, std::string b)
-      : delegate(d), text(b), title(a), unknown40(0), unknown48(0), unknown50(0) {}
+      : delegate(d), text(b), title(a), unknown40(0), x44(0), y44(0), x4c(0), y4c(0) {}
+  explicit SConfirmationScreenData(IButtonDelegate *d) : delegate(d), unknown40(0), x44(0), y44(0), x4c(0), y4c(0) {}
   virtual ~SConfirmationScreenData() {}
   IButtonDelegate *delegate;
   std::string text, title;                         // +0x10, which is which is a guess
-  void *unknown40, *unknown48;
-  int unknown50;
+  int unknown40;                                   // +0x40
+  float x44, y44, x4c, y4c;                        // +0x44, offsets of the two buttons? a guess
 };
