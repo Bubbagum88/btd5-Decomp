@@ -33,6 +33,12 @@
 // NEAR 0x7911c4 _ZN19DroidStoreInterface15ValidatePayloadERK15DroidStoreOrderRNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
 // SYM 0x7b3a60 _ZN19JSON_PropertyReaderC1Ev
 // SYM 0x7b3a78 _ZN19JSON_PropertyReader5ResetEv
+// MATCH 0x793b24 _ZN19DroidStoreInterface11_BuyProductERK18SProductDefinitionRKNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x7943a4 _ZN16IAPBeginPurchaseC2ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEiS8_S8_S8_
+// MATCH 0x794f98 _ZN16IAPBeginPurchaseD2Ev
+// MATCH 0x795010 _ZN16IAPBeginPurchaseD0Ev
+// MATCH 0x795094 _ZN15IAPFailPurchaseD2Ev
+// MATCH 0x7950f4 _ZN15IAPFailPurchaseD0Ev
 // MATCH 0x7935cc _ZN7_JNIEnv9NewObjectEP7_jclassP10_jmethodIDz
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
@@ -44,6 +50,7 @@
 #include <algorithm>
 #include <cctype>
 #include <map>
+#include "../loaders/md5wrapper.h"
 #include <cstdlib>
 #include "analytics.h"
 #include "app.h"
@@ -78,6 +85,26 @@ public:
   int kind;                              // +0x20
   std::string unknown28, price, id, payload;
 };
+
+// A purchase was asked for.
+class IAPBeginPurchase : public IEvent {
+public:
+  IAPBeginPurchase(const std::string &id, int kind, const std::string &fullPrice, const std::string &unknown60,
+                   const std::string &price)
+      : fullPrice(fullPrice), kind(kind), unknown28(unknown60), price(price), id(id) {}
+  std::string fullPrice;  // +8
+  int kind;               // +0x20
+  std::string unknown28, price, id;
+};
+
+class IAPFailPurchase : public IEvent {
+public:
+  IAPFailPurchase(const std::string &id, const std::string &extra, const std::string &reason)
+      : reason(reason), id(id), extra(extra) {}
+  std::string reason, id, extra;  // +8, +0x20, +0x38
+};
+
+std::string gPayloadSalt;  // 0xbe6950, its value is set by the file's start-up code, which is not matched yet
 
 static inline void Fail(CStoreInterface *store, std::string why) { store->Unknown40(why); }
 
@@ -541,4 +568,53 @@ bool DroidStoreInterface::ValidatePayload(const DroidStoreOrder &order, std::str
     }
     return fresh;
   }
+}
+
+// The original's __PRETTY_FUNCTION__ calls the product type SProductInfo; here it is still SProductDefinition, the
+// name CStoreInterface uses.
+#define BUY_FUNCTION "virtual bool DroidStoreInterface::_BuyProduct(const SProductInfo &, const std::string &)"
+bool DroidStoreInterface::_BuyProduct(const SProductDefinition &product, const std::string &item) {
+  PurchaseStarted();
+  app->events->Post(new IAPBeginPurchase(product.id, product.kind, product.fullPrice, product.unknown60, product.price));
+  JNIEnv *env = GetJNIEnv();
+  if (!env || !gStore || !gRequestPurchase || restoring || !unknown111) {
+    SStoreError error;
+    error.unknown0 = product.id;
+    error.code = 1;
+    error.unknown20 = "";
+    error.unknown38 = "";
+    error.message = StringHelper::Format("BuyProduct cannot be called. env %d, store %d, product %d", env, gStore,
+                                         gRequestPurchase);
+    NKAssertReporter::Instance().Report(STORE_FILE, BUY_FUNCTION, 0x36e, error.message.c_str());
+    app->events->Post(new IAPFailPurchase(product.id, "", "SystemNotReady"));
+    Unknown20(&error);
+    return false;
+  }
+  jstring developerPayload;
+  if (store == kGoogle) {
+    std::string text = gPayloadSalt + product.platformId;
+    md5wrapper md5;
+    std::string hash = md5.getHashFromString(text);
+    developerPayload = env->NewStringUTF(hash.c_str());
+  } else {
+    developerPayload = env->NewStringUTF(item.c_str());
+  }
+  ScopedLocalRef<jstring> platformId(env->NewStringUTF(product.platformId.c_str()));
+  bool subscription = product.subscription, other = product.unknownca;
+  int result = env->CallIntMethod(gStore, gRequestPurchase, platformId.object, developerPayload, subscription,
+                                  other);
+  env->DeleteLocalRef(developerPayload);
+  bool success = result == 0;
+  if (!success) {
+    SStoreError error;
+    error.unknown0 = product.id;
+    error.code = result == 2 ? 12 : 2;
+    error.unknown20 = "";
+    error.unknown38 = "";
+    error.message = StringHelper::Format("BuyProduct returned error: %d", result);
+    NKAssertReporter::Instance().Report(STORE_FILE, BUY_FUNCTION, 0x395, error.message.c_str());
+    app->events->Post(new IAPFailPurchase(product.id, "", "SystemFailure"));
+    Unknown20(&error);
+  }
+  return success;
 }
