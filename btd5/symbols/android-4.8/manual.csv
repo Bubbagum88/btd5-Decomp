@@ -2794,3 +2794,13 @@ addr,name,level
 0x4f97ec,CMonkeyLabItem::Draw,documented
 0x4f9814,CMonkeyLabItem::Update,documented
 0x4f986c,CMonkeyLabItem::PlayUnlock,documented
+0x7083c0,SpecialTimedEventHelper::GetSecondsLeft,documented
+0x708470,SpecialTimedEventHelper::GetSecondsLeftInCycle,documented
+0x70856c,SpecialTimedEventHelper::GetCycle,documented
+0x708628,SpecialTimedEventHelper::GetTimeText,documented
+0x708810,SpecialTimedEventHelper::SetupRewardsHelper,documented
+0x7094a8,SpecialTimedEventHelper::AddRewardIcons,documented
+0x709e30,SpecialTimedEventHelper::MakeItem,documented
+0x70a0c4,SpecialTimedEventHelper::AddTrackLists,documented
+0x70aa1c,SpecialTimedEventHelper::PopulateCycleRewardsHelper,documented
+0x70bf30,SpecialTimedEventHelper::GetRewardDataJSONForEvent,documented

@@ -70,3 +70,16 @@ A key without "required" keeps its default when it is missing. A missing require
   wrap, but the day no longer steps by one at midnight of the event.
 - Mix N Match checks `HalloweenMode` for false before it reads `ChristmasMode`; when `HalloweenMode` is missing, the flag it checks was
   never set.
+
+## Cycles and random rewards (SpecialTimedEventHelper)
+Shared by Mix 'n' Match, The Crucible and the like. `hours` is the event's own cycle length, times are server time in milliseconds.
+- Length = `(uint64)(hours * 60.0 * 60.0 * 1000.0)` in double. Cycle = `(now - start) / length`, -1 without an event (0x70856c).
+- Seconds left in the cycle (0x708470) = `(start + (uint32)(cycle + 1) * length - now) / 1000`; of the event (0x7083c0) =
+  `(end - now) / 1000`, 0 when it is over.
+- Rewards (0x70aa1c): for cycle `i` and prize `j` (both from 0) a new `CRandomNumberGenerator` (mt11213b) gets the seed
+  `(i + 1) * 10 + (j + 1) + Hash(event id) + start` in 32 bits (0x83d450 is the hash), and the prize is
+  `pool[Next() % pool size]`. The same event gives the same prizes on every device. An empty pool becomes the default name.
+- Each name is a key of the event's reward objects (0x70bf30); an unknown one falls back to `"default"`. The prizes of a cycle are
+  added up, multiplied as `ReadFromJSON(..., true)` does.
+- Track lists (0x70a0c4) from `tracklist.json`: `*all_maps`, and by difficulty 0 to 4 `*all_beginner`, `*all_intermediate`,
+  `*all_advanced`, `*all_expert`, `*all_extreme`.

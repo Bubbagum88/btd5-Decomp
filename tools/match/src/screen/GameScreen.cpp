@@ -2948,7 +2948,7 @@ bool CGameScreen::IsPartnerDone() {
 
 // A Special Agent flies to its button.
 void CGameScreen::On(CGiveAgentEvent *event, bool *stop) {
-  flyingAgentType = CGameRewardData::GetProAgentIfUnlocked(setup.unknownf8, systems);
+  flyingAgentType = CGameRewardData::GetProAgentIfUnlocked((unsigned long)setup.unknownf8, *systems);
   profile->GiveFreeTower(flyingAgentType);
   float x = event->at.x, y = event->at.y;
   int height = CScreen::Instance()->height;

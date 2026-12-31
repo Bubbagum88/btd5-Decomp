@@ -577,7 +577,7 @@ public:
   char pad10[0x8];
   class CTouchInput *touch;           // +0x18
   struct SVersion *version;           // +0x20, name is ours
-  char pad28[8];
+  class CFontManager *fonts;                  // +0x28
   CFileSystem *files;                 // +0x30
   CBaseScreen *screens;               // +0x38
   char pad40[0x58 - 0x40];
@@ -1555,14 +1555,18 @@ struct SInGameBordersData : public IScreenData {
   CGameScreen *screen;
 };
 
-// Name not known.
 class CGameRewardData {
 public:
+  typedef std::map<unsigned long, unsigned> Counts;  // how many of each type
   CGameRewardData();                   // 0x4ac070
+  static CGameRewardData ReadFromJSON(const json_spirit::mObject &object, CGameSystemPointers &systems, bool doubled);  // 0x4ac09c
+  static const unsigned long GetProAgentIfUnlocked(unsigned long agent, CGameSystemPointers &systems);  // 0x4acc40, in the binary
+  int GetAgentCount() const;           // 0x4ae3e8, name is a guess
+  int GetTowerCount() const;           // 0x4ae464, name is a guess
+  void Add(CGameRewardData o);         // 0x4ae4e0, name is a guess
   unsigned monkeyMoney, tokens, multiplier, multiplierHours;
   int specialItem;                     // +0x10
-  std::map<unsigned long, unsigned> agents, towers;  // +0x18, how many of each type
-  static unsigned long GetProAgentIfUnlocked(void *unknown, CGameSystemPointers *systems);  // 0x4acc40, in the binary
+  Counts agents, towers;               // +0x18
 };
 class CTimedEffect {
 public:
