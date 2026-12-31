@@ -128,7 +128,8 @@ public:
   char pad2f8[0x340 - 0x2f8];
   CMainButton *closeButton;                        // +0x340
   CColour titleColour;                             // +0x348, name is a guess
-  char pad34c[0x364 - 0x34c];
+  Vec2 unknown34c;
+  char pad354[0x364 - 0x354];
   SLayout layout;                                  // +0x364
   CMainButton::SStyle style;                       // +0x378
   boost::function1<void, int> onHidden;            // +0x3e0, name is a guess

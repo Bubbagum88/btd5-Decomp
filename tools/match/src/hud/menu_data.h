@@ -6,13 +6,13 @@
 
 class IButtonDelegate;
 struct SConfirmationScreenData : public IScreenData {
-  SConfirmationScreenData() : delegate(0), unknown40(0), unknown44(0), unknown48(0), unknown50(0) {}
+  SConfirmationScreenData() : delegate(0), unknown40(0), offset(0, 0), unknown4c(0, 0) {}
   virtual ~SConfirmationScreenData() {}            // 0x59a314
   IButtonDelegate *delegate;
   std::string title, text;                         // +0x10
-  int unknown40, unknown44;
-  void *unknown48;
-  int unknown50;
+  int unknown40;                                   // 0 = yes and no, 1 = OK
+  Vec2 offset;                                     // +0x44, moves the buttons
+  Vec2 unknown4c;                                  // added to +0x34c of the pop-up
 };
 // What the pop-up asks before something is bought for Monkey Money.
 struct SBuyPopupData : public IScreenData {
