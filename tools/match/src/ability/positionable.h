@@ -2,13 +2,19 @@
 #pragma once
 #include "mc_min.h"
 #include "vec2.h"
+#include <boost/intrusive/list.hpp>
 
 struct Vec3 {
   float x, y, z;
 };
 
-class CBasePositionableObject {
+class CBasePositionableObject;
+typedef boost::intrusive::list_base_hook<boost::intrusive::link_mode<boost::intrusive::auto_unlink> > ChildHook;
+
+class CBasePositionableObject : public ChildHook {
 public:
+  typedef boost::intrusive::list<CBasePositionableObject, boost::intrusive::constant_time_size<false> > Children;
+
   CBasePositionableObject();                // 0xb6fdbc
   virtual ~CBasePositionableObject();       // 0xb6fe94
   virtual void Draw(bool pass);
@@ -46,14 +52,14 @@ public:
   virtual const float &GetX() const;
   virtual const float &GetY() const;
   virtual void vf36();
-  virtual void vf37();
+  virtual Vec2 GetScaledSize() const;
   virtual float GetWidth();
   virtual void vf39();
   virtual void vf40();
   virtual void UpdateMatrix(int pass);
   virtual void vf42();
   virtual void vf43();
-  virtual void vf44();
+  virtual void SetScale(float s, bool canMirror);  // 0x75c704
   virtual void vf45();
   virtual void vf46();
   virtual void vf47();
@@ -78,22 +84,19 @@ public:
     MarkMoved();
   }
 
-private:
-  char pad8[0x10];
-public:
   bool visible;              // +0x18
 private:
   char pad19[7];
 public:
   CBasePositionableObject *parent;          // +0x20
-private:
-  char pad28[0x14];
-public:
+  Children children;         // +0x28
+  bool unknown38;
   Vec2 size;                 // +0x3c
   Vec2 halfSize;             // +0x44
 private:
-  char pad4c[0x54];
+  char pad4c[0x4c];
 public:
+  unsigned anchor, anchorY;  // +0x98
   int id;                    // +0xa0
 private:
   char pada4[0xc];

@@ -1232,3 +1232,13 @@ addr,name,level
 0x4c904c,CBossAbilitiesContainer::Show,documented
 0x4c9238,StringHelper::Format,documented
 0x4c96b0,CBasePositionableObject::GetScreenPosition,documented
+0x5110f0,BTD5::CScissorObject::CScissorObject,documented
+0x511118,BTD5::CScissorObject::Draw,documented
+0x5111e8,BTD5::CScissorObject::~CScissorObject,documented
+0x511200,(anonymous namespace)::Stay,documented
+0x511204,(anonymous namespace)::MoveDown,documented
+0x511218,(anonymous namespace)::MoveUp,documented
+0x52a02c,CTransitionGroup::CTransitionGroup,documented
+0x52a04c,CTransitionGroup::~CTransitionGroup,documented
+0x52a050,CTransitionGroup::~CTransitionGroup,documented
+0x52a068,CTransitionGroup::SetScale,documented

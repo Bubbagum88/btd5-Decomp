@@ -17,6 +17,7 @@ namespace BTD5 {
 class CScissorObject : public CBasePositionableObject {
 public:
   CScissorObject();                            // 0x5110f0
+  virtual void Draw(bool pass);
   bool on;                                     // +0xc8
 };
 }  // namespace BTD5
