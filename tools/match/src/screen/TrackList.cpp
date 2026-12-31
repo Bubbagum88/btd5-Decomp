@@ -5,8 +5,8 @@
 // MATCH 0x444460 _ZNSt6__ndk14pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE6STrackED2Ev
 // MATCH 0x444510 _ZN6STrackC2ERKS_
 // MATCH 0x444660 _ZN10CTrackList9GetTracksEv
-// MATCH 0x4447e4 _ZN10CTrackList4LoadEPvRKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE
-// MATCH 0x444b14 _ZN10CTrackList8ReadFileENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEPv
+// MATCH 0x4447e4 _ZN10CTrackList4LoadEP11CFileSystemRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+// MATCH 0x444b14 _ZN10CTrackList8ReadFileENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEP11CFileSystem
 // MATCH 0x4452e4 _ZN6STrackD2Ev
 // MATCH 0x44537c _ZN19JSON_PropertyReader14TryReadElementINSt6__ndk16vectorIN11json_spirit10Value_implINS3_10Config_mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEEEEENS9_ISD_EEEEEEbRT_i
 // MATCH 0x445420 _ZN10CTrackList22ParseTrackFromListJsonENSt6__ndk16vectorIN11json_spirit10Value_implINS2_10Config_mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEEEEENS8_ISC_EEEE
@@ -40,12 +40,12 @@ std::vector<STrack> CTrackList::GetTracks() {
   return all;
 }
 
-void CTrackList::Load(void *files, const std::string &name) {
+void CTrackList::Load(CFileSystem *files, const std::string &name) {
   std::vector<STrack> all = ReadFile(name, files);
   for (STrack track : all) tracks.push_back(std::pair<std::string, STrack>(track.id, track));
 }
 
-std::vector<STrack> CTrackList::ReadFile(std::string name, void *files) {
+std::vector<STrack> CTrackList::ReadFile(std::string name, CFileSystem *files) {
   std::vector<STrack> all;
   CJSONWrapper json(files);
   json_spirit::mObject file = json.ReadObject("Assets/JSON/" + name);

@@ -1,9 +1,17 @@
 // CGameScreen's handlers (Game/Screens/Generic/Game/GameScreen.cpp). Clang puts the whole body of
 // a small handler in its thunk too, so most of them stand twice in the library.
 // MATCH 0x5b7f18 _GLOBAL__sub_I_GameScreen.cpp
+// MATCH 0x5be81c _ZN11CGameScreen8ContinueEv
+// MATCH 0x5bf6b0 _ZN11CGameScreen10ResetRoundEv
+// MATCH 0x5c034c _ZNSt6__ndk114priority_queueIP11CPopupEventNS_6vectorIS2_NS_9allocatorIS2_EEEEN11CGameScreen10LaterPopupEE4pushEOS2_
 // MATCH 0x5c04cc _ZN11CGameScreen7CanSaveEv
-// MATCH 0x5c2870 _ZN11CGameScreen10AddScreensEPv
+// MATCH 0x5c0510 _ZN11CGameScreen7LoadMapENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEibbb
+// MATCH 0x5c0978 _ZN11CGameScreen14SetupGameRulesERK17SGameScreenPacket
+// MATCH 0x5c13d8 _ZN11CGameScreen16SetupCoopProfileERK17SGameScreenPacket
+// MATCH 0x5c1a54 _ZN11CGameScreen14SetupGameSetupERK17SGameScreenPacketb
+// MATCH 0x5c2870 _ZN11CGameScreen10AddScreensERK17SGameScreenPacket
 // MATCH 0x5c2988 _ZN11CGameScreen10StartMusicEv
+// MATCH 0x5c2a20 _ZN11CGameScreen9StartSnowEv
 // MATCH 0x5c39a4 _ZN11CGameScreen10ResetMusicEv
 // MATCH 0x5c3a2c _ZN11CGameScreen12SendPopCountEv
 // MATCH 0x5c3c08 _ZN11CGameScreen3vf5Ev
@@ -13,19 +21,22 @@
 // MATCH 0x5c49b8 _ZN11CGameScreen17ToggleFastForwardEv
 // MATCH 0x5c4abc _ZN11CGameScreen4SaveEv
 // MATCH 0x5c4b00 _ZN11CGameScreen3vf7Ev
-// NEAR  0x5c4b4c _ZN11CGameScreen14LostConnectionEv
+// MATCH 0x5c4b4c _ZN11CGameScreen14LostConnectionEv
+// MATCH 0x5c4c6c _ZN12CBaseFactoryI14SGameRulesInfo10CGameRulesE19InstantiateFromJSONENSt6__ndk13mapINS3_12basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEEN11json_spirit10Value_implINSB_10Config_mapISA_EEEENS3_4lessISA_EENS8_INS3_4pairIKSA_SF_EEEEEESA_i
 // MATCH 0x5c4d40 _ZN11CGameScreen14ReloadProfilesEv
-// MATCH 0x5c54c8 _ZN6IEventD2Ev
-// NEAR  0x5ca25c _ZN11CGameScreen10StartRoundEb
+// MATCH 0x5c4e30 _Z11PartnerNameRKNSt6__ndk13mapIiP7CFriendNS_4lessIiEENS_9allocatorINS_4pairIKiS2_EEEEEE
+// MATCH 0x5c5098 _ZN12CBaseFactoryI10SGameSetupS0_E19InstantiateFromJSONENSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEES9_i
+// MATCH 0x5c54c8 _ZN11IScreenDataD2Ev
+// MATCH 0x5ca25c _ZN11CGameScreen10StartRoundEb
 // MATCH 0x5ca7d0 _ZN11CGameScreen11SendNetTickEv
 // MATCH 0x5ccf2c _ZN6SScoreD2Ev
 // MATCH 0x5cd25c _ZN11CGameScreen18CanGiveAchievementERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x5cd4fc _ZN11CGameScreen13TrackProgressEv
 // MATCH 0x5cd5e8 _ZN11CGameScreen13BadgeProgressEPNSt6__ndk16vectorI20SAchievementProgressNS0_9allocatorIS2_EEEE
-// NEAR  0x5ce0a8 _ZN11CGameScreen15UpdateFixedStepERKf
-// NEAR  0x5ced90 _ZN11CGameScreen2OnEP18CBloonDamagedEventPb
+// MATCH 0x5ce0a8 _ZN11CGameScreen15UpdateFixedStepERKf
+// MATCH 0x5ced90 _ZN11CGameScreen2OnEP18CBloonDamagedEventPb
 // MATCH 0x5cee20 _ZN11CGameScreen16OnSuperMonkeyHitEf
-// NEAR  0x5cef24 _ZThn752_N11CGameScreen2OnEP18CBloonDamagedEventPb
+// MATCH 0x5cef24 _ZThn752_N11CGameScreen2OnEP18CBloonDamagedEventPb
 // MATCH 0x5d0494 _ZN11CGameScreen2OnEP15CGiveMoneyEventPb
 // MATCH 0x5d0624 _ZThn568_N11CGameScreen2OnEP15CGiveMoneyEventPb
 // MATCH 0x5d062c _ZN11CGameScreen2OnEP15CGiveLivesEventPb
@@ -289,16 +300,20 @@
 // MATCH 0x5d7ecc _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType42EEE7ReceiveEP6IEventPb
 // MATCH 0x5d7f0c _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType42EEE11ManagerGoneEv
 // MATCH 0x5d7f14 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType42EEE2OnEPS2_
-// MATCH 0x5d7f18 _ZN19CTowerUnlockedEventD0Ev
-// MATCH 0x5d7f1c _ZN20CTowerLeveledUpEventD0Ev
+// MATCH 0x5d7f18 _ZN11CPopupEventD0Ev
+// MATCH 0x5d7f1c _ZN14CRoundSetEventD0Ev
 // MATCH 0x5d7f20 _ZN19CFastForwardUpdatedD0Ev
 // MATCH 0x5d7f24 _ZN12SGameHudDataD0Ev
 // MATCH 0x5d7f28 _ZN18SInGameBordersDataD0Ev
 // MATCH 0x5d7f2c _ZN14CLostGameEventD0Ev
-// MATCH 0x5d7f30 _ZN14CTipPopupEventD0Ev
+// MATCH 0x5d7f30 _ZN5boost6detail18sp_counted_impl_pdIPNS_2io18basic_altstringbufIcNSt6__ndk111char_traitsIcEENS4_9allocatorIcEEEENS2_22basic_oaltstringstreamIcS6_S8_E5No_OpEED0Ev
 // MATCH 0x5d7f34 _ZN17CGameNetworkEventIL17eNetworkEventType39EED0Ev
+// MATCH 0x5d7ffc _ZN5boost2io12too_few_argsD0Ev
 // MATCH 0x5d8068 _ZN24CTowerPurchaseAgentEventD0Ev
+// MATCH 0x5d806c _ZN19CTowerUnlockedEventD0Ev
+// MATCH 0x5d8070 _ZN20CTowerLeveledUpEventD0Ev
 // MATCH 0x5d8074 _ZN19SCollectedCashEventD0Ev
+// MATCH 0x5d8078 _ZN14CTipPopupEventD0Ev
 // MATCH 0x5d807c _ZN20CDisconnectGameEventD2Ev
 // MATCH 0x5d809c _ZN20CDisconnectGameEventD0Ev
 // MATCH 0x5d80cc _ZN9CObserverI15CGiveMoneyEventED2Ev
@@ -420,28 +435,452 @@ CGameScreen::CGameScreen(CGameSystemPointers *s)
     : CBloonsBaseScreen("GameScreen", s), unknown4c0(false), lostIsQuit(false), unknown4c5(true), unknown4c8(0), unknown4d0(false),
       unknown4d1(false), unknown4d4(20), unknown4d8(3), unknown4dc(10), hitBloon(0), unknown4e8(0), flyingAgent(0),
       flightAt(-1), flightScale(-1), flight{Vec2(0, 0), Vec2(0, 0), Vec2(0, 0), Vec2(0, 0)}, countHits(false),
-      unknown529(false), unknown52a(false), unknown52c(20), hitDamage(0), hitLimit(10), unknown7b8(0), unknown7bc(0),
-      step(1.0f / 60), left(0), speed(1), paused(false), fast(false), unknown7df(false), unknown7e0(0),
-      unknown800(false), unknown808(0), unknown810(0), unknown818(0), mode(0), unknown828(0), data(0),  unknown840(0), unknown848(0), unknown850(0), unknown858(0), unknown860(0), unknown868(0), unknown86c(1), hero(0),
-      profile(s->profile), profiles(), unknown8d8(0), unknown8e0(0), unknown8e8(0), partnerReady(false),
+      unknown529(false), unknown52a(false), unknown52c(20), hitDamage(0), hitLimit(10), mapOffset(0, 0),
+      step(1.0f / 60), left(0), speed(1), paused(false), fast(false), unknown7df(false), loseLivesWait(0),
+      unknown800(false), unknown808(0), border(0), map(0), rules(0), gameSetup(0), data(0),  unknown840(0), unknown848(0), unknown850(0), unknown858(0), unknown860(0), unknown868(false), unknown869(false), unknown86a(false), unknown86b(false), unknown86c(1), hero(0),
+      profile(s->profile), profiles(), unknown8d8(0), unknown8e0(0), snowFall(0), partnerReady(false),
       partnerRound(0), unknown900(0.1f), moneyChanged(true), unknown908(-1), unknown90c(0), unknown910(-1) {}
 
 CGameScreen::~CGameScreen() {}
+
+// The highest level of a lab upgrade that this many points reach.
+void CGameScreen::LoadMap(std::string track, int, bool unknown3, bool unknown4, bool unknown5) {
+  unknown4c1[0] = unknown4;
+  unknown4c1[1] = unknown5;
+  if (map) {
+    delete map;
+    map = 0;
+  }
+  map = new CMap(systems);
+  int width = CScreen::Instance()->width;
+  float space = width;
+  if (CScreen::HasSideBar()) {
+    SSpriteInfo *info = textures->GetSpriteInfoPtr("in_game_hud", "side_hud_bg");
+    space -= (int)(info->width - CMap::GetBorder());
+    if (space > 480) {
+      border = new CBasePositionableObject();
+      border->SetPosition(Vec2(CScreen::Instance()->GetWidth(), CScreen::Instance()->GetHeight()) * 0.5f);
+      CSprite *sprite = new CSprite(Vec2(0, 0), info, false);
+      sprite->SetPosition(-240, -sprite->halfHeight);
+      sprite->SetAnchor(1, 3);
+      sprite->SetParent(border);
+      sprite->SetDepth(-1);
+    }
+  } else if (width > 480) {
+    std::string folder = "Assets/JSON/UILayout/";
+    border = new CCompoundSprite(Vec2(CScreen::Instance()->GetWidth(), CScreen::Instance()->GetHeight()) * 0.5f,
+                                 textures->GetCompoundSprite(folder, "android_wooden_border.json", true), 0);
+  }
+  int kind = unknown3;
+  Vec2 at((space - 480) * 0.5f, 0.f);
+  if (CScreen::HasSideBar() && border) {
+    if (at.x > 0) at.x *= 2;
+    border->SetX(at.x + 240);
+  }
+  mapOffset.x = at.x;
+  mapOffset.y = at.y;
+  if (map->Load(track, kind, &at, unknown4, setup.mode == 0)) systems->SetMap(map);
+}
+
+// The name of the first friend who is still there.
+std::string PartnerName(const std::map<int, CFriend *> &friends) {
+  for (int i = 0; i < 6; i++) {
+    std::map<int, CFriend *>::const_iterator f = friends.find(i);
+    if (f == friends.end()) continue;
+    CFriend *other = f->second;
+    if (other && other->IsConnected()) return other->GetName();
+  }
+  return "PLAYER";
+}
+
+// The numbers of the game: from the saved game, or new ones with the seasonal events that count for it.
+void CGameScreen::SetupCoopProfile(const SGameScreenPacket &packet) {
+  if (data) {
+    delete data;
+    data = 0;
+  }
+  data = new CGameData(systems, setup.side);
+  std::string file = CGameData::GetFileName(setup.mode);
+  if (files->Exists(file, files->policy) && CanSave()) {
+    systems->SetData(data);
+    data->Load(setup.mode, true);
+    systems->towers->Sort();
+  } else if (!packet.preferredMonkey.name.empty() && packet.preferredMonkey.value >= 0) {
+    SPreferredMonkeyInfo info = systems->preferredMonkeys->GetInfo(packet.preferredMonkey.value, packet.preferredMonkey.name);
+    if (info.IsActive()) data->SetPreferredMonkey(info);
+  } else if (!packet.monkeyTeam.name.empty() && packet.monkeyTeam.value >= 0) {
+    SMonkeyTeamInfo info = systems->monkeyTeams->GetInfo(packet.monkeyTeam.value, packet.monkeyTeam.name);
+    if (info.IsActive()) data->SetMonkeyTeam(info);
+  }
+  {
+    const SPreferredMonkeyInfo *preferred = data->GetPreferredMonkey();
+    if (preferred && preferred->IsActive()) {
+      unsigned long types = 0;
+      for (std::map<std::string, int>::const_iterator i = preferred->towers.begin(); i != preferred->towers.end(); ++i)
+        types |= systems->towerFactory->names.Find(0, i->first);
+      rules->discountTowers = types;
+      rules->SetTowerDiscount(preferred->towerDiscount);
+      rules->SetUpgradeDiscount(preferred->upgradeDiscount);
+    }
+  }
+  {
+    const SMonkeyTeamInfo *team = data->GetMonkeyTeam();
+    if (team && team->IsActive()) {
+      unsigned long types = 0;
+      for (std::vector<std::string>::const_iterator i = team->towers.begin(); i != team->towers.end(); ++i)
+        types |= systems->towerFactory->names.Find(0, *i);
+      rules->discountTowers2 = types;
+      rules->SetTowerDiscount2(team->towerDiscount);
+      rules->SetUpgradeDiscount2(team->upgradeDiscount);
+    }
+  }
+  ReloadProfiles();
+  std::string name = PartnerName(*friends);
+  data->partnerName = name;
+  data->partner = setup.partner;
+  data->SetSide(setup.side);
+  systems->SetData(data);
+}
+
+static unsigned LabLevel(const std::vector<unsigned> &gateway, unsigned points) {
+  for (unsigned level = 0; level < gateway.size(); level++)
+    if (gateway[level] > points) return level;
+  return gateway.size();
+}
+
+// The rules of the mode, changed by what the labs of the players do.
+void CGameScreen::SetupGameRules(const SGameScreenPacket &packet) {
+  CGameRuleFactory factory;
+  factory.SetSystems(systems);
+  for (size_t i = 0; packet.modes.size() > i; i++) factory.base = factory.GetInfo(packet.modes[i]);
+  CGameRules *plain = factory.Make(packet.modes.back(), 0);
+  unsigned partnerSabotage = 0;
+  if (systems->coop->coop) {
+    std::vector<std::string> names = setup.partner.labs;
+    std::vector<unsigned> values = setup.partner.labValues;
+    for (size_t i = 0; names.size() > i; i++)
+      if (names[i] == "BigBloonSabotage")
+        partnerSabotage = LabLevel(systems->labs->GetInfo("BigBloonSabotage.json")->levelGateway, values[i]);
+  }
+  factory.copiesBase = false;
+  for (unsigned i = 0; i < profile->labs.size(); i++) {
+    std::string name = profile->labs[i];
+    if (!plain->IsLabAllowed(name)) continue;
+    SLabInfo *lab = systems->labs->GetInfo(name + ".json");
+    unsigned level = LabLevel(lab->levelGateway, profile->GetLabValue(name));
+    if (name == "BigBloonSabotage") {
+      level = partnerSabotage > level ? partnerSabotage : level;
+      partnerSabotage = 0;
+    }
+    if (level > 0 && level < lab->levels.size() + 1) factory.ApplyAdjustment(lab->levels[level - 1].factoryData);
+  }
+  if (partnerSabotage > 0) {
+    SLabInfo *lab = systems->labs->GetInfo("BigBloonSabotage.json");
+    factory.ApplyAdjustment(lab->levels[partnerSabotage - 1].factoryData);
+  }
+  factory.copiesBase = true;
+  delete plain;
+  if (rules) {
+    delete rules;
+    rules = 0;
+  }
+  if (!packet.extraRules.empty()) rules = factory.InstantiateFromJSON(packet.extraRules, "AdditionalRules", 0);
+  else rules = factory.Make(packet.modes.back(), 0);
+  if (packet.allowedTowers) rules->lockedTowers = ~*packet.allowedTowers;
+  if (setup.mode == 5) rules->lockedTowers |= 0x300000000;
+  systems->SetRules(rules);
+  int seconds = systems->rules->loseLivesGracePeriod + systems->rules->loseLivesTimer;
+  if (seconds > 0) {
+    unknown7df = true;
+    loseLivesWait = seconds;
+  }
+}
+
+// What the game starts with: the mode's own setup, then labs, then the towers that stand there from the start.
+void CGameScreen::SetupGameSetup(const SGameScreenPacket &packet, bool resumed) {
+  if (gameSetup) {
+    delete gameSetup;
+    gameSetup = 0;
+  }
+  CGameSetupFactory factory;
+  factory.SetSystems(systems);
+  for (size_t i = 0; packet.modes.size() > i; i++) factory.base = factory.GetInfo(packet.modes[i]);
+  if (!packet.extraRules.empty()) {
+    SGameSetup *extra = factory.GetInfo(packet.extraRules, "AdditionalRules");
+    factory.base = extra;
+  }
+  unsigned partnerSabotage = 0;
+  unsigned partnerLives = 0;
+  if (systems->coop->coop) {
+    std::vector<std::string> names = systems->data->partner.labs;
+    std::vector<unsigned> values = systems->data->partner.labValues;
+    for (int i = 0; i < names.size(); i++) {
+      if (names[i] == "BigBloonSabotage")
+        partnerSabotage = LabLevel(systems->labs->GetInfo("BigBloonSabotage.json")->levelGateway, values[i]);
+      else if (names[i] == "StartingLives")
+        partnerLives = LabLevel(systems->labs->GetInfo("StartingLives.json")->levelGateway, values[i]);
+    }
+  }
+  factory.copiesBase = false;
+  for (unsigned i = 0; i < profile->labs.size(); i++) {
+    std::string name = profile->labs[i];
+    if (!rules->IsLabAllowed(name)) continue;
+    SLabInfo *lab = systems->labs->GetInfo(name + ".json");
+    unsigned level = LabLevel(lab->levelGateway, profile->GetLabValue(name));
+    if (name == "BigBloonSabotage") {
+      level = partnerSabotage > level ? partnerSabotage : level;
+      partnerSabotage = 0;
+    } else if (name == "StartingLives") {
+      if (packet.unknown8 == 3) continue;
+      level = partnerLives > level ? partnerLives : level;
+      partnerLives = 0;
+    }
+    if (level > 0 && level - 1 < lab->levels.size()) factory.ApplyAdjustment(lab->levels[level - 1].factoryData);
+  }
+  if (partnerSabotage > 0) {
+    SLabInfo *lab = systems->labs->GetInfo("BigBloonSabotage.json");
+    factory.ApplyAdjustment(lab->levels[partnerSabotage - 1].factoryData);
+  }
+  if (partnerLives > 0 && packet.unknown8 != 3) {
+    SLabInfo *lab = systems->labs->GetInfo("StartingLives.json");
+    factory.ApplyAdjustment(lab->levels[partnerLives - 1].factoryData);
+  }
+  factory.copiesBase = true;
+  json_spirit::mObject empty;
+  gameSetup = factory.InstantiateFromJSON(empty, "EmptyRules", 0);
+  for (size_t i = 0; gameSetup->roundFiles.size() > i; i++) systems->rounds->AddRoundFile(gameSetup->roundFiles[i]);
+  if (!resumed) {
+    for (size_t i = 0; gameSetup->towers.size() > i; i++) {
+      const PlacedTower &placed = gameSetup->towers[i];
+      CBaseTower *tower = systems->towerFactory->CreateByName(placed.type + ".tower", data ? data->nextTowerId : 0);
+      tower->SetPosition(Vec2(placed.position[0], placed.position[1]) + mapOffset);
+      tower->unknown135 = false;
+      for (unsigned j = 0; j < placed.upgrades[0]; j++) systems->towers->UpgradeTower(tower, 0, false);
+      for (unsigned j = 0; j < placed.upgrades[1]; j++) systems->towers->UpgradeTower(tower, 1, false);
+      tower->SetRangeColour(CColour(0, 0, 0, 0x40));
+      systems->towers->Add(tower);
+    }
+  }
+  if (setup.mode == 4) {
+    gameSetup->health = systems->hunt->health;
+    setup.unknown28 = systems->hunt->track;
+  }
+}
+
+template <class T> inline void DeleteAll(std::vector<T *> &all) {
+  for (size_t i = 0; i < all.size(); i++) {
+    if (all[i]) {
+      delete all[i];
+      all.at(i) = 0;
+    }
+  }
+  all.clear();
+}
+
+// Starts the game from the beginning.
+void CGameScreen::Continue() {
+  if (!unknown4c0) return;
+  if (countHits && unknown52a) {
+    countHits = false;
+    setup.unknowne4 = 1;
+    setup.unknowne8 = -1;
+  }
+  unknown4c8 = 0;
+  unknown4dc = 10;
+  unknown86b = false;
+  unknown869 = false;
+  unknown86a = false;
+  unknown529 = false;
+  unknown52a = false;
+  unknown4d4 = 20;
+  unknown4d8 = 3;
+  hitBloon = 0;
+  unknown52c = 20;
+  partnerRound = -1;
+  unknown910 = -1;
+  unknown4d0 = setup.mode == 5;
+  if (setup.unknowne4 != 1 && setup.unknowne8 != -1) {
+    std::string popup = "BloonHuntInfoScreen_Golden";
+    if (!profile->HasSeen(popup)) popups.push(new CPopupEvent(9));
+  }
+  CBaseScreen *hud = screens->Find("GameHudScreen");
+  if (hud) hud->Remove(hud);
+  speed = 1;
+  systems->events->Dispatch(new CFastForwardUpdated(false));
+  std::string file = CGameData::GetFileName(setup.mode);
+  if (files->Exists(file, files->policy) && setup.mode != 4 && CanSave()) files->FileDelete(file, files->policy);
+  systems->rounds->unknown34 = false;
+  systems->Clear();
+  LoadMap(setup.track, 0, false, setup.unknowna2, setup.unknowna3);
+  SetupGameRules(setup);
+  SetupCoopProfile(setup);
+  SetupGameSetup(setup, false);
+  data->Setup(map->GetName(), setup.unknown28, setup.unknown58, setup.mode, setup.unknown8, setup.kind, gameSetup, profile->GetSpecialtyList(),
+              setup.unknowna2, setup.unknowna3, setup.unknowna4, setup.unknowna8, setup.unknown188, setup.unknown1a0, setup.unknown1a4,
+              setup.unknownc8, setup.unknowne4, setup.unknowne8, setup.unknowne0, setup.unknownec, setup.unknownf0, setup.unknownf4,
+              setup.unknownf8, setup.unknown100, setup.extraRules, setup.allowedTowers ? *setup.allowedTowers : 0);
+  hero = systems->towerFactory->CreateByName("GameDummy.tower", data->side);
+  hero->SetPosition(-200, 0);
+  hero->unknown135 = false;
+  hero->unknown148 = false;
+  setup.hero = hero;
+  int mode = setup.mode;
+  if (mode == 7) {
+    if (setup.crucible.value != -1 && setup.crucible.name != "") {
+      SCrucibleInfo info = systems->crucible->GetInfo(setup.crucible.value, setup.crucible.name);
+      if (info.IsActive()) {
+        systems->data->SetCrucible(info);
+        systems->map->props->SetFrameRate(17);
+        systems->map->props->AddProp("the_crucible_left_plinth_glow.json");
+        systems->map->props->AddProp("the_crucible_plinth_glow_right.json");
+      }
+    }
+  } else if (mode == 8) {
+    if (setup.mixNMatch.value != -1 && setup.mixNMatch.name != "") {
+      SMixNMatchInfo info = systems->mixNMatch->GetInfo(setup.mixNMatch.value, setup.mixNMatch.name);
+      if (info.IsActive()) systems->data->SetMixNMatch(info);
+    }
+  }
+  if (HasBit(profile->unknown298 | (setup.coop ? setup.partner.unknowna0 : 0), 0)) {
+    for (size_t i = 0; i < hero->weapons.size(); i++) {
+      if (hero->weapons[i] && hero->weapons[i]->GetWeapon() && hero->weapons[i]->GetWeapon()->kind == 194) {
+        if (!systems->rules->waterTowerCrucible) hero->weapons[i]->active = true;
+        break;
+      }
+    }
+  }
+  if (systems->rules->waterTowerCrucible) {
+    int kind = systems->data->unknown78 == 7 ? 196 : 197;
+    for (size_t i = 0; i < hero->weapons.size(); i++) {
+      if (hero->weapons[i] && hero->weapons[i]->GetWeapon() && hero->weapons[i]->GetWeapon()->kind == kind) {
+        hero->weapons[i]->active = true;
+        break;
+      }
+    }
+  }
+  AddScreens(setup);
+  if (profile->HasPremium("btd5doublecashmode") || profile->HasPremium("btd5doublecash_sub")) data->AddCash(data->cash);
+  systems->rounds->ResetBonuses(1);
+  systems->rounds->SetRound(data->round > 0 ? data->round - 1 : 0);
+  if (setup.unknowna1)
+    for (int i = 1; i < systems->rounds->round; i++) systems->rounds->GiveRoundBonuses(i);
+  StartMusic();
+  paused = false;
+  over = false;
+  data->unknownf0 = false;
+  for (unsigned i = 0; i < unknown8a8.size(); i++) delete unknown8a8[i];
+  unknown8a8.clear();
+  while (!snow.empty()) {
+    if (snow.back()) {
+      delete snow.back();
+      snow.back() = 0;
+    }
+    snow.pop_back();
+  }
+  sequencer->Set(unknown908, 1, 0, 0, 0, 1, Lerp(1.f, 2.f, rand() / (float)RAND_MAX), true);
+  sequencer->Restart(unknown908);
+  sequencer->Start(unknown908);
+  unknown90c &= ~1;
+  systems->abilities->Clear();
+  DeleteAll(unknown870);
+  if (unknown860) {
+    delete unknown860;
+    unknown860 = 0;
+  }
+  if (unknown4e8) {
+    delete unknown4e8;
+    unknown4e8 = 0;
+  }
+  if (systems->map->flags & 2) StartSnow();
+}
+
+// Starts the round again from the saved game.
+void CGameScreen::ResetRound() {
+  CBaseScreen *hud = screens->Find("GameHudScreen");
+  if (hud) hud->Remove(hud);
+  systems->Clear();
+  LoadMap(setup.track, 0, true, setup.unknowna2, setup.unknowna3);
+  SetupGameRules(setup);
+  SetupCoopProfile(setup);
+  SetupGameSetup(setup, true);
+  data->Setup(map->GetName(), setup.unknown28, setup.unknown58, setup.mode, setup.unknown8, setup.kind, gameSetup, profile->GetSpecialtyList(),
+              setup.unknowna2, setup.unknowna3, setup.unknowna4, setup.unknowna8, setup.unknown188, setup.unknown1a0, setup.unknown1a4,
+              setup.unknownc8, setup.unknowne4, setup.unknowne8, setup.unknowne0, setup.unknownec, setup.unknownf0, setup.unknownf4,
+              setup.unknownf8, setup.unknown100, setup.extraRules, setup.allowedTowers ? *setup.allowedTowers : 0);
+  hero = systems->towerFactory->CreateByName("GameDummy.tower", data ? data->nextTowerId : 0);
+  hero->SetPosition(-200, 0);
+  hero->unknown135 = false;
+  hero->unknown148 = false;
+  setup.hero = hero;
+  if (HasBit(profile->unknown298 | (setup.coop ? setup.partner.unknowna0 : 0), 0) && !data->unknown178) {
+    for (size_t i = 0; i < hero->weapons.size(); i++) {
+      if (hero->weapons[i] && hero->weapons[i]->GetWeapon() && hero->weapons[i]->GetWeapon()->kind == 194) {
+        if (!systems->rules->waterTowerCrucible) hero->weapons[i]->active = true;
+        break;
+      }
+    }
+  }
+  if (systems->rules->waterTowerCrucible) {
+    int kind = systems->data->unknown78 == 7 ? 196 : 197;
+    for (size_t i = 0; i < hero->weapons.size(); i++) {
+      if (hero->weapons[i] && hero->weapons[i]->GetWeapon() && hero->weapons[i]->GetWeapon()->kind == kind) {
+        hero->weapons[i]->active = true;
+        break;
+      }
+    }
+  }
+  AddScreens(setup);
+  systems->rounds->ResetBonuses(0);
+  systems->rounds->SetRound(data->round);
+  StartMusic();
+  paused = false;
+  over = false;
+  data->unknownf0 = false;
+  if (systems->map->flags & 2) StartSnow();
+}
+
+// Snow over the map, as if it had been falling for a minute.
+void CGameScreen::StartSnow() {
+  for (unsigned i = 0; i < snow.size();) {
+    if (snow[i]->Has(snowFall)) {
+      delete snow[i];
+      snow.erase(snow.begin() + i);
+    } else i++;
+  }
+  PlayArea area = systems->map->area;
+  const float &high = area.top, &low = area.bottom;
+  Vec2 top(Lerp(area.left, area.right, 0.5f), Lerp(high, low, -0.05f));
+  SSpriteInfo *flake = textures->GetSpriteInfoPtr(setup.track, "snowflake");
+  CParticleEmitter *emitter = new CParticleEmitter(top, flake, 0);
+  emitter->SetCount(1);
+  emitter->SetAngle(90, 30);
+  emitter->SetLife(-1, 0);
+  emitter->SetUnknown78(0, 0);
+  emitter->SetSpin(0, 360);
+  emitter->SetSpeed(CScreen::Instance()->width / 1.25f, 0);
+  emitter->SetInterval(0.1f, false);
+  emitter->SetSize(1, 0.5f);
+  PARTICLES::CParticleModifier *fall = snowFall;
+  emitter->modifiers.push_back(fall);
+  emitter->unknownd8 = true;
+  for (int i = 0; i < 3600; i++) emitter->Update(1.0 / 60.0);
+  snow.push_back(emitter);
+}
 
 bool CGameScreen::CanSave() {
   if (setup.kind == 3 || setup.mode == 5 || setup.coop || setup.mode == 7 || setup.mode == 8) return false;
   return true;
 }
 
-void CGameScreen::AddScreens(void *unknown) {
-  SGameHudData hud(this, unknown);
+void CGameScreen::AddScreens(const SGameScreenPacket &packet) {
+  SGameHudData hud(this, &packet);
   Add(CreateScreen("GameHudScreen", CScreen::Instance()->device, systems), &hud, -1, 1);
   SInGameBordersData borders(this);
   Add(new CInGameBorders(systems), &borders, -1, 0);
 }
 
 void CGameScreen::StartMusic() {
-  CMusic::Get()->Play(unknown818->music);
+  CMusic::Get()->Play(map->music);
   CSound::Get()->SetGroup(2, true);
   systems->bloons->LoadSounds();
   systems->towers->LoadSounds();
@@ -485,7 +924,7 @@ void CGameScreen::Pause(bool menu) {
 
 // In co-op each player builds on their own half.
 PlayArea CGameScreen::GetPlayArea(const int &side) {
-  PlayArea a = unknown818->area;
+  PlayArea a = map->area;
   if (setup.coop) {
     float middle = (a.left + a.right) * 0.5f;
     if (side == 0) a.right = middle;
@@ -523,10 +962,15 @@ void CGameScreen::vf7() {
   }
 }
 
+inline CFriend *FindFriend(const std::map<int, CFriend *> &friends, int id) {
+  std::map<int, CFriend *>::const_iterator i = friends.find(id);
+  return i != friends.end() ? i->second : 0;
+}
+
 void CGameScreen::LostConnection() {
   systems->events->Dispatch(new CDisconnectGameEvent(loc->GetText(260, 0)));
-  std::map<int, CFriend *>::iterator i = friends->find(setup.unknown1b0);
-  if (i != friends->end() && i->second) i->second->Left();
+  CFriend *partner = FindFriend(*friends, setup.unknown1b0);
+  if (partner) partner->Left();
 }
 
 void CGameScreen::ReloadProfiles() {
@@ -550,12 +994,7 @@ void CGameScreen::ReloadProfiles() {
 }
 
 void CGameScreen::StartRound(bool wait) {
-  if (setup.coop && setup.side) {
-    SRequestStartRound m(systems->rounds->round);
-    SendNetworkEvent(m, connection);
-    CGameHudScreen_Phone *hud = dynamic_cast<CGameHudScreen_Phone *>(screens->Find("GameHudScreen"));
-    if (hud) hud->ShowWaiting(true);
-  } else {
+  if (!setup.coop || !setup.side) {
     if (!wait) systems->rounds->StartNextRound();
     if (setup.coop) {
       SHostStartingARound m;
@@ -568,6 +1007,11 @@ void CGameScreen::StartRound(bool wait) {
         if (tower) tower->SeedAll(m.towerSeed);
       }
     }
+  } else {
+    SRequestStartRound m(systems->rounds->round);
+    SendNetworkEvent(m, connection);
+    CGameHudScreen_Phone *hud = dynamic_cast<CGameHudScreen_Phone *>(screens->Find("GameHudScreen"));
+    if (hud) hud->ShowWaiting(true);
   }
   if (unknown529) hitBloon = 0;
 }
@@ -634,7 +1078,7 @@ void CGameScreen::BadgeProgress(std::vector<SAchievementProgress> *out) {
 }
 
 void CGameScreen::UpdateFixedStep(const float &dt) {
-  systems->profile->Update(unknown30);
+  systems->profile->Update(files);
   left = std::min(dt * speed + left, step * 6);
   while (left >= step) {
     if (!setup.coop && paused) break;
@@ -647,8 +1091,10 @@ void CGameScreen::UpdateFixedStep(const float &dt) {
     if (sequencer->State(flightAt) == 2) {
       systems->events->Dispatch(new CTowerPurchaseAgentEvent(flyingAgentType));
       flyingAgent->visible = false;
-      delete flyingAgent;
-      flyingAgent = 0;
+      if (flyingAgent) {
+        delete flyingAgent;
+        flyingAgent = 0;
+      }
     } else if (flyingAgent) {
       float t = sequencer->Value(flightAt);
       Vec2 a = Lerp(flight[0], flight[1], t);
@@ -666,7 +1112,7 @@ void CGameScreen::UpdateFixedStep(const float &dt) {
 }
 
 void CGameScreen::On(CGiveMoneyEvent *event, bool *stop) {
-  if (over || !mode->canEarn) return;
+  if (over || !rules->canEarnMoney) return;
   float money = event->money;
   if (profile->HasPremium("btd5doublecashmode") || profile->HasPremium("btd5doublecash_sub")) money *= 2;
   data->AddCash(money);
@@ -685,10 +1131,10 @@ void CGameScreen::On(CGiveMonkeyMoneyEvent *event, bool *stop) {
 }
 
 void CGameScreen::On(CTowerSpawnedEvent *event, bool *stop) {
-  if (!systems->rules->plinth || !systems->plinthTowers) return;
+  if (!systems->rules->waterTowerCrucible || !systems->crucible) return;
   void *which = 0;
   CBaseTower *tower = event->tower;
-  if (systems->map->OnPlinth(tower, &which) && !tower->unknown2ee) systems->plinthTowers->ApplyPlinthBoost(tower, hero);
+  if (systems->map->OnPlinth(tower, &which) && !tower->unknown2ee) systems->crucible->ApplyPlinthBoost(tower, hero);
 }
 
 void CGameScreen::On(CTowerUnlockedEvent *event, bool *stop) {
@@ -706,7 +1152,7 @@ void CGameScreen::On(CTowerPurchaseAgentEvent *event, bool *stop) {
 }
 
 void CGameScreen::On(CBloonDamagedEvent *event, bool *stop) {
-  if (event->bloon->paysWhenHit) data->AddCash((setup.coop ? 0.5 : 1.0) * systems->rules->moneyPerPop * systems->rules->multiplier);
+  if (event->bloon->paysWhenHit) data->AddCash((double)systems->rules->bossDamageCash * ((setup.coop ? 0.5 : 1.0) * systems->rules->cashPerPopModifier));
   if (countHits && event->bloon == hitBloon) OnSuperMonkeyHit(event->damage);
 }
 
@@ -782,8 +1228,8 @@ void CGameScreen::ContinueAlone() {
     systems->aircraft->towers[i]->ResetWeapons();
     systems->aircraft->towers[i]->RefreshWeapons();
   }
-  data->AddCash(data->partnerCash);
-  data->partnerCash = 0;
+  data->AddCash(data->partner.cash);
+  data->partner.cash = 0;
   systems->weaponFactory->Clear();
   systems->upgradeFactory->Clear();
   systems->towerFactory->Clear();
@@ -796,7 +1242,7 @@ void CGameScreen::ContinueAlone() {
 void CGameScreen::On(CDisconnectGameEvent *event, bool *stop) {
   AddPopup(new CDisconnectGameEvent(*event));
   setup.coop = false;
-  data->freeplayDecision = 2;
+  data->partner.freeplayDecision = 2;
 }
 
 void CGameScreen::On(CMoneyUpdatedEvent *event, bool *stop) {
@@ -1012,13 +1458,13 @@ ON(38) {
   data->AddCash(m->money);
 }
 
-ON(40) { data->freeplayDecision = AS(SAllyFreeplayDecision)->decision; }
+ON(40) { data->partner.freeplayDecision = AS(SAllyFreeplayDecision)->decision; }
 
-ON(39) { data->partnerCash = AS(SAllySentMoneyUpdate)->money; }
+ON(39) { data->partner.cash = AS(SAllySentMoneyUpdate)->money; }
 
 ON(42) {
   SGameNetTick *m = AS(SGameNetTick);
-  data->partnerCash = m->money;
+  data->partner.cash = m->money;
   SAllySentMoneyUpdate money(m->money);
   systems->events->Dispatch(new CGameNetworkEvent<(eNetworkEventType)39>(&money));
   for (unsigned i = 0; i < m->towers.size(); i++) {

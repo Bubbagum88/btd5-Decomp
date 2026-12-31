@@ -8,6 +8,8 @@
 struct Vec2 {
   Vec2() {}
   Vec2(float a, float b) : x(a), y(b) {}
+  template <class T> Vec2(const T &a, const T &b) : x(a), y(b) {}
+  Vec2 operator*(float k) const { return Vec2(x * k, y * k); }
   Vec2 operator+(const Vec2 &o) const { return Vec2(x + o.x, y + o.y); }
   float x, y;
 };
@@ -88,6 +90,12 @@ class CTowerMovedEvent : public IEvent {
 public:
   CBaseTower *tower;
 };
+class CRoundSetEvent : public IEvent {
+public:
+  CRoundSetEvent(int r) : round(r), unknownc(0) {}
+  int round;
+  int unknownc;
+};
 class CRoundStartedEvent : public IEvent {
 public:
   int round;
@@ -125,7 +133,7 @@ class CMoneyUpdatedEvent : public IEvent {};
 // Something the screen has to show. The queue is a heap on `kind`: the lowest number comes first.
 class CPopupEvent : public IEvent {
 public:
-  CPopupEvent(int k) : kind(k) {}
+  CPopupEvent(const int &k) : kind(k) {}
   int kind;  // +0x8
 };
 class CTowerUnlockedEvent : public CPopupEvent {

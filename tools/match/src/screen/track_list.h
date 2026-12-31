@@ -1,17 +1,13 @@
 // The maps the menus offer (Game/Managers/TrackList.cpp), from tracklist.json and coop_tracklist.json.
 #pragma once
 #include <string>
+
+class CFileSystem;
 #include <utility>
 #include <vector>
 #include "json_wrapper.h"
 
-class CColour {
-public:
-  CColour(int r, int g, int b, int a);           // 0x879afc
-  CColour(const CColour &o);                     // 0x879b24
-  ~CColour();                                    // 0x879b7c
-  unsigned char r, g, b, a;
-};
+#include "colour.h"
 
 struct STrack {
   STrack() : difficulty(-1), id(""), name(""), unlockRequirement(0), rankRequirement(0), hasWater(false), isNew(false), unknown42(false) {}
@@ -30,10 +26,10 @@ public:
   CTrackList();                                  // 0x44424c
   bool Has(const std::string &id);               // 0x444260
   std::vector<STrack> GetTracks();               // 0x444660
-  void Load(void *files, const std::string &name);  // 0x4447e4
+  void Load(CFileSystem *files, const std::string &name);  // 0x4447e4
 
 private:
-  std::vector<STrack> ReadFile(std::string name, void *files);  // 0x444b14
+  std::vector<STrack> ReadFile(std::string name, CFileSystem *files);  // 0x444b14
   std::pair<bool, STrack> ParseTrackFromListJson(const json_spirit::mArray json);  // 0x445420
 
   std::vector<std::pair<std::string, STrack> > tracks;  // +0x0

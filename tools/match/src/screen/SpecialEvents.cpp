@@ -7,9 +7,9 @@
 // MATCH 0x833434 _Z12StartsBeforePN14CSpecialEvents12SpecialEventES1_
 // MATCH 0x833448 _ZN14CSpecialEvents20LoadSpecialEventListERKN11json_spirit10Value_implINS0_10Config_mapINSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEEEEEE
 // MATCH 0x833fc4 _ZN14CSpecialEvents12SpecialEventC2ERKNSt6__ndk13mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEN11json_spirit10Value_implINS9_10Config_mapIS8_EEEENS1_4lessIS8_EENS6_INS1_4pairIKS8_SD_EEEEEE
-// MATCH 0x8346c4 _ZNK14CSpecialEvents7IsSavedEP6CFiles
-// MATCH 0x834744 _ZN14CSpecialEvents9LoadSavedEP6CFiles
-// MATCH 0x834858 _ZN14CSpecialEvents4SaveEP6CFilesRKN11json_spirit10Value_implINS2_10Config_mapINSt6__ndk112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEEEEEE
+// MATCH 0x8346c4 _ZNK14CSpecialEvents7IsSavedEP11CFileSystem
+// MATCH 0x834744 _ZN14CSpecialEvents9LoadSavedEP11CFileSystem
+// MATCH 0x834858 _ZN14CSpecialEvents4SaveEP11CFileSystemRKN11json_spirit10Value_implINS2_10Config_mapINSt6__ndk112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEEEEEE
 // MATCH 0x834980 _ZNK14CSpecialEvents9IsRunningERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEm
 // MATCH 0x834ab0 _ZNK14CSpecialEvents11FindRunningERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEm
 // MATCH 0x834bbc _ZNK14CSpecialEvents8FindByIdERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
@@ -31,9 +31,9 @@
 #include "json_wrapper.h"
 
 struct CFilePolicy {};
-class CFiles {
+class CFileSystem {
 public:
-  virtual ~CFiles();
+  virtual ~CFileSystem();
   bool Exists(const std::string &name, const CFilePolicy &policy);  // 0x7598e8
   char pad8[0x50];
   CFilePolicy saved;                               // +0x58
@@ -147,15 +147,15 @@ CSpecialEvents::SpecialEvent::SpecialEvent(const json_spirit::mObject &json) {
   reader.TryRead(targetUrl, "targeturl");
 }
 
-bool CSpecialEvents::IsSaved(CFiles *files) const { return files->Exists("events.data", files->saved); }
+bool CSpecialEvents::IsSaved(CFileSystem *files) const { return files->Exists("events.data", files->saved); }
 
-void CSpecialEvents::LoadSaved(CFiles *files) {
+void CSpecialEvents::LoadSaved(CFileSystem *files) {
   CJSONWrapper file(files);
   json_spirit::mValue list = file.ReadValue("events.data", files->saved);
   LoadSpecialEventList(list);
 }
 
-void CSpecialEvents::Save(CFiles *files, const json_spirit::mValue &list) {
+void CSpecialEvents::Save(CFileSystem *files, const json_spirit::mValue &list) {
   CJSONWrapper file(files);
   file.Write(list, "events.data", (eEncryptionType)1, 0);
 }

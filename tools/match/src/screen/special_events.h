@@ -6,7 +6,7 @@
 #include "json_read.h"
 
 struct CFilePolicy;
-class CFiles;
+class CFileSystem;
 class CSpecialEvents {
 public:
   class SpecialEvent {
@@ -28,9 +28,9 @@ public:
   CSpecialEvents();                                // 0x833348
   virtual ~CSpecialEvents();                       // 0x833380
   static CSpecialEvents *Get();                    // 0x833428
-  bool IsSaved(CFiles *files) const;               // 0x8346c4, the server's last list is on the device
-  void LoadSaved(CFiles *files);                   // 0x834744
-  void Save(CFiles *files, const json_spirit::mValue &list);  // 0x834858
+  bool IsSaved(CFileSystem *files) const;               // 0x8346c4, the server's last list is on the device
+  void LoadSaved(CFileSystem *files);                   // 0x834744
+  void Save(CFileSystem *files, const json_spirit::mValue &list);  // 0x834858
   std::set<std::string> LoadSpecialEventList(const json_spirit::mValue &list);  // 0x833448, in the binary; returns the types that changed
   bool IsRunning(const std::string &type, unsigned long time) const;            // 0x834980
   SpecialEvent *FindRunning(const std::string &type, unsigned long time) const;  // 0x834ab0
