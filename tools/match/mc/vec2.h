@@ -1,25 +1,25 @@
 #pragma once
 #include "math_helper.h"
 
-struct Vec2 {
-  Vec2() : x(0), y(0) {}
-  Vec2(float x_, float y_) : x(x_), y(y_) {}
-  Vec2(const Vec2 &o) = default;
-  Vec2 &operator=(const Vec2 &o) {
+struct CVec2 {
+  CVec2() : x(0), y(0) {}
+  CVec2(float x_, float y_) : x(x_), y(y_) {}
+  CVec2(const CVec2 &o) = default;
+  CVec2 &operator=(const CVec2 &o) {
     x = o.x;
     y = o.y;
     return *this;
   }
-  Vec2 operator+(const Vec2 &o) const { return Vec2(x + o.x, y + o.y); }
-  Vec2 operator-(const Vec2 &o) const { return Vec2(x - o.x, y - o.y); }
-  Vec2 operator*(const float &k) const { return Vec2(x * k, y * k); }
-  Vec2 operator/(float k) const { return Vec2(x / k, y / k); }
-  Vec2 &operator+=(const Vec2 &o) {
+  CVec2 operator+(const CVec2 &o) const { return CVec2(x + o.x, y + o.y); }
+  CVec2 operator-(const CVec2 &o) const { return CVec2(x - o.x, y - o.y); }
+  CVec2 operator*(const float &k) const { return CVec2(x * k, y * k); }
+  CVec2 operator/(float k) const { return CVec2(x / k, y / k); }
+  CVec2 &operator+=(const CVec2 &o) {
     x += o.x;
     y += o.y;
     return *this;
   }
-  float Dot(const Vec2 &o) const { return x * o.x + y * o.y; }
+  float Dot(const CVec2 &o) const { return x * o.x + y * o.y; }
   float Length() const { return Sqrt(x * x + y * y); }
   void Normalise() {
     float length = Length();
@@ -28,8 +28,8 @@ struct Vec2 {
       y /= length;
     }
   }
-  Vec2 Normalised() const {
-    Vec2 v = *this;
+  CVec2 Normalised() const {
+    CVec2 v = *this;
     v.Normalise();
     return v;
   }
@@ -53,7 +53,7 @@ inline float WrapAngle(float a) {
   if (a < -3.1415927f) return Mod(a - 3.1415927f, 6.2831855f) + 3.1415927f;
   return a;
 }
-inline Vec2 operator*(const float &k, const Vec2 &v) { return Vec2(k * v.x, k * v.y); }
+inline CVec2 operator*(const float &k, const CVec2 &v) { return CVec2(k * v.x, k * v.y); }
 
 // The point of the line through `a` and `b` closest to `p`, between the two with `clamp`.
-Vec2 ClosestOnLine(const Vec2 &a, const Vec2 &b, const Vec2 &p, bool clamp);  // 0xb73880
+CVec2 ClosestOnLine(const CVec2 &a, const CVec2 &b, const CVec2 &p, bool clamp);  // 0xb73880

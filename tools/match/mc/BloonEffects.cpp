@@ -3,9 +3,10 @@
 // MATCH 0x75bb6c _ZN13CBloonEffectsD2Ev
 // MATCH 0x75bc90 _ZN13CBloonEffects6UpdateERKf
 // MATCH 0x75bd28 _ZN13CBloonEffects4DrawEv
-// MATCH 0x75bdc0 _ZN13CBloonEffects6AddPopERK4Vec2
-// MATCH 0x75be7c _ZN13CBloonEffects8AddSparkERK4Vec2f
+// MATCH 0x75bdc0 _ZN13CBloonEffects6AddPopERK5CVec2
+// MATCH 0x75be7c _ZN13CBloonEffects8AddSparkERK5CVec2f
 // MATCH 0x75bf38 _ZN13CBloonEffects5ClearEv
+// MATCH 0x75bf40 _ZNSt6__ndk16vectorIN13CBloonEffects6EffectENS_9allocatorIS2_EEE8__appendEm
 #include "bloon_manager.h"
 #include "sprite.h"
 #include <cstdlib>
@@ -53,7 +54,7 @@ void CBloonEffects::Draw() {
   for (unsigned i = 0; i < sparkCount; ++i) sparks[i].sprite->Draw(1);
 }
 
-void CBloonEffects::AddPop(const Vec2 &at) {
+void CBloonEffects::AddPop(const CVec2 &at) {
   unsigned long i = popCount;
   Effect *e = pops.data() + i;
   unsigned long n = pops.size();
@@ -66,7 +67,7 @@ void CBloonEffects::AddPop(const Vec2 &at) {
 }
 
 // The angle isn't used.
-void CBloonEffects::AddSpark(const Vec2 &at, float angle) {
+void CBloonEffects::AddSpark(const CVec2 &at, float angle) {
   unsigned long i = sparkCount;
   Effect *e = sparks.data() + i;
   unsigned long n = sparks.size();

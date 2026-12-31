@@ -1,6 +1,6 @@
 // The projectile of the Bloonchipper kind: takes a limited amount of bloons.
-// MATCH 0xa3e030 _ZN21CRBELimitedProjectileC2ERK4Vec2P11SSpriteInfo
-// MATCH 0xa3e080 _ZN21CRBELimitedProjectileC2ERK4Vec2P18SCompoundSpriteDef
+// MATCH 0xa3e030 _ZN21CRBELimitedProjectileC2ERK5CVec2P11SSpriteInfo
+// MATCH 0xa3e080 _ZN21CRBELimitedProjectileC2ERK5CVec2P18SCompoundSpriteDef
 // MATCH 0xa3e0d0 _ZN21CRBELimitedProjectileD2Ev
 // MATCH 0xa3e0d4 _ZThn400_N21CRBELimitedProjectileD1Ev
 // MATCH 0xa3e0dc _ZThn416_N21CRBELimitedProjectileD1Ev
@@ -29,9 +29,9 @@
 #include "game_rules.h"
 #include "movement.h"
 
-CRBELimitedProjectile::CRBELimitedProjectile(const Vec2 &at, SSpriteInfo *info)
+CRBELimitedProjectile::CRBELimitedProjectile(const CVec2 &at, SSpriteInfo *info)
     : CProjectile(at, info), taken(0), cash(0) {}
-CRBELimitedProjectile::CRBELimitedProjectile(const Vec2 &at, SCompoundSpriteDef *def)
+CRBELimitedProjectile::CRBELimitedProjectile(const CVec2 &at, SCompoundSpriteDef *def)
     : CProjectile(at, def), taken(0), cash(0) {}
 
 CRBELimitedProjectile::~CRBELimitedProjectile() {}

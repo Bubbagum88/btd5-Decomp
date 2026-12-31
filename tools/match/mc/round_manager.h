@@ -7,7 +7,7 @@
 #include "game_event.h"
 #include "json_reader.h"
 #include "rndm.h"
-#include "round_spawner.h"
+#include "round.h"
 
 struct BattleState {
   char pad0[0x178];
@@ -24,9 +24,9 @@ public:
   virtual RoundDefinition *Load(std::string file);
   virtual void v4();
   virtual void v5();
-  virtual CRoundSpawner *Build(RoundDefinition *definition);
-  CRoundSpawner *Create(json_spirit::mObject rounds, std::string file);
-  CRoundSpawner *Create(std::string file);
+  virtual CRound *Build(RoundDefinition *definition);
+  CRound *Create(json_spirit::mObject rounds, std::string file);
+  CRound *Create(std::string file);
 
   char pad8[0x50];
   boost::unordered_map<std::string, void *> cache;  // +0x58
@@ -64,7 +64,7 @@ struct RoundRules {
 
 struct BattleSystems {
   char pad0[0xc8];
-  EventBus *bus;            // +0xc8
+  CEventManager *bus;            // +0xc8
   char padd0[0xa0];
   CRoundLoaderFactory *loader;  // +0x170
   char pad178[0x38];
@@ -92,7 +92,7 @@ public:
   std::string GetUnknown70() const { return unknown70; }
 
   BattleSystems *systems;
-  CRoundSpawner *spawner;   // +0x8, null between battles
+  CRound *spawner;   // +0x8, null between battles
   std::vector<std::string> names;  // +0x10
   long unknown28;
   CRndm *random;            // +0x30

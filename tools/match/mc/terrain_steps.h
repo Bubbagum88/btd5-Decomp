@@ -196,7 +196,7 @@ struct SpecialRequest {
   int special;
   std::vector<Point> *tiles;        // +0x8
   Point distance;                   // +0x10, first and last
-  Vec2 size;                        // +0x18
+  CVec2 size;                        // +0x18
 };
 
 class CTerrainGenStep_Specials : public ITerrainGenStep {
@@ -205,7 +205,7 @@ public:
       : random(boost::make_shared<CRndm>(seed)), definitions(d) {}
   virtual bool Run(TerrainGrid &grid, const Rect &village, unsigned city);
   bool Place(TerrainGrid &grid, const Rect &village, const int &special, std::vector<Point> &tiles,
-             const unsigned &start, const unsigned &first, const unsigned &last, const Vec2 &size);
+             const unsigned &start, const unsigned &first, const unsigned &last, const CVec2 &size);
   boost::shared_ptr<CRndm> random;  // +0x8
   const CTerrainDefinitionManager *definitions;  // +0x18
 };

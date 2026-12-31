@@ -24,6 +24,8 @@ public:
 class CFileSystem {
 public:
   CFile *Open(const std::string &path, const CFilePolicy &policy, int mode);  // 0xb6ce90
-  char pad0[0x20];
-  CFilePolicy policy;                       // +0x20
+  bool Exists(const std::string &path, const CFilePolicy &policy);  // 0x7598e8
+  bool FileDelete(const std::string &path, const CFilePolicy &policy);  // 0x759ae0, in the binary
+  char pad0[0x58];
+  CFilePolicy policy;                       // +0x58
 };

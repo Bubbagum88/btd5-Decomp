@@ -16,7 +16,7 @@
 #include "tower_modifiers.h"
 
 class CBaseTower;
-struct CColour;
+struct CRGBA;
 class CWeaponTask;
 struct SWeaponInfo;
 
@@ -175,11 +175,11 @@ public:
   int index;                          // +0x14
 };
 
-struct CColour {
-  CColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a);  // 0xca6254
-  explicit CColour(unsigned rgba);                 // 0xca6270
-  CColour(const CColour &o);                       // 0xca6278
-  ~CColour();                                      // 0xca62d0
+struct CRGBA {
+  CRGBA(unsigned char r, unsigned char g, unsigned char b, unsigned char a);  // 0xca6254
+  explicit CRGBA(unsigned rgba);                 // 0xca6270
+  CRGBA(const CRGBA &o);                       // 0xca6278
+  ~CRGBA();                                      // 0xca62d0
   operator unsigned() const { return value; }
   union {
     unsigned value;
@@ -240,8 +240,8 @@ public:
     size_t n = made.size();
     for (size_t i = 0; i < n; ++i) made[i]->changed = true;
   }
-  void SetColour(CColour c) { colour = c; }
-  void SetShadow(const CColour &c);   // 0x879c90
+  void SetColour(CRGBA c) { colour = c; }
+  void SetShadow(const CRGBA &c);   // 0x879c90
   void SetSource(CBaseTower *t);      // 0x879ad8, goes when that one goes
   void SetTrackPlace(Vec2 at);        // 0x879f60
   void PlaceMade();                   // 0x87bd38
@@ -307,8 +307,8 @@ public:
   bool unknown138;                    // cleared for a tower that makes others
   CBasePositionableObject *timer;     // +0x140, while it is being built
   CCompoundSprite *sprite;            // +0x148
-  CColour colour;                     // +0x150
-  CColour rangeColour;                // +0x154
+  CRGBA colour;                     // +0x150
+  CRGBA rangeColour;                // +0x154
   ShownRange shownRange;              // +0x158
   bool playing;                       // +0x160, its animation
   bool skipsFirstFrame;               // +0x161, SkipFirstFrameWhenFiring

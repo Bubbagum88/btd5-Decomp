@@ -1,11 +1,11 @@
 // Geometry of lines. Names are ours.
-// MATCH 0xb73880 _Z13ClosestOnLineRK4Vec2S1_S1_b
+// MATCH 0xb73880 _Z13ClosestOnLineRK5CVec2S1_S1_b
 #include "vec2.h"
 
-Vec2 ClosestOnLine(const Vec2 &a, const Vec2 &b, const Vec2 &p, bool clamp) {
-  Vec2 from = a;
-  Vec2 off = p - from;
-  Vec2 d = b - from;
+CVec2 ClosestOnLine(const CVec2 &a, const CVec2 &b, const CVec2 &p, bool clamp) {
+  CVec2 from = a;
+  CVec2 off = p - from;
+  CVec2 d = b - from;
   d.Normalise();
   float length = (b - a).Length();
   float t = off.Dot(d);

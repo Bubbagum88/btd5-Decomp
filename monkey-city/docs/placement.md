@@ -32,3 +32,12 @@ Position and size are divided by the scale of the screen first. Then:
    - and no point may be blocked.
 4. Last, `CTowerManager::IsTaken` (0x76d900): it may not overlap another tower. Round towers use their radius (with the tower's
    footprint modifiers), the others a rectangle. Towers with +0x1bc set are skipped.
+
+## Buying and placing (`CTowerPlacementScreen`, `tools/match/mc/TowerPlacementScreen.cpp`)
+- A tower can be picked if its price (`GetTowerPrice`) is at most the money. In game mode 3 towers cost nothing.
+- A free tower is used up first, then one from the pool of the battle. Money never goes below 0.
+- Red hot spikes cost Bloonstones when none are stored.
+- Spikes and pineapples dropped next to the track move to the closest point of a path.
+- A tower starts as its Pro version only if its XP reaches the XP of the first upgrade level (0x7f3954).
+- After placing, another copy follows if the tower has `CanBePlacedMultipleTimes`, or with mouse and shift.
+- Dragging moves the tower by a quarter of the finger's movement.

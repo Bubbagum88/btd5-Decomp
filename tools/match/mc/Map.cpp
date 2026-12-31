@@ -3,19 +3,19 @@
 // MATCH 0x7b9ca8 _ZN4CMapD2Ev
 // MATCH 0x7b9e6c _ZN4CMap11AddModifierEP16CMapMaskModifier
 // MATCH 0x7b9e80 _ZNK4CMap4FitsEP10CBaseTowerPP16CMapMaskModifier
-// MATCH 0x7b9f78 _ZNK4CMap4FitsERK4Vec2fbbbPP16CMapMaskModifier
+// MATCH 0x7b9f78 _ZNK4CMap4FitsERK5CVec2fbbbPP16CMapMaskModifier
 // MATCH 0x7ba130 _ZNK4CMap4FitsERK9FloatRectbbbPP16CMapMaskModifier
-// MATCH 0x7ba304 _ZNK4CMap9IsOutsideERK4Vec2f
+// MATCH 0x7ba304 _ZNK4CMap9IsOutsideERK5CVec2f
 // MATCH 0x7ba358 _ZN4CMap10DrawLayer8Ev
 // MATCH 0x7ba384 _ZN4CMap10DrawLayer4Ev
 // MATCH 0x7ba390 _ZN4CMap10DrawLayer2Ev
 // MATCH 0x7ba39c _ZN4CMap10DrawLayer1Ev
-// MATCH 0x7ba3cc _ZNK4CMap10KeepInsideERK4Vec2
+// MATCH 0x7ba3cc _ZNK4CMap10KeepInsideERK5CVec2
 // MATCH 0x7ba440 _ZNK4CMap9GetOriginEv
-// MATCH 0x7ba44c _ZN4CMap4LoadERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEiRK4Vec2b
+// MATCH 0x7ba44c _ZN4CMap4LoadERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEiRK5CVec2b
 // NEAR  0x7ba6a4 _ZNK4CMap9GetBoundsEv
 // NEAR  0x7ba8a0 _ZN4CMap14LoadDefinitionER12CJSONWrapperib
-// MATCH 0x7bab40 _ZN4CMap13Unknown7bab40Ev
+// MATCH 0x7bab40 _ZN4CMap6UpdateERKf
 // MATCH 0x7bab48 _ZN4CMap14RemoveModifierEP16CMapMaskModifier
 // MATCH 0x7bab58 _ZN4CMap6GetGapEv
 // MATCH 0x7bac34 _ZN4CMap13LoadModifiersER19JSON_PropertyReaderRKNSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEEb
@@ -57,7 +57,7 @@ void CMap::AddModifier(CMapMaskModifier *m) {
 
 bool CMap::Fits(CBaseTower *t, CMapMaskModifier **on) const {
   if (t->isRound) {
-    const Vec2 &at = t->GetPosition();
+    const CVec2 &at = t->GetPosition();
     float radius = t->GetRadius();
     TowerGround ground = t->GetGround();
     if (!Fits(at, radius, ground.land, t->inWater, ground.track, on)) return false;
@@ -69,8 +69,8 @@ bool CMap::Fits(CBaseTower *t, CMapMaskModifier **on) const {
   }
   return !systems->towers->IsTaken(t);
 }
-bool CMap::Fits(const Vec2 &at, float radius, bool land, bool water, bool track, CMapMaskModifier **on) const {
-  Vec2 p = at / GetScreenSize().scale;
+bool CMap::Fits(const CVec2 &at, float radius, bool land, bool water, bool track, CMapMaskModifier **on) const {
+  CVec2 p = at / GetScreenSize().scale;
   float r = radius / GetScreenSize().scale;
   if (track) return mask->IsAny(p, r, kGroundTrack, on);
   if (land && water) return !mask->IsAny(p, r, kGroundBlocked, 0);
@@ -103,7 +103,7 @@ bool CMap::Fits(const FloatRect &place, bool land, bool water, bool track, CMapM
   }
   return !mask->IsAny(p, kGroundBlocked, 0);
 }
-bool CMap::IsOutside(const Vec2 &at, float radius) const {
+bool CMap::IsOutside(const CVec2 &at, float radius) const {
   if ((at.x + radius >= bounds.right) | (at.x - radius < bounds.left) | (at.y - radius < bounds.top)) return true;
   return at.y + radius >= bounds.bottom;
 }
@@ -119,18 +119,18 @@ void CMap::DrawLayer1() {
   props->Draw(16);
 }
 
-static inline Vec2 ClampTo(const Vec2 &p, FloatRect b) {
-  return Vec2(Clamp(p.x, b.left, b.right), Clamp(p.y, b.top, b.bottom));
+static inline CVec2 ClampTo(const CVec2 &p, FloatRect b) {
+  return CVec2(Clamp(p.x, b.left, b.right), Clamp(p.y, b.top, b.bottom));
 }
-Vec2 CMap::KeepInside(const Vec2 &at) const { return ClampTo(at, bounds); }
-Vec2 CMap::GetOrigin() const { return mask->origin; }
+CVec2 CMap::KeepInside(const CVec2 &at) const { return ClampTo(at, bounds); }
+CVec2 CMap::GetOrigin() const { return mask->origin; }
 
-bool CMap::Load(const std::string &n, int resumed, const Vec2 &offset, bool reversed) {
+bool CMap::Load(const std::string &n, int resumed, const CVec2 &offset, bool reversed) {
   name = n;
   CJSONWrapper json(systems->files);
   std::string folder = "Assets/JSON/LevelDefinitions/";
   bool ok = systems->paths->Load(folder + n, offset, reversed);
-  if (!LoadMapMask(folder + n + ".mask", *mask, (CFileSystem *)systems->files)) ok = false;
+  if (!LoadMapMask(folder + n + ".mask", *mask, (CBaseFileIO *)systems->files)) ok = false;
   else mask->origin = offset;
   ok &= props->Load(n, offset);
   bounds = GetBounds();
@@ -150,7 +150,7 @@ FloatRect CMap::GetBounds() const {
   return b;
 }
 
-void CMap::Unknown7bab40() { props->Unknown90f04c(); }
+void CMap::Update(const float &dt) { props->Unknown90f04c(dt); }
 void CMap::RemoveModifier(CMapMaskModifier *m) {
   if (mask) mask->RemoveModifier(m);
 }
@@ -206,7 +206,7 @@ void CMap::LoadModifiers(JSON_PropertyReader &reader, const json_spirit::mObject
 }
 
 void CMap::LoadMarkers(JSON_PropertyReader &reader, const json_spirit::mObject &object) {
-  Vec2 origin = GetOrigin();
+  CVec2 origin = GetOrigin();
   reader.SetObject(const_cast<json_spirit::mObject &>(object));
   json_spirit::mArray rows;
   if (GetScreenSize().device == 1) {
@@ -223,7 +223,7 @@ void CMap::LoadMarkers(JSON_PropertyReader &reader, const json_spirit::mObject &
     float angle = 0;
     reader.ReadElementValue(at, 0);
     reader.ReadElementValue(angle, 1);
-    markers.push_back(Marker(Vec2(origin.x + (float)at[0], origin.y + (float)at[1]), angle));
+    markers.push_back(Marker(CVec2(origin.x + (float)at[0], origin.y + (float)at[1]), angle));
   }
 
   reader.SetObject(const_cast<json_spirit::mObject &>(object));
@@ -242,7 +242,7 @@ void CMap::LoadMarkers(JSON_PropertyReader &reader, const json_spirit::mObject &
     float angle = 0;
     reader.ReadElementValue(at, 0);
     reader.ReadElementValue(angle, 1);
-    reverseMarkers.push_back(Marker(Vec2(origin.x + (float)at[0], origin.y + (float)at[1]), angle));
+    reverseMarkers.push_back(Marker(CVec2(origin.x + (float)at[0], origin.y + (float)at[1]), angle));
   }
 
   reader.SetObject(const_cast<json_spirit::mObject &>(object));
@@ -257,7 +257,7 @@ void CMap::LoadMarkers(JSON_PropertyReader &reader, const json_spirit::mObject &
       float angle = 0;
       reader.ReadElementValue(at, 0);
       reader.ReadElementValue(angle, 1);
-      ftMarkers.push_back(Marker(Vec2(origin.x + (float)at[0], origin.y + (float)at[1]), angle));
+      ftMarkers.push_back(Marker(CVec2(origin.x + (float)at[0], origin.y + (float)at[1]), angle));
     }
   } else {
     ftMarkers = markers;
@@ -275,7 +275,7 @@ void CMap::LoadMarkers(JSON_PropertyReader &reader, const json_spirit::mObject &
       float angle = 0;
       reader.ReadElementValue(at, 0);
       reader.ReadElementValue(angle, 1);
-      ftReverseMarkers.push_back(Marker(Vec2(origin.x + (float)at[0], origin.y + (float)at[1]), angle));
+      ftReverseMarkers.push_back(Marker(CVec2(origin.x + (float)at[0], origin.y + (float)at[1]), angle));
     }
   } else {
     ftReverseMarkers = reverseMarkers;
@@ -333,7 +333,7 @@ void CMap::LoadTowers(JSON_PropertyReader &reader, const json_spirit::mObject &o
 
     systems->towerTypes->side = 0;
     CBaseTower *t = systems->towerTypes->Make(type + ".tower");
-    t->MoveTo(Vec2((float)position[0] + mask->origin.x, (float)position[1] + mask->origin.y));
+    t->MoveTo(CVec2((float)position[0] + mask->origin.x, (float)position[1] + mask->origin.y));
     if (rotation != 0) {
       t->SetAngle(rotation);
       t->SetMuzzleAngle(ToRadians(rotation));
@@ -345,7 +345,7 @@ void CMap::LoadTowers(JSON_PropertyReader &reader, const json_spirit::mObject &o
     t->SetShadow(CColour(0, 0, 0, 0x40));
     systems->towers->Add(t);
     if (!text.empty())
-      t->sprite->AddChild(new CTextObject(Vec2(static_cast<const Vec2 &>(Vec2(6, 7))),
+      t->sprite->AddChild(new CTextObject(CVec2(static_cast<const CVec2 &>(CVec2(6, 7))),
                                           systems->fonts->Get("oetztype_24_black_stroke"), text));
   }
 }

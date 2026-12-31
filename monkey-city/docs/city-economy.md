@@ -3,11 +3,11 @@
 What buildings cost, how many a city may own, power and storage, and the income of farms and
 Bloontonium factories. Rust: `buildings.rs` and `placement.rs` in BTD5-bot `monkey-city/sim/src`,
 used by the planner in `monkey-city/planner`. Related: [buildings.md](buildings.md) (upgrade files), [research.md](research.md), [rewards.md](rewards.md).
-Addresses are image offsets. "Manager" is `CCityManager`, "city" is `CCity`.
+Addresses are image offsets. "Manager" is `CCityManager`, "city" is `CCityProfile`.
 
 ## Capturing a tile costs no cash
 
-`CCity::SpendCash` (0x7e9f5c) has these callers, each with a reason string:
+`CCityProfile::SpendCash` (0x7e9f5c) has these callers, each with a reason string:
 
 | Reason | Callers |
 |---|---|
@@ -26,20 +26,46 @@ Which tiles may be attacked: [tile-attacks.md](tile-attacks.md).
 
 ## Building definition fields
 
-Loader 0x6c4ebc, offsets into the definition (obfuscated ints):
+Loader 0x6c4ebc (`BuildingDefinitionFactory.cpp` in `tools/match/mc`, an exact match), offsets into the definition. "needed" means
+that a missing key ends the load of the file. A second building with the same `_ID` is skipped.
 
-| Offset | Key | Default |
+| Offset | Key | Without the key |
 |---|---|---|
-| +0x60 | `monkeyMoneyCost` | 0 (assumed) |
-| +0x70 | `bloonstoneCost` | 0 (assumed) |
-| +0xb0 | `timeToBuild`, minutes | 0 (assumed) |
-| +0xc0 | `mob_minTownLevelAdjusted` | 1 |
+| +0x00 / +0x08 | `_ID`, as a hash and as text | needed |
+| +0x20 | `populationType`, the tower type | 1 (no tower) |
+| +0x28 | `mob_SpawnMonkey` | empty |
+| +0x40, +0x5c, +0x58 | `mob_SpawnAircraft`, a JSON text with `Aircraft`, `Speed`, `UseParticles` | empty, 1, false |
+| +0x60 | `monkeyMoneyCost` | needed |
+| +0x70 | `bloonstoneCost` | 0 |
+| +0x80 | `productId`. With it, a building isn't in the list of buildings to buy (factory +0x40) | empty |
+| +0x98 | `requiredEvent` | empty |
+| +0xb0 | `timeToBuild`, minutes | needed |
+| +0xc0 | `mob_minTownLevelAdjusted` | needed |
 | +0xd0 | `mob_numAtMinLevel` | -1 |
 | +0xe0 | `levelsPerBuild` | 0 |
-| +0xf0 | `powerUsed` | 0 (assumed) |
-| +0x100 | `xpGivenForBuilding` | 0 (assumed) |
-| +0x1a0 | `requiresMission` (index in the 15-name table at 0x15bc398, 0x861ac4) | empty |
-| +0x1b8 | category: 0 Tower, 1 Upgrade, 2 Special, 3 PVP, 4 Resource, 5 Decorations | |
+| +0xf0 | `powerUsed` | needed |
+| +0x100 | `xpGivenForBuilding` | needed |
+| +0x110 | `mob_inGameTowerCount` | 0 |
+| +0x120 | `mob_footprint`, "WxH" in cells | needed |
+| +0x128 | `requiresTerrain`, then `requiresTerrainProperty`, in one list | needed; empty |
+| +0x140 | `disallowTerrain` | needed |
+| +0x158 | `requiresBuilding` | empty |
+| +0x170 | `upgrades`: the towers whose upgrades are researched here | needed |
+| +0x188 | `buildingUpgrades` | empty |
+| +0x1a0 | `requiresMission` (index in the 15-name table at 0x15bc398, 0x861ac4; unknown names are dropped) | empty |
+| +0x1b8 | `buildingCategory`: 0 Tower, 1 Upgrade, 2 Special, 3 PVP, 4 Resource, 5 Decorations; anything else 2 | needed |
+| +0x1bc | `buildingDisplayCategory`, the same names | needed |
+| +0x1c0 | `decorationCategory`: 0 Path, 1 Decor, 2 Fence, 3 Buildings, 4 Monkeys | -1 |
+| +0x1c8 | made here: `building_<_ID>_l%02i`, the picture by level | |
+| +0x1e0 / +0x208 | `mob_soundEffect` / `particleEmitter` | empty |
+| +0x1f8 | `canBuild` | true |
+| +0x1f9, +0x1fa | `canStore`, `isPath` | false |
+| +0x1fc | `forcedConfiguration` | -1 |
+| +0x200 to +0x205 | `forceNoFlip`, `isFence`, `isWall`, `canBeStackedOn`, `canStackOn`, `hasRiverConfig` | false |
+| +0x206 | `orientations`, bits (0x8f71a8) | 0 |
+| +0x220 | `priority` | false |
+
+Decorations (category 5) are not in the list of buildings to buy either.
 
 ## How many: 0x7157b0
 
@@ -167,8 +193,27 @@ running (0xa5d8dc), and at least 1 waiting.
   0xa70450) adds `xpGivenForBuilding` to the city's **XP debt** (+0xa0, see [rewards.md](rewards.md)).
   Rebuilding therefore gives no net XP. The handler doesn't check whether the building was finished.
 
+Taking a building off the map (0x8ee5bc, close to exact) puts the ground pictures back, stops its spawner, timer and particles,
+and renews the corner pictures of the tiles around it.
+
+## Path pictures: 0x8f511c
+The picture of a path is a number: north 1, east 2, south 4, west 8, plus the corners north-east 0x10, south-east 0x20,
+south-west 0x40, north-west 0x80. A corner counts only when both sides next to it are joined.
+
 ## PvP loss: 0x71ac10
 
 `ApplyReward` passes a damage budget. The city's finished, undamaged Tower buildings are shuffled
 (`std::__rs_get`) and broken one by one (0x77e580), each taking its `monkeyMoneyCost` from the budget, until
 the budget is <= 0. Not in the simulator (no player-vs-player there).
+
+## Item bonus for buildings: 0x71f9d4
+
+An item with the effect `FirstBuildingCapacity` raises the capacity of one building: of all finished buildings of that kind, the one
+that was finished first gets its tier's capacity + the amount. The other ones keep their tier's capacity. (The source is close to
+the original but not exact.)
+
+## A new city's map: 0x7b7ba0
+
+From the village's corner: Windmill (0, 0), Monkey Dart Hall (+4, 0) and (+8, 0), Monkey Town Hall (0, +4), Monkey Bank (0, +8),
+Banana Farm (+4, +4), half full. Every other free cell of the village gets a dirt path, and the city's theme adds its own building.
+0x7b8308 puts the buildings of a saved city back; walls are not restored.

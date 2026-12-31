@@ -1,13 +1,14 @@
 // Reads the graph of a track from its .path file.
-// MATCH 0xa44df8 _ZN18CSparseGraphHelper4LoadER12CJSONWrapperRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEER12CSparseGraphRK4Vec2b
+// MATCH 0xa44df8 _ZN18CSparseGraphHelper4LoadER12CJSONWrapperRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEER12CSparseGraphRK5CVec2b
 // MATCH 0xa45334 _ZN18CSparseGraphHelper10JSONToNodeER12CJSONWrapperRKNSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEER10SGraphNode
 // MATCH 0xa455d0 _ZN18CSparseGraphHelper10JSONToLinkER12CJSONWrapperRKNSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEER10SGraphLink
+// MATCH 0x778dcc _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEEEENS_19__map_value_compareIS7_SD_NS_4lessIS7_EELb1EEENS5_ISD_EEE4findIS7_EENS_15__tree_iteratorISD_PNS_11__tree_nodeISD_PvEElEERKT_
 #include "sparse_graph_helper.h"
 #include "bloon_manager.h"
 #include "logger.h"
 
 const bool CSparseGraphHelper::Load(CJSONWrapper &json, const std::string &name, CSparseGraph &graph,
-                                    const Vec2 &offset, bool reversed) {
+                                    const CVec2 &offset, bool reversed) {
   graph.Clear();
   try {
     json_spirit::mObject file = json.ReadObject(name);
@@ -17,7 +18,7 @@ const bool CSparseGraphHelper::Load(CJSONWrapper &json, const std::string &name,
                         "Graph contains no nodes");
       return false;
     }
-    json_spirit::mArray &array = nodes->second.get_array();
+    const json_spirit::mArray &array = static_cast<const json_spirit::mValue &>(nodes->second).get_array();
     for (size_t i = 0; i < array.size(); ++i) {
       SGraphNode node;
       node.flags = 0;
@@ -27,7 +28,7 @@ const bool CSparseGraphHelper::Load(CJSONWrapper &json, const std::string &name,
     }
     json_spirit::mObject::iterator links = file.find("Links");
     if (links != file.end()) {
-      json_spirit::mArray &array = links->second.get_array();
+      const json_spirit::mArray &array = static_cast<const json_spirit::mValue &>(links->second).get_array();
       for (size_t i = 0; i < array.size(); ++i) {
         SGraphLink link;
         JSONToLink(json, array[i].get_obj(), link);
@@ -36,7 +37,7 @@ const bool CSparseGraphHelper::Load(CJSONWrapper &json, const std::string &name,
     }
     if (reversed) graph.Reverse();
   } catch (std::exception &e) {
-    Logger::Get().Log("Game/Objects/Maps/Paths/Graph/SparseGraphHelper.cpp", __PRETTY_FUNCTION__, 0x48, "%s", e.what());
+    Logger::Get().Log("Game/Objects/Maps/Paths/Graph/SparseGraphHelper.cpp", __PRETTY_FUNCTION__, 0x48, "Failed to load graph. %s", e.what());
     return false;
   }
   return true;
@@ -51,7 +52,7 @@ void CSparseGraphHelper::JSONToNode(CJSONWrapper &, const json_spirit::mObject &
       float x = point[0].get_real();
       float y = point[1].get_real();
       float scale = GetScreenSize().scale;
-      node.points.push_back(Vec2(x * scale, y * scale));
+      node.points.push_back(CVec2(x * scale, y * scale));
     }
   }
   json_spirit::mObject::const_iterator flags = object.find("Flags");

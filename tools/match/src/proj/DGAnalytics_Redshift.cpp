@@ -198,7 +198,7 @@ void DGAnalytics_Redshift::Event(std::string user, const CTrackingEvent &event, 
   item.user = type;
   item.priority = priority;
   Queue(item);
-  if (!paused) events->Send(new CProcessAnalyticsQueueEvent);
+  if (!paused) events->Post(new CProcessAnalyticsQueueEvent);
 }
 
 void DGAnalytics_Redshift::On(CProcessAnalyticsQueueEvent *event, bool *stop) { SendQueue(); }

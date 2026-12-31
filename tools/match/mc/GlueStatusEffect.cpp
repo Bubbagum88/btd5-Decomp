@@ -33,7 +33,7 @@ void CGlueStatusEffect::UpdatePicture() {
       CSprite::SetSprite(slow, false);
     else
       CSprite::SetSprite(fast, false);
-    MoveTo(Vec2(0, -4));
+    MoveTo(CVec2(0, -4));
   } else {
     static SSpriteInfo *slow = textures->GetSpriteInfoPtr("InGame", "glue_effect_01");
     static SSpriteInfo *fast = textures->GetSpriteInfoPtr("InGame", "glue_effect_02");
@@ -41,7 +41,7 @@ void CGlueStatusEffect::UpdatePicture() {
       CSprite::SetSprite(slow, false);
     else
       CSprite::SetSprite(fast, false);
-    MoveTo(Vec2(0, -3));
+    MoveTo(CVec2(0, -3));
   }
 }
 

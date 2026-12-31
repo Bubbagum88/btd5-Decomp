@@ -4,12 +4,14 @@
 // MATCH 0xa3a7dc _ZN14CMultiFireTaskD0Ev
 // MATCH 0xa3a800 _ZNK14CMultiFireTask5CloneEv
 // MATCH 0xa3a860 _ZN14CMultiFireTaskC2ERKS_
-// MATCH 0xa3ac44 _ZN14CMultiFireTask4FireEP6CBloon4Vec2S2_
-// MATCH 0xa3ae3c _ZN14CMultiFireTask5ShootEP6CBloon4Vec2S2_j
+// MATCH 0xa3ac44 _ZN14CMultiFireTask4FireEP6CBloon5CVec2S2_
+// MATCH 0xa3ae3c _ZN14CMultiFireTask5ShootEP6CBloon5CVec2S2_j
 // MATCH 0xa3b3e4 _ZN14CMultiFireTask6UpdateERKf
 // MATCH 0xa3b4b8 _ZN14CMultiFireTask10NextTargetEv
 // MATCH 0xa3b8a4 _ZN14CMultiFireTask9GetTargetEv
 // MATCH 0x4fa7b4 _GLOBAL__sub_I_MultiFireTask.cpp
+// MATCH 0xa3b8ac _ZNSt6__ndk16__treeIP6CBloonNS_4lessIS2_EENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
+// MATCH 0xa3b8f8 _ZNSt6__ndk16__treeIP6CBloonNS_4lessIS2_EENS_9allocatorIS2_EEE12__find_equalIS2_EERPNS_16__tree_node_baseIPvEENS_21__tree_const_iteratorIS2_PNS_11__tree_nodeIS2_SA_EElEESD_RKT_
 #include <boost/system/error_code.hpp>
 #include "constants/pixel_formats.h"
 #include "constants/log_channels.h"
@@ -18,7 +20,7 @@
 #include "movement.h"
 
 unsigned NextHitId();                        // 0xa3be8c
-Vec2 FromAngle(float degrees, float length);  // 0xca6524
+CVec2 FromAngle(float degrees, float length);  // 0xca6524
 
 CMultiFireTask::CMultiFireTask()
     : arc(-1), angle(0), step(0), count(0), interval(-1), aims(true), retargets(false), sharesHits(false), time(0),
@@ -35,7 +37,7 @@ CWeaponTask *CMultiFireTask::Clone() const {
   return t;
 }
 
-void CMultiFireTask::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
+void CMultiFireTask::Fire(CBloon *bloon, CVec2 at, CVec2 dir) {
   MoveTo(at);
   target = bloon;
   direction = dir;
@@ -63,25 +65,25 @@ void CMultiFireTask::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
   Shoot(bloon, at, dir, all ? count : 1);
 }
 
-void CMultiFireTask::Shoot(CBloon *bloon, Vec2 at, Vec2 dir, unsigned shots) {
+void CMultiFireTask::Shoot(CBloon *bloon, CVec2 at, CVec2 dir, unsigned shots) {
   float base = 0;
   if (aims) base = dir.Angle();
   angle += ToDegrees(base);
   bool moab = sharesHits && target && target->GetTypeFlag() >= 0x1000;
   CWeapon *w = weapon;
   float keep = w ? w->left.pierce : 0;
-  Vec2 from = at;
+  CVec2 from = at;
   for (unsigned i = 0; i < shots; ++i) {
     if (count == 0) return;
     if (w) weapon->left.pierce = keep;
     if (muzzles.size()) {
       int m = i % muzzles.size();
-      Vec2 muzzle = muzzles[m];
+      CVec2 muzzle = muzzles[m];
       float a = muzzleAngles[m] + (base + 1.5707964f);
       float length = muzzle.Length();
-      from = at + Vec2(length * Cos(a), length * Sin(a));
+      from = at + CVec2(length * Cos(a), length * Sin(a));
       if (bloon && muzzlesAim) {
-        Vec2 d = bloon->GetPosition() - from;
+        CVec2 d = bloon->GetPosition() - from;
         d.Normalise();
         angle = ToDegrees(d.Angle());
       }
@@ -93,7 +95,7 @@ void CMultiFireTask::Shoot(CBloon *bloon, Vec2 at, Vec2 dir, unsigned shots) {
         return;
       }
       targeted.insert(bloon);
-      Vec2 d = bloon->GetPosition() - GetPosition();
+      CVec2 d = bloon->GetPosition() - GetPosition();
       d.Normalise();
       angle = ToDegrees(d.Angle());
     }

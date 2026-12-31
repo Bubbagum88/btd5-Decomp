@@ -6,6 +6,7 @@
 #include "json_reader.h"
 #include "profile.h"
 #include "rndm.h"
+#include "round_mods.h"
 
 namespace ticpp { class Document; }
 class CFilePolicy;
@@ -33,18 +34,6 @@ struct SMonkeyCityRoundsData {
   bool contested;         // +0x14
   bool skipEven, skipEven2;   // even rounds are left out
   bool longGame;          // like contested: 200 more rounds
-};
-
-struct SRoundMods {
-  SRoundMods()
-      : start(0), rounds(0), budgetScale(1), unknownc(0), customWaves("[]"), customRounds("[]"), camo(1), regen(1) {}
-  int start, rounds;
-  float budgetScale;
-  int unknownc;
-  std::string customWaves;   // +0x10, JSON, "[]" for none: waves put on top of the made ones
-  std::string customRounds;  // +0x28, JSON, "[]" for none: used in place of made rounds
-  std::vector<int> list40;
-  int camo, regen;        // +0x58, 0 never, 1 as generated, 2 always
 };
 
 struct Wave {
@@ -101,6 +90,12 @@ struct RoundTheme {
   int minMOABRound;          // +0x1a0
   bool isMVM, isMVB;         // +0x1a4, Monkey vs Monkey, Monkey vs Boss
   int requiredResearch;      // +0x1a8, bloon research level
+  int CashStepAt(int kind, int round, int extra) const {
+    int step = 4;
+    for (; step > 0; --step)
+      if (cash[step][kind].startsAt + extra < round) break;
+    return step;
+  }
   CashStep cash[5][3];       // +0x1ac, per step: Normal, Hardcore, BloonBeacon
 };
 
@@ -114,7 +109,7 @@ struct ContestedLevel {
 class CRoundGeneratorV2 {
 public:
   json_spirit::mObject GenerateRounds(SMonkeyCityRoundsData data, SRoundMods mods);
-  Round GenerateRound(int budget, int round, const SMonkeyCityRoundsData &data, const SRoundMods &mods, int total, int *firstZOMG);
+  struct Round GenerateRound(int budget, int round, const SMonkeyCityRoundsData &data, const SRoundMods &mods, int total, int *firstZOMG);
   double EasyBoost(int difficulty, int round) const { return sqrt((double)(MIN(theme.easyMaxDifficulty, difficulty) * 2)) - round; }
   Spacing PickSpacing() const {
     double r = random->Unit();
@@ -132,6 +127,7 @@ public:
   float ContestedDifficulty(int level) const {
     return contestedLevels[level < (int)contestedLevels.size() ? level : contestedLevels.size() - 1].difficulty;
   }
+  const RoundTheme *GetTheme(int id) const { return id >= 0 && (unsigned)id < themes.size() ? &themes[(unsigned)id] : 0; }
   int PickTheme(float difficulty, unsigned random) const;
   std::vector<int> AffordableBloons(int budget) const;
   std::vector<int> RoundBudgets(int rounds, float difficulty, float scale) const;

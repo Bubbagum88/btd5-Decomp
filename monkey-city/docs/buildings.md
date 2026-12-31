@@ -41,16 +41,16 @@ For each object in `Upgrades`:
 3. Each tier is a 200-byte object built by **0x6e1700**, pushed in order (path 1 tiers 1–4, then path 2);
    the definition (`_ID`, tiers, tower type) is built by 0x7a3908 and stored under `_ID` (0x6e21b4).
 
-Quirk: the id string and the five ints are locals zeroed **once per record**, before the path/tier loops. A key
-missing from one tier keeps the previous tier's value (even across paths). The four lists are fresh for every
-tier. The shipped data has every key, so this only matters for edited data.
+The id string and the five ints are locals zeroed **once per record**, before the path/tier loops. That never shows,
+because a missing key ends the load (below). The four lists are fresh for every tier.
 
 Not read: `building` and `pathNTierM_iconClassName` (no string in the binary for `iconClassName`; `building` is
-not referenced by this loader). Which building researches a tower's upgrades must therefore come from somewhere
-else (not traced; likely the building definition's `upgrades` list in `BuildingData.json`).
+not referenced by this loader). Which building researches a tower's upgrades comes from the building
+definition's `upgrades` list ([city-economy.md](city-economy.md)).
 
-Assumed: a missing key does not throw. The int reader (0x66ba70 → 0x673338) throws on a missing key unless the
-reader's optional flag (+0x20) is set; which mode this loader uses was not traced.
+A missing key throws: the reader's optional flag (+0x20) is false here, and 0x66ba70 throws then. The loader catches it
+outside of its loops and writes a log line, so that record and **everything after it in the file** is not loaded. All the
+loaders of definitions work like this. The shipped files have every key.
 
 ## `ResourceUpgrades.json`: `CResourceBuildingUpgradeDefinitionFactory::Load` (0x6d9518)
 
@@ -59,8 +59,23 @@ For each object in `ResourceUpgrades`: `_ID`, `building`, then `_tierCount` (int
 `Cost`, `RequiredLevel`, `Value`, `TimeToUpgrade`, `XP`. Each tier is a 0x60-byte object.
 
 The `building` string is stored as its 32-bit **FNV-1a** hash (0x788180 → 0xc7bdbc: `h = 0x811c9dc5`, then for
-each byte up to the NUL `h = (h ^ b) * 0x01000193`). The same per-record carry applies: the five ints are
-zeroed once per record, before the tier loop.
+each byte up to the NUL `h = (h ^ b) * 0x01000193`). A missing key ends the load here too.
 
 Shipped data: 5 records. BiggerPlantation (Banana Farm), BiggerWindmill and BiggerWatermill have 2 tiers,
 BloontoniumGeneration (Bloon Inflation Factory) has 1 and BiggerVault (Monkey Bank) has 4.
+
+## `BloonResearch.json`: `CBloonResearchDataFactory::Load` (0x6c3bb4)
+
+For each object in `Data`: `_ID` (one of the ten names below), then `cashCost`, `bloonstoneCost`, `requiresMTL` (city level),
+`mustHaveBy`, `time`, `xpGiven` and `requiresBuilding` (stored as its hash). Every key is needed.
+
+| # | Name | Bloon flag (0x77c610) |
+|---|---|---|
+| 0 | FastBloons | 0x20 |
+| 1 | ThermalBloons | 0x100 |
+| 2, 3, 4 | HeavyBloonArmour, RubberRepair, CamoModTech | 0x200 |
+| 5 | MultilayerTech | 0x400 |
+| 6 | CeramicBloonConstruction | 0x800 |
+| 7, 8, 9 | MOAB, BFB, ZOMG | 0x1000, 0x2000, 0x4000 |
+
+Any other value gives 8. Source: `tools/match/mc/BloonResearch.cpp`, `BloonResearchFactory.cpp`.

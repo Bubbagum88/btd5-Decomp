@@ -8,15 +8,15 @@
 // MATCH 0xa46860 _ZThn56_N17CBeeSwarmMovementD0Ev
 // MATCH 0xa46724 _ZN17CBeeSwarmMovementD2Ev
 // MATCH 0xa46888 _ZNK17CBeeSwarmMovement5CloneEv
-// MATCH 0xa469e0 _ZN17CBeeSwarmMovement2OnEP17CBloonPoppedEventPb
-// MATCH 0xa46b40 _ZThn24_N17CBeeSwarmMovement2OnEP17CBloonPoppedEventPb
-// MATCH 0xa46b48 _ZN17CBeeSwarmMovement2OnEP19CBloonUpgradedEventPb
-// MATCH 0xa46ca8 _ZThn56_N17CBeeSwarmMovement2OnEP19CBloonUpgradedEventPb
-// MATCH 0xa46cb0 _ZN17CBeeSwarmMovement2OnEP18CBloonEscapedEventPb
-// MATCH 0xa46cd0 _ZThn40_N17CBeeSwarmMovement2OnEP18CBloonEscapedEventPb
+// MATCH 0xa469e0 _ZN17CBeeSwarmMovement11HandleEventEP17CBloonPoppedEventRb
+// MATCH 0xa46b40 _ZThn24_N17CBeeSwarmMovement11HandleEventEP17CBloonPoppedEventRb
+// MATCH 0xa46b48 _ZN17CBeeSwarmMovement11HandleEventEP19CBloonUpgradedEventRb
+// MATCH 0xa46ca8 _ZThn56_N17CBeeSwarmMovement11HandleEventEP19CBloonUpgradedEventRb
+// MATCH 0xa46cb0 _ZN17CBeeSwarmMovement11HandleEventEP18CBloonEscapedEventRb
+// MATCH 0xa46cd0 _ZThn40_N17CBeeSwarmMovement11HandleEventEP18CBloonEscapedEventRb
 // MATCH 0xa46cf4 _ZN17CBeeSwarmMovement5OnHitEP6CBloon
 // MATCH 0xa46d88 _ZN17CBeeSwarmMovement10LoseTargetEv
-// MATCH 0xa46d94 _ZN17CBeeSwarmMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
+// MATCH 0xa46d94 _ZN17CBeeSwarmMovement5StartEP11CWeaponTaskP6CBloonR5CVec2S5_
 // MATCH 0xa46ea4 _ZN17CBeeSwarmMovement6UpdateERKf
 // MATCH 0xa47200 _ZN17CBeeSwarmMovement10FindTargetEv
 // MATCH 0xa4763c _ZN17CBeeSwarmMovement9GetTargetEv
@@ -49,7 +49,7 @@ CWeaponTaskMovement *CBeeSwarmMovement::Clone() const {
   return m;
 }
 
-void CBeeSwarmMovement::On(CBloonPoppedEvent *event, bool *stop) {
+void CBeeSwarmMovement::HandleEvent(CBloonPoppedEvent *event, bool &stop) {
   if (event->bloon != target) return;
   if (NextOf(event)) {
     CBloon *next = NextOf(event);
@@ -60,7 +60,7 @@ void CBeeSwarmMovement::On(CBloonPoppedEvent *event, bool *stop) {
       CProjectile *p = static_cast<CProjectile *>(t);
       p->pierce = 1;
       p->MoveTo(target->GetPosition());
-      p->Fire(target, target->GetPosition(), Vec2(0, 0));
+      p->Fire(target, target->GetPosition(), CVec2(0, 0));
       p->Hit(target);
       target->ApplyStatus(new CBeeTarget(), false);
       return;
@@ -73,7 +73,7 @@ void CBeeSwarmMovement::On(CBloonPoppedEvent *event, bool *stop) {
   LoseTarget();
 }
 
-void CBeeSwarmMovement::On(CBloonUpgradedEvent *event, bool *stop) {
+void CBeeSwarmMovement::HandleEvent(CBloonUpgradedEvent *event, bool &stop) {
   if (event->bloon != target) return;
   if (NextOf(event)) {
     CBloon *next = NextOf(event);
@@ -84,7 +84,7 @@ void CBeeSwarmMovement::On(CBloonUpgradedEvent *event, bool *stop) {
       CProjectile *p = static_cast<CProjectile *>(t);
       p->pierce = 1;
       p->MoveTo(target->GetPosition());
-      p->Fire(target, target->GetPosition(), Vec2(0, 0));
+      p->Fire(target, target->GetPosition(), CVec2(0, 0));
       p->Hit(target);
       target->ApplyStatus(new CBeeTarget(), false);
       return;
@@ -97,14 +97,14 @@ void CBeeSwarmMovement::On(CBloonUpgradedEvent *event, bool *stop) {
   LoseTarget();
 }
 
-void CBeeSwarmMovement::On(CBloonEscapedEvent *event, bool *stop) {
+void CBeeSwarmMovement::HandleEvent(CBloonEscapedEvent *event, bool &stop) {
   if (event->bloon == target) LoseTarget();
 }
 
 void CBeeSwarmMovement::OnHit(CBloon *bloon) {
   if (target == bloon && target && !task->done) {
     state = kOnBloon;
-    direction = Vec2(0, 1);
+    direction = CVec2(0, 1);
     direction.Normalise();
     task->SetDirection(direction);
   }
@@ -115,7 +115,7 @@ void CBeeSwarmMovement::LoseTarget() {
   state = kWandering;
 }
 
-void CBeeSwarmMovement::Start(CWeaponTask *t, CBloon *bloon, Vec2 &at, Vec2 &dir) {
+void CBeeSwarmMovement::Start(CWeaponTask *t, CBloon *bloon, CVec2 &at, CVec2 &dir) {
   CWeaponTaskMovement::Start(t, bloon, at, dir);
   if (!started) {
     CObserver<CBloonPoppedEvent>::Observe(task->systems->events);
@@ -138,7 +138,7 @@ void CBeeSwarmMovement::Update(const float &dt) {
       direction = target->GetPosition() - task->GetPosition();
       direction.Normalise();
       task->SetDirection(direction);
-      Vec2 step = direction * speed * dt;
+      CVec2 step = direction * speed * dt;
       task->MoveTo(step + task->GetPosition());
       if ((target->GetPosition() - task->GetPosition()).Dot(direction) < 0) task->MoveTo(target->GetPosition());
     } else if (state == kOnBloon) {
@@ -151,7 +151,7 @@ void CBeeSwarmMovement::Update(const float &dt) {
       direction.y = RandomSigned(t);
       turnsIn = RandomTurnTime(t);
     }
-    Vec2 step = direction * speed * dt;
+    CVec2 step = direction * speed * dt;
     task->MoveTo(step + task->GetPosition());
     task->SetDirection(direction);
     task->SetAngle(direction.Angle());  // radians, where SetAngle takes degrees

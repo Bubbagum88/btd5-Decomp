@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-31: 1,908 game functions (617.0 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-31: 5,367 game functions (1,446.3 KB) match byte for byte, and 5,671
 library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
 apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
@@ -44,7 +44,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 
 | Unit | Covers |
 |---|---|
-| `BloonsMonkeyCityFixedFormulae.cpp` | capture cash, XP, Bloonstones, Bloontonium, tiers, Bloonstone prices |
+| `BloonsMonkeyCityFixedFormulae.cpp` | capture cash, XP, Bloonstones, Bloontonium, tiers, Bloonstone prices, battle worth, prizes of events |
 | `Tile.cpp`, `TileSort.cpp`, `TileDefinition.cpp`, `TileGrid.cpp`, `OwnedTiles.cpp` | all of `CTile`: difficulty, rewards, drawing; tracks, neighbours, owned tiles |
 | `CityManager.cpp`, `Buildings.cpp`, `BuildingTimer.cpp`, `CollectionTimer.cpp`, `City.cpp`, `Currency.cpp`, `Research.cpp` | building counts and limits, build blockers, timers, farm and factory income, tower research, city XP and levels, cash and Bloonstone changes |
 | `TerrainGenerator.cpp`, `TerrainSeeds.cpp`, `Perlin.cpp` | the whole city map generator: seeds, noise, tile grid, `Generate` (8,200 bytes) and its 16 steps |
@@ -55,15 +55,28 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `Aircraft.cpp`, `PursuitInfo.cpp` | planes, helicopters, the Chinook ([aircraft.md](aircraft.md)) |
 | `Shapes.cpp` | boxes, circles, lines and rays ([hit-shapes.md](hit-shapes.md)) |
 | `GameRules.cpp`, `Knowledge.cpp`, `UpgradeMask.cpp` | tower and upgrade prices in a battle, bloon health and speed scaling, knowledge ranks |
-| `AttackTilePanel.cpp`, `MVMTile.cpp` | difficulty and capture tier of an attack, when it can be skipped |
+| `AttackTilePanel.cpp`, `MVMTile.cpp` | difficulty and capture tier of an attack, when it can be skipped (`CAttackData` in the binary) |
 | `UpgradeStatus.cpp` | whether an upgrade can be bought in a battle |
 | `GeneratorXml.cpp` | the loader of `RoundGenerator.xml`, with its name lookups, the sort of the themes and the XML helpers it uses |
-| `RoundGenerator.cpp`, `RoundManager.cpp`, `RoundSpawner.cpp` | the round generator: theme, round count, budgets, affordable bloons, `GenerateRounds` (7,904 bytes); all of the round manager and the round spawner |
+| `RoundGenerator.cpp`, `RoundManager.cpp`, `Round.cpp` | the round generator: theme, round count, budgets, affordable bloons, `GenerateRounds` (7,904 bytes); all of the round manager and the round spawner |
 | `SetupTileBattle.cpp`, `ContestedManager.cpp`, `BattleLookup.cpp`, `RulesWriter.cpp` | everything a tile battle starts with ([special-battles.md](special-battles.md)), the JSON rules it writes |
 | `BuildTowerPool.cpp`, `BuildingLookup.cpp`, `ResearchDone.cpp`, `BuildingDone.cpp` | which towers a battle offers; what happens when a building, repair, resource upgrade, bloon research or tower upgrade is finished |
 | `SkipBattle.cpp`, `TileReward.cpp`, `SpecialItems.cpp` | skipping a battle, paying the reward, the items of chests and their bonuses |
 | `TowerFactory.cpp`, `Factories.cpp`, `BaseFactory.cpp`, `BloonAbilityFactory.cpp` | towers, bloons and abilities from their files ([loaders.md](loaders.md)), making and upgrading towers ([upgrades.md](upgrades.md)) |
 | `WeaponFactory.cpp`, `WeaponTaskNode.cpp`, `UpgradeFactory.cpp` | weapons, their tasks and movements, and upgrades from their files ([weapon-files.md](weapon-files.md)); `ReadTask` 0x6f8854 (30.5 KB) is the largest match so far |
+| `BuildingDefinitionFactory.cpp`, `BuildingDefinition.cpp`, `ResourceBuildingUpgradeFactory.cpp`, `TowerBuildingUpgradeFactory.cpp`, `BloonResearch.cpp`, `BloonResearchFactory.cpp`, `SpecialMissionFactory.cpp`, `KnowledgeBountyFactory.cpp` | files of the city: buildings and where they stand, upgrades, research, special missions, Knowledge bounties. `CBuildingDefinitionFactory::Load` 0x6c4ebc is 16.3 KB |
+| `SpecialItemLoader.cpp`, `TerrainDefinitions.cpp`, `TerrainDefinitionManager.cpp`, `TerrainNames.cpp` | special items, terrains, special terrains and the difficulty of the tracks from their files, and the name lookups |
+| `PlayerProfile.cpp`, `SavedProfile.cpp`, `SavedCity.cpp`, `SavedParts.cpp`, `JSONArchive*.cpp` | the player's profile, reading it and its cities from JSON |
+| `SavedProfileWriter.cpp`, `SavedPartsWriter.cpp`, `SavedProfileFile.cpp`, `CityStateFile.cpp`, `ProfileCopy.cpp` | writing the profile, its encrypted text, the city's binary file |
+| `ProfileControl.cpp`, `ProfileLoad.cpp`, `ProfileUpload.cpp`, `CloudCallbacks.cpp`, `SettingsFiles.cpp` | the thread that saves the profile, loading it, its upload, the settings files |
+| `GameScreenStart.cpp`, `GameScreenEvents.cpp`, `GameScreenUpdate.cpp` | the game screen: setup of a tile battle, every event, the step of 1/60 s, drawing ([battle-screen.md](battle-screen.md)) |
+| `GameProfileLoad.cpp`, `BinaryHeap.cpp` | reading `Game.save`; the queue of popups |
+| `Observers.cpp`, `SharedData.cpp` | templates only: the listener of each event type, `boost::make_shared` for each kind of data |
+| `GameProfile.cpp`, `TowerPlacementScreen.cpp` | a battle's state, placing towers |
+| `CityState.cpp`, `ObjectCells.cpp`, `CityCamera.cpp`, `CityView.cpp`, `PlaceOnMap.cpp` | a city's state and cells, path pictures, tiles in view, fog, taking a building off the map |
+| `CityManagerMain.cpp`, `CityManagerTiles.cpp`, `CityManagerBuildings.cpp`, `CityManagerLoad.cpp`, `CityManagerPlace.cpp`, `CityManagerCounts.cpp`, `CityManagerTileCounts.cpp`, `CityManagerItems.cpp` | `CCityManager`: loading of a city, attacks on it, placing, removing and upgrading of buildings, the counts behind quests, limits and research |
+| `BattleRewards.cpp`, `CityBuilder.cpp` | what a battle pays ([rewards.md](rewards.md)); the buildings of a new city and of a saved one ([city-economy.md](city-economy.md)) |
+| `GameRuleFactory.cpp`, `GameSetupFactory.cpp`, `RoundFactory.cpp`, `KnowledgeFactory.cpp`, `TowerModifierReader.cpp` | rules, setup and rounds of a game mode ([battle-files.md](battle-files.md)); Monkey Knowledge and tower modifiers ([knowledge.md](knowledge.md)) |
 | `JsonReader.cpp`, `JsonPropertyReader.cpp`, `FlagStringConvertor.cpp` | `JSON_PropertyReader`: values by name or index, with adjustments put on top |
 | `StatusEffect.cpp`, `StatusEffects.cpp`, `BeeSting.cpp`, `NapalmStatusEffect.cpp`, `StunStatusEffect.cpp`, `DazeStatusEffect.cpp`, `ContestedTerritoryStatusEffect.cpp`, `CrippleMOABEffect.cpp`, `DamageMultiplierStatusEffect.cpp`, `GlueStatusEffect.cpp`, `IceStatusEffect.cpp`, `ModifySpeedStatusEffect.cpp`, `MoveOnCurveStatusEffect.cpp`, `MoveToPathStatusEffect.cpp` | what a shot leaves on a bloon ([status-effects.md](status-effects.md)) |
 | `RegenStatusEffect.cpp`, `ShredBloon.cpp`, `VacStatusEffect.cpp`, `WeaponStatusEffect.cpp`, `ViralFrostStatusEffect.cpp` | regrow, Bloonchipper, vacuum, effects that fire weapons, viral frost |
@@ -83,7 +96,7 @@ Same logic, not the same bytes yet (`NEAR`):
 | `CRoundGeneratorV2::GenerateRound` 0x84b2f8 | 51 of 2,257, order of instructions and choice of registers in 4 places |
 | `CRoundGeneratorV2::ParseGeneratorXML` 0x8443fc | 2 of 2,710, one swapped pair before the call of `std::sort` |
 | `SetupTileBattle` 0xa67370 | same steps and frame; in the first half some values are in other registers or on the stack, the second half is identical |
-| `ContestedManager::GetRoundsToBeat` 0x732bc0 | the original loads one pointer again |
+| `CContestedTerritoriesManager::GetRoundsToBeat` 0x732bc0 | the original loads one pointer again |
 | `Perlin::Perlin` 0x85ad30 | 11 of 159, when the generator's log flag is loaded |
 | `CTerrainGenStep_Specials::Place` 0x868d34 | 178 of 325, shape of the loop that tests for free tiles of a large special |
 | `CContestedTerritoryStatusEffect::OnApply` 0x901264 | 7, two stack slots are swapped |
@@ -110,6 +123,12 @@ Same logic, not the same bytes yet (`NEAR`):
 | `CBloonAbilityFactory::Create` 0x6bf674 | 27, when a list is cleared |
 | `CMap::GetBounds` 0x7ba6a4, `LoadDefinition` 0x7ba8a0 | 1 and 14 |
 | `CWeaponFactory::ApplyUpgrade` 0x7018a4 | 1 of 756 |
+| `CRoundFactory::Create` 0x6db16c | 8 of 660, two registers swapped |
+| `CTowerFactory::ReadTowerTargetingFilter` 0x6e9144 | 2 of 193, which register holds the 0 |
+| `CMonkeyKnowledgeFactory::Load` 0x6d57b4, its map node 0x6d7c70 | 247 of 1,687, same instructions with other registers; 32 of 86, order |
+| `CGameScreen::HandleEvent(CRoundEndedEvent)` 0xae1c4c | about 60 of 1,433, other registers and block order |
+| `CGameScreen::IsLoaded` 0xae55dc | 4, `ccmp` instead of two branches |
+| `CGameProfile::Load` 0x7efdd4, `SetupGameRules` 0xad8f08, `MakeProfile` 0xad93cc | order of blocks and stack slots |
 | `CTowerFactory::Instantiate` 0x6e7d80 | same instructions, 24 bytes longer: copies between registers and the order of blocks |
 
 Seen on the way:
@@ -315,6 +334,98 @@ What usually decided the last differing words:
 - **Last `case`.** Its place in the source decides the layout of the blocks and which endings are shared.
 - **Order of zeros.** Of several locals that start at zero, the first one's register is shared by the others.
 - **Small structs.** One with a constructor is aligned to 8 bytes where an array of the same size isn't.
+- **Loaders with `e.what()`** have `try { ... } catch (JSON_PropertyException &e) { log }` and return what was read so far. What
+  stands before the `try` decides the order of the landing pads.
+- **`and w8,w0,#1; tbz`** after a call that returns `bool`: an early exit (`return`, `continue`). Without the `and`: a nested `if`.
+- **Vector range functions.** Four arguments: `insert`. Three: `assign`, or a member assigned in the constructor's body.
+- **`fmaxnm`** is `x > c ? x : c`. `std::max` with a literal goes through a temporary and gives `csel`.
+- **Inline helpers can cost.** `if (a) x.p = &v; else x.Set(v);` written out in full each time matched where a helper gave other schedules.
+- **A string argument that isn't destroyed after the call**: the called function was visible, so it is `inline` in a header.
+- **Zeroing of a map's whole node** that isn't cut short: the value has a constructor of its own. With an implicit one, clang zeroes the
+  value apart. Marking the constructor `inline` raises the size limit for inlining it.
+- **A loop counter kept apart from its `+ 1`** (`add w26,w25,#1`): the loop runs `for (int i = 1; i <= n; ++i)` and the body uses `i`.
+- **A constructor inlined as zeroing, then a call with (this, text), and a handler that joins the code again before the destructor**:
+  `Archive a; try { a.Open(text); a >> value; } catch (X &) {}` in the body itself. A helper function puts the object elsewhere in the frame.
+- **Copy assignment (`assign`) where a move would do**: the class declares its destructor.
+- **The rest of a long loop body behind a check**: `if (known) continue;` and a nested `if` give the same instructions but other
+  registers and landing pads. Try it early for a large loop.
+- **`b.eq` against the vector's end instead of `b.hs`** in `push_back`: the argument is a named variable (`const T &`), so the element
+  type is the variable's type, enums included. A temporary gives `b.hs`.
+- **`cmp begin, end` with `begin` first** is `empty()`, `size() == 0` compares the other way around.
+- **A map walk that copies the iterator before the climb** is `it++`, not `++it`.
+- **An element's struct of two ints moved as one 64-bit register**: it is copied first, then added to (`GridPoint(p) + GridPoint(x, y)`).
+- **Tools:** `trc.py` and `trace.py` (in the project files, `match-tools`) run a function's instructions without its branches and list the calls with the
+  texts and stack offsets of their arguments: JSON keys that the compiler wrote as numbers, and a wrong order of the variables.
+- **`std::string x = "";` and `std::string x;`** set up the variable at different places.
+- **An obfuscated number:** `Set(v)` reads `v` again after `rand()`, `= v` reads it once, `x += v` evaluates `v` before its own `Get`.
+- **An inlined search with swapped compare operands:** `infos.find(x) == infos.end()` in place, or a helper that takes the key by value.
+- **`if (a == X || b == Y) {...}` and `if (a != X && b != Y) continue;`** differ in the first branch; `if (city) {...} return false;` and
+  `if (!city) return false;` differ in where the shared clean-up stands.
+- **`bus->Post(new X)`** loads the bus first, `X *e = new X; bus->Post(e);` loads it last.
+- **A vector that is copied where a move would do:** the function returns `const std::vector<T>`.
+- **A pair and a struct with the same two members** give other code in `std::sort` and `std::swap`: `std::pair` swaps member by member.
+- **A small function that the caller doesn't inline** stands in another source file: split the file there.
+- **Stack slots follow the order in which the code first needs them.** A variable declared before the reads and set after them has its
+  slot above the temporaries of the reads.
+- **`SetObject` twice in a row** in a loader is real: the original repeats lines like that.
+- **`v.push_back(x)` that takes the rvalue path** (`b.hs`) although `x` is a variable: the element type differs from the type of `x`.
+- **`sbfiz x,#3,#32` before a vector index:** the coordinates are cast to `short` and multiplied with an `unsigned short` width.
+- **A loop entry test like `x-5 <= x+5` that stays in the code:** the arithmetic is unsigned.
+- **A block that returns 0 and stands after the body:** `__builtin_expect(cond, 1)`.
+- **Extra selector moves in the landing pads** mean a `try`/`catch` in the function, also when the `catch` itself is not visible.
+- **`if ((a && x) || (b && y))`** in one condition and two separate `if`s differ in how the loop around them is unrolled.
+- **An inlined helper that takes its bounds by reference** keeps loop guards that are removed otherwise.
+- **`actor->Stop()` with `if (shared_ptr s = weak.lock()) s->Stop();` inside** has one null test less than the same line in place.
+- **`it++` of a set iterator** leaves a copy of the old one (`mov x13, x10`).
+- **`mul` or `add` with swapped operands:** the values are unsigned, or pass through a small inline function (`UnsignedProduct`).
+- **`return std::move(x);`** copies where `return x;` builds in place.
+- **Default arguments** (`std::string a = std::string()`) moved into a member zero the string with overlapping stores.
+- **A small struct returned by value** from an inline getter (`GetFlags().offline`) is loaded whole as one integer.
+- **`case` order** decides the order of compares in the search tree and the block layout.
+- **`if (a) { ...; return X(); } ... return X();`** keeps two branches where `if`/`else` gives a `csel`.
+- **A condition through a small static helper** keeps its own address computation.
+- **Templates and the small functions they call** have to be in different files, or they are inlined.
+- **`x.Set(expr)`** keeps the temporary in the caller's frame, `x = expr` doesn't.
+- **A default argument that is a temporary** has no destructor code when the called member is inline in the same file.
+- **A member of type `std::pair`** isn't merged into the `memcpy` of its neighbours in an implicit copy.
+- **Names moved into a value** (`std::string n` + `std::move`) zero the source once more than a copy.
+- **`if (!element || Enter())` with one body** and an `if`/`else` with two bodies: both occur in the archive templates.
+- **Two copies of one template at two addresses** are usually its const and non-const version.
+- **`const` and non-const `get_obj`/`get_array`** of a JSON value are two instantiations; check which address is called.
+- **`NamedValue<int>("X", int(member))`** puts the number below the text on the stack; a named local doesn't.
+- **An object declared outside `try`** with its work inside decides the landing pads.
+- **`push_back(lvalue)`** compares the capacity with `!=`, `push_back(rvalue)` with `<`.
+- **`x + width * y` or `y * width + x`** changes the operand order of the `madd`.
+- **`if (f()) { ...; return true; } return false;`** or an early return: only one has the `and w8, w0, #1`.
+- **Big implicit copy constructors** match at once when all member types and groupings are right (`CPlayerProfile`, 11 KB): an array is
+  copied in a loop, a nested struct can have its own copy function, plain neighbours are one `memcpy`.
+- **Unknown globals** are read through the GOT when declared with default visibility and with `adrp`+`add` when hidden.
+- **A lock scope written out in each place** and a small inline helper differ: the helper's stack slots move to the top of the frame.
+- **Landing pads** tell which file pointers are `std::unique_ptr` and which are raw with a `delete`.
+- **`const char *a[3]; a[0] = ...;`** fills at run time, an initializer copies a constant.
+- **Order of declaration** of a loop's counter and its result decides their registers.
+- **`x.size() == 0` or `x.empty()`** changes compare operands and branch order.
+- **An explicit template specialization** drops unused parameters at its calls unless it is marked `inline`.
+- **boost::bind functors** need `typedef void result_type;` and a constructor in another source, or it gets inlined.
+- **Include order:** boost thread and chrono before `mc_min.h`, `json_reader.h` before anything that includes json_spirit.
+- **A name lookup by length and `memcmp`** is a loop over `static const char *const names[]` with `if (name == names[i])`.
+- **`and w8, w0, #1` before `tbz`:** the condition is written negated.
+- **A member that is read once** is a by-value parameter, read twice a `const T &`. The same holds for a getter that returns a small
+  struct: call it twice to keep the order of the stores.
+- **`size_t n = v.size(); i < n`** gives `sub`/`asr`/`cbz`, `i < v.size()` gives `cmp`/`b.eq`.
+- **`cmp` + `ccmp`** on a pointer: `cond ? static_cast<T *>(p) : 0` with a test after it.
+- **A null check left around `dynamic_cast`:** the cast sits in a small template member of the event.
+- **Two loads merge** into a wider one unless a loop (`for (path = 0; path < 2; ++path)`) unrolls late. Two stores of `false` merge too:
+  the source has them apart.
+- **`a - CVec2(0, 1)`** adds only y, **`a + CVec2(1, 0)`** also adds 0 to y.
+- **Fields stored before the vtable pointer:** a base class holds them (`CBaseRoundEvent`).
+- **A `case` that falls through** keeps the order of the blocks: `ProcessGame` 0xadd3bc has one.
+- **Stores of a local that nothing reads:** the local is a struct whose first member is passed on. All `Update(const float &)` get such a time
+  struct; the sources name only its first member.
+- **`delete` macros** take their argument three times, so `SAFE_DELETE(v[i--])` counts three.
+- **One vtable offset too few in a destructor:** a base class has one more virtual function than declared.
+- **`extern` through the GOT** needs default visibility; type info is hidden once the class has only inline virtual functions.
+- **Observer base:** `HandleEvent(T *, bool &)` calls `HandleEvent(T *)`, both virtual with a body. `Observers.cpp` has all event types.
 
 ## Start-up code
 Nearly every file of the game has a function that fills the constants of the headers it includes (`_GLOBAL__sub_I_<file>`), at
@@ -327,6 +438,11 @@ texture formats, easing curves, terrains, special items, building kinds, sounds,
   list shows where each file begins, how many files there are between two known ones, and what they include. 35 of them in a row
   are the weapon tasks, in alphabetical order.
 - A source that has its start-up function also gets the right addresses for its statics.
+
+## Finding templates
+`tools/match/propagate.py --game mc [files]` follows the calls of functions that match and adds the templates and small functions they
+call, when the object has them with the same code. The address comes from the call, so same-sized copies can't be mixed up.
+The first run over all sources added 311 functions. Run it after every new source, then the full `match.py`.
 
 ## Library code
 `tools/match/libfind.py` compiles nothing itself: it takes object files, masks the

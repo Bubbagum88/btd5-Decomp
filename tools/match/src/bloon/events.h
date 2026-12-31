@@ -16,7 +16,7 @@ public:
 };
 #endif
 
-void LogProblem(int level, const char *text, const char *file, const char *function, int line);  // 0xb66724
+void LogProblem(int level, const char *text, const char *file, const char *function, int line);  // 0x752920
 
 template <class T> class CObserver : public IObserver {
 public:

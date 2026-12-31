@@ -115,11 +115,13 @@ flag, `CTowerTargetingFilter::GetProperty` 0x439168) to group 1.
 
 * **Shop prototype** (end of `CreateFromJSON` 0x3d4a9c): every name in the profile's specialty
   list (profile +0x2e8) at **level 1, skipEnds 0**: tiers I and X, i.e. Cost x0.95 for the
-  building's tower and x1.05 for its rival. That is the only place tier I / X apply.
+  building's tower and x1.05 for its rival.
 * **Placed tower** (`CreateTower` 0x3d9b40): every name at its profile level (map +0x268,
-  `GetSpecialtyLevel` 0x4a762c, 0 if missing) with **skipEnds 1**, so tier I and X are dropped and
-  tiers II..IV act. The placed tower's stack is new (the ctor builds it), not copied from the
-  prototype.
+  `GetSpecialtyLevel` 0x4a762c, 0 if missing) with **skipEnds 1**, which adds
+  tiers II..IV. Before that it copies the prototype's modifier stack (`modifiers = from->modifiers`: groups at
+  0x3d9d44-0x3d9d48, owner at 0x3d9d60), and that copy already holds I and X. So a placed tower has the x0.95 or
+  x1.05 on Cost too, and its upgrades cost 5 % less or more. (Corrected 2026-12-31 from the matched source
+  `tools/match/src/loaders/TowerFactory.cpp`; this file used to say that the stack started empty.)
 
 **Per-shot weapon modifiers (`WeaponSlotIndex`, `Period`).** `CSpecialtyFactory::vf5`
 (0x3cec7c) parses each `TowerModifiers` entry's `Modifier` and `TargetingFilter`, then looks for
@@ -207,6 +209,13 @@ cases swapped.)
 So each player's specialties, premiums and labs reach only the towers that player places; both
 sets are active in one game, each on its owner's towers. The shop prototype (`vf5` 0x3d4a9c) uses
 the local profile only, so shop prices show the local specialties.
+
+That holds for tiers II..IV only. Tiers I and X come with the prototype, which is always built from the local
+profile, so the partner's towers copy the **local** player's I and X on this device.
+
+Everything made by name goes the same way: 0x3e2730 fetches the prototype and calls `CreateTower` (0x3d9b40). Its
+callers include pad aircraft (0x3db138), sentries and Shadow Doubles (`CCreateTowerTask::Fire` 0x56d214) and
+called-in planes (`CLaunchAircraftTask::Fire` 0x574310), so those get specialties, premiums and labs too.
 
 ### Partner leaves: continue alone (0x5d3d98)
 

@@ -14,6 +14,11 @@ public:
     if (ptr != p) delete ptr;
     ptr = p;
   }
+  T *release() {
+    T *p = ptr;
+    ptr = 0;
+    return p;
+  }
   T *operator->() const { return ptr; }
   T *get() const { return ptr; }
   operator bool() const { return ptr != 0; }

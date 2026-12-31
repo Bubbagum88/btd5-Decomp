@@ -2,7 +2,7 @@
 // MATCH 0xa476a4 _ZN16CForwardMovementD2Ev
 // MATCH 0xa476a8 _ZN16CForwardMovementD0Ev
 // MATCH 0xa476cc _ZNK16CForwardMovement5CloneEv
-// MATCH 0xa4771c _ZN16CForwardMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
+// MATCH 0xa4771c _ZN16CForwardMovement5StartEP11CWeaponTaskP6CBloonR5CVec2S5_
 // MATCH 0xa4780c _ZN16CForwardMovement6UpdateERKf
 #include "movement.h"
 #include "track_screen.h"
@@ -13,7 +13,7 @@ CForwardMovement::CForwardMovement()
 CForwardMovement::~CForwardMovement() {}
 CWeaponTaskMovement *CForwardMovement::Clone() const { return new CForwardMovement(*this); }
 
-void CForwardMovement::Start(CWeaponTask *t, CBloon *bloon, Vec2 &at, Vec2 &dir) {
+void CForwardMovement::Start(CWeaponTask *t, CBloon *bloon, CVec2 &at, CVec2 &dir) {
   CWeaponTaskMovement::Start(t, bloon, at, dir);
   if (task) {
     if (!ownDirection) direction = dir;
@@ -26,8 +26,8 @@ void CForwardMovement::Start(CWeaponTask *t, CBloon *bloon, Vec2 &at, Vec2 &dir)
 
 void CForwardMovement::Update(const float &dt) {
   if (task && !task->done) {
-    Vec2 step = direction * task->modifiers.ProjectileSpeed(speed) * dt;
-    Vec2 to = step + task->GetPosition();
+    CVec2 step = direction * task->modifiers.ProjectileSpeed(speed) * dt;
+    CVec2 to = step + task->GetPosition();
     if (bounces) {
       TrackBounds b = task->systems->track->GetBounds(task->tower->GetSide());
       if (to.x < b.left || to.x > b.right) {

@@ -3,7 +3,7 @@
 // MATCH 0xa330cc _ZN23CCollectCollectableTaskD2Ev
 // MATCH 0xa3312c _ZN23CCollectCollectableTaskD0Ev
 // MATCH 0xa33194 _ZNK23CCollectCollectableTask5CloneEv
-// MATCH 0xa332f0 _ZN23CCollectCollectableTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa332f0 _ZN23CCollectCollectableTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa333b4 _ZN23CCollectCollectableTask4FindEv
 // MATCH 0xa334cc _ZN23CCollectCollectableTask6UpdateERKf
 // MATCH 0xa33614 _ZN23CCollectCollectableTask4PullERKf
@@ -37,7 +37,7 @@ CWeaponTask *CCollectCollectableTask::Clone() const {
   return t;
 }
 
-void CCollectCollectableTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CCollectCollectableTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   if (!followsTouch) to = tower->GetPosition();
   else to = systems->touch->GetPosition(0);
   MoveTo(to);
@@ -79,11 +79,11 @@ void CCollectCollectableTask::Update(const float &dt) {
 
 bool CCollectCollectableTask::Pull(const float &dt) {
   if (!target) return false;
-  Vec2 d = to - target->GetPosition();
+  CVec2 d = to - target->GetPosition();
   d.Normalise();
-  Vec2 p = target->GetPosition() + d * speed * dt;
+  CVec2 p = target->GetPosition() + d * speed * dt;
   target->MoveTo(p);
-  Vec2 left = to - p;
+  CVec2 left = to - p;
   if (left.LengthSquared() <= 4 || d.Dot(left) < 0) {
     target->MoveTo(to);
     return true;
