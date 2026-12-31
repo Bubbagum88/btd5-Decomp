@@ -131,3 +131,7 @@ and closes; "no" and the close button only close.
 - While the reward's transition runs, its value scales today's box. When it ends, it is paused and the check mark is shown.
 - A new reward sends `CCheckAchievementsEvent` when the pop-up shows (`0x646840`).
 - `Init` (`0x644a40`), which builds the five boxes, is not matched yet.
+
+## A friend's challenge (`CChallengeScoreReceivedScreen`, `CChallengeAchievementReceivedScreen`)
+- Both are a panel, two buttons and four texts. Pressing either button closes the pop-up (`0x617584`, `0x615aa4`).
+- Their `Init` functions (`0x616950`, `0x614ef4`) are not matched yet.
