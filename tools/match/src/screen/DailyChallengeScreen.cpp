@@ -24,6 +24,7 @@
 // MATCH 0x63c730 _ZThn392_N21CDailyChallengeScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x63c968 _ZThn504_N21CDailyChallengeScreen2OnEP19CMonkeyMoneyUpdatedPb
 // MATCH 0x63c970 _ZNSt6__ndk16vectorI11SWheelEntryNS_9allocatorIS1_EEE6insertINS_11__wrap_iterIPS1_EEEENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsISA_E9referenceEEE5valueES8_E4typeENS6_IPKS1_EESA_SA_
+// MATCH 0x63cd04 _ZN21CDailyChallengeScreen12CreatePacketEv
 // MATCH 0x63d6e0 _ZN9CObserverI19CMonkeyMoneyUpdatedE7ReceiveEP6IEventPb
 // MATCH 0x63d720 _ZN9CObserverI19CMonkeyMoneyUpdatedE11ManagerGoneEv
 // MATCH 0x63d728 _ZN9CObserverI19CMonkeyMoneyUpdatedE2OnEPS0_
@@ -294,6 +295,41 @@ void CDailyChallengeScreen::CloseMenu(int how) {
                              .Add("NoOfRespins", StringHelper::Format("%u", spins))
                              .Add("Result", std::string(result.c_str())),
                          true, 0, 2);
+}
+
+void CDailyChallengeScreen::CreatePacket() {
+  packet = new SGameScreenPacket;
+  packet->modes.push_back("Default/Default.mode");
+  packet->modes.push_back("Maps/" + map + ".mode");
+  switch (difficulty) {
+  case 0:
+    packet->modes.push_back("Difficulty/Easy.mode");
+    packet->modes.push_back("Modes/ChallengeEasy.mode");
+    break;
+  case 1:
+    packet->modes.push_back("Difficulty/Medium.mode");
+    packet->modes.push_back("Modes/ChallengeMedium.mode");
+    break;
+  case 2:
+    packet->modes.push_back("Difficulty/Hard.mode");
+    packet->modes.push_back("Modes/ChallengeHard.mode");
+    break;
+  case 3:
+    packet->modes.push_back("Difficulty/Impoppable.mode");
+    packet->modes.push_back("Modes/ChallengeImpoppable.mode");
+    break;
+  default:
+    packet->modes.push_back("Difficulty/Medium.mode");
+    packet->modes.push_back("Modes/ChallengeMedium.mode");
+    break;
+  }
+  packet->unknown8 = difficulty;
+  packet->kind = 0;
+  packet->track = map;
+  packet->mode = 3;
+  packet->reverse = false;
+  packet->fastTrack = false;
+  packet->mastery = false;
 }
 
 void CDailyChallengeScreen::Play() {
