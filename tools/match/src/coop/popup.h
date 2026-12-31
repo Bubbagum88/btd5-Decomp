@@ -92,9 +92,11 @@ public:
   void HideAllButtons(boost::function1<void, int> then);  // 0x6a4ca0
   void AddCloseButton(int kind, std::string name);  // 0x6a3394
   CTextObject *SetTitle(unsigned text);            // 0x6a2768
-  void SetTitle(std::string text);                 // 0x6a27d4
+  CTextObject *SetTitle(std::string text);                 // 0x6a27d4
   CTextObject *AddText(std::string text, CColour colour);  // 0x6a2b08, name is a guess
-  void AddOnTop(CTextObject *text, void *unknown2, bool unknown3, bool unknown4);  // 0x6a2c28, name is a guess
+  void AddOnTop(CBasePositionableObject *object, void *unknown2, bool unknown3, bool unknown4);  // 0x6a2c28, name is a guess
+  void AddCorner(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
+                 unsigned flips);                  // 0x6a2d84, name is a guess
   void AddRow(CBasePositionableObject *object, void *unknown);  // 0x6a1528, name is a guess
   void Layout();                                   // 0x6a43ac, name is a guess
   void LayoutRow(SLayout layout, CBasePositionableObject *row);  // 0x6a40e8, name is a guess
@@ -106,16 +108,27 @@ public:
   CBasePositionableObject *content;                // +0x210, name is a guess
   char pad218[0x228 - 0x218];
   CBasePositionableObject *unknown228;
-  char pad230[0x2a8 - 0x230];
+  // Not char arrays: what lies here decides how the thunks of the screens find their members.
+  void *unknown230[4];
+  void *unknown250;                                // Update waits for it
+  std::vector<int> fades;                          // +0x258, transitions, one for each object, name is a guess
+  struct SRow {
+    int unknown0;
+    std::vector<CBasePositionableObject *> objects;
+  };
+  std::vector<SRow> rows;                          // +0x270, name is a guess
+  std::vector<void *> unknown288;
+  void *unknown2a0;
   int popupState;                                  // +0x2a8, 2 = open
   char pad2ac[0x2be - 0x2ac];
   bool closing;                                    // +0x2be, name is a guess
   char pad2bf[0x2d8 - 0x2bf];
   boost::shared_ptr<CFont> bigFont;                // +0x2d8, name is a guess
-  char pad2e8[0x340 - 0x2e8];
+  boost::shared_ptr<CFont> cardFont;               // +0x2e8, name is a guess
+  char pad2f8[0x340 - 0x2f8];
   CMainButton *closeButton;                        // +0x340
   char pad348[0x364 - 0x348];
   SLayout layout;                                  // +0x364
   CMainButton::SStyle style;                       // +0x378
-  char pad3e0[0x20];
+  boost::function1<void, int> onHidden;            // +0x3e0, name is a guess
 };

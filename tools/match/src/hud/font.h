@@ -69,6 +69,7 @@ public:
   SGlyph GetGlyph(unsigned character, bool canReplace) const;    // 0x79cbcc
   boost::shared_ptr<SFontSheet> GetSheet() const;  // 0x79cd98
   float GetLineHeight() const;                     // 0x79ce08
+  bool HasLetter(unsigned character) const;        // 0x79cf0c
 
   char pad0[0x10];
   boost::weak_ptr<SFontSheet> sheet;               // +0x10

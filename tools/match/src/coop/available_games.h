@@ -13,7 +13,7 @@ struct SCoopAvailableGameScreenData : public IScreenData {
 
 class ICoopEnterCodeScreenDelegate {
 public:
-  virtual void OnCodeCancelled() = 0;
+  virtual void OnCodeChanged(const std::string &code) = 0;
   virtual void OnCodeEntered(const std::string &code) = 0;
 };
 struct SCoopEnterCodeScreenData : public IScreenData {

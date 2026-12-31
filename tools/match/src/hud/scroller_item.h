@@ -18,7 +18,9 @@ protected:
   friend class CDynamicScroller;
   float pixels;                                    // +0xcc, from the middle of the list
   float offset;                                    // +0xd0, the same in entries
+public:
   int index;                                       // +0xd4
+protected:
   class CDynamicScroller *scroller;                // +0xd8
 public:
   bool isShown;                                    // +0xe0, in the part of the list that is seen

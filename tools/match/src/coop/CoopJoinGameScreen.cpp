@@ -9,8 +9,8 @@
 // MATCH 0x62a0f8 _ZN19CCoopJoinGameScreen4ShowEv
 // MATCH 0x62a0fc _ZN19CCoopJoinGameScreen6UninitEv
 // MATCH 0x62a128 _ZN19CCoopJoinGameScreen6OnBackEv
-// MATCH 0x62a1f8 _ZN19CCoopJoinGameScreen15OnCodeCancelledEv
-// MATCH 0x62a1fc _ZThn1056_N19CCoopJoinGameScreen15OnCodeCancelledEv
+// MATCH 0x62a1f8 _ZN19CCoopJoinGameScreen13OnCodeChangedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x62a1fc _ZThn1056_N19CCoopJoinGameScreen13OnCodeChangedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x62a200 _ZN19CCoopJoinGameScreen13GetGamePacketEv
 // MATCH 0x62aa60 _ZN19CCoopJoinGameScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x62acfc _ZN19CCoopJoinGameScreen13ChooseServiceEi
@@ -23,6 +23,7 @@
 // MATCH 0x62bcc4 _ZN19CCoopJoinGameScreen11ShowTimeoutEi
 // MATCH 0x62be44 _ZN19CCoopJoinGameScreen13OnChildScreenERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
 // MATCH 0x62c20c _ZN19CCoopJoinGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType1EEPb
+// MATCH 0x62c298 _ZThn1024_N19CCoopJoinGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType1EEPb
 // MATCH 0x62c334 _ZN28SCoopAvailableGameScreenDataD2Ev
 // MATCH 0x62c3e8 _ZN19CCoopJoinGameScreen13ShowEnterCodeEi
 // MATCH 0x62c498 _ZN19CCoopJoinGameScreen11ShowWaitingEi
@@ -66,106 +67,14 @@
 #include "../hud/font.h"
 #include "../hud/menu_data.h"
 #include "../hud/sprite_button.h"
-#include "available_games.h"
 #include "confirmation_data.h"
 #include "game_packet.h"
-#include "matchmaking.h"
-#include "network_events.h"
-#include "popup.h"
-#include "spinner.h"
+#include "join_game_screen.h"
 #include "transition_screen.h"
 
 extern const CColour kColourWhite;                 // 0xb85208, name is a guess
 bool OpenURL(std::string url);                     // 0x77c64c
 std::string GetStoreURL();                         // 0x383fd4, of the game
-
-class CCoopJoinGameScreen : public CPopupScreenBase,
-                            public CObserver<CGameNetworkEvent<NETWORK_EVENT_1> >,
-                            public CObserver<InviteCodeSetEvent>,
-                            public ICoopEnterCodeScreenDelegate {
-public:
-  CCoopJoinGameScreen(CGameSystemPointers *systems);
-  virtual void Init(IScreenData *data);
-  virtual void Uninit();
-  virtual void Show();
-  virtual void OnBack();
-  virtual void OnChildScreen(const std::string &name, bool opens);
-  virtual void Update(const float &dt);
-  virtual void OnButton(CBaseButton *button, const SButtonEvent &event);
-  virtual void On(CGameNetworkEvent<NETWORK_EVENT_1> *event, bool *stop);
-  virtual void OnCodeCancelled();
-  virtual void OnCodeEntered(const std::string &code);
-  virtual void On(InviteCodeSetEvent *event, bool *stop);
-
-private:
-  struct SService {
-    SService(int k, const std::string &i, int t) : kind(k), icon(i), text(t) {}
-    int kind;                                      // EInviteService
-    std::string icon;
-    int text;
-  };
-  struct SServiceToLeave {
-    SServiceToLeave() : kind(NO_SERVICE), unknown4(true) {}
-    int kind;                                      // EInviteService
-    bool unknown4;
-  };
-  struct SChoice {
-    SChoice() : id(""), cycle(-1) {}
-    std::string id;
-    int cycle;                                     // -1 = none
-  };
-  typedef std::map<int, CMainButton *> Buttons;
-
-  void CheckMatchMaking(const float &dt);
-  SGameScreenPacket *GetGamePacket();
-  void ChooseService(int kind);
-  void ShowAvailableGames(int);
-  void OnGamesFound(std::vector<std::string> ids);
-  void SendPlayerInfo();
-  void StartGame();
-  void AskForUpdate(int);
-  void ShowTimeout(int);
-  void ShowEnterCode(int);
-  void ShowWaiting(int);
-  void ShowNotConnected(int);
-  void Reset() {
-    if (client) {
-      delete client;
-      client = 0;
-    }
-    queue->Disconnect(true);
-    if (CInviteService *service = GetInviteService(inviteServices, toLeave.kind)) service->Leave();
-    hasSearched = false;
-    isConnected = false;
-    hasStarted = false;
-    hasSentInfo = false;
-    hasOtherInfo = false;
-    isHost = false;
-    code = "";
-  }
-
-  CLegacyMatchmakingClient_BTD5 *client;           // +0x428
-  int lastState;                                   // +0x430, not set by the constructor
-  CTextObject *status;                             // +0x438
-  float timeLeft, searchIn;                        // +0x440, seconds
-  unsigned short searches;                         // +0x448, that found nothing
-  std::vector<SAvailableGame> games;               // +0x450
-  std::string code;                                // +0x468, of the game that was chosen
-  std::string unknown480;
-  SServiceToLeave toLeave;                         // +0x498, nothing sets it, so no service is ever left
-  bool hasSearched, asksForUpdate, isConnected;    // +0x4a0
-  bool hasStarted, hasSentInfo, hasOtherInfo;      // +0x4a3
-  bool isHost;                                     // +0x4a6
-  std::string enteredCode;                         // +0x4a8
-  Buttons buttons;                                 // +0x4c0, by EInviteService
-  CBasePositionableObject *row, *waiting;          // +0x4d8
-  float unknown4e8;
-  bool retries;                                    // +0x4ec
-  std::string track;                               // +0x4f0
-  SSendingPlayerInfo other;                        // +0x508
-  int serviceKind;                                 // +0x630, EInviteService
-  SChoice preferredMonkey, monkeyTeam;             // +0x638
-};
 
 CCoopJoinGameScreen::CCoopJoinGameScreen(CGameSystemPointers *systems)
     : CPopupScreenBase("CoopJoinGameScreen", systems), client(0), status(0), timeLeft(-1), searchIn(-1), searches(0),
@@ -331,7 +240,7 @@ void CCoopJoinGameScreen::OnBack() {
   }
 }
 
-void CCoopJoinGameScreen::OnCodeCancelled() {}
+void CCoopJoinGameScreen::OnCodeChanged(const std::string &code) {}
 
 SGameScreenPacket *CCoopJoinGameScreen::GetGamePacket() {
   SGameScreenPacket *game = new SGameScreenPacket;
@@ -511,12 +420,12 @@ void CCoopJoinGameScreen::OnChildScreen(const std::string &name, bool opens) {
     }
   } else if (name == "CoopEnterCodeScreen") {
     ShowAllButtons();
-  } else if (code == "") {
+  } else if (game.code == "") {
     Reset();
     ClosePopup();
-  } else if (CInviteService *service = GetInviteService(inviteServices, toLeave.kind)) {
+  } else if (CInviteService *service = GetInviteService(inviteServices, game.service)) {
     ShowAllButtons();
-    client->JoinGame(service->GetPlayerId(), code);
+    client->JoinGame(service->GetPlayerId(), game.code);
   } else {
     Reset();
     ClosePopup();

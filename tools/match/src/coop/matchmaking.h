@@ -17,8 +17,9 @@ void NetworkMessageTranslator(CEventManager *events, CNetworkMessage &message); 
 enum EInviteService { NO_SERVICE, GAME_CENTER, STEAM = 4, INVITE_CODE };
 // A game of a friend that this player can join.
 struct SAvailableGame {
-  std::string name, code;                          // names are a guess
-  int unknown30;
+  SAvailableGame() : service(NO_SERVICE), unknown34(true) {}
+  std::string code, name;                          // name is on the card
+  int service;                                     // +0x30, EInviteService
   bool unknown34;
 };
 class CInviteService {
