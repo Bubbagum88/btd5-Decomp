@@ -35,6 +35,9 @@ public:
   void Start(const std::string &a, const std::string &b, const std::string &c, int d, int e, int kind, const struct SGameSetup &setup,
              bool f);                              // 0x7f3c18
 
+  bool IsInPool(unsigned long type) const { return pool.Contains(type); }
+  int GetInPool(unsigned long type) const { return pool.GetAvailable(type); }
+
   BattleSystems *systems;
   bool loaded;                     // +0x8
   double time;                     // +0x10

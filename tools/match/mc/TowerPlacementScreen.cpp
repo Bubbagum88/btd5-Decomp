@@ -6,16 +6,16 @@
 // MATCH 0xb013d0 _ZN21CTowerPlacementScreen4TakeEP10CBaseTower
 // MATCH 0xb024b8 _ZN21CTowerPlacementScreen6UninitEv
 // MATCH 0xb02560 _ZN21CTowerPlacementScreen4DrawEv
-// MATCH 0xb027a8 _ZN21CTowerPlacementScreen5InputERKf
-// MATCH 0xb02d44 _ZN21CTowerPlacementScreen6CancelEv
+// NEAR  0xb027a8 _ZN21CTowerPlacementScreen5InputERKf
+// NEAR  0xb02d44 _ZN21CTowerPlacementScreen6CancelEv
 // MATCH 0xb03068 _ZN21CTowerPlacementScreen4DragEb
-// MATCH 0xb032c4 _ZN21CTowerPlacementScreen13TryPlaceTowerEbP16CMapMaskModifier
+// NEAR  0xb032c4 _ZN21CTowerPlacementScreen13TryPlaceTowerEbP16CMapMaskModifier
 // MATCH 0xb038e0 _ZN21CTowerPlacementScreen6UpdateERKf
 // MATCH 0xb0390c _ZN21CTowerPlacementScreen8OnButtonEP13CSpriteButton
 // MATCH 0xb039fc _ZThn392_N21CTowerPlacementScreen8OnButtonEP13CSpriteButton
 // MATCH 0xb03a04 _ZN21CTowerPlacementScreen3vf7Ev
 // MATCH 0xb04350 _ZN21CTowerPlacementScreen2OnEP22CCloseGameScreensEventPb
-// MATCH 0xb04378 _ZThn504_N21CTowerPlacementScreen2OnEP22CCloseGameScreensEventPb
+// NEAR  0xb04378 _ZThn504_N21CTowerPlacementScreen2OnEP22CCloseGameScreensEventPb
 // MATCH 0xb043a4 _ZN21CTowerPlacementScreen2OnEP14CLostGameEventPb
 // MATCH 0xb043b8 _ZThn520_N21CTowerPlacementScreen2OnEP14CLostGameEventPb
 // MATCH 0xb043d0 _ZN21CTowerPlacementScreen2OnEP13CWonGameEventPb
@@ -49,10 +49,10 @@
 #include "logger.h"
 
 CTowerPlacementScreen::CTowerPlacementScreen(BattleSystems *s)
-    : CBloonsBaseScreen("TowerPlacementScreen", s), game(0), tower(0), at(-1, -1), map(0), confirm(0), cancel(0), trash(0), dragging(false),
+    : CBloonsBaseScreen("TowerPlacementScreen", s), game(0), tower(0), at(-1, -1), map(0), trash(0), dragging(false),
       last(0, 0), moved(true), placesAtOnce(false), wasInside(false), opensUpgrades(true) {
   flags |= 8;
-  usesButtons = systems->profile->GetInputKind() == 1;
+  usesButtons = s->profile->GetInputKind() == 1;
 }
 
 void CTowerPlacementScreen::AddForbidden(const FloatRect &area) { forbidden.push_back(area); }
@@ -62,14 +62,14 @@ void CTowerPlacementScreen::Follow(bool fits) {
   tower->MoveTo(p);
   tower->MoveMade(tower->GetPosition());
   tower->TurnMade(90);
-  if (tower->targetMode == 0x40)
-    tower->SetAim(tower->GetPosition() + Vec2(0, -1));
-  else if (tower->targetMode == 0x80)
-    tower->SetAim(tower->GetPosition() + Vec2(1, 0));
-  if (fits)
-    tower->SetShadow(CColour(0, 0, 0, 0x40));
-  else
+  switch (tower->targetMode) {
+    case 0x80: tower->SetAim(tower->GetPosition() + Vec2(1, 0)); break;
+    case 0x40: tower->SetAim(tower->GetPosition() - Vec2(0, 1));
+  }
+  if (!fits)
     tower->SetShadow(CColour(0xff, 0, 0, 0x40));
+  else
+    tower->SetShadow(CColour(0, 0, 0, 0x40));
   last = p;
   systems->events->Send(new CTowerMovedEvent(tower));
 }
@@ -77,7 +77,8 @@ void CTowerPlacementScreen::Follow(bool fits) {
 void CTowerPlacementScreen::OnOpened() {
   CBaseScreen::OnOpened();
   if (placesAtOnce) {
-    Place(tower, Take(tower));
+    bool free = Take(tower);
+    Place(tower, free);
     Close(this);
   }
 }
@@ -94,24 +95,30 @@ bool CTowerPlacementScreen::Take(CBaseTower *t) {
 
 void CTowerPlacementScreen::Uninit() {
   CBaseScreen::Uninit();
-  trash->sprite.vf9();
-  delete trash;
-  trash = 0;
-  confirm->sprite.vf9();
-  delete confirm;
-  confirm = 0;
-  cancel->sprite.vf9();
-  delete cancel;
-  cancel = 0;
+  trash->vf9();
+  if (trash) {
+    delete trash;
+    trash = 0;
+  }
+  confirm->vf9();
+  if (confirm) {
+    delete confirm;
+    confirm = 0;
+  }
+  cancel->vf9();
+  if (cancel) {
+    delete cancel;
+    cancel = 0;
+  }
   touch->Reset();
 }
 
 void CTowerPlacementScreen::Draw() {
   if (usesButtons) {
-    confirm->Draw(1);
-    cancel->Draw(1);
+    confirm->DrawButton(1);
+    cancel->DrawButton(1);
   } else if (HasTrash()) {
-    trash->Draw(1);
+    trash->DrawButton(1);
   }
   tower->DrawTower();
   std::vector<CBaseTower *> made = tower->made;
@@ -121,13 +128,13 @@ void CTowerPlacementScreen::Draw() {
 
 void CTowerPlacementScreen::Input(const float &dt) {
   if (usesButtons) {
-    confirm->sprite.Update(dt);
-    cancel->sprite.Update(dt);
-    confirm->Input(dt);
-    cancel->Input(dt);
+    confirm->Update(dt);
+    cancel->Update(dt);
+    confirm->InputButton(dt);
+    cancel->InputButton(dt);
   } else if (HasTrash()) {
-    trash->sprite.Update(dt);
-    trash->Input(dt);
+    trash->Update(dt);
+    trash->InputButton(dt);
   }
   if (!tower) return;
   int input = systems->profile->GetInputKind();
@@ -141,11 +148,14 @@ void CTowerPlacementScreen::Input(const float &dt) {
     if (wasInside && outside) Cancel();
     if (!outside) wasInside = true;
   } else if (touch->IsState(0, 2)) {
-    if (dragging && IsInCircle(touch->GetPosition(0, 1), 35.f, tower->GetPosition())) dragging = false;
+    if (dragging) {
+      float most = 35;
+      if (IsInCircle(touch->GetPosition(0, 1), most, tower->GetPosition())) dragging = false;
+    }
     Drag(fits);
     Vec2 p = tower->GetPosition();
     bool outside = map->IsOutside(p, 1);
-    if (!outside && tower->type == kRedHotSpikes) outside = IsBetween(p, trashArea);
+    if (!outside && tower->type == kRedHotSpikes) outside = IsBetween(p.x, trashArea.left, trashArea.right) && IsBetween(p.y, trashArea.top, trashArea.bottom);
     if (wasInside && outside) Cancel();
     if (!outside) wasInside = true;
     moved = true;
@@ -154,13 +164,13 @@ void CTowerPlacementScreen::Input(const float &dt) {
   } else {
     Vec2 p = tower->GetPosition();
     bool outside = map->IsOutside(p, 1);
-    if (!outside && tower->type == kRedHotSpikes) outside = IsBetween(p, trashArea);
+    if (!outside && tower->type == kRedHotSpikes) outside = IsBetween(p.x, trashArea.left, trashArea.right) && IsBetween(p.y, trashArea.top, trashArea.bottom);
     if (outside && !wasInside)
       Cancel();
     else
       TryPlaceTower(fits, on);
   }
-  if (HasTrash() && trash->sprite.Contains(tower->GetPosition().x, tower->GetPosition().y, 1)) Cancel();
+  if (HasTrash() && trash->Contains(tower->GetPosition(), 1)) Cancel();
 }
 
 bool CTowerPlacementScreen::Cancel() {
@@ -175,7 +185,11 @@ bool CTowerPlacementScreen::Cancel() {
   systems->events->Send(new CTowerRemovedEvent(tower));
   systems->events->Send(new CTowerPlacementDone(tower, false));
   std::vector<CBaseTower *> made = tower->made;
-  for (std::vector<CBaseTower *>::iterator it = made.begin(); it != made.end(); ++it) ((CAircraft *)*it)->SetBase(0);
+  std::vector<CBaseTower *>::iterator child = made.begin();
+  while (child != made.end()) {
+    ((CAircraft *)*child)->SetBase(0);
+    ++child;
+  }
   delete tower;
   tower = 0;
   for (std::vector<CBaseTower *>::iterator it = made.begin(); it != made.end();) {
@@ -189,41 +203,49 @@ bool CTowerPlacementScreen::Cancel() {
 
 void CTowerPlacementScreen::Drag(bool fits) {
   bool held = touch->IsState(0, 1);
-  if (!held && dragging) tower->MoveTo(tower->GetPosition() + (touch->GetPosition(0, 1) - last) * 0.25f);
+  if (dragging && !held) tower->MoveTo(tower->GetPosition() + (touch->GetPosition(0, 1) - last) * 0.25f);
   if (!dragging) tower->MoveTo(touch->GetPosition(0, 1));
   if (!dragging || !held) {
     tower->MoveMade(tower->GetPosition());
     tower->TurnMade(90);
-    if (tower->targetMode == 0x40)
-      tower->SetAim(tower->GetPosition() + Vec2(0, -1));
-    else if (tower->targetMode == 0x80)
-      tower->SetAim(tower->GetPosition() + Vec2(1, 0));
+    switch (tower->targetMode) {
+      case 0x80: tower->SetAim(tower->GetPosition() + Vec2(1, 0)); break;
+      case 0x40: tower->SetAim(tower->GetPosition() - Vec2(0, 1));
+    }
   }
-  if (fits)
-    tower->SetShadow(CColour(0, 0, 0, 0x40));
-  else
+  if (!fits)
     tower->SetShadow(CColour(0xff, 0, 0, 0x40));
+  else
+    tower->SetShadow(CColour(0, 0, 0, 0x40));
   last = touch->GetPosition(0, 1);
   systems->events->Send(new CTowerMovedEvent(tower));
 }
 
 void CTowerPlacementScreen::TryPlaceTower(bool fits, CMapMaskModifier *const on) {
-  if (tower->type == kRoadSpikes || tower->type == kExplodingPineapple || tower->type == kRedHotSpikes ||
-      tower->type == kTrackTower56 || tower->type == kTrackTower57) {
-    if (!fits) {
-      Vec2 p = tower->GetPosition();
-      CPath *path = 0;
-      float distance;
-      if (systems->paths->FindClosest(p, path, distance, FLT_MAX, true))
-        p = path->GetPosition(distance);
-      else
-        Logger::Get().Log("Game/Screens/Generic/Game/TowerPlacementScreen.cpp", __PRETTY_FUNCTION__, 0x448,
-                          "Path not found for placing road spikes");
-      tower->MoveTo(p);
-    }
-  } else if (!fits) {
-    dragging = true;
-    return;
+  switch (tower->type) {
+    default:
+      if (!fits) {
+        dragging = true;
+        return;
+      }
+      break;
+    case kRoadSpikes:
+    case kExplodingPineapple:
+    case kRedHotSpikes:
+    case kTrackTower56:
+    case kTrackTower57:
+      if (!fits) {
+        Vec2 p = tower->GetPosition();
+        CPath *path = 0;
+        float distance;
+        if (systems->paths->FindClosest(p, path, distance, FLT_MAX, true))
+          p = path->GetPosition(distance).position;
+        else
+          Logger::Get().Log("Game/Screens/Generic/Game/TowerPlacementScreen.cpp", __PRETTY_FUNCTION__, 0x448,
+                            "Path not found for placing road spikes");
+        tower->MoveTo(p);
+      }
+      break;
   }
   CTowerManager *towers = systems->towers;
   CBaseTower *t = tower;
@@ -244,31 +266,32 @@ void CTowerPlacementScreen::TryPlaceTower(bool fits, CMapMaskModifier *const on)
       dragging = false;
     }
   }
-  bool free = game->mode == 3 || systems->mode->GetFreeTowers(t->type) != 0;
-  bool limited = systems->mode->GetFreeTowers(t->type) != 0 || systems->mode->pool.Contains(t->type);
-  bool left = limited && (systems->mode->GetFreeTowers(t->type) != 0 || systems->mode->pool.GetAvailable(t->type) != 0);
-  if (free || ((!limited || left) && Buy(t))) {
+  bool free = IsFree(t);
+  bool limited = IsLimited(t);
+  bool left = limited && IsLeft(t);
+  if (free || (limited ? left && Buy(t) : Buy(t))) {
     if (limited && left) Take(t);
     Place(t, free);
-    if (another) {
+    if (!another) {
+      Close(this);
+    } else {
       if (tower) {
         systems->towers->AddPassive(tower);
         tower->ShowRange(true);
         if (tower->type == kRoadSpikes || tower->type == kRedHotSpikes || tower->type == kExplodingPineapple) tower->MoveTo(Vec2(-1000, -1000));
       }
-      if (systems->mode->GetFreeTowers(t->type) == 0 && systems->mode->pool.GetAvailable(t->type) == 0) {
+      if (!IsLeft(t)) {
         tower->MoveTo(Vec2(-1000, -1000));
         Close(this);
       }
-    } else {
-      Close(this);
     }
   } else {
     tower->MoveTo(Vec2(-1000, -1000));
     Close(this);
   }
   if (t->targetMode == 0x40) {
-    SManualTargetData data(t, unknown2e0);
+    SManualTargetData data(t);
+    data.unknown10 = unknown2e0;
     game->Open(CreateScreen("ManualTargetScreen", GetScreenSize().device, systems), data, ScreenChange(0), -1);
   }
   systems->events->Send(new CTowerPlacementDone(tower, true));
@@ -295,7 +318,9 @@ void CTowerPlacementScreen::vf7() {
 }
 
 void CTowerPlacementScreen::On(CCloseGameScreensEvent *, bool *) {
-  if (state == kOpen && systems->mode->kind != 1) Cancel();
+  if (state == kOpen) {
+    if (systems->mode->kind != 1) Cancel();
+  }
 }
 void CTowerPlacementScreen::On(CLostGameEvent *, bool *) {
   if (state == kOpen) Cancel();
@@ -308,11 +333,12 @@ void CTowerPlacementScreen::On(CBeatBossEvent *, bool *) {
 }
 
 bool CTowerPlacementScreen::CanPay(CBaseTower *t) {
+  CTowerFactory *types = systems->towerTypes;
   if (t->type == kRedHotSpikes) {
-    STowerInfo *info = systems->towerTypes->GetDefinition(t->type);
+    STowerInfo *info = types->GetDefinition(t->type);
     return systems->profile->bloonstones.Get() >= info->cost.Get();
   }
-  unsigned price = game->rules->GetTowerPrice(*(const Tower *)t, *systems->towerTypes->GetDefinition(t->type));
+  unsigned price = game->rules->GetTowerPrice(*(const Tower *)t, *types->GetDefinition(t->type));
   return game->profile->money.Get() >= price;
 }
 

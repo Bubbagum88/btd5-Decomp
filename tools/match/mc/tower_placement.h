@@ -108,30 +108,33 @@ public:
   virtual void vf7();
   char pad8[0x68];
 };
-class CSpriteButton {
+class CBaseButton {
+public:
+  virtual ~CBaseButton();
+  virtual void button_vf2();
+  virtual void button_vf3();
+  virtual void button_vf4();
+  virtual void button_vf5();
+  virtual void button_vf6();
+  virtual void button_vf7();
+  virtual void button_vf8();
+  virtual void button_vf9();
+  virtual void button_vf10();
+  virtual void InputButton(const float &dt);
+  virtual void AddDelegate(void *delegate);
+  virtual void button_vf13();
+  virtual void button_vf14();
+  virtual void button_vf15();
+  virtual void button_vf16();
+  virtual void button_vf17();
+  virtual void button_vf18();
+  virtual void button_vf19();
+  virtual void DrawButton(int pass);
+  char pad8[0x100];
+};
+class CSpriteButton : public CBaseButton, public CBasePositionableObject {
 public:
   virtual ~CSpriteButton();
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
-  virtual void vf5();
-  virtual void vf6();
-  virtual void vf7();
-  virtual void vf8();
-  virtual void vf9();
-  virtual void vf10();
-  virtual void Input(const float &dt);
-  virtual void AddDelegate(void *delegate);
-  virtual void vf13();
-  virtual void vf14();
-  virtual void vf15();
-  virtual void vf16();
-  virtual void vf17();
-  virtual void vf18();
-  virtual void vf19();
-  virtual void Draw(int pass);
-  char pad8[0x100];
-  CBasePositionableObject sprite;                  // +0x108
 };
 
 class CTowerPlacementDone : public IEvent {
@@ -144,7 +147,7 @@ class CCloseGameScreensEvent : public IEvent {};
 class CWonGameEvent : public IEvent {};
 class CBeatBossEvent : public IEvent {};
 struct SManualTargetData : public IScreenData {
-  SManualTargetData(CBaseTower *t, bool b) : tower(t), unknown10(b) {}
+  SManualTargetData(CBaseTower *t) : tower(t), unknown10(false) {}
   CBaseTower *tower;                               // +0x8
   bool unknown10;
 };
@@ -156,10 +159,7 @@ public:
   void Draw();                                     // 0x8a9254
 };
 
-inline bool IsBetween(const Vec2 &p, const FloatRect &r) {
-  return std::min(r.left, r.right) < p.x && p.x <= std::max(r.left, r.right) && std::min(r.top, r.bottom) < p.y &&
-         p.y <= std::max(r.top, r.bottom);
-}
+inline bool IsBetween(float v, float a, float b) { return (a < b ? a : b) < v && v <= (a > b ? a : b); }
 
 class CTowerPlacementScreen : public CBloonsBaseScreen,
                               public IButtonDelegate,
@@ -170,8 +170,9 @@ class CTowerPlacementScreen : public CBloonsBaseScreen,
 public:
   CTowerPlacementScreen(BattleSystems *s);         // 0xaffea8
   virtual ~CTowerPlacementScreen() {}              // 0xb044fc
-  virtual void Init(const IScreenData &data);      // 0xb0028c
+  // Uninit stands first so that the vtable is made where it is defined: Init isn't matched yet.
   virtual void Uninit();                           // 0xb024b8
+  virtual void Init(const IScreenData &data);      // 0xb0028c
   virtual void OnOpened();                         // 0xb01378
   virtual void vf7();                              // 0xb03a04
   virtual void vf10();                             // 0xb044d8
@@ -202,6 +203,10 @@ public:
     if (GetScreenSize().device == 0 && GetScreenSize().width / GetScreenSize().scale >= GetScreenSize().wideWidth) return false;
     return true;
   }
+  bool IsFree(const CBaseTower *t) const { return game->mode == 3 || systems->mode->GetFreeTowers(t->type) != 0; }
+  // Whether the battle has a number of them.
+  bool IsLimited(const CBaseTower *t) const { return systems->mode->GetFreeTowers(t->type) != 0 || systems->mode->IsInPool(t->type); }
+  bool IsLeft(const CBaseTower *t) const { return systems->mode->GetFreeTowers(t->type) != 0 || systems->mode->GetInPool(t->type) != 0; }
   bool Fits(CMapMaskModifier **on) const {
     for (size_t i = 0; i < forbidden.size(); ++i)
       if (IsInRect(tower->GetPosition(), forbidden[i])) return false;
@@ -227,6 +232,7 @@ public:
   std::vector<FloatRect> forbidden;                // +0x2b0
   FloatRect trashArea;                             // +0x2c8
   bool wasInside;                                  // +0x2d8
+  char pad2d9[7];
   bool unknown2e0, opensUpgrades;                  // +0x2e0
   boost::shared_ptr<CEffectList> effects;          // +0x2e8
 };
