@@ -95,7 +95,7 @@ struct SharedRandom {
   unsigned seed;
 };
 extern SharedRandom sharedRandom __attribute__((visibility("default")));
-extern bool leftWithoutTowers;                            // 0x166f528, a guess
+extern bool gamePaused;                            // 0x166f528
 unsigned FlagIndex(unsigned flag);                 // 0xca60b0
 void ResetBattle(BattleSystems *systems);          // 0x6a1a60
 
@@ -312,7 +312,7 @@ void CGameScreen::ResetGame() {
   Rounds()->SetRound(0);
   OpenHud(packet);
   StartMusic();
-  leftWithoutTowers = false;
+  gamePaused = false;
   over = false;
   profile->paused = false;
   for (unsigned i = 0; i < objects.size(); ++i)
@@ -443,7 +443,7 @@ void CGameScreen::RestartRound() {
   Rounds()->SetRound(MAX(0, profile->startRound.Get()));
   OpenHud(packet);
   StartMusic();
-  leftWithoutTowers = false;
+  gamePaused = false;
 }
 
 void StartCityMusic();
@@ -566,7 +566,7 @@ void CGameScreen::HandleEvent(CRoundEndedEvent *event, bool &stop) {
       ShowSmoke(most);
       most->removed = true;
     } else {
-      leftWithoutTowers = true;
+      gamePaused = true;
       systems->events->Send(new CLostGameEvent(1, profile->health.Get(), profile->livesLost.Get(), profile->startRound.Get()));
     }
   }

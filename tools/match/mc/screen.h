@@ -43,6 +43,7 @@ public:
   virtual void vf23();
   virtual void vf24();
   CBaseScreen *Find(const std::string &name);      // 0xb70f98
+  CBaseScreen *FindBelow(const std::string &name);  // 0xb721f0, a guess: also what its screens opened
   void Close(CBaseScreen *screen);                 // 0xb710b4
   void Open(CBaseScreen *screen, const IScreenData &data, const ScreenChange &change, float time);  // 0xb71388
 
@@ -74,6 +75,7 @@ public:
   virtual ~CBloonsBaseScreen() {}                  // 0xa4c620
   virtual void Init(IScreenData *data);
   virtual void Uninit();
+  void UpdatePing(CEventManager *m, const float &dt);  // 0xa4c45c, empty in this build; a guess
   double GetPing() const;                          // 0xa4c460, the mean of the last ones, to the other player and back
   BattleSystems *systems;                          // +0x158
   std::vector<double> pings;                       // +0x160

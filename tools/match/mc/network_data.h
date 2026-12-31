@@ -73,6 +73,7 @@ struct SAllySentMoneyUpdate : SNetworkEventData {
 };
 struct SAllyFreeplayDecision : SNetworkEventData { int decision; };
 struct SGameNetTick : SNetworkEventData {
+  SGameNetTick() : SNetworkEventData(42) {}
   struct Aim {
     int id;
     CVec2 offset;

@@ -60,6 +60,7 @@ public:
   virtual void AddPassive(CBaseTower *t);                                             // 0x76dbc0
   virtual void AddLater(CBaseTower *t);                                               // 0x76dc08, in the next update
   virtual void OnTouch(void *unknown, const TouchEvent &event);                       // 0x76ef84
+  virtual void WriteTick(struct SGameNetTick &tick) const;                            // 0x76fd5c, a guess
 
   void SetFilter(const CTowerTargetingFilter &f) { filter = f; }
   void ClearFilter() { filter.Clear(); }

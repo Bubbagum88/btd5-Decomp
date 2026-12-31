@@ -153,7 +153,8 @@ public:
 };
 class CWonGameEvent : public CPopupEvent {
 public:
-  int health, livesLost, round;  // +0xc, guessed from CLostGameEvent
+  CWonGameEvent(int h, int l, int r) : CPopupEvent(5), health(h), livesLost(l), round(r) {}
+  int health, livesLost, round;  // +0xc
 };
 class CGameTutorialPopupOpenEvent : public CPopupEvent {
 public:

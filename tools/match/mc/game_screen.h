@@ -208,6 +208,15 @@ public:
   virtual void Uninit();              // 0xad98d4
   void ShowSmoke(CBaseTower *t);      // 0xae19f4
   void ToggleSpeed();                 // 0xadc99c
+  void Continue();                    // 0xada400, after a lost battle, with new lives and some money
+  void Pause(bool menu);              // 0xadbfe0
+  void Unpause();                     // 0xadc978
+  bool HasPopup();                    // 0xadc4cc
+  FloatRect GetArea(const int &side) const;  // 0xadc944, the player's half in a live battle
+  void Step();                        // 0xadd3bc, one 60th of a second
+  void Win();                         // 0xade53c
+  void SendTick();                    // 0xade72c, to the other player
+  void ProcessPopUps();               // 0xade8dc
   void StartRound(bool ahead);        // 0xade614
   double GetNetTime() const;          // 0xae57c4, when the other player has what happens now
   void SendSpeed(bool on) { systems->events->Send(new CFastForwardUpdated(on, wasFast, packet.gameMode != 1)); }
@@ -228,7 +237,8 @@ public:
   bool reversed;                      // +0x4d1
   bool unknown4d2, unknown4d3;
   SGameScreenPacket packet;           // +0x4d8
-  char pad610[8];
+  float stepTime;                     // +0x610
+  float timeLeft;                     // +0x614, not simulated yet
   float speed;                        // +0x618, 4 while fast forward is on
   bool fast;                          // +0x61c
   bool wasFast;                       // +0x61d, starts fast forward with the round
@@ -251,7 +261,7 @@ public:
   CGameRules *rules;                  // +0x690
   SGameSetup *setup;                  // +0x698
   std::unique_ptr<CGameProfile> profile;  // +0x6a0
-  char pad6a8[8];
+  void *font6a8;                      // +0x6a8
   CBloon *target;                     // +0x6b0
   CCompoundSprite *bossDeath;         // +0x6b8
   CCompoundSprite *unknown6c0;
@@ -278,7 +288,7 @@ public:
 class CGameHudScreen : public CBaseScreen {
 public:
   virtual void vf25() = 0;
-  virtual void vf26() = 0;
+  virtual void OpenPauseMenu() = 0;                // slot 26, a guess
   virtual void vf27() = 0;
   virtual void OpenTowerSelection() = 0;           // slot 28
 };

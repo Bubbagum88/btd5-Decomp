@@ -122,7 +122,8 @@ struct BattleSystems {
   class CAircraftManager *aircraft;  // +0x108
   char pad110[0x10];
   class CAchievementManager *achievements;  // +0x120
-  char pad128[0x30];
+  class CScreenTicker *unknown128;  // +0x128, what 0x772b20 updates isn't traced
+  char pad130[0x28];
   class CTowerFactory *towerTypes;  // +0x158
   CWeaponFactory *weapons;     // +0x160
   CBloonFactory *bloonTypes;   // +0x168
