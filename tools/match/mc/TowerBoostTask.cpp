@@ -30,7 +30,7 @@ CWeaponTask *CTowerBoostTask::Clone() const { return new CTowerBoostTask(*this);
 void CTowerBoostTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   CGameScreen *screen = dynamic_cast<CGameScreen *>(systems->screens->Find("GameScreen"));
   if (!screen) return;
-  CBaseTower *selected = screen->selected;
+  CBaseTower *selected = screen->crateTower;
   for (size_t i = 0; i < selected->weapons.size(); ++i) {
     if (!selected->weapons[i]) continue;
     CWeapon *w = selected->weapons[i]->GetWeapon();

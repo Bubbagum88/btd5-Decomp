@@ -283,6 +283,10 @@ public:
   }
   void AddUser();                     // 0x878760, counts who points to the tower
   void RemoveUser();                  // 0x878770
+  void SetSeed(unsigned s) {
+    seed = s;
+    random.seed(s);
+  }
   unsigned NextRandom();              // 0x87c06c
   float NextRandomUnit() { return NextRandom() / (float)RAND_MAX; }
 

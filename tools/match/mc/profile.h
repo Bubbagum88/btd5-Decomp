@@ -210,6 +210,7 @@ public:
   bool SpendCrates(const unsigned &amount);         // 0x800eec
   bool IsAchievementViewed(const std::string &id) const;   // 0x800f58
   void SetAchievementViewed(const std::string &id, bool done);  // 0x801048
+  void CountPopIn(int round, const class CBloon *bloon) { CountPop(bloon); }
   void CountPop(const class CBloon *bloon);         // 0x8012fc
   void CountMvMSent(bool ranked);                   // 0x8013d4
   void CountMvMEnd(bool ranked, bool won, bool streak, int honor);   // 0x8013f4

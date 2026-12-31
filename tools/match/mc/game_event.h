@@ -87,7 +87,11 @@ struct GameSystems : SystemsHead, AssetSystems {
   CSpecialItemManager *modifiers;     // +0x198
   CRoundGeneratorV2 *generator; // +0x1a0
   CPlayerProfile *profile;             // +0x1a8
-  char pad1b0[0x60];
+  char pad1b0[0x30];
+  class CBattleGoals *goals;    // +0x1e0, name guessed
+  char pad1e8[8];
+  class CAnalytics *analytics;  // +0x1f0
+  char pad1f8[0x18];
   CBloonBeaconManager *beacons; // +0x210
   char pad218[0x18];
   class CBloonBeacon *beacon;   // +0x230

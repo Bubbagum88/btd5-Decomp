@@ -30,6 +30,7 @@ struct CSpriteTimeline {
   void SetTime(const float &time, bool children);  // 0xb60598
   void Play(bool children);                        // 0xb610b4
   void GoTo(float time);                           // 0xb6109c
+  void Unknownb61140(bool children);               // 0xb61140
   void Loop(bool children);                        // 0xb611b0
   CSpriteTrack *Find(const std::string &name);     // 0xb61344
   float length, time;

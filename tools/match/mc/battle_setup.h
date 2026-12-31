@@ -45,7 +45,7 @@ struct SGameScreenPacket {
     unknown10 = 0;
     unknowna1 = false;
     unknowna2 = false;
-    unknowna4 = 0;
+    side = 0;
     unknowna8 = false;
     theme = 0;
     contested = false;
@@ -66,7 +66,7 @@ struct SGameScreenPacket {
   std::vector<std::string> modeFiles;  // +0x70
   std::string track;                // +0x88
   bool unknowna0, unknowna1, unknowna2;  // +0xa0
-  int unknowna4;
+  int side;                         // +0xa4, that this player has
   bool unknowna8;
   void *unknownb0;
   PacketExtra extra;                // +0xb8

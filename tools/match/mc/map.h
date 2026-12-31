@@ -46,6 +46,8 @@ public:
   FloatRect GetBounds() const;                     // 0x7ba6a4
   void Unknown7bab40();
   void RemoveModifier(CMapMaskModifier *m);        // 0x7bab48
+  std::string GetName() const { return name; }
+  const std::string &GetMusic() const { return music; }
   static float GetGap();                           // 0x7bab58
 
 private:

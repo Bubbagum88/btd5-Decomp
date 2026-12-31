@@ -16,10 +16,13 @@ struct SMonkeyKnowledgeInfo {
       float scale;
     };
     struct UpgradeCost {
-      UpgradeCost(unsigned long t, unsigned u, float s, float o) : tower(t), upgrade(u), scale(s), offset(o) {}
+      UpgradeCost(unsigned long t, unsigned u, float s, float o) : tower(t) {
+        change.upgradeMask = u;
+        change.multiply = s;
+        change.add = o;
+      }
       unsigned long tower;
-      unsigned upgrade;                 // +0x8, flags, or all
-      float scale, offset;
+      CostModifier change;              // +0x8, of these upgrades, or of all
     };
     RulesMod()
         : roundEndCashBoost(0), abilityBoostChance(0), abilityBoostTier(0), extraProjectilePierceDuration(0),
@@ -57,6 +60,7 @@ struct SMonkeyKnowledgeInfo {
   std::vector<TowerModifier> modifiers[kRanks];  // +0xe8, by rank
   Shot shots[kRanks];                 // +0x250, for the main weapon, every n-th shot
   CInventoryTowerRoundBonus *bonuses[kRanks];  // +0x340
+  const RulesMod *GetRules(unsigned r) const { return rules[r]; }
   RulesMod *rules[kRanks];      // +0x3b8
 };
 

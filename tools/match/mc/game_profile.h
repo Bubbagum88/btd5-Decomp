@@ -28,6 +28,7 @@ public:
   bool Load(bool unknown);                         // 0x7efdd4
   unsigned long GetAllowedType(const std::string &name) const;  // 0x7f3954, the Pro version only if it is researched
   void AddTime(const float &dt);                   // 0x7f3a34
+  void AddMoney(double amount);                    // 0x7f4538
   void SpendMoney(double amount);                  // 0x7f45dc
   bool TakeFreeTower(unsigned long type);   // 0x7f469c
   bool TakeCrate();                                // 0x7f482c
@@ -35,6 +36,7 @@ public:
   void Start(const std::string &a, const std::string &b, const std::string &c, int d, int e, int kind, const struct SGameSetup &setup,
              bool f);                              // 0x7f3c18
 
+  void SetName(const std::string &n) { unknown1d8 = n; }
   bool IsInPool(unsigned long type) const { return pool.Contains(type); }
   int GetInPool(unsigned long type) const { return pool.GetAvailable(type); }
 

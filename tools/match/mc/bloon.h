@@ -98,6 +98,7 @@ struct Opponent {
   std::vector<unsigned> unknown50;
 };
 class CGameProfile;
+class CMap;
 struct BattleSystems {
   char pad0[8];
   CTextureManager *textures;   // +0x8
@@ -131,6 +132,8 @@ struct BattleSystems {
   char pad1a0[8];
   struct CPlayerProfile *profile;    // +0x1a8
   class CGameProfile *mode;    // +0x1b0
+  void SetMode(CGameProfile *m) { mode = m; }
+  void SetMap(CMap *m) { map = m; }
   const CGameRules *rules;     // +0x1b8
   class CMap *map;             // +0x1c0
   char pad1c8[8];

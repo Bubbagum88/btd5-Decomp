@@ -36,7 +36,7 @@ void COverclockTowerTask::Fire(CBloon *bloon, CVec2 from, CVec2 direction) {
 void COverclockTowerTask::Update(const float &dt) {
   if (picked) {
     std::string unused;  // something with a destructor is there
-    if (tower->side == screen->side) tower->GetPosition();
+    if (tower->side == screen->packet.side) tower->GetPosition();
     CWeaponFactory *weapons = systems->weapons;
     std::vector<CWeaponTask *> children;
     weapons->GetChildren(this, children, 0);
