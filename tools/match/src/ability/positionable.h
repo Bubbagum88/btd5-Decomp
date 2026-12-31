@@ -54,7 +54,7 @@ public:
   virtual void vf36();
   virtual Vec2 GetScaledSize() const;
   virtual float GetWidth();
-  virtual void vf39();
+  virtual float GetHeight();
   virtual void vf40();
   virtual void UpdateMatrix(int pass);
   virtual void vf42();
@@ -93,9 +93,9 @@ public:
   bool unknown38;
   Vec2 size;                 // +0x3c
   Vec2 halfSize;             // +0x44
-private:
-  char pad4c[0x4c];
-public:
+  Vec2 anchorAt;             // +0x4c
+  float matrix[16];          // +0x54
+  bool moved, alwaysMoves;   // +0x94
   unsigned anchor, anchorY;  // +0x98
   int id;                    // +0xa0
 private:

@@ -44,7 +44,7 @@ public:
   virtual void touch8();
   virtual void ClearTouches();
   virtual void touch10();
-  virtual void Update(const float &dt);            // slot 11, 0x756fc4
+  virtual void UpdateTouches(const float &dt);     // slot 11, 0x756fc4
   virtual void AddDelegate(const SButtonDelegate &d);  // 0x756f38
   virtual void OnClick();
   virtual void OnOver();
@@ -60,5 +60,6 @@ class CSpriteButton : public CBaseButton, public CSprite {
 public:
   CSpriteButton(CTouchInput *input, const std::string &name, float x, float y, SSpriteInfo *info, bool scales);  // 0x8371f8
   virtual ~CSpriteButton();
-  virtual void Update(const float &dt);
+  virtual void UpdateTouches(const float &dt);     // 0x837334
+  virtual void Draw(bool pass);                    // slot 20, 0x837598
 };
