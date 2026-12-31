@@ -118,6 +118,13 @@ public:
   bool placed;                 // +0x10, else given up or too expensive
   bool again;                  // +0x11, the player holds the next one already
 };
+// The player bought a tower or an upgrade outside a battle or with their level.
+class CTowerUnlockedEvent : public IEvent {
+public:
+  char pad8[8];                // +0x8
+  unsigned long type;          // +0x10
+  int path, tier;              // +0x18, both 0 for the tower itself, names are a guess
+};
 class CPopupEvent : public IEvent {
 public:
   CPopupEvent(int k) : kind(k) {}
