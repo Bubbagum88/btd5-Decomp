@@ -3,8 +3,7 @@
 #include <string>
 #include <utility>
 #include <vector>
-#define JSON_TRY_NAME std::string
-#include "../../mc/json_wrapper.h"
+#include "json_wrapper.h"
 
 class CColour {
 public:
