@@ -2,9 +2,10 @@
 // have the whole classes. Class names are in the binary, member names are ours.
 #pragma once
 #include <boost/random/linear_congruential.hpp>
+#include <map>
 #include <string>
 #include <vector>
-#include "../tower/flag_string_convertor.h"
+#include "../bloon/flag_string_convertor.h"
 #include "colour.h"
 #include "events.h"
 #include "geometry.h"
@@ -182,6 +183,7 @@ public:
   void SortTowers();                               // 0x440a44
   void AddTowerXP(unsigned long type, unsigned xp);  // 0x441360
   void PlayPlaceSound();                           // 0x44192c
+  unsigned Count(const unsigned long &type) const; // 0x441998
   const std::vector<CBaseTower *> &GetTowers() const { return list; }
 
   std::vector<CBaseTower *> list;                  // +0x8
@@ -193,6 +195,9 @@ public:
 
 struct STowerInfo {
   CBaseTower *tower;                               // towers are copies of it
+  char pad8[0x388];
+  bool isNew;                                      // +0x390, the shop marks it below level 20
+  bool needsUnlock;                                // +0x391
 };
 class CTowerFactoryBase {
 public:
@@ -204,6 +209,7 @@ public:
 class CTowerFactory : public CTowerFactoryBase, public CFlagStringConvertor {
 public:
   STowerInfo *GetInfoByType(unsigned long type);   // 0x390d24
+  std::string GetFile(unsigned long type);         // 0x3de6a4
   CBaseTower *Make(std::string file, int player);  // 0x3e2730
 };
 
@@ -240,12 +246,29 @@ public:
   bool FindClosest(const Vec2 &to, CPath *&path, float &distance, float most, bool notHidden) const;  // 0x559758
 };
 
+// The towers of today's Preferred Monkey. src/screen/ has the same struct.
+struct SPreferredMonkeyInfo {
+  bool IsActive() const {
+    return !id.empty() && index >= 0 && !towers.empty() && towers.begin()->second != 0 && !track.empty() && end != 0;
+  }
+  std::map<std::string, unsigned> towers;               // how many of each have the discount
+  std::string building;                            // +0x18, not traced
+  std::string track;                               // +0x30
+  unsigned long end;                               // +0x48
+  std::string id;                                  // +0x50
+  int index;                                       // +0x68
+  bool unknown6c;
+  float towerDiscount, upgradeDiscount;            // +0x70
+  float unknown78, unknown7c;
+};
+
 // A battle: what the menus chose for it, its cash and free towers.
 class CGameData {
 public:
   bool TakeFreeTower(unsigned long type);          // 0x471444
   int CountFreeTowers(unsigned long type);         // 0x45f804
   void SpendCash(double cash);                     // 0x4713f0
+  const SPreferredMonkeyInfo *GetPreferredMonkey() const;  // 0x4719e8
 
   char pad0[0x78];
   int map;                                         // +0x78
@@ -253,7 +276,9 @@ public:
   int unknown80;                                   // 3 = nothing is counted, see CTowerSelectionButtons::Update
   char pad84[0x14];
   double cash;                                     // +0x98
-  char pada0[0x108];
+  char pada0[0xe8];
+  bool noPreferred;                                // +0x188, guessed from its use
+  char pad189[0x1f];
   int side;                                        // +0x1a8, of a co-op game
 };
 class CPlayerProfile {
@@ -261,6 +286,8 @@ public:
   int GetInputMode() const;                        // 0x4a7d88, 1 = two buttons confirm, 2 = mouse
   bool TakeFreeTower(unsigned long type);          // 0x4a5c1c
   int CountFreeTowers(const unsigned long &type);  // 0x4757d8
+  const float &GetTowerXP(const unsigned long &type) const;  // 0x475828
+  bool IsTowerUnlocked(const unsigned long &type) const;     // 0x48a834
 
   char pad0[0x6f9];
   bool freeTowers;                                 // +0x6f9, everything costs nothing

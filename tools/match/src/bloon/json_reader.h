@@ -117,10 +117,8 @@ public:
   bool optional;                   // +0x20
   float adjustmentScale, propertyScale;  // +0x24
 
-private:
   // Defined in json_read.h.
   template <class T> void ReadValue(T &out, std::string name);
-public:
   template <class T> void ReadElementValue(T &out, int index);
 private:
   template <class T> void Adjust(T &out, const T &by) { out += by; }

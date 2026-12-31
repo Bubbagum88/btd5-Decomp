@@ -24,7 +24,7 @@ public:
   class CInput *input;                             // +0x18
   void *unknown20;
   class CFontManager *fonts;                       // +0x28
-  void *unknown30;
+  class CFileSystem *files;                        // +0x30
   CScreenManager *screens;                         // +0x38
   void *unknown40, *unknown48;
   class CTransitions *transitions;                    // +0x50

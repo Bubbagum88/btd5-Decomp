@@ -28,6 +28,12 @@ public:
   void StartPreferred();                           // 0x525464
   void ShowPreferred();                            // 0x5254b8, without the animation
   void EndPreferred();                             // 0x525508
+  unsigned long GetType() const { return type; }
+  void Setup(const char &k, CGameSystemPointers *s) {
+    systems = s;
+    key = k;
+    hasKey = true;
+  }
 
 private:
   bool CanShrink() const;

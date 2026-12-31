@@ -17,7 +17,7 @@
 #include "../constants/empty_string.h"
 #include "../constants/pixel_formats.h"
 #include "../constants/easing_names.h"
-#include "../tower/string_helper.h"
+#include "../bloon/string_helper.h"
 #include "tower_selection_buttons.h"
 #include "animation_system.h"
 #include "sprite.h"
