@@ -84,7 +84,8 @@ public:
   }
   bool Has(const std::string &name) const { return IsIn(object, name) || IsIn(adjustments, name); }
   // Leaves out alone when there is no such value or it has another type.
-  template <class T> bool TryRead(T &out, const std::string &name) {
+  template <class T> bool TryRead(T &out, std::string name) { return TryReadValue(out, name); }
+  template <class T> bool TryReadValue(T &out, const std::string &name) {
     bool old = optional;
     if (Has(name)) {
       bool ok;
