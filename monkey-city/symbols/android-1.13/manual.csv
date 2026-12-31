@@ -5543,3 +5543,6 @@ addr,name,level
 0x7042a8,CAircraftManager::AddMade,named
 0x704454,CAircraftManager::MakePath,named
 0x7042f4,CAircraftManager::Steer,named
+0x754750,CPlayerTaskManager::Clear,named
+0x7573a0,CPlayerTaskManager::Count,named
+0x7578f8,CPlayerTaskManager::Refresh,named
