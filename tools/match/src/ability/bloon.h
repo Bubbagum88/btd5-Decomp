@@ -60,7 +60,7 @@ class CBloonAbilityFactory : public CBaseFactory<SBloonAbilityInfo, SBloonAbilit
 public:
   CBloonAbilityFactory();
   virtual SBloonAbilityInfo *Create(const json_spirit::mObject &object);  // 0x6bf674
-  virtual SBloonAbilityInfo *Instantiate(SBloonAbilityInfo *);     // 0x6c0188
+  virtual SBloonAbilityInfo *Instantiate(SBloonAbilityInfo *info, int id);
   const SBloonAbilityInfo *GetByType(unsigned type);               // 0x6c2cdc
 };
 
@@ -68,10 +68,9 @@ class CBloonFactory : public CBaseFactory<SBloonInfo, CBloon>, public CFlagStrin
 public:
   CBloonFactory();                                         // 0x68e700
   virtual SBloonInfo *Create(const json_spirit::mObject &object);  // 0x6c0704
-  virtual CBloon *Instantiate(SBloonInfo *info);           // 0x6c1a48
+  virtual CBloon *Instantiate(SBloonInfo *info, int id);
 
   const SBloonInfo *GetByType(unsigned type);              // 0x6c2ae0, by flag
-  CBloon *Make(std::string file);                          // 0x6c2bb0
   void AddAbilities(CBloon *bloon);                        // 0x6c20ac
   void CreateChildren(const CBloon *bloon, std::vector<CBloon *> &out);  // 0x6c28c4
 };
@@ -126,10 +125,13 @@ struct CGameSystemPointers {        // CGameSystemPointers
   CTextureManager *textures;   // +0x8
   char pad10[8];
   class CTouchInput *touch;    // +0x18
-  char pad20[0x10];
+  struct FrameCounter { char pad[0xfc]; int frame; } *display;  // +0x20
+  class CFontManager *fonts;   // +0x28
   void *unknown30;             // +0x30, the napalm, stun and daze effects get it
   class CScreenManager *screens;  // +0x38
-  char pad40[0x38];
+  char pad40[0x10];
+  class CTransitions *transitions;  // +0x50
+  char pad58[0x20];
   void *net;                   // +0x78, sends messages to the other player
   char pad80[0x48];
   CEventManager *events;       // +0xc8
@@ -151,7 +153,8 @@ struct CGameSystemPointers {        // CGameSystemPointers
   class CMap *map;             // +0x198
   char pad1a0[0x10];
   class CGameScreen *screen;   // +0x1b0
-  char pad1b8[0x20];
+  char pad1b8[0x18];
+  class BloonAbilityList *bossAbilities;  // +0x1d0
   const SBossSetup *boss;      // +0x1d8
 };
 

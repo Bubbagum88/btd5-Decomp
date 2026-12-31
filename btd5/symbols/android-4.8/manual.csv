@@ -455,8 +455,8 @@ addr,name,level
 0x3b9238,BloonFactory::ApplyStatusEffect,ported
 0x583b54,CTimerFireTask::CTimerFireTask,ported
 0x5f0d24,CWeapon::ActivateAbility,ported
-0x725c60,AbilityBar::TryActivate,documented
-0x4c93f8,AbilityBar::OnButtonPressed,documented
+0x725c60,CTowerSelectionScreen::TryActivate,documented
+0x4c93f8,CBossAbilitiesContainer::OnButton,documented
 0x562c1c,CApplyTowerModifierTask::ApplyToTower,ported
 0x5634c0,CApplyTowerModifierTask::RemoveFromTower,ported
 0x56319c,CApplyTowerModifierTask::Terminate,ported
@@ -1407,3 +1407,201 @@ addr,name,level
 0x3e5660,"CBaseFactory<STowerInfo, CBaseTower>::~CBaseFactory",documented
 0x3e56d8,"CBaseFactory<STowerInfo, CBaseTower>::~CBaseFactory",documented
 0x3e5738,SFactoryData<STowerInfo>::~SFactoryData,documented
+0x392e64,CBaseFactory<SWeaponInfo; CWeapon>::CBaseFactory,documented
+0x392f70,CBaseFactory<SWeaponInfo; CWeapon>::~CBaseFactory,documented
+0x392fe8,CBaseFactory<SWeaponInfo; CWeapon>::~CBaseFactory,documented
+0x392fec,CBaseFactory<SWeaponInfo; CWeapon>::GetInfo,documented
+0x3930e8,CBaseFactory<SWeaponInfo; CWeapon>::GetInfo,documented
+0x393250,CBaseFactory<SWeaponInfo; CWeapon>::ReadAll,documented
+0x393590,SFactoryData<SWeaponInfo>::~SFactoryData,documented
+0x393680,SWeaponInfo::~SWeaponInfo,documented
+0x3946c0,CBaseFactory<SBloonInfo; CBloon>::CBaseFactory,documented
+0x39480c,CBaseFactory<SBloonInfo; CBloon>::~CBaseFactory,documented
+0x394884,CBaseFactory<SBloonInfo; CBloon>::~CBaseFactory,documented
+0x394888,CBaseFactory<SBloonInfo; CBloon>::GetInfo,documented
+0x394984,CBaseFactory<SBloonInfo; CBloon>::GetInfo,documented
+0x394aec,CBaseFactory<SBloonInfo; CBloon>::ReadAll,documented
+0x394e2c,SFactoryData<SBloonInfo>::~SFactoryData,documented
+0x396d10,CBaseFactory<CSpecialtyInfo; CSpecialtyInfo>::CBaseFactory,documented
+0x396e5c,CBaseFactory<CSpecialtyInfo; CSpecialtyInfo>::~CBaseFactory,documented
+0x396ed4,CBaseFactory<CSpecialtyInfo; CSpecialtyInfo>::~CBaseFactory,documented
+0x396ed8,CBaseFactory<CSpecialtyInfo; CSpecialtyInfo>::GetInfo,documented
+0x396fd4,CBaseFactory<CSpecialtyInfo; CSpecialtyInfo>::GetInfo,documented
+0x39713c,CBaseFactory<CSpecialtyInfo; CSpecialtyInfo>::ReadAll,documented
+0x39747c,SFactoryData<CSpecialtyInfo>::~SFactoryData,documented
+0x39756c,CSpecialtyInfo::~CSpecialtyInfo,documented
+0x397694,SSpecialtyLevel::~SSpecialtyLevel,documented
+0x3982e4,CBaseFactory<SLabInfo; SLabInfo>::CBaseFactory,documented
+0x398430,CBaseFactory<SLabInfo; SLabInfo>::~CBaseFactory,documented
+0x3984a8,CBaseFactory<SLabInfo; SLabInfo>::~CBaseFactory,documented
+0x3984ac,CBaseFactory<SLabInfo; SLabInfo>::GetInfo,documented
+0x3985a8,CBaseFactory<SLabInfo; SLabInfo>::GetInfo,documented
+0x398710,CBaseFactory<SLabInfo; SLabInfo>::ReadAll,documented
+0x398a50,SFactoryData<SLabInfo>::~SFactoryData,documented
+0x398b40,SLabInfo::~SLabInfo,documented
+0x399610,CBaseFactory<SBloonAbilityInfo; SBloonAbilityInfo>::CBaseFactory,documented
+0x39975c,CBaseFactory<SBloonAbilityInfo; SBloonAbilityInfo>::~CBaseFactory,documented
+0x3997d4,CBaseFactory<SBloonAbilityInfo; SBloonAbilityInfo>::~CBaseFactory,documented
+0x3997d8,CBaseFactory<SBloonAbilityInfo; SBloonAbilityInfo>::GetInfo,documented
+0x3998d4,CBaseFactory<SBloonAbilityInfo; SBloonAbilityInfo>::GetInfo,documented
+0x399a3c,CBaseFactory<SBloonAbilityInfo; SBloonAbilityInfo>::ReadAll,documented
+0x399d7c,SFactoryData<SBloonAbilityInfo>::~SFactoryData,documented
+0x399e6c,SBloonAbilityInfo::~SBloonAbilityInfo,documented
+0x459530,CBossIntroEmitter::CBossIntroEmitter,documented
+0x459560,CBossIntroEmitter::~CBossIntroEmitter,documented
+0x459564,CBossIntroEmitter::~CBossIntroEmitter,documented
+0x45957c,CBossIntroEmitter::Update,documented
+0x4595ec,CBossIntroEmitter::Emit,documented
+0x45d910,CBossTrailParticle::CBossTrailParticle,documented
+0x45d9f0,CBossTrailParticle::CBossTrailParticle,documented
+0x45dae4,CBossTrailParticle::~CBossTrailParticle,documented
+0x45db24,CBossTrailParticle::~CBossTrailParticle,documented
+0x45db6c,CBossTrailParticle::Update,documented
+0x45dc60,CBossTrailParticle::Reset,documented
+0x45dca0,CBossTrailParticle::SetAlpha,documented
+0x45dcbc,CBossTrailParticle::Draw,documented
+0x45c6b8,CBossTrailEmitter::CBossTrailEmitter,documented
+0x45c74c,CBossTrailEmitter::~CBossTrailEmitter,documented
+0x45c928,CBossTrailEmitter::~CBossTrailEmitter,documented
+0x45c940,CBossTrailEmitter::Update,documented
+0x45c9a8,CBossTrailEmitter::UpdateParticles,documented
+0x45cb24,CBossTrailEmitter::Draw,documented
+0x45cb80,CBossTrailEmitter::Emit,documented
+0x45b13c,CBossStunProjectile::CBossStunProjectile,documented
+0x45b8b4,CBossTrailEmitter::AddSprite,documented
+0x45b9c4,CBossStunProjectile::~CBossStunProjectile,documented
+0x45ba3c,CBossStunProjectile::~CBossStunProjectile,documented
+0x45babc,CBossStunProjectile::Update,documented
+0x45bc4c,CBossStunProjectile::Draw,documented
+0x45bc50,CBossStunProjectile::IsDone,documented
+0x45a1a8,CBossShieldEmitter::CBossShieldEmitter,documented
+0x45a204,CBossShieldEmitter::~CBossShieldEmitter,documented
+0x45a208,CBossShieldEmitter::~CBossShieldEmitter,documented
+0x45a220,CBossShieldEmitter::Update,documented
+0x45a2e0,CBossShieldEmitter::Emit,documented
+0x85d574,BackAndForth,documented
+0x85cbd8,Linear,documented
+0x85cbe4,QuadIn,documented
+0x85cbf4,QuadOut,documented
+0x85cc10,QuadInOut,documented
+0x85cc58,QuadOutIn,documented
+0x85cca8,BackIn,documented
+0x85ccd8,BackOut,documented
+0x85cd14,BackInOut,documented
+0x85cd90,BackOutIn,documented
+0x85ce1c,BounceIn,documented
+0x85cf08,BounceOut,documented
+0x85cfcc,BounceInOut,documented
+0x85d1ac,BounceOutIn,documented
+0x85d384,ElasticIn,documented
+0x85d3d4,ElasticOut,documented
+0x85d414,ElasticInOut,documented
+0x85d4d4,ElasticOutIn,documented
+0x85d5a8,CTransition::CTransition,documented
+0x85d5c4,CTransition::~CTransition,documented
+0x85d638,CTransition::Clear,documented
+0x85d698,CTransition::AddStep,documented
+0x85d86c,CTransition::Restart,documented
+0x85d8e4,CTransition::Finish,documented
+0x85d960,CTransition::Update,documented
+0x861f54,CTransitions::CTransitions,documented
+0x861fac,CTransitions::Grow,documented
+0x862140,CTransitions::~CTransitions,documented
+0x862158,CTransitions::Update,documented
+0x862238,CTransitions::Exists,documented
+0x862260,CTransitions::IsDelayed,documented
+0x8622d8,CTransitions::GetValue,documented
+0x862300,CTransitions::Pause,documented
+0x862348,CTransitions::Resume,documented
+0x86239c,CTransitions::Restart,documented
+0x8623c8,CTransitions::SetLoop,documented
+0x8623f0,CTransitions::SetDelay,documented
+0x86241c,CTransitions::Finish,documented
+0x862444,CTransitions::Create,documented
+0x8625ac,CTransitions::Create,documented
+0x862748,CTransitions::Create,documented
+0x8628f0,CTransitions::Set,documented
+0x862a00,CTransitions::Set,documented
+0x862b14,CTransitions::AddStep,documented
+0x862b40,CTransitions::AddStep,documented
+0x862b68,CTransitions::DeleteTransition,documented
+0x4ca164,CBossAbilityCooldown::CBossAbilityCooldown,documented
+0x4ca5b4,CBossAbilityCooldown::~CBossAbilityCooldown,documented
+0x4ca604,CBossAbilityCooldown::~CBossAbilityCooldown,documented
+0x4ca65c,CBossAbilityCooldown::Draw,documented
+0x4ca708,CBossAbilityCooldown::Update,documented
+0x4ca70c,CBossAbilityCooldown::SetProgress,documented
+0x4ca770,CBossAbilityCooldown::ShowCurrency,documented
+0x4cb19c,CBossHealthBar::CBossHealthBar,documented
+0x4cbd98,CBossHealthBar::~CBossHealthBar,documented
+0x4cbe58,CBossHealthBar::~CBossHealthBar,documented
+0x4cbe8c,CBossHealthBar::Draw,documented
+0x4cbe90,CBossHealthBar::Update,documented
+0x4cc094,CBossHealthBar::Show,documented
+0x4cc280,CBossHealthBar::SetHealth,documented
+0x4cc3a0,CBossHealthBar::On,documented
+0x4e6920,CExplodedPoppingObject::CExplodedPoppingObject,documented
+0x4e69cc,CExplodedPoppingObject::~CExplodedPoppingObject,documented
+0x4e69fc,CExplodedPoppingObject::~CExplodedPoppingObject,documented
+0x4e6a34,CExplodedPoppingObject::Update,documented
+0x4e6a90,CExplodedPoppingObject::Show,documented
+0x4e6aa0,CExplodedPoppingObject::Show,documented
+0x4e6d2c,CExplodedPoppingObject::Hide,documented
+0x4e6d3c,CExplodedPoppingObject::Hide,documented
+0x4e6fd8,CExplodedPoppingObject::SetState,documented
+0x4e70cc,CExplodedPoppingObject::Add,documented
+0x4e71f4,CExplodedPoppingObject::Wrap,documented
+0x50c21c,CPoppingObject::CPoppingObject,documented
+0x50c30c,ApplyScale,documented
+0x50c31c,CPoppingObject::~CPoppingObject,documented
+0x50c368,CPoppingObject::~CPoppingObject,documented
+0x50c3bc,CPoppingObject::Update,documented
+0x50c4f8,CPoppingObject::Show,documented
+0x50c5cc,CPoppingObject::AddStep,documented
+0x50c5e4,CPoppingObject::Hide,documented
+0x50c6b8,CPoppingObject::SetState,documented
+0x5378cc,CObserver<CBloonDamagedEvent>::Receive,documented
+0x53790c,CObserver<CBloonDamagedEvent>::ManagerGone,documented
+0x537914,CObserver<CBloonDamagedEvent>::On,documented
+0x537918,CObserver<CBloonSparkEvent>::Receive,documented
+0x537958,CObserver<CBloonSparkEvent>::ManagerGone,documented
+0x537960,CObserver<CBloonSparkEvent>::On,documented
+0x537964,MaskedCopy<float>::MaskedCopy,documented
+0x537b34,CObserver<CBloonDamagedEvent>::~CObserver,documented
+0x537b70,CObserver<CBloonDamagedEvent>::~CObserver,documented
+0x537bac,CObserver<CBloonDamagedEvent>::On,documented
+0x537bb8,CObserver<CBloonSparkEvent>::~CObserver,documented
+0x537bf4,CObserver<CBloonSparkEvent>::~CObserver,documented
+0x537c30,CObserver<CBloonSparkEvent>::On,documented
+0x53bb38,ScopedPtr<CCompoundSprite>::~ScopedPtr,documented
+0x53c784,CObserver<CTowerSoldEvent>::Receive,documented
+0x53c7c4,CObserver<CTowerSoldEvent>::ManagerGone,documented
+0x53c7cc,CObserver<CTowerSoldEvent>::On,documented
+0x53c7d4,CObserver<CTowerSoldEvent>::~CObserver,documented
+0x53c810,CObserver<CTowerSoldEvent>::~CObserver,documented
+0x53c84c,CObserver<CTowerSoldEvent>::On,documented
+0x4c6024,CBossAbilitiesContainer::CBossAbilitiesContainer,documented
+0x4c7470,CBossAbilitiesContainer::CreateWeapons,documented
+0x4c7908,CBossAbilitiesContainer::AddPrice,documented
+0x4c827c,ScopedPtr<CWeapon>::~ScopedPtr,documented
+0x4c8294,CBossAbilitiesContainer::~CBossAbilitiesContainer,documented
+0x4c83b0,CBossAbilitiesContainer::~CBossAbilitiesContainer,documented
+0x4c83e4,CBossAbilitiesContainer::UpdateAllButtons,documented
+0x4c848c,CBossAbilitiesContainer::Update,documented
+0x4c8be4,CBossAbilitiesContainer::Open,documented
+0x4c8e64,CBossAbilitiesContainer::ShowInfo,documented
+0x4c8f08,CBossAbilitiesContainer::UpdatePrices,documented
+0x4c9048,CBossAbilitiesContainer::Draw,documented
+0x4c904c,CBossAbilitiesContainer::Show,documented
+0x4c9238,StringHelper::Format,documented
+0x4c96b0,CBasePositionableObject::GetScreenPosition,documented
+0x5110f0,BTD5::CScissorObject::CScissorObject,documented
+0x511118,BTD5::CScissorObject::Draw,documented
+0x5111e8,BTD5::CScissorObject::~CScissorObject,documented
+0x511200,(anonymous namespace)::Stay,documented
+0x511204,(anonymous namespace)::MoveDown,documented
+0x511218,(anonymous namespace)::MoveUp,documented
+0x52a02c,CTransitionGroup::CTransitionGroup,documented
+0x52a04c,CTransitionGroup::~CTransitionGroup,documented
+0x52a050,CTransitionGroup::~CTransitionGroup,documented
+0x52a068,CTransitionGroup::SetScale,documented

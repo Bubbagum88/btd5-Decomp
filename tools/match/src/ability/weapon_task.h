@@ -668,7 +668,7 @@ class CThickLines : public CBasePositionableObject {
 public:
   CThickLines(const Vec2 &at, const CColour &colour);  // 0xc8e8b0
   virtual ~CThickLines();                              // 0xc8eaac
-  virtual void Draw(int pass);                         // 0xc8f844
+  virtual void Draw(bool pass);                         // 0xc8f844
   virtual void lines48();
   virtual void lines49();
   virtual void lines50();
@@ -920,7 +920,7 @@ class CWeaponFactory : public CBaseFactory<SWeaponInfo, CWeapon>, public CFlagSt
 public:
   CWeaponFactory();                                                                            // 0x68a330
   virtual SWeaponInfo *Create(const json_spirit::mObject &object);
-  virtual CWeapon *Instantiate(SWeaponInfo *info);
+  virtual CWeapon *Instantiate(SWeaponInfo *info, int id);
 
   void ApplyUpgrade(CWeapon *weapon, const json_spirit::mObject &changes, unsigned path);      // 0x7018a4, in the binary
   SWeaponInfo *GetInfo(const unsigned long &tower, const unsigned &weapon);                    // 0x6f7f5c

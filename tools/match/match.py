@@ -26,6 +26,7 @@ Env:    BTD5_SO, BTD5_NDK (android-ndk-r25b), MATCH_CC; MC_SO, MC_NDK (android-n
 """
 import argparse, os, re, subprocess, sys, tempfile, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from concurrent.futures import ThreadPoolExecutor
 from elfmini import Elf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -269,7 +270,6 @@ def read_startup(path):
 
 def check_startup(cc, flags, img, sizes, path, srcdir, td, verbose):
     """Files with no source here yet: only the start-up code that their headers give them."""
-    from concurrent.futures import ThreadPoolExecutor
     groups = read_startup(path)
     done = set()                     # files that have a source by now
     for d, _, fs in os.walk(srcdir):
@@ -379,9 +379,12 @@ def main():
         return None
 
     with tempfile.TemporaryDirectory() as td:
+        objs = {src: os.path.join(td, '%d_%s.o' % (k, os.path.basename(src))) for k, src in enumerate(srcs)}
+        mac_env()
+        with ThreadPoolExecutor(os.cpu_count()) as ex:
+            list(ex.map(lambda src: compile_src(cc, flags, src, objs[src]), srcs))
         for src in srcs:
-            objp = os.path.join(td, os.path.basename(src) + '.o')
-            compile_src(cc, flags, src, objp)
+            objp = objs[src]
             obj = Elf(objp)
             for addr, sym in targets_of(src, 'NEAR'):
                 bad, n = compare(obj, img, addr, sym)[:2]

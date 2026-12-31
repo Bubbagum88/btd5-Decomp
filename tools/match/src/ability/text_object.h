@@ -19,6 +19,7 @@ public:
   virtual void SetColour(const CColour &c, int unknown);
   V(58) V(59) V(60) V(61)
   virtual void SetText(const std::string &s);
+  V(63)
 #undef V
 
   char padc8[0x30];

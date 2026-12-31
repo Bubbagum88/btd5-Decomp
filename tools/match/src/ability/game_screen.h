@@ -103,6 +103,8 @@ public:
   virtual void vf26();
   virtual void vf27();
   virtual void Place(int type, const std::string &icon, Vec2 at);  // slot 28
+  // Fires an ability weapon, if the player can pay for it.
+  bool TryActivate(CWeapon *weapon, CGameScreen *screen, CGameSystemPointers *systems, const Vec2 &at);  // 0x725c60
 };
 class CScreenManager {
 public:
