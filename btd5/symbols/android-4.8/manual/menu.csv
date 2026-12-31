@@ -442,3 +442,16 @@ addr,name,level
 0x61a9e4,CAchievementScoreDelegate::OnNoFriends,documented
 0x61a9fc,CAchievementScoreDelegate::OnScores,documented
 0x61aa54,CBaseScreen::OnChildScreen,documented
+0x5f91bc,CWinScreen::CWinScreen,documented
+0x5f9328,CWinScreen::~CWinScreen,documented
+0x5f9450,CWinScreen::~CWinScreen,documented
+0x5f9588,CWinScreen::Draw,documented
+0x5f958c,CWinScreen::SetState,documented
+0x5fd2a4,CWinScreen::UpdateInput,documented
+0x5fd358,CWinScreen::Update,documented
+0x5fd580,CWinScreen::UpdateButtonsIn,documented
+0x5fd6f8,CWinScreen::BringIn,documented
+0x5fd894,CWinScreen::Show,documented
+0x5fd898,CWinScreen::Uninit,documented
+0x5fd934,CWinScreen::OnBack,documented
+0x600694,SWinScreenData::~SWinScreenData,documented
