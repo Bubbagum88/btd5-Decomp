@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-31: 2,084 game functions (744.3 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-31: 2,273 game functions (841.6 KB) match byte for byte, and 5,671
 library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
 apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
@@ -65,6 +65,9 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `TowerFactory.cpp`, `Factories.cpp`, `BaseFactory.cpp`, `BloonAbilityFactory.cpp` | towers, bloons and abilities from their files ([loaders.md](loaders.md)), making and upgrading towers ([upgrades.md](upgrades.md)) |
 | `WeaponFactory.cpp`, `WeaponTaskNode.cpp`, `UpgradeFactory.cpp` | weapons, their tasks and movements, and upgrades from their files ([weapon-files.md](weapon-files.md)); `ReadTask` 0x6f8854 (30.5 KB) is the largest match so far |
 | `BuildingDefinitionFactory.cpp`, `BuildingDefinition.cpp`, `ResourceBuildingUpgradeFactory.cpp`, `TowerBuildingUpgradeFactory.cpp`, `BloonResearch.cpp`, `BloonResearchFactory.cpp`, `SpecialMissionFactory.cpp`, `KnowledgeBountyFactory.cpp` | files of the city: buildings and where they stand, upgrades, research, special missions, Knowledge bounties. `CBuildingDefinitionFactory::Load` 0x6c4ebc is 16.3 KB |
+| `SpecialItemLoader.cpp`, `TerrainDefinitions.cpp`, `TerrainDefinitionManager.cpp`, `TerrainNames.cpp` | special items, terrains, special terrains and the difficulty of the tracks from their files, and the name lookups |
+| `CityManagerMain.cpp`, `CityManagerTiles.cpp`, `CityManagerBuildings.cpp`, `CityManagerLoad.cpp`, `CityManagerPlace.cpp`, `CityManagerCounts.cpp`, `CityManagerTileCounts.cpp`, `CityManagerItems.cpp` | `CCityManager`: loading of a city, attacks on it, placing, removing and upgrading of buildings, the counts behind quests, limits and research |
+| `BattleRewards.cpp`, `CityBuilder.cpp` | what a battle pays ([rewards.md](rewards.md)); the buildings of a new city and of a saved one ([city-economy.md](city-economy.md)) |
 | `GameRuleFactory.cpp`, `GameSetupFactory.cpp`, `RoundFactory.cpp`, `KnowledgeFactory.cpp`, `TowerModifierReader.cpp` | rules, setup and rounds of a game mode ([battle-files.md](battle-files.md)); Monkey Knowledge and tower modifiers ([knowledge.md](knowledge.md)) |
 | `JsonReader.cpp`, `JsonPropertyReader.cpp`, `FlagStringConvertor.cpp` | `JSON_PropertyReader`: values by name or index, with adjustments put on top |
 | `StatusEffect.cpp`, `StatusEffects.cpp`, `BeeSting.cpp`, `NapalmStatusEffect.cpp`, `StunStatusEffect.cpp`, `DazeStatusEffect.cpp`, `ContestedTerritoryStatusEffect.cpp`, `CrippleMOABEffect.cpp`, `DamageMultiplierStatusEffect.cpp`, `GlueStatusEffect.cpp`, `IceStatusEffect.cpp`, `ModifySpeedStatusEffect.cpp`, `MoveOnCurveStatusEffect.cpp`, `MoveToPathStatusEffect.cpp` | what a shot leaves on a bloon ([status-effects.md](status-effects.md)) |
@@ -342,6 +345,18 @@ What usually decided the last differing words:
 - **An element's struct of two ints moved as one 64-bit register**: it is copied first, then added to (`GridPoint(p) + GridPoint(x, y)`).
 - **Tools:** `trc.py` and `trace.py` (in the project files, `match-tools`) run a function's instructions without its branches and list the calls with the
   texts and stack offsets of their arguments: JSON keys that the compiler wrote as numbers, and a wrong order of the variables.
+- **`std::string x = "";` and `std::string x;`** set up the variable at different places.
+- **An obfuscated number:** `Set(v)` reads `v` again after `rand()`, `= v` reads it once, `x += v` evaluates `v` before its own `Get`.
+- **An inlined search with swapped compare operands:** `infos.find(x) == infos.end()` in place, or a helper that takes the key by value.
+- **`if (a == X || b == Y) {...}` and `if (a != X && b != Y) continue;`** differ in the first branch; `if (city) {...} return false;` and
+  `if (!city) return false;` differ in where the shared clean-up stands.
+- **`bus->Post(new X)`** loads the bus first, `X *e = new X; bus->Post(e);` loads it last.
+- **A vector that is copied where a move would do:** the function returns `const std::vector<T>`.
+- **A pair and a struct with the same two members** give other code in `std::sort` and `std::swap`: `std::pair` swaps member by member.
+- **A small function that the caller doesn't inline** stands in another source file: split the file there.
+- **Stack slots follow the order in which the code first needs them.** A variable declared before the reads and set after them has its
+  slot above the temporaries of the reads.
+- **`SetObject` twice in a row** in a loader is real: the original repeats lines like that.
 
 ## Start-up code
 Nearly every file of the game has a function that fills the constants of the headers it includes (`_GLOBAL__sub_I_<file>`), at

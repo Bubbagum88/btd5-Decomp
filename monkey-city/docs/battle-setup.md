@@ -10,7 +10,7 @@ buildings).
 
 ## Track and difficulty (`CCityBattle::PrepareTileBattle` 0xa5b3d0)
 
-- Track (0x85e018): the terrain's list in `TrackDifficulty.json`, index `clamp((int)(word3 · count), 0, count − 1)`,
+- Track (0x85e018): the terrain's list from `TrackDifficulty.json`, **sorted by difficulty** ([rewards.md](rewards.md)), index `clamp((int)(word3 · count), 0, count − 1)`,
   with `word3` the tile's fourth word as a float. Special tiles have their own list.
 - Setup +0x100: float difficulty (0x86d540, [rounds.md](rounds.md)).
 - Setup +0x104: capture tier ([rewards.md](rewards.md)); a difficulty 1 tile gets 1 while the city is below level 3.

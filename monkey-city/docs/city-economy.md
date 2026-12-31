@@ -198,3 +198,15 @@ running (0xa5d8dc), and at least 1 waiting.
 `ApplyReward` passes a damage budget. The city's finished, undamaged Tower buildings are shuffled
 (`std::__rs_get`) and broken one by one (0x77e580), each taking its `monkeyMoneyCost` from the budget, until
 the budget is <= 0. Not in the simulator (no player-vs-player there).
+
+## Item bonus for buildings: 0x71f9d4
+
+An item with the effect `FirstBuildingCapacity` raises the capacity of one building: of all finished buildings of that kind, the one
+that was finished first gets its tier's capacity + the amount. The other ones keep their tier's capacity. (The source is close to
+the original but not exact.)
+
+## A new city's map: 0x7b7ba0
+
+From the village's corner: Windmill (0, 0), Monkey Dart Hall (+4, 0) and (+8, 0), Monkey Town Hall (0, +4), Monkey Bank (0, +8),
+Banana Farm (+4, +4), half full. Every other free cell of the village gets a dirt path, and the city's theme adds its own building.
+0x7b8308 puts the buildings of a saved city back; walls are not restored.
