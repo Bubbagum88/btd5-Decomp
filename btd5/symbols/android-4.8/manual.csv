@@ -6007,3 +6007,27 @@ addr,name,level
 0x7d1400,NKResponseStorageLoadStorage::NKResponseStorageLoadStorage,documented
 0x7d1530,NKResponseStorageLoadStorageStorageOptions::~NKResponseStorageLoadStorageStorageOptions,documented
 0x7d1564,NKResponseStorageLoadStorage::~NKResponseStorageLoadStorage,documented
+0x7d25b0,CLoc::AddLanguages,documented
+0x7d2b70,CLoc::LoadLanguage,documented
+0x7d39e0,CLoc::SetLanguage,documented
+0x7d3b1c,CLoc::GetLanguage,documented
+0x7d42ac,CLoc::~CLoc,documented
+0x7d43d4,CLoc::ClearTexts,documented
+0x7d44c0,CLoc::~CLoc,documented
+0x7d44d8,ticpp::Element::GetText,documented
+0x7d4a34,CLoc::AddLanguage,documented
+0x7d4db0,CLoc::AddText,documented
+0x7d4f78,CLoc::ReplaceNewLines,documented
+0x7d5200,CLoc::UnloadLanguage,documented
+0x7d532c,CLoc::Find,documented
+0x7d5478,CLoc::LoadFormats,documented
+0x7d56e8,CLoc::GetText,documented
+0x7d5970,CLoc::GetLanguageNames,documented
+0x7d5a1c,CLoc::Find,documented
+0x7d5b10,CLoc::GetText,documented
+0x7d5e10,CLoc::HasText,documented
+0x7d5e2c,CLoc::GetFonts,documented
+0x7d5ecc,CLoc::FormatTime,documented
+0x7d6094,CLoc::FormatDuration,documented
+0x7d6854,CLoc::FormatDuration,documented
+0x7d87dc,void ticpp::Base::FromString<CColour>,documented

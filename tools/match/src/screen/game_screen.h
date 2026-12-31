@@ -1197,7 +1197,7 @@ struct SLanguage;
 class CLoc {
 public:
   std::string GetText(unsigned id, const SLanguage *language);  // 0x7d5b10
-  std::string GetText(const std::string &key, const SLanguage *language) const;  // 0x7d56e8
+  std::string GetText(const std::string &key, const SLanguage *language);  // 0x7d56e8
   const std::string *Find(const std::string &key, const SLanguage *language) const;  // 0x7d532c, name is a guess
   std::string GetClockText(long seconds) const;  // 0x7d5ecc, its two biggest units; name is a guess
   const SLanguage *GetLanguage(std::string code, bool unknown);  // 0x7d3b1c, name is a guess
