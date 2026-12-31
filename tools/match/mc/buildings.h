@@ -88,6 +88,7 @@ enum BuildBlocker {
 };
 
 BuildingId HashBuildingId(const std::string &name);   // 0x788180
+const std::string &BuildingNameFromId(const BuildingId &id);      // 0x788234
 
 struct Building {
   CBuildingDefinition *def;
@@ -128,6 +129,14 @@ enum BuildingFilter {   // our names, for CityState::FindBuilding
   kNotBuilt, kDamaged, kWorking, kImproving, kWorking2, kBuilt
 };
 
+// Which object stands on each cell of the map. The name is ours.
+class CObjectCells {
+public:
+  class CBasePositionableObject *Find(const GridPoint &cell, const GridPoint &size, bool solid, bool unknown) const;   // 0x8f460c
+  std::vector<class CBasePositionableObject *> cells;
+  unsigned short width;                                // +0x18
+};
+
 struct CityState : CTileGrid {
   int CountFinishedTimers() const;                     // 0x713e14
   std::vector<Building *> FindBuildings(BuildingId id) const;                 // 0x713568
@@ -138,13 +147,16 @@ struct CityState : CTileGrid {
   boost::shared_ptr<class CCollectionTimer> FindCollectionTimer(const Building *b) const;   // 0x77f074
   void UpdateGraphic(class CCityManager *manager, Building *b);                             // 0x8f5458
   void RemoveBuilding(const Building *b);              // 0x71b6d8
-  char pad90[0x80];
+  CObjectCells objects;                                // +0x90
+  char padb0[0x60];
   std::vector<boost::shared_ptr<Building> > buildings; // +0x110
   std::vector<boost::shared_ptr<Building> > resources; // +0x128
   std::vector<boost::shared_ptr<class CCollectionTimer> > collections;  // +0x140
   char pad158[0x60];
   std::vector<TimerEntry> timers;                      // +0x1b8
-  char pad1d0[0x78];
+  char pad1d0[0x68];
+  class CTileSprites *sprites;                         // +0x238
+  char pad240[8];
   CFogOfWar *fog;                                      // +0x248
 };
 
@@ -169,6 +181,8 @@ const BuildingId &GetSpecialBuildingId(const int &which);     // 0x7881b4
 
 // Timers of the current city. The complete functions run when a timer has ended.
 void BreakBuilding(GameSystems &systems, Building *b);              // 0x77e580
+Building *CreateBuilding(CCityManager *manager, CityState *city, BuildingId id, const GridPoint &cell, const GridPoint &size, bool animate, bool finished,
+                         int, bool, int, long, long, int unknown6, long unknown7, bool);  // 0x8ec278
 void CompleteTimer(GameSystems &systems, Building *b);        // 0x77c630
 void StartTowerResearch(GameSystems &systems, Building *b, int path, int tier,
                         unsigned long start, unsigned long end);    // 0x77fffc
@@ -268,6 +282,7 @@ public:
   std::vector<int> &GetOwnedTiles() const;            // 0x71506c, the same as OwnedTiles
   std::vector<BuildingId> &GetBuyable() const;        // 0x715e34
   void DrawBuildings(int pass);                        // 0x715e40
+  void ResetTotals();                                  // 0x72137c, power, capacities and Banana Barns
   void SetUnknown260(void *value);                     // 0x7216e0
   const CBloonResearchData *FindBloonResearch(eBloonResearchType type) const;// 0x7211d8
   const CBloonResearchData *BloonResearchDue() const;               // 0x72126c
@@ -283,12 +298,12 @@ public:
   void SetBuildingLevel(BuildingId id, int level);     // 0x7180b0
   const class CResourceBuildingUpgradeDefinition *FindResourceUpgrade(BuildingId id) const;  // 0x719cd8
   struct SCompoundSpriteDef *LoadBuildingForLevel(BuildingId type, int level);              // 0x719ee0
-  void PlaceBuilding(GridPoint cell, GridPoint size, BuildingId id, bool started, int unknown6, long unknown7);  // 0x71a2d4
+  void PlaceBuilding(const GridPoint &cell, const GridPoint &size, BuildingId id, bool started, int unknown6, long unknown7);  // 0x71a2d4
   void ForgetBuilding(Building *b);                    // 0x71ba30
   void RemoveBuilding(Building *b, bool onlyFromMap, bool unknown);                         // 0x71b444
   void BreakRandomBuildings(int count);                // 0x71b03c
   void BreakBuildings(int damage);                // 0x71ac10
-  void UpdateAfterBattle();                            // 0x71f9d4
+  void ApplyCapacityItems();                            // 0x71f9d4
   void AddBuildingEffects(const Building *b);          // 0x719050
   void FinishResourceUpgrade(Building *b);             // 0x7194d0
   std::map<unsigned long, BuildingId> BuildingsByTower() const;

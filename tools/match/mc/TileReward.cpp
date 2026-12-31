@@ -40,6 +40,6 @@ void ApplyReward(CityScreen *screen, TileReward &reward) {
   profile->CurrentCity().AddHonor(reward.honor.Get());
   profile->CurrentCity().SpendCash(reward.cashLoss.Get(), "PVP Loss");
   screen->systems->cityManager->BreakBuildings(reward.damage.Get());
-  screen->systems->cityManager->UpdateAfterBattle();
+  screen->systems->cityManager->ApplyCapacityItems();
   profile->Save(false);
 }

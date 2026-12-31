@@ -1,5 +1,5 @@
 // Places, removes and upgrades the buildings of the city. Event class names are in the binary, other names are ours.
-// MATCH 0x71a2d4 _ZN12CCityManager13PlaceBuildingE9GridPointS0_jbil
+// MATCH 0x71a2d4 _ZN12CCityManager13PlaceBuildingERK9GridPointS2_jbil
 // NEAR  0x7180b0 _ZN12CCityManager16SetBuildingLevelEji
 // NEAR  0x7194d0 _ZN12CCityManager21FinishResourceUpgradeEP8Building
 // MATCH 0x719ee0 _ZN12CCityManager20LoadBuildingForLevelEji
@@ -62,8 +62,6 @@ public:
 
 // Takes the building off the map of the city.
 void RemoveFromMap(CCityManager *manager, CityState *city, Building *b, bool unknown, void *world);  // 0x8ee5bc
-Building *CreateBuilding(CCityManager *manager, CityState *city, BuildingId id, GridPoint cell, GridPoint size, bool animate, bool finished,
-                         int, bool, int, long, long, int unknown6, long unknown7, bool);  // 0x8ec278
 
 // All buildings of one type get the level, for the bloon research lab.
 void CCityManager::SetBuildingLevel(BuildingId id, int level) {
@@ -133,7 +131,7 @@ SCompoundSpriteDef *CCityManager::LoadBuildingForLevel(BuildingId type, int leve
   return systems->textures->GetCompoundSprite(folder, file, true);
 }
 
-void CCityManager::PlaceBuilding(GridPoint cell, GridPoint size, BuildingId id, bool started, int unknown6, long unknown7) {
+void CCityManager::PlaceBuilding(const GridPoint &cell, const GridPoint &size, BuildingId id, bool started, int unknown6, long unknown7) {
   boost::shared_ptr<CityState> city = state.lock();
   if (!city) return;
   Building *b = CreateBuilding(this, city.get(), id, cell, size, started, !started, 0, false, 0, 0, 0, unknown6, unknown7, false);

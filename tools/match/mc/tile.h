@@ -87,6 +87,7 @@ public:
   // -1 for none
   int Terrain() const { return words.bits.terrain == 0xd ? -1 : (int)words.bits.terrain; }
   int Ground() const { return words.bits.ground == 4 ? -1 : (int)words.bits.ground; }
+  unsigned Picture() const { return words.bits.picture; }
   int Special() const { return words.bits.special == 0xf ? -1 : (int)words.bits.special; }
   int Chest() const { return words.bits.chest; }
   bool HasSpecial() const { return words.bits.special != 0xf; }
