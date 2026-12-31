@@ -5,6 +5,7 @@
 // MATCH 0x7573a0 _ZN18CPlayerTaskManager5CountEiP6IEvent
 // MATCH 0x7578f8 _ZN18CPlayerTaskManager7RefreshEv
 // MATCH 0x754750 _ZN18CPlayerTaskManager5ClearEv
+// MATCH 0x757988 _ZN18CPlayerTaskManager14CompleteQuestsEb
 // MATCH 0x757344 _ZN18CPlayerTaskManager11HandleEventEP16CCityLoadedEventRb
 // MATCH 0x757350 _ZN18CPlayerTaskManager11HandleEventEP24CCityPlacedBuildingEventRb
 // MATCH 0x7575e8 _ZN18CPlayerTaskManager11HandleEventEP22CBuildingBuildCompleteRb
@@ -90,6 +91,7 @@
 #include "bloon.h"
 #include "events.h"
 #include "profile.h"
+#include "report.h"
 #include <list>
 
 #define EVENT(name) class name : public IEvent {}
@@ -118,6 +120,13 @@ EVENT(CUsedTowersEvent);
 EVENT(CEventActorClicked);
 EVENT(CFireworkLaunched);
 
+class CQuestCompleteEvent : public IEvent {
+public:
+  CQuestCompleteEvent(const std::string &id_) : id(id_) {}
+  std::string id;
+};
+class CQuestsUpdatedEvent : public IEvent {};
+
 class CPlayerTask {
 public:
   virtual ~CPlayerTask();
@@ -139,6 +148,7 @@ struct CQuest {
   char pad0[0x10];
   std::string id;              // +0x10
   std::string Id() const { return id; }
+  bool IsComplete() const;      // 0x7a38a0
   char pad28[0x98];
   std::vector<QuestGoal *> goals;  // +0xc0
   QuestGoal *GetGoal(int i) const { return goals[i]; }
@@ -196,6 +206,7 @@ public:
 
   void Refresh();                                  // 0x7578f8
   void Clear();                                    // 0x754750
+  void CompleteQuests(bool changedAnyway);         // 0x757988
   void Count(int kind, IEvent *event);             // 0x7573a0
 
   BattleSystems *systems;                          // +0x150
@@ -258,6 +269,28 @@ COUNT(CContestedTerritoryCompleted, 5)
 COUNT(CUsedTowersEvent, 8)
 COUNT(CEventActorClicked, 5)
 COUNT(CFireworkLaunched, 5)
+
+void CPlayerTaskManager::CompleteQuests(bool changedAnyway) {
+  bool completed = false;
+  for (std::list<CQuest *>::iterator i = quests.begin(); i != quests.end();) {
+    CQuest *q = *i;
+    if (q->IsComplete()) {
+    CPlayerProfile *p = systems->profile;
+    p->cities[p->currentCity].CompleteQuest(q->Id());
+    i = quests.erase(i);
+    CQuestCompleteEvent *e = new CQuestCompleteEvent(q->Id());
+    systems->events->Send(e);
+    Reporter::Get()->Send(ReportEvent("questComplete") << "quest_name" << q->Id() << "city_level" << systems->profile->CityLevel(),
+                          1, 0, 2);
+    completed = true;
+    } else {
+      ++i;
+    }
+  }
+  if (!completed && !changedAnyway) return;
+  systems->profile->Save(0);
+  systems->events->Send(new CQuestsUpdatedEvent());
+}
 
 void CPlayerTaskManager::Refresh() {
   for (std::list<CQuest *>::iterator i = quests.begin(); i != quests.end(); ++i) {
