@@ -6031,3 +6031,16 @@ addr,name,level
 0x7d6094,CLoc::FormatDuration,documented
 0x7d6854,CLoc::FormatDuration,documented
 0x7d87dc,void ticpp::Base::FromString<CColour>,documented
+0x8a1f80,detail::nk_unique_device_id,documented
+0x8a22bc,ResultOrError<std::basic_string<char; std::char_traits<char>; std::allocator<char> > >::~ResultOrError,documented
+0x8a22fc,detail::global_init,documented
+0x8a243c,nk_unique_device_id,documented
+0x8a2670,NKUniqueDeviceId::retrieve_nk_udid,documented
+0x8a2d38,NKUniqueDeviceId::CNKUniqueDeviceIdEvent::~CNKUniqueDeviceIdEvent,documented
+0x8a2d58,NKUniqueDeviceId::CNKUniqueDeviceIdEvent::~CNKUniqueDeviceIdEvent,documented
+0x8a123c,NKAttribution::GetAdId,documented
+0x8a137c,NKAttribution::send_link_attribution_event,documented
+0x8a1788,NKAttribution::send_cross_promo_link_attribution_event,documented
+0x7f2b0c,NKError::NKError,documented
+0x7fbb4c,NKUser::~NKUser,documented
+0x7ea264,BehaviourTree::Composite::Composite,documented

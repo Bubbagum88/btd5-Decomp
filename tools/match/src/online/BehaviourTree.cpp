@@ -6,6 +6,7 @@
 // MATCH 0x7ea170 _ZN13BehaviourTree10ForceState8EvaluateEPNS_11IBlackboardE
 // MATCH 0x7ea190 _ZNK13BehaviourTree10ForceState7GetTextEv
 // MATCH 0x7ea22c _ZN13BehaviourTree9CompositeC2ERKNS_5eLoopE
+// MATCH 0x7ea264 _ZN13BehaviourTree9CompositeC2ERKS0_
 // MATCH 0x7ea3f8 _ZN13BehaviourTree9CompositeD0Ev
 // MATCH 0x7ea3fc _ZNK13BehaviourTree9Composite7GetTextEv
 // MATCH 0x7ea480 _ZN13BehaviourTree9Composite5BeginEPNS_11IBlackboardE
@@ -72,7 +73,7 @@ Composite::Composite(const eLoop &l) : loop(l) { children = new std::vector<Acti
 // 0x7ea264
 Composite::Composite(const Composite &other) : loop(other.loop) {
   children = new std::vector<Action *>();
-  for (std::vector<Action *>::iterator it = other.children->begin(); it != other.children->end(); ++it) AddChild(*it ? (*it)->Clone() : NULL);
+  for (std::vector<Action *>::iterator it = other.children->begin(); it != other.children->end(); ++it) children->push_back(*it ? (*it)->Clone() : NULL);
 }
 
 // 0x7ea3fc

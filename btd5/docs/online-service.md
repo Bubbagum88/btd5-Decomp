@@ -94,3 +94,9 @@ Android; scores, medals, challenges and invitations are empty. The friend list h
 
 ## Notifications
 `CNotificationManager` (0x81cc30 to 0x81d8e4) sends the phone's push token to the server and hands received notifications to the game.
+
+## Where a player came from
+- The device number (0x8a1f80) is Google's app set id, read by the Java class `com/ninjakiwi/NKAttribution` on a thread of its own (0x8a2670). The answer
+  is the event `CNKUniqueDeviceIdEvent` (id, valid or not). The thread waits in a busy loop until Java has the number.
+- `attribution` event (0x8a137c): advertisement id = MD5 of `AD` + app number + device number, attribution id = MD5 of `ATTR` + device number.
+- `crosspromotion` event (0x8a1788): attribution id, action (`viewed`, `clicked`), type, source and target app. Neither is sent without a device number.

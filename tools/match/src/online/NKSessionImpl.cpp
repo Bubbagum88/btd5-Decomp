@@ -1,4 +1,5 @@
 // The state behind NKSession. File name chosen.
+// MATCH 0x7fbb4c _ZN6NKUserD2Ev
 // MATCH 0x81061c _GLOBAL__sub_I_NKSessionImpl.cpp
 // MATCH 0x810a7c _Z16SetUnknownBfbc88Pv
 // MATCH 0x810a88 _ZN13NKSessionImplC2EP9NKSession

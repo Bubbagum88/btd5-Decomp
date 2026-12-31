@@ -79,7 +79,7 @@ inline std::istream &operator>>(std::istream &in, CColour &colour) {
 std::string Replace(const std::string &text, const std::string &from, const std::string &to);  // 0x83c254
 int Count(const std::string &text, const std::string &part);                                   // 0x83d704
 
-// NEAR 0x7d20f0: two registers swapped in 9 instructions of the loop that counts words.
+// Not exact yet: two registers swapped in 9 instructions of the loop that counts words.
 CLoc::CLoc(CBaseFileIO *f)
     : files(f), current(NULL), english(NULL), showKeys(false), showMarks(false), showEnglish(false), lookups(0), characterCount(0),
       wordCount(0), textCount(0) {
