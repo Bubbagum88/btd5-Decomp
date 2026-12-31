@@ -14,6 +14,7 @@ public:
 struct SLanguage;
 class CLoc {
 public:
+  std::string GetText(const std::string &key, const SLanguage *language) const;  // 0x7d56e8
   std::string GetText(unsigned id, const SLanguage *language);  // 0x7d5b10, 0 = the one chosen
 };
 
@@ -27,6 +28,8 @@ public:
   virtual void SetColour(const CColour &c, int unknown);  // 0x841584
   V(58) V(59) V(60) V(61)
   virtual void SetText(const std::string &s);      // 0x844bcc
+  virtual void Build();                            // 0x844e20, puts the letters in their places
+  void SetWrapWidth(float width, bool on);         // 0x844c88
 #undef V
 
   char padc8[0x30];

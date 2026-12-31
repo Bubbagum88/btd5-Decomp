@@ -57,6 +57,8 @@ public:
 
   void MoveMade(Vec2 to);                          // 0x4b7894
   void TurnMade(float degrees);                    // 0x4b78ec
+  int IndexOf(CWeaponSlot *slot) const;            // 0x4b7c58
+  CWeaponSlot *GetSlot(CWeapon *weapon) const;     // 0x4b7c90
   void ShowRange(bool on);                         // 0x4b793c
   void SetRangeColour(CColour c);                  // 0x4b7944
   void SetAim(Vec2 at);                            // 0x4b7b64
@@ -135,16 +137,26 @@ public:
   CBaseTower *base;                                // +0x3d0
 };
 
+class CGameSystemPointers;
 class CWeapon {
 public:
+  enum { COOLS_DOWN = 1, IS_READY = 2 };
+#define V(n) virtual void vf##n();
+  V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13)
+#undef V
+  virtual void Fire(void *target);                 // slot 14
+  CBaseTower *GetTower() const;                    // 0x531380
   float GetCooldown() const {
     return manual ? tower->GetModifiers().GetAbilityCooldown(cooldown) : tower->GetModifiers().GetCooldown(cooldown);
   }
   void ResetCooldown() { cooldownLeft = GetCooldown(); }
 
-  char pad0[0x50];
+  char pad8[0x28];
+  CGameSystemPointers *systems;                    // +0x30
+  char pad38[0x18];
   CBaseTower *tower;                               // +0x50
-  char pad58[8];
+  int state;                                       // +0x58
+  int unknown5c;
   float cooldownLeft;                              // +0x60
   char pad64[0x8b];
   bool manual;                                     // +0xef, the player fires it
@@ -273,7 +285,9 @@ public:
   CTextureManager *textures;   // +0x8
   void *unknown10;
   class CInput *input;         // +0x18
-  char pad20[0x30];
+  void *unknown20;
+  class CFontManager *fonts;   // +0x28
+  char pad30[0x20];
   class CTransitions *transitions;  // +0x50
   char pad58[0x20];
   CConnection *connection;     // +0x78

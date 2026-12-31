@@ -33,9 +33,9 @@ public:
     TRANSITION_STATE state = transitions[id]->GetState();
     return state == TRANSITION_DONE || state == TRANSITION_STOPPED;
   }
-  STransitionStep *GetLastStep(TRANS_ID id) {
+  CTransition *Get(TRANS_ID id) {
     Exists(id, false);
-    return transitions[id]->steps.back();
+    return transitions[id];
   }
 
 private:

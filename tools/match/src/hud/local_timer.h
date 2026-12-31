@@ -1,5 +1,6 @@
 // A clock that can be stopped. CLocalTimer is in the binary, member names are ours.
 #pragma once
+#include <ctime>
 
 double GetSeconds();                               // 0x77c5a0, since some moment in the past
 
@@ -25,4 +26,14 @@ private:
   bool paused;                                     // +0x8
   double start;                                    // +0x10
   double pausedAt;                                 // +0x18
+};
+
+// Time that has not moved yet, for an update that only puts things in their places.
+struct SNoTime {
+  SNoTime() : seconds(0), unknown8(0), unknown10(false), now(time(0)), unknown20(0), unknown28(0) {}
+  float seconds;
+  double unknown8;
+  bool unknown10;
+  time_t now;
+  double unknown20, unknown28;
 };

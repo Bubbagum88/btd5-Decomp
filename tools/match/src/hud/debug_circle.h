@@ -11,6 +11,11 @@ public:
     edge = c.colour.value;
     changed = true;
   }
+  void SetEdge(unsigned c) { edge = c; }
+  void SetDegrees(float d) {
+    degrees = d;
+    Build();
+  }
   void SetRadius(float r) {
     radius = r;
     changed = true;

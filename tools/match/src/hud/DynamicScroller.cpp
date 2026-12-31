@@ -49,15 +49,6 @@
 
 float AngleBetween(Vec3 a, Vec3 b);                // 0x879f50, degrees
 
-// What Update gets when no time passes.
-struct SNoTime {
-  SNoTime() : seconds(0), unknown8(0), unknown10(false), now(time(0)), unknown20(0), unknown28(0) {}
-  float seconds;
-  double unknown8;
-  bool unknown10;
-  time_t now;
-  double unknown20, unknown28;
-};
 
 CDynamicScroller::CDynamicScroller(CScreenSystems *s, Vec2 at, Vec2 size)
     : systems(s), input(s->input), transitions(s->transitions), limit(ENDLESS), order(0), enabled(true), canScroll(true),
@@ -320,7 +311,7 @@ void CDynamicScroller::UpdateInput(const float &dt) {
       if (input->wheel > 0) {
         if (wheelPicksItem) {
           float to = 1 - middle;
-          if (!transitions->IsOver(animation)) to = transitions->GetLastStep(animation)->end + 1;
+          if (!transitions->IsOver(animation)) to = transitions->Get(animation)->steps.back()->end + 1;
           float from = offset;
           if (transitions->IsRunning(animation)) from = transitions->GetValue(animation);
           animating = true;
@@ -332,7 +323,7 @@ void CDynamicScroller::UpdateInput(const float &dt) {
       } else if (input->wheel < 0) {
         if (wheelPicksItem) {
           float to = -1 - middle;
-          if (!transitions->IsOver(animation)) to = transitions->GetLastStep(animation)->end - 1;
+          if (!transitions->IsOver(animation)) to = transitions->Get(animation)->steps.back()->end - 1;
           float from = offset;
           if (transitions->IsRunning(animation)) from = transitions->GetValue(animation);
           animating = true;

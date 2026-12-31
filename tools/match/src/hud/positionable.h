@@ -158,6 +158,10 @@ public:
     return visible;
   }
   const Vec2 &GetScale() const { return scale; }
+  void TurnBy(float degrees) {
+    angle += degrees;
+    MarkMoved();
+  }
   void SetAnchorAt(const Vec2 &v) { anchorAt = v; }
   void SetPosition(float x, float y) {
     position.x = x;

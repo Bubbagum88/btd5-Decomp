@@ -34,3 +34,12 @@ struct SOpponentBuiltATower : public SNetworkEventData {
   double until;                                    // +0x28, below 0 = is ready now
   std::vector<unsigned> made;                      // +0x30, ids of what the tower made
 };
+struct SOpponentUsedAbility : public SNetworkEventData {
+  SOpponentUsedAbility() : SNetworkEventData(0x1d) {}
+  virtual void Write(void *out);
+  virtual void Read(void *in);
+  virtual void vf4();
+  int towerId;                                     // +0xc
+  int slot;                                        // +0x10, of its weapons
+  bool isAircraft;                                 // +0x14
+};
