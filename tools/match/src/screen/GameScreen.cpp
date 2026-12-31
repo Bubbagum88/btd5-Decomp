@@ -1220,7 +1220,7 @@ bool CGameScreen::CanSave() {
 
 void CGameScreen::AddScreens(const SGameScreenPacket &packet) {
   SGameHudData hud(this, &packet);
-  Add(CreateScreen("GameHudScreen", CScreen::Instance()->device, systems), &hud, -1, 1);
+  Add(GetScreenForParadigm("GameHudScreen", CScreen::Instance()->device, systems), &hud, -1, 1);
   SInGameBordersData borders(this);
   Add(new CInGameBorders(systems), &borders, -1, 0);
 }
@@ -2140,7 +2140,7 @@ void CGameScreen::ProcessPopUps() {
         case 3: text = loc->GetText(0x584, 0); break;
       }
       if (!text.empty()) {
-        CHintsScreen *hints = dynamic_cast<CHintsScreen *>(CreateScreen("HintsPopup", CScreen::Instance()->device, systems));
+        CHintsScreen *hints = dynamic_cast<CHintsScreen *>(GetScreenForParadigm("HintsPopup", CScreen::Instance()->device, systems));
         hints->SetText(text);
         hints->unknown42c = 12;
         CBaseScreen *hud = screens->Find("GameHudScreen");
@@ -2154,7 +2154,7 @@ void CGameScreen::ProcessPopUps() {
   switch (popup->kind) {
     case 0: {
       SCoopWelcomePopup data(&setup);
-      hud->Add(CreateScreen("CoopWelcomePopup", CScreen::Instance()->device, systems), &data, -1, 0);
+      hud->Add(GetScreenForParadigm("CoopWelcomePopup", CScreen::Instance()->device, systems), &data, -1, 0);
       break;
     }
     case 2: {
@@ -2173,7 +2173,7 @@ void CGameScreen::ProcessPopUps() {
         tower.type = events[i]->type;
         data.towers.push_back(tower);
       }
-      hud->Add(CreateScreen("TowerLevelUpScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+      hud->Add(GetScreenForParadigm("TowerLevelUpScreen", CScreen::Instance()->device, systems), &data, -1, 0);
       Pause(false);
       for (size_t i = 0; i < events.size(); i++) {
         if (events[i]) {
@@ -2205,8 +2205,8 @@ void CGameScreen::ProcessPopUps() {
       const SMonkeyTeamInfo *team = this->data->GetMonkeyTeam();
       if (team->IsActive()) data.teamScale = team->unknown5c;
       if (CScreen::Instance()->device == 1) data.unknown2c = false;
-      if (setup.coop) hud->Add(CreateScreen("CoopWinScreen", CScreen::Instance()->device, systems), &data, -1, 0);
-      else hud->Add(CreateScreen("WinScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+      if (setup.coop) hud->Add(GetScreenForParadigm("CoopWinScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+      else hud->Add(GetScreenForParadigm("WinScreen", CScreen::Instance()->device, systems), &data, -1, 0);
       break;
     }
     case 1: {
@@ -2220,7 +2220,7 @@ void CGameScreen::ProcessPopUps() {
         CTowerFactory::Info *info = systems->towerFactory->GetInfoByType(type);
         if (profile->rank == info->rank || (data.level == 3 && profile->rank == info->upgradeRanks[data.path][6]) ||
             (data.level != 3 && info->unknown390 && data.path == 0 && data.level == 0)) {
-          hud->Add(CreateScreen("TowerUnlockScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+          hud->Add(GetScreenForParadigm("TowerUnlockScreen", CScreen::Instance()->device, systems), &data, -1, 0);
           Pause(false);
         } else if (!profile->HasSeenTower(type)) {
           profile->SetTowerSeen(type);
@@ -2236,24 +2236,24 @@ void CGameScreen::ProcessPopUps() {
           SCoopGameOverScreenPacket *packet = new SCoopGameOverScreenPacket;
           packet->mode = setup.mode;
           packet->why = event->why;
-          hud->Add(CreateScreen("CoopGameOverScreen", CScreen::Instance()->device, systems), packet, -1, 0);
+          hud->Add(GetScreenForParadigm("CoopGameOverScreen", CScreen::Instance()->device, systems), packet, -1, 0);
         } else {
           SGameOverScreenPacket *packet = new SGameOverScreenPacket;
           packet->mode = setup.mode;
           packet->why = event->why;
           packet->bossType = (unsigned)bossType;
-          hud->Add(CreateScreen("GameOverScreen", CScreen::Instance()->device, systems), packet, -1, 0);
+          hud->Add(GetScreenForParadigm("GameOverScreen", CScreen::Instance()->device, systems), packet, -1, 0);
         }
       } else {
         STransitionScreenData data;
-        data.screen = CreateScreen("MainMenuScreen", CScreen::Instance()->device, systems);
+        data.screen = GetScreenForParadigm("MainMenuScreen", CScreen::Instance()->device, systems);
         screens->Add(new CTransitionScreen(systems), &data, 5, 0);
       }
       break;
     }
     case 9: {
       SBloonHuntInfoScreenData data;
-      hud->Add(CreateScreen("BloonHuntInfoScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+      hud->Add(GetScreenForParadigm("BloonHuntInfoScreen", CScreen::Instance()->device, systems), &data, -1, 0);
       break;
     }
     default:
@@ -2263,7 +2263,7 @@ void CGameScreen::ProcessPopUps() {
       CAchievementUnlockedEvent *event = dynamic_cast<CAchievementUnlockedEvent *>(popup);
       SAchievementPopupData data;
       data.progress = event->progress;
-      hud->Add(CreateScreen("AchievementPopupScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+      hud->Add(GetScreenForParadigm("AchievementPopupScreen", CScreen::Instance()->device, systems), &data, -1, 0);
       Pause(false);
       break;
     }
@@ -2278,7 +2278,7 @@ void CGameScreen::ProcessPopUps() {
       data.yes = loc->GetText(261, 0);
       data.no = loc->GetText(262, 0);
       data.subtitle = (const std::string &)loc->GetText(271, 0) + ShortAddress(systems->connection->GetAddress().host).c_str();
-      hud->Add(CreateScreen("GenericConfirmationScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+      hud->Add(GetScreenForParadigm("GenericConfirmationScreen", CScreen::Instance()->device, systems), &data, -1, 0);
       break;
     }
     case 11: {
@@ -2286,14 +2286,14 @@ void CGameScreen::ProcessPopUps() {
       if (event->tip == 0x800 || event->tip == 0x10000 || event->tip == 0x40000 || ShowsTips(systems, event->tip)) {
         STipsInfo *info = new STipsInfo;
         info->tip = event->tip;
-        hud->Add(CreateScreen("TipsPopup", CScreen::Instance()->device, systems), info, -1, 0);
+        hud->Add(GetScreenForParadigm("TipsPopup", CScreen::Instance()->device, systems), info, -1, 0);
         Pause(false);
       }
       break;
     }
     case 10: {
       CHintEvent *event = dynamic_cast<CHintEvent *>(popup);
-      CHintsScreen *hints = dynamic_cast<CHintsScreen *>(CreateScreen("HintsPopup", CScreen::Instance()->device, systems));
+      CHintsScreen *hints = dynamic_cast<CHintsScreen *>(GetScreenForParadigm("HintsPopup", CScreen::Instance()->device, systems));
       if (hints) {
         if (hints->SetHint(event->round, data->difficulty)) hud->Add(hints, 0, -0.5f, 0);
         else delete hints;
@@ -2844,7 +2844,7 @@ void CGameScreen::vf19() {
 void CGameScreen::QuitBloonHunt() {
   std::string track = systems->data->track;
   STransitionScreenData data;
-  data.screen = CreateScreen("TrackSelectionScreen", CScreen::Instance()->device, systems);
+  data.screen = GetScreenForParadigm("TrackSelectionScreen", CScreen::Instance()->device, systems);
   data.data = new CTrackSelectData(track, std::vector<int>(), false, true, false, false, false, false, false);
   screens->Add(new CTransitionScreen(systems), &data, 5, 0);
   std::string file = CGameData::GetFileName(setup.mode);

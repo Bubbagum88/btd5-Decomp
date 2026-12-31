@@ -1215,7 +1215,7 @@ public:
   char pad158[0x1b8 - 0x158];
 };
 class CScreenFactory;
-CBloonsBaseScreen *CreateScreen(const std::string &name, int device, CGameSystemPointers *systems);  // 0x59bfd8
+CBloonsBaseScreen *GetScreenForParadigm(const std::string &name, int device, CGameSystemPointers *systems);  // 0x59bfd8
 class CScreen {
 public:
   static CScreen *Instance();                    // 0x7a4e2c
