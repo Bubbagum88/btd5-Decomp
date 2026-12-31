@@ -54,6 +54,10 @@ class CLoc;
 
 class CBTD5SpecialEvents : public CSpecialEvents {
 public:
+  // The types of events, from 0xb00fc0.
+  static const char *kCollectible, *kBloonvasion, *kBoss, *kBloonHunt, *kLeaderboard, *kPreferredMonkey;
+  static const char *kPreferredMonkey2, *kMonkeyTeam, *kTheCrucible, *kMixNMatch;  // the first one's text is not known
+
   // Collect things from popped bloons; the maps can change by day.
   struct CollectibleEvent : SpecialEvent {
     CollectibleEvent(const json_spirit::mObject &json);  // 0x3745c4
@@ -172,4 +176,19 @@ public:
     float discount, upgradeDiscount;               // +0x144
     float rewardMultiplier;                        // +0x14c
   };
+
+protected:
+  virtual SpecialEvent *Create(const std::string &type, const json_spirit::mObject &json) {  // 0x39c42c
+    if (type == kCollectible) return new CollectibleEvent(json);
+    if (type == kBloonvasion) return new BloonvasionEvent(json);
+    if (type == kBoss) return new BossEvent(json);
+    if (type == kBloonHunt) return new BloonHuntEvent(json);
+    if (type == kLeaderboard) return new LeaderboardEvent(json);
+    if (type == kPreferredMonkey) return new PreferredMonkeyEvent(json);
+    if (type == kTheCrucible) return new TheCrucibleEvent(json);
+    if (type == kMixNMatch) return new MixNMatchEvent(json);
+    if (type == kPreferredMonkey2) return new PreferredMonkeyEvent(json);
+    if (type == kMonkeyTeam) return new MonkeyTeamEvent(json);
+    return CSpecialEvents::Create(type, json);
+  }
 };

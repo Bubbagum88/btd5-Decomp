@@ -26,6 +26,28 @@
 // MATCH 0x384930 _ZThn496_N14CBloonsTD5GameD0Ev
 // MATCH 0x38494c _ZN14CBloonsTD5Game6CreateEv
 // MATCH 0x384988 _ZN14CBloonsTD5Game10UpdateTimeEv
+// MATCH 0x384acc _ZN14CBloonsTD5Game5SetupEv
+// MATCH 0x387dac _ZN13CTowerManagerC2Ev
+// MATCH 0x387eb0 _ZN14CWeaponFactoryC2ENSt6__ndk110shared_ptrI12SFactoryDataI11SWeaponInfoEEE
+// MATCH 0x38b75c _ZN13CBloonFactoryC2Ev
+// MATCH 0x38cb9c _ZN15CUpgradeFactoryC2Ev
+// MATCH 0x38cc9c _ZN17CSpecialtyFactoryC2Ev
+// MATCH 0x38cd98 _ZN11CLabFactoryC2Ev
+// MATCH 0x38ce98 _ZN20CBloonAbilityFactoryC2Ev
+// MATCH 0x38d794 _ZNSt6__ndk110shared_ptrI12SFactoryDataI10STowerInfoEED2Ev
+// MATCH 0x38dfe8 _ZN5boost11make_sharedI9CAssetBagJRP19CGameSystemPointersRA14_KcEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x38e1b8 _ZN14CTrackingEventlsERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x38e31c _ZN12StringHelper6FormatIJPKciEEENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_DpT_
+// MATCH 0x38e544 _ZN14CBloonsTD5Game13SetupLanguageEv
+// MATCH 0x38e78c _ZN18SProductDefinitionC2ENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES6_bS6_bib
+// MATCH 0x38e920 _ZN18SProductDefinitionD2Ev
+// MATCH 0x38e9ec _ZN5boost10shared_ptrI10SFontPagesED2Ev
+// MATCH 0x38ea4c _ZN5boost9function0IvED2Ev
+// MATCH 0x38ea8c _ZN14CBloonsTD5Game14SettingsLoadedEPK7NKError
+// MATCH 0x38ec08 _ZN5boost9function1IvPK7NKErrorED2Ev
+// MATCH 0x38ec48 _ZN14CTrackingEvent3AddERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
+// MATCH 0x38eda0 _ZN14CTrackingEvent3AddERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
+// MATCH 0x38ef88 _ZNSt6__ndk16vectorI18SProductDefinitionNS_9allocatorIS1_EEED2Ev
 // MATCH 0x38eff0 _ZN14CBloonsTD5Game6UpdateEv
 // MATCH 0x38f414 _ZN14CBloonsTD5Game12CheckNetworkEv
 // MATCH 0x38f580 _ZN14CBloonsTD5Game23DidReceiveMemoryWarningEv
@@ -62,7 +84,7 @@
 // MATCH 0x391018 _ZThn392_N14CBloonsTD5Game17PurchasesRestoredEv
 // MATCH 0x39104c _ZN14CBloonsTD5Game14GetMonkeyMoneyENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x39127c _ZN14CBloonsTD5Game9GetTokensENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// NEAR  0x391470 _ZN14CBloonsTD5Game16ProductPurchasedENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x391470 _ZN14CBloonsTD5Game16ProductPurchasedENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x3923c0 _ZN14CBloonsTD5Game17UnlockAllUpgradesEv
 // MATCH 0x39252c _ZNKSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE4findEPKcm
 // MATCH 0x392610 _ZThn392_N14CBloonsTD5Game16ProductPurchasedENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
@@ -156,11 +178,10 @@
 // MATCH 0x392ae4 _ZN19CEveryplayInterface4vf43Ev
 // MATCH 0x392aec _ZN19CEveryplayInterface4vf44Ev
 // MATCH 0x392af0 _ZN19CEveryplayInterface4vf45Ev
-// NEAR  0x392e5c _ZN6IEvent7CanWaitEv
-// NEAR  0x393584 _ZN5boost2io6detail13call_put_lastIcNSt6__ndk111char_traitsIcEEjEEvRNS3_13basic_ostreamIT_T0_EEPKv
-// NEAR  0x394884 _ZN5boost6detail18sp_counted_impl_pdIPNS_2io18basic_altstringbufIcNSt6__ndk111char_traitsIcEENS4_9allocatorIcEEEENS2_22basic_oaltstringstreamIcS6_S8_E5No_OpEE7disposeEv
-// MATCH 0x39c300 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEEEENS_19__map_value_compareIS7_SD_NS_4lessIS7_EELb1EEENS5_ISD_EEE12__find_equalIS7_EERPNS_16__tree_node_baseIPvEERPNS_15__tree_end_nodeISO_EERKT_
-// MATCH 0x39c414 _ZN5boost7bad_getD0Ev
+// MATCH 0x39c2cc _ZNSt6__ndk14pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES6_ED2Ev
+// MATCH 0x39c300 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES7_EENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE12__find_equalIS7_EERPNS_16__tree_node_baseIPvEERPNS_15__tree_end_nodeISJ_EERKT_
+// MATCH 0x39c414 _ZN18CBTD5SpecialEventsD0Ev
+// MATCH 0x39c42c _ZN18CBTD5SpecialEvents6CreateERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERKNS0_3mapIS6_N11json_spirit10Value_implINSA_10Config_mapIS6_EEEENS0_4lessIS6_EENS4_INS0_4pairIS7_SE_EEEEEE
 // MATCH 0x39c7fc _ZN19CMonkeyMoneyUpdatedD0Ev
 // MATCH 0x39c808 _ZN22CFakeSubPurchasedEventD0Ev
 // MATCH 0x39c80c _ZN15CNetworkMessageD0Ev
@@ -190,19 +211,45 @@
 // MATCH 0x39d3e8 _ZN9CObserverIN13NKLinearTasks21CNKRetrievedUDIDEventEED2Ev
 // MATCH 0x39d424 _ZN9CObserverIN13NKLinearTasks21CNKRetrievedUDIDEventEED0Ev
 // MATCH 0x39d460 _ZN9CObserverIN13NKLinearTasks21CNKRetrievedUDIDEventEE2OnEPS1_Pb
-// MATCH 0x39d524 _ZN5boost6detail18sp_counted_impl_pdIPNS_2io18basic_altstringbufIcNSt6__ndk111char_traitsIcEENS4_9allocatorIcEEEENS2_22basic_oaltstringstreamIcS6_S8_E5No_OpEE19get_untyped_deleterEv
+// MATCH 0x39d46c _ZN5boost6detail18sp_counted_impl_pdIP9CAssetBagNS0_13sp_ms_deleterIS2_EEED2Ev
+// MATCH 0x39d4a4 _ZN5boost6detail18sp_counted_impl_pdIP9CAssetBagNS0_13sp_ms_deleterIS2_EEED0Ev
+// MATCH 0x39d4dc _ZN5boost6detail18sp_counted_impl_pdIP9CAssetBagNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x39d508 _ZN5boost6detail18sp_counted_impl_pdIP9CAssetBagNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0x39d524 _ZN5boost6detail18sp_counted_impl_pdIP9CAssetBagNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x39d52c _ZNSt6__ndk16vectorI18SProductDefinitionNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
+// MATCH 0x39d828 _ZN5boost6detail8function15functor_managerINS_3_bi6bind_tIvNS_4_mfi3mf1Iv14CBloonsTD5GamePK7NKErrorEENS3_5list2INS3_5valueIPS7_EENS_3argILi1EEEEEEEE6manageERKNS1_15function_bufferERSL_NS1_30functor_manager_operation_typeE
+// MATCH 0x39d8d8 _ZN5boost6detail8function26void_function_obj_invoker1INS_3_bi6bind_tIvNS_4_mfi3mf1Iv14CBloonsTD5GamePK7NKErrorEENS3_5list2INS3_5valueIPS7_EENS_3argILi1EEEEEEEvSA_E6invokeERNS1_15function_bufferESA_
 // MATCH 0x39d8f4 _ZNSt6__ndk16__treeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_4lessIS6_EENS4_IS6_EEE7destroyEPNS_11__tree_nodeIS6_PvEE
-// NEAR  0x39d990 __clang_call_terminate
+// MATCH 0x39d990 _ZN5boost6detail7variant13forced_returnIPNSt6__ndk13mapINS3_12basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEEN11json_spirit10Value_implINSB_10Config_mapISA_EEEENS3_4lessISA_EENS8_INS3_4pairIKSA_SF_EEEEEEEET_v
 // MATCH 0x39d998 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEmEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE4findIS7_EENS_15__tree_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEERKT_
+// MATCH 0x39daa8 _Z13GetLicenseKeyv
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "app.h"
 #define FILE_NAME "$BUILD/JSON_Read.h"
 #include "json_read.h"
 #include "sprite.h"
+#include "special_events.h"
+#include <boost/bind.hpp>
+#include <boost/function.hpp>
+#include <boost/make_shared.hpp>
+#include <boost/optional.hpp>
+#include <boost/unordered_map.hpp>
 #include <boost/scoped_ptr.hpp>
 #include <memory>
 #include <set>
+
+// A text at this address of the original, which match.py fills in: keys of the game's accounts stay out of git.
+#define BINARY_TEXT(address) BINARY_TEXT_##address
+#ifndef BINARY_TEXT_0x20ee6d
+#define BINARY_TEXT_0x20ee6d ""
+#define BINARY_TEXT_0x1f7aed ""
+#define BINARY_TEXT_0x21465a ""
+#define BINARY_TEXT_0x211711 ""
+#define BINARY_TEXT_0x22e20e ""
+#endif
+class NKError;
+class CHttp;
 
 typedef std::vector<float> Floats;
 struct STowerInfo {
@@ -210,8 +257,10 @@ struct STowerInfo {
   Floats upgradeXP;                       // +0x78, name is a guess
   Floats levelXP;                         // +0x90, name is a guess
 };
+template <class InfoType> struct SFactoryData;
 class CTowerFactory {
 public:
+  CTowerFactory(std::shared_ptr<SFactoryData<STowerInfo> > shared);  // 0x3d2e30
   virtual ~CTowerFactory();
   virtual void vf2();
   virtual STowerInfo *GetInfo(std::string file);  // slot 3
@@ -224,6 +273,7 @@ public:
   CFlagStringConvertor names;                           // +0x80
   char pada0[0x11a - 0x80 - sizeof(CFlagStringConvertor)];
   bool unknown11a;
+  char pad11b[0x160 - 0x11b];
 };
 typedef std::map<unsigned long, float> TowerXP;
 typedef std::map<std::string, unsigned long> Subscriptions;
@@ -243,11 +293,22 @@ public:
   void AddTokens(unsigned amount);                             // 0x4a5910
   void UpgradesUnlocked(const unsigned long &type);            // 0x4a6064, name is a guess
   void AddPurchase(std::string product);                       // 0x4a638c, name is a guess
+  CPlayerProfile();                                            // 0x474008
+  void SetFile(std::string name) { file = name; }
+  // From 10000 * major + 100 * minor + patch.
+  void SetVersion(int v) {
+    major = v / 10000;
+    v -= 10000 * major;
+    minor = v / 100;
+    v -= 100 * minor;
+    patch = v;
+  }
   bool HasPurchase(std::string product);                       // 0x4a641c, name is a guess
   void SetSubscriptions(const Subscriptions &s);               // 0x4a657c
   void SetLanguage(const std::string &code);                   // 0x4a7dd0
   unsigned long GetTowerToLevel() const { return towerToLevel; }
-  char pad0[0x28];
+  char pad0[0x18];
+  int major, minor, patch;                // +0x18
   unsigned long rank;                     // +0x28
   double rankXP;                          // +0x30, name is a guess
   char pad38[0x40 - 0x38];
@@ -262,7 +323,9 @@ public:
   Subscriptions subscriptions;            // +0x280, when they end
   char pad298[0x2b0 - 0x298];
   std::string language;                   // +0x2b0
-  char pad2c8[0x6e0 - 0x2c8];
+  char pad2c8[0x3d0 - 0x2c8];
+  std::string file;                       // +0x3d0
+  char pad3e8[0x6e0 - 0x3e8];
   bool hasTimeOffset;                     // +0x6e0
   bool hasTime;                           // +0x6e1
   unsigned long timeOffset;               // +0x6e8, server's minus ours
@@ -270,13 +333,20 @@ public:
   char pad6f8[0x700 - 0x6f8];
   unsigned long unknown700;
 };
-#define SKU_MANAGER(Name) class Name { public: void SetupSKUData(); }
-SKU_MANAGER(CBossManager);
-SKU_MANAGER(CBloonvasionManager);
-SKU_MANAGER(CPreferredMonkeyManager);
-SKU_MANAGER(CMonkeyTeamManager);
-SKU_MANAGER(CTheCrucibleManager);
-SKU_MANAGER(CMixNMatchManager);
+#define SKU_MANAGER(Name, size) class Name { public: Name(); void SetupSKUData(); char pad0[size]; }
+SKU_MANAGER(CBossManager, 0x128);   // 0x40b210
+class CBloonvasionManager {
+public:
+  CBloonvasionManager();                  // 0x4058bc
+  void SetupSKUData();
+  void LoadEvents();                      // 0x409530, name is a guess
+  void Restart();                         // 0x406dc8, name is a guess
+  char pad0[0xb0];
+};
+SKU_MANAGER(CPreferredMonkeyManager, 0x48);  // 0x42d09c
+SKU_MANAGER(CMonkeyTeamManager, 0x48);  // 0x41f5f0
+SKU_MANAGER(CTheCrucibleManager, 0xa0);  // 0x43a56c
+SKU_MANAGER(CMixNMatchManager, 0xe8);  // 0x41a43c
 struct SAdReward {
   std::string type, name;
   int amount;                             // +0x30
@@ -285,53 +355,131 @@ struct SAdNumbers { int unknown0, unknown4; };
 struct SAdFlags { bool unknown0, unknown1; };
 class CAdManager {
 public:
+  CAdManager(CApp *app, CEventManager *events);        // 0x747834
+  void SetKey(std::string k) { key = k; }
   void Update();                                       // 0x747cf8, name is a guess
   void Pause();                                        // 0x748378, name is a guess
   void Resume();                                       // 0x748414, name is a guess
-  void Init(std::string name, class CBaseSystems *systems, int device);  // 0x7484b0
+  void Init(std::string name, IBasePointers *systems, int device);  // 0x7484b0
   void AddReward(const SAdReward &reward);             // 0x748730
   void Start(const json_spirit::mObject &settings, std::string version, SAdNumbers n, SAdFlags f);  // 0x7491f4
   bool IsTest();                                       // 0x749a18, name is a guess
   char pad0[0x70];
   std::vector<void *> networks;           // +0x70, name is a guess
+  char pad88[0x110 - 0x88];
+  std::string key;                        // +0x110
 };
-struct SFrameStats { char pad0[0x54]; int unknown54; };
 class CSocial {
 public:
   virtual ~CSocial();
-  virtual void vf2();
-  virtual void vf3();
+  virtual void Init();                    // slot 2, name is a guess
+  virtual void SetApp(CApp *app);         // slot 3, name is a guess
   virtual void vf4();
   virtual void vf5();
   virtual void Update(const float &dt);   // slot 6
+  virtual void vf7();
+  virtual void vf8();
+  virtual void vf9();
+  virtual void vf10();
+  virtual void vf11(bool on);
+  void SetClientID(std::string id) { clientID = id; }
+  char pad8[0xb4 - 0x8];
+  int unknownb4;
+  std::string clientID;                   // +0xb8
 };
-class CSaves { public: void Update(float dt); };  // 0x760868
-class CStore { public: void SetMoneySaver(bool on); };  // 0x413c2c, name is a guess
-class CBaseSystems { public: long unknown0; };
-class CGameSystemPointers {
+class CSaves {
 public:
+  void Setup(std::string folder, IBasePointers *systems);  // 0x760814, name is a guess
+  void Update(float dt);                  // 0x760868
+};
+class CStore {
+public:
+  CStore();                               // 0x413c24
+  void SetMoneySaver(bool on);            // 0x413c2c, name is a guess
+  void *unknown0;
+};
+class CWeaponTaskManager { public: CWeaponTaskManager(); char pad0[0x48]; };               // 0x44669c
+class CLinkCloud { public: CLinkCloud(CFileSystem *files); char pad0[0x98]; };             // 0x7cf814
+class CBloonManager { public: CBloonManager(); char pad0[0x30f0]; };                       // 0x3ff4f8
+class CEffectManager { public: CEffectManager(); char pad0[0x68]; };                       // 0x4310c0, name is a guess
+class CPathManager { public: CPathManager(); char pad0[0x100]; };                          // 0x559244
+class CAircraftManager { public: CAircraftManager(); char pad0[0x120]; };                  // 0x3fc78c
+class CManualWeaponManager { public: CManualWeaponManager(); char pad0[0x50]; };           // 0x52f42c
+class CObjectives { public: CObjectives(); void Reload(); char pad0[0x2c8]; };             // 0x422e18, 0x423070, names are guesses
+class CUnknownManager { public: CUnknownManager(); void *unknown0; };                      // 0x418c28
+class CDailyQuestManager { public: CDailyQuestManager(); void LoadQuestData(); char pad0[0x60]; };  // 0x40e838, 0x40ef78
+class CDailyRewardsManager { public: CDailyRewardsManager(); void LoadData(); char pad0[0x20]; };   // 0x412784, 0x412790
+class CRoundFactory { public: CRoundFactory(); char pad0[0xb0]; };                         // 0x3cabe0
+class CSocialLeaderboard { public: CSocialLeaderboard(); char pad0[0xc8]; };               // 0x3a9a20
+class BloonAbilityList { public: BloonAbilityList(); char pad0[0x20]; };                   // 0x3fdcb4
+
+// The time that a list or folder was read, and the rest of CBaseDataList, are in src/loaders/base_data_list.h.
+struct SProjectileSkinInfo;
+template <class InfoType> class CBaseDataList {
+public:
+  CBaseDataList() : ready(false), nameKey("name") {}
+  virtual ~CBaseDataList();
+  bool BuildFromFolderData(std::string folder, CGameSystemPointers *systems);  // 0x38d7d4
+  std::vector<std::string> files;         // +0x8, name is a guess
+  bool ready;
+  boost::unordered_map<std::string, InfoType *> infos;  // +0x28
+  std::vector<InfoType *> inOrder;        // +0x58
+  std::string nameKey;                    // +0x70
+  std::string checksum;                   // +0x88
+};
+class CProjectileSkinDataList : public CBaseDataList<SProjectileSkinInfo> {
+public:
+  CProjectileSkinDataList() { nameKey = "ID"; }
+  virtual ~CProjectileSkinDataList();
+};
+class IAnalytics { public: virtual ~IAnalytics(); };
+class CAnalyticsQueue { public: virtual ~CAnalyticsQueue(); };
+class DGAnalytics_Redshift : public CAnalyticsQueue, public IAnalytics {
+public:
+  DGAnalytics_Redshift(CHttp *http, CEventManager *events, bool unknown3, bool unknown4, bool unknown5);  // 0x772d40
+  virtual ~DGAnalytics_Redshift();
+  void SetServer(std::string url, std::string game, std::string key);  // 0x77327c, name is a guess
+  void SetTable(std::string name, int kind);                         // 0x773330, name is a guess
+  char pad10[0x1e0 - 0x10];
+  int sessionID;                          // +0x1e0
+  char pad1e4[0x280 - 0x1e4];
+};
+class CNews;
+
+class CTowerManager; class CWeaponFactory; class CBloonFactory; class CUpgradeFactory; class CSpecialtyFactory; class CLabFactory;
+class CBloonAbilityFactory;
+class CGameSystemPointers : public IBasePointers {
+public:
+  CGameSystemPointers(const IBasePointers &base, CPlayerProfile *profile, CLinkCloud *links, CAdManager *ads, CBloonManager *bloons,
+                      CWeaponTaskManager *tasks, CTowerManager *towers, CEffectManager *effects, CPathManager *paths,
+                      CAircraftManager *aircraft, CManualWeaponManager *manualWeapons, CObjectives *objectives,
+                      CUnknownManager *unknown, CDailyQuestManager *quests, CDailyRewardsManager *rewards,
+                      CTowerFactory *towerFactory, CWeaponFactory *weaponFactory, CBloonFactory *bloonFactory,
+                      CRoundFactory *roundFactory, CUpgradeFactory *upgradeFactory, CSpecialtyFactory *specialtyFactory,
+                      CLabFactory *labFactory, CSocialLeaderboard *leaderboard, BloonAbilityList *abilities,
+                      CBloonAbilityFactory *abilityFactory, CBossManager *bosses, CBloonvasionManager *bloonvasion,
+                      CPreferredMonkeyManager *preferredMonkeys, CTheCrucibleManager *crucible, CMixNMatchManager *mixNMatch,
+                      CMonkeyTeamManager *monkeyTeams, CStore *store);  // 0x39f084
   virtual ~CGameSystemPointers();
-  CBaseSystems base;                      // +0x8
-  char pad10[0x20 - 0x10];
-  SAppInfo *info;                         // +0x20
-  char pad28[8];
-  CFileSystem *files;                     // +0x30
-  CScreenManager *screens;                // +0x38
-  char pad40[0x58 - 0x40];
-  CStoreInterface *store;                 // +0x58
-  CSocial *social;                        // +0x60
-  char pad68[0xb8 - 0x68];
-  SFrameStats *stats;                     // +0xb8
-  char padc0[8];
-  CEventManager *events;                  // +0xc8
-  char padd0[0x138 - 0xd0];
+  void Connect();                         // 0x39fc50, name is a guess
+  void SetProjectileSkins(CProjectileSkinDataList *l) { projectileSkins = l; }
+  void SetTowerSkins(CProjectileSkinDataList *l) { towerSkins = l; }
+  void SetAnalytics(DGAnalytics_Redshift *a) { analytics = a; }
+  char pade0[0x118 - 0xe0];
+  CObjectives *objectives;                // +0x118, name is a guess
+  CUnknownManager *unknown120;
+  CDailyQuestManager *quests;             // +0x128
+  CDailyRewardsManager *rewards;          // +0x130
   CTowerFactory *towerFactory;            // +0x138
   char pad140[0x180 - 0x140];
   CPlayerProfile *profile;                // +0x180
   char pad188[0x1a0 - 0x188];
   CSaves *saves;                          // +0x1a0
   CAdManager *ads;                        // +0x1a8
-  char pad1b0[0x1d8 - 0x1b0];
+  char pad1b0[0x1c0 - 0x1b0];
+  CNews *news;                            // +0x1c0
+  DGAnalytics_Redshift *analytics;        // +0x1c8
+  char pad1d0[0x1d8 - 0x1d0];
   CBossManager *bosses;                   // +0x1d8
   CBloonvasionManager *bloonvasion;       // +0x1e0
   CTheCrucibleManager *crucible;          // +0x1e8
@@ -339,7 +487,11 @@ public:
   CPreferredMonkeyManager *preferredMonkeys;  // +0x1f8
   CMonkeyTeamManager *monkeyTeams;        // +0x200
   CStore *moneyStore;                     // +0x208
+  CProjectileSkinDataList *projectileSkins;  // +0x210
+  CProjectileSkinDataList *towerSkins;    // +0x218
+  char pad220[0x230 - 0x220];
 };
+#include "factories.h"
 class CMusic {
 public:
   static CMusic *Get();                   // 0x415970
@@ -350,6 +502,7 @@ public:
 class CMultipliers {
 public:
   static CMultipliers *Get();             // 0x435530
+  void Setup(CGameSystemPointers *systems, const std::string &game);  // 0x435a28, name is a guess
   float Find(int kind);                   // 0x43594c
   void Refresh();                         // 0x435a70
   void LoadEvents();                      // 0x436284, name is a guess
@@ -363,6 +516,8 @@ public:
   bool HasFailed();                       // 0x80b794, name is a guess
   bool IsLoaded();                        // 0x80b7a0, name is a guess
   void Load(int server);                  // 0x80b8a4, name is a guess
+  bool Setup(const IBasePointers &systems, const int &app, const int &sku, const std::vector<std::string> &names,
+             const std::string &folder, boost::function<void(const NKError *)> done);  // 0x80b7ac, name is a guess
 };
 class NKCrossPromo {
 public:
@@ -384,6 +539,8 @@ public:
   bool HasTime();                         // 0x7f6ce8
   unsigned long GetTime();                // 0x7f6cf0
   void Pause() { active = false; }
+  void Init(const int &app, const int &sku, const std::string &key, int unknown4, CFileSystem *files, CTextureManager *textures,
+            CEventManager *events, const std::string &store, boost::function<void()> done);  // 0x7f6788, what `done` gets is not known, name is a guess
   static CNinjaKiwi *instance;            // 0xbf9e20
   char pad0[0x50];
   bool active;                            // +0x50
@@ -394,25 +551,30 @@ public:
   static CDownloads *Get();               // 0x8103f0
   const std::string GetFolder();              // 0x7e16d8
 };
-class CSpecialEvents {
-public:
-  static CSpecialEvents *Get();           // 0x833428
-  std::set<std::string> LoadSpecialEventList(const json_spirit::mValue &list);  // 0x833448
-  void Save(CFileSystem *files, const json_spirit::mValue &list);  // 0x834858
-};
 class ScriptingSystem {
 public:
+  ScriptingSystem(const IBasePointers &systems);  // 0x82e8dc
   ~ScriptingSystem();                     // 0x82eaf0
+  void *unknown0;
+  void *state;                            // +0x8, Lua's
+  char pad10[0x38 - 0x10];
 };
 class CNews {
 public:
+  CNews(CFileSystem *files, CTextureManager *textures);  // 0x3a3dcc
   ~CNews();                               // 0x3a3ea4
+  void Load(const std::string &game, const int &version);  // 0x3a3fcc, name is a guess
+  char pad0[0x90];
   void EventsChanged();                   // 0x3a4b3c, name is a guess
 };
 class CLoc {
 public:
+  bool LoadLanguage(const std::string &code, bool unknown);  // name in the binary
+  void SetLanguage(const std::string &code, bool unknown);   // name in the binary
   std::string GetText(unsigned id, const struct SLanguage *language);  // 0x7d5b10
   std::string GetTimeText(int seconds, bool unknown, int unknown2);  // 0x7d6854, name is a guess
+  char pad0[0x54];
+  int unknown54;                          // set to 0 every second
 };
 // What shows the distance between two fingers.
 class CRuler : public CBasePositionableObject {
@@ -430,6 +592,74 @@ public:
   virtual bool CanWait() { return false; }
   unsigned long amount;
 };
+// A thing in the shop.
+struct SProductDefinition {
+  SProductDefinition(std::string i, std::string s, bool c, std::string p, bool sub, int k, bool u) {
+    id = i;
+    sku = s;
+    consumable = c;
+    price = p;
+    fullPrice = p;
+    kind = k;
+    subscription = sub;
+    unknownca = u;
+  }  // 0x38e78c
+  std::string id, unknown18, unknown30, price, unknown60, unknown78, fullPrice;
+  int kind;                               // +0xa8
+  std::string sku;                        // +0xb0
+  bool consumable, subscription, unknownca;  // +0xc8
+};
+class DroidStoreInterface : public CStoreInterface {
+public:
+  virtual ~DroidStoreInterface();
+  void SetLicenseKey(const std::string &k) { licenseKey = k; }
+  char pad8[0xe8 - 0x8];
+  int unknowne8;
+  long unknownf0;
+  std::string licenseKey;                 // +0xf8
+};
+class CAssetBag {
+public:
+  enum eAssetType {};
+  CAssetBag(IBasePointers *systems, std::string name);
+  virtual ~CAssetBag();                   // the original counts 0xc0 bytes
+  void StartUsing(const eAssetType &type, const std::string &name);  // 0x753f34
+  void *unknown8[0xb8 / 8];
+};
+struct SGlobalData { char pad0[0x18]; std::string name; };
+struct SFontPages { std::vector<SGlobalData *> textures; };
+class CFont {
+public:
+  boost::shared_ptr<SFontPages> GetPages() const;  // 0x79cd98, name is a guess
+};
+class CTimerTrackerGraph { public: CTimerTrackerGraph(boost::shared_ptr<CFont> font); char pad0[200]; class ITimerListener { public: long unknown0; } listener; char padd0[0x118 - 0xd0]; };  // 0x85b7c0
+class CTimerTracker { public: void AddListener(CTimerTrackerGraph::ITimerListener *listener); };  // 0x85b1bc, name is a guess
+class CInterface { public: virtual ~CInterface(); };
+class InviteCodeInterface : public CInterface { public: InviteCodeInterface(CEventManager *events); char pad8[0xe8 - 0x8]; };  // 0x705efc
+class CBaseScreen;
+CBaseScreen *GetScreenForParadigm(const std::string &name, int device, CGameSystemPointers *systems);  // 0x59bfd8, a CBloonsBaseScreen
+class CTextureManager { public: void LoadTexture(const std::string &name, int method); };  // 0x84e3e4
+class CDevice {
+public:
+  static CDevice *Get();                  // 0x7a4e2c
+  void GetStore(std::string &system, std::string &store);  // 0x7a4dd4, "android" and "google"
+  char pad0[0x40];
+  int kind;                               // +0x40
+};
+struct SOption {
+  SOption(bool on) {
+    value = new bool(on);
+    type = 6;
+  }
+  int type;
+  void *value;
+};
+class COptions {
+public:
+  static COptions *Get();                 // 0x826e4c
+  void Set(const SOption &option);        // 0x826e9c
+};
+
 class CFakeSubPurchasedEvent : public IEvent {};
 class CSpecialsLoadedEvent : public IEvent {};
 class CAdRewardEvent : public IEvent {
@@ -458,6 +688,17 @@ int GetDeviceKind();                      // 0x77d368, name is a guess
 void ConnectionTick();                     // 0x7910b4
 void TranslateNetworkMessage(CEventManager *events, const CNetworkMessage &message);  // 0x3b022c
 void ReportNetworkFailure(void *&failure);  // 0x3a068c
+std::string GetDeviceName();               // 0x77cae0, name is a guess
+std::string GetSystemVersion();            // 0x77ccf8, name is a guess
+std::string GetSystemLanguage();           // 0x77d170, name is a guess
+const char *GetStoreName();                // 0x74e4f8, "google"
+void SetHttp(CHttp *http);                 // 0x7e1564
+void SetDownloadFiles(CFileSystem *files); // 0x810a7c
+void RegisterScripts(void *state);         // 0x596b94, name is a guess
+// The original calls it as something that may throw or be replaced, so not as a plain inline function. Weak is a guess.
+__attribute__((weak)) inline const char *GetLicenseKey() { return BINARY_TEXT(0x22e20e); }  // 0x39daa8, name is a guess
+class CLinearTasks { public: void Init(CFileSystem *files, CEventManager *events); };  // 0x7e286c
+extern CLinearTasks linearTasks;           // 0xbf90e0
 std::string ReplaceAll(const std::string &text, const std::string &from, const std::string &to);  // 0x83c254
 
 // Settings of the framework, for games that were made before a change.
@@ -493,7 +734,7 @@ public:
   CBloonsTD5Game();
   virtual ~CBloonsTD5Game();
   virtual std::string GetName() { return "btd5"; }
-  virtual void Setup();
+  virtual bool Setup();
   virtual void Create();
   virtual void Update();
   virtual void vf7();
@@ -521,6 +762,7 @@ public:
   virtual void On(NKLinearTasks::CNKRetrievedUDIDEvent *event, bool *stop);
 
   void SetupLanguage();
+  void SettingsLoaded(const NKError *error);
   void CheckNetwork();
   void MoveProXP();
   void ReadUrls();
@@ -582,6 +824,193 @@ CBloonsTD5Game::~CBloonsTD5Game() {
   }
 }
 
+struct SShopItem {
+  int index;
+  const char *id;
+  int consumable;
+  const char *price, *sku;
+  int subscription;
+};
+#define ITEM(index, id, consumable, price, subscription) {index, id, consumable, price, id, subscription}
+#define SKIN(index, name) ITEM(index, "btd5_towerskin_" name, 0, "1.99", 0), ITEM(index + 1, "btd5_towerskin_" name "_sale", 0, "0.99", 0)
+static const SShopItem shopItems[] = {     // 0xb01fc0
+  ITEM(0, "btd5monkeymoney", 1, "0.99", 0), ITEM(1, "btd5stashomonkeymoney", 1, "1.99", 0),
+  ITEM(2, "btd5bundleomonkeymoney", 1, "2.99", 0), ITEM(3, "btd5pileomonkeymoney", 1, "4.99", 0),
+  ITEM(4, "btd5vaultomonkeymoney", 1, "19.99", 0), ITEM(5, "btd5mountainomonkeymoney", 1, "49.99", 0),
+  ITEM(6, "btd5pileomonkeymoney_sale", 1, "2.99", 0), ITEM(7, "btd5vaultomonkeymoney_sale", 1, "11.99", 0),
+  ITEM(8, "btd5towerlevelup", 1, "0.99", 0), ITEM(9, "btd5rankup", 1, "0.99", 0),
+  ITEM(10, "btd5handfulotokens", 1, "0.99", 0), ITEM(11, "btd5stashotokens", 1, "1.99", 0),
+  ITEM(12, "btd5bundleotokens", 1, "2.99", 0), ITEM(13, "btd5pileotokens", 1, "4.99", 0),
+  ITEM(14, "btd5vaultotokens", 1, "9.99", 0), ITEM(15, "btd5monkeymoneysaver", 1, "4.99", 0),
+  ITEM(16, "btd5doublecashmode", 0, "9.99", 0), ITEM(17, "btd5healthybananas", 0, "0.99", 0),
+  ITEM(18, "btd5biggerbeacons", 0, "0.99", 0), ITEM(19, "btd5supercombopack", 0, "14.99", 0),
+  SKIN(20, "dartmonkey_medieval"), SKIN(22, "dartmonkey_halloween"), SKIN(24, "ninjamonkey_samurai"),
+  SKIN(26, "monkeyapprentice_sorcerer"), SKIN(28, "bombtower_military"), SKIN(30, "snipermonkey_hunter"),
+  SKIN(32, "boomerangthrower_tribal"), SKIN(34, "bananafarm_candy"), SKIN(36, "monkeyace_topgun"),
+  SKIN(38, "mortartower_fireworks"), SKIN(40, "monkeybuccaneer_navy"), SKIN(42, "monkeysub_steampunk"),
+  SKIN(44, "helipilot_ufo"), SKIN(46, "dartmonkey_classic"), SKIN(48, "tacktower_classic"), SKIN(50, "bombtower_classic"),
+  SKIN(52, "icetower_classic"), SKIN(54, "supermonkey_classic"),
+  ITEM(56, "btd5doublecash_sub", 0, "7.99", 1), ITEM(57, "btd5monkeymoneybooster_sub", 0, "9.99", 1)};
+
+bool CBloonsTD5Game::Setup() {
+  srand(time(0));
+  void *archive = files->Open(files->GetPath(3, "Assets/BTD5.jet"), 0, 1);
+  if (archive) {
+    files->sources.Add(0, files->GetPath(3, "Assets/BTD5.jet"));
+    CApp::Setup();
+    systems = new CGameSystemPointers(
+        *this, new CPlayerProfile, new CLinkCloud(files), new CAdManager(this, events), new CBloonManager, new CWeaponTaskManager,
+        new CTowerManager, new CEffectManager, new CPathManager, new CAircraftManager, new CManualWeaponManager, new CObjectives,
+        new CUnknownManager, new CDailyQuestManager, new CDailyRewardsManager,
+        new CTowerFactory(std::shared_ptr<SFactoryData<STowerInfo> >()), new CWeaponFactory(CWeaponFactory::DataPtr()),
+        new CBloonFactory, new CRoundFactory, new CUpgradeFactory, new CSpecialtyFactory, new CLabFactory, new CSocialLeaderboard,
+        new BloonAbilityList, new CBloonAbilityFactory, new CBossManager, new CBloonvasionManager, new CPreferredMonkeyManager,
+        new CTheCrucibleManager, new CMixNMatchManager, new CMonkeyTeamManager, new CStore);
+    systems->SetProjectileSkins(new CProjectileSkinDataList);
+    systems->projectileSkins->BuildFromFolderData("Assets/JSON/ProjectileSkinDefinitions/", systems);
+    systems->SetTowerSkins(new CProjectileSkinDataList);
+    systems->towerSkins->BuildFromFolderData("Assets/JSON/TowerSkinDefinitions/", systems);
+    scripting.reset(new ScriptingSystem(*systems));
+    systems->scripting = scripting.get();
+    RegisterScripts(scripting->state);
+    SetupSprites();
+    assets = boost::make_shared<CAssetBag>(systems, "BloonsTD5.cpp");
+    assets->StartUsing(CAssetBag::eAssetType(0), "error");
+    systems->profile->SetFile("Profile.save");
+    systems->profile->SetVersion(version.GetNumber());
+    systems->Connect();
+    systems->bloonvasion->LoadEvents();
+    systems->bloonvasion->Restart();
+    {
+      std::string store = "undefinded";
+      store = "Android";
+      systems->SetAnalytics(new DGAnalytics_Redshift(http, events, true, true, true));
+      systems->analytics->SetServer("https://analytics.ninjakiwi.com", "btd5", BINARY_TEXT(0x20ee6d));
+      systems->analytics->SetTable("framework", 1);
+      systems->analytics->SetTable("link", 2);
+      CTracking::Get()->AddBackend(systems->analytics, BINARY_TEXT(0x20ee6d), info->version, true);
+      CTracking::Get()->SetSessionID(systems->analytics->sessionID);
+      CTracking::Get()->Send(CTrackingEvent("gameLoad")
+                                 << "client_version" << StringHelper::Format("%s:%i", info->version.GetName().c_str(), info->version.build)
+                                 << "platform" << store << "device" << GetDeviceName() << "device_id" << CTracking::Get()->GetDeviceID()
+                                 << "ip_address" << "" << "os_language" << GetSystemLanguage(),
+                             true, 0, 2);
+    }
+    SetupLanguage();
+    vf31();
+    std::vector<SProductDefinition> products;
+    DroidStoreInterface *droid = dynamic_cast<DroidStoreInterface *>(store);
+    droid->unknowne8 = 0;
+    social->unknownb4 = 1;
+    social->SetClientID(BINARY_TEXT(0x1f7aed));
+    droid->SetLicenseKey(GetLicenseKey());
+    systems->store->AddDelegate(this);
+    systems->store->SetName("");
+    for (int i = 0; i < 58; ++i) {
+      const SShopItem &item = shopItems[i];
+      products.push_back(SProductDefinition(item.id, item.sku, item.consumable == 1, item.price, item.subscription == 1, 0, false));
+    }
+    font = fonts->Get("oetztype_20_black_stroke");
+    textures->LoadTexture(font->GetPages()->textures[0]->name, 1);
+    int unknown = 0;
+    text1 = new CTextObject(font, "");
+    text2 = new CTextObject(font, "");
+    timerGraph = new CTimerTrackerGraph(font);
+    timers->AddListener(timerGraph ? &timerGraph->listener : 0);
+    news = new CNews(systems->files, systems->textures);
+    systems->news = news;
+    news->Load("BTD5", version.GetNumber());
+    screens->Add(GetScreenForParadigm("DGSplashScreen", CDevice::Get()->kind, systems), 0, -1.0f, 0);
+    {
+      const int app = 9, sku = 901;
+      SetHttp(http);
+      SetDownloadFiles(files);
+      std::string platform = GetStoreName();
+      CNinjaKiwi::Get()->Init(app, sku, BINARY_TEXT(0x21465a), 3, files, textures, events, platform, boost::function<void()>());
+      CNinjaKiwi::Get()->SetActive(true);
+      store->SetProducts(products);
+      CAdManager *ads = systems->ads;
+      if (ads) ads->SetKey(BINARY_TEXT(0x211711));
+      social->Init();
+      social->SetApp(this);
+      social->vf11(false);
+      AddInterface(5, new InviteCodeInterface(systems->events));
+      std::vector<std::string> names;
+      std::string name = version.GetName();
+      std::string number = version.ToString();
+      std::string system, market;
+      CDevice::Get()->GetStore(system, market);
+      if (system.length() != 0) {
+        if (market.length() != 0) names.push_back(version.GetName() + "-" + system + "-" + market);
+        names.push_back(version.GetName() + "-" + system);
+      }
+      names.push_back(version.GetName());
+      if (name != number) names.push_back(number);
+      names.push_back("Default");
+      CObserver<NKSKUSettingsAvailableEvent>::Observe(events);
+      CObserver<NKSKUSettingsCacheAvailableEvent>::Observe(events);
+      CObserver<NKSKUSettingsUpdatedEvent>::Observe(events);
+      CObserver<NKLinearTasks::CNKRetrievedUDIDEvent>::Observe(events);
+      linearTasks.Init(files, events);
+      CSkuSettings::Get()->Setup(*this, app, sku, names, "Assets", boost::bind(&CBloonsTD5Game::SettingsLoaded, this, _1));
+      std::string game = "bloonstd5";
+      std::string device = GetDeviceName();
+      std::string systemVersion = GetSystemVersion();
+      std::string language = GetSystemLanguage();
+      CTracking::Get()->Send(CTrackingEvent("DeviceInfo").Add("game", game).Add("devicename", device).Add("OSver", systemVersion)
+                                 .Add("lang", language).Add("appID", app).Add("skuID", sku), true, 6, 2);
+    }
+    systems->saves->Setup("CloudSave", systems);
+    CMultipliers::Get()->Setup(systems, "BTD5GGL");
+    {
+      CSpecialEvents *specials = new CBTD5SpecialEvents();
+      CObserver<CSpecialsLoadedEvent>::Observe(systems->events);
+      CObserver<CAdRewardEvent>::Observe(systems->events);
+      if (CSpecialEvents::Get()->IsSaved(files)) CSpecialEvents::Get()->LoadSaved(files);
+    }
+    CObserver<CIAPSubscriptionEvent>::Observe(systems->events);
+    systems->quests->LoadQuestData();
+    systems->rewards->LoadData();
+    CTracking::Get()->Send(CTrackingEvent("Game Run").Add("Game Language", language), true, 0, 2);
+    files->sources.SetReady(true);
+    COptions::Get()->Set(SOption(true));
+    ready = true;
+  }
+  return archive != 0;
+}
+
+void CBloonsTD5Game::SetupLanguage() {
+  std::string saved = systems->profile->language;
+  std::string device = GetSystemLanguage();
+  if (saved.length() == 0) {
+    language = device;
+    CTracking::Get()->Send(CTrackingEvent("Initial Language Setup").Add("Device Language", device), true, 0, 2);
+    systems->profile->SetLanguage(language);
+    systems->profile->Save(files, true, true);
+  } else {
+    language = saved;
+  }
+  if (loc->LoadLanguage(language, true)) loc->SetLanguage(language, true);
+}
+
+void CBloonsTD5Game::SettingsLoaded(const NKError *error) {
+  systems->bosses->SetupSKUData();
+  systems->bloonvasion->SetupSKUData();
+  json_spirit::mValue list = CSkuSettings::Get()->GetValue("events", false);
+  if (list.type() == json_spirit::array_type) {
+    CSpecialEvents::Get()->LoadSpecialEventList(list);
+    CSpecialEvents::Get()->Save(files, list);
+  }
+  systems->preferredMonkeys->SetupSKUData();
+  systems->monkeyTeams->SetupSKUData();
+  systems->crucible->SetupSKUData();
+  systems->mixNMatch->SetupSKUData();
+  systems->objectives->Reload();
+  if (news) news->EventsChanged();
+  ReadUrls();
+  ReadFastTime();
+}
+
 void CBloonsTD5Game::Create() {
   everyplay = new CEveryplayInterface;
   CApp::Create();
@@ -641,8 +1070,8 @@ void CBloonsTD5Game::Update() {
     fps = frames;
     frames = 0;
     second = 0;
-    unknown25c = systems->stats->unknown54;
-    systems->stats->unknown54 = 0;
+    unknown25c = systems->loc->unknown54;
+    systems->loc->unknown54 = 0;
   }
   CheckNetwork();
   if (ruler) {
@@ -793,12 +1222,12 @@ void CBloonsTD5Game::StartAds() {
     CObserver<CAdRewardEvent>::Observe(systems->events);
     SAdReward reward = {"monkeymoney", "Rewards", 1};
     ads->AddReward(reward);
-    ads->Init("BTD5GGL", systems ? &systems->base : 0, device);
+    ads->Init("BTD5GGL", systems, device);
     json_spirit::mValue settings = CSkuSettings::Get()->GetValue("adManager", false);
     if (settings.type() == json_spirit::obj_type) {
       SAdNumbers numbers = {1, 1};
       SAdFlags flags = {true, ads->IsTest()};
-      ads->Start(settings.get_obj(), systems->info->version, numbers, flags);
+      ads->Start(settings.get_obj(), systems->info->version.name, numbers, flags);
     }
   }
 }

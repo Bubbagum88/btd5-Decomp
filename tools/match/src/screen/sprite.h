@@ -97,11 +97,12 @@ public:
 class CFont;
 class CFontManager {
 public:
-  boost::shared_ptr<CFont> Get(const std::string &name);  // 0x79daa8
+  const boost::shared_ptr<CFont> Get(const std::string &name);  // 0x79daa8
 };
 class CTextObject : public CBasePositionableObject {
 public:
   CTextObject(const Vec2 &at, const boost::shared_ptr<CFont> &font, const std::string &text);  // 0x840e28
+  CTextObject(const boost::shared_ptr<CFont> &font, const std::string &text);  // 0x84119c
   virtual ~CTextObject();
 #define V(n) virtual void text##n();
   V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39) V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47)

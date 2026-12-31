@@ -105,8 +105,17 @@ def mac_env():
     return _mac_env
 
 
-def compile_src(cc, flags, src, obj):
-    cmd = [cc] + flags + ['-c', src, '-o', obj]
+def binary_texts(src, img):
+    """-D options for BINARY_TEXT(0x...): the text at an address of the original, for keys that must not be in git."""
+    marks = sorted(set(re.findall(r'\bBINARY_TEXT\((0x[0-9a-f]+)\)', open(src).read())))
+    if not marks:
+        return []
+    texts = {m: img.read(int(m, 16), 4096).split(b'\0')[0].decode('latin1') for m in marks}
+    return ['-DBINARY_TEXT_%s="%s"' % (m, t.replace('\\', '\\\\').replace('"', '\\"')) for m, t in texts.items()]
+
+
+def compile_src(cc, flags, src, obj, img=None):
+    cmd = [cc] + flags + binary_texts(src, img) + ['-c', src, '-o', obj]
     r = subprocess.run(cmd, capture_output=True, text=True, env=mac_env())
     if r.returncode:
         sys.stderr.write(r.stderr)
@@ -382,7 +391,7 @@ def main():
         objs = {src: os.path.join(td, '%d_%s.o' % (k, os.path.basename(src))) for k, src in enumerate(srcs)}
         mac_env()
         with ThreadPoolExecutor(os.cpu_count()) as ex:
-            list(ex.map(lambda src: compile_src(cc, flags, src, objs[src]), srcs))
+            list(ex.map(lambda src: compile_src(cc, flags, src, objs[src], img), srcs))
         for src in srcs:
             objp = objs[src]
             obj = Elf(objp)

@@ -14,7 +14,20 @@ bool Problem(int level, const char *text, const char *file, const char *function
 #define APP_FILE "$BUILD/BaseApplication/AppClass/AppClass.h"  // see BUILD in match.py
 
 class CGameSystemPointers;
-class CFileSystem;
+// Where files come from: folders and .jet archives.
+class CFileSources {
+public:
+  void Add(int kind, const std::string &path);                // 0x79c108
+  void SetReady(bool on);                                     // 0x79bc88, name is a guess
+};
+class CFileSystem {
+public:
+  virtual ~CFileSystem();
+  std::string GetPath(int where, const std::string &name);    // 0x758e84, name is a guess
+  void *Open(const std::string &path, int mode, int kind);    // 0x759228
+  char pad8[0x20 - 0x8];
+  CFileSources sources;                                       // +0x20
+};
 class CLoc;
 
 // The time of a frame. The last two are changed by the server's time.
@@ -26,11 +39,23 @@ struct STimeStep {
 };
 extern STimeStep timeStep;                // 0xbd88a0
 
+class CAppVersion {
+public:
+  std::string GetName() const { return name; }
+  int GetNumber() const;                  // 0x87a2d4, 10000 * major + 100 * minor + patch
+  std::string ToString() const;           // 0x87a598, "%d.%d"
+  unsigned char major, minor, patch;
+  std::string name;                       // +0x8
+};
+struct SVersion {
+  std::string GetName() const { return name; }
+  int unknown0;
+  int build;                              // +0x4
+  std::string name;                       // +0x8
+};
 struct SAppInfo {
   char pad0[0x118];
-  int unknown118;
-  int build;                              // +0x11c
-  std::string version;                    // +0x120
+  SVersion version;                       // +0x118
 };
 class CInput {
 public:
@@ -47,6 +72,7 @@ public:
   V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9)
   virtual void Back();                    // slot 10, name is a guess
 #undef V
+  void Add(class CBaseScreen *screen, void *data, float z, const int &flags);  // 0x75dcf4
   class CBaseScreen *Find(const std::string &name);  // 0x75d7c8
   template <class T> T *Find(const std::string &name) { return dynamic_cast<T *>(Find(name)); }
 };
@@ -68,6 +94,9 @@ class CStoreInterface {
 public:
   int GetState();                               // 0x83ab24
   void SetReady();                              // 0x83b898, name is a guess
+  void SetName(std::string name);               // 0x83ab00, name is a guess
+  void SetProducts(const std::vector<struct SProductDefinition> &products);  // 0x83ab74
+  virtual ~CStoreInterface();
   void AddDelegate(IStoreDelegate *delegate);   // 0x83b8a4
   void RemoveDelegate(IStoreDelegate *delegate);  // 0x83ba1c
 };
@@ -144,14 +173,42 @@ public:
   bool ReceiveFailure(void *&failure);           // 0x7cb358, name is a guess
 };
 
-class CApp {
+// What the framework and the game's own list of systems both have. The class name is in the binary.
+class IBasePointers {
+public:
+  void AddInterface(const int &kind, class CInterface *i) { (*interfaces)[kind] = i; }
+  class CTextureManager *textures;        // +0x8
+  void *textureLoader;                    // +0x10
+  CInput *input;                          // +0x18
+  SAppInfo *info;                         // +0x20
+  class CFontManager *fonts;              // +0x28
+  CFileSystem *files;                     // +0x30
+  CScreenManager *screens;                // +0x38
+  char pad40[0x58 - 0x40];
+  CStoreInterface *store;                 // +0x58
+  class CSocial *social;                  // +0x60
+  char pad68[0x78 - 0x68];
+  CNetworkConnection *connection;         // +0x78
+  char pad80[0x98 - 0x80];
+  CEveryplayInterface *everyplay;         // +0x98
+  class CHttp *http;                      // +0xa0, name is a guess
+  std::map<int, class CInterface *> *interfaces;  // +0xa8
+  char padb0[0xb8 - 0xb0];
+  CLoc *loc;                              // +0xb8
+  char padc0[0xc8 - 0xc0];
+  CEventManager *events;                  // +0xc8
+  char padd0[0xd8 - 0xd0];
+  class ScriptingSystem *scripting;       // +0xd8
+};
+
+class CApp : public IBasePointers {
 public:
   enum eRequiredDLCState {};
   CApp();                                 // 0x74e504
   virtual ~CApp();
   virtual std::string GetName();          // slot 2
   virtual void vf3();
-  virtual void Setup();                   // slot 4
+  virtual bool Setup();                   // slot 4
   virtual void Create();                  // slot 5
   virtual void Update();                  // slot 6
   virtual void vf7();
@@ -181,31 +238,10 @@ public:
   virtual void vf31();
   virtual void UpdateTime();              // slot 32
 
-  class CTextureManager *textures;        // +0x8, these are the first of CGameSystemPointers
-  void *textureLoader;                    // +0x10
-  CInput *input;                          // +0x18
-  SAppInfo *info;                         // +0x20
-  class CFontManager *fonts;              // +0x28
-  CFileSystem *files;                     // +0x30
-  CScreenManager *screens;                // +0x38
-  char pad40[0x58 - 0x40];
-  CStoreInterface *store;                 // +0x58
-  class CSocial *social;                  // +0x60
-  char pad68[0x78 - 0x68];
-  CNetworkConnection *connection;         // +0x78
-  char pad80[0x98 - 0x80];
-  CEveryplayInterface *everyplay;         // +0x98
-  class CHttp *http;                      // +0xa0, name is a guess
-  std::map<int, void *> *interfaces;      // +0xa8
-  char padb0[0xb8 - 0xb0];
-  CLoc *loc;                              // +0xb8
-  char padc0[0xc8 - 0xc0];
-  CEventManager *events;                  // +0xc8
-  char padd0[0xe8 - 0xd0];
+  char pade0[0xe8 - 0xe0];
   class CTimerTracker *timers;            // +0xe8
   class CTimerTrackerGraph *timerGraph;   // +0xf0
   char padf8[0x118 - 0xf8];
-  char unknown118[8];
-  std::string unknown120;
+  CAppVersion version;                    // +0x118
   char pad138[0x188 - 0x138];
 };

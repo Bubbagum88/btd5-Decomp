@@ -1850,3 +1850,15 @@ addr,name,level
 0x3927a8,CBloonsTD5Game::Unknown9,documented
 0x392744,CApp::DownloadMissingDLC,documented
 0x392774,CApp::SetRequiredDLCState,documented
+0x384acc,CBloonsTD5Game::Setup,documented
+0x38e544,CBloonsTD5Game::SetupLanguage,documented
+0x38ea8c,CBloonsTD5Game::SettingsLoaded,documented
+0x391470,CBloonsTD5Game::ProductPurchased,documented
+0x39c42c,CBTD5SpecialEvents::Create,documented
+0x38e1b8,CTrackingEvent::operator<<,documented
+0x38ec48,CTrackingEvent::Add,documented
+0x38eda0,CTrackingEvent::Add,documented
+0x38cb9c,CUpgradeFactory::CUpgradeFactory,documented
+0x38cc9c,CSpecialtyFactory::CSpecialtyFactory,documented
+0x38cd98,CLabFactory::CLabFactory,documented
+0x38e78c,SProductDefinition::SProductDefinition,documented
