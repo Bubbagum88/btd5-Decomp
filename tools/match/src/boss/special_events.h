@@ -3,7 +3,8 @@
 #include <set>
 #include <string>
 #include <vector>
-#include "json_read.h"
+#define JSON_SPIRIT_MVALUE_ENABLED
+#include <json_spirit_value.h>
 
 struct CFilePolicy;
 class CFileSystem;

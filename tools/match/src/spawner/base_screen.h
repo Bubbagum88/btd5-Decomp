@@ -11,6 +11,8 @@ class CScreen {
 public:
   static CScreen *Instance();                      // 0x7a4e2c
   int width, height;                               // in game units, 480 x 320 at first
+  char pad8[0x40 - 0x8];
+  int device;                                      // +0x40
 };
 namespace Math {
 float Lerp(const float &from, const float &to, const float &part);  // 0x821f4c
@@ -41,7 +43,7 @@ public:
   virtual void OnResize();                         // 0x75d6e4
   virtual void OnBack();                           // 0x75d724
   virtual void OnRefresh();                        // 0x75d778
-  virtual void screen12() {}
+  virtual void OnCovered(CBaseScreen *other, bool hide) {}  // a guess
   virtual void screen13() {}
   virtual void screen14() {}
   virtual void UpdateOpening(const float &dt);     // 0x75e19c
@@ -62,9 +64,14 @@ public:
   CTextureManager *textures;                       // +0x8
   void *unknown10;
   CTouchInput *touch;                              // +0x18
-  void *unknown20, *unknown28, *unknown30, *unknown38, *unknown40, *unknown48;
+  void *unknown20;
+  class CFontManager *fonts;                       // +0x28
+  class CFileSystem *files;                        // +0x30
+  void *unknown38, *unknown40, *unknown48;
   CTransitions *transitions;                       // +0x50
-  char pad58[0xb8];
+  char pad58[0xf0 - 0x58];
+  void *unknownf0;                                 // +0xf0
+  char padf8[0x110 - 0xf8];
   unsigned flags;                                  // +0x110, EScreenFlags
   std::string name;                                // +0x118
   CBaseScreen *parent;                             // +0x130

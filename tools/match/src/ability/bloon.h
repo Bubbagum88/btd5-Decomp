@@ -133,7 +133,9 @@ struct CGameSystemPointers {        // CGameSystemPointers
   class CTransitions *transitions;  // +0x50
   char pad58[0x20];
   void *net;                   // +0x78, sends messages to the other player
-  char pad80[0x48];
+  char pad80[0x38];
+  class CLoc *loc;             // +0xb8
+  char padc0[8];
   CEventManager *events;       // +0xc8
   char padd0[0x10];
   CBloonManager *bloons;       // +0xe0

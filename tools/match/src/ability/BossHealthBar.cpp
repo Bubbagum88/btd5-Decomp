@@ -28,17 +28,17 @@ CBossHealthBar::CBossHealthBar(CGameSystemPointers *s, Vec2 shownAt, Vec2 hidden
   left = new CColouredQuad(Vec2(0, 2), Vec2(140, 20));
   left->SetAnchors(1, 3);
   left->UseMatrixOf(bar);
-  left->SetColour(CColour(255, 0, 0, 255), 0);
-  left->SetColour(CColour(255, 0, 0, 255), 3);
-  left->SetColour(CColour(248, 252, 0, 255), 1);
-  left->SetColour(CColour(248, 252, 0, 255), 2);
+  left->SetColour(CRGBA(255, 0, 0, 255), 0);
+  left->SetColour(CRGBA(255, 0, 0, 255), 3);
+  left->SetColour(CRGBA(248, 252, 0, 255), 1);
+  left->SetColour(CRGBA(248, 252, 0, 255), 2);
   right = new CColouredQuad(Vec2(140, 0), Vec2(140, 20));
   right->SetAnchors(1, 3);
   right->UseMatrixOf(left);
-  right->SetColour(CColour(248, 252, 0, 255), 0);
-  right->SetColour(CColour(248, 252, 0, 255), 3);
-  right->SetColour(CColour(92, 212, 3, 255), 1);
-  right->SetColour(CColour(92, 212, 3, 255), 2);
+  right->SetColour(CRGBA(248, 252, 0, 255), 0);
+  right->SetColour(CRGBA(248, 252, 0, 255), 3);
+  right->SetColour(CRGBA(92, 212, 3, 255), 1);
+  right->SetColour(CRGBA(92, 212, 3, 255), 2);
   clip = new BTD5::CScissorObject;
   clip->SetSize(Vec2(559, 26));
   clip->MoveTo(-0.5f, -7);
@@ -66,7 +66,7 @@ CBossHealthBar::CBossHealthBar(CGameSystemPointers *s, Vec2 shownAt, Vec2 hidden
   level = new CTextObject(Vec2(0, 0), font, text);
   level->UseMatrixOf(frame);
   level->MoveTo(-146, -5);
-  level->text63();
+  level->Layout();
   if (level->GetWidth() > 60) {
     float k = 60 / level->GetWidth();
     level->SetScale(k, k);
