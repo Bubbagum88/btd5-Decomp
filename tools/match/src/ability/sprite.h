@@ -83,6 +83,7 @@ public:
   virtual void sprite70();
 
   void SetSprite(SSpriteInfo *info, bool force);   // 0xc7686c
+  void UseSpriteSize();                            // 0x8364c0, not traced
 
   SSpriteInfo *info;         // +0xc8
   char padd0[0x18];
@@ -103,6 +104,7 @@ public:
   virtual void Update(const float &dt);
   void SetTime(const float &time);                                              // 0xb75e24
   CSprite *GetPart(const int &id) const;                                        // 0xb75e38
+  void GoTo(float time);                                                        // 0x7638e0
   void SetSprite(SCompoundSpriteDef *def, const bool &play, const bool &loop);  // 0xb748e0
 
   void SetTopLeft(Vec2 v) { topLeft = v; }

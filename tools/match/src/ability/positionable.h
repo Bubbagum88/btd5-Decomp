@@ -14,7 +14,7 @@ public:
   virtual void Draw(bool pass);
   virtual void Update(const float &dt);
   virtual void vf4();
-  virtual void vf5();
+  virtual bool HitTest(Vec2 at, float radius);
   virtual void vf6();
   virtual void vf7();
   virtual void vf8();
@@ -32,7 +32,7 @@ public:
   virtual void vf20();
   virtual void SetScale(float x, float y);
   virtual void SetScale(Vec2 s);            // 0x65c71c
-  virtual void vf23();
+  virtual void SetScaleX(float x);
   virtual void vf24();
   virtual void SetAngle(float degrees);     // 0x65c734
   virtual void SetSize(Vec2 s);
@@ -40,7 +40,7 @@ public:
   virtual void SetHeight(float height);
   virtual void SetAnchor(int place);         // 2 = right or left edge, not traced
   virtual void SetAnchorY(int place);
-  virtual void vf31();
+  virtual void SetAnchors(int x, int y);
   virtual void vf32();
   virtual const Vec2 &GetPosition() const;
   virtual const float &GetX() const;
