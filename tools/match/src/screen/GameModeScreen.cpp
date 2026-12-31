@@ -258,7 +258,7 @@ void CGameModeScreen::Init(IScreenData *data) {
     text->SetPosition(Vec2(0, 27));
     text->SetParent(extremeText);
     text->Layout();
-    AddIcon(text, RoundHalfUp(Vec2(-text->halfWidth, 0)), "map_select", "money_icon", 2, 0);
+    AddIcon(text, RoundHalfUp(Vec2(-text->half.x, 0)), "map_select", "money_icon", 2, 0);
     CTextObject *hint = new CTextObject(Vec2(0, 0), small, loc->GetText(0x1f0, 0));
     hint->SetColour(CColour::kBlue, 0);
     hint->SetPosition(Vec2(0, 41));

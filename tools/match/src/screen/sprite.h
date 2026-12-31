@@ -73,7 +73,7 @@ public:
   virtual float GetScaledHeight() const;         // slot 39
   V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47)
 #undef V
-  float GetHalfScaledWidth() const { return halfWidth * scale.x; }
+  float GetHalfScaledWidth() const { return half.x * scale.x; }
   void SetParent(CBasePositionableObject *o);    // 0x75c390
   struct Vec3 GetTotalPosition() const;          // 0x361010, with the positions of its parents
   Vec2 GetScreenPosition() const;                // 0x4c96b0, the same without the depth; name is a guess
@@ -84,7 +84,7 @@ public:
   void SetUnknown19(bool on) { unknown19 = on; }
   bool unknown19;                                // +0x19
   char pad1a[0x44 - 0x1a];
-  float halfWidth, halfHeight;                   // +0x44
+  Vec2 half;                   // +0x44
   char pad4c[0xc0 - 0x4c];
   Vec2 scale;                                    // +0xc0
 };

@@ -286,7 +286,7 @@ void CGameModeAddonScreen::Init(IScreenData *data) {
     text->SetColour(CColour::kGreen, 0);
     text->SetPosition(Vec2(0, 27));
     text->SetParent(extremeText);
-    CSprite *icon = AddIcon(text, RoundHalfUp(Vec2(-text->halfWidth, 0)), "map_select", "money_icon", 0, 0);
+    CSprite *icon = AddIcon(text, RoundHalfUp(Vec2(-text->half.x, 0)), "map_select", "money_icon", 0, 0);
     icon->SetLayer(2);
     text = new CTextObject(Vec2(0, 0), small, loc->GetText(0x1f0, 0));
     text->SetColour(CColour::kBlue, 0);

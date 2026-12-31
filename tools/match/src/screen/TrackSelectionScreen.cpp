@@ -2,6 +2,7 @@
 // and LoadJsonTrackList makes the list, so a debug build that offers every map changes these.
 // MATCH 0x6dd050 _ZN21CTrackSelectionScreenC2EP19CGameSystemPointers
 // MATCH 0x6dd49c _ZN21CTrackSelectionScreenD2Ev
+// MATCH 0x6de544 _ZN21CTrackSelectionScreen4InitEP11IScreenData
 // MATCH 0x6dd940 _ZThn400_N21CTrackSelectionScreenD1Ev
 // MATCH 0x6dd948 _ZThn512_N21CTrackSelectionScreenD1Ev
 // MATCH 0x6dd950 _ZThn528_N21CTrackSelectionScreenD1Ev
@@ -96,6 +97,11 @@
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 #include "track_selection.h"
 #include "track_list.h"
+
+// Two small position helpers of this file. Their names and exact shape are guesses; the code needs them inline.
+static inline Vec2 MovedBy(Vec2 a, float x, float y) { return Vec2(a.x + x, a.y + y); }
+// From the middle of a screen of this size, to the left and up
+static inline Vec2 FromMiddle(const int &w, const int &h, int x, int y) { return Vec2(w / 2 - x, h / 2 - y); }
 
 #define MENU_FILE "Game/Screens/Generic/Menu/TrackSelectionScreen.cpp"
 typedef int int32;
@@ -535,13 +541,13 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
   cogs = new CCompoundSprite(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2),
          textures->GetCompoundSprite(folder, "rotating_cog_layout.json", true), 0);
   packName = new CBuildingName(mapNameFont, sequencer, 0);
-  packName->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2) + Vec2(0.0f, -114.0f));
+  packName->SetPosition(MovedBy(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2), 0.0f, -114.0f));
   packName->HideLetters();
   bestRound = new CTextObject(Vec2(0, 0), font36, "");
-  bestRound->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2) + Vec2(0.0f, 120.0f));
+  bestRound->SetPosition(MovedBy(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2), 0.0f, 120.0f));
   bestRound->SetColour(CColour::kText, 0);
   bestDifficulty = new CTextObject(Vec2(0, 0), font36, "");
-  bestDifficulty->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2) + Vec2(0.0f, 140.0f));
+  bestDifficulty->SetPosition(MovedBy(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2), 0.0f, 140.0f));
   bestDifficulty->SetColour(CColour::kText, 0);
   moneyBar = CreateMoneyBar(this, systems->platform->hasShop, "MonkeyMoney", true);
   stats = new CStatsPanel(systems, this);
@@ -595,7 +601,7 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
   float margin = 5;  // a local starts here and lives to the end; which one is not known
   homeButton = new CSpriteButton(touch, "Home", Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "newshared_back"), true);
   homeButton->AddAction(SButtonAction(15, 8, this));
-  homeButton->SetPosition(Vec2(homeButton->halfWidth, homeButton->halfHeight) + Vec2(5, 5));
+  homeButton->SetPosition(homeButton->half + Vec2(5, 5));
   selected = 0;
   previousButton = new CSpriteButton(touch, "PrevMission", Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "newshared_blue_arrow"), false);
   previousButton->SetParent(scroller);
@@ -616,8 +622,7 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     float halfWidth = items[0]->animation->GetScaledWidth() * 0.5f;
     float halfHeight = items[0]->animation->GetScaledHeight() * 0.5f;
     masteryHolder = new CPoppingObject(systems, 0, 6, 1, 0.2f);
-    masteryHolder->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2 - (int)(halfWidth + 45),
-                                    CScreen::Instance()->GetHeight() / 2 - (int)(halfHeight * 1.11)));
+    masteryHolder->SetPosition(FromMiddle(CScreen::Instance()->GetWidth(), CScreen::Instance()->GetHeight(), halfWidth + 45, halfHeight * 1.11));
     masteryButton = CreateButton("MasteryToggle", "newshared_button", "", "", Vec2(0, 0));
     masteryButton->SetLocked(1, packs == 0);
     masteryButton->ScaleTo(0.7f);
@@ -691,13 +696,20 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     sequencer->AddStep(transition5e8, 1, 0, 1, 0.2f, 0);
     sequencer->Restart(transition5e8);
     sequencer->Pause(transition5e8);
-    float delay = unlocked.empty() ? 0 : 0.3f;
-    if (unknown2e8 > 0) {
+    float delay = unlocked.size() ? 0.3f : 0;
+    if (!(unknown2e8 > 0)) {
+      collectibleSprite->SetVisible(profile->HasCollected(collectible->rewardLevels));
+    } else {
       CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(0));
       Vec2 size = item->animation->GetScaledSize();
-float x = CScreen::Instance()->GetWidth() / 2; float hx = size.x * 0.5f; x += hx;float ay = CScreen::Instance()->GetHeight() / 2; float hy = size.y * -0.5f; ay += hy;
+      float x = CScreen::Instance()->GetWidth() / 2;
+      float right = size.x * 0.5f;
+      x += right;
+      float y = CScreen::Instance()->GetHeight() / 2;
+      float up = size.y * -0.5f;
+      y += up;
       collectible5d0 = new CBasePositionableObject;
-      collectible5d0->SetPosition(Vec2(x, ay));
+      collectible5d0->SetPosition(Vec2(x, y));
       collectible5d8 = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/ScreenDefinitions/MapSelectScreen/",
                                                                                "unlock_rotating_glow_compoundsprite.json", true), 0);
       static_cast<CCompoundSprite *>(collectible5d8)->timeline->Loop(false);
@@ -705,9 +717,9 @@ float x = CScreen::Instance()->GetWidth() / 2; float hx = size.x * 0.5f; x += hx
       SetScaleTo(collectible5d8, 0.65f);
       collectible5e0 = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr(collectible->texture, collectible->uiIcon), false);
       collectible5e0->SetParent(collectible5d0);
-      path.p1 = Vec2(x, ay);
-      path.p2 = Vec2(x, ay) + Vec2(10, -30);
-      path.p3 = Vec2(x, ay) + Vec2(30, -10);
+      path.p1 = Vec2(x, y);
+      path.p2 = Vec2(x, y) + Vec2(10, -30);
+      path.p3 = Vec2(x, y) + Vec2(30, -10);
       path.p4 = iconAt + collectibleButton->GetPosition();
       collectible5d0->visible = false;
       transition2ec = sequencer->Create(0, true);
@@ -737,8 +749,6 @@ float x = CScreen::Instance()->GetWidth() / 2; float hx = size.x * 0.5f; x += hx
       sequencer->AddStep(transition2f8, 1, 1, 1, 1.5f, 0);
       sequencer->Restart(transition2f8);
       sequencer->Pause(transition2f8);
-    } else {
-      collectibleSprite->SetVisible(profile->HasCollected(collectible->rewardLevels));
     }
   }
 
@@ -759,7 +769,7 @@ float x = CScreen::Instance()->GetWidth() / 2; float hx = size.x * 0.5f; x += hx
     std::string lower = ToLower(name.c_str());
     std::string icon = StringHelper::Format("%s_icon", lower.c_str());
     bossIcon = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("map_select", icon), false);
-    float x = bossIcon->GetHalfScaledWidth() - bossButton->GetHalfScaledWidth() + 2;
+    float x = -bossButton->GetHalfScaledWidth() + bossIcon->GetHalfScaledWidth() + 2;
     bossIcon->SetParent(bossButton);
     bossIcon->SetPosition(Vec2(x, 0.0f));
     bossTick = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("map_select", icon), false);
@@ -840,9 +850,14 @@ float x = CScreen::Instance()->GetWidth() / 2; float hx = size.x * 0.5f; x += hx
     if (unknown31c) {
       CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(0));
       Vec2 size = item->animation->GetScaledSize();
-float x = CScreen::Instance()->GetWidth() / 2; float hx = size.x * 0.5f; x += hx;float ay = CScreen::Instance()->GetHeight() / 2; float hy = size.y * -0.5f; ay += hy;
+      float x = CScreen::Instance()->GetWidth() / 2;
+      float right = size.x * 0.5f;
+      x += right;
+      float y = CScreen::Instance()->GetHeight() / 2;
+      float up = size.y * -0.5f;
+      y += up;
       hunt678 = new CBasePositionableObject;
-      hunt678->SetPosition(Vec2(x, ay));
+      hunt678->SetPosition(Vec2(x, y));
       hunt680 = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/ScreenDefinitions/MapSelectScreen/",
                                                                                "unlock_rotating_glow_compoundsprite.json", true), 0);
       static_cast<CCompoundSprite *>(hunt680)->timeline->Loop(false);
@@ -850,7 +865,7 @@ float x = CScreen::Instance()->GetWidth() / 2; float hx = size.x * 0.5f; x += hx
       SetScaleTo(hunt680, 0.65f);
       hunt688 = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("bloonhunt_sheet", icon.c_str()), false);
       hunt688->SetParent(hunt678);
-      float delay = unlocked.empty() ? 0 : 0.3f;
+      float delay = unlocked.size() ? 0.3f : 0;
       hunt678->visible = false;
       transition6a0 = sequencer->Create(0, true);
       sequencer->AddStep(transition6a0, 0, 0, delay, 0);
@@ -2663,7 +2678,7 @@ void CTrackSelectionScreen::OnMiddle(CDynamicScroller *list, int i) {
           rightHolder->Show();
           leftIcon->SetSprite(item->GetIcon(), true);
           rightIcon->SetSprite(item->GetIcon(), true);
-          float left = -packName->halfWidth * packName->scale.x;
+          float left = -packName->half.x * packName->scale.x;
           leftHolder->SetX(left - leftIcon->GetHalfScaledWidth() - 4);
           rightHolder->SetX(packName->GetHalfScaledWidth() + rightIcon->GetHalfScaledWidth() + 4);
         } else {

@@ -609,10 +609,10 @@ void CGameScreen::Init(IScreenData *packet) {
   waiting->SetColour(CColour::kRed, 4);
   waiting->SetAlpha(0, 4);
   if (setup.side) {
-    Vec2 at(area.left + waiting->halfWidth, height * 0.5f);
+    Vec2 at(area.left + waiting->half.x, height * 0.5f);
     waiting->SetPosition(at);
   } else {
-    Vec2 at(area.right - waiting->halfWidth, height * 0.5f);
+    Vec2 at(area.right - waiting->half.x, height * 0.5f);
     waiting->SetPosition(at);
   }
   waitingText = new CTextObject(Vec2(0, 0), font, loc->GetText(269, 0));
@@ -807,7 +807,7 @@ void CGameScreen::LoadMap(std::string track, int, bool unknown3, bool unknown4, 
       border = new CBasePositionableObject();
       border->SetPosition(Vec2(CScreen::Instance()->GetWidth(), CScreen::Instance()->GetHeight()) * 0.5f);
       CSprite *sprite = new CSprite(Vec2(0, 0), info, false);
-      sprite->SetPosition(-240, -sprite->halfHeight);
+      sprite->SetPosition(-240, -sprite->half.y);
       sprite->SetAnchor(1, 3);
       sprite->SetParent(border);
       sprite->SetScaleX(-1);
