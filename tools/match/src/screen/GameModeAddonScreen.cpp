@@ -27,6 +27,7 @@
 // MATCH 0x655d24 _ZN30SCoopHostPrivateGameScreenDataD0Ev
 // MATCH 0x655d28 _ZN5boost6detail8function15functor_managerINSt6__ndk19binder1stINS3_10mem_fun1_tIv20CGameModeAddonScreeniEEEEE6manageERKNS1_15function_bufferERSA_NS1_30functor_manager_operation_typeE
 // MATCH 0x655dd8 _ZN5boost6detail8function26void_function_obj_invoker1INSt6__ndk19binder1stINS3_10mem_fun1_tIv20CGameModeAddonScreeniEEEEviE6invokeERNS1_15function_bufferEi
+// MATCH 0x6550ac _ZN20CGameModeAddonScreen16OpenConfirmationEi
 #include "../constants/log_channels.h"
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"

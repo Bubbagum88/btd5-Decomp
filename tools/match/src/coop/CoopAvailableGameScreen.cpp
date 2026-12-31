@@ -16,6 +16,7 @@
 // MATCH 0x61d5b0 _ZThn296_N18CAvailableGameCardD1Ev
 // MATCH 0x61d5b8 _ZThn296_N18CAvailableGameCardD0Ev
 // MATCH 0x61d5d4 _ZNSt6__ndk16vectorI19SPrivateGameReqDataNS_9allocatorIS1_EEE6assignIPS1_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsIS8_E9referenceEEE5valueEvE4typeES8_S8_
+// MATCH 0x4c1a70 _ZN5CCard4vf49Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

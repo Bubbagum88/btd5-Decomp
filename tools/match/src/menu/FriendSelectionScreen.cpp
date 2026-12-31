@@ -24,6 +24,11 @@
 // MATCH 0x64c2a0 _ZThn1024_N22CFriendSelectionScreen8OnMiddleEP16CDynamicScrolleri
 // MATCH 0x64c2a4 _ZN22CFriendSelectionScreen5OnTapEP16CDynamicScrolleri
 // MATCH 0x64c2dc _ZThn1024_N22CFriendSelectionScreen5OnTapEP16CDynamicScrolleri
+// MATCH 0x61a9e8 _ZN25CAchievementScoreDelegate6score7Ev
+// MATCH 0x61a9ec _ZN25CAchievementScoreDelegate6score8Ev
+// MATCH 0x61a9f0 _ZN25CAchievementScoreDelegate6score9Ev
+// MATCH 0x61a9f4 _ZN25CAchievementScoreDelegate7score10Ev
+// MATCH 0x61a9f8 _ZN25CAchievementScoreDelegate7score11Ev
 // MATCH 0x64c314 _ZN25CAchievementScoreDelegate12OnChallengesEv
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"

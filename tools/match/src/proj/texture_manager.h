@@ -74,6 +74,8 @@ public:
   void SetUnknown();                                            // 0x85144c
   void ClearUnknown();                                          // 0x851458
 
+  friend class CNewsFeed;
+
 private:
   void PrepareTextures(const std::string &folder, ticpp::Element *element);     // 0x84a1c8
   SSpriteInfo *ParseCell(ticpp::Element *element, eTextureSize size);           // 0x84ae1c

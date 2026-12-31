@@ -42,6 +42,7 @@
 // MATCH 0x690c40 _ZNSt6__ndk16vectorI10SMapUnlockNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 // MATCH 0x690dd0 _ZNSt6__ndk114__split_bufferI10SMapUnlockRNS_9allocatorIS1_EEED2Ev
 // MATCH 0x690e34 _ZNSt6__ndk16vectorI10SMapUnlockNS_9allocatorIS1_EEE6assignIPS1_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsIS8_E9referenceEEE5valueEvE4typeES8_S8_
+// MATCH 0x600694 _ZN18CMissionSelectDataD0Ev
 #include "../constants/log_channels.h"
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"

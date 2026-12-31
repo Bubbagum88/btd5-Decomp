@@ -62,3 +62,33 @@ Offers come from `CMultipliers`. The menu takes the first that can show. Kinds 1
 The menu still handles three buttons (+0x308, +0x310, +0x318) for a screen called `FrontendDebug`: one opens and closes its panel, the
 other two and the mouse wheel scroll it. No function of this class makes the buttons. The mode menu and the add-on panel have
 the same kind of leftover (a button that gives Monkey Money). A debug app can use them as they are.
+
+## News feed (`CNewsFeed`)
+
+The news and the event news are two lists (+0x38, +0x50) under one mutex, each sorted by `NewsID`, highest first
+(0x3a5f24, 0x3a6bf8). Event data adds an item (0x3a5220) from `Title`, `Text`, `URL`, `Image`, `ImageContent` and
+`NewsID`, with the event's name and type; one without `Image` is reported and dropped.
+Before anything is downloaded the game reads `Assets/JSON/NewsFeed/localfeed_android_google.json` from its own files
+(0x3a3fcc), and remembers the highest `NewsID` of the event list as the last one seen.
+An item's picture (0x3a5594) is the file named after the last `/` of the address. It is taken from the cache folder if it
+is there, else from the game's own `Assets/Textures/<quality>/`, else downloaded if the address starts with `http://` or
+`https://`.
+
+The server's news (0x3a42dc) is JSON with `count`, `hash` and `items`; nothing is added when `count` is 0, and `hash` is
+not used. Each item has `title`, `content`, `image-content` (optional), `app_id`, `link`, `image`, `id` and `version`;
+one whose `version` is below the lowest the game asks for is skipped. `id` is the item's news number.
+
+News for events (0x3a4b3c) is rebuilt from the running special events: each running `btd5_news` event adds an item from
+its metadata, each running `btd5_boss` event one from its `newsData`. The highest number in the event list then counts
+as seen.
+
+## Daily quest panel (`CDailyQuestInfoPanel`)
+
+Claiming a finished quest (0x4de5fc) gives the reward at once, then plays four bounces; the particle effects set how long
+the claim takes (`(effects + 1) * 0.4 + 0.001` seconds). A panel that has faded out and has a next quest takes it over and
+fades back in (0x4dd5b4). The texts appear 0.1, 0.2 and 0.4 seconds after the given delay (0x4dd43c).
+
+Filling in a quest (0x4dc6f8): the name is shrunk to 240 wide; the description wraps at 210 at 0.9 size, or at 250 at
+0.8 size if that takes three lines or more. The bar shows `min(progress, target) / target`. A five-day quest shows the
+gold cup, the others the silver cup, at half opacity until complete. The claim button (0x4dcefc) is greyed out until the
+quest is complete and again once claimed; a padlock marks an unfinished quest and a stamp a claimed one.

@@ -100,3 +100,13 @@ Android; scores, medals, challenges and invitations are empty. The friend list h
   is the event `CNKUniqueDeviceIdEvent` (id, valid or not). The thread waits in a busy loop until Java has the number.
 - `attribution` event (0x8a137c): advertisement id = MD5 of `AD` + app number + device number, attribution id = MD5 of `ATTR` + device number.
 - `crosspromotion` event (0x8a1788): attribution id, action (`viewed`, `clicked`), type, source and target app. Neither is sent without a device number.
+
+## Friends' scores (`CSocialLeaderboard`)
+
+`ctor` 0x3a9a20. Scores are kept by map id, one entry per player (`player id`, `score`, `score / 1000`). A new score
+for a known player replaces the old one only if it is higher (0x3aa038).
+
+- The request tag picks the answer (0x3aa87c): `getscore` is one object `{score, fbid, map}` (0x3a9c58); a tag that
+  contains `getMapsScores` is `{results: {map: {player id: score}}}` (0x3aa208); `postscore` is not read.
+- An empty player id is reported as an error but still stored. Text that is not JSON is reported and ignored.
+- A failed request is reported and only lowers the count of requests that wait (0x3aabb0).
