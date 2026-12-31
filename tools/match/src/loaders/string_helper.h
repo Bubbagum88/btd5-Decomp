@@ -4,6 +4,8 @@
 #include <vector>
 #include <boost/format.hpp>
 
+#ifndef STRING_HELPER   // the first of the two copies (ability/, loaders/) counts
+#define STRING_HELPER
 struct StringHelper {
   // printf style, with one value.
   template <class T> static std::string Format(std::string format, T value) {
@@ -40,3 +42,4 @@ private:
     return Fill(f % first, second, third);
   }
 };
+#endif

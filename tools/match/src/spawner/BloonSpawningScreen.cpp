@@ -18,6 +18,7 @@
 // MATCH 0x5a3c6c _ZN20CBloonSpawningScreen13CreateButtonsEv
 // MATCH 0x5a4260 _ZN20CBloonSpawningScreen7IsShownENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x5a4414 _ZNSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEE6insertINS_11__wrap_iterIPKS6_EEEENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS6_NS_15iterator_traitsISF_E9referenceEEE5valueENSA_IPS6_EEE4typeESD_SF_SF_
+// MATCH 0x3638ec _ZN17CBloonsBaseScreenD2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"

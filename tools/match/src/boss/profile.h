@@ -22,6 +22,8 @@ class CLoc {
 public:
   std::string GetText(const std::string &key, const SLanguage *language = 0) const;  // 0x7d56e8
   std::string GetText(unsigned id, const SLanguage *language = 0) const;  // 0x7d5b10
+  bool HasText(const std::string &key) const;       // 0x7d5e10
+  std::string FormatTime(unsigned long seconds) const;  // 0x7d5ecc
 };
 
 class CPlayerProfile {
@@ -42,9 +44,51 @@ public:
   std::string GetBloonvasionEvent() const { return bloonvasionEvent; }
   void SetBloonvasionPrizes(std::vector<std::string> prizes) { bloonvasionPrizes = prizes; }
   std::vector<std::string> GetBloonvasionPrizes() const { return bloonvasionPrizes; }  // 0x409604
+  bool HasOdyssey() const;                          // 0x4a8108
+  std::string GetOdysseyId() const;                 // 0x4a8128
+  int GetOdysseyPath() const;                       // 0x4a8134
+  int GetOdysseyProgress(int path) const;           // 0x4a813c
+  int GetOdysseyLives() const;                      // 0x4a816c
+  void SetOdysseyChosen(bool chosen);               // 0x4a8174
+  void SetOdysseyId(std::string id, int paths);     // 0x4a8184
+  void SetOdysseyPath(int path);                    // 0x4a8364
+  void SetOdysseyProgress(int path, int maps);      // 0x4a836c
+  void SetOdysseyTracks(const std::string &id, const std::vector<std::string> &tracks);  // 0x4a8378
+  std::vector<std::string> GetOdysseyTracks(const std::string &id) const;  // 0x4a83b8, empty for another Odyssey
+  void SetOdysseyLives(int lives);                  // 0x4a8588
+  void AddMonkeyMoney(unsigned amount, bool announce);  // 0x4a5898
+  void AddTokens(unsigned amount);                  // 0x4a5910
+  bool AddXP(const float &amount);                  // 0x477b94
+  void AddAgent(unsigned long type);                // 0x4778ac
+  const float &GetTowerXP(const unsigned long &type) const;  // 0x475828
+  const float &GetLabLevel(const std::string &name) const;   // 0x4756a4
+  void ClearQuests();                               // 0x4a6fd4
+  void RemoveQuest(std::string id);                 // 0x4a6fe0
+  void SetQuest(std::string id, bool rewarded, int startDay, int progress);  // 0x4897c0
+  struct SQuestProgress *GetQuest(std::string id) const;  // 0x4a70d8
+  int GetSpecialtyLevel(const std::string &file) const;      // 0x4a762c, 0 to 4
+  bool IsTowerUnlocked(const unsigned long &type) const;     // 0x48a834
   char pad0[0x28];
   unsigned long rank;                               // +0x28
-  char pad30[0x548 - 0x30];
+  char pad30[0x228 - 0x30];
+  unsigned long monkeyMoney, tokens;                // +0x228
+  char pad238[0x300 - 0x238];
+  std::vector<std::string> labs;                    // +0x300, what was bought in the lab
+  char pad318[0x464 - 0x318];
+  bool odysseyChosen;                               // +0x464, the player chose a path
+  bool unknown465;                                  // cleared when another Odyssey starts
+  int odysseyState;                                 // +0x468
+  std::string odysseyId;                            // +0x470
+  int odysseyPath;                                  // +0x488, -1 = none
+  int odysseyLives;                                 // +0x48c
+  std::vector<int> odysseyProgress;                 // +0x490, by path
+  bool odysseyIsGenerated;                          // +0x4a8
+  unsigned odysseySeed;                             // +0x4ac
+  unsigned long odysseyStarted;                     // +0x4b0, seconds
+  int odysseySessions;                              // +0x4b8
+  std::string odysseyTracksId;                      // +0x4c0, the Odyssey that the next list is for
+  std::vector<std::string> odysseyTracks;           // +0x4d8
+  char pad4f0[0x548 - 0x4f0];
   std::string bossEvent;                            // +0x548
   unsigned long nextBossTime;                       // +0x560
   unsigned long bossStarted;                        // +0x568

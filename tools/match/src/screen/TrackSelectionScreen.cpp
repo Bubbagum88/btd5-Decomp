@@ -84,7 +84,7 @@
 // MATCH 0x6f5940 _ZN9CObserverI29CollectibleRewardIndexUpdatedED2Ev
 // MATCH 0x6f597c _ZN9CObserverI29CollectibleRewardIndexUpdatedED0Ev
 // MATCH 0x6f59b8 _ZN9CObserverI29CollectibleRewardIndexUpdatedE2OnEPS0_Pb
-// MATCH 0x6f59c4 _ZNSt6__ndk16vectorIiNS_9allocatorIiEEE6assignIPiEENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIiNS_15iterator_traitsIS7_E9referenceEEE5valueEvE4typeES7_S7_
+// MATCH 0x6f59c4 _ZNSt6__ndk16vectorI6EMedalNS_9allocatorIS1_EEE6assignIPS1_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsIS8_E9referenceEEE5valueEvE4typeES8_S8_
 #include "../constants/log_channels.h"
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"
@@ -201,7 +201,7 @@ public:
   int target;
   float sinceMove;                                 // +0x2b4
   std::string startTrack;                          // +0x2b8
-  std::vector<int> unlocked;                       // +0x2d0, medals that were won, from CTrackSelectData
+  std::vector<EMedal> unlocked;                    // +0x2d0, medals that were won, from CTrackSelectData
   int unknown2e8;
   int transition2ec, transition2f0, transition2f4, transition2f8;
   SBezier path;                                    // +0x2fc, of a reward's icon

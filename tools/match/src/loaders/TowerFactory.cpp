@@ -26,7 +26,7 @@
 // MATCH 0x3db2d8 _ZN13CTowerFactory19UpdateSpriteGraphicEP10CBaseTowerP10STowerInfo
 // MATCH 0x3db898 _ZN13CTowerFactory23ApplySpecialtyToWeaponsEP10CBaseTowerRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEj
 // MATCH 0x3dba90 _ZN7LoadoutD2Ev
-// NEAR  0x3dbbd0 _ZN14CSpecialtyInfo14GetActiveTiersEj
+// MATCH 0x3dbbd0 _ZN14CSpecialtyInfo14GetActiveTiersEj
 // MATCH 0x3dbe94 _ZN13CTowerFactory12ReadModifierERKNSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEER18CTowerStatModifierP21CTowerTargetingFilter
 // MATCH 0x3dd668 _ZN19JSON_PropertyReader12TryReadValueINSt6__ndk16vectorIdNS1_9allocatorIdEEEEEEbRT_RKNS1_12basic_stringIcNS1_11char_traitsIcEENS3_IcEEEE
 // MATCH 0x3dd7c8 _ZN13CTowerFactory12StartCachingEv
@@ -159,7 +159,8 @@ public:
     while (i >= 0) {
       SpecialtyTier *tier = tiers[i];
       active.push_back(tier);
-      i -= 1 + tier->replacesPrevious;
+      if (tier->replacesPrevious) --i;
+      --i;
     }
     std::reverse(active.begin(), active.end());
     return active;
@@ -541,20 +542,6 @@ void CTowerFactory::LoadSprites(const json_spirit::mObject &object, STowerInfo *
   }
 }
 
-void CTowerFactory::ApplySpecialty(CBaseTower *t, const std::string &name, unsigned level, bool skipEnds) {
-  CSpecialtyInfo *info = Specialties(systems)->GetInfo(name);
-  std::vector<SpecialtyTier *> &tiers = info->GetActiveTiers(level);
-  unsigned first = skipEnds;
-  unsigned n = tiers.size() - first;  // the last tier is the price penalty of the rival tower
-  for (unsigned i = first; i < n; ++i) {
-    unsigned m = tiers[i]->towerModifiers.size();
-    for (unsigned j = 0; j < m; ++j) {
-      const std::pair<CTowerStatModifier, CTowerTargetingFilter> &change = tiers[i]->towerModifiers[j];
-      if (change.second.Accepts(t)) t->modifiers.Add(change.first, 1);
-    }
-  }
-}
-
 CBaseTower *CTowerFactory::Instantiate(STowerInfo *info, int player) {
   if (!info) return 0;
   CBaseTower *from = info->tower;
@@ -682,6 +669,20 @@ CBaseTower *CTowerFactory::Instantiate(STowerInfo *info, int player) {
   return t;
 }
 
+void CTowerFactory::ApplySpecialty(CBaseTower *t, const std::string &name, unsigned level, bool skipEnds) {
+  CSpecialtyInfo *info = Specialties(systems)->GetInfo(name);
+  std::vector<SpecialtyTier *> &tiers = info->GetActiveTiers(level);
+  unsigned first = skipEnds;
+  unsigned n = tiers.size() - first;  // the last tier is the price penalty of the rival tower
+  for (unsigned i = first; i < n; ++i) {
+    unsigned m = tiers[i]->towerModifiers.size();
+    for (unsigned j = 0; j < m; ++j) {
+      const std::pair<CTowerStatModifier, CTowerTargetingFilter> &change = tiers[i]->towerModifiers[j];
+      if (change.second.Accepts(t)) t->modifiers.Add(change.first, 1);
+    }
+  }
+}
+
 inline STowerInfo::~STowerInfo() {
   if (tower) {
     delete tower;
@@ -736,18 +737,6 @@ CWeapon *CTowerFactory::AddWeapon(STowerInfo *info, CBaseTower *t, std::string t
   }
   if (slot < info->weaponOffsets.size()) w->spriteOffset = info->weaponOffsets[slot];
   return w;
-}
-
-CBaseTower *CTowerFactory::MakeAircraft(CBaseTower *t, std::string type, std::string name) {
-  if (!t || !systems) return 0;
-  CBaseTower *a = Make(type + name, t->player);
-  if (a) {
-    a->SetSystems(t->systems);
-    static_cast<CAircraft *>(a)->SetBase(t);
-    t->made.push_back(a);
-    t->systems->aircraft->AddPassive(a);
-  }
-  return a;
 }
 
 static inline size_t FindLast(const std::string &text, char c) {
@@ -947,6 +936,18 @@ void CTowerFactory::CacheAll() {
   ForgetShared();
 }
 
+void CTowerFactory::KeepShared() { caching = true; }
+
+void CTowerFactory::ForgetShared() { caching = false; }
+
+void CTowerFactory::StopCaching() {
+  {
+    boost::mutex::scoped_lock lock(stopMutex);
+    stop = true;
+  }
+  boost::mutex::scoped_lock lock(cacheMutex);
+}
+
 void CTowerFactory::CacheWeapons(unsigned long type) {
   CWeaponFactory *weapons = Battle()->weapons[0];
   STowerInfo *info = GetInfo(type);
@@ -978,50 +979,6 @@ void CTowerFactory::CacheWeapons(unsigned long type) {
       }
     }
   }
-}
-
-void CTowerFactory::KeepShared() { caching = true; }
-
-void CTowerFactory::ForgetShared() { caching = false; }
-
-void CTowerFactory::StopCaching() {
-  {
-    boost::mutex::scoped_lock lock(stopMutex);
-    stop = true;
-  }
-  boost::mutex::scoped_lock lock(cacheMutex);
-}
-
-bool CTowerFactory::ApplyUpgrade(STowerInfo *d, CBaseTower *t, const UpgradeChoice &u, const unsigned &path) {
-  if (!d->Has(u)) return false;
-  std::string name = Name(0, t->type);
-  const std::string &key = GetUpgradeName(t->type, u);
-  SUpgradeInfo &upgrade = Battle()->upgrades->Get(name + ".upgrades", key);
-  try {
-    if (upgrade.isAircraftUpgrade) {
-      if (!t->made.empty()) {
-        for (size_t i = 0; i < t->made.size(); ++i) {
-          CBaseTower *a = t->made[i];
-          if (upgrade.hasTower) UpgradeTower(a, d, name, upgrade);
-          if (upgrade.hasWeapon) UpgradeWeapons(a, upgrade.weapon, path, -1);
-          if (upgrade.hasWeapons) {
-            unsigned n = upgrade.weapons.size();
-            for (unsigned j = 0; j < n; ++j) UpgradeWeapons(a, upgrade.weapons[j], path, -1);
-          }
-        }
-      }
-    } else {
-      if (upgrade.hasTower) UpgradeTower(t, d, name, upgrade);
-      if (upgrade.hasWeapon) UpgradeWeapons(t, upgrade.weapon, path, -1);
-      if (upgrade.hasWeapons) {
-        unsigned n = upgrade.weapons.size();
-        for (unsigned j = 0; j < n; ++j) UpgradeWeapons(t, upgrade.weapons[j], path, -1);
-      }
-    }
-    return true;
-  } catch (JSON_PropertyException &) {
-  }
-  return false;
 }
 
 struct SLanguage;
@@ -1138,6 +1095,38 @@ float CTowerFactory::GetUpgradeProgress(CBaseTower *t, STowerInfo *info, unsigne
   unsigned long type = t->type;
   p.value = Battle()->profile->GetTowerXP(type);
   return p.GetFraction();
+}
+
+bool CTowerFactory::ApplyUpgrade(STowerInfo *d, CBaseTower *t, const UpgradeChoice &u, const unsigned &path) {
+  if (!d->Has(u)) return false;
+  std::string name = Name(0, t->type);
+  const std::string &key = GetUpgradeName(t->type, u);
+  SUpgradeInfo &upgrade = Battle()->upgrades->Get(name + ".upgrades", key);
+  try {
+    if (upgrade.isAircraftUpgrade) {
+      if (!t->made.empty()) {
+        for (size_t i = 0; i < t->made.size(); ++i) {
+          CBaseTower *a = t->made[i];
+          if (upgrade.hasTower) UpgradeTower(a, d, name, upgrade);
+          if (upgrade.hasWeapon) UpgradeWeapons(a, upgrade.weapon, path, -1);
+          if (upgrade.hasWeapons) {
+            unsigned n = upgrade.weapons.size();
+            for (unsigned j = 0; j < n; ++j) UpgradeWeapons(a, upgrade.weapons[j], path, -1);
+          }
+        }
+      }
+    } else {
+      if (upgrade.hasTower) UpgradeTower(t, d, name, upgrade);
+      if (upgrade.hasWeapon) UpgradeWeapons(t, upgrade.weapon, path, -1);
+      if (upgrade.hasWeapons) {
+        unsigned n = upgrade.weapons.size();
+        for (unsigned j = 0; j < n; ++j) UpgradeWeapons(t, upgrade.weapons[j], path, -1);
+      }
+    }
+    return true;
+  } catch (JSON_PropertyException &) {
+  }
+  return false;
 }
 
 void CTowerFactory::UpgradeTower(CBaseTower *t, STowerInfo *info, const std::string &name, SUpgradeInfo &u) {
@@ -1280,6 +1269,18 @@ void CTowerFactory::UpgradeWeapons(CBaseTower *t, const json_spirit::mObject &ch
 // Tells the player about towers and upgrades that this rank, the pops and the XP of the towers unlock.
 CBaseTower *CTowerFactory::Make(std::string file, int player) {
   return CBaseFactory<STowerInfo, CBaseTower>::Make(file, player);
+}
+
+CBaseTower *CTowerFactory::MakeAircraft(CBaseTower *t, std::string type, std::string name) {
+  if (!t || !systems) return 0;
+  CBaseTower *a = Make(type + name, t->player);
+  if (a) {
+    a->SetSystems(t->systems);
+    static_cast<CAircraft *>(a)->SetBase(t);
+    t->made.push_back(a);
+    t->systems->aircraft->AddPassive(a);
+  }
+  return a;
 }
 
 void CTowerFactory::AnnounceUnlocks(unsigned long rank) {

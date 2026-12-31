@@ -1310,6 +1310,7 @@ public:
   CTransitionScreen(CGameSystemPointers *systems);  // 0x6f65bc
   char pad158[0x1f0 - 0x158];
 };
+enum EMedal { kNoMedal };  // only its size and that it is a type of its own are known
 class CTrackSelectData : public IScreenData {
 public:
   CTrackSelectData(std::string track, std::vector<int> unknown2, bool unknown3, bool unknown4, bool unknown5, bool unknown6,
@@ -1317,7 +1318,7 @@ public:
   CTrackSelectData()
       : unknown38(0), unknown3c(false), unknown3d(false), unknown3e(false), unknown3f(false), unknown40(false), unknown41(false) {}
   std::string track;                           // +0x8
-  std::vector<int> unlocked;                   // +0x20
+  std::vector<EMedal> unlocked;                // +0x20
   int unknown38;
   bool unknown3c, unknown3d, unknown3e, unknown3f, unknown40, unknown41;
 };

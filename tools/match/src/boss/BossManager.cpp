@@ -23,6 +23,7 @@
 // MATCH 0x40d8e4 _ZN17CBossUpdatedEventD0Ev
 // MATCH 0x40d8e8 _ZNSt6__ndk16vectorIN12CBossManager14BossAttackDataENS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
 // MATCH 0x40dad8 _ZNSt6__ndk114__split_bufferIN12CBossManager14BossAttackDataERNS_9allocatorIS2_EEED2Ev
+// MATCH 0x40bc74 _ZN12CBossManager9LoadEventEPKN18CBTD5SpecialEvents9BossEventE
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
@@ -80,7 +81,8 @@ void CBossManager::Update() {
   }
   if (event) {
     bool over = active && systems->profile->bossStarted && now > systems->profile->nextBossTime + duration;
-    if (over) NextAttack();    if (ready && running != "" && !active) {
+    if (over) NextAttack();
+    if (ready && running != "" && !active) {
       SetEvent(true, running);
       active = true;
     }

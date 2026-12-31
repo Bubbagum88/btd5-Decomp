@@ -188,8 +188,8 @@
 // MATCH 0x39c83c _ZN15CNetworkMessage3vf2Ev
 // MATCH 0x39c844 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEmEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE30__emplace_hint_unique_key_argsIS7_JRKNS_4pairIKS7_mEEEEENS_15__tree_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEENS_21__tree_const_iteratorIS8_SP_lEERKT_DpOT0_
 // MATCH 0x39cd24 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEmEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE7destroyEPNS_11__tree_nodeIS8_PvEE
-// MATCH 0x39cd70 _ZNSt6__ndk13mapImfNS_4lessImEENS_9allocatorINS_4pairIKmfEEEEE6insertINS_20__map_const_iteratorINS_21__tree_const_iteratorINS_12__value_typeImfEEPNS_11__tree_nodeISD_PvEElEEEEEEvT_SK_
-// MATCH 0x39ce90 _ZNSt6__ndk16__treeINS_12__value_typeImfEENS_19__map_value_compareImS2_NS_4lessImEELb1EEENS_9allocatorIS2_EEE12__find_equalImEERPNS_16__tree_node_baseIPvEENS_21__tree_const_iteratorIS2_PNS_11__tree_nodeIS2_SC_EElEERPNS_15__tree_end_nodeISE_EESF_RKT_
+// MATCH 0x39cd70 _ZNSt6__ndk13mapImjNS_4lessImEENS_9allocatorINS_4pairIKmjEEEEE6insertINS_20__map_const_iteratorINS_21__tree_const_iteratorINS_12__value_typeImjEEPNS_11__tree_nodeISD_PvEElEEEEEEvT_SK_
+// MATCH 0x39ce90 _ZNSt6__ndk16__treeINS_12__value_typeImjEENS_19__map_value_compareImS2_NS_4lessImEELb1EEENS_9allocatorIS2_EEE12__find_equalImEERPNS_16__tree_node_baseIPvEENS_21__tree_const_iteratorIS2_PNS_11__tree_nodeIS2_SC_EElEERPNS_15__tree_end_nodeISE_EESF_RKT_
 // MATCH 0x39d0d0 _ZN9CObserverI20CSpecialsLoadedEventED2Ev
 // MATCH 0x39d10c _ZN9CObserverI20CSpecialsLoadedEventED0Ev
 // MATCH 0x39d148 _ZN9CObserverI20CSpecialsLoadedEventE2OnEPS0_Pb
@@ -275,7 +275,7 @@ public:
   bool unknown11a;
   char pad11b[0x160 - 0x11b];
 };
-typedef std::map<unsigned long, float> TowerXP;
+typedef std::map<unsigned long, unsigned> TowerCounts;  // type -> how many were placed
 typedef std::map<std::string, unsigned long> Subscriptions;
 class CPlayerProfile {
 public:
@@ -318,7 +318,7 @@ public:
   char pad1b0[0x228 - 0x1b0];
   unsigned long monkeyMoney;              // +0x228
   char pad230[8];
-  TowerXP towerXP;                        // +0x238
+  TowerCounts towers;                     // +0x238
   char pad250[0x280 - 0x250];
   Subscriptions subscriptions;            // +0x280, when they end
   char pad298[0x2b0 - 0x298];
@@ -1145,8 +1145,8 @@ void CBloonsTD5Game::On(CSpecialsLoadedEvent *event, bool *stop) { MoveProXP(); 
 // The XP of a tower and of its Pro version is one thing: puts it where the settings want it.
 void CBloonsTD5Game::MoveProXP() {
   float toPro = CMultipliers::Get()->Find(0x70);
-  TowerXP all = systems->profile->towerXP;
-  for (TowerXP::iterator i = all.begin(); i != all.end(); ++i) {
+  TowerCounts all = systems->profile->towers;
+  for (TowerCounts::iterator i = all.begin(); i != all.end(); ++i) {
     if (toPro > 0.5f) {
       if (!systems->towerFactory->IsPro(i->first)) {
         std::string name = systems->towerFactory->names.Name(0, i->first);

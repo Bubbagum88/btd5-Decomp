@@ -179,9 +179,21 @@ writes it with the towers as JSON to `Game.save`, `Odyssey.save` (type 4) or `Bl
 - IsInCrucible makes the event's dummy tower fire weapon 0xc4 (The Crucible) or 0xc5 (MixNMatch) at the tower.
 
 ## Player profile: `CPlayerProfileV1` 0x474008-0x4ab00c (source `tools/match/src/profile/`)
-The object is 0x708 bytes. `player_profile.h` has the whole layout, member names follow the JSON keys. Exact so far: 0x474008-0x47dbf0
-without `Reset` 0x4746dc (NEAR, two registers), and 0x48913c-0x489224. Not written yet: `InternalLoad` 0x47dbf0, `Save` 0x48ab5c, the
-quests and the cloud code.
+The object is 0x708 bytes. `player_profile.h` has the whole layout, member names follow the JSON keys. All of the file is exact except
+`Reset` 0x4746dc, 0x48a1fc, 0x4a8928 (NEAR, registers or order) and `Save` 0x48ab5c (NEAR, 2 of its 26,986 instructions are swapped).
+- **Loading** (`InternalLoad` 0x47dbf0, 46 KB): reads the save file as JSON. When it can't be read, it reads the copy with "Old" in front of
+  the file name. Every section is optional, a missing one keeps the value of a new profile. Order of the sections: `Version`, `Levels`,
+  `MapMedals`, `Quests`, `MissionCompletion`, `AdData`, the `Viewed...` and `Unlocked...` lists, `Items`, `Upgrades`, `Chest`,
+  `DailyChallenge`, `AchievementAndScoreTracking`, `AchievementProgressObject`, `DateTime`, `Odyssey`, `Mastery`, `Collectibles`, `Bosses`,
+  `Bloonvasion`, `BloonHunt`, `TheCrucible`, `MixNMatch`, `PreferredMonkey`, `MonkeyTeam`, `Timers`, `CloudSavePrompt`,
+  `FakeSubscriptionArray`. Quirk: a specialty with the name "MonkeyCity.json" makes it start over with a new profile.
+- **Saving** (`Save` 0x48ab5c, 105 KB) writes the same sections, then `BypassRanks` (the opposite of `canEarnXP`), `UnlockAll` and
+  `DebugTime`. It writes "Temp" + file first; when that worked, the current file gets "Old" in front of its name and the new one takes its
+  place. A second save within the same second is refused and only sets the flag at +0x8, `SaveIfChanged` 0x48ab20 tries again.
+  Saves that take more than 5 s are reported ("slowSave").
+- Quirks, two keys are written under another name than they are read, so the values are lost when the game restarts: finished odysseys
+  (written as "Odyssey", read as "Odysseys_Completed") and today's spins of the daily challenges (written as "EasySpinsToday" and so on,
+  read as "ChallengeEasySpinsToday"). Read from the code, not tried in the game.
 - **Rank**: `RankXP` in `ProfileDefinitions/RankGateway.json` is a list of whole numbers, entry `rank` is the XP at which that rank ends
   (0x47d8f0). `AddXP` 0x477b94 fills up to that number, raises the rank and goes on with what is left. It returns whether the rank went
   up. Nothing is added while `canEarnXP` (+0x6f8) is off.
@@ -205,3 +217,47 @@ quests and the cloud code.
 - Saves of version 1.x get their seen upgrades from the unlocked ones (`FillLevelSeen` 0x48a5cc, tower bits 2 to 0x800000).
 - **Cloud**: `LoadFromCloud` 0x4a521c replaces the whole profile, `SaveToCloud` 0x4a5350 saves and uploads. `ReadCloudFileDateTime`
   0x4a53d0 reads `DateTime` of the cloud file. `ShouldAskToSave` 0x4a5698 compares it, plus a number of days, with the clock.
+- **Pops**: `CountPop` 0x4a793c counts all pops (+0x348) and those of lead, ceramic, MOAB, BFB and ZOMG by the bloon's type flag, camo by
+  status bit 0x400. The same call adds one to the count of every tower that pops unlock (`GetPopUnlocks` 0x3e3b34), whichever tower popped.
+- **Money boost**: `StartRewardMultiplier` 0x4a62a4 keeps a factor (+0x328) and its end in seconds (+0x330). Past the end both go to 0
+  and the factor is 1 (0x4a6334).
+- **Mastery**: the rank shown is the mastery level (+0x4f0) + 8 (0x4a5ecc).
+- **Specialty upgrades** can only be turned on while the subscription is there (0x4a7660).
+- **Daily challenges** start again when their time (+0x408) has passed (`CheckDailyChallenges` 0x4a805c): done, locked, spins and seeds go
+  to 0. The count of the week goes to 0 as well from the start of the Sunday after that time (local).
+- **Collectible event** ("btd5_collectible"): a map gives its things if it is on the day's list and isn't in the list of finished ones
+  (`CanCollectOnMap` 0x4a8928). The day is the calendar's with `usesDailyMaps`, otherwise the count of finished maps (+0x500).
+  Finishing one (0x4a8c38) starts a wait of `GetRefreshTime(difficulty)` seconds without daily maps, `StartCollectibleTimer` 0x4a8f20 sets
+  when the current map ends (`expiryTimer`).
+- **Bloon hunt** ("btd5_bloonhunt") gives rewards from rank `rankUnlock` on (0x4a9194).
+
+## Fake subscriptions (`src/profile/FakeSubscription.cpp`, 0x4133f0-0x414f58)
+A reward that a player can collect once a day. The profile keeps them by type (`fakeSubscriptions`).
+- Type 1 is the only one that does something: 30 awards of 200 Monkey Money each (0x413c2c, 0x413ec0). Type 0 is never ready.
+- It is ready when awards are left and more than 86,399,999 ms of server time have passed since the last one (0x4140bc).
+- Collecting (0x414218) takes one award off, stores the server time, gives the reward and removes the subscription at 0 awards.
+- The key table of an obfuscated value is filled by a function of its own (`MaskedCopy<T>::FillKeys`, 0x414a08 for 64 bits).
+
+## Event multipliers (`src/event/Multipliers.cpp`, 0x435530-0x4386a4)
+One entry by kind: a modifier for the rewards, and what the menu shows (icon, text, colour, end time, product ids).
+- Kinds: Monkey Money 0x65, tokens 0x6f, Pro Agents 0x70, sale 0x71, Preferred Monkey 0x96, Monkey Team 0x97, The Crucible 0x98,
+  Mix 'n' Match 0x99, promotions of other games 200-206.
+- `Find` (0x43594c) gives the modifier of a kind. Without an entry it is 1, and 0 for the sale, Pro Agents, the seasonal events and the
+  promotions.
+- `Refresh` (0x435a70) clears the list and enters only the bought Monkey Money boost: the profile's boost (0x4a6334), times 1.5 with the
+  product `btd5monkeymoneybooster_sub`. It does nothing until the next `Update` has run.
+- `Update` (0x436284) adds the running events. A Monkey Money event multiplies the boost that is there already (0x43745c), so both count.
+- A sale is taken out again when the player owns one of its upgrades.
+- The menu gets a button for a Monkey Money event only from a modifier of 2 on (0x4381f4). The Mix 'n' Match button has another icon for
+  Halloween and Christmas.
+
+## JSON files (`src/loaders/JSONWrapper.cpp`, 0x7b1bd0-0x7b3800)
+- A file is plain JSON or wrapped: `DGDATA`, the CRC-32 of the text as 8 hex digits, then the text encrypted by `CStephenEncryption`
+  (0x7b1d7c writes, 0x7b3110 reads). The CRC is of the text before encryption.
+- A wrapped file whose CRC is wrong is refused. A file without the header is taken as plain text, unless the wrapper only allows wrapped
+  files (+0x8).
+- An unreadable or missing file gives an empty object, with a line in the log and no exception.
+- Numbers are written without their trailing zeros (option 4 of `json_spirit::write_string`).
+
+## Progress (`src/profile/Progress.cpp`, 0x4730f0-0x47318c)
+An amount between two limits. `Add` goes up to the next limit only and returns what is left over; the fraction is 1 without a next limit.

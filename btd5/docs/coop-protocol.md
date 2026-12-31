@@ -28,6 +28,47 @@ No message carries bloon or tower state, and none is a checksum. The one shared 
 goes out as type 9, and the receiver overwrites its own total with it (last writer wins). For a bot this means the simulator must match the game exactly, and a bot partner that runs
 its own simulation will see the same bloons as the human only if every input and seed is applied the same way.
 
+## Finding a partner
+
+`CLegacyMatchmakingClient_BTD5` (0x7b6d78). Exact source: `tools/match/src/net/LegacyMatchmakingClient.cpp`.
+Server: `battles-mobile.ninjakiwi.com` port 1337 (platform 0), `live.btd5mobile.ninjakiwi.com` port 2337 (platform 1).
+
+Every message is a sequence of raw little-endian values. Strings and lists have a 4-byte count first. The first string is the tag.
+
+| Tag | Message | After the tag |
+|---|---|---|
+| `PLZ` | looking for a game | int rating, float spread, int platform (7 or 3), int version (37 or 8), string player, string match (both empty in a quick match) |
+| `CPM` | create a private match | int platform, int version, string player |
+| `IPM` | invite players | string match, strings players |
+| `FIG` / `NIG` | find my invitations / the answer | string player / strings games |
+| `NUP` | your version is not supported | |
+| `REQ` | here is your partner | string host, int port, u64 ticket |
+| `ACC` | sent along with `REQ` | int |
+| `TKT` | show the ticket to the partner | int ticket, int 0, double 0, double 0, int 0, string "" |
+| `THX` | connected to the partner (to the server) | |
+| `LFT` / `RGT` | you are the left / right side | |
+| `ECHO` | latency test | u64 time in ms, int side (1 = left), int, int (the last may be missing) |
+| `RDY` | ready to play | |
+
+1. Connect to the server, send `PLZ` or `CPM`, wait. `LFT` or `RGT` sets the side, `REQ` gives the partner's address.
+2. Connect to the partner, send `TKT` (only if the ticket isn't 0), send `THX` to the server.
+3. Each phone sends `ECHO` with its own side. A phone that gets the other side's `ECHO` sends it back. When its own comes back it is
+   ready and sends `RDY`. The game starts when it is ready and has the partner's `RDY`.
+
+Retries, three each: server every 4 s, search every 1 s, partner every 5 s. The first of each is immediate.
+
+## The message queue
+
+`CLegacyNetworkQueueImpl` (0x7cb654). Exact source: `LegacyNetworkQueueImpl.cpp`.
+
+* Sends what is queued on every update while connected. A message that fails to send stays first in the queue.
+* **Ping:** sends an `ECHO` (side 0) every ping interval. When one comes back it keeps the latency (the last ten, in seconds) and sends
+  `ECHR` with u64 milliseconds.
+* **Receive timeout:** any message resets the timer. It grows by at most 0.05 s per update, so a phone that was suspended doesn't time
+  out at once. At the limit the phone closes the connection itself.
+* **Network change:** can also disconnect when the phone moves between WiFi and mobile data, if that option is on.
+* Ping interval, timeout and the option come from the caller's settings (0x750a44); their values are not read yet.
+
 ## Framing
 
 * A message is `LegacyNet::CGameEventNetworkMessage` whose payload is the struct's bytes as written by its
@@ -49,7 +90,7 @@ bloon-wave sending and the boosts are leftovers). Handled: 1 (lobby screens), 8,
 
 | Type | Struct | Payload after the type (offset: size) | Meaning (where known) |
 |---|---|---|---|
-| 1 | `SSendingPlayerInfo` | +0x40:4, +0x44:1, +0x45:1, +0x48:8, +0x50:4, +0x54:4, +0x58:8, +0x60:1, +0xE0:8, +0x100:4, +0x120:4, plus strings | player profile exchanged when joining (not decoded field by field) |
+| 1 | `SSendingPlayerInfo` | see "Player info" below | the sender's profile, exchanged when joining |
 | 2 | — | — | |
 | 3 | `SOpponentSelectedTower` | +0x0C:4 tower id, +0x10:8 | partner selected a tower (UI highlight) |
 | 4 | `SOpponentDeselectedTower` | +0x0C:4 tower id | |
@@ -91,9 +132,64 @@ bloon-wave sending and the boosts are leftovers). Handled: 1 (lobby screens), 8,
 "Tower id" is `tower+0x100`, assigned by the tower manager; both phones assign ids in the same order, so
 the same id names the same tower on both sides.
 
+## Player info (type 1)
+
+Fields are written and read in this order. The source of each field is from the sender 0x626a4c
+("user" = the signed-in user object at screen +0x410, "profile" = `CGameProfile`).
+
+| Order | Offset | Kind | Filled from |
+|---|---|---|---|
+| 1 | +0x10 | string | text returned by 0x5c4e30 (meaning not traced) |
+| 2 | +0x28 | string | user +0x88 |
+| 3 | +0x40 | int32 | user +8 |
+| 4, 5 | +0x44, +0x45 | bool | user +0xa2, +0xa3 |
+| 6 | +0x48 | 8 bytes | user +0x20 if user +0x18 is set, else -1 |
+| 7, 8 | +0x50, +0x54 | int32 | not set by this sender |
+| 9 | +0x58 | 8 bytes | bit mask: bit n (n from 1) set when 0x48a834(profile, 1 << n) is true, a flag in the map at profile +0x140 |
+| 10 | +0x60 | bool | always 1 |
+| 11 | +0x68 | string list | `CGameProfile::GetSpecialtyList` |
+| 12 | +0x80 | int32 list | `GetSpecialtyLevel` of each, same order |
+| 13 | +0x98 | string list | `GetPremiumUpgrades` |
+| 14 | +0xb0 | string list | lab names, profile +0x300 |
+| 15 | +0xc8 | int32 list | `GetLabValue` of each, truncated to unsigned |
+| 16 | +0xe0 | 8 bytes | profile +0x298 |
+| 17 | +0xe8 | string | user +0x108 |
+| 18 | +0x100 | int32 | user +0x120 |
+| 19 | +0x108 | string | user +0x168 |
+| 20 | +0x120 | int32 | user +0x180 |
+
+How the receiver uses the lists is not traced yet.
+
+## Sockets (`CNetMgrImpl`, 0x7bf064-0x7cab40)
+
+Plain TCP through Boost.Asio. `CLegacyNetConnectionManager` (0x7bdbb4-0x7be510) is a thin front for it and `Update` 0x7c0f80 drives
+all of it once per frame:
+
+* Each listening port accepts at most 32 connections per update (0x7c1430). No-delay and keep-alive are on for every connection.
+* A connection that is disconnected or failed tells its delegate, then is closed and deleted. A connected one reads once (up to 0x1000
+  bytes, 0x7c1e88), then sends what waits (0x7c27a4).
+* Reading: end of file, reset, not connected and any error but would-block disconnect. Data goes to a buffer of 0xa000 bytes. A read
+  that would fill it drops the whole buffer.
+* Old protocol: a packet is `KIWI`, the data, `FN` (0x7b697c packs it). Data that holds `FN` isn't escaped, so it cuts the packet
+  short. Garbage without either mark is dropped; with only an end mark it is dropped up to the mark; with an end mark before
+  the start mark it is dropped up to the start mark. The other protocol (1) is `NKMulti::V1` (0x808c48, 0x807d58).
+* Sending: a list of packed messages per connection, tried again after 0.01 s. The wait doubles each time. More than 9 tries in
+  a row without an empty list disconnects ("client will not ack"). Sending all of it resets both.
+
+Connecting runs on its own thread (0x7c2ef0): look up the host, collect all addresses, take number `attempt % count`, open
+the socket without blocking, connect (0x7c4ce8). `network.use_custom_connect` (default true) in the SKU settings makes the
+game wait for the socket itself, for `network.custom_connect_timeout` seconds (default 5). An interrupt is checked before and after.
+
+## Framing and JSON
+
+* A message is the tag string `GE`, then the payload string; each string is a 4-byte length and its bytes.
+* Some events can also be read from JSON (`ReadFromJSON`): keys `TowerID`, `TowerType`, `Position.x`, `Position.y`, `RandSeed`,
+  `BuildTime`, `Levels[0]`, `Levels[1]`, `BloonSetType`, `WaveID`, `IsCamo`, `IsRegen`.
+* The exact source is `tools/match/src/net/`.
+
 ## Open
 
 * Type 41 (type only; the ally slider drops a pending entry) and the remaining field meanings.
-* `SSendingPlayerInfo` field by field.
-* The transport under `CLegacyNetworkQueue` (matchmaking, relay, connection setup).
+* `SSendingPlayerInfo` +0x50 and +0x54 (0 in the sender read here) and the names of the user fields behind +0x40..+0x48.
+* The newer connection code (`CConnectionManager`). Which of the two runs is a flag (0xbe87a1).
 * What happens on the receiving side for a build the host rejects (+0x18 false).

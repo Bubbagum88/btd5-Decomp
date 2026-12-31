@@ -88,6 +88,22 @@ public:
   static bool IsIn(const json_spirit::mObject *in, const std::string &name) {
     return in && in->find(name) != in->end();
   }
+  bool HasElement(int index) const {
+    if (index < 0) return false;
+    if (array && index >= (int)array->size()) return false;
+    if (arrayAdjustments && index > (int)arrayAdjustments->size()) return false;  // > is right
+    return true;
+  }
+  template <class T> bool TryReadElement(T &out, int index) {
+    if (HasElement(index)) {
+      try {
+        ReadElement(out, index);
+        return true;
+      } catch (JSON_PropertyException e) {
+      }
+    }
+    return false;
+  }
   bool Has(const std::string &name) const { return IsIn(object, name) || IsIn(adjustments, name); }
   // Leaves out alone when there is no such value or it has another type.
   template <class T> bool TryRead(T &out, std::string name) { return TryReadValue(out, name); }
