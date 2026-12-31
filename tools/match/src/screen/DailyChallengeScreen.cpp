@@ -10,6 +10,7 @@
 // MATCH 0x635974 _ZN21CDailyChallengeScreenD0Ev
 // MATCH 0x63598c _ZThn392_N21CDailyChallengeScreenD0Ev
 // MATCH 0x6359a8 _ZThn504_N21CDailyChallengeScreenD0Ev
+// NEAR  0x638930 _ZN21CDailyChallengeScreen7PickMapEv
 // MATCH 0x639b18 _ZN21CDailyChallengeScreen6UninitEv
 // MATCH 0x639d44 _ZN21CDailyChallengeScreen4vf18ERK9STimeStep
 // MATCH 0x639df8 _ZN21CDailyChallengeScreen15UpdateFixedStepERKf
@@ -22,12 +23,15 @@
 // MATCH 0x63bfa0 _ZN21CDailyChallengeScreen4PlayEv
 // MATCH 0x63c730 _ZThn392_N21CDailyChallengeScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x63c968 _ZThn504_N21CDailyChallengeScreen2OnEP19CMonkeyMoneyUpdatedPb
+// MATCH 0x63c970 _ZNSt6__ndk16vectorI11SWheelEntryNS_9allocatorIS1_EEE6insertINS_11__wrap_iterIPS1_EEEENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsISA_E9referenceEEE5valueES8_E4typeENS6_IPKS1_EESA_SA_
 // MATCH 0x63d6e0 _ZN9CObserverI19CMonkeyMoneyUpdatedE7ReceiveEP6IEventPb
 // MATCH 0x63d720 _ZN9CObserverI19CMonkeyMoneyUpdatedE11ManagerGoneEv
 // MATCH 0x63d728 _ZN9CObserverI19CMonkeyMoneyUpdatedE2OnEPS0_
 // MATCH 0x63d72c _ZN9CObserverI19CMonkeyMoneyUpdatedED2Ev
 // MATCH 0x63d768 _ZN9CObserverI19CMonkeyMoneyUpdatedED0Ev
 // MATCH 0x63d7a4 _ZN9CObserverI19CMonkeyMoneyUpdatedE2OnEPS0_Pb
+// MATCH 0x63d904 _ZNSt6__ndk114__split_bufferI11SWheelEntryRNS_9allocatorIS1_EEED2Ev
+// MATCH 0x63d968 _ZNSt6__ndk16vectorI11SWheelEntryNS_9allocatorIS1_EEE6assignIPS1_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsIS8_E9referenceEEE5valueEvE4typeES8_S8_
 #include "../constants/log_channels.h"
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"
@@ -51,7 +55,7 @@ struct SDailyChallengeScreenData : public IScreenData {
 // One thing the wheel can stop on. Name and members are guesses.
 struct SWheelEntry {
   std::string name;
-  long value;
+  bool flag;
 };
 
 class CDailyChallengeScreen : public CBloonsBaseScreen, public IButtonDelegate, public CObserver<CMonkeyMoneyUpdated> {
@@ -82,7 +86,7 @@ public:
   unsigned difficulty;                             // +0x214
   unsigned long towers[4];                         // +0x218, cheap, camo, lead and other
   std::string map;                                 // +0x238
-  bool unknown250;
+  bool mapFlag;                                    // +0x250, from the wheel entry
   bool pad251;
   short pad252;
   CColour mapColour;                               // +0x254
@@ -92,14 +96,14 @@ public:
   int spins;
   unsigned respinCost;                             // +0x268
   std::vector<SWheelEntry> entries[5];               // +0x270, probably one per difficulty
-  void *unknown2e8;
-  std::vector<int> unknown2f0;                     // +0x2f0
+  Vec2 thumbSize;                                  // +0x2e8
+  std::vector<float> colours;                      // +0x2f0, red, green and blue of each difficulty
   CBasePositionableObject *root;                   // +0x308
   CCompoundSprite *wheelBack;                      // +0x310
   CCompoundSpriteButton *door, *question;          // +0x318
   CCompoundSprite *spin, *wheel, *ring;            // +0x328
   CSprite *moneyIcon;                              // +0x340
-  CBasePositionableObject *unknown348;
+  CSprite *preview;                                // +0x348, the map's picture
   CCompoundSprite *unknown350, *unknown358, *unknown360, *unknown368;  // +0x350
   SGameScreenPacket *packet;                        // +0x370
   int transition, transition2;                     // +0x378
@@ -121,9 +125,9 @@ template <class T> static void Delete(T *&p) {
 }
 
 CDailyChallengeScreen::CDailyChallengeScreen(CGameSystemPointers *systems)
-    : CBloonsBaseScreen("DailyChallengeScreen", systems), day(0), done(false), unknown250(false), state(0), timer(0),
-      iconShown(false), spins(0), respinCost(150), unknown2e8(0), root(0), wheelBack(0), door(0), question(0), spin(0), wheel(0), ring(0),
-      moneyIcon(0), unknown348(0), packet(0), transition(-1), transition2(-1) {
+    : CBloonsBaseScreen("DailyChallengeScreen", systems), day(0), done(false), mapFlag(false), state(0), timer(0),
+      iconShown(false), spins(0), respinCost(150), thumbSize(0, 0), root(0), wheelBack(0), door(0), question(0), spin(0), wheel(0), ring(0),
+      moneyIcon(0), preview(0), packet(0), transition(-1), transition2(-1) {
   unknown350 = unknown358 = unknown360 = unknown368 = 0;
   homeButton = 0;
   startButton = buyButton = 0;
@@ -146,7 +150,7 @@ void CDailyChallengeScreen::Uninit() {
   Delete(buyButton);
   Delete(spin);
   Delete(wheel);
-  Delete(unknown348);
+  Delete(preview);
   Delete(ring);
   Delete(moneyBar);
   Delete(homeButton);
@@ -179,10 +183,10 @@ void CDailyChallengeScreen::vf19() {
   if (unknown368) unknown368->Draw(1);
   if (door) door->Draw(1);
   if (question) question->Draw(1);
-  if (unknown348) {
-    SetScissor(unknown348->GetOwnPosition().x - unknown348->half.x, unknown348->GetOwnY() - unknown348->GetScaledHeight(), 200,
-               unknown348->GetScaledHeight() * 2);
-    unknown348->Draw(1);
+  if (preview) {
+    SetScissor(preview->GetOwnPosition().x - preview->half.x, preview->GetOwnY() - preview->GetScaledHeight(), 200,
+               preview->GetScaledHeight() * 2);
+    preview->Draw(1);
     ClearScissor();
   }
   if (spin) spin->Draw(1);
@@ -323,6 +327,73 @@ void CDailyChallengeScreen::Play() {
   screens->Add(new CTransitionScreen(systems), &data, -1, 0);
 }
 
+void CDailyChallengeScreen::PickMap() {
+  std::vector<SWheelEntry> list;
+  switch (difficulty) {
+  case 0: list = entries[0]; break;
+  case 1: list = entries[1]; break;
+  case 2:
+    list.reserve(entries[1].size() + entries[2].size());
+    list.insert(list.end(), entries[1].begin(), entries[1].end());
+    list.insert(list.end(), entries[2].begin(), entries[2].end());
+    break;
+  case 3:
+    list.reserve(entries[2].size() + entries[3].size());
+    list.insert(list.end(), entries[2].begin(), entries[2].end());
+    list.insert(list.end(), entries[3].begin(), entries[3].end());
+    break;
+  default: list = entries[0]; break;
+  }
+  size_t index = rng() % list.size();
+  if (map == list[index].name) return;
+  map = list[index].name;
+  mapFlag = list[index].flag;
+  if (preview) {
+    STextureSheet::Unload(preview->sheet->name);
+    if (preview) {
+      delete preview;
+      preview = 0;
+    }
+    preview = 0;
+  }
+  float r, g, b;
+  switch (difficulty) {
+  case 0: r = colours[0], g = colours[1], b = colours[2]; break;
+  case 1: r = colours[3], g = colours[4], b = colours[5]; break;
+  case 2:
+    if (index < entries[1].size())
+      r = colours[3], g = colours[4], b = colours[5];
+    else
+      r = colours[6], g = colours[7], b = colours[8];
+    break;
+  case 3:
+    if (index < entries[2].size())
+      r = colours[6], g = colours[7], b = colours[8];
+    else
+      r = colours[9], g = colours[10], b = colours[11];
+    break;
+  default:
+    r = 0, g = 0, b = 0;
+    list = entries[0];
+    break;
+  }
+  mapColour = CColour(r, g, b, 255);
+  std::string folder = "Assets/Textures/";
+  std::string thumb = "track_thumbs/" + map + "_thumb";
+  STextureSheet *texture = textures->GetTexture(thumb);
+  if (!texture) texture = textures->AddTexture(folder, thumb, kTextureTypePng, false);
+  if (texture) {
+    if (texture->state == 5 || texture->state == 0) STextureSheet::Load(texture->name);
+    SSpriteInfo *info = new SSpriteInfo(MakeSpriteInfo(thumbSize.x, thumbSize.y, Vec2(0, 0), Vec2(thumbSize.x, thumbSize.y),
+                                                       Vec2(1, 1), Vec2(0, 0), Vec2(0, 0)));
+    info->texture = texture;
+    preview = new CSprite(Vec2(CScreen::Instance()->GetWidth() / 2 - 54, CScreen::Instance()->GetHeight() / 2), info, false);
+    preview->SetScale(Vec2(1.2f, 1.2f));
+    preview->visible = false;
+    preview->SetParent(root);
+  }
+}
+
 void CDailyChallengeScreen::UpdateFixedStep(const float &dt) {
   CBloonsBaseScreen::UpdateFixedStep(dt);
   if (homeButton) homeButton->Update(dt);
@@ -336,11 +407,11 @@ void CDailyChallengeScreen::UpdateFixedStep(const float &dt) {
     }
   }
   if (transition2 != -1) {
-    unknown348->SetY(CScreen::Instance()->GetHeight() / 2 + systems->sequencer->Value(transition2) * 5);
+    preview->SetY(CScreen::Instance()->GetHeight() / 2 + systems->sequencer->Value(transition2) * 5);
     if (systems->sequencer->IsDone(transition2)) {
       systems->sequencer->DeleteTransition(transition2);
       transition2 = -1;
-      unknown348->SetY(CScreen::Instance()->GetHeight() / 2);
+      preview->SetY(CScreen::Instance()->GetHeight() / 2);
     }
   }
   switch (state) {
@@ -364,7 +435,7 @@ void CDailyChallengeScreen::UpdateFixedStep(const float &dt) {
     wheel->Update(dt);
     if (timer >= 2) {
       spin->visible = false;
-      unknown348->visible = true;
+      preview->visible = true;
       title->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2, 10));
       title->SetText(loc->GetText(StringHelper::Format("LOC_MAP_%s", map.c_str()), 0));
       title->SetColour(mapColour, 0);
