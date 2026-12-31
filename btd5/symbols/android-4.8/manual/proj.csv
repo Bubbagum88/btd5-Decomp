@@ -2082,3 +2082,6 @@ addr,name,level
 0x7805bc,DroidJNI_array_dtor_1,named
 0x7806e0,DroidJNI_array_dtor_2,named
 0x780804,DroidJNI_array_dtor_3,named
+0x8a018c,_GLOBAL__sub_I_LuaHelper.cpp,ported
+0x878118,constants_startup_878118,named
+0x878ef8,constants_and_vector_startup_878ef8,named
