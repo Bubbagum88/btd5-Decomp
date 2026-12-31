@@ -2048,7 +2048,7 @@ addr,name,level
 0x794e64,CIAPSubscriptionEvent::~CIAPSubscriptionEvent_delete,ported
 0x794ea0,CIAPSubscriptionEvent::CanWait,ported
 0x790278,DroidStoreInterface::UpdateTransactionCallback,documented
-0x791e2c,DroidStoreInterface::CompletePurchase,named
+0x791e2c,DroidStoreInterface::CompletePurchase,ported
 0x791cf0,IAPCompletePurchase::IAPCompletePurchase,ported
 0x794cfc,IAPCompletePurchase::~IAPCompletePurchase,ported
 0x794d8c,IAPCompletePurchase::~IAPCompletePurchase_delete,ported
@@ -2064,3 +2064,5 @@ addr,name,level
 0x795010,IAPBeginPurchase::~IAPBeginPurchase_delete,ported
 0x795094,IAPFailPurchase::~IAPFailPurchase,ported
 0x7950f4,IAPFailPurchase::~IAPFailPurchase_delete,ported
+0x792a18,DroidStoreInterface::OnPurchaseVerified,ported
+0x792f0c,DroidStoreInterface::CompleteOrder,ported
