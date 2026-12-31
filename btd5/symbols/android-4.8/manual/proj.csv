@@ -2057,3 +2057,4 @@ addr,name,level
 0x79020c,DroidStoreOrder::~DroidStoreOrder,ported
 0x792c38,DroidStoreOrder::DroidStoreOrder_copy,ported
 0x78fa44,DroidStore_itemCallback,ported
+0x7911c4,DroidStoreInterface::ValidatePayload,documented
