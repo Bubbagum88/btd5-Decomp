@@ -1,5 +1,7 @@
 // Sending the profile's file to Ninja Kiwi.
 // MATCH 0x7f9aa0 _ZN14CPlayerProfile6UploadEb
+// MATCH 0x822358 _ZN20ProfileUploadStartedD2Ev
+// MATCH 0x82237c _ZN20ProfileUploadStartedD0Ev
 #include <memory>
 #include <boost/bind.hpp>
 #include <boost/function.hpp>

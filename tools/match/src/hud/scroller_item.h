@@ -13,13 +13,13 @@ public:
   CBaseScrollerItem();                             // 0x75fd04
   virtual ~CBaseScrollerItem();                    // 0x75fd44
   virtual void UpdateTouch(const float &dt, const Vec2 &at);  // 0x75fd60
+  const float &GetOffset() const { return offset; }
 
 protected:
   friend class CDynamicScroller;
   float pixels;                                    // +0xcc, from the middle of the list
   float offset;                                    // +0xd0, the same in entries
 public:
-  float GetOffset() const { return offset; }
   int index;                                       // +0xd4
 protected:
   class CDynamicScroller *scroller;                // +0xd8

@@ -24,7 +24,7 @@
 // MATCH 0x64c2a0 _ZThn1024_N22CFriendSelectionScreen8OnMiddleEP16CDynamicScrolleri
 // MATCH 0x64c2a4 _ZN22CFriendSelectionScreen5OnTapEP16CDynamicScrolleri
 // MATCH 0x64c2dc _ZThn1024_N22CFriendSelectionScreen5OnTapEP16CDynamicScrolleri
-// MATCH 0x64c314 _ZN25CAchievementScoreDelegate7score12Ev
+// MATCH 0x64c314 _ZN25CAchievementScoreDelegate12OnChallengesEv
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

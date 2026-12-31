@@ -1,17 +1,52 @@
 // The overlay that places a building in the city: may it stand here? CTileBuildingOverlay is the binary's name,
 // the member names are ours.
+// MATCH 0xacb318 _Z12SetTreeAlphaP23CBasePositionableObjectf
+// MATCH 0xac8e84 _ZN20CTileBuildingOverlay9SnapFenceEv
+// MATCH 0xac5020 _ZN20CTileBuildingOverlay14UpdateCanPlaceEv
+// MATCH 0xac8870 _ZN20CTileBuildingOverlay10NextStoredEv
+// SYM 0x73dacc _ZNK15BuildingStorage4FindENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// SYM 0x73d9e8 _ZN15BuildingStorage4TakeEP13CBuildingData
+// MATCH 0xac8668 _ZN20CTileBuildingOverlay6AcceptEv
 // NEAR  0xac83c0 _Z11ClosestSideRK6CVec2ihPK15MonkeyCityWorld
 // MATCH 0xacab98 _ZN20CTileBuildingOverlay12CanPlaceHereEv
 // NEAR  0xacad58 _ZN20CTileBuildingOverlay9IsBlockedERK6CVec2iPK19CBuildingDefinition
 // MATCH 0xacb0ac _ZN20CTileBuildingOverlay10TilesAllowERK6CVec2iPK19CBuildingDefinition
+// MATCH 0xacbcac _ZN24CCityPlacedBuildingEventD0Ev
 // ClosestSide: the original masks half the cell size to 16 bits before it makes it a float (1 instruction more).
 // IsBlocked: the test of `moving` is made into a flag two instructions earlier.
 #include <vector>
+#include "event_manager.h"
 #include "buildings.h"
 #include "game_event.h"
+#include "sprite.h"
+
+// What is under the pointer: something with a sprite as its second base.
+struct MarkerHead { virtual void head(); char pad[0x100]; };
+struct Marker : MarkerHead, CSprite {};
+
+class CCityPlacedBuildingEvent : public IEvent {
+public:
+  CCityPlacedBuildingEvent(tBuildingType type, bool joins, bool isNew, CVec2 at)
+      : id(type), unknownC(true), joinsPaths(joins), unknownE(true), isNew(isNew), position(at) {}
+  tBuildingType id;          // +8
+  bool unknownC, joinsPaths, unknownE, isNew;
+  CVec2 position;            // +0x10
+};
+
+// The buildings put away, at GameSystems +0x130. What class it is isn't traced.
+class BuildingStorage {
+public:
+  std::vector<CBuildingData *> Find(std::string name) const;   // 0x73dacc
+  void Take(CBuildingData *b);                                 // 0x73d9e8
+};
 
 class CTileBuildingOverlay {
 public:
+  void UpdateCanPlace();                                                  // 0xac5020
+  void SnapFence();                                                       // 0xac8e84
+  void Accept();                                                          // 0xac8668
+  void NextStored();                                                      // 0xac8870
+  void Cycle(int unknown, int unknown2);                                  // 0xac5da4
   bool CanPlaceHere();                                                    // 0xacab98
   bool IsBlocked(const CVec2i &position, const CBuildingDefinition *def);     // 0xacad58
   bool TilesAllow(const CVec2i &position, const CBuildingDefinition *def);    // 0xacb0ac
@@ -19,16 +54,38 @@ public:
   GameSystems *systems;                         // +0x158
   char pad160[0xf8];
   boost::shared_ptr<MonkeyCityWorld> world;     // +0x258
-  char pad268[0x1f];
+  char pad268[0x10];
+  bool unknown278;                              // +0x278
+  char pad279[0xe];
   bool moving;                                  // +0x287, an existing building is moved
-  char pad288[0x58];
+  char pad288[0x20];
+  Marker *marker;                               // +0x2a8, the picture under the pointer
+  char unknown2b0;
+  bool markerOk;                                // +0x2b1
+  char pad2b2[0x26];
+  tBuildingType chosen;                         // +0x2d8
+  char pad2dc[4];
   bool joinsPaths;                              // +0x2e0
+  char pad2e1[2];
+  bool canPlace;                                // +0x2e3
+  char pad2e4[4];
   CBuildingDefinition *def;                     // +0x2e8
-  char pad2f0[0x18];
+  CBuildingData *existing;                      // +0x2f0
+  char pad2f8[0x10];
   CVec2 position;                               // +0x308, pixels on the map
-  char pad310[0x31];
+  int startX, startY;                           // +0x310
+  char pad318[0x29];
   bool anySize;                                 // +0x341
 };
+
+// Fades an object and everything attached to it. The node of the list of children is 8 bytes into the child.
+struct ChildNode { ChildNode *next, *prev; };
+
+void SetTreeAlpha(CBasePositionableObject *object, float alpha) {
+  if (CSprite *sprite = dynamic_cast<CSprite *>(object)) sprite->SetAlpha(alpha, 4);
+  ChildNode *list = (ChildNode *)((char *)object + 0x28);
+  for (ChildNode *node = list->next; node != list; node = node->next) SetTreeAlpha((CBasePositionableObject *)((char *)node - 8), alpha);
+}
 
 // The side of a cell, of the sides a building may face (bits: up, right, down, left), that is closest to a point.
 CVec2i ClosestSide(const CVec2i &position, unsigned char sides, const MonkeyCityWorld *world) {
@@ -53,6 +110,77 @@ CVec2i ClosestSide(const CVec2i &position, unsigned char sides, const MonkeyCity
     }
   }
   return turns[best];
+}
+
+void CTileBuildingOverlay::UpdateCanPlace() {
+  const bool can = CanPlaceHere();
+  canPlace = can;
+  if (!systems->online130->flags.offline) {
+    if (joinsPaths) {
+      const CVec2i at = PointFromVec2(position);
+      const float size = world->objects.cellSize;
+      if (at / size == CVec2i(startX, startY) / size) canPlace = true;
+    }
+  } else if (marker) {
+    if (can) {
+      markerOk = true;
+      marker->SetAlpha(1.0f, 4);
+    } else {
+      markerOk = false;
+      if (!moving) marker->SetAlpha(0.5f, 4);
+    }
+  }
+}
+
+void CTileBuildingOverlay::SnapFence() {
+  if (def->isFence) {
+    const CVec2i pixel = PointFromVec2(position);
+    const unsigned short size = world->objects.cellSize;
+    const CVec2i cell = pixel / (float)size;
+    const CVec2i turn = ClosestSide(PointFromVec2(position), def->orientations, world.get());
+    const float tile = world->objects.cellSize;
+    position = Vec2FromPoint(WidePoint(cell.x * tile, cell.y * tile));
+    if (turn.x == 0 && turn.y == -1) position.y += (unsigned)(size >> 1);
+  }
+}
+
+void CTileBuildingOverlay::Accept() {
+  if ((def->isPath || def->isFence) && canPlace) {
+    const CVec2i cell = PointFromVec2(position) / (float)world->objects.cellSize;
+    const CVec2i turn = ClosestSide(PointFromVec2(position), def->orientations, world.get());
+    CBuildingData *found = 0;
+    if (world->objects.FindSolidBuilding(PointFromVec2(position) / (float)world->objects.cellSize, PointFromVec2(def->footprint), &found)) {
+      const tBuildingType theirs = found->def->id, own = def->id;
+      systems->cityManager->RemoveBuilding(found, false, false);
+      if (theirs == own) return;
+      systems->cityManager->RemoveBuilding(found, false, false);
+    }
+    if (existing) {
+      systems->cityManager->PlaceBuilding(cell, turn, chosen, false, 1, existing);
+      systems->bus->Send(new CCityPlacedBuildingEvent(chosen, joinsPaths, !unknown278, position));
+    } else {
+      joinsPaths = false;
+      Cycle(0, 0);
+    }
+  }
+}
+
+void CTileBuildingOverlay::NextStored() {
+  if (!existing) return;
+  const std::vector<CBuildingData *> found = ((BuildingStorage *)systems->online130)->Find(BuildingNameFromId(existing->id));
+  if (found.size() == 0) {
+    existing = 0;
+    joinsPaths = false;
+    Cycle(0, 0);
+  } else {
+    for (size_t i = 0; i < found.size(); ++i)
+      if (found[i] != existing) {
+        existing = found[i];
+        ((BuildingStorage *)systems->online130)->Take(existing);
+        break;
+      }
+  }
+  if (existing) def = existing->def;
 }
 
 bool CTileBuildingOverlay::CanPlaceHere() {

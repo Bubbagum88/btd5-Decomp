@@ -238,6 +238,10 @@ struct SUpgradeLevel {
   unsigned level;                                  // of the player
   float xp;                                        // of the tower
 };
+struct SUpgradeInfo {
+  char pad0[0xb8];
+  std::string almanacIcon;                         // +0xb8
+};
 struct STowerInfo {
   CBaseTower *tower;                               // towers are copies of it
   std::string icon;                                // +0x8
@@ -250,7 +254,9 @@ struct STowerInfo {
   char pada8[0x90];
   std::vector<int> targetModes;                    // +0x138, that the player can choose
   bool confirmsUpgrade;                            // +0x150, the left one to the fourth tier
-  char pad151[0x23f];
+  char pad151[0x1f];
+  std::vector<SUpgradeInfo *> upgrades[2];         // +0x170
+  char pad1a0[0x1f0];
   bool isNew;                                      // +0x390, the shop marks it below level 20
   bool needsUnlock;                                // +0x391
 };
@@ -267,13 +273,36 @@ public:
   STowerInfo *GetInfoByType(unsigned long type);   // 0x390d24
   std::string GetFile(unsigned long type);         // 0x3de6a4
   std::string GetDescription(unsigned long type);  // 0x3dec08
+  std::string GetName(unsigned long type) const;   // 0x3de878, the name of the type in the files, "INVALID" if there is none
   void StartCaching();                             // 0x3dd7c8, in a thread of its own
   CBaseTower *Make(std::string file, int player);  // 0x3e2730
   std::string GetUpgradeDescriptionKey(unsigned long type, const UpgradeChoice &u) const;  // 0x3dfda0, of the language file
+  std::string GetUpgradeDescription(unsigned long type, const UpgradeChoice &u) const;     // 0x3df8fc, in the player's language
+  std::string GetUpgradeTitle(unsigned long type, const UpgradeChoice &u) const;           // 0x3dffe4
   std::string GetUpgradeTitleKey(unsigned long type, const UpgradeChoice &u) const;        // 0x3e0480
   struct SSpriteInfo *GetUpgradeIcon(unsigned long type, const UpgradeChoice &u) const;    // 0x3e06c0
   SSpriteInfo *GetUpgradeAvatar(unsigned long type, const UpgradeChoice &u) const;         // 0x3e074c
   float GetUpgradeProgress(CBaseTower *t, STowerInfo *info, unsigned path) const;          // 0x3e07d8, of the XP
+};
+
+// The looks of towers that the shop sells.
+struct SProjectileSkinInfo {
+  std::string name;
+  char pad18[0x18];
+  std::string icon;                                // +0x30, a guess
+  char pad48[0x18];
+  std::string tower;                               // +0x60
+};
+class CProjectileSkinDataList {
+public:
+  virtual ~CProjectileSkinDataList();
+  virtual SProjectileSkinInfo *Get(std::string name, bool unknown);  // slot 2
+  virtual bool Has(std::string name);              // slot 3
+  virtual SProjectileSkinInfo *Get(int i);         // slot 4
+  int GetCount() const { return items.size(); }
+
+  char pad8[0x50];
+  std::vector<SProjectileSkinInfo *> items;        // +0x58
 };
 
 class CMapMaskModifier {
@@ -343,7 +372,9 @@ public:
   void SetAbilitiesOffset(float v) { abilitiesOffset = v; }
   const SPreferredMonkeyInfo *GetPreferredMonkey() const;  // 0x4719e8
 
-  char pad0[0x78];
+  char pad0[0x60];
+  std::string mapName;                             // +0x60, a guess
+  std::string GetMapName() const { return mapName; }
   int map;                                         // +0x78
   int unknown7c;
   int unknown80;                                   // 3 = nothing is counted, see CTowerSelectionButtons::Update
@@ -381,12 +412,22 @@ public:
   const float &GetTowerXP(const unsigned long &type) const;  // 0x475828
   bool IsTowerUnlocked(const unsigned long &type) const;     // 0x48a834
   bool IsUpgradeUnlocked(const unsigned long &type, unsigned path, unsigned tier) const;  // 0x48a8c4
+  int GetLevelSeen(const unsigned long &type, unsigned path);  // 0x4a6160, how many the almanac has shown
+  void SetLevelSeen(const unsigned long &type, unsigned path, int level);  // 0x489d38
   bool HasAllUpgrades(const unsigned long &type) const;      // 0x4a5ed8, bought
   void Save(class CFileSystem *files, bool unknown1, bool unknown2);  // 0x48ab5c
+  bool HasSeenHelp(const std::string &screen) const;  // 0x475d20, these four are guesses
+  void SetSeenHelp(const std::string &screen, bool seen);  // 0x476f9c
+  float GetAchievementProgress(std::string id) const;  // 0x4a7b78, percent, name is a guess
+  bool HasSeenUnlock(const std::string &tower) const;  // 0x475c28
+  void SetSeenUnlock(const std::string &tower, bool seen);  // 0x476d8c
   void SetLanguage(const std::string &code);       // 0x4a7dd0
   struct STrackProgress *GetTrack(std::string track);  // 0x4a6598, or 0, name is a guess
   std::vector<std::string> &GetSpecialtyList();    // 0x4a7864
   int GetSpecialtyLevel(const std::string &name);  // 0x4a762c
+  bool HasPremiumUpgrade(std::string sku) const;   // 0x4a641c
+  long GetSubscriptionEnd(const std::string &sku) const;  // 0x4a6548, or 0, name is a guess
+  bool HasSubscription(const std::string &sku) { return subscriptions.find(sku) != subscriptions.end(); }
   std::vector<std::string> &GetPremiumUpgrades();  // 0x4a7934
   const float &GetLabValue(const std::string &name);  // 0x4756a4
   void SetUnlocking(unsigned long v) { unlocking = v; }
@@ -397,7 +438,8 @@ public:
   unsigned long unlocking;                         // +0x1a8, the tower whose upgrades the player is buying
   char pad1b0[0x78];
   unsigned long money, tokens;                     // +0x228
-  char pad238[0x60];
+  char pad238[0x48];
+  std::map<std::string, long> subscriptions;       // +0x280, when each ends
   unsigned long unknown298;                        // goes to the other player of a co-op game
   char pad2a0[7];
   bool everyplayOn;                                // +0x2a7
@@ -407,7 +449,9 @@ public:
   long nextDailyReward;                            // +0x318, in seconds of the server's clock, name is a guess
   char pad320[4];
   int dailyRewardDays;                             // +0x324, days in a row, name is a guess
-  char pad328[0xd8];
+  char pad328[0x20];
+  unsigned long bloonsPopped;                      // +0x348
+  char pad350[0xb0];
   int coopGames;                                   // +0x400, won and lost, name is a guess
   char pad404[0x2f4];
   bool usesLevels;                                 // +0x6f8, the shop and the upgrades need levels and cash, a guess
@@ -534,7 +578,7 @@ public:
   CTextureManager *textures;   // +0x8
   void *unknown10;
   class CInput *input;         // +0x18
-  void *unknown20;
+  class CDeviceInfo *deviceInfo;
   class CFontManager *fonts;   // +0x28
   class CBaseFileIO *files;    // +0x30
   class CScreenManager *screens;  // +0x38
@@ -579,4 +623,6 @@ public:
   CBossManager *bosses;        // +0x1d8
   char pad1e0[0x28];
   class CFakeSubscriptions *subscriptions;  // +0x208
+  char pad210[8];
+  CProjectileSkinDataList *skins;  // +0x218
 };

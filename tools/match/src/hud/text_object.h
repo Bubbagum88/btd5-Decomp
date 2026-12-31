@@ -8,7 +8,9 @@
 #include "font.h"
 #include "renderable.h"
 
-struct SLanguage;
+struct SLanguage {
+  std::string code;                                // "en", "ja"
+};
 struct SText {
   unsigned short id;                               // its number in the language file
   std::string key;                                 // +0x8
@@ -63,7 +65,7 @@ public:
   virtual void SetColours(const CColour &one, const CColour &other, int first);  // 0x842804, of every second corner
   virtual void SetText(const std::string &s);      // 0x844bcc
   virtual void RefreshVertices();                  // 0x844e20, name in the binary, puts the letters in their places
-  virtual size_t GetLineCount() const { return lineWidths.size(); }
+  virtual int GetLineCount() const { return lineWidths.size(); }
   virtual float GetLineWidth(int line) const;      // 0x845568
   void Build() { RefreshVertices(); }
 
