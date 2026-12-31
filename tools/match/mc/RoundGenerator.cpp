@@ -41,6 +41,7 @@
 // MATCH 0x8561ac _ZNSt6__ndk16vectorI4WaveNS_9allocatorIS1_EEEC2ERKS4_
 // MATCH 0x856428 _ZNSt6__ndk114__split_bufferI5RoundRNS_9allocatorIS1_EEED2Ev
 // MATCH 0x856710 _ZNSt6__ndk16vectorIN11json_spirit10Value_implINS1_10Config_mapINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEEEEENS7_ISB_EEE21__push_back_slow_pathISB_EEvOT_
+// MATCH 0x843e28 _ZN17CRoundGeneratorV2D0Ev
 #include <math.h>
 #include <algorithm>
 #include <vector>

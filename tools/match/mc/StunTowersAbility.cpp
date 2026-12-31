@@ -13,6 +13,12 @@
 // MATCH 0x9009f0 _ZN18CStunTowersAbility11HandleEventEP15CTowerSoldEventRb
 // MATCH 0x9009f4 _ZThn48_N18CStunTowersAbility11HandleEventEP15CTowerSoldEventRb
 // MATCH 0x900aec _ZNSt6__ndk16vectorIN18CStunTowersAbility4ShotENS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
+// MATCH 0x8fff88 _ZThn32_N18CStunTowersAbilityD1Ev
+// MATCH 0x8fff90 _ZThn48_N18CStunTowersAbilityD1Ev
+// MATCH 0x8fff98 _ZN18CStunTowersAbilityD0Ev
+// MATCH 0x8fffbc _ZThn32_N18CStunTowersAbilityD0Ev
+// MATCH 0x8fffe4 _ZThn48_N18CStunTowersAbilityD0Ev
+// MATCH 0x900a44 _ZN25CBloonStunProjectileEventD0Ev
 #include "bloon_ability.h"
 #include "profile.h"
 #include "weapon_task.h"

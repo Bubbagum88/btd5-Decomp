@@ -16,6 +16,7 @@
 // MATCH 0x7761ec _ZN13ObjectManagerIP11CWeaponTaskE10SetSystemsEP13BattleSystems
 // MATCH 0x7761f4 _ZN13ObjectManagerIP11CWeaponTaskED2Ev
 // MATCH 0x7762c0 _ZN13ObjectManagerIP11CWeaponTaskED0Ev
+// MATCH 0x776388 _ZN13ObjectManagerIP11CWeaponTaskE6UpdateERKf
 #include "weapon_task.h"
 
 CWeaponTaskManager::CWeaponTaskManager() : updating(false) {}

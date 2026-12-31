@@ -11,6 +11,7 @@
 // MATCH 0xacab98 _ZN20CTileBuildingOverlay12CanPlaceHereEv
 // NEAR  0xacad58 _ZN20CTileBuildingOverlay9IsBlockedERK6CVec2iPK19CBuildingDefinition
 // MATCH 0xacb0ac _ZN20CTileBuildingOverlay10TilesAllowERK6CVec2iPK19CBuildingDefinition
+// MATCH 0xacbcac _ZN24CCityPlacedBuildingEventD0Ev
 // ClosestSide: the original masks half the cell size to 16 bits before it makes it a float (1 instruction more).
 // IsBlocked: the test of `moving` is made into a flag two instructions earlier.
 #include <vector>

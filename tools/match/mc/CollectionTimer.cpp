@@ -11,6 +11,7 @@
 // MATCH 0x8a856c _ZN16CCollectionTimer6UpdateERKfb
 // MATCH 0x8a8ab8 _ZN16CCollectionTimer4DrawEi
 // MATCH 0x8a7ad4 _ZN16CCollectionTimer11CollectCashEi
+// MATCH 0x8a8b2c _ZN19CFreezeHUDBarsEventD0Ev
 #include "buildings.h"
 #include "fixed_formulae.h"
 #include "profile.h"

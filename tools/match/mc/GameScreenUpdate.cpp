@@ -16,6 +16,9 @@
 // MATCH 0xade614 _ZN11CGameScreen10StartRoundEb
 // MATCH 0xade72c _ZN11CGameScreen8SendTickEv
 // MATCH 0xae1b80 _ZN11CGameScreen6UpdateERKf
+// MATCH 0x7b319c _ZN14CDeselectTowerD0Ev
+// MATCH 0xaeb340 _ZN16CRoundEndedEventD0Ev
+// MATCH 0xaeb344 _ZN14CBeatBossEventD0Ev
 #include <boost/none.hpp>
 #include <boost/system/error_code.hpp>
 #include "constants/log_channels.h"

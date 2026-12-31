@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-31: 5,411 game functions (1,457.3 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-31: 5,814 game functions (1,490 KB) match byte for byte, and 5,671
 library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
 apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
@@ -458,6 +458,9 @@ texture formats, easing curves, terrains, special items, building kinds, sounds,
 `tools/match/propagate.py --game mc [files]` follows the calls of functions that match and adds the templates and small functions they
 call, when the object has them with the same code. The address comes from the call, so same-sized copies can't be mixed up.
 The first run over all sources added 311 functions. Run it after every new source, then the full `match.py`.
+
+`tools/match/vtprop.py` does the same for virtual functions and thunks, which nothing calls directly: it pairs the slots of each object's
+vtables with `vtables.csv`. Its first run added about 400 functions. Run it from `tools/match/` with the same environment.
 
 ## Library code
 `tools/match/libfind.py` compiles nothing itself: it takes object files, masks the

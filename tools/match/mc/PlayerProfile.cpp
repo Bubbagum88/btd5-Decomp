@@ -73,6 +73,8 @@
 // MATCH 0x6a1f54 _ZN12CCityProfileD2Ev
 // MATCH 0x82d8f8 _ZN12CCityProfileC2EOS_
 // MATCH 0x7fe8a0 _ZN5boost11make_sharedIN14CPlayerProfile18SPlayerProfileLockEJPS1_EEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x82234c _ZN31CShowBloonstoneEventRewardPanelD0Ev
+// MATCH 0x822350 _ZN21CEventCurrencyUpdatedD0Ev
 #include <boost/thread/lock_types.hpp>
 #include <boost/thread/mutex.hpp>
 #include <algorithm>

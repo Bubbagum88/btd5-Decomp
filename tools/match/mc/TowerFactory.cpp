@@ -35,6 +35,8 @@
 // MATCH 0x6f2418 _ZNSt6__ndk16vectorIjNS_9allocatorIjEEE21__push_back_slow_pathIjEEvOT_
 // MATCH 0x6f391c _ZNSt6__ndk16vectorIP11CWeaponSlotNS_9allocatorIS2_EEE8__appendEmRKS2_
 // MATCH 0x6f3ab8 _ZNSt6__ndk16vectorIP11CWeaponSlotNS_9allocatorIS2_EEE21__push_back_slow_pathIS2_EEvOT_
+// MATCH 0x6f0108 _ZThn160_N13CTowerFactoryD1Ev
+// MATCH 0x6f0110 _ZThn160_N13CTowerFactoryD0Ev
 #include <sstream>
 #include <boost/system/error_code.hpp>
 #include "game_profile.h"

@@ -13,6 +13,8 @@
 // MATCH 0x822918 _ZNSt6__ndk16vectorI18CProfile_CityStateNS_9allocatorIS1_EEE26__swap_out_circular_bufferERNS_14__split_bufferIS1_RS3_EE
 // MATCH 0x822b0c _ZNSt6__ndk16vectorINS0_IcNS_9allocatorIcEEEENS1_IS3_EEE21__push_back_slow_pathIS3_EEvOT_
 // MATCH 0x7f9814 _Z21serialize_and_encryptI11JSONArchive14CPlayerProfileEbRKT0_P5IFile
+// MATCH 0x822180 _ZN12CSaveStartedD0Ev
+// MATCH 0x822344 _ZN10CSaveEndedD0Ev
 #include <memory>
 #include <boost/thread/lock_types.hpp>
 #include <boost/thread/mutex.hpp>
