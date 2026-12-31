@@ -9,10 +9,10 @@
 // MATCH 0x7208d8 _ZNK12CCityManager8CashLossEv
 // MATCH 0x7211d8 _ZNK12CCityManager17FindBloonResearchE18eBloonResearchType
 // MATCH 0x72126c _ZNK12CCityManager16BloonResearchDueEv
-// MATCH 0x713e14 _ZNK9CityState19CountFinishedTimersEv
-// MATCH 0x7134b0 _Z18CompleteUnfinishedR11GameSystemsP9CityState
-// MATCH 0x713568 _ZNK9CityState13FindBuildingsEj
-// MATCH 0x71375c _ZNK9CityState12FindBuildingEji14BuildingFilter
+// MATCH 0x713e14 _ZNK15MonkeyCityWorld19CountFinishedTimersEv
+// MATCH 0x7134b0 _Z18CompleteUnfinishedR11GameSystemsP15MonkeyCityWorld
+// MATCH 0x713568 _ZNK15MonkeyCityWorld13FindBuildingsEj
+// MATCH 0x71375c _ZNK15MonkeyCityWorld12FindBuildingEji14BuildingFilter
 // MATCH 0x713f74 _ZNK19CBuildingDefinition13ResearchLevelERK11GameSystems
 // MATCH 0x714128 _ZNK12CCityManager9FindTowerERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 #include "bloon_research.h"
@@ -26,11 +26,11 @@ const int kMapWidth = 60, kMapHeight = 52;
 
 // Owned tiles of one capture tier, at the city's level now.
 int CCityManager::CountOwnedAtTier(int tier) const {
-  boost::shared_ptr<CityState> city = state.lock();
+  boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (!city) return 0;
   int n = 0;
   for (std::vector<int>::const_iterator it = OwnedTiles().begin(); it != OwnedTiles().end(); ++it) {
-    CTile *tile = city->GetTile(GridPoint(*it % city->Width(), *it / city->Width()));
+    CTile *tile = city->GetTile(CVec2i(*it % city->Width(), *it / city->Width()));
     if (tile && CITY_FORMULA::CaptureTier((int)systems->profile->CurrentCity().level.Get(), tile->GetDifficulty(),
                                           tile->BaseDifficulty(), tile->GetTrackDifficulty()) == tier)
       ++n;
@@ -58,36 +58,36 @@ static inline int StrongestBloon(float difficulty) {
 }
 
 int CCityManager::CountOwnedWithBloon(int bloon) const {
-  boost::shared_ptr<CityState> city = state.lock();
+  boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (!city) return 0;
   int n = 0;
   for (std::vector<int>::const_iterator it = OwnedTiles().begin(); it != OwnedTiles().end(); ++it) {
-    CTile *tile = city->GetTile(GridPoint(*it % city->Width(), *it / city->Width()));
+    CTile *tile = city->GetTile(CVec2i(*it % city->Width(), *it / city->Width()));
     if (tile && StrongestBloon(tile->GetDifficulty()) >= bloon) ++n;
   }
   return n;
 }
 
 int CCityManager::CountBuildingsAtLevel(BuildingId id, int level) const {
-  boost::shared_ptr<CityState> held = state.lock();
+  boost::shared_ptr<MonkeyCityWorld> held = state.lock();
   if (!held) return 0;
-  boost::shared_ptr<CityState> held2 = state.lock();
+  boost::shared_ptr<MonkeyCityWorld> held2 = state.lock();
   if (!held2) return 0;
-  const CityState *city = State();
+  const MonkeyCityWorld *city = State();
   int n = 0;
   for (size_t i = 0; i < city->buildings.size(); ++i) {
-    const Building *b = city->buildings[i].get();
+    const CBuildingData *b = city->buildings[i].get();
     if (b->built && b->id == id && b->level == level) ++n;
   }
   for (size_t i = 0; i < city->resources.size(); ++i) {
-    const Building *b = city->resources[i].get();
+    const CBuildingData *b = city->resources[i].get();
     if (b->built && b->id == id && b->level == level) ++n;
   }
   return n;
 }
 
 bool CCityManager::SeesChest() const {
-  boost::shared_ptr<CityState> city = state.lock();
+  boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (!city) return false;
   for (int x = 0; x < kMapWidth; ++x)
     for (int y = 0; y < kMapHeight; ++y)
@@ -96,7 +96,7 @@ bool CCityManager::SeesChest() const {
 }
 
 bool CCityManager::SeesSpecial() const {
-  boost::shared_ptr<CityState> city = state.lock();
+  boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (!city) return false;
   for (int x = 0; x < kMapWidth; ++x)
     for (int y = 0; y < kMapHeight; ++y)
@@ -109,7 +109,7 @@ bool CCityManager::SeesSpecial() const {
 
 // A visible special tile of this kind with an owned tile next to it. No check of the map's edge.
 bool CCityManager::CanReachSpecial(int special) const {
-  boost::shared_ptr<CityState> city = state.lock();
+  boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (city) {
   for (int x = 0; x < kMapWidth; ++x)
     for (int y = 0; y < kMapHeight; ++y)
@@ -140,7 +140,7 @@ const CBloonResearchData *CCityManager::BloonResearchDue() const {
   return best;
 }
 
-int CityState::CountFinishedTimers() const {
+int MonkeyCityWorld::CountFinishedTimers() const {
   int n = 0;
   for (unsigned i = 0; i < timers.size(); ++i) {
     boost::shared_ptr<CBuildingTimer> timer = timers[i].timer;
@@ -149,15 +149,15 @@ int CityState::CountFinishedTimers() const {
   return n;
 }
 
-void CompleteUnfinished(GameSystems &systems, CityState *city) {
+void CompleteUnfinished(GameSystems &systems, MonkeyCityWorld *city) {
   for (unsigned i = 0; i < city->buildings.size(); ++i)
     if (!city->buildings[i]->built) CompleteConstruction(systems, city->buildings[i].get());
   for (unsigned i = 0; i < city->resources.size(); ++i)
     if (!city->resources[i]->built) CompleteConstruction(systems, city->resources[i].get());
 }
 
-std::vector<Building *> CityState::FindBuildings(BuildingId id) const {
-  std::vector<Building *> out;
+std::vector<CBuildingData *> MonkeyCityWorld::FindBuildings(BuildingId id) const {
+  std::vector<CBuildingData *> out;
   for (unsigned i = 0; i < buildings.size(); ++i)
     if (buildings[i]->id == id) out.push_back(buildings[i].get());
   for (unsigned i = 0; i < resources.size(); ++i)
@@ -167,16 +167,16 @@ std::vector<Building *> CityState::FindBuildings(BuildingId id) const {
 
 #define FIND(TEST)                                                              \
   for (unsigned i = 0; i < buildings.size(); ++i) {                             \
-    Building *b = buildings[i].get();                                           \
+    CBuildingData *b = buildings[i].get();                                           \
     if (b->id == id && (level == 0 || b->level == level) && (TEST)) return b;   \
   }                                                                             \
   for (unsigned i = 0; i < resources.size(); ++i) {                             \
-    Building *b = resources[i].get();                                           \
+    CBuildingData *b = resources[i].get();                                           \
     if (b->id == id && (level == 0 || b->level == level) && (TEST)) return b;   \
   }                                                                             \
   break;
 
-Building *CityState::FindBuilding(BuildingId id, int level, BuildingFilter filter) const {
+CBuildingData *MonkeyCityWorld::FindBuilding(BuildingId id, int level, BuildingFilter filter) const {
   switch (filter) {
     case kNotBuilt: FIND(!b->built)
     case kDamaged: FIND(b->damaged)

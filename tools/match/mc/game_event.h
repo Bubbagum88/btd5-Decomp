@@ -160,7 +160,7 @@ public:
   CPowerUpdated() {}
   virtual ~CPowerUpdated() {}
 };
-struct Building;
+struct CBuildingData;
 class CHonorUpdated : public IEvent {
 public:
   CHonorUpdated() {}
@@ -168,9 +168,9 @@ public:
 };
 class CUpdateBuildingGraphic : public IEvent {
 public:
-  CUpdateBuildingGraphic(Building *b) : building(b) {}
+  CUpdateBuildingGraphic(CBuildingData *b) : building(b) {}
   virtual ~CUpdateBuildingGraphic() {}
-  Building *building;
+  CBuildingData *building;
 };
 
 // The game's clock object; the pointer comes from the GOT.

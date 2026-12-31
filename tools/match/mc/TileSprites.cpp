@@ -1,6 +1,6 @@
 // Which picture a city tile gets. Names are ours.
 // MATCH 0x872dd0 _ZN12CTileSprites7OverlayEij
-// MATCH 0x872e30 _ZN12CTileSprites6GroundEiRK9GridPoint
+// MATCH 0x872e30 _ZN12CTileSprites6GroundEiRK6CVec2i
 // MATCH 0x872f00 _ZN12CTileSprites7TerrainEij
 // MATCH 0x872f74 _ZN12CTileSprites7SpecialEij
 // MATCH 0x872df8 _ZN12CTileSprites8Overlay2Eij
@@ -28,7 +28,7 @@ CTileSprite *CTileSprites::Overlay2(int ground, unsigned corner) {
   return 0;
 }
 
-CTileSprite *CTileSprites::Ground(int type, const GridPoint &position) {
+CTileSprite *CTileSprites::Ground(int type, const CVec2i &position) {
   unsigned n = Pair(position.x, position.y);
   return ground[type][n % ground[type].size()];
 }

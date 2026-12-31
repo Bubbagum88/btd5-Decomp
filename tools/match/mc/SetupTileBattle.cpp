@@ -30,7 +30,7 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
   else if (custom)
     tile = screen->grid->GetTile(-1, -1);
   else
-    tile = screen->grid->GetTile(GridPoint(m->attack.position));
+    tile = screen->grid->GetTile(CVec2i(m->attack.position));
 
   const SSpecialMissionDefinition *mission = m->attack.mission;
   if (mission)
@@ -57,7 +57,7 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
   int rounds = 0;
   if (m->attack.source == kTileBattle && !contested) {
     CAttackData mvm;
-    if (screen->systems->mvm->FindTile(GridPoint(tile->Position()), &mvm)) {
+    if (screen->systems->mvm->FindTile(CVec2i(tile->Position()), &mvm)) {
       out.modeFiles.push_back("Modes/Apopolypse.mode");
       out.gameMode = 1;
       data.difficulty = CITY_FORMULA::DifficultyForLevel(screen->systems->profile->CurrentCity().level.Get(), mvm.extraStrong);

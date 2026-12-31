@@ -8,20 +8,20 @@
 // For each owned item of this sort: the building of its kind that was finished first gets a higher limit.
 void CCityManager::ApplyCapacityItems() {
   std::vector<SpecialItem *> items(systems->modifiers->items.data(), systems->modifiers->items.data() + systems->modifiers->items.size());
-  CityState *city = State();
+  MonkeyCityWorld *city = State();
   for (size_t i = 0; i < items.size(); ++i) {
     if (!systems->profile->CurrentCity().HasItem(items[i]->bit)) continue;
     if (items[i]->effect.bonus != "FirstBuildingCapacity") continue;
-    boost::shared_ptr<Building> first;
+    boost::shared_ptr<CBuildingData> first;
     for (unsigned j = 0; j < city->buildings.size(); ++j) {
-      boost::shared_ptr<Building> b = city->buildings[j];
+      boost::shared_ptr<CBuildingData> b = city->buildings[j];
       if (!b) continue;
       std::string name = BuildingNameFromId(b->id);
       std::string wanted = items[i]->effect.detail;
       if (name == wanted && (!first || (long)city->buildings[j]->end < (long)first->end)) first = b;
     }
     for (unsigned j = 0; j < city->resources.size(); ++j) {
-      boost::shared_ptr<Building> b = city->resources[j];
+      boost::shared_ptr<CBuildingData> b = city->resources[j];
       if (!b) continue;
       std::string name = BuildingNameFromId(b->id);
       std::string wanted = items[i]->effect.detail;

@@ -1,19 +1,19 @@
 // What happens when the timer of a building runs out. Event class names are in the binary, other names
 // are ours. The end of tower research is in ResearchDone.cpp. FinishRepair differs only in the order of its
 // first 14 instructions.
-// MATCH 0x77c6a8 _Z18FinishConstructionR11GameSystemsP8Building
-// MATCH 0x77c904 _Z12FinishRepairR11GameSystemsP8Building
-// MATCH 0x77cbf8 _Z19FinishBloonResearchR11GameSystemsP8Building
-// MATCH 0x77cf2c _Z21FinishResourceUpgradeR11GameSystemsP8Building
+// MATCH 0x77c6a8 _Z18FinishConstructionR11GameSystemsP13CBuildingData
+// MATCH 0x77c904 _Z12FinishRepairR11GameSystemsP13CBuildingData
+// MATCH 0x77cbf8 _Z19FinishBloonResearchR11GameSystemsP13CBuildingData
+// MATCH 0x77cf2c _Z21FinishResourceUpgradeR11GameSystemsP13CBuildingData
 #include "buildings.h"
 #include "profile.h"
 
 class CBuildingBuildComplete : public IEvent {
 public:
-  CBuildingBuildComplete(BuildingId i, Building *b) : id(i), building(b) {}
+  CBuildingBuildComplete(BuildingId i, CBuildingData *b) : id(i), building(b) {}
   virtual ~CBuildingBuildComplete() {}
   BuildingId id;
-  Building *building;
+  CBuildingData *building;
 };
 class CBuildingRepairDamageComplete : public IEvent {
 public:
@@ -23,25 +23,25 @@ public:
 };
 class CBloonResearchComplete : public IEvent {
 public:
-  CBloonResearchComplete(int l, Building *b) : level(l), building(b) {}
+  CBloonResearchComplete(int l, CBuildingData *b) : level(l), building(b) {}
   virtual ~CBloonResearchComplete() {}
   int level;
-  Building *building;
+  CBuildingData *building;
 };
 class CResourceUpgradeComplete : public IEvent {
 public:
-  CResourceUpgradeComplete(Building *b) : building(b) {}
+  CResourceUpgradeComplete(CBuildingData *b) : building(b) {}
   virtual ~CResourceUpgradeComplete() {}
-  Building *building;
+  CBuildingData *building;
 };
 
-void FinishConstruction(GameSystems &systems, Building *b) {
+void FinishConstruction(GameSystems &systems, CBuildingData *b) {
   b->end = g_clock.Seconds();
   b->built = 1;
   systems.cityManager->AddBuildingEffects(b);
   systems.cityManager->CountBananaBarns();
   systems.bus->Send(new CPowerUpdated);
-  boost::shared_ptr<CityState> city = systems.cityManager->state.lock();
+  boost::shared_ptr<MonkeyCityWorld> city = systems.cityManager->state.lock();
   city->RemoveTimer(b);
   b->lastCollected = g_clock.Seconds();
   systems.bus->Send(new CBuildingBuildComplete(b->def->id, b));
@@ -49,7 +49,7 @@ void FinishConstruction(GameSystems &systems, Building *b) {
   SaveBuildingTimer(systems, b, city.get(), 0);
 }
 
-void FinishRepair(GameSystems &systems, Building *b) {
+void FinishRepair(GameSystems &systems, CBuildingData *b) {
   b->end = g_clock.Seconds();
   b->damaged = 0;
   systems.cityManager->state.lock()->RemoveTimer(b);
@@ -58,7 +58,7 @@ void FinishRepair(GameSystems &systems, Building *b) {
   SaveBuildingTimer(systems, b, systems.cityManager->state.lock().get(), 1);
 }
 
-void FinishBloonResearch(GameSystems &systems, Building *b) {
+void FinishBloonResearch(GameSystems &systems, CBuildingData *b) {
   b->end = g_clock.Seconds();
   b->researching = 0;
   b->upgrading = 0;
@@ -70,7 +70,7 @@ void FinishBloonResearch(GameSystems &systems, Building *b) {
   SaveBuildingTimer(systems, b, systems.cityManager->state.lock().get(), 4);
 }
 
-void FinishResourceUpgrade(GameSystems &systems, Building *b) {
+void FinishResourceUpgrade(GameSystems &systems, CBuildingData *b) {
   systems.cityManager->FinishResourceUpgrade(b);
   b->end = g_clock.Seconds();
   b->improving = 0;

@@ -97,8 +97,8 @@ struct BitPoint { unsigned x : 16, y : 16; };
 struct WidePoint {
   WidePoint() {}
   WidePoint(int x_, int y_) : x(x_), y(y_) {}
-  bool operator==(const GridPoint &o) const { return x == o.x && y == o.y; }
-  operator const GridPoint &() const { return reinterpret_cast<const GridPoint &>(*this); }
+  bool operator==(const CVec2i &o) const { return x == o.x && y == o.y; }
+  operator const CVec2i &() const { return reinterpret_cast<const CVec2i &>(*this); }
   long x : 32, y : 32;
 };
 inline WidePoint Unpack(const ShortPoint &p) {
@@ -115,7 +115,7 @@ inline WidePoint Unpack(const BytePoint &p) {
   return v;
 }
 
-struct Building {
+struct CBuildingData {
   CBuildingDefinition *def;
   unsigned long lastCollected;   // +0x8, seconds
   unsigned long start, end;       // +0x10, seconds
@@ -136,7 +136,7 @@ public:
   bool IsDone() const;                                  // 0x89e330, never while the Monkeys are abducted
   void Reset(int elapsed, int length);
   char pad0[0x108];
-  Building *building;            // +0x108
+  CBuildingData *building;            // +0x108
   char pad110[0x10];
   unsigned long endTime;         // +0x120, seconds
   int duration;                  // +0x128
@@ -155,13 +155,13 @@ public:
   void UpdateTexture();                                // 0x85ac48
 };
 
-enum BuildingFilter {   // our names, for CityState::FindBuilding
+enum BuildingFilter {   // our names, for MonkeyCityWorld::FindBuilding
   kNotBuilt, kDamaged, kWorking, kImproving, kWorking2, kBuilt
 };
 
 // Something that stands on a cell of the map. Name and members ours.
 enum CityObjectType { kObjectProp = 1, kObjectBuilding = 2, kObjectOther = 4 };
-struct CityObject {
+struct BuildingObject {
   CVec2 offset;
   char pad8[8];
   class CSprite *sprite;         // +0x10
@@ -169,7 +169,7 @@ struct CityObject {
   unsigned short flags;          // +0x20, 4 = solid
   unsigned char type;            // +0x22
   char pad23[5];
-  Building *building;            // +0x28
+  CBuildingData *building;            // +0x28
   char pad30[0x24];
   int state;                     // +0x54, for props: 3 = a decoration
 };
@@ -178,26 +178,26 @@ struct CityObject {
 class CObjectCells {
 public:
   // The first object in the area with one of the flags of any (0 = no test) and none of the flags of none.
-  CityObject *Find(const GridPoint &cell, const GridPoint &size, unsigned any, unsigned none) const;   // 0x8f460c
-  bool FindSolidBuilding(const GridPoint &cell, const GridPoint &size, Building **found) const;       // 0x8f4d74
-  bool HasFence(const GridPoint &cell, const GridPoint &size, const GridPoint &turn) const;           // 0x8f4e44
-  bool HasFenceInside(const GridPoint &cell, const GridPoint &size) const;                            // 0x8f4f80
-  std::vector<std::vector<CityObject *> > cells;
+  BuildingObject *Find(const CVec2i &cell, const CVec2i &size, unsigned any, unsigned none) const;   // 0x8f460c
+  bool FindSolidBuilding(const CVec2i &cell, const CVec2i &size, CBuildingData **found) const;       // 0x8f4d74
+  bool HasFence(const CVec2i &cell, const CVec2i &size, const CVec2i &turn) const;           // 0x8f4e44
+  bool HasFenceInside(const CVec2i &cell, const CVec2i &size) const;                            // 0x8f4f80
+  std::vector<std::vector<BuildingObject *> > cells;
   unsigned short width, height;                        // +0x18, cells
   unsigned short cellSize;                             // +0x1c, pixels
 };
-CityObject *FindObjectOf(const std::vector<CityObject *> &objects, const Building *b);   // 0x8f488c
-std::vector<Building *> BuildingsOf(const std::vector<CityObject *> &objects);           // 0x8f4c3c
-unsigned short PathConfiguration(const GridPoint &cell, const CObjectCells &cells);      // 0x8f5330
-void RejoinPaths(const GridPoint &cell, class CCityManager *manager, struct CityState *city);   // 0x8f511c
-int TurnToIndex(const GridPoint &turn);                                                  // 0x8f3e18
-const GridPoint TurnFromIndex(unsigned index);                                           // 0x8f3eb8
+BuildingObject *FindObjectOf(const std::vector<BuildingObject *> &objects, const CBuildingData *b);   // 0x8f488c
+std::vector<CBuildingData *> BuildingsOf(const std::vector<BuildingObject *> &objects);           // 0x8f4c3c
+unsigned short PathConfiguration(const CVec2i &cell, const CObjectCells &cells);      // 0x8f5330
+void RejoinPaths(const CVec2i &cell, class CCityManager *manager, struct MonkeyCityWorld *city);   // 0x8f511c
+int TurnToIndex(const CVec2i &turn);                                                  // 0x8f3e18
+const CVec2i TurnFromIndex(unsigned index);                                           // 0x8f3eb8
 
 struct Vec2FromPoint : CVec2 {
   Vec2FromPoint(const WidePoint &p);   // 0xca6230
 };
 
-struct PointFromVec2 : GridPoint {
+struct PointFromVec2 : CVec2i {
   PointFromVec2(const CVec2 &v);        // 0xca6214, cuts the fractions off
 };
 
@@ -222,17 +222,17 @@ struct SpanTimer {
   unsigned long end, start;      // +0x8, seconds
 };
 
-struct CityState : CTileGrid {
+struct MonkeyCityWorld : CTileGrid {
   int CountFinishedTimers() const;                     // 0x713e14
-  std::vector<Building *> FindBuildings(BuildingId id) const;                 // 0x713568
-  Building *FindBuilding(BuildingId id, int level, BuildingFilter filter) const;     // 0x71375c, level 0 = any
-  boost::shared_ptr<CBuildingTimer> FindTimer(const Building *b) const;
-  Building *FindBuildingById(BuildingId id) const;
-  void RemoveTimer(const Building *b);
-  boost::shared_ptr<class CCollectionTimer> FindCollectionTimer(const Building *b) const;   // 0x77f074
-  void UpdateGraphic(class CCityManager *manager, Building *b);                             // 0x8f5458
-  void RemoveBuilding(const Building *b);              // 0x71b6d8
-  void RemoveCollectionTimer(const Building *b);       // 0x77ee44
+  std::vector<CBuildingData *> FindBuildings(BuildingId id) const;                 // 0x713568
+  CBuildingData *FindBuilding(BuildingId id, int level, BuildingFilter filter) const;     // 0x71375c, level 0 = any
+  boost::shared_ptr<CBuildingTimer> FindTimer(const CBuildingData *b) const;
+  CBuildingData *FindBuildingById(BuildingId id) const;
+  void RemoveTimer(const CBuildingData *b);
+  boost::shared_ptr<class CCollectionTimer> FindCollectionTimer(const CBuildingData *b) const;   // 0x77f074
+  void UpdateGraphic(class CCityManager *manager, CBuildingData *b);                             // 0x8f5458
+  void RemoveBuilding(const CBuildingData *b);              // 0x71b6d8
+  void RemoveCollectionTimer(const CBuildingData *b);       // 0x77ee44
   // Both show the tiles up to four away: the ones next to it and those with a chest or a special terrain fully (2),
   // the others dimmed (1).
   void RevealAround(const std::vector<int> &ids);      // 0x8f3974
@@ -241,20 +241,20 @@ struct CityState : CTileGrid {
   CTile *MiddleTile() const;                           // 0x8f33c0
   CTile *TileOnScreen(CVec2 screen) const;              // 0x8f33fc
   CVec2 ScreenPosition(const CTile *tile) const;        // 0x8f3480
-  CVec2 ScreenPosition(const GridPoint &cell, const CBuildingDefinition *def) const;   // 0x8f34ec
+  CVec2 ScreenPosition(const CVec2i &cell, const CBuildingDefinition *def) const;   // 0x8f34ec
   void FadeBuildings(float alpha);                     // 0x8f36cc
   void FadeResources(float alpha);                     // 0x8f3820
   CObjectCells objects;                                // +0x90
   char padb0[0x18];
   std::vector<boost::shared_ptr<struct ActorObject> > actors;   // +0xc8, what the Monkeys and aircraft of the buildings do
-  std::vector<Building *> particles;                   // +0xe0, buildings with an effect
-  std::vector<Building *> priorityParticles;           // +0xf8
-  std::vector<boost::shared_ptr<Building> > buildings; // +0x110
-  std::vector<boost::shared_ptr<Building> > resources; // +0x128
+  std::vector<CBuildingData *> particles;                   // +0xe0, buildings with an effect
+  std::vector<CBuildingData *> priorityParticles;           // +0xf8
+  std::vector<boost::shared_ptr<CBuildingData> > buildings; // +0x110
+  std::vector<boost::shared_ptr<CBuildingData> > resources; // +0x128
   std::vector<boost::shared_ptr<class CCollectionTimer> > collections;  // +0x140
-  std::vector<boost::shared_ptr<CityObject> > buildingObjects;   // +0x158
-  std::vector<boost::shared_ptr<CityObject> > resourceObjects;   // +0x170
-  std::vector<boost::shared_ptr<CityObject> > stackedObjects;    // +0x188, walls
+  std::vector<boost::shared_ptr<BuildingObject> > buildingObjects;   // +0x158
+  std::vector<boost::shared_ptr<BuildingObject> > resourceObjects;   // +0x170
+  std::vector<boost::shared_ptr<BuildingObject> > stackedObjects;    // +0x188, walls
   char pad1a0[0x18];
   std::vector<TimerEntry> timers;                      // +0x1b8
   char pad1d0[0x18];
@@ -289,19 +289,19 @@ public:
 const BuildingId &GetSpecialBuildingId(const int &which);     // 0x7881b4
 
 // Timers of the current city. The complete functions run when a timer has ended.
-void BreakBuilding(GameSystems &systems, Building *b);              // 0x77e580
-Building *CreateBuilding(CCityManager *manager, CityState *city, BuildingId id, const GridPoint &cell, const GridPoint &size, bool animate, bool finished,
+void BreakBuilding(GameSystems &systems, CBuildingData *b);              // 0x77e580
+CBuildingData *CreateBuilding(CCityManager *manager, MonkeyCityWorld *city, BuildingId id, const CVec2i &cell, const CVec2i &size, bool animate, bool finished,
                          int, bool, int, long, long, int unknown6, long unknown7, bool);  // 0x8ec278
-void CompleteTimer(GameSystems &systems, Building *b);        // 0x77c630
-void StartTowerResearch(GameSystems &systems, Building *b, int path, int tier,
+void CompleteTimer(GameSystems &systems, CBuildingData *b);        // 0x77c630
+void StartTowerResearch(GameSystems &systems, CBuildingData *b, int path, int tier,
                         unsigned long start, unsigned long end);    // 0x77fffc
-void AddTimer(GameSystems &systems, Building *b, unsigned long start, unsigned long end, bool show);  // 0x77e638
-void CompleteConstruction(GameSystems &systems, const Building *b);   // 0x77c6a8
-void CompleteRepair(GameSystems &systems, const Building *b);         // 0x77c904
-void CompleteUpgrade(GameSystems &systems, const Building *b);        // 0x77cbf8
-void CompleteMove(GameSystems &systems, const Building *b);           // 0x77cf2c
-void CompleteTowerResearch(GameSystems &systems, Building *b);        // 0x77d248
-void SaveBuildingTimer(GameSystems &systems, Building *b, CityState *city, int why);  // 0x77d770
+void AddTimer(GameSystems &systems, CBuildingData *b, unsigned long start, unsigned long end, bool show);  // 0x77e638
+void CompleteConstruction(GameSystems &systems, const CBuildingData *b);   // 0x77c6a8
+void CompleteRepair(GameSystems &systems, const CBuildingData *b);         // 0x77c904
+void CompleteUpgrade(GameSystems &systems, const CBuildingData *b);        // 0x77cbf8
+void CompleteMove(GameSystems &systems, const CBuildingData *b);           // 0x77cf2c
+void CompleteTowerResearch(GameSystems &systems, CBuildingData *b);        // 0x77d248
+void SaveBuildingTimer(GameSystems &systems, CBuildingData *b, MonkeyCityWorld *city, int why);  // 0x77d770
 
 // What a special item does to some of the towers.
 struct ItemModifier {
@@ -412,25 +412,25 @@ public:
   const std::vector<CTile *> GetTilesAroundCity() const;     // 0x71bb4c
   const std::vector<CTile *> GetMapBorderTiles() const;      // 0x71c19c
   CTile *const GetTileForIncomingAttack(bool easiest) const;           // 0x71c3e0
-  void RemoveBuildingEffects(const Building *b);       // 0x71894c
-  void AddPowerUsed(const Building &b);
+  void RemoveBuildingEffects(const CBuildingData *b);       // 0x71894c
+  void AddPowerUsed(const CBuildingData &b);
   int GetCashCapacity() const;
   const CTowerBuildingUpgradeDefinition *FindTower(const std::string &name) const;       // 0x714128
   const CBuildingDefinition *FindDefinition(BuildingId id) const;
   void SetBuildingLevel(BuildingId id, int level);     // 0x7180b0
   const class CResourceBuildingUpgradeDefinition *FindResourceUpgrade(BuildingId id) const;  // 0x719cd8
   struct SCompoundSpriteDef *LoadBuildingForLevel(BuildingId type, int level);              // 0x719ee0
-  void PlaceBuilding(const GridPoint &cell, const GridPoint &size, BuildingId id, bool started, int unknown6, long unknown7);  // 0x71a2d4
-  void ForgetBuilding(Building *b);                    // 0x71ba30
-  void RemoveBuilding(Building *b, bool onlyFromMap, bool unknown);                         // 0x71b444
+  void PlaceBuilding(const CVec2i &cell, const CVec2i &size, BuildingId id, bool started, int unknown6, long unknown7);  // 0x71a2d4
+  void ForgetBuilding(CBuildingData *b);                    // 0x71ba30
+  void RemoveBuilding(CBuildingData *b, bool onlyFromMap, bool unknown);                         // 0x71b444
   void BreakRandomBuildings(int count);                // 0x71b03c
   void BreakBuildings(int damage);                // 0x71ac10
   void ApplyCapacityItems();                            // 0x71f9d4
-  void AddBuildingEffects(const Building *b);          // 0x719050
-  void FinishResourceUpgrade(Building *b);             // 0x7194d0
+  void AddBuildingEffects(const CBuildingData *b);          // 0x719050
+  void FinishResourceUpgrade(CBuildingData *b);             // 0x7194d0
   std::map<unsigned long, BuildingId> BuildingsByTower() const;
 
-  CityState *State() const { return state.lock().get(); }
+  MonkeyCityWorld *State() const { return state.lock().get(); }
   std::vector<int> &OwnedTiles() const { return state.lock()->ownedTiles; }
 
   // The battle that was chosen on the map.
@@ -456,7 +456,7 @@ public:
   boost::shared_ptr<CBuildingGraphicStore> Graphics() const { return graphics; }
   GameSystems *systems;
   CAttackContext attack;                               // +0x8
-  boost::weak_ptr<CityState> state;                    // +0x160
+  boost::weak_ptr<MonkeyCityWorld> state;                    // +0x160
   boost::shared_ptr<class CBuildingGraphicStore> graphics;             // +0x170
   boost::shared_ptr<CBuildingDefinitionFactory> definitions;           // +0x180
   boost::shared_ptr<class CResourceBuildingUpgradeDefinitionFactory> resourceUpgrades;  // +0x190

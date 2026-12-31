@@ -13,7 +13,7 @@
 
 // The screen with the city map.
 struct CityScreen {
-  GridPoint TappedTile() const { return GridPoint(tapX / (float)grid->tileSize, tapY / (float)grid->tileSize); }
+  CVec2i TappedTile() const { return CVec2i(tapX / (float)grid->tileSize, tapY / (float)grid->tileSize); }
 
   char pad0[0xc8];
   CEventManager *bus;                    // +0xc8
@@ -21,7 +21,7 @@ struct CityScreen {
   GameSystems *systems;             // +0x158
   char pad160[0xd0];
   union {
-    CityState *city;                // +0x230
+    MonkeyCityWorld *city;                // +0x230
     CTileGrid *grid;                // the same object
   };
   char pad238[0x5b8];

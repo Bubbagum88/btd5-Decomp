@@ -73,7 +73,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `GameProfileLoad.cpp`, `BinaryHeap.cpp` | reading `Game.save`; the queue of popups |
 | `Observers.cpp`, `SharedData.cpp` | templates only: the listener of each event type, `boost::make_shared` for each kind of data |
 | `GameProfile.cpp`, `TowerPlacementScreen.cpp` | a battle's state, placing towers |
-| `CityState.cpp`, `ObjectCells.cpp`, `CityCamera.cpp`, `CityView.cpp`, `PlaceOnMap.cpp` | a city's state and cells, path pictures, tiles in view, fog, taking a building off the map |
+| `MonkeyCityWorld.cpp`, `ObjectCells.cpp`, `CityCamera.cpp`, `CityView.cpp`, `PlaceOnMap.cpp` | a city's state and cells, path pictures, tiles in view, fog, taking a building off the map |
 | `CityManagerMain.cpp`, `CityManagerTiles.cpp`, `CityManagerBuildings.cpp`, `CityManagerLoad.cpp`, `CityManagerPlace.cpp`, `CityManagerCounts.cpp`, `CityManagerTileCounts.cpp`, `CityManagerItems.cpp` | `CCityManager`: loading of a city, attacks on it, placing, removing and upgrading of buildings, the counts behind quests, limits and research |
 | `BattleRewards.cpp`, `CityBuilder.cpp` | what a battle pays ([rewards.md](rewards.md)); the buildings of a new city and of a saved one ([city-economy.md](city-economy.md)) |
 | `GameRuleFactory.cpp`, `GameSetupFactory.cpp`, `RoundFactory.cpp`, `KnowledgeFactory.cpp`, `TowerModifierReader.cpp` | rules, setup and rounds of a game mode ([battle-files.md](battle-files.md)); Monkey Knowledge and tower modifiers ([knowledge.md](knowledge.md)) |

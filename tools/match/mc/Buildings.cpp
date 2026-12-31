@@ -1,13 +1,13 @@
 // Single buildings: ids, timers, power, repair. Names are ours.
-// MATCH 0x77ee44 _ZN9CityState21RemoveCollectionTimerEPK8Building
-// MATCH 0x77f074 _ZNK9CityState19FindCollectionTimerEPK8Building
+// MATCH 0x77ee44 _ZN15MonkeyCityWorld21RemoveCollectionTimerEPK13CBuildingData
+// MATCH 0x77f074 _ZNK15MonkeyCityWorld19FindCollectionTimerEPK13CBuildingData
 // MATCH 0x788180 _Z14HashBuildingIdRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
 // MATCH 0x7881b4 _Z20GetSpecialBuildingIdRKi
-// MATCH 0x7136c4 _ZNK9CityState16FindBuildingByIdEj
-// MATCH 0x77f0f8 _ZNK9CityState9FindTimerEPK8Building
-// MATCH 0x77e580 _Z13BreakBuildingR11GameSystemsP8Building
-// MATCH 0x77c630 _Z13CompleteTimerR11GameSystemsP8Building
-// MATCH 0x77fffc _Z18StartTowerResearchR11GameSystemsP8Buildingiimm
+// MATCH 0x7136c4 _ZNK15MonkeyCityWorld16FindBuildingByIdEj
+// MATCH 0x77f0f8 _ZNK15MonkeyCityWorld9FindTimerEPK13CBuildingData
+// MATCH 0x77e580 _Z13BreakBuildingR11GameSystemsP13CBuildingData
+// MATCH 0x77c630 _Z13CompleteTimerR11GameSystemsP13CBuildingData
+// MATCH 0x77fffc _Z18StartTowerResearchR11GameSystemsP13CBuildingDataiimm
 // MATCH 0x7ff0d8 _ZNK14CPlayerProfile22GetStoredBuildingCountEj
 #include <algorithm>
 #include <map>
@@ -27,7 +27,7 @@ const BuildingId &GetSpecialBuildingId(const int &which) {
   return it == g_specialBuildings.end() ? kNoBuilding : it->second;
 }
 
-Building *CityState::FindBuildingById(BuildingId id) const {
+CBuildingData *MonkeyCityWorld::FindBuildingById(BuildingId id) const {
   for (unsigned i = 0; i < buildings.size(); ++i)
     if (buildings[i]->id == id) return buildings[i].get();
   for (unsigned i = 0; i < resources.size(); ++i)
@@ -35,14 +35,14 @@ Building *CityState::FindBuildingById(BuildingId id) const {
   return 0;
 }
 
-boost::shared_ptr<CBuildingTimer> CityState::FindTimer(const Building *b) const {
+boost::shared_ptr<CBuildingTimer> MonkeyCityWorld::FindTimer(const CBuildingData *b) const {
   for (unsigned i = 0; i < timers.size(); ++i)
     if (timers[i].timer->building == b) return timers[i].timer;
   return boost::shared_ptr<CBuildingTimer>();
 }
 
 // A broken building needs its repair time again, 10 minutes at least.
-void BreakBuilding(GameSystems &systems, Building *b) {
+void BreakBuilding(GameSystems &systems, CBuildingData *b) {
   long seconds = std::max<long>(b->def->repairMinutes.Get() * 60, 600);
   b->damaged = 1;
   b->start = g_clock.Seconds();
@@ -51,7 +51,7 @@ void BreakBuilding(GameSystems &systems, Building *b) {
   systems.bus->Send(new CUpdateBuildingGraphic(b));
 }
 
-void CompleteTimer(GameSystems &systems, Building *b) {
+void CompleteTimer(GameSystems &systems, CBuildingData *b) {
   if (!b->built)
     CompleteConstruction(systems, b);
   else if (b->damaged)
@@ -66,13 +66,13 @@ void CompleteTimer(GameSystems &systems, Building *b) {
 }
 
 // Restarting with a longer time than what is left on the building's timer is ignored.
-void StartTowerResearch(GameSystems &systems, Building *b, int path, int tier, unsigned long start,
+void StartTowerResearch(GameSystems &systems, CBuildingData *b, int path, int tier, unsigned long start,
                         unsigned long end) {
   if (b->def->category != 1) return;
   unsigned long nowMs = g_clock.nowMs;
   long remaining = 0;
   {
-    boost::shared_ptr<CityState> city = systems.cityManager->state.lock();
+    boost::shared_ptr<MonkeyCityWorld> city = systems.cityManager->state.lock();
     boost::shared_ptr<CBuildingTimer> timer = city->FindTimer(b);
     if (timer) remaining = timer->GetRemaining();
   }
@@ -92,13 +92,13 @@ unsigned CPlayerProfile::GetStoredBuildingCount(unsigned id) const {
   return it != storedBuildings.end() ? it->second.Get() : 0;
 }
 
-boost::shared_ptr<CCollectionTimer> CityState::FindCollectionTimer(const Building *b) const {
+boost::shared_ptr<CCollectionTimer> MonkeyCityWorld::FindCollectionTimer(const CBuildingData *b) const {
   for (unsigned i = 0; i < collections.size(); ++i)
     if (collections[i]->building == b) return collections[i];
   return boost::shared_ptr<CCollectionTimer>();
 }
 
-void CityState::RemoveCollectionTimer(const Building *b) {
+void MonkeyCityWorld::RemoveCollectionTimer(const CBuildingData *b) {
   boost::shared_ptr<CCollectionTimer> timer = FindCollectionTimer(b);
   std::vector<boost::shared_ptr<CCollectionTimer> >::iterator it = std::find(collections.begin(), collections.end(), timer);
   if (it != collections.end()) collections.erase(it);

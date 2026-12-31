@@ -1,13 +1,13 @@
 // Places, removes and upgrades the buildings of the city. Event class names are in the binary, other names are ours.
-// MATCH 0x71a2d4 _ZN12CCityManager13PlaceBuildingERK9GridPointS2_jbil
+// MATCH 0x71a2d4 _ZN12CCityManager13PlaceBuildingERK6CVec2iS2_jbil
 // NEAR  0x7180b0 _ZN12CCityManager16SetBuildingLevelEji
-// NEAR  0x7194d0 _ZN12CCityManager21FinishResourceUpgradeEP8Building
+// NEAR  0x7194d0 _ZN12CCityManager21FinishResourceUpgradeEP13CBuildingData
 // MATCH 0x719ee0 _ZN12CCityManager20LoadBuildingForLevelEji
-// MATCH 0x71b444 _ZN12CCityManager14RemoveBuildingEP8Buildingbb
-// MATCH 0x71ba30 _ZN12CCityManager14ForgetBuildingEP8Building
+// MATCH 0x71b444 _ZN12CCityManager14RemoveBuildingEP13CBuildingDatabb
+// MATCH 0x71ba30 _ZN12CCityManager14ForgetBuildingEP13CBuildingData
 // MATCH 0x719cd8 _ZNK12CCityManager19FindResourceUpgradeEj
 // MATCH 0x719d48 _ZN14CResourceEventC1ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
-// MATCH 0x71b6d8 _ZN9CityState14RemoveBuildingEPK8Building
+// MATCH 0x71b6d8 _ZN15MonkeyCityWorld14RemoveBuildingEPK13CBuildingData
 // MATCH 0x722038 _ZN22RefreshBuildingGraphicD0Ev
 // MATCH 0x72203c _ZN14CResourceEventD2Ev
 // MATCH 0x722090 _ZN14CResourceEventD0Ev
@@ -40,10 +40,10 @@ public:
 };
 class CBuildingDemolishComplete : public IEvent {
 public:
-  CBuildingDemolishComplete(BuildingId i, Building *b) : id(i), building(b) {}
+  CBuildingDemolishComplete(BuildingId i, CBuildingData *b) : id(i), building(b) {}
   virtual ~CBuildingDemolishComplete() {}
   BuildingId id;
-  Building *building;
+  CBuildingData *building;
 };
 class CResourceEvent : public IEvent {
 public:
@@ -69,7 +69,7 @@ public:
 };
 
 // Takes the building off the map of the city.
-void RemoveFromMap(CCityManager *manager, CityState *city, Building *b, bool unknown, void *world);  // 0x8ee5bc
+void RemoveFromMap(CCityManager *manager, MonkeyCityWorld *city, CBuildingData *b, bool unknown, void *world);  // 0x8ee5bc
 
 // All buildings of one type get the level, for the bloon research lab.
 void CCityManager::SetBuildingLevel(BuildingId id, int level) {
@@ -79,7 +79,7 @@ void CCityManager::SetBuildingLevel(BuildingId id, int level) {
   std::string category = BuildingCategoryName(def->displayCategory);
   std::string file = StringHelper::Format(def->graphic.c_str(), level);
   if (!systems->files->Exists(StringHelper::Format("Assets/JSON/BuildingSprites/%s/%s.json", category.c_str(), file.c_str()), systems->files->policy)) return;
-  CityState *city = State();
+  MonkeyCityWorld *city = State();
   for (size_t i = 0; i < city->buildings.size(); ++i) {
     if (city->buildings[i]->id != id) continue;
     RemoveBuildingEffects(city->buildings[i].get());
@@ -99,7 +99,7 @@ void CCityManager::SetBuildingLevel(BuildingId id, int level) {
 }
 
 // The used power that RemoveBuildingEffects takes off isn't added again.
-void CCityManager::FinishResourceUpgrade(Building *b) {
+void CCityManager::FinishResourceUpgrade(CBuildingData *b) {
   const CResourceBuildingUpgradeDefinition *def = resourceUpgrades->Find(b->id);
   RemoveBuildingEffects(b);
   int level = b->level;
@@ -139,10 +139,10 @@ SCompoundSpriteDef *CCityManager::LoadBuildingForLevel(BuildingId type, int leve
   return systems->textures->GetCompoundSprite(folder, file, true);
 }
 
-void CCityManager::PlaceBuilding(const GridPoint &cell, const GridPoint &size, BuildingId id, bool started, int unknown6, long unknown7) {
-  boost::shared_ptr<CityState> city = state.lock();
+void CCityManager::PlaceBuilding(const CVec2i &cell, const CVec2i &size, BuildingId id, bool started, int unknown6, long unknown7) {
+  boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (!city) return;
-  Building *b = CreateBuilding(this, city.get(), id, cell, size, started, !started, 0, false, 0, 0, 0, unknown6, unknown7, false);
+  CBuildingData *b = CreateBuilding(this, city.get(), id, cell, size, started, !started, 0, false, 0, 0, 0, unknown6, unknown7, false);
   if (started) {
     if (b->built) {
       if (b->def->category == kBuildingDecorations) {
@@ -160,13 +160,13 @@ void CCityManager::PlaceBuilding(const GridPoint &cell, const GridPoint &size, B
 }
 
 struct IsBuilding {
-  IsBuilding(const Building *b) : building(b) {}
-  bool operator()(boost::shared_ptr<Building> b) const { return b.get() == building; }
-  const Building *building;
+  IsBuilding(const CBuildingData *b) : building(b) {}
+  bool operator()(boost::shared_ptr<CBuildingData> b) const { return b.get() == building; }
+  const CBuildingData *building;
 };
 
-void CityState::RemoveBuilding(const Building *b) {
-  std::vector<boost::shared_ptr<Building> >::iterator it = std::find_if(buildings.begin(), buildings.end(), IsBuilding(b));
+void MonkeyCityWorld::RemoveBuilding(const CBuildingData *b) {
+  std::vector<boost::shared_ptr<CBuildingData> >::iterator it = std::find_if(buildings.begin(), buildings.end(), IsBuilding(b));
   if (it != buildings.end()) {
     buildings.erase(it);
     return;
@@ -175,7 +175,7 @@ void CityState::RemoveBuilding(const Building *b) {
   if (it != resources.end()) resources.erase(it);
 }
 
-void CCityManager::ForgetBuilding(Building *b) {
+void CCityManager::ForgetBuilding(CBuildingData *b) {
   CBuildingDemolishComplete *event = new CBuildingDemolishComplete(b->def->id, b);
   systems->bus->Send(event);
   RemoveBuildingEffects(b);
@@ -183,8 +183,8 @@ void CCityManager::ForgetBuilding(Building *b) {
   CountBananaBarns();
 }
 
-void CCityManager::RemoveBuilding(Building *b, bool onlyFromMap, bool unknown) {
-  boost::shared_ptr<CityState> city = state.lock();
+void CCityManager::RemoveBuilding(CBuildingData *b, bool onlyFromMap, bool unknown) {
+  boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (!city) return;
   CCityScreenBase *screen = dynamic_cast<CCityScreenBase *>(systems->screens->FindAny("CityScreen"));
   if (systems->online130->GetFlags().offline) {

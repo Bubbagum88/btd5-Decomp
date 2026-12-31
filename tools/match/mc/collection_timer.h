@@ -18,7 +18,7 @@ public:
   CBasePositionableObject *working, *full;      // +0xd8, the sign over the building, one shown at a time
   class CTextObject *amount;                    // +0xe8
   char padf0[0x10];
-  Building *building;                // +0x100
+  CBuildingData *building;                // +0x100
   ObfuscatedInt factoryLimit;        // +0x108
   ObfuscatedInt farmLimit;           // +0x118
   bool automatic;                    // +0x128, collects as soon as the caller allows

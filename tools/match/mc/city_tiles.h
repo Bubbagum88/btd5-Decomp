@@ -8,7 +8,7 @@ class CTileSprites {
 public:
   CTileSprite *Overlay(int ground, unsigned corner);
   CTileSprite *Overlay2(int ground, unsigned corner);
-  CTileSprite *Ground(int type, const GridPoint &position);
+  CTileSprite *Ground(int type, const CVec2i &position);
   CTileSprite *Terrain(int type, unsigned picture);
   CTileSprite *Special(int type, unsigned picture);
   CTileSprite *Special2(int type, unsigned picture);

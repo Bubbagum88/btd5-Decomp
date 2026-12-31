@@ -32,22 +32,22 @@ public:
                     "CTile *const CCityManager::GetTileForIncomingAttack(bool) const", line, text)
 
 int CCityManager::CountMissionTiles(eSpecialTerrainType special) const {
-  boost::shared_ptr<CityState> city = state.lock();
+  boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (!city) return 0;
   int n = 0;
   for (std::vector<int>::const_iterator it = OwnedTiles().begin(); it != OwnedTiles().end(); ++it) {
-    CTile *tile = city->GetTile(GridPoint(*it % city->Width(), *it / city->Width()));
+    CTile *tile = city->GetTile(CVec2i(*it % city->Width(), *it / city->Width()));
     if (tile && tile->Special() == special) ++n;
   }
   return n;
 }
 
 int CCityManager::CountTerrainTiles(int terrain) const {
-  boost::shared_ptr<CityState> city = state.lock();
+  boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (!city) return 0;
   int n = 0;
   for (std::vector<int>::const_iterator it = OwnedTiles().begin(); it != OwnedTiles().end(); ++it) {
-    CTile *tile = city->GetTile(GridPoint(*it % city->Width(), *it / city->Width()));
+    CTile *tile = city->GetTile(CVec2i(*it % city->Width(), *it / city->Width()));
     if (tile && tile->Terrain() == terrain) ++n;
   }
   return n;
@@ -56,7 +56,7 @@ int CCityManager::CountTerrainTiles(int terrain) const {
 // Every tile next to a captured one that isn't captured itself.
 const std::vector<CTile *> CCityManager::GetTilesAroundCity() const {
   std::vector<CTile *> out;
-  boost::shared_ptr<CityState> city = state.lock();
+  boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (!city) return out;
   boost::unordered_set<int> seen;
   for (std::vector<int>::const_iterator it = OwnedTiles().begin(); it != OwnedTiles().end(); ++it) seen.insert(*it);
@@ -64,7 +64,7 @@ const std::vector<CTile *> CCityManager::GetTilesAroundCity() const {
     for (int dy = -1; dy < 2; ++dy) {
       for (int dx = -1; dx < 2; ++dx) {
         if (dx == 0 && dy == 0) continue;
-        GridPoint p(*it % city->Width() + dx, *it / city->Width() + dy);
+        CVec2i p(*it % city->Width() + dx, *it / city->Width() + dy);
         CTile *tile = city->GetTile(p);
         if (tile && !tile->IsEdge()) {
           unsigned id = city->IdOf(p);
@@ -81,12 +81,12 @@ const std::vector<CTile *> CCityManager::GetTilesAroundCity() const {
 
 const std::vector<CTile *> CCityManager::GetMapBorderTiles() const {
   std::vector<CTile *> out;
-  boost::shared_ptr<CityState> city = state.lock();
+  boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (!city) return out;
   for (int x = 0; x < 60; ++x) {
     for (int y = 0; y < 52; ++y) {
       if (x != 0 && x != 59 && y != 50 && y != 1) continue;
-      CTile *tile = city->GetTile(GridPoint(x, y));
+      CTile *tile = city->GetTile(CVec2i(x, y));
       if (tile) out.push_back(tile);
     }
   }
@@ -97,7 +97,7 @@ static bool IsEasier(const CTile *a, const CTile *b) { return a->GetDifficulty()
 
 // Easiest, or a random one. Plain tiles only: no special terrain, no chest, no attack of a match on it.
 CTile *const CCityManager::GetTileForIncomingAttack(bool easiest) const {
-  boost::shared_ptr<CityState> city = state.lock();
+  boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (!city) {
     LOG(1000, "No world when processing attack!");
     return 0;
@@ -113,7 +113,7 @@ CTile *const CCityManager::GetTileForIncomingAttack(bool easiest) const {
     CTile *tile = *it;
     if (!tile) continue;
     CAttackData match;
-    if (systems->mvm->FindTile(GridPoint(tile->Position()), &match)) continue;
+    if (systems->mvm->FindTile(CVec2i(tile->Position()), &match)) continue;
     if (tile->Chest() != 0 || tile->HasSpecial() || tile->Terrain() == 5) continue;
     if (!border && !city->HasOwnedNeighbour(*tile)) continue;
     if (systems->cityManager->attack.position == tile->Position()) continue;

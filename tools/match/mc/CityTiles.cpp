@@ -10,7 +10,7 @@ bool TerrainGrid::CreateTiles(const boost::shared_ptr<CTileGrid> &grid, const bo
   for (unsigned y = 0; y < height; ++y) {
     for (unsigned x = 0; x < width; ++x) {
       const TerrainTile &t = At(x, y);
-      CTileSprite *ground = sprites->Ground(t.Ground(), GridPoint(x, y));
+      CTileSprite *ground = sprites->Ground(t.Ground(), CVec2i(x, y));
       CTileSprite *chest = t.chest ? sprites->chest : 0;
       CTileSprite *top = 0;
       if (t.fixed || t.terrain == kRiverTerrain) {

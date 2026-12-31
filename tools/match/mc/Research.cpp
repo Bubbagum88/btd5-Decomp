@@ -1,5 +1,5 @@
 // Rules for starting a tower upgrade's research. Names are ours.
-// MATCH 0x8e29cc _Z23CanResearchTowerUpgradeRK11GameSystemsPK31CTowerBuildingUpgradeDefinitionRK20TowerUpgradeResearchPK8Buildingij
+// MATCH 0x8e29cc _Z23CanResearchTowerUpgradeRK11GameSystemsPK31CTowerBuildingUpgradeDefinitionRK20TowerUpgradeResearchPK13CBuildingDataij
 #include "buildings.h"
 #include "profile.h"
 
@@ -11,7 +11,7 @@ enum ResearchBlocker {
 
 // Zero = the research can start.
 unsigned short CanResearchTowerUpgrade(const GameSystems &systems, const CTowerBuildingUpgradeDefinition *tower, const TowerUpgradeResearch &upgrade,
-                                 const Building *building, int level, unsigned path) {
+                                 const CBuildingData *building, int level, unsigned path) {
   unsigned short out = 0;
   if (!tower) return kNoTower;
   if (!building || !building->built) out |= kBuildingNotBuilt;

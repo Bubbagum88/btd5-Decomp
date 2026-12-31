@@ -7,7 +7,7 @@
 
 class CTileGrid {
 public:
-  CTile *GetTile(const GridPoint &p) const;          // 0x8f324c
+  CTile *GetTile(const CVec2i &p) const;          // 0x8f324c
   CTile *GetTile(int x, int y) const;                // 0x8f3294
   CTile *GetTile(int index) const;                   // 0x8f32d4
   bool HasOwnedNeighbour(const CTile &tile) const;   // 0x8f3638
@@ -16,14 +16,14 @@ public:
   // negative y is caught by the height check.
   int Width() const { return size & 0xffff; }
   unsigned Height() const { return size >> 16; }
-  bool Contains(const GridPoint &p) const {
+  bool Contains(const CVec2i &p) const {
     bool in = p.x >= 0;
     if (in) in = Height() > (unsigned)p.y && Width() > p.x;
     return in;
   }
-  GridPoint PointOf(int id) const { return GridPoint(id % width, id / width); }
-  int IdOf(const GridPoint &p) const { return Width() * p.y + p.x; }
-  CTile *At(const GridPoint &p) const { return Contains(p) ? tiles[Width() * p.y + p.x] : 0; }
+  CVec2i PointOf(int id) const { return CVec2i(id % width, id / width); }
+  int IdOf(const CVec2i &p) const { return Width() * p.y + p.x; }
+  CTile *At(const CVec2i &p) const { return Contains(p) ? tiles[Width() * p.y + p.x] : 0; }
 
   char pad0[0x10];
   std::vector<int> ownedTiles;                       // +0x10, ids
