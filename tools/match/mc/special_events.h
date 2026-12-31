@@ -50,6 +50,15 @@ public:
   Costs GetCosts() const { return costs; }
   Costs costs;              // +0x188, in Bloonstones
 };
+// A boss Bloon can be fought on the tile with the Bloon Beacon.
+class BossPrefabEvent : public CSpecialEvents::SpecialEvent {
+public:
+  virtual ~BossPrefabEvent() {}
+  char pad6c[0x88];
+  int minLevel;             // +0xf4, city level
+  char padf8[0x90];
+  std::string boss;         // +0x188, a bloon type
+};
 class MonkeyTeamsPrefabEvent : public CSpecialEvents::SpecialEvent {
 public:
   virtual ~MonkeyTeamsPrefabEvent() {}

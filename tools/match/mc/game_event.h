@@ -78,7 +78,9 @@ struct GameSystems : SystemsHead, AssetSystems {
   BattleTerrains *terrains;     // +0x138
   CMVMManager *mvm;             // +0x140
   CContestedTerritoriesManager *contested;  // +0x148
-  char pad150[0x30];
+  char pad150[0x18];
+  class CBloonFactory *bloonTypes;  // +0x168
+  char pad170[0x10];
   DefinitionFile *knowledge;    // +0x180
   DefinitionFile *bounties;     // +0x188
   char pad190[8];
@@ -87,6 +89,8 @@ struct GameSystems : SystemsHead, AssetSystems {
   CPlayerProfile *profile;             // +0x1a8
   char pad1b0[0x60];
   CBloonBeaconManager *beacons; // +0x210
+  char pad218[0x18];
+  class CBloonBeacon *beacon;   // +0x230
 };
 
 class CCityCashUpdated : public GameEvent {

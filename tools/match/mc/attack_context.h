@@ -59,6 +59,12 @@ public:
       : mission(0), source(0), position(-1, -1), track(""), trackDifficulty(0), captureTier(0), battlePick(3), unknown104(false),
         unknown108(0), beaconTheme(0), unknown110(true), endless(false), battleMode(1), played(true) { unknown148 = 0; }
   virtual ~CAttackContext() {}                         // 0x714af4
+  void SetPosition(GridPoint p) {
+    position.x = p.x;
+    position.y = p.y;
+  }
+  void SetTrack(const std::string &t) { track = t; }
+  void SetReward(TileReward r) { reward = r; }
 
   TileReward reward;                                   // +0x8
   const SSpecialMissionDefinition *mission;            // +0xb0, used once
@@ -74,7 +80,10 @@ public:
   int beaconTheme;                                     // +0x10c
   bool unknown110;
   struct { std::map<int, int> a, b; } unknown118;
-  int unknown148;
+  union {
+    int unknown148;
+    struct { bool isSpecial, isEasiest, mvmExtraStrong, mvmRevenge; };  // of the tile, or of the attack by another player
+  };
   bool endless, endless2;                              // +0x14c
   int battleMode;                                      // +0x150, 1 or a boss
   bool played;                                         // +0x154, false = no reward
