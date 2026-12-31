@@ -1,4 +1,35 @@
 // The player holds a new tower: it follows the finger or the mouse, is placed if it fits and can be paid, or thrown away.
+// MATCH 0x5ecd5c _GLOBAL__sub_I_TowerPlacementScreen.cpp
+// MATCH 0x5ed464 _ZN21CTowerPlacementScreenC2EP19CGameSystemPointers
+// MATCH 0x5ed60c _ZN21CTowerPlacementScreen4InitEP11IScreenData
+// MATCH 0x5ee120 _ZN21CTowerPlacementScreen10AddBlockedERK9FloatRect
+// MATCH 0x5ee228 _ZN21CTowerPlacementScreen6FollowEb
+// MATCH 0x5ee3d8 _ZN21CTowerPlacementScreen4ShowEv
+// MATCH 0x5ee480 _ZN21CTowerPlacementScreen5PlaceEP10CBaseTowerb
+// MATCH 0x5eeba0 _ZN21CTowerPlacementScreen6UninitEv
+// MATCH 0x5eec60 _ZN21CTowerPlacementScreen4DrawEv
+// MATCH 0x5eee00 _ZN21CTowerPlacementScreen11UpdateInputERKf
+// MATCH 0x5ef354 _ZN21CTowerPlacementScreen6CancelEv
+// MATCH 0x5ef5b0 _ZN21CTowerPlacementScreen4DragEb
+// MATCH 0x5ef818 _ZN21CTowerPlacementScreen13TryPlaceTowerEbP16CMapMaskModifier
+// MATCH 0x5efe38 _ZN21CTowerPlacementScreen6OnBackEv
+// MATCH 0x5efe4c _ZN21CTowerPlacementScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// MATCH 0x5eff4c _ZThn392_N21CTowerPlacementScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// MATCH 0x5eff54 _ZN21CTowerPlacementScreen7OnPauseEv
+// MATCH 0x5eff6c _ZN21CTowerPlacementScreen2OnEP16CRoundEndedEventPb
+// MATCH 0x5effa0 _ZThn504_N21CTowerPlacementScreen2OnEP16CRoundEndedEventPb
+// MATCH 0x5effd8 _ZN21CTowerPlacementScreen2OnEP14CLostGameEventPb
+// MATCH 0x5effec _ZThn520_N21CTowerPlacementScreen2OnEP14CLostGameEventPb
+// MATCH 0x5f0004 _ZN21CTowerPlacementScreenD2Ev
+// MATCH 0x5f0138 _ZN21CTowerPlacementScreenD0Ev
+// MATCH 0x5f0150 _ZThn392_N21CTowerPlacementScreenD1Ev
+// MATCH 0x5f0158 _ZThn392_N21CTowerPlacementScreenD0Ev
+// MATCH 0x5f0174 _ZThn504_N21CTowerPlacementScreenD1Ev
+// MATCH 0x5f017c _ZThn504_N21CTowerPlacementScreenD0Ev
+// MATCH 0x5f0198 _ZThn520_N21CTowerPlacementScreenD1Ev
+// MATCH 0x5f01a0 _ZThn520_N21CTowerPlacementScreenD0Ev
+// MATCH 0x5f01bc _ZN19CTowerPlacementDoneD0Ev
+// MATCH 0x5f01c0 _ZN17SManualTargetDataD0Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
@@ -47,28 +78,34 @@ void CTowerPlacementScreen::Init(IScreenData *data) {
     }
   }
   float left = std::max(bounds.left, 0.0f);
-  SSpriteInfo *info = textures->GetSpriteInfoPtr("ingame_hud", "placing_button");
-  trash = new CSpriteButton(0, 0, input, "trash", info, false);
-  trash->MoveTo(left + info->width * 0.5f + info->width / 10, bounds.bottom - info->height * 0.5f - info->height / 10);
+  SSpriteInfo *info = textures->GetSpriteInfoPtr("in_game_hud", "plain_button");
+  trash = new CSpriteButton(0, 0, input, "Trash", info, false);
+  float halfWidth = info->width * 0.5f, halfHeight = info->height * 0.5f;
+  trash->MoveTo(Vec2(left + halfWidth + info->width / 10, bounds.bottom - halfHeight - info->height / 10));
   trash->AddDelegate(SButtonDelegate(0xf, SButtonEvent::CLICKED, this));
-  trash->AddChild(new CSprite(0, 0, textures->GetSpriteInfoPtr("ingame_hud", "drag_lock_no"), false));
+  CSprite *sprite = new CSprite(0, 0, textures->GetSpriteInfoPtr("in_game_hud", "drag_lock_no"), false);
+  trash->AddChild(sprite);
 
-  info = textures->GetSpriteInfoPtr("ingame_hud", "placing_button");
-  confirm = new CSpriteButton(0, 0, input, "trash", info, true);
+  info = textures->GetSpriteInfoPtr("in_game_hud", "plain_button");
+  confirm = new CSpriteButton(0, 0, input, "Trash", info, true);
   confirm->SetAnchors(1, 4);
-  confirm->MoveTo(left + info->width / 10, bounds.bottom - info->height / 10);
+  confirm->MoveTo(Vec2(left + info->width / 10, bounds.bottom - info->height / 10));
   confirm->AddDelegate(SButtonDelegate(0xf, SButtonEvent::CLICKED, this));
-  confirm->AddChild(new CSprite(confirm->size.x, -confirm->size.y, textures->GetSpriteInfoPtr("ingame_hud", "drag_lock_yes"), false));
+  sprite = new CSprite(confirm->halfSize.x, -confirm->halfSize.y, textures->GetSpriteInfoPtr("in_game_hud", "drag_lock_yes"), false);
+  confirm->AddChild(sprite);
 
-  info = textures->GetSpriteInfoPtr("ingame_hud", "placing_button");
-  cancel = new CSpriteButton(0, 0, input, "trash", info, true);
+  info = textures->GetSpriteInfoPtr("in_game_hud", "plain_button");
+  cancel = new CSpriteButton(0, 0, input, "Trash", info, true);
   cancel->SetAnchors(1, 4);
-  cancel->MoveTo(left + info->width / 10 + confirm->GetScaledWidth(), bounds.bottom - info->height / 10);
+  cancel->MoveTo(Vec2(left + info->width / 10 + confirm->GetScaledWidth(), bounds.bottom - info->height / 10));
   cancel->AddDelegate(SButtonDelegate(0xf, SButtonEvent::CLICKED, this));
-  cancel->AddChild(new CSprite(cancel->size.x, -cancel->size.y, textures->GetSpriteInfoPtr("ingame_hud", "drag_lock_no"), false));
+  sprite = new CSprite(cancel->halfSize.x, -cancel->halfSize.y, textures->GetSpriteInfoPtr("in_game_hud", "drag_lock_no"), false);
+  cancel->AddChild(sprite);
 
-  file = d->tower + ".tower";
-  tower = systems->towerFactory->Make(file, systems->mode->side);
+  CTowerFactory *factory = systems->towerFactory;
+  file = d->tower;
+  file += ".tower";
+  tower = factory->Make(file, systems->mode->side);
   systems->towers->AddPassive(tower);
   tower->ShowRange(true);
   tower->MoveTo(at);
@@ -89,7 +126,12 @@ void CTowerPlacementScreen::AddBlocked(const FloatRect &r) { blocked.push_back(r
 void CTowerPlacementScreen::Follow(bool fits) {
   Vec2 at = input->GetTouchPosition(0, AT_HOVER);
   tower->MoveTo(at);
-  Aim();
+  tower->MoveMade(tower->GetPosition());
+  tower->TurnMade(90);
+  switch (tower->targetMode) {
+  case CBaseTower::AIMS_RIGHT: tower->SetAim(tower->GetPosition() + Vec2(1, 0)); break;
+  case CBaseTower::AIMS_UP: tower->SetAim(tower->GetPosition() - Vec2(0, 1)); break;
+  }
   if (!fits) {
     tower->SetRangeColour(CColour(255, 0, 0, 64));
   } else {
@@ -285,7 +327,14 @@ void CTowerPlacementScreen::Drag(bool fits) {
   bool begins = input->IsTouch(0, IS_NEW);
   if (!begins && letGo) tower->MoveTo(tower->GetPosition() + (input->GetTouchPosition(0, AT_MOVE) - lastTouch) * 0.25f);
   if (!letGo) tower->MoveTo(input->GetTouchPosition(0, AT_MOVE));
-  if (!letGo || !begins) Aim();
+  if (!letGo || !begins) {
+    tower->MoveMade(tower->GetPosition());
+    tower->TurnMade(90);
+    switch (tower->targetMode) {
+    case CBaseTower::AIMS_RIGHT: tower->SetAim(tower->GetPosition() + Vec2(1, 0)); break;
+    case CBaseTower::AIMS_UP: tower->SetAim(tower->GetPosition() - Vec2(0, 1)); break;
+    }
+  }
   if (!fits) {
     tower->SetRangeColour(CColour(255, 0, 0, 64));
   } else {

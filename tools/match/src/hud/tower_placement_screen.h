@@ -68,14 +68,6 @@ private:
       return false;
     return true;
   }
-  void Aim() {
-    tower->MoveMade(tower->GetPosition());
-    tower->TurnMade(90);
-    switch (tower->targetMode) {
-    case CBaseTower::AIMS_RIGHT: tower->SetAim(tower->GetPosition() + Vec2(1, 0)); break;
-    case CBaseTower::AIMS_UP: tower->SetAim(tower->GetPosition() - Vec2(0, 1)); break;
-    }
-  }
   enum { ROAD_SPIKES = 0x80000, PINEAPPLE = 0x100000 };
 
   CGameScreen *screen;                             // +0x218

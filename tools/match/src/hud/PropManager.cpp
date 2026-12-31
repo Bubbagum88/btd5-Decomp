@@ -41,7 +41,6 @@
 #include "file_io.h"
 #include "prop_manager.h"
 #include "screen.h"
-#include "tower.h"
 
 static const Vec2 kGameSize(480, 320);
 

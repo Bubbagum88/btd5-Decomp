@@ -93,6 +93,8 @@ public:
   int targetMode;                                  // +0x1fc
   char pad200[0xe8];
   boost::random::minstd_rand random;               // +0x2e8
+  bool aimChanged, highlighted;
+  bool onPlinth;                                   // +0x2ee, of The Crucible, guessed from its use
 };
 class CAircraft : public CBaseTower {
 public:
