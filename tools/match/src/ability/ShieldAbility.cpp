@@ -1,7 +1,7 @@
 // Dreadbloon: a shield takes the damage. A part of it comes back when the boss reaches the next level
 // of its ability, and from boss level 11 on also every 28 to 37 seconds.
 // MATCH 0x534348 _GLOBAL__sub_I_ShieldAbility.cpp
-// MATCH 0x534ed0 _ZN14CShieldAbilityC2EP13BattleSystemsP6CBloonjiNSt6__ndk16vectorIfNS4_9allocatorIfEEEE
+// MATCH 0x534ed0 _ZN14CShieldAbilityC2EP19CGameSystemPointersP6CBloonjiNSt6__ndk16vectorIfNS4_9allocatorIfEEEE
 // MATCH 0x536394 _ZN14CShieldAbilityD2Ev
 // MATCH 0x53645c _ZThn32_N14CShieldAbilityD1Ev
 // MATCH 0x536464 _ZThn48_N14CShieldAbilityD1Ev
@@ -46,14 +46,14 @@
 
 static const float kGrowTime = 3;
 
-CShieldAbility::CShieldAbility(BattleSystems *s, CBloon *b, unsigned t, int c, std::vector<float> v)
+CShieldAbility::CShieldAbility(CGameSystemPointers *s, CBloon *b, unsigned t, int c, std::vector<float> v)
     : CBloonAbility(s, b, t), health(b->health), levels(c), growTime(-1), nextGrow(0), breakTime(0),
-      maxShield(0), shield(0), target(0), damageTaken(1), shares(v), starting(true), startTime(3), startPiece(-1) {
+      damageTaken(1), shares(v), starting(true), startTime(3), startPiece(-1) {
   CObserver<CBloonDamagedEvent>::Observe(s->events);
   CObserver<CBloonSparkEvent>::Observe(s->events);
   maxHealth = systems->boss->health;
-  level = (-health / maxHealth) * levels + levels;
-  bossLevel = systems->boss->round;
+  level = levels - health / maxHealth * levels;
+  bossLevel = systems->boss->level;
   if (bossLevel < 10)
     maxShield.Set(bossLevel * 100);
   else
@@ -79,13 +79,13 @@ CShieldAbility::CShieldAbility(BattleSystems *s, CBloon *b, unsigned t, int c, s
     pieces.at(i)->UseMatrixOf(bloon);
   }
 
-  growing = new CBossShieldEmitter(systems, 0.05f, 100, 0.5f, 150, 1, 7, true);
+  growing = new CBossEmitter(systems, 0.05f, 100, 0.5f, 150, 1, 7, true);
   growing->AddSprite(systems->textures->GetSpriteInfoPtr("dreadbloon_sheet", "dreadbloon_rock_particle_01"));
   growing->AddSprite(systems->textures->GetSpriteInfoPtr("dreadbloon_sheet", "dreadbloon_rock_particle_02"));
   growing->AddSprite(systems->textures->GetSpriteInfoPtr("dreadbloon_sheet", "dreadbloon_rock_particle_03"));
   growing->UseMatrixOf(bloon);
   growing->on = false;
-  breaking = new CBossShieldEmitter(systems, 0.05f, 30, 0.5f, 150, 1, 4, false);
+  breaking = new CBossEmitter(systems, 0.05f, 30, 0.5f, 150, 1, 4, false);
   breaking->AddSprite(systems->textures->GetSpriteInfoPtr("dreadbloon_sheet", "dreadbloon_rock_particle_01"));
   breaking->AddSprite(systems->textures->GetSpriteInfoPtr("dreadbloon_sheet", "dreadbloon_rock_particle_02"));
   breaking->AddSprite(systems->textures->GetSpriteInfoPtr("dreadbloon_sheet", "dreadbloon_rock_particle_03"));
@@ -95,11 +95,9 @@ CShieldAbility::CShieldAbility(BattleSystems *s, CBloon *b, unsigned t, int c, s
 
 CShieldAbility::~CShieldAbility() {}
 
-inline void ApplyAnyway(CBloon *bloon, CStatusEffect *effect) { bloon->ApplyStatus(effect, true); }
-
-inline void CShieldAbility::ShowArmour(float part) {
-  armour->timeline->SetTime(part * armour->timeline->length, false);
-  armour->Show(part > 0);
+inline void CShieldAbility::StandStill() {
+  CStatusEffect *still = new CModifySpeedStatusEffect(kPermafrost, 0, kGrowTime, 1);
+  bloon->ApplyStatus(still, true);
 }
 
 // The bloon takes no damage while it has a shield or grows one.
@@ -121,20 +119,20 @@ void CShieldAbility::Update(const float &dt) {
     }
   } else if (!starting) {
     float part = shield.Get() / maxShield.Get();
-    ShowArmour(part);
+    armour->timeline->SetTime(part * armour->timeline->length, false);
+    armour->SetVisible(part > 0);
   }
   if (nextGrow > 0 && bossLevel > 10) {
     nextGrow -= dt;
     if (nextGrow <= 0) {
-      nextGrow = rand() % 10 + 28.0f;
+      nextGrow = rand() % 10 + 28.f;
       growTime = kGrowTime;
       target = shares[level] * maxShield.Get();
       target += shield.Get();
       if (target.Get() >= maxShield.Get()) target = maxShield.Get();
       QueuePieces();
-      CStatusEffect *still = new CModifySpeedStatusEffect(kPermafrost, 0, kGrowTime, 1);
-      ApplyAnyway(bloon, still);
-      C_GameSFXManager::PlayKnown(0x19);
+      StandStill();
+      PlaySound(0x19);
     }
   }
   UpdatePieces(dt);
@@ -149,15 +147,15 @@ void CShieldAbility::Update(const float &dt) {
 
 // At a new level the whole shield comes back. The bloon stands still while it grows.
 void CShieldAbility::UpdateLevel() {
-  int now = (-fmaxf(bloon->health, 0) / maxHealth) * levels + levels;
+  float h = Positive(bloon->health);
+  int now = levels - h / maxHealth * levels;
   if (level != now) {
     level = now;
     growTime = kGrowTime;
     target = maxShield.Get();
-    nextGrow = rand() % 10 + 28.0f;
-    CStatusEffect *still = new CModifySpeedStatusEffect(kPermafrost, 0, kGrowTime, 1);
-    ApplyAnyway(bloon, still);
-    C_GameSFXManager::PlayKnown(0x19);
+    nextGrow = rand() % 10 + 28.f;
+    StandStill();
+    PlaySound(0x19);
     QueuePieces();
     growing->on = true;
   }
@@ -204,7 +202,7 @@ void CShieldAbility::UpdateStart(const float &dt) {
       startPiece = 0;
       pieces[0]->timeline->Play(true);
       armour->visible = false;
-      C_GameSFXManager::PlayKnown(0x1a);
+      PlaySound(0x1a);
     } else if (!pieces[startPiece]->timeline->IsPlaying()) {
       float part = shield.Get() / maxShield.Get();
       if (part >= (startPiece + 1) * 0.25) {
@@ -224,9 +222,9 @@ void CShieldAbility::UpdateStart(const float &dt) {
 // What is left of the damage when the shield breaks goes to the bloon.
 void CShieldAbility::On(CBloonDamagedEvent *event, bool *stop) {
   if (shield.Get() <= 0 || growTime > 0) {
-    if (!event->unshielded) C_GameSFXManager::PlayKnown(4);
+    if (!event->unshielded) PlaySound(4);
   } else {
-    C_GameSFXManager::PlayKnown(5);
+    PlaySound(5);
     float before = shield.Get() / maxShield.Get();
     float damage = event->damage * damageTaken;
     shield = shield.Get() - damage;
@@ -242,7 +240,7 @@ void CShieldAbility::On(CBloonDamagedEvent *event, bool *stop) {
           (before > 0.25f && (after <= 0.25f || after == 0)) || after == 0) {
         breaking->on = true;
         breakTime = 0.5f;
-        C_GameSFXManager::PlayKnown(0x1b);
+        PlaySound(0x1b);
       }
     }
   }

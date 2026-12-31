@@ -62,6 +62,7 @@
 // MATCH 0x4bd2bc _ZNK14CModifierStack10GetDisplayEP15CCompoundSprite
 // MATCH 0x4bd368 _ZNK14CModifierStack14GetBaseDisplayEP15CCompoundSprite
 // MATCH 0x4bd4ec _ZNK14CModifierStack14IsWeaponActiveERKbiPK11CWeaponSlot
+// NEAR  0x4bd414 _ZNK14CModifierStack10HasDisplayERKb
 // NEAR  0x4bd764 _ZNK14CModifierStack16IsSubtaskEnabledERKbiRK11SubtaskPath
 // MATCH 0x4bda84 _ZNK14CModifierStack17GetPlacementWidthERKf
 // MATCH 0x4bdb34 _ZNK14CModifierStack18GetPlacementHeightERKf

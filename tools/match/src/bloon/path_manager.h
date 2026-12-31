@@ -6,6 +6,8 @@
 #include "logger.h"
 #include "path.h"
 #include <map>
+#include <random>
+#include <time.h>
 
 class CRoundSetEvent;
 struct CGameSystemPointers;
@@ -31,19 +33,24 @@ public:
   bool FindClosest(const Vec2 &to, CPath *&path, float &distance, float most, bool notHidden) const;  // 0x90c154
   CPath *GetPath();                                          // 0x90c254, from the current entrance
   CPath *GetPath(const int &from, const int &to = -1, const bool &keep = true);  // 0x90c294
+  CPath *GetReversedPath(const int &from, const int &to = -1);  // a new one each time
   CPath *GetKept(const int &from) const;
   virtual void On(CBloonSpawnedEvent *event, bool *stop);    // 0x90c494
   virtual void On(CRoundEndedEvent *event, bool *stop);      // 0x90c594
   virtual void On(CRoundSetEvent *event, bool *stop);        // 0x90c5f8
-  bool Load(const std::string &name, const Vec2 &offset, bool reversed);  // 0x90c6c0
+  bool Load(const std::string &name, const Vec2 &offset, bool reversed, bool bothWays);  // 0x90c6c0
+  // The entrances of a graph, in the order of the exits they lead to when reversed.
+  void FindSpawnNodes(CSparseGraph graph, std::vector<int> &out, bool reversed) const;
   void SetSpawnNode(const int &index);                       // 0x90cba0
 
   CGameSystemPointers *systems;                  // +0x30
   CSparseGraph graph;                      // +0x38
-  std::vector<int> spawnNodes;             // +0x80
-  int spawnNode;                           // +0x98, index in spawnNodes
-  std::map<int, CPath *> paths;            // +0xa0, by the node they start from
-  std::vector<IPathModifier *> modifiers;  // +0xb8
+  CSparseGraph reversedGraph;              // +0x68, the other way around
+  std::vector<int> spawnNodes;             // +0x98
+  std::vector<int> reversedSpawnNodes;     // +0xb0
+  int spawnNode;                           // +0xc8, index in spawnNodes
+  std::map<int, CPath *> paths;            // +0xd0, by the node they start from
+  std::vector<IPathModifier *> modifiers;  // +0xe8
 };
 
 // Uses the entrances in turn: a row for each round, the entries of a row for each bloon.
@@ -77,11 +84,26 @@ private:
   int next;                                // +0x20
 };
 
+// Uses an entrance of the list at random for each bloon.
+class CRandomisedPathModifier : public IPathModifier {
+public:
+  CRandomisedPathModifier(const std::vector<int> &pattern, unsigned seed);
+  virtual ~CRandomisedPathModifier();
+  virtual void OnBloonSpawned(CPathManager &paths, const int &round);
+  virtual void OnRoundEnd(CPathManager &paths, const int &round);
+
+private:
+  std::mt19937 random;       // +0x8
+  std::vector<int> pattern;  // +0x1390
+  int index;                 // +0x13a8
+};
+
 class CPathModifierFactory {
 public:
   CPathModifierFactory();                                                              // 0x90cfcc
   ~CPathModifierFactory();                                                             // 0x90d65c
   IPathModifier *const Create(const json_spirit::mObject &object, bool reversed) const;  // 0x90d664
+  static IPathModifier *const CreateRandomisedPathModifier(const json_spirit::mObject &object, bool reversed);
   static IPathModifier *const CreatePatternedPathModifier(const json_spirit::mObject &object, bool reversed);  // 0x90d0d8
 
 private:

@@ -19,8 +19,8 @@
 // MATCH 0x449010 _ZN6CBloon4DrawEv
 // NEAR  0x449144 _ZN6CBloon6UpdateERKf
 // NEAR  0x449408 _ZN6CBloon13MoveAlongPathEff
-// MATCH 0x4496c8 _ZNK6CBloon8IsHiddenEv
-// MATCH 0x4496e8 _ZNK6CBloon13IsUnderBridgeEv
+// MATCH 0x4496c8 _ZNK6CBloon20IsUndergroundNonMOABEv
+// MATCH 0x4496e8 _ZNK6CBloon8IsHiddenEv
 // MATCH 0x449718 _ZN6CBloon7SetCashERK11CTowerStats
 // MATCH 0x449af4 _ZNK6CBloon8WasHitByERK10Projectile
 // MATCH 0x449b34 _ZNK6CBloon8WasHitByEj
@@ -235,9 +235,9 @@ void CBloon::MoveAlongPath(float dt, float speed) {
   }
 }
 
-bool CBloon::IsHidden() const { return def->type < kMOAB && pathFlags & 8; }
+bool CBloon::IsUndergroundNonMOAB() const { return def->type < kMOAB && pathFlags & 8; }
 
-bool CBloon::IsUnderBridge() const {
+bool CBloon::IsHidden() const {
   if (def->type < kGolden) {
     if (pathFlags & 0x10) return true;
     return pathFlags & 8;

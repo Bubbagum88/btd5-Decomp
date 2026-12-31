@@ -10,7 +10,6 @@ Sources: `tools/match/src/tower/`. Setup, flags and the compare are in `matching
 | Weapons 0x530b38, weapon slots 0x4beea8 | all | |
 | Tower manager, TU 0x43ed64 | all | |
 | CManualWeaponManager, TU 0x52f42c | all | |
-| Boss abilities 0x534ed0, 0x538678, 0x53b8dc | all but one | Stun towers Shoot 0x53c104 |
 | 31 weapon task files 0x55e000-0x585000 | 24 files complete | 8 functions in the other 7 |
 
 The NEAR functions were compared by hand: they differ in register choice, instruction order or landing pads, not in
@@ -27,7 +26,7 @@ the right length and differs only in the operand order of four additions.
 - Tower XP (CTowerManager 0x441360, 0x441480): the XP of a round is split over the player's own towers by what they
   cost so far. From round 70 on only 0.3 of it is given. A Pro tower's XP counts for the normal tower, and the Pro
   version unlocks when that tower reaches its last XP level.
-- The three boss abilities have `levels` stages: stage = `int(levels - levels * health / max health)`.
+- The three boss abilities (sources in `src/ability/`) have `levels` stages: stage = `int(levels - levels * health / max health)`.
   - Shield (Dreadbloon) 0x534ed0: the shield is 100 x boss level below level 10, then 10 x level squared. While it stands
     or grows (3 s) the boss takes no damage. A new stage brings all of it back. Above level 10 a part also comes back
     after 25-34 s, then every 28-37 s. Damage left over when it breaks goes to the boss.

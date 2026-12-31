@@ -1,6 +1,6 @@
 // What the abilities of bosses have in common.
 // MATCH 0x5334ac _GLOBAL__sub_I_BloonAbility.cpp
-// MATCH 0x5339f0 _ZN13CBloonAbilityC2EP13BattleSystemsP6CBloonj
+// MATCH 0x5339f0 _ZN13CBloonAbilityC2EP19CGameSystemPointersP6CBloonj
 // MATCH 0x533a08 _ZN13CBloonAbilityD2Ev
 // MATCH 0x533a0c _ZN13CBloonAbilityD0Ev
 // MATCH 0x533a10 _ZN13CBloonAbility4DrawEv

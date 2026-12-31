@@ -14,13 +14,13 @@ struct FilterRule {
 
 class CTargetingFilter {
 public:
-  CTargetingFilter();                              // 0x76cbc8
-  virtual ~CTargetingFilter() {}
+  CTargetingFilter();
   virtual unsigned long Get(const void *target, int property) const = 0;
-  bool Accepts(const void *target) const;          // 0x76cc48
-  void Clear();                                    // 0x76cd2c
-  void Remove(int list, FilterRule rule);   // 0x76cd98
-  void Add(int list, FilterRule rule);      // 0x76cf2c
+  ~CTargetingFilter() {}
+  bool Accepts(const void *target) const;
+  void Clear();
+  void Remove(int list, const FilterRule &rule);
+  void Add(int list, const FilterRule &rule);
 
   std::vector<FilterRule> excluded;  // +0x8, mode 1 = turned away when equal to the value
   std::vector<FilterRule> required;  // +0x20, all of them: mode 0 = shares a bit, 1 = shares none
@@ -28,7 +28,7 @@ public:
 
 enum {
   kFilterType = 1, kFilterStatus = 2, kFilterStatusImmunity = 4, kFilterDamageImmunity = 8,
-  kFilterBloon = 0x10, kFilterId = 0x20, kFilterHidden = 0x40, kFilterUnderBridge = 0x80
+  kFilterBloon = 0x10, kFilterId = 0x20, kFilterUnderground = 0x40, kFilterHidden = 0x80
 };
 
 class CBloonTargetingFilter : public CTargetingFilter {
@@ -44,9 +44,8 @@ public:
   virtual unsigned long Get(const void *target, int property) const;
   // Only these subtasks.
   void Require(const std::vector<int> &ids) {
-    size_t n = ids.size();
     unsigned long mask = 0;
-    for (size_t i = 0; i < n; ++i) mask |= 1 << ids[i];
+    for (unsigned i = 0, n = ids.size(); i < n; ++i) mask |= 1 << ids[i];
     Add(1, FilterRule(1, mask, 0));
   }
 };

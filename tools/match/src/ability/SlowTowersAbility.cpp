@@ -1,5 +1,6 @@
 // Vortex: every 7 seconds a pulse slows the towers around it.
-// MATCH 0x538678 _ZN18CSlowTowersAbilityC2EP13BattleSystemsP6CBloonjiNSt6__ndk16vectorIfNS4_9allocatorIfEEEENS5_IiNS6_IiEEEE
+// MATCH 0x538110 _GLOBAL__sub_I_SlowTowersAbility.cpp
+// MATCH 0x538678 _ZN18CSlowTowersAbilityC2EP19CGameSystemPointersP6CBloonjiNSt6__ndk16vectorIfNS4_9allocatorIfEEEENS5_IiNS6_IiEEEE
 // MATCH 0x538b6c _ZN18CSlowTowersAbilityD2Ev
 // MATCH 0x538c64 _ZThn32_N18CSlowTowersAbilityD1Ev
 // MATCH 0x538c6c _ZN18CSlowTowersAbilityD0Ev
@@ -19,32 +20,46 @@
 #include "../constants/pixel_formats.h"
 #include "../constants/easing_names.h"
 #include "bloon_ability.h"
-#include "bloon_manager.h"
 #include "weapon_task.h"
 #include "tower_manager.h"
 
 struct CShader;
 CShader *LoadShader(const std::string &name, const std::string &vertex, const std::string &fragment);  // 0xc6da64
-extern CShader *cutoutShader __attribute__((visibility("hidden")));  // 0xba6d70
+struct Shaders {
+  void *unknown0[4];
+  CShader *cutout;             // +0x20
+};
+extern __attribute__((visibility("hidden"))) Shaders shaders;        // 0xba6d50
+
+// FNV-1a, with its start and its prime as arguments. Nothing in this file reads the value.
+unsigned long HashText(const char *text, unsigned start = 0x811c9dc5, unsigned prime = 0x1000193);  // 0x83d424
+static const unsigned long kCutoutHash = HashText("default_cutout");
+
+static inline void Free(AffectedTower t) {
+  t.tower->modifiers.Remove(1, t.modifier);
+  t.effect->UseMatrixOf(0);
+  delete t.effect;
+}
 
 const float kSlowTime = 6;
 const float kPulseTime = 7;
 
 // The higher the boss level, the weaker the slowdown: every level adds 0.01 to the factor.
-CSlowTowersAbility::CSlowTowersAbility(BattleSystems *s, CBloon *b, unsigned t, int c, std::vector<float> v,
+CSlowTowersAbility::CSlowTowersAbility(CGameSystemPointers *s, CBloon *b, unsigned t, int c, std::vector<float> v,
                                        std::vector<int> r)
     : CBloonAbility(s, b, t), health(b->health), levels(c), level(0), radii(r), scales(v), left(0) {
   CObserver<CTowerRemovedEvent>::Observe(s->events);
   maxHealth = systems->boss->health;
-  level = levels + (-health / maxHealth) * levels;
-  int round = systems->boss->round;
+  level = levels - health / maxHealth * levels;
+  int round = systems->boss->level;
   for (size_t i = 0; i < scales.size(); ++i) scales[i] += round / 100.f;
   LoadShader("default_cutout", "", "");
-  sprite = std::auto_ptr<CCompoundSprite>(new CCompoundSprite(
+  sprite.reset(new CCompoundSprite(
       Vec2(0, 0), s->textures->GetCompoundSprite("Assets/JSON/WeaponSprites/", "SupplyDropAbility.json", true), 0));
   sprite->visible = false;
   sprite->SetScale(Vec2(2, 2));
-  sprite->SetShader(cutoutShader);
+  CShader *shader = shaders.cutout;
+  sprite->SetShader(shader);
 }
 
 // Doesn't take the slowdown off the towers.
@@ -60,7 +75,7 @@ void CSlowTowersAbility::Update(const float &dt) {
     Pulse();
     left = kPulseTime;
   }
-  if (sprite.get()) {
+  if (sprite) {
     sprite->Update(dt);
     if (sprite->timeline->state == 0) sprite->visible = false;
   }
@@ -68,7 +83,8 @@ void CSlowTowersAbility::Update(const float &dt) {
 
 // A new level frees all towers.
 void CSlowTowersAbility::UpdateLevel() {
-  int now = (-fmaxf(bloon->health, 0) / maxHealth) * levels + levels;
+  float h = Positive(bloon->health);
+  int now = levels - h / maxHealth * levels;
   if (level != now) {
     level = now;
     if (slowed.size())
@@ -137,7 +153,11 @@ void CSlowTowersAbility::Slow(CBaseTower *tower) {
 void CSlowTowersAbility::On(CTowerRemovedEvent *event, bool *stop) {
   for (std::vector<AffectedTower>::iterator i = slowed.begin(); i != slowed.end(); ++i)
     if (i->tower == event->tower) {
-      Free(*i);
+      int id = i->modifier;
+      CCompoundSprite *effect = i->effect;
+      event->tower->modifiers.Remove(1, id);
+      effect->UseMatrixOf(0);
+      delete effect;
       slowed.erase(i);
       break;
     }
