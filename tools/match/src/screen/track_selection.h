@@ -55,6 +55,8 @@ public:
   void Remove(CBaseScrollerItem *item);            // 0x7971e0
   void SetLimit(int limit, Vec2 margin);           // 0x797818
   void SetOrder(IScrollerOrder *o);                // 0x797910
+  void Delete(int i);                              // 0x7972b0
+  void SetCanScroll(bool on);                      // 0x797a98
 
   char padc8[0xf8 - 0xc8];
   std::vector<CBaseScrollerItem *> items;          // +0xf8

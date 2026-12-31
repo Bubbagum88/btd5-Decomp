@@ -1,5 +1,5 @@
 // The card of a random or special mission: what it allows, what it pays and how its game starts.
-// MATCH 0x4f3a60 _ZN17CMissionInfoPanelC2EP19CGameSystemPointersRKN5boost10shared_ptrI5CFontEES7_S7_
+// MATCH 0x4f3a60 _ZN17CMissionInfoPanelC2EP19CGameSystemPointersN5boost10shared_ptrI5CFontEES5_S5_
 // MATCH 0x4f4120 _ZN17CMissionInfoPanelD2Ev
 // MATCH 0x4f43a4 _ZN17CMissionInfoPanelD0Ev
 // MATCH 0x4f43bc _ZN17CMissionInfoPanel9SetRandomEi
@@ -27,8 +27,8 @@
 #define PANEL_FILE "Game/Objects/UI/MissionInfoPanel.cpp"
 #define LOG(line, ...) Logger::Get().Log(PANEL_FILE, __PRETTY_FUNCTION__, line, __VA_ARGS__)
 
-CMissionInfoPanel::CMissionInfoPanel(CGameSystemPointers *s, const boost::shared_ptr<CFont> &textFont,
-                                     const boost::shared_ptr<CFont> &rewardFont, const boost::shared_ptr<CFont> &smallFont)
+CMissionInfoPanel::CMissionInfoPanel(CGameSystemPointers *s, boost::shared_ptr<CFont> textFont, boost::shared_ptr<CFont> rewardFont,
+                                     boost::shared_ptr<CFont> smallFont)
     : unavailable(false), systems(s), fonts(s->fonts), textures(s->textures), delegate(0), smallFont(smallFont), thumb(0), type(0),
       quest(0), mode(kMedium), rank(0), inventory(0) {
   packet = new SGameScreenPacket;

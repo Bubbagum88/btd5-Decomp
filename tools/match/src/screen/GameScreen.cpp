@@ -2468,7 +2468,7 @@ void CGameScreen::ReportProgress() {
       list.push_back(a);
     }
   }
-  unsigned specials = profile->CountSpecialsWon();
+  unsigned specials = profile->CountQuestsSeen();
   a.unknown1c = std::min(specials, 0x7fffffffu);
   a.percent = (float)(specials / 10) * 100;
   a.id = "CgkIg-LfnpgSEAIQCg";
