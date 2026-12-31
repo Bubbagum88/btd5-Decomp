@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x704de4 _GLOBAL__sub_I_BezierCurve.cpp
 // MATCH 0x704f20 _ZN12CBezierCurveC2Ev
 // MATCH 0x704f3c _ZN12CBezierCurveC2ERK4Vec2S2_S2_S2_
 // MATCH 0x704f6c _ZN12CBezierCurve8GetPointEf
@@ -6,13 +7,9 @@
 // MATCH 0x705234 _ZN12CBezierCurve9GetLengthEv
 // MATCH 0x7052b4 _ZN12CBezierCurve6RotateEf
 // MATCH 0x7054c8 _ZN12CBezierCurve5ScaleEf
-// MATCH 0x7059b0 _GLOBAL__sub_I_BezierCurve.cpp
 // Order only: two instructions in GetPoint, three multiplications and the sum of squares in Build.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
-#include "../constants/pixel_formats.h"
-#include "../constants/empty_string.h"
-#include "../constants/easing_names.h"
 #include <math.h>
 #include "bezier_curve.h"
 

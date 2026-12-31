@@ -1,5 +1,6 @@
 // BTD5
 // MATCH 0x3d1344 _ZN16CTargetingFilterC2ERKS_
+// MATCH 0x58ee1c _GLOBAL__sub_I_GoToTargetMovement.cpp
 // MATCH 0x58f360 _ZN19CGoToTargetMovementC2Ev
 // MATCH 0x58f3d0 _ZN19CGoToTargetMovementD2Ev
 // MATCH 0x58f41c _ZN19CGoToTargetMovementD0Ev
@@ -7,7 +8,6 @@
 // MATCH 0x58f4fc _ZN19CGoToTargetMovement5OnHitEP6CBloon
 // MATCH 0x58f6f8 _ZN19CGoToTargetMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
 // MATCH 0x58f750 _ZN19CGoToTargetMovement6UpdateERKf
-// MATCH 0x58fd54 _GLOBAL__sub_I_GoToTargetMovement.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"

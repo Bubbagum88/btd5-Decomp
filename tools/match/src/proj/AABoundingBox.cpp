@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x745990 _GLOBAL__sub_I_AABoundingBox.cpp
 // MATCH 0x745ae0 _ZN15AABoundingBox2DC2ERK9PlaceRect
 // MATCH 0x745b2c _ZN15AABoundingBox2D9GetScaledE4Vec2P21CBoundingGeometryBase
 // MATCH 0x745bf4 _ZNK15AABoundingBox2D8ContainsERK4Vec2
@@ -9,6 +10,8 @@
 // MATCH 0x746168 _ZN15AABoundingBox2DD0Ev
 // MATCH 0x74616c _ZNK15AABoundingBox2D7GetKindEv
 // The rectangle that others can hit.
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
 #include "geometry.h"
 #include "assert_reporter.h"
 #include <math.h>

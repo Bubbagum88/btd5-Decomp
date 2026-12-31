@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x57abb8 _GLOBAL__sub_I_RBELimitedProjectile.cpp
 // MATCH 0x57b0fc _ZN21CRBELimitedProjectileC2ERK4Vec2P11SSpriteInfoP14CWeaponFactory
 // MATCH 0x57b13c _ZN21CRBELimitedProjectileC2ERK4Vec2P18SCompoundSpriteDefP14CWeaponFactory
 // MATCH 0x57b17c _ZN21CRBELimitedProjectileD2Ev
@@ -10,14 +11,12 @@
 // MATCH 0x57b1e0 _ZNK21CRBELimitedProjectile5CloneEv
 // MATCH 0x57b428 _ZN21CRBELimitedProjectile3HitEP6CBloon
 // MATCH 0x57b69c _ZN21CRBELimitedProjectile6FinishEv
-// MATCH 0x57bd24 _GLOBAL__sub_I_RBELimitedProjectile.cpp
 // Takes a limited amount of RBE (the Bloonchipper kind).
-#include "../constants/pixel_formats.h"
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
+#include "../constants/pixel_formats.h"
 #include "../constants/easing_names.h"
-#include "../constants/effect_names.h"
 #include "movement.h"
 
 CRBELimitedProjectile::CRBELimitedProjectile(const Vec2 &at, SSpriteInfo *info, CWeaponFactory *w)

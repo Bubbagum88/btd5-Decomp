@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x593d5c _GLOBAL__sub_I_TargetMovement.cpp
 // MATCH 0x5942a8 _ZN15CTargetMovementC2Ev
 // MATCH 0x594324 _ZN15CTargetMovementD2Ev
 // MATCH 0x5943bc _ZThn24_N15CTargetMovementD1Ev
@@ -21,9 +22,11 @@
 // MATCH 0x5947c8 _ZN15CTargetMovement6UpdateERKf
 // MATCH 0x594b88 _ZN15CTargetMovement10FindTargetEv
 // MATCH 0x59512c _ZN15CTargetMovement9GetTargetEv
-// MATCH 0x595258 _GLOBAL__sub_I_TargetMovement.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
+#include "../constants/pixel_formats.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
 #include <math.h>
 #include "movement.h"
 

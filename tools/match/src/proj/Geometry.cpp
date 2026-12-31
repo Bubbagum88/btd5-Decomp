@@ -1,10 +1,9 @@
 // BTD5
+// MATCH 0x70c244 _GLOBAL__sub_I_Geometry.cpp
 // MATCH 0x70c380 _Z12CirclesTouchRK4Vec2RKfS1_S3_
 // MATCH 0x70c3b4 _Z10RayTouchesRK4Vec2S1_S1_RKf
-// MATCH 0x70c5c0 _GLOBAL__sub_I_Geometry.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
-#include "../constants/empty_string.h"
 #include "vec2.h"
 
 bool CirclesTouch(const Vec2 &a, const float &radiusA, const Vec2 &b, const float &radiusB) {

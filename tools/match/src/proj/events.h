@@ -82,6 +82,13 @@ class CTowerRemovedEvent : public IEvent {
 public:
   CBaseTower *tower;
 };
+class CTowerMovedEvent : public IEvent {
+public:
+  CTowerMovedEvent(CBaseTower *t, bool c, float x) : tower(t), carried(c), fromX(x) {}
+  CBaseTower *tower;
+  bool carried;                // +0x10, by a Chinook
+  float fromX;                 // +0x14
+};
 class CRoundEndedEvent : public IEvent {
 public:
   int round;                   // +0x8

@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x760c6c _GLOBAL__sub_I_ShapeHelper.cpp
 // NEAR  0x760da8 _Z14BoxMeetsCircleRK15AABoundingBox2DRK16BoundingCircle2D
 // NEAR  0x760f40 _Z15LineMeetsCircleRK4Vec2S1_bS1_RKfRNSt6__ndk16vectorIS_NS4_9allocatorIS_EEEE
 // MATCH 0x76122c _Z12CirclesTouchRK4Vec2RKfS1_S3_
@@ -9,11 +10,9 @@
 // MATCH 0x76136c _Z8IsInRectRK4Vec2S1_S1_
 // MATCH 0x7613ac _Z8IsInRectRK4Vec2S1_S1_RKf
 // MATCH 0x761400 _Z13ClosestOnLineRK4Vec2S1_S1_b
-// MATCH 0x76160c _GLOBAL__sub_I_ShapeHelper.cpp
 // Points, rectangles, lines and circles that touch.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
-#include "../constants/empty_string.h"
 #include "geometry.h"
 #include "assert_reporter.h"
 #include <math.h>

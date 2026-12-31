@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x438b78 _GLOBAL__sub_I_TargetingFilter.cpp
 // NEAR  0x4390bc _ZNK21CBloonTargetingFilter3GetEPKvi
 // MATCH 0x439168 _ZNK21CTowerTargetingFilter3GetEPKvi
 // MATCH 0x439180 _ZNK21CEnabledSubtaskFilter3GetEPKvi
@@ -7,6 +8,11 @@
 // MATCH 0x4392e4 _ZN16CTargetingFilter5ClearEv
 // MATCH 0x4392f8 _ZN16CTargetingFilter6RemoveEiRK10FilterRule
 // MATCH 0x4393e8 _ZN16CTargetingFilter3AddEiRK10FilterRule
+#include "../constants/pixel_formats.h"
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
 #include "targeting_filter.h"
 #include "bloon.h"
 #include <algorithm>

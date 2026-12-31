@@ -1,12 +1,7 @@
 // BTD5
 // MATCH 0x36c170 _ZNSt6__ndk127__tree_balance_after_insertIPNS_16__tree_node_baseIPvEEEEvT_S5_
-// MATCH 0x39c7f8 _ZN6IEventD2Ev
-// MATCH 0x39c800 _ZN6IEvent7CanWaitEv
 // MATCH 0x3bb038 _ZNSt6__ndk16__treeINS_12__value_typeIifEENS_19__map_value_compareIiS2_NS_4lessIiEELb1EEENS_9allocatorIS2_EEE14__assign_multiINS_21__tree_const_iteratorIS2_PNS_11__tree_nodeIS2_PvEElEEEEvT_SH_
 // MATCH 0x3fab20 _ZNSt6__ndk16vectorI10FilterRuleNS_9allocatorIS1_EEE6assignIPS1_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsIS8_E9referenceEEE5valueEvE4typeES8_S8_
-// MATCH 0x4b4c58 _ZN9CObserverI18CTowerRemovedEventE7ReceiveEP6IEventPb
-// MATCH 0x4b4c98 _ZN9CObserverI18CTowerRemovedEventE11ManagerGoneEv
-// MATCH 0x4b4ca0 _ZN9CObserverI18CTowerRemovedEventE2OnEPS0_
 // MATCH 0x4b99b0 _ZN9CObserverI18CTowerRemovedEventED2Ev
 // MATCH 0x4b99ec _ZN9CObserverI18CTowerRemovedEventED0Ev
 // MATCH 0x4b9a28 _ZN9CObserverI18CTowerRemovedEventE2OnEPS0_Pb
@@ -20,6 +15,7 @@
 // MATCH 0x573634 _ZN11CProjectile12SetDirectionE4Vec2
 // MATCH 0x573688 _ZNK11CProjectile12GetDirectionEv
 // MATCH 0x573694 _ZN11CProjectile9GetTargetEv
+// MATCH 0x577f90 _GLOBAL__sub_I_Projectile.cpp
 // MATCH 0x578b18 _Z9NextHitIdv
 // MATCH 0x578b2c _ZN11CProjectileC2E4Vec2P11SSpriteInfoP14CWeaponFactory
 // MATCH 0x578d14 _ZN11CProjectileC2E4Vec2P18SCompoundSpriteDefP14CWeaponFactory
@@ -47,13 +43,14 @@
 // MATCH 0x57a49c _ZN11CProjectile6ArriveEv
 // MATCH 0x57a5a8 _ZN11CProjectile6FinishEv
 // MATCH 0x57a6e0 _ZN16CBloonSparkEventD0Ev
-// MATCH 0x57abb8 _GLOBAL__sub_I_Projectile.cpp
 // What a weapon shoots.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
 #include "../constants/pixel_formats.h"
 #include "../constants/easing_names.h"
+#include "../constants/social_urls.h"
+#include "../constants/sound_names.h"
 #include "assert_reporter.h"
 #include "movement.h"
 

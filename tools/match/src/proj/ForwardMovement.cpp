@@ -1,16 +1,17 @@
 // BTD5
+// MATCH 0x58df6c _GLOBAL__sub_I_ForwardMovement.cpp
 // MATCH 0x58e538 _ZN16CForwardMovementC2Ev
 // MATCH 0x58e58c _ZN16CForwardMovementD2Ev
 // MATCH 0x58e590 _ZN16CForwardMovementD0Ev
 // MATCH 0x58e5a8 _ZNK16CForwardMovement5CloneEv
 // MATCH 0x58e5e8 _ZN16CForwardMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
 // MATCH 0x58e768 _ZN16CForwardMovement6UpdateERKf
-// MATCH 0x58ee1c _GLOBAL__sub_I_ForwardMovement.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
 #include "../constants/pixel_formats.h"
 #include "../constants/easing_names.h"
+#include "../constants/effect_names.h"
 #include "movement.h"
 
 CForwardMovement::CForwardMovement()

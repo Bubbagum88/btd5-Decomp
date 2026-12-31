@@ -1,5 +1,5 @@
 // BTD5
-// MATCH 0x4b2c18 _ZN12SPursuitInfoD2Ev
+// MATCH 0x4b54ec _GLOBAL__sub_I_PursuitInfo.cpp
 // MATCH 0x4b576c _ZN12SPursuitInfo2OnEP18CBloonEscapedEventPb
 // MATCH 0x4b5814 _ZN12SPursuitInfo2OnEP17CBloonPoppedEventPb
 // MATCH 0x4b5834 _ZThn16_N12SPursuitInfo2OnEP17CBloonPoppedEventPb
@@ -14,6 +14,10 @@
 // MATCH 0x4b5bbc _ZThn32_N12SPursuitInfoD1Ev
 // MATCH 0x4b5c5c _ZThn32_N12SPursuitInfoD0Ev
 // The bloon that an aircraft hunts: what happens to it when the bloon is popped, upgraded or gone.
+#include "../constants/pixel_formats.h"
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/empty_string.h"
 #include "aircraft.h"
 
 SPursuitInfo::SPursuitInfo() : target(0), aircraft(0) {}

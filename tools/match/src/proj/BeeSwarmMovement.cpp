@@ -1,5 +1,5 @@
 // BTD5
-// MATCH 0x3c639c _ZN16CTargetingFilterD2Ev
+// MATCH 0x58c6a0 _GLOBAL__sub_I_BeeSwarmMovement.cpp
 // MATCH 0x58cbec _ZN17CBeeSwarmMovementC2Ev
 // MATCH 0x58cc54 _ZN17CBeeSwarmMovementD2Ev
 // MATCH 0x58ccec _ZThn24_N17CBeeSwarmMovementD1Ev
@@ -22,13 +22,11 @@
 // MATCH 0x58d394 _ZN17CBeeSwarmMovement6UpdateERKf
 // MATCH 0x58d724 _ZN17CBeeSwarmMovement10FindTargetEv
 // MATCH 0x58da20 _ZN17CBeeSwarmMovement9GetTargetEv
-// MATCH 0x58df6c _GLOBAL__sub_I_BeeSwarmMovement.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
-#include "../constants/empty_string.h"
 #include "../constants/pixel_formats.h"
+#include "../constants/empty_string.h"
 #include "../constants/easing_names.h"
-#include "../constants/effect_names.h"
 #include "movement.h"
 
 // 0 to 1 and -1 to 1, from the tower's numbers.

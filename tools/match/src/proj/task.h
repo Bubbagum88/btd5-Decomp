@@ -46,6 +46,10 @@ public:
   void Collide(CProjectile *projectile);           // 0x402fb0
   void GetBloonsInRange(Vec2 at, float range, std::vector<CBloon *> &out);  // 0x400bf4
   char pad0[0x30];
+  CBloon *FindFirst();                             // 0x40069c
+  CBloon *FindLast(const Vec2 &at, float range);   // 0x3ffe5c
+  CBloon *FindClosest(Vec2 at, float range);       // 0x4008a4
+  CBloon *FindStrongest();                         // 0x4011b4
   CBloonTargetingFilter *filter;  // +0x30, of the next search
   CBloonTargetingFilter noFilter; // +0x38
   char pad70[0x3060];
@@ -73,6 +77,41 @@ public:
   void GetChildren(const CWeaponTask *task, std::vector<CWeaponTask *> &out, CTargetingFilter *filter);  // 0x3eebdc
 };
 
+class CPath;
+class CBaseTower;
+class CAircraftManager {
+public:
+  virtual ~CAircraftManager();
+  CPath *MakePath();                               // 0x3fd208
+  std::vector<CBaseTower *> objects;  // +0x8
+};
+class CTowerManager {
+public:
+  CBaseTower *Find(int id);                        // 0x440a60
+};
+// Ground that something stands on, or is about to.
+class CMapMaskModifier {
+public:
+  virtual ~CMapMaskModifier();
+  char pad8[0x28];
+};
+class CCircleMapMaskModifier : public CMapMaskModifier {
+public:
+  CCircleMapMaskModifier(const Vec2 &at, float radius, int ground);        // 0x555aa0
+  float radius;                       // +0x30
+};
+class CAreaMapMaskModifier : public CMapMaskModifier {
+public:
+  CAreaMapMaskModifier(const Vec2 &at, const Vec2 &size, int ground);      // 0x555d10
+  Vec2 size;                          // +0x30
+};
+class CMap {
+public:
+  Vec2 KeepInside(const Vec2 &at) const;           // 0x456b70
+  void AddModifier(CMapMaskModifier *m);           // 0x4563a0
+  void RemoveModifier(CMapMaskModifier *m);        // 0x4574cc
+};
+
 struct SBattleMode {
   char pad0[0x80];
   int kind;                    // +0x80
@@ -85,11 +124,16 @@ struct BattleSystems {
   char padd0[0x10];
   CBloonManager *bloons;       // +0xe0
   CWeaponTaskManager *tasks;   // +0xe8
-  char padf0[0x50];
+  CTowerManager *towers;       // +0xf0
+  char padf8[0x10];
+  CAircraftManager *aircraft;  // +0x108
+  char pad110[0x30];
   CWeaponFactory *weapons[2];  // +0x140, one for each side
   char pad150[0x38];
   SBattleMode *mode;           // +0x188
-  char pad190[0x20];
+  char pad190[8];
+  CMap *map;                   // +0x198
+  char pad1a0[0x10];
   CTrackScreen *track;         // +0x1b0
 };
 
@@ -129,13 +173,15 @@ public:
   virtual void vf10();
   virtual void vf11();
   virtual void vf12();
-  virtual void vf13();
+  virtual float AircraftSpeed(const float &v) const;       // slot 13
   virtual float ProjectileSpeed(const float &v) const;     // slot 14
   virtual void vf15();
   virtual void vf16();
   virtual void vf17();
   virtual void vf18();
   virtual unsigned MotionCurveLoops(const float &v) const; // slot 19
+  bool CanTargetCamo(const bool &v) const;         // 0x4bd13c
+  float PlacementSize(const float &v) const;       // 0x4bda84
   int PoppingPower(const float &v) const;          // 0x4bcc94
   int Pierce(const float &v) const;                // 0x4bcd50
   float ProjectileLifetime(const float &v) const;  // 0x4bc714
@@ -150,20 +196,75 @@ public:
   CWeapon *GetWeapon() const;                      // 0x4befc4
 };
 
-class CBaseTower : public CBasePositionableObject {
+struct AimList {
+  struct Aim {
+    Aim(int i, Vec2 o) : id(i), offset(o) {}
+    int id;
+    Vec2 offset;
+  };
+  char pad0[0x18];
+  std::vector<Aim> aims;              // +0x18
+  std::vector<Aim> homes;             // +0x30, where aircraft stay
+};
+class CBaseTower : public CBasePositionableObject,
+                   public CObserver<CBloonEscapedEvent>,
+                   public CObserver<CTowerRemovedEvent> {
 public:
+  CBaseTower();                                    // 0x4b67e8
+  virtual ~CBaseTower();                           // 0x4b6b50
+  virtual void Update(const float &dt);            // 0x4b7da0
+  virtual void OnRemoved();                        // slot 48
+  virtual int GetPops() const;                     // 0x4b77f0, slot 49
+  virtual void SetPops(int n) { pops = n; }        // slot 50
+  virtual void AddPops(int n, CBloon *bloon);      // 0x4b718c, slot 51
+  virtual void On(CBloonEscapedEvent *event, bool *stop);  // 0x4b9594
+  virtual void On(CTowerRemovedEvent *event, bool *stop);  // 0x4b77f8
+  virtual void SendAim(AimList &out);              // 0x4b976c, slot 54
+
+  void Start();                                    // 0x4b74f4
+  void Finish();                                   // 0x4b6e84
+  void DrawTower();                                // 0x4b8f20
+  void ShowRange(bool show);                       // 0x4b793c
+  void RemoveMade(CBaseTower *t);                  // 0x4b934c
+  Vec2 GetMuzzle() const;                          // 0x4b7cec
   unsigned NextRandom();                           // 0x4b98c4
   float NextRandomUnit() { return NextRandom() / (float)RAND_MAX; }
-  void AddUser() { ++users; }                      // 0x4b67c8
+  void AddUser();                                  // 0x4b67c8
+  void RemoveUser();                               // 0x4b67d8
   float GetWeaponRange();                          // 0x4b8b58
+  const CModifierStack &GetModifiers() const { return modifiers; }
   Vec2 GetAim() const { return aim; }
-  char padc8[0x34];
+  bool CanTargetCamo() const { return modifiers.CanTargetCamo(canTargetCamo); }
+  float GetWidth() const { return modifiers.PlacementSize(width); }
+  float GetHeight() const { return modifiers.PlacementSize(height); }
+
+  char pade8[8];
+  BattleSystems *systems;     // +0xf0
+  char padf8[4];
   int users;                  // +0xfc
-  char pad100[0x40];
+  int towerId;                // +0x100
+  char pad104[0x10];
+  bool active;                // +0x114
+  std::vector<CBaseTower *> made;  // +0x118, aircraft that it sent out
+  int pops;                   // +0x130
+  char pad134[3];
+  bool unknown137;            // +0x137, off while a Chinook carries it
+  char pad138[8];
   CBaseTower *spotter;        // +0x140, what an aircraft came from
-  char pad148[0x98];
+  char pad148[0x3c];
+  bool removed;               // +0x184
+  char pad185[0x1b];
+  CModifierStack modifiers;   // +0x1a0
+  char pad1c8[6];
+  bool isRound;               // +0x1ce
+  float radius;               // +0x1d0
+  float width, height;        // +0x1d4
   std::vector<CWeaponSlot *> weapons;  // +0x1e0
-  char pad1f8[0x24];
+  char pad1f8[4];
+  int targetMode;             // +0x1fc
+  char pad200[0x18];
+  bool canTargetCamo;         // +0x218
+  bool turns;                 // +0x219, points where it flies or shoots
   Vec2 aim;                   // +0x21c, where the player points
   char pad224[0xd0];
   int GetSide() const { return side; }

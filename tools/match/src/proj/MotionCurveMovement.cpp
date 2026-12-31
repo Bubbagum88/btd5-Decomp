@@ -1,6 +1,7 @@
 // BTD5
 // MATCH 0x4b4f74 _ZNSt6__ndk114__split_bufferI12CBezierCurveRNS_9allocatorIS1_EEED2Ev
 // MATCH 0x4b4fe0 _ZNSt6__ndk16vectorI12CBezierCurveNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
+// MATCH 0x58fd54 _GLOBAL__sub_I_MotionCurveMovement.cpp
 // MATCH 0x590298 _ZN20CMotionCurveMovementC2Ev
 // MATCH 0x5902f0 _ZN20CMotionCurveMovementD2Ev
 // MATCH 0x590364 _ZN20CMotionCurveMovementD0Ev
@@ -10,13 +11,11 @@
 // MATCH 0x59061c _ZN20CMotionCurveMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
 // MATCH 0x590744 _ZN20CMotionCurveMovement6UpdateERKf
 // MATCH 0x590964 _ZNSt6__ndk16vectorI12CBezierCurveNS_9allocatorIS1_EEE18__construct_at_endIPS1_EENS_9enable_ifIXsr27__is_cpp17_forward_iteratorIT_EE5valueEvE4typeES8_S8_m
-// MATCH 0x590ff8 _GLOBAL__sub_I_MotionCurveMovement.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
-#include "../constants/pixel_formats.h"
 #include "../constants/empty_string.h"
+#include "../constants/pixel_formats.h"
 #include "../constants/easing_names.h"
-#include "../constants/social_urls.h"
 #include "movement.h"
 
 

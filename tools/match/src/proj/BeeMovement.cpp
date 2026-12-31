@@ -1,22 +1,5 @@
 // BTD5
-// MATCH 0x451098 _ZN9CObserverI17CBloonPoppedEventE7ReceiveEP6IEventPb
-// MATCH 0x4510d8 _ZN9CObserverI17CBloonPoppedEventE11ManagerGoneEv
-// MATCH 0x4510e0 _ZN9CObserverI17CBloonPoppedEventE2OnEPS0_
-// MATCH 0x4510e4 _ZN9CObserverI17CBloonPoppedEventED2Ev
-// MATCH 0x451120 _ZN9CObserverI17CBloonPoppedEventED0Ev
-// MATCH 0x45115c _ZN9CObserverI17CBloonPoppedEventE2OnEPS0_Pb
-// MATCH 0x4b4c0c _ZN9CObserverI18CBloonEscapedEventE7ReceiveEP6IEventPb
-// MATCH 0x4b4c4c _ZN9CObserverI18CBloonEscapedEventE11ManagerGoneEv
-// MATCH 0x4b4c54 _ZN9CObserverI18CBloonEscapedEventE2OnEPS0_
-// MATCH 0x4b4ca4 _ZN9CObserverI19CBloonUpgradedEventED2Ev
-// MATCH 0x4b4ce0 _ZN9CObserverI19CBloonUpgradedEventED0Ev
-// MATCH 0x4b4d1c _ZN9CObserverI19CBloonUpgradedEventE7ReceiveEP6IEventPb
-// MATCH 0x4b4d5c _ZN9CObserverI19CBloonUpgradedEventE11ManagerGoneEv
-// MATCH 0x4b4d64 _ZN9CObserverI19CBloonUpgradedEventE2OnEPS0_Pb
-// MATCH 0x4b4d70 _ZN9CObserverI19CBloonUpgradedEventE2OnEPS0_
-// MATCH 0x4b4d74 _ZN9CObserverI18CBloonEscapedEventED2Ev
-// MATCH 0x4b4db0 _ZN9CObserverI18CBloonEscapedEventED0Ev
-// MATCH 0x4b4dec _ZN9CObserverI18CBloonEscapedEventE2OnEPS0_Pb
+// MATCH 0x58b2e4 _GLOBAL__sub_I_BeeMovement.cpp
 // MATCH 0x58b830 _ZN12CBeeMovementC2Ev
 // MATCH 0x58b890 _ZN12CBeeMovementD2Ev
 // MATCH 0x58b928 _ZThn24_N12CBeeMovementD1Ev
@@ -38,7 +21,6 @@
 // MATCH 0x58be24 _ZN12CBeeMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
 // MATCH 0x58bfc4 _ZN12CBeeMovement6UpdateERKf
 // MATCH 0x58c1c4 _ZN12CBeeMovement9GetTargetEv
-// MATCH 0x58c6a0 _GLOBAL__sub_I_BeeMovement.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

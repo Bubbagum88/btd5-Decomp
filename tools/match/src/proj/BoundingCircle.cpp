@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x75ff78 _GLOBAL__sub_I_BoundingCircle.cpp
 // MATCH 0x7600b4 _ZN16BoundingCircle2DC2ERKfS1_S1_
 // MATCH 0x7600dc _ZN16BoundingCircle2D9GetScaledE4Vec2P21CBoundingGeometryBase
 // MATCH 0x7601a4 _ZNK16BoundingCircle2D8ContainsERK4Vec2
@@ -6,11 +7,9 @@
 // MATCH 0x7602d8 _ZNK16BoundingCircle2D10GetOutlineERNSt6__ndk16vectorI4Vec2NS0_9allocatorIS2_EEEE
 // MATCH 0x7604bc _ZN16BoundingCircle2DD0Ev
 // MATCH 0x7604c0 _ZNK16BoundingCircle2D7GetKindEv
-// MATCH 0x7605ec _GLOBAL__sub_I_BoundingCircle.cpp
 // The circle that others can hit.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
-#include "../constants/empty_string.h"
 #include "geometry.h"
 #include "assert_reporter.h"
 #include <math.h>

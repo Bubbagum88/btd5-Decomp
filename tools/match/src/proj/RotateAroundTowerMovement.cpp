@@ -1,15 +1,15 @@
 // BTD5
+// MATCH 0x593158 _GLOBAL__sub_I_RotateAroundTowerMovement.cpp
 // MATCH 0x59369c _ZN26CRotateAroundTowerMovementC2Ev
 // MATCH 0x5936dc _ZN26CRotateAroundTowerMovementD2Ev
 // MATCH 0x5936e0 _ZN26CRotateAroundTowerMovementD0Ev
 // MATCH 0x5936f8 _ZNK26CRotateAroundTowerMovement5CloneEv
 // MATCH 0x593738 _ZN26CRotateAroundTowerMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
 // MATCH 0x5937a4 _ZN26CRotateAroundTowerMovement6UpdateERKf
-// MATCH 0x593d5c _GLOBAL__sub_I_RotateAroundTowerMovement.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
-#include "../constants/pixel_formats.h"
 #include "../constants/empty_string.h"
+#include "../constants/pixel_formats.h"
 #include "../constants/easing_names.h"
 #include "movement.h"
 
