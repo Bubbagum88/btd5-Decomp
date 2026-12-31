@@ -9,10 +9,10 @@
 // MATCH 0xa3c8d0 _ZThn400_N11CProjectileD0Ev
 // MATCH 0xa3c8f8 _ZThn416_N11CProjectileD0Ev
 // MATCH 0xa3c920 _ZNK11CProjectile5CloneEv
-// MATCH 0xa3cbb8 _ZN11CProjectile2OnEP18CTowerRemovedEventPb
-// MATCH 0xa3cbe0 _ZThn416_N11CProjectile2OnEP18CTowerRemovedEventPb
-// MATCH 0xa3cc0c _ZN11CProjectile2OnEP16CRoundEndedEventPb
-// MATCH 0xa3cc80 _ZThn400_N11CProjectile2OnEP16CRoundEndedEventPb
+// MATCH 0xa3cbb8 _ZN11CProjectile11HandleEventEP18CTowerRemovedEventRb
+// MATCH 0xa3cbe0 _ZThn416_N11CProjectile11HandleEventEP18CTowerRemovedEventRb
+// MATCH 0xa3cc0c _ZN11CProjectile11HandleEventEP16CRoundEndedEventRb
+// MATCH 0xa3cc80 _ZThn400_N11CProjectile11HandleEventEP16CRoundEndedEventRb
 // MATCH 0xa3ccf8 _ZN11CProjectile4FireEP6CBloon5CVec2S2_
 // MATCH 0xa3d124 _ZN11CProjectile11GetSubtasksERKNSt6__ndk16vectorIiNS0_9allocatorIiEEEERNS1_IP11CWeaponTaskNS2_IS8_EEEE
 // MATCH 0xa3d4dc _ZN11CProjectile9SetSpriteEP11SSpriteInfo
@@ -147,11 +147,11 @@ CWeaponTask *CProjectile::Clone() const {
   return p;
 }
 
-void CProjectile::On(CTowerRemovedEvent *event, bool *stop) {
+void CProjectile::HandleEvent(CTowerRemovedEvent *event, bool &stop) {
   if (endsWithTower && event->tower == tower) Finish();
 }
 
-void CProjectile::On(CRoundEndedEvent *event, bool *stop) {
+void CProjectile::HandleEvent(CRoundEndedEvent *event, bool &stop) {
   if (refills) {
     pierce += refill;
     if (pierce > mostPierce) pierce = mostPierce;

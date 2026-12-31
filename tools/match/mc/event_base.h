@@ -12,7 +12,7 @@ class CEventManager;
 class IObserver {
 public:
   virtual ~IObserver() {}
-  virtual void Receive(IEvent *event, bool *stop) = 0;
+  virtual void Receive(IEvent *event, bool &stop) = 0;
   virtual void ManagerGone() = 0;
 };
 

@@ -95,56 +95,13 @@ public:
   CGameProfile *profile;                           // +0x6a0
 };
 
-class CSpriteButton;
-class IButtonDelegate {
-public:
-  IButtonDelegate();                               // 0xb6b738
-  virtual ~IButtonDelegate();                      // 0xb6b774
-  virtual void OnButton(CSpriteButton *button);
-  virtual void vf3();
-  virtual void vf4();
-  virtual void vf5();
-  virtual void vf6();
-  virtual void vf7();
-  char pad8[0x68];
-};
-class CBaseButton {
-public:
-  virtual ~CBaseButton();
-  virtual void button_vf2();
-  virtual void button_vf3();
-  virtual void button_vf4();
-  virtual void button_vf5();
-  virtual void button_vf6();
-  virtual void button_vf7();
-  virtual void button_vf8();
-  virtual void button_vf9();
-  virtual void button_vf10();
-  virtual void InputButton(const float &dt);
-  virtual void AddDelegate(void *delegate);
-  virtual void button_vf13();
-  virtual void button_vf14();
-  virtual void button_vf15();
-  virtual void button_vf16();
-  virtual void button_vf17();
-  virtual void button_vf18();
-  virtual void button_vf19();
-  virtual void DrawButton(int pass);
-  char pad8[0x100];
-};
-class CSpriteButton : public CBaseButton, public CBasePositionableObject {
-public:
-  virtual ~CSpriteButton();
-};
-
+#include "button_delegate.h"
 class CTowerPlacementDone : public IEvent {
 public:
   CTowerPlacementDone(CBaseTower *t, bool p) : tower(t), placed(p) {}
   CBaseTower *tower;                               // +0x8
   bool placed;                                     // +0x10
 };
-class CCloseGameScreensEvent : public IEvent {};
-class CWonGameEvent : public IEvent {};
 class CBeatBossEvent : public IEvent {};
 struct SManualTargetData : public IScreenData {
   SManualTargetData(CBaseTower *t) : tower(t), unknown10(false) {}
@@ -180,10 +137,10 @@ public:
   virtual void Input(const float &dt);             // 0xb027a8
   virtual void Draw();                             // 0xb02560
   virtual void OnButton(CSpriteButton *button);    // 0xb0390c
-  virtual void On(CCloseGameScreensEvent *event, bool *stop);  // 0xb04350
-  virtual void On(CLostGameEvent *event, bool *stop);          // 0xb043a4
-  virtual void On(CBeatBossEvent *event, bool *stop);          // 0xb043fc
-  virtual void On(CWonGameEvent *event, bool *stop);           // 0xb043d0
+  virtual void HandleEvent(CCloseGameScreensEvent *event, bool &stop);  // 0xb04350
+  virtual void HandleEvent(CLostGameEvent *event, bool &stop);          // 0xb043a4
+  virtual void HandleEvent(CBeatBossEvent *event, bool &stop);          // 0xb043fc
+  virtual void HandleEvent(CWonGameEvent *event, bool &stop);           // 0xb043d0
 
   void AddForbidden(const FloatRect &area);        // 0xb01194
   void Follow(bool fits);                          // 0xb011c4, the mouse

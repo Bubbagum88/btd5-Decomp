@@ -11,14 +11,14 @@
 // MATCH 0x9080a0 _ZNK16CVacStatusEffect5CloneEv
 // MATCH 0x908150 _ZNK16CVacStatusEffect7GetFlagEv
 // MATCH 0x908158 _ZN16CVacStatusEffect6UpdateERKf
-// MATCH 0x908358 _ZN16CVacStatusEffect2OnEP17CBloonPoppedEventPb
-// MATCH 0x9083e4 _ZThn56_N16CVacStatusEffect2OnEP17CBloonPoppedEventPb
-// MATCH 0x908470 _ZN16CVacStatusEffect2OnEP18CTowerRemovedEventPb
-// MATCH 0x90850c _ZThn72_N16CVacStatusEffect2OnEP18CTowerRemovedEventPb
+// MATCH 0x908358 _ZN16CVacStatusEffect11HandleEventEP17CBloonPoppedEventRb
+// MATCH 0x9083e4 _ZThn56_N16CVacStatusEffect11HandleEventEP17CBloonPoppedEventRb
+// MATCH 0x908470 _ZN16CVacStatusEffect11HandleEventEP18CTowerRemovedEventRb
+// MATCH 0x90850c _ZThn72_N16CVacStatusEffect11HandleEventEP18CTowerRemovedEventRb
 // MATCH 0x9085a8 _ZN16CVacStatusEffect8OnRemoveEv
-// MATCH 0x7b3044 _ZN9CObserverI17CBloonPoppedEventE7ReceiveEP6IEventPb
+// MATCH 0x7b3044 _ZN9CObserverI17CBloonPoppedEventE7ReceiveEP6IEventRb
 // MATCH 0x7b3080 _ZN9CObserverI17CBloonPoppedEventE11ManagerGoneEv
-// MATCH 0x877c28 _ZN9CObserverI18CTowerRemovedEventE7ReceiveEP6IEventPb
+// MATCH 0x877c28 _ZN9CObserverI18CTowerRemovedEventE7ReceiveEP6IEventRb
 // MATCH 0x877c64 _ZN9CObserverI18CTowerRemovedEventE11ManagerGoneEv
 #include "status_effect.h"
 
@@ -89,11 +89,11 @@ void CVacStatusEffect::Update(const float &dt) {
   }
 }
 
-void CVacStatusEffect::On(CBloonPoppedEvent *event, bool *) {
+void CVacStatusEffect::HandleEvent(CBloonPoppedEvent *event, bool &) {
   if (event->bloon == bloon) Release(1);
 }
 
-void CVacStatusEffect::On(CTowerRemovedEvent *event, bool *) {
+void CVacStatusEffect::HandleEvent(CTowerRemovedEvent *event, bool &) {
   if (event->tower == tower) {
     expired = true;
     if (bloon) Release(1);

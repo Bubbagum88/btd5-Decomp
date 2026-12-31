@@ -6,8 +6,8 @@
 // MATCH 0xa35514 _ZThn400_N16CCreateTowerTaskD0Ev
 // MATCH 0xa35590 _ZN16CCreateTowerTask4DrawEv
 // MATCH 0xa35594 _ZN16CCreateTowerTask4FireEP6CBloon5CVec2S2_
-// MATCH 0xa35d8c _ZN16CCreateTowerTask2OnEP18CTowerRemovedEventPb
-// MATCH 0xa35dac _ZThn400_N16CCreateTowerTask2OnEP18CTowerRemovedEventPb
+// MATCH 0xa35d8c _ZN16CCreateTowerTask11HandleEventEP18CTowerRemovedEventRb
+// MATCH 0xa35dac _ZThn400_N16CCreateTowerTask11HandleEventEP18CTowerRemovedEventRb
 // MATCH 0xa35dd0 _ZN16CCreateTowerTask6UpdateERKf
 // MATCH 0xa35e68 _ZN16CCreateTowerTask6FireAtERK5CVec2
 // MATCH 0xa35fa8 _ZNK16CCreateTowerTask5CloneEv
@@ -112,7 +112,7 @@ void CCreateTowerTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   if (playerPlaces) Finish();
 }
 
-void CCreateTowerTask::On(CTowerRemovedEvent *event, bool *stop) {
+void CCreateTowerTask::HandleEvent(CTowerRemovedEvent *event, bool &stop) {
   if (event->tower == made) Finish();
 }
 

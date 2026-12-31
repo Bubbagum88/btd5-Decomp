@@ -6,8 +6,8 @@
 // MATCH 0xa30c90 _ZThn400_N28CBloonSpawnedEventWeaponTaskD0Ev
 // MATCH 0xa30cb8 _ZNK28CBloonSpawnedEventWeaponTask5CloneEv
 // MATCH 0xa30d8c _ZN28CBloonSpawnedEventWeaponTask4FireEP6CBloon5CVec2S2_
-// MATCH 0xa30e28 _ZN28CBloonSpawnedEventWeaponTask2OnEP18CBloonSpawnedEventPb
-// NEAR  0xa30f14 _ZThn400_N28CBloonSpawnedEventWeaponTask2OnEP18CBloonSpawnedEventPb
+// MATCH 0xa30e28 _ZN28CBloonSpawnedEventWeaponTask11HandleEventEP18CBloonSpawnedEventRb
+// NEAR  0xa30f14 _ZThn400_N28CBloonSpawnedEventWeaponTask11HandleEventEP18CBloonSpawnedEventRb
 // MATCH 0xa31000 _ZN28CBloonSpawnedEventWeaponTask6UpdateERKf
 // MATCH 0xa31038 _ZN28CBloonSpawnedEventWeaponTask9GetTargetEv
 // MATCH 0x4e525c _GLOBAL__sub_I_BloonSpawnedEventWeaponTask.cpp
@@ -42,7 +42,7 @@ void CBloonSpawnedEventWeaponTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction
   systems->weapons->GetChildren(this, children, 0);
 }
 
-void CBloonSpawnedEventWeaponTask::On(CBloonSpawnedEvent *event, bool *stop) {
+void CBloonSpawnedEventWeaponTask::HandleEvent(CBloonSpawnedEvent *event, bool &stop) {
   if (done) return;
   target = event->bloon;
   if (!active) return;

@@ -185,5 +185,10 @@ public:
   int side;                                        // +0xd8, of the next tower
   boost::shared_ptr<void> shared;                  // +0xe0
   boost::mutex mutex;                              // +0xf0
-  bool keepsShared, unknown119;                    // +0x118
+  struct Reading {
+    Reading() : now(false), list(false) {}
+    unsigned char now, list;                             // `list`: every file still has to be read
+  };
+  Reading GetReading() const { return reading; }
+  Reading reading;                                 // +0x118
 };

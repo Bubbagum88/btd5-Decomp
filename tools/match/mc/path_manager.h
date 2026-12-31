@@ -32,9 +32,9 @@ public:
   CPath *GetPath();                                          // 0x90c254, from the current entrance
   CPath *GetPath(const int &from, const int &to = -1, const bool &keep = true);  // 0x90c294
   CPath *GetKept(const int &from) const;
-  virtual void On(CBloonSpawnedEvent *event, bool *stop);    // 0x90c494
-  virtual void On(CRoundEndedEvent *event, bool *stop);      // 0x90c594
-  virtual void On(CRoundSetEvent *event, bool *stop);        // 0x90c5f8
+  virtual void HandleEvent(CBloonSpawnedEvent *event, bool &stop);    // 0x90c494
+  virtual void HandleEvent(CRoundEndedEvent *event, bool &stop);      // 0x90c594
+  virtual void HandleEvent(CRoundSetEvent *event, bool &stop);        // 0x90c5f8
   bool Load(const std::string &name, const CVec2 &offset, bool reversed);  // 0x90c6c0
   void SetSpawnNode(const int &index);                       // 0x90cba0
 

@@ -8,12 +8,12 @@
 // MATCH 0xa46860 _ZThn56_N17CBeeSwarmMovementD0Ev
 // MATCH 0xa46724 _ZN17CBeeSwarmMovementD2Ev
 // MATCH 0xa46888 _ZNK17CBeeSwarmMovement5CloneEv
-// MATCH 0xa469e0 _ZN17CBeeSwarmMovement2OnEP17CBloonPoppedEventPb
-// MATCH 0xa46b40 _ZThn24_N17CBeeSwarmMovement2OnEP17CBloonPoppedEventPb
-// MATCH 0xa46b48 _ZN17CBeeSwarmMovement2OnEP19CBloonUpgradedEventPb
-// MATCH 0xa46ca8 _ZThn56_N17CBeeSwarmMovement2OnEP19CBloonUpgradedEventPb
-// MATCH 0xa46cb0 _ZN17CBeeSwarmMovement2OnEP18CBloonEscapedEventPb
-// MATCH 0xa46cd0 _ZThn40_N17CBeeSwarmMovement2OnEP18CBloonEscapedEventPb
+// MATCH 0xa469e0 _ZN17CBeeSwarmMovement11HandleEventEP17CBloonPoppedEventRb
+// MATCH 0xa46b40 _ZThn24_N17CBeeSwarmMovement11HandleEventEP17CBloonPoppedEventRb
+// MATCH 0xa46b48 _ZN17CBeeSwarmMovement11HandleEventEP19CBloonUpgradedEventRb
+// MATCH 0xa46ca8 _ZThn56_N17CBeeSwarmMovement11HandleEventEP19CBloonUpgradedEventRb
+// MATCH 0xa46cb0 _ZN17CBeeSwarmMovement11HandleEventEP18CBloonEscapedEventRb
+// MATCH 0xa46cd0 _ZThn40_N17CBeeSwarmMovement11HandleEventEP18CBloonEscapedEventRb
 // MATCH 0xa46cf4 _ZN17CBeeSwarmMovement5OnHitEP6CBloon
 // MATCH 0xa46d88 _ZN17CBeeSwarmMovement10LoseTargetEv
 // MATCH 0xa46d94 _ZN17CBeeSwarmMovement5StartEP11CWeaponTaskP6CBloonR5CVec2S5_
@@ -49,7 +49,7 @@ CWeaponTaskMovement *CBeeSwarmMovement::Clone() const {
   return m;
 }
 
-void CBeeSwarmMovement::On(CBloonPoppedEvent *event, bool *stop) {
+void CBeeSwarmMovement::HandleEvent(CBloonPoppedEvent *event, bool &stop) {
   if (event->bloon != target) return;
   if (NextOf(event)) {
     CBloon *next = NextOf(event);
@@ -73,7 +73,7 @@ void CBeeSwarmMovement::On(CBloonPoppedEvent *event, bool *stop) {
   LoseTarget();
 }
 
-void CBeeSwarmMovement::On(CBloonUpgradedEvent *event, bool *stop) {
+void CBeeSwarmMovement::HandleEvent(CBloonUpgradedEvent *event, bool &stop) {
   if (event->bloon != target) return;
   if (NextOf(event)) {
     CBloon *next = NextOf(event);
@@ -97,7 +97,7 @@ void CBeeSwarmMovement::On(CBloonUpgradedEvent *event, bool *stop) {
   LoseTarget();
 }
 
-void CBeeSwarmMovement::On(CBloonEscapedEvent *event, bool *stop) {
+void CBeeSwarmMovement::HandleEvent(CBloonEscapedEvent *event, bool &stop) {
   if (event->bloon == target) LoseTarget();
 }
 

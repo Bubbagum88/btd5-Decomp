@@ -48,6 +48,8 @@ public:
   void RemoveModifier(CMapMaskModifier *m);        // 0x7bab48
   std::string GetName() const { return name; }
   const std::string &GetMusic() const { return music; }
+  const FloatRect &GetRect() const { return bounds; }
+  unsigned GetEffects() const { return effects; }
   static float GetGap();                           // 0x7bab58
 
 private:

@@ -139,7 +139,7 @@ void CEventManager::Send(IEvent *event) {
     bool stop = false;
     for (std::vector<Slot>::iterator i = slots->second.begin(); !stop && i != slots->second.end(); ++i) {
       if (i->first) {
-        i->second->Receive(event, &stop);
+        i->second->Receive(event, stop);
       }
     }
   }
@@ -158,7 +158,7 @@ bool CEventManager::Deliver(IEvent *event, bool mayWait) {
     bool stop = false;
     for (std::vector<Slot>::iterator i = slots->second.begin(); !stop && i != slots->second.end(); ++i) {
       if (i->first) {
-        i->second->Receive(event, &stop);
+        i->second->Receive(event, stop);
         heard = true;
       }
     }

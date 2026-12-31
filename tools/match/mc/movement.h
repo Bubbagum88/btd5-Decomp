@@ -137,9 +137,9 @@ public:
   virtual void LoseTarget();
   virtual void Start(CWeaponTask *task, CBloon *bloon, CVec2 &at, CVec2 &direction);
   virtual void Update(const float &dt);
-  virtual void On(CBloonPoppedEvent *event, bool *stop);
-  virtual void On(CBloonEscapedEvent *event, bool *stop);
-  virtual void On(CBloonUpgradedEvent *event, bool *stop);
+  virtual void HandleEvent(CBloonPoppedEvent *event, bool &stop);
+  virtual void HandleEvent(CBloonEscapedEvent *event, bool &stop);
+  virtual void HandleEvent(CBloonUpgradedEvent *event, bool &stop);
   virtual CBloon **GetTarget();
   CBloon *FindTarget();                            // 0xa4a458
 
@@ -172,9 +172,9 @@ public:
   virtual void LoseTarget();
   virtual void Start(CWeaponTask *task, CBloon *bloon, CVec2 &at, CVec2 &direction);
   virtual void Update(const float &dt);
-  virtual void On(CBloonPoppedEvent *event, bool *stop);
-  virtual void On(CBloonEscapedEvent *event, bool *stop);
-  virtual void On(CBloonUpgradedEvent *event, bool *stop);
+  virtual void HandleEvent(CBloonPoppedEvent *event, bool &stop);
+  virtual void HandleEvent(CBloonEscapedEvent *event, bool &stop);
+  virtual void HandleEvent(CBloonUpgradedEvent *event, bool &stop);
   virtual CBloon **GetTarget();
   void Return();                                   // 0xa49500
 
@@ -204,9 +204,9 @@ public:
   virtual void LoseTarget();
   virtual void Start(CWeaponTask *task, CBloon *bloon, CVec2 &at, CVec2 &direction);
   virtual void Update(const float &dt);
-  virtual void On(CBloonPoppedEvent *event, bool *stop);
-  virtual void On(CBloonEscapedEvent *event, bool *stop);
-  virtual void On(CBloonUpgradedEvent *event, bool *stop);
+  virtual void HandleEvent(CBloonPoppedEvent *event, bool &stop);
+  virtual void HandleEvent(CBloonEscapedEvent *event, bool &stop);
+  virtual void HandleEvent(CBloonUpgradedEvent *event, bool &stop);
   virtual CBloon **GetTarget();
 
   enum State { kFlying, kOnBloon, kReturning };
@@ -236,9 +236,9 @@ public:
   virtual void LoseTarget();
   virtual void Start(CWeaponTask *task, CBloon *bloon, CVec2 &at, CVec2 &direction);
   virtual void Update(const float &dt);
-  virtual void On(CBloonPoppedEvent *event, bool *stop);
-  virtual void On(CBloonEscapedEvent *event, bool *stop);
-  virtual void On(CBloonUpgradedEvent *event, bool *stop);
+  virtual void HandleEvent(CBloonPoppedEvent *event, bool &stop);
+  virtual void HandleEvent(CBloonEscapedEvent *event, bool &stop);
+  virtual void HandleEvent(CBloonUpgradedEvent *event, bool &stop);
   virtual CBloon **GetTarget();
   void FindTarget();                               // 0xa47200
 

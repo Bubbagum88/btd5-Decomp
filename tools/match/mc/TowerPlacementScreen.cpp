@@ -14,14 +14,14 @@
 // MATCH 0xb0390c _ZN21CTowerPlacementScreen8OnButtonEP13CSpriteButton
 // MATCH 0xb039fc _ZThn392_N21CTowerPlacementScreen8OnButtonEP13CSpriteButton
 // MATCH 0xb03a04 _ZN21CTowerPlacementScreen3vf7Ev
-// MATCH 0xb04350 _ZN21CTowerPlacementScreen2OnEP22CCloseGameScreensEventPb
-// NEAR  0xb04378 _ZThn504_N21CTowerPlacementScreen2OnEP22CCloseGameScreensEventPb
-// MATCH 0xb043a4 _ZN21CTowerPlacementScreen2OnEP14CLostGameEventPb
-// MATCH 0xb043b8 _ZThn520_N21CTowerPlacementScreen2OnEP14CLostGameEventPb
-// MATCH 0xb043d0 _ZN21CTowerPlacementScreen2OnEP13CWonGameEventPb
-// MATCH 0xb043e4 _ZThn536_N21CTowerPlacementScreen2OnEP13CWonGameEventPb
-// MATCH 0xb043fc _ZN21CTowerPlacementScreen2OnEP14CBeatBossEventPb
-// MATCH 0xb04410 _ZThn552_N21CTowerPlacementScreen2OnEP14CBeatBossEventPb
+// MATCH 0xb04350 _ZN21CTowerPlacementScreen11HandleEventEP22CCloseGameScreensEventRb
+// NEAR  0xb04378 _ZThn504_N21CTowerPlacementScreen11HandleEventEP22CCloseGameScreensEventRb
+// MATCH 0xb043a4 _ZN21CTowerPlacementScreen11HandleEventEP14CLostGameEventRb
+// MATCH 0xb043b8 _ZThn520_N21CTowerPlacementScreen11HandleEventEP14CLostGameEventRb
+// MATCH 0xb043d0 _ZN21CTowerPlacementScreen11HandleEventEP13CWonGameEventRb
+// MATCH 0xb043e4 _ZThn536_N21CTowerPlacementScreen11HandleEventEP13CWonGameEventRb
+// MATCH 0xb043fc _ZN21CTowerPlacementScreen11HandleEventEP14CBeatBossEventRb
+// MATCH 0xb04410 _ZThn552_N21CTowerPlacementScreen11HandleEventEP14CBeatBossEventRb
 // MATCH 0xb04428 _ZN21CTowerPlacementScreen6CanPayEP10CBaseTower
 // MATCH 0xb044d8 _ZN21CTowerPlacementScreen4vf10Ev
 // MATCH 0xb044fc _ZN21CTowerPlacementScreenD2Ev
@@ -36,7 +36,7 @@
 // MATCH 0xb04820 _ZThn536_N21CTowerPlacementScreenD0Ev
 // MATCH 0xb04848 _ZThn552_N21CTowerPlacementScreenD1Ev
 // MATCH 0xb04850 _ZThn552_N21CTowerPlacementScreenD0Ev
-// MATCH 0xb04878 _ZN9CObserverI14CBeatBossEventE7ReceiveEP6IEventPb
+// MATCH 0xb04878 _ZN9CObserverI14CBeatBossEventE7ReceiveEP6IEventRb
 // MATCH 0xb048b4 _ZN9CObserverI14CBeatBossEventE11ManagerGoneEv
 // MATCH 0xb048bc _ZN9CObserverI14CBeatBossEventE3vf5Ev
 // MATCH 0xb048c4 _ZN19CTowerPlacementDoneD0Ev
@@ -317,18 +317,18 @@ void CTowerPlacementScreen::vf7() {
   Cancel();
 }
 
-void CTowerPlacementScreen::On(CCloseGameScreensEvent *, bool *) {
+void CTowerPlacementScreen::HandleEvent(CCloseGameScreensEvent *, bool &) {
   if (state == kOpen) {
     if (systems->mode->kind != 1) Cancel();
   }
 }
-void CTowerPlacementScreen::On(CLostGameEvent *, bool *) {
+void CTowerPlacementScreen::HandleEvent(CLostGameEvent *, bool &) {
   if (state == kOpen) Cancel();
 }
-void CTowerPlacementScreen::On(CWonGameEvent *, bool *) {
+void CTowerPlacementScreen::HandleEvent(CWonGameEvent *, bool &) {
   if (state == kOpen) Cancel();
 }
-void CTowerPlacementScreen::On(CBeatBossEvent *, bool *) {
+void CTowerPlacementScreen::HandleEvent(CBeatBossEvent *, bool &) {
   if (state == kOpen) Cancel();
 }
 

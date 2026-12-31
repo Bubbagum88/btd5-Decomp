@@ -12,23 +12,23 @@
 // MATCH 0xa2e5b4 _ZThn448_N23CApplyTowerModifierTaskD0Ev
 // MATCH 0xa2e5dc _ZN23CApplyTowerModifierTask5ApplyEP10CBaseTower
 // MATCH 0xa2e96c _ZN23CApplyTowerModifierTask6FireAtERK5CVec2
-// MATCH 0xa2eab4 _ZN23CApplyTowerModifierTask2OnEP19CTowerUpgradedEventPb
+// MATCH 0xa2eab4 _ZN23CApplyTowerModifierTask11HandleEventEP19CTowerUpgradedEventRb
 // MATCH 0xa2eb08 _ZN23CApplyTowerModifierTask9RemoveAllEv
-// MATCH 0xa2ec14 _ZThn400_N23CApplyTowerModifierTask2OnEP19CTowerUpgradedEventPb
-// MATCH 0xa2ec68 _ZN23CApplyTowerModifierTask2OnEP18CTowerSpawnedEventPb
+// MATCH 0xa2ec14 _ZThn400_N23CApplyTowerModifierTask11HandleEventEP19CTowerUpgradedEventRb
+// MATCH 0xa2ec68 _ZN23CApplyTowerModifierTask11HandleEventEP18CTowerSpawnedEventRb
 // MATCH 0xa2ece0 _ZN23CApplyTowerModifierTask7ReachesEP10CBaseTower
 // MATCH 0xa2ee2c _ZN23CApplyTowerModifierTask10RemoveFromEP10CBaseTower
-// MATCH 0xa2efc8 _ZThn416_N23CApplyTowerModifierTask2OnEP18CTowerSpawnedEventPb
-// MATCH 0xa2f040 _ZN23CApplyTowerModifierTask2OnEP18CTowerRemovedEventPb
-// MATCH 0xa2f1bc _ZThn432_N23CApplyTowerModifierTask2OnEP18CTowerRemovedEventPb
-// MATCH 0xa2f1c4 _ZN23CApplyTowerModifierTask2OnEP16CTowerMovedEventPb
-// MATCH 0xa2f238 _ZThn448_N23CApplyTowerModifierTask2OnEP16CTowerMovedEventPb
+// MATCH 0xa2efc8 _ZThn416_N23CApplyTowerModifierTask11HandleEventEP18CTowerSpawnedEventRb
+// MATCH 0xa2f040 _ZN23CApplyTowerModifierTask11HandleEventEP18CTowerRemovedEventRb
+// MATCH 0xa2f1bc _ZThn432_N23CApplyTowerModifierTask11HandleEventEP18CTowerRemovedEventRb
+// MATCH 0xa2f1c4 _ZN23CApplyTowerModifierTask11HandleEventEP16CTowerMovedEventRb
+// MATCH 0xa2f238 _ZThn448_N23CApplyTowerModifierTask11HandleEventEP16CTowerMovedEventRb
 // NEAR  0xa2f2ac _ZN23CApplyTowerModifierTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa2f7dc _ZN21CTowerTargetingFilterC2ERKS_
 // MATCH 0xa2f9fc _ZN23CApplyTowerModifierTask6UpdateERKf
 // MATCH 0xa2fa94 _ZN23CApplyTowerModifierTask4DrawEv
 // MATCH 0xa2fa98 _ZNK23CApplyTowerModifierTask5CloneEv
-// MATCH 0xa2fb24 _ZN9CObserverI16CTowerMovedEventE7ReceiveEP6IEventPb
+// MATCH 0xa2fb24 _ZN9CObserverI16CTowerMovedEventE7ReceiveEP6IEventRb
 // MATCH 0xa2fb60 _ZN9CObserverI16CTowerMovedEventE11ManagerGoneEv
 // MATCH 0xa2fb68 _ZN9CObserverI16CTowerMovedEventE3vf5Ev
 // MATCH 0xa2fbe8 _ZN23CApplyTowerModifierTaskC2ERKS_
@@ -88,7 +88,7 @@ void CApplyTowerModifierTask::FireAt(const CVec2 &at) {
   }
 }
 
-void CApplyTowerModifierTask::On(CTowerUpgradedEvent *event, bool *stop) {
+void CApplyTowerModifierTask::HandleEvent(CTowerUpgradedEvent *event, bool &stop) {
   if (event->tower == tower && endsWithUpgrade) {
     RemoveAll();
     Finish();
@@ -108,7 +108,7 @@ void CApplyTowerModifierTask::RemoveAll() {
   applied.clear();
 }
 
-void CApplyTowerModifierTask::On(CTowerSpawnedEvent *event, bool *stop) {
+void CApplyTowerModifierTask::HandleEvent(CTowerSpawnedEvent *event, bool &stop) {
   CBaseTower *t = event->tower;
   if (t != tower && Reaches(t->GetBase()) && filter.Accepts(t)) {
     RemoveFrom(t);
@@ -144,7 +144,7 @@ void CApplyTowerModifierTask::RemoveFrom(CBaseTower *t) {
   applied.erase(i);
 }
 
-void CApplyTowerModifierTask::On(CTowerRemovedEvent *event, bool *stop) {
+void CApplyTowerModifierTask::HandleEvent(CTowerRemovedEvent *event, bool &stop) {
   CBaseTower *t = event->tower;
   if (tower && tower == t) {
     RemoveAll();
@@ -158,7 +158,7 @@ void CApplyTowerModifierTask::On(CTowerRemovedEvent *event, bool *stop) {
   }
 }
 
-void CApplyTowerModifierTask::On(CTowerMovedEvent *event, bool *stop) {
+void CApplyTowerModifierTask::HandleEvent(CTowerMovedEvent *event, bool &stop) {
   CBaseTower *t = event->tower;
   if (t == tower) return;
   if (Reaches(t) && filter.Accepts(t)) Apply(t);

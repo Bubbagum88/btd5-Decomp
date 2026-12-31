@@ -1,5 +1,8 @@
 // The start of a battle: the map, the rules, the player's state and the interface. ResetGame, HandleEvent and the
 // events are in the binary, the other names are ours.
+// MATCH 0xae4008 _ZThn504_N11CGameScreen11HandleEventEP17CBloonPoppedEventRb
+// MATCH 0xae3828 _ZThn536_N11CGameScreen11HandleEventEP18CRoundStartedEventRb
+// MATCH 0xae349c _ZThn552_N11CGameScreen11HandleEventEP16CRoundEndedEventRb
 // MATCH 0x58a18c _GLOBAL__sub_I_GameScreenStart.cpp
 // MATCH 0xad7b28 _ZN11CGameScreen9SetupGameERK17SGameScreenPacketb
 // MATCH 0xad892c _ZN11CGameScreen12RestartRoundEv
@@ -16,6 +19,9 @@
 // MATCH 0xada138 _Z10ReportPopsP10CAnalyticsPK13CBloonFactoryPKi
 // MATCH 0xae34a4 _ZN11CGameScreen11HandleEventEP18CRoundStartedEventRb
 // MATCH 0xae3968 _ZN11CGameScreen11HandleEventEP17CBloonPoppedEventRb
+// MATCH 0x69cb2c _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES7_EENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE7destroyEPNS_11__tree_nodeIS8_PvEE
+// MATCH 0xadce28 _ZN12CBaseFactoryI10SGameSetupS0_E4MakeENSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEES9_
+// MATCH 0xaed878 _ZNSt6__ndk16vectorIP15CCompoundSpriteNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
 #include <boost/none.hpp>
 #include <boost/system/error_code.hpp>
 #include "constants/log_channels.h"
@@ -354,7 +360,7 @@ void CGameScreen::HandleEvent(CRoundStartedEvent *event, bool &stop) {
   if (Game()->rounds->HasBloon(0x800)) tips |= 0x10;
   if (Game()->rounds->HasBloon(0x1000)) tips |= 0x20;
   if (Game()->rounds->HasBloon(0x4000)) tips |= 0x40;
-  if (tips) systems->events->Send(new CTipPopupEvent(9, tips));
+  if (tips) systems->events->Send(new CTipPopupEvent(tips));
 }
 
 void CGameScreen::HandleEvent(CBloonPoppedEvent *event, bool &stop) {
@@ -501,7 +507,7 @@ void CGameScreen::HandleEvent(CRoundEndedEvent *event, bool &stop) {
     SendSpeed(false);
   }
   if (packet.contested) {
-    if (Rounds()->round.Get() == packet.contestedRounds) systems->events->Send(new CTipPopupEvent(9, 0x80000));
+    if (Rounds()->round.Get() == packet.contestedRounds) systems->events->Send(new CTipPopupEvent(0x80000));
     if (Game()->contested->GetEventName() == kMilestoneEvent) {
       for (int i = 0; i < (int)Game()->contested->milestones.size(); ++i) {
         const ContestedMilestone &m = Game()->contested->milestones[i];
@@ -523,7 +529,7 @@ void CGameScreen::HandleEvent(CRoundEndedEvent *event, bool &stop) {
           systems->profile->CurrentCity().territoryReward = i;
           systems->profile->Save(0);
           const ContestedMilestone *next = i + 1 < (int)Game()->contested->milestones.size() ? &Game()->contested->milestones[i + 1] : 0;
-          popups.Push(new CCTMilestoneRewardPopupEvent(&m, next));
+          popups.push(new CCTMilestoneRewardPopupEvent(&m, next));
           wasFast = false;
           systems->events->Send(new CFastForwardUpdated(fast, wasFast, packet.gameMode != 1));
         }
@@ -561,7 +567,7 @@ void CGameScreen::HandleEvent(CRoundEndedEvent *event, bool &stop) {
       most->removed = true;
     } else {
       leftWithoutTowers = true;
-      systems->events->Send(new CLostGameEvent(6, 1, profile->health.Get(), profile->unknown8c.Get(), profile->startRound.Get()));
+      systems->events->Send(new CLostGameEvent(1, profile->health.Get(), profile->livesLost.Get(), profile->startRound.Get()));
     }
   }
   {

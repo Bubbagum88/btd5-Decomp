@@ -263,10 +263,10 @@ void CTowerFactory::FindSprites(std::vector<SSpriteInfo *> &out, const std::vect
 
 // The picture for each combination of upgrades.
 // Between the two, what the files share is kept.
-void CTowerFactory::KeepShared() { keepsShared = true; }
+void CTowerFactory::KeepShared() { reading.now = true; }
 
 void CTowerFactory::ForgetShared() {
-  keepsShared = false;
+  reading.now = false;
   shared.reset();
 }
 
@@ -409,7 +409,7 @@ CWeapon *CTowerFactory::AddWeapon(STowerInfo *info, CBaseTower *t, std::string t
   if (!t || !systems) return 0;
   CWeapon *w = systems->weapons->Make(type + "/" + name);
   if (!w) return 0;
-  w->SetTower(t, !keepsShared);
+  w->SetTower(t, !reading.now);
   if (t->weapons.size() > slot) {
     CWeaponSlot *s = t->weapons[slot];
     s->SetEnabled(on);
@@ -638,7 +638,7 @@ void CTowerFactory::UpgradeTower(CBaseTower *t, STowerInfo *info, const std::str
       default:
         t->AddTargetMode(mode);
       }
-      t->SetTargetMode(mode, !keepsShared);
+      t->SetTargetMode(mode, !reading.now);
     }
     std::vector<std::string> modes;
     if (reader.TryRead(modes, "AvailableTargetModes"))

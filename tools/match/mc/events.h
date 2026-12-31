@@ -22,11 +22,11 @@ template <class T> class CObserver : public IObserver {
 public:
   CObserver() : manager(0) {}
   virtual ~CObserver() { Observe(0); }
-  virtual void Receive(IEvent *event, bool *stop) {
-    if (typeid(*event) == typeid(T)) On(static_cast<T *>(event), stop);
+  virtual void Receive(IEvent *event, bool &stop) {
+    if (typeid(*event) == typeid(T)) HandleEvent(static_cast<T *>(event), stop);
   }
   virtual void ManagerGone() { manager = 0; }
-  virtual void On(T *event, bool *stop) = 0;
+  virtual void HandleEvent(T *event, bool &stop) = 0;
   virtual void vf5() {}
   void Observe(CEventManager *m) {
     if (manager) {
@@ -125,7 +125,7 @@ public:
 };
 class CTipPopupEvent : public CPopupEvent {
 public:
-  CTipPopupEvent(int k, int t) : CPopupEvent(k), tip(t) {}
+  CTipPopupEvent(int t) : CPopupEvent(9), tip(t) {}
   int tip;                    // +0xc
 };
 struct ContestedMilestone;
@@ -135,11 +135,60 @@ public:
   const ContestedMilestone *milestone;  // +0x10
   const ContestedMilestone *next;       // null after the last one
 };
-class CLostGameEvent : public IEvent {
+class CLostGameEvent : public CPopupEvent {
 public:
-  CLostGameEvent(int a, int b, int c, int d, int e) : unknown8(a), unknownc(b), unknown10(c), unknown14(d), unknown18(e) {}
-  int unknown8, unknownc, unknown10, unknown14, unknown18;
+  CLostGameEvent(int w, int h, int l, int r) : CPopupEvent(6), why(w), health(h), livesLost(l), round(r) {}
+  int why;                    // +0xc: 0 no lives left, 1 no tower left, 2 and 3 the other player is gone, 4
+  int health, livesLost, round;
 };
+// Two numbers of a tower, not traced.
+struct TowerLevels {
+  TowerLevels(int a, int b) : first(a), second(b) {}
+  int first, second;
+};
+class CTowerUnlockedEvent : public CPopupEvent {
+public:
+  CTowerUnlockedEvent(unsigned long t, TowerLevels l) : CPopupEvent(0), tower(t), unknown18(l.first), unknown1c(l.second) {}
+  unsigned long tower;        // +0x10
+  TowerLevels GetLevels() const { return TowerLevels(unknown18, unknown1c); }
+  int unknown18, unknown1c;
+};
+class CTowerLeveledUpEvent : public CPopupEvent {
+public:
+  CTowerLeveledUpEvent(unsigned long t, TowerLevels l) : CPopupEvent(1), tower(t), unknown18(l.first), unknown1c(l.second) {}
+  unsigned long tower;        // +0x10
+  TowerLevels GetLevels() const { return TowerLevels(unknown18, unknown1c); }
+  int unknown18, unknown1c;
+};
+class CWonGameEvent : public CPopupEvent {
+public:
+  int health, livesLost, round;  // +0xc, guessed from CLostGameEvent
+};
+class CGameTutorialPopupOpenEvent : public CPopupEvent {
+public:
+  unsigned long tutorial;     // +0x10
+  struct Flags { unsigned char a, b; };
+  Flags GetFlags() const { return flags; }
+  Flags flags;                // +0x18
+};
+class CDisconnectGameEvent : public CPopupEvent {
+public:
+  std::string text;           // +0x10
+};
+class CTowerPurchaseAgentEvent : public IEvent {};
+class CMoneyUpdatedEvent;
+class CAutoRoundStartUpdatedEvent : public IEvent {
+public:
+  bool on;                    // +0x8
+};
+class CAchievementCompleteEvent : public IEvent {
+public:
+  void *unknown8;
+  std::string id;             // +0x10
+};
+class CBlockAutoStartRound : public IEvent {};
+class CCloseGameScreensEvent : public IEvent {};
+class CAbilityFiredEvent : public IEvent {};
 class CRoundStartedEvent;     // game_event.h has the members
 class CRoundEndedEvent : public IEvent {
 public:
@@ -153,8 +202,8 @@ public:
 };
 class CGiveMoneyEvent : public IEvent {
 public:
-  CGiveMoneyEvent(int m) : money(m) {}
-  int money;                  // +0x8
+  CGiveMoneyEvent(unsigned m) : money(m) {}
+  unsigned money;                  // +0x8
 };
 class CGiveLivesEvent : public IEvent {
 public:

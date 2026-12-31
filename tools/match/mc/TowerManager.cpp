@@ -49,7 +49,7 @@ void CTowerManager::Add(CBaseTower *t) {
     CWeaponSlot *slot = t->weapons[i];
     if (slot && slot->GetWeapon() && slot->GetWeapon()->manual) {
       if (t->modifiers.SlotEnabled(slot->IsEnabled(), i, slot) && t->type != 1ul << 50 && t->type != 1ul << 51)
-        systems->events->Send(new CTipPopupEvent(9, 0x100));
+        systems->events->Send(new CTipPopupEvent(0x100));
     }
   }
 }
@@ -316,7 +316,7 @@ void CTowerManager::Update(const float &dt) {
           bool left = false;
           for (std::vector<CBaseTower *>::iterator j = objects.begin(); j != objects.end(); ++j)
             if (*j != t) left = (*j)->eatenByBoss || left;
-          if (!left && systems->mode->placed.empty()) systems->events->Send(new CLostGameEvent(6, 4, 3, 3, 1));
+          if (!left && systems->mode->placed.empty()) systems->events->Send(new CLostGameEvent(4, 3, 3, 1));
         }
       }
     }
@@ -373,12 +373,12 @@ void CTowerManager::Upgrade(CBaseTower *t, unsigned path, bool paid) {
   C_GameSFXManager::Get()->Play(upgradeSound);
   if (t->type == 1ul << 23 && systems->mode && t->side == systems->mode->side &&
       std::find(t->targetModes.begin(), t->targetModes.end(), 0x400) != t->targetModes.end())
-    systems->events->Send(new CTipPopupEvent(9, 0x4000));
+    systems->events->Send(new CTipPopupEvent(0x4000));
   for (unsigned i = 0; i < t->weapons.size(); ++i) {
     CWeaponSlot *slot = t->weapons[i];
     if (slot && slot->GetWeapon() && slot->IsEnabled() && slot->GetWeapon()->manual && t->side == systems->mode->side &&
         t->type != 1ul << 50 && t->type != 1ul << 51)
-      systems->events->Send(new CTipPopupEvent(9, 0x100));
+      systems->events->Send(new CTipPopupEvent(0x100));
   }
 }
 void CTowerManager::GetInArea(CVec2 at, float width, float height, std::vector<CBaseTower *> &out) const {

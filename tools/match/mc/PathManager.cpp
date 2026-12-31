@@ -7,12 +7,12 @@
 // MATCH 0x90c154 _ZNK12CPathManager11FindClosestERK5CVec2RP5CPathRffb
 // MATCH 0x90c254 _ZN12CPathManager7GetPathEv
 // MATCH 0x90c294 _ZN12CPathManager7GetPathERKiS1_RKb
-// MATCH 0x90c494 _ZN12CPathManager2OnEP18CBloonSpawnedEventPb
-// MATCH 0x90c594 _ZN12CPathManager2OnEP16CRoundEndedEventPb
-// MATCH 0x90c5f8 _ZN12CPathManager2OnEP14CRoundSetEventPb
+// MATCH 0x90c494 _ZN12CPathManager11HandleEventEP18CBloonSpawnedEventRb
+// MATCH 0x90c594 _ZN12CPathManager11HandleEventEP16CRoundEndedEventRb
+// MATCH 0x90c5f8 _ZN12CPathManager11HandleEventEP14CRoundSetEventRb
 // MATCH 0x90c6c0 _ZN12CPathManager4LoadERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERK5CVec2b
 // MATCH 0x90cba0 _ZN12CPathManager12SetSpawnNodeERKi
-// MATCH 0x90cc44 _ZN9CObserverI14CRoundSetEventE7ReceiveEP6IEventPb
+// MATCH 0x90cc44 _ZN9CObserverI14CRoundSetEventE7ReceiveEP6IEventRb
 // MATCH 0x90cc80 _ZN9CObserverI14CRoundSetEventE11ManagerGoneEv
 // MATCH 0x90cd20 _ZN9CObserverI14CRoundSetEventED2Ev
 // MATCH 0x90ccd4 _ZNSt6__ndk16__treeINS_12__value_typeIiP5CPathEENS_19__map_value_compareIiS4_NS_4lessIiEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
@@ -97,15 +97,15 @@ CPath *CPathManager::GetPath(const int &from, const int &to, const bool &keep) {
   return path;
 }
 
-void CPathManager::On(CBloonSpawnedEvent *, bool *) {
+void CPathManager::HandleEvent(CBloonSpawnedEvent *, bool &) {
   for (size_t i = 0; i < modifiers.size(); ++i) modifiers[i]->OnBloonSpawned(*this, systems->rounds->round.Get());
 }
 
-void CPathManager::On(CRoundEndedEvent *event, bool *) {
+void CPathManager::HandleEvent(CRoundEndedEvent *event, bool &) {
   for (size_t i = 0; i < modifiers.size(); ++i) modifiers[i]->OnRoundEnd(*this, event->round);
 }
 
-void CPathManager::On(CRoundSetEvent *event, bool *) {
+void CPathManager::HandleEvent(CRoundSetEvent *event, bool &) {
   for (size_t i = 0; i < modifiers.size(); ++i) modifiers[i]->OnRoundEnd(*this, event->round);
 }
 

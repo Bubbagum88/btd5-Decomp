@@ -52,8 +52,8 @@ public:
   virtual void Update(const float &dt);
   virtual void DrawTowers();
   virtual void Draw();
-  virtual void On(CTowerRemovedEvent *event, bool *stop);
-  virtual void On(CTowerSoldEvent *event, bool *stop);
+  virtual void HandleEvent(CTowerRemovedEvent *event, bool &stop);
+  virtual void HandleEvent(CTowerSoldEvent *event, bool &stop);
   void UpdateStunned(const float &dt);  // 0x900104
   void UpdateShots(const float &dt);    // 0x900294
   void Shoot();                         // 0x9003e8
@@ -82,7 +82,7 @@ public:
   virtual void Update(const float &dt);
   virtual void DrawTowers();
   virtual void Draw();
-  virtual void On(CTowerRemovedEvent *event, bool *stop);
+  virtual void HandleEvent(CTowerRemovedEvent *event, bool &stop);
   void UpdateLevel();                   // 0x8feb80
   void UpdateSlowed(const float &dt);   // 0x8fec74
   void Pulse();                         // 0x8fedcc
@@ -121,8 +121,8 @@ public:
   virtual void Update(const float &dt);
   virtual void DrawTowers();
   virtual void Draw();
-  virtual void On(CBloonDamagedEvent *event, bool *stop);
-  virtual void On(CBloonSparkEvent *event, bool *stop);
+  virtual void HandleEvent(CBloonDamagedEvent *event, bool &stop);
+  virtual void HandleEvent(CBloonSparkEvent *event, bool &stop);
   void UpdateLevel();                       // 0x8fd508
   void ShowArmour(float part);
   void QueuePieces();                       // 0x8fd708

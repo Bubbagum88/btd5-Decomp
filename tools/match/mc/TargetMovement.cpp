@@ -7,12 +7,12 @@
 // MATCH 0xa49cb0 _ZThn24_N15CTargetMovementD0Ev
 // MATCH 0xa49cd8 _ZThn40_N15CTargetMovementD0Ev
 // MATCH 0xa49d00 _ZThn56_N15CTargetMovementD0Ev
-// MATCH 0xa49d28 _ZN15CTargetMovement2OnEP17CBloonPoppedEventPb
-// MATCH 0xa49d44 _ZThn24_N15CTargetMovement2OnEP17CBloonPoppedEventPb
-// MATCH 0xa49d60 _ZN15CTargetMovement2OnEP19CBloonUpgradedEventPb
-// MATCH 0xa49d7c _ZThn56_N15CTargetMovement2OnEP19CBloonUpgradedEventPb
-// MATCH 0xa49d98 _ZN15CTargetMovement2OnEP18CBloonEscapedEventPb
-// MATCH 0xa49db8 _ZThn40_N15CTargetMovement2OnEP18CBloonEscapedEventPb
+// MATCH 0xa49d28 _ZN15CTargetMovement11HandleEventEP17CBloonPoppedEventRb
+// MATCH 0xa49d44 _ZThn24_N15CTargetMovement11HandleEventEP17CBloonPoppedEventRb
+// MATCH 0xa49d60 _ZN15CTargetMovement11HandleEventEP19CBloonUpgradedEventRb
+// MATCH 0xa49d7c _ZThn56_N15CTargetMovement11HandleEventEP19CBloonUpgradedEventRb
+// MATCH 0xa49d98 _ZN15CTargetMovement11HandleEventEP18CBloonEscapedEventRb
+// MATCH 0xa49db8 _ZThn40_N15CTargetMovement11HandleEventEP18CBloonEscapedEventRb
 // MATCH 0xa49ddc _ZNK15CTargetMovement5CloneEv
 // MATCH 0xa49e6c _ZN15CTargetMovement5OnHitEP6CBloon
 // MATCH 0xa49e80 _ZN15CTargetMovement10LoseTargetEv
@@ -30,13 +30,13 @@ CTargetMovement::CTargetMovement()
       travelled(0), cutOff(-1), endsAlone(false), findsOwnTarget(false), leavesCarrier(false), rangeSquared(0) {}
 CWeaponTaskMovement *CTargetMovement::Clone() const { return new CTargetMovement(*this); }
 
-void CTargetMovement::On(CBloonPoppedEvent *event, bool *stop) {
+void CTargetMovement::HandleEvent(CBloonPoppedEvent *event, bool &stop) {
   if (event->bloon == target) target = event->next;
 }
-void CTargetMovement::On(CBloonUpgradedEvent *event, bool *stop) {
+void CTargetMovement::HandleEvent(CBloonUpgradedEvent *event, bool &stop) {
   if (event->bloon == target) target = event->next;
 }
-void CTargetMovement::On(CBloonEscapedEvent *event, bool *stop) {
+void CTargetMovement::HandleEvent(CBloonEscapedEvent *event, bool &stop) {
   if (event->bloon == target) LoseTarget();
 }
 

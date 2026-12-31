@@ -8,12 +8,12 @@
 // MATCH 0xa49100 _ZThn40_N23CReturnToSenderMovementD0Ev
 // MATCH 0xa49128 _ZThn56_N23CReturnToSenderMovementD0Ev
 // MATCH 0xa49150 _ZNK23CReturnToSenderMovement5CloneEv
-// MATCH 0xa491f0 _ZN23CReturnToSenderMovement2OnEP17CBloonPoppedEventPb
-// MATCH 0xa49210 _ZThn24_N23CReturnToSenderMovement2OnEP17CBloonPoppedEventPb
-// MATCH 0xa49234 _ZN23CReturnToSenderMovement2OnEP19CBloonUpgradedEventPb
-// MATCH 0xa49254 _ZThn56_N23CReturnToSenderMovement2OnEP19CBloonUpgradedEventPb
-// MATCH 0xa49278 _ZN23CReturnToSenderMovement2OnEP18CBloonEscapedEventPb
-// MATCH 0xa49298 _ZThn40_N23CReturnToSenderMovement2OnEP18CBloonEscapedEventPb
+// MATCH 0xa491f0 _ZN23CReturnToSenderMovement11HandleEventEP17CBloonPoppedEventRb
+// MATCH 0xa49210 _ZThn24_N23CReturnToSenderMovement11HandleEventEP17CBloonPoppedEventRb
+// MATCH 0xa49234 _ZN23CReturnToSenderMovement11HandleEventEP19CBloonUpgradedEventRb
+// MATCH 0xa49254 _ZThn56_N23CReturnToSenderMovement11HandleEventEP19CBloonUpgradedEventRb
+// MATCH 0xa49278 _ZN23CReturnToSenderMovement11HandleEventEP18CBloonEscapedEventRb
+// MATCH 0xa49298 _ZThn40_N23CReturnToSenderMovement11HandleEventEP18CBloonEscapedEventRb
 // MATCH 0xa492bc _ZN23CReturnToSenderMovement5OnHitEP6CBloon
 // MATCH 0xa492c0 _ZN23CReturnToSenderMovement10LoseTargetEv
 // MATCH 0xa492e0 _ZN23CReturnToSenderMovement5StartEP11CWeaponTaskP6CBloonR5CVec2S5_
@@ -32,13 +32,13 @@ CWeaponTaskMovement *CReturnToSenderMovement::Clone() const {
   return m;
 }
 
-void CReturnToSenderMovement::On(CBloonPoppedEvent *event, bool *stop) {
+void CReturnToSenderMovement::HandleEvent(CBloonPoppedEvent *event, bool &stop) {
   if (event->bloon == target) LoseTarget();
 }
-void CReturnToSenderMovement::On(CBloonUpgradedEvent *event, bool *stop) {
+void CReturnToSenderMovement::HandleEvent(CBloonUpgradedEvent *event, bool &stop) {
   if (event->bloon == target) LoseTarget();
 }
-void CReturnToSenderMovement::On(CBloonEscapedEvent *event, bool *stop) {
+void CReturnToSenderMovement::HandleEvent(CBloonEscapedEvent *event, bool &stop) {
   if (event->bloon == target) LoseTarget();
 }
 

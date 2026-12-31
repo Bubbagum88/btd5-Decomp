@@ -48,10 +48,10 @@ class CWeapon : public CObserver<CRoundStartedEvent>,
 public:
   explicit CWeapon(BattleSystems *s);                        // 0x8e8ed8
   virtual ~CWeapon();
-  virtual void On(CRoundStartedEvent *event, bool *stop);
+  virtual void HandleEvent(CRoundStartedEvent *event, bool &stop);
   virtual CWeapon *Clone() const;                            // slot 6
-  virtual void On(CRoundEndedEvent *event, bool *stop);
-  virtual void On(CTowerSpawnedEvent *event, bool *stop);
+  virtual void HandleEvent(CRoundEndedEvent *event, bool &stop);
+  virtual void HandleEvent(CTowerSpawnedEvent *event, bool &stop);
   virtual void SetTower(CBaseTower *t, bool observe);
   virtual bool Update(const float &dt);                      // slot 10, true if it was fired
   virtual void Draw();
@@ -209,7 +209,7 @@ public:
   virtual int GetPops() const;        // 0x87c1c8
   virtual void SetPops(int pops);
   virtual void AddPops(int pops);     // 0x8795e8
-  virtual void On(CTowerRemovedEvent *event, bool *stop);  // 0x879b44, its source is gone
+  virtual void HandleEvent(CTowerRemovedEvent *event, bool &stop);  // 0x879b44, its source is gone
   virtual void SendAim(struct AimList &out);           // 0x87bfd0
   CWeaponSlot *GetSlot(CWeapon *weapon) const;               // 0x879fa0
   int IndexOf(CWeaponSlot *slot) const;                      // 0x879f6c
@@ -284,9 +284,10 @@ public:
   void AddUser();                     // 0x878760, counts who points to the tower
   void RemoveUser();                  // 0x878770
   void SetSeed(unsigned s) {
-    seed = s;
     random.seed(s);
+    seed = s;
   }
+  void SetId(int id) { towerId = id; }
   unsigned NextRandom();              // 0x87c06c
   float NextRandomUnit() { return NextRandom() / (float)RAND_MAX; }
 
@@ -376,9 +377,9 @@ struct SPursuitInfo : public CObserver<CBloonEscapedEvent>,
   SPursuitInfo();                     // 0x8784c4
   void Start(CEventManager *events, class CAircraft *a);  // 0x8784f8
   void Stop(CEventManager *events);                       // 0x8785d4
-  virtual void On(CBloonEscapedEvent *event, bool *stop);   // 0x8783c8
-  virtual void On(CBloonPoppedEvent *event, bool *stop);    // 0x878454
-  virtual void On(CBloonUpgradedEvent *event, bool *stop);  // 0x87848c
+  virtual void HandleEvent(CBloonEscapedEvent *event, bool &stop);   // 0x8783c8
+  virtual void HandleEvent(CBloonPoppedEvent *event, bool &stop);    // 0x878454
+  virtual void HandleEvent(CBloonUpgradedEvent *event, bool &stop);  // 0x87848c
   CBloon *target;                     // +0x30
   CAircraft *aircraft;                // +0x38
 };
@@ -409,6 +410,14 @@ public:
     patrolA = a;
     patrolB = b;
     patrolTo = to;
+  }
+  void Carry(int id, CVec2 to) {
+    carriedId = id;
+    carriedTo = to;
+    carrying = false;
+    waiting = false;
+    wait = 0;
+    reserved = 0;
   }
   float GetPathLength() const;        // 0x876d7c
   float GetAlong() const { return along; }
@@ -849,8 +858,8 @@ public:
   virtual void OnRemove();
   virtual void Update(const float &dt);
   virtual void Draw() {}
-  virtual void On(CBloonPoppedEvent *event, bool *stop);
-  virtual void On(CTowerRemovedEvent *event, bool *stop);
+  virtual void HandleEvent(CBloonPoppedEvent *event, bool &stop);
+  virtual void HandleEvent(CTowerRemovedEvent *event, bool &stop);
   void Release(float from);
 
   CVec2 offset;                // +0x58, from the tower to where the bloon is held

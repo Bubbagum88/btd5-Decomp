@@ -16,8 +16,8 @@
 // MATCH 0x87988c _ZN10CBaseTower5StartEv
 // MATCH 0x879988 _ZN10CBaseTower13EnableWeaponsEv
 // MATCH 0x879ad8 _ZN10CBaseTower9SetSourceEPS_
-// MATCH 0x879b44 _ZN10CBaseTower2OnEP18CTowerRemovedEventPb
-// MATCH 0x879b64 _ZThn200_N10CBaseTower2OnEP18CTowerRemovedEventPb
+// MATCH 0x879b44 _ZN10CBaseTower11HandleEventEP18CTowerRemovedEventRb
+// MATCH 0x879b64 _ZThn200_N10CBaseTower11HandleEventEP18CTowerRemovedEventRb
 // MATCH 0x879b84 _ZN10CBaseTower10SetSystemsEP13BattleSystems
 // MATCH 0x879bdc _ZN10CBaseTower8MoveMadeE5CVec2
 // MATCH 0x879c34 _ZN10CBaseTower8TurnMadeEf
@@ -239,7 +239,7 @@ void CBaseTower::SetSource(CBaseTower *t) {
   source = t;
   Observe(systems->events);
 }
-void CBaseTower::On(CTowerRemovedEvent *event, bool *stop) {
+void CBaseTower::HandleEvent(CTowerRemovedEvent *event, bool &stop) {
   if (event->tower == source) {
     source = 0;
     removed = true;

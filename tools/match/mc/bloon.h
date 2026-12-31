@@ -91,9 +91,10 @@ public:
   std::vector<class CBloonAbility *> abilities;     // +0x8
 };
 struct Opponent {
-  Opponent() : unknown18(0) {}
+  Opponent() : money(0), freeplay(0) {}
   std::string name;
-  unsigned long unknown18;
+  float money;                // +0x18
+  int freeplay;               // +0x1c, 2 = no longer possible
   std::vector<std::string> unknown20, unknown38;
   std::vector<unsigned> unknown50;
 };
@@ -119,11 +120,13 @@ struct BattleSystems {
   CRoundManager *rounds;       // +0xf8
   class CPathManager *paths;   // +0x100
   class CAircraftManager *aircraft;  // +0x108
-  char pad110[0x48];
+  char pad110[0x10];
+  class CAchievementManager *achievements;  // +0x120
+  char pad128[0x30];
   class CTowerFactory *towerTypes;  // +0x158
   CWeaponFactory *weapons;     // +0x160
   CBloonFactory *bloonTypes;   // +0x168
-  char pad170[8];
+  class CRoundFactory *roundTypes;  // +0x170
   class CUpgradeFactory *upgrades;  // +0x178
   struct Knowledge *knowledge; // +0x180
   char pad188[8];
