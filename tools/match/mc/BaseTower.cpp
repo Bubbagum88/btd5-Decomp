@@ -16,24 +16,24 @@
 // MATCH 0x87988c _ZN10CBaseTower5StartEv
 // MATCH 0x879988 _ZN10CBaseTower13EnableWeaponsEv
 // MATCH 0x879ad8 _ZN10CBaseTower9SetSourceEPS_
-// MATCH 0x879b44 _ZN10CBaseTower2OnEP18CTowerRemovedEventPb
-// MATCH 0x879b64 _ZThn200_N10CBaseTower2OnEP18CTowerRemovedEventPb
+// MATCH 0x879b44 _ZN10CBaseTower11HandleEventEP18CTowerRemovedEventRb
+// MATCH 0x879b64 _ZThn200_N10CBaseTower11HandleEventEP18CTowerRemovedEventRb
 // MATCH 0x879b84 _ZN10CBaseTower10SetSystemsEP13BattleSystems
-// MATCH 0x879bdc _ZN10CBaseTower8MoveMadeE4Vec2
+// MATCH 0x879bdc _ZN10CBaseTower8MoveMadeE5CVec2
 // MATCH 0x879c34 _ZN10CBaseTower8TurnMadeEf
 // MATCH 0x879c84 _ZN10CBaseTower9ShowRangeEb
 // MATCH 0x879c90 _ZN10CBaseTower9SetShadowERK7CColour
 // MATCH 0x879c9c _ZN10CBaseTower9SetSpriteEP15CCompoundSprite
 // MATCH 0x879dec _Z9StopPartsP15CCompoundSpriteb
-// MATCH 0x879e8c _ZN10CBaseTower6SetAimE4Vec2
-// MATCH 0x879f60 _ZN10CBaseTower13SetTrackPlaceE4Vec2
+// MATCH 0x879e8c _ZN10CBaseTower6SetAimE5CVec2
+// MATCH 0x879f60 _ZN10CBaseTower13SetTrackPlaceE5CVec2
 // MATCH 0x879f6c _ZNK10CBaseTower7IndexOfEP11CWeaponSlot
 // MATCH 0x879fa0 _ZNK10CBaseTower7GetSlotEP7CWeapon
 // MATCH 0x879ffc _ZNK10CBaseTower9GetMuzzleEv
 // MATCH 0x87a0a4 _ZN10CBaseTower11UpdateTimerERKf
 // MATCH 0x87a0bc _ZN10CBaseTower6UpdateERKf
 // MATCH 0x87a6b0 _ZN10CBaseTower5ShootERKfP7CWeapon
-// MATCH 0x87af00 _ZNK10CBaseTower10FindTargetEP7CWeaponRK4Vec2RKf
+// MATCH 0x87af00 _ZNK10CBaseTower10FindTargetEP7CWeaponRK5CVec2RKf
 // MATCH 0x87b2a4 _ZNK10CBaseTower14GetWeaponRangeEv
 // MATCH 0x87b66c _ZN10CBaseTower9DrawTowerEv
 // MATCH 0x87bbb0 _ZNK10CBaseTower8GetPlaceEv
@@ -53,8 +53,10 @@
 // MATCH 0x87ccc0 _ZNSt6__ndk17__sort4IRN12_GLOBAL__N_16CloserEPP10CBaseTowerEEjT0_S7_S7_S7_T_
 // MATCH 0x87ce78 _ZNSt6__ndk17__sort5IRN12_GLOBAL__N_16CloserEPP10CBaseTowerEEjT0_S7_S7_S7_S7_T_
 // MATCH 0x87d0a8 _ZNSt6__ndk127__insertion_sort_incompleteIRN12_GLOBAL__N_16CloserEPP10CBaseTowerEEbT0_S7_T_
+// MATCH 0x6f3c1c _ZNSt6__ndk16vectorIP10CBaseTowerNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
 #include <algorithm>
 #include <string.h>
+#include "game_profile.h"
 #include "math_helper.h"
 #include "status_effect.h"
 #include "tower_manager.h"
@@ -67,10 +69,10 @@ CBaseTower::CBaseTower()
       unknown126(false), unknown127(true), canSpot(true), spotter(0), unknown138(true), timer(0), sprite(0),
       colour(0xff, 0xff, 0xff, 0xff), rangeColour(0, 0, 0, 0x40), shownRange(35), playing(false),
       skipsFirstFrame(false), keepsFrame(false), animationSlot(-1), animatesParts(false), weaponsOnTop(false),
-      confirmsUpgrade(false), removed(false), firesAndGoes(false), popsToGo(-1), unknown174(0), upgrading(0), worth(0),
+      confirmsUpgrade(false), removed(false), firesAndGoes(false), popsToGo(-1), roundsLived(0), upgrading(0), worth(0),
       changed(false), inWater(false), ground(true, false), ignoredByOthers(false), canStack(false), roundToUnlock(0), eatenByBoss(false), eatRadius(0),
       isRound(true), radius(20), width(0), height(0), isPreview(false), turns(false),
-      aim(Vec2(GetScreenSize().width * 0.5f, GetScreenSize().height * 0.5f)), trackPlace(-1, -1), firesFromTarget(false),
+      aim(CVec2(GetScreenSize().width * 0.5f, GetScreenSize().height * 0.5f)), trackPlace(-1, -1), firesFromTarget(false),
       firesInSequence(false), muzzleAngle(0), everyShots(0), shots(0), source(0), duration(-1), age(0), side(0),
       aimChanged(false), drawPasses(2), highlighted(false), highlightScale(1.05f) {
   towerId = ++lastTower;
@@ -212,7 +214,7 @@ void CBaseTower::Announce() {
 }
 void CBaseTower::Start() {
   if (!systems) return;
-  if (type == 1ul << 15) trackPlace = Vec2(GetScreenSize().width * 0.5f, GetScreenSize().height * 0.5f);
+  if (type == 1ul << 15) trackPlace = CVec2(GetScreenSize().width * 0.5f, GetScreenSize().height * 0.5f);
   EnableWeapons();
   FireHeldWeapons(false);
   Announce();
@@ -237,7 +239,7 @@ void CBaseTower::SetSource(CBaseTower *t) {
   source = t;
   Observe(systems->events);
 }
-void CBaseTower::On(CTowerRemovedEvent *event, bool *stop) {
+void CBaseTower::HandleEvent(CTowerRemovedEvent *event, bool &stop) {
   if (event->tower == source) {
     source = 0;
     removed = true;
@@ -250,7 +252,7 @@ void CBaseTower::SetSystems(BattleSystems *s) {
     if (w) w->systems = s;
   }
 }
-void CBaseTower::MoveMade(Vec2 to) {
+void CBaseTower::MoveMade(CVec2 to) {
   for (std::vector<CBaseTower *>::iterator i = made.begin(); i != made.end(); ++i) (*i)->MoveTo(to);
 }
 void CBaseTower::TurnMade(float degrees) {
@@ -279,11 +281,11 @@ void CBaseTower::SetSprite(CCompoundSprite *s) {
   t->SetTime(0, false);
   CSpriteTrack *track = t->Find("FirePosition");
   if (track) {
-    Vec2 at = track->points[0].at;
+    CVec2 at = track->points[0].at;
     muzzle = at;
     muzzleAngle = at.Angle();
   } else {
-    muzzle = Vec2(0, 0);
+    muzzle = CVec2(0, 0);
     muzzleAngle = 0;
   }
   if (!animatesParts) {
@@ -291,12 +293,12 @@ void CBaseTower::SetSprite(CCompoundSprite *s) {
       if ((*i)->kind == 2) StopParts(static_cast<CCompoundSprite *>(*i), true);
   }
 }
-void CBaseTower::SetAim(Vec2 at) {
+void CBaseTower::SetAim(CVec2 at) {
   aim = at;
   if (type != 1ul << 48 && type != 1ul << 49) SetAngle((aim - GetPosition()).Angle() * 180 / 3.1415927f + 90);
   aimChanged = true;
 }
-void CBaseTower::SetTrackPlace(Vec2 at) { trackPlace = at; }
+void CBaseTower::SetTrackPlace(CVec2 at) { trackPlace = at; }
 int CBaseTower::IndexOf(CWeaponSlot *slot) const {
   size_t n = weapons.size();
   for (size_t i = 0; i < n; ++i)
@@ -308,8 +310,8 @@ CWeaponSlot *CBaseTower::GetSlot(CWeapon *weapon) const {
     if ((*i)->GetWeapon() == weapon) return *i;
   return 0;
 }
-Vec2 CBaseTower::GetMuzzle() const {
-  Vec2 v = muzzle;
+CVec2 CBaseTower::GetMuzzle() const {
+  CVec2 v = muzzle;
   v.SetAngle(muzzleAngle + angle * 3.1415927f / 180);
   return v + GetPosition();
 }
@@ -370,13 +372,13 @@ void CBaseTower::Update(const float &dt) {
     }
   }
   if (aims && turns) {
-    Vec2 sum(0, 0);
+    CVec2 sum(0, 0);
     int count = 0;
     for (unsigned i = 0; i < weapons.size(); ++i) {
       if (modifiers.SlotEnabled(weapons[i]->IsEnabled(), i, weapons[i])) {
         CWeapon *w = weapons[i]->GetWeapon();
         if (w && !w->IsHeld() && !w->manual && w->turnsSprite && w->aimsItself && w->showsRange && w->target) {
-          Vec2 d = w->GetDirection();
+          CVec2 d = w->GetDirection();
           d.Normalise();
           sum = sum + d;
           ++count;
@@ -401,13 +403,13 @@ void CBaseTower::Update(const float &dt) {
 inline float CWeapon::GetHalfArc() const { return tower->modifiers.WeaponTargetingArc(halfArc * 2) * 0.5f; }
 namespace {
 struct Closer {
-  Closer(Vec2 a) : at(a) {}
+  Closer(CVec2 a) : at(a) {}
   bool operator()(const CBaseTower *a, const CBaseTower *b) const {
-    Vec2 da = a->GetPosition() - at;
-    Vec2 db = b->GetPosition() - at;
+    CVec2 da = a->GetPosition() - at;
+    CVec2 db = b->GetPosition() - at;
     return da.LengthSquared() < db.LengthSquared();
   }
-  Vec2 at;
+  CVec2 at;
 };
 }
 // Finds a target and lets the weapon work. A weapon that finds none in the tower's own range tries the
@@ -424,7 +426,7 @@ bool CBaseTower::Shoot(const float &dt, CWeapon *weapon) {
       bool camo = CanTargetCamo();
       if (!camo) filter.Add(1, FilterRule(kFilterStatus, 0x400, 1));
       bloons->filter = &filter;
-      Vec2 at = GetPosition();
+      CVec2 at = GetPosition();
       if (weapon->aimsItself) at += (weapon->GetMuzzle() - GetPosition()) * 0.1f;
       float range = weapon->GetTargetRange();
       CBloon *target = FindTarget(weapon, at, range);
@@ -434,7 +436,7 @@ bool CBaseTower::Shoot(const float &dt, CWeapon *weapon) {
         for (unsigned i = 0; i < others.size(); ++i) {
           CBaseTower *t = others[i];
           if (t && t != this && t->active && !t->removed && t->canSpot) {
-            Vec2 from = t->type == 1ul << 18 ? t->made[0]->GetPosition() : t->GetPosition();
+            CVec2 from = t->type == 1ul << 18 ? t->made[0]->GetPosition() : t->GetPosition();
             float r = t->type == 1ul << 18 ? t->made[0]->GetWeaponRange() : t->GetWeaponRange();
             // The original never takes this back: once a tower that sees camo was asked, the target counts as seen.
             if (!camo && t->CanTargetCamo()) {
@@ -460,7 +462,7 @@ bool CBaseTower::Shoot(const float &dt, CWeapon *weapon) {
   spotter = 0;
   return fired;
 }
-CBloon *CBaseTower::FindTarget(CWeapon *weapon, const Vec2 &at, const float &range) const {
+CBloon *CBaseTower::FindTarget(CWeapon *weapon, const CVec2 &at, const float &range) const {
   CBloonManager *bloons = systems->bloons;
   int mode = weapon->targetMode.set ? weapon->targetMode.value : targetMode;
   CBloon *found = 0;
@@ -478,7 +480,7 @@ CBloon *CBaseTower::FindTarget(CWeapon *weapon, const Vec2 &at, const float &ran
     std::vector<CBloon *> all;
     bloons->GetBloonsInRange(at, range, all);
     float facing = ToRadians(angle - 90);
-    Vec2 from = at;
+    CVec2 from = at;
     size_t n = all.size();
     float least = weapon->GetHalfArc();
     for (size_t i = 0; i < n; ++i) {
@@ -519,7 +521,7 @@ void CBaseTower::DrawTower() {
   }
 }
 PlaceRect CBaseTower::GetPlace() const {
-  Vec2 at = GetPosition() - Vec2(modifiers.Footprint(width) * 0.5f, modifiers.Footprint(height) * 0.5f);
+  CVec2 at = GetPosition() - CVec2(modifiers.Footprint(width) * 0.5f, modifiers.Footprint(height) * 0.5f);
   return PlaceRect(at.x, at.y, modifiers.Footprint(width), modifiers.Footprint(height));
 }
 void CBaseTower::AddMade(CBaseTower *t) {

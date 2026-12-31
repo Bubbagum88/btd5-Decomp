@@ -13,6 +13,8 @@ struct CTexture {
   void Load(bool now);                 // 0x82993c
   char pad0[0x18];
   std::string name;
+  char pad30[0x4c - 0x30];
+  int state;                           // +0x4c, 3 = loaded, 0 and 5 = not; the values aren't traced
 };
 struct SPlainVec2 {
   float x, y;

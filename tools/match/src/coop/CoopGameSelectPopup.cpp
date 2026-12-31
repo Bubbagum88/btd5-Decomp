@@ -143,8 +143,8 @@ void CCoopGameSelectPopup::OnButton(CBaseButton *button, const SButtonEvent &eve
 
 void CCoopGameSelectPopup::ShowNotConnected(int) {
   SAlertScreenData data;
-  data.title = systems->loc->GetText(442, 0);
-  data.text = systems->loc->GetText(429, 0);
+  data.text = systems->loc->GetText(442, 0);
+  data.title = systems->loc->GetText(429, 0);
   Add(CreateScreen("AlertScreen", CScreen::Instance()->device, systems), &data, -1, 0);
 }
 

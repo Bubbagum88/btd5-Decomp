@@ -30,7 +30,7 @@ public:
   void *unknown40, *unknown48;
   class CTransitions *transitions;                    // +0x50
   class CStoreInterface *store;                    // +0x58
-  class CAchievementScoreInterface *social;        // +0x60, member name is ours
+  class CAchievementScoreInterface *social;        // +0x60
   void *unknown68, *unknown70;
   union {
     class CConnection *connection;                 // +0x78

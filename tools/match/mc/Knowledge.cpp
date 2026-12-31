@@ -1,14 +1,14 @@
 // Monkey Knowledge ranks. Names are ours.
-// MATCH 0x803d14 _ZNK7Profile16GetKnowledgeRankEj
-// MATCH 0x803d34 _ZNK7Profile13RankForPointsEi
+// MATCH 0x803d14 _ZNK14CPlayerProfile16GetKnowledgeRankEj
+// MATCH 0x803d34 _ZNK14CPlayerProfile13RankForPointsEi
 #include "profile.h"
 
 // Points needed for rank 1 to 15 (0x15b5450).
 extern ObfuscatedInt g_knowledgeRanks[15];
 
-int Profile::GetKnowledgeRank(unsigned kind) const { return RankForPoints(knowledgePoints[kind].Get()); }
+int CPlayerProfile::GetKnowledgeRank(unsigned kind) const { return RankForPoints(knowledgePoints[kind].Get()); }
 
-int Profile::RankForPoints(int points) const {
+int CPlayerProfile::RankForPoints(int points) const {
   if (g_knowledgeRanks[14].Get() <= points) return 15;
   if (g_knowledgeRanks[13].Get() <= points) return 14;
   if (g_knowledgeRanks[12].Get() <= points) return 13;

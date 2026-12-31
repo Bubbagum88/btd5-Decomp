@@ -3,7 +3,7 @@
 // MATCH 0xa3fec8 _ZN16CRestoreAmmoTaskD2Ev
 // MATCH 0xa3fecc _ZN16CRestoreAmmoTaskD0Ev
 // MATCH 0xa3fef0 _ZNK16CRestoreAmmoTask5CloneEv
-// MATCH 0xa3ff60 _ZN16CRestoreAmmoTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa3ff60 _ZN16CRestoreAmmoTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa3ffd8 _ZN16CRestoreAmmoTask7RestoreEP10CBaseTower
 // MATCH 0x511be0 _GLOBAL__sub_I_RestoreAmmoTask.cpp
 #include <boost/system/error_code.hpp>
@@ -20,7 +20,7 @@ CRestoreAmmoTask::~CRestoreAmmoTask() {}
 
 CWeaponTask *CRestoreAmmoTask::Clone() const { return new CRestoreAmmoTask(*this); }
 
-void CRestoreAmmoTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CRestoreAmmoTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   if (tower && amount) {
     if (ofCarrier && dynamic_cast<CAircraft *>(tower)) Restore(static_cast<CAircraft *>(tower)->base);
     else Restore(tower);

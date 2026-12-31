@@ -103,6 +103,7 @@ public:
 
   void DrawOutline(CBasePositionableObject *object);  // 0x756fc0, nothing in this build
 
+  bool IsDisabled() const { return flags.disabled; }
   void SetTouchScale(const Vec2 &v) { scale = v; }
   bool IsDisabled() const { return flags.disabled; }
 

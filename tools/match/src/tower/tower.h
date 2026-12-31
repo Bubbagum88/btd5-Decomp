@@ -81,6 +81,7 @@ public:
   void AddToBank(int money);                                 // 0x532970
   void PayBank();                                            // 0x53298c
 
+
   void SetTarget(CBloon *b) { target = b; }
   Vec2 GetDirection() const { return direction; }
   float GetCooldown() const;
@@ -118,6 +119,7 @@ public:
   bool reloadsEachRound;              // +0xf1
   int mostAmmo;                       // +0xf4, below 0 = no limit
   int ammo;                           // +0xf8
+  bool IsOutOfAmmo() const { return mostAmmo > 0 && ammo == 0; }
   CCompoundSprite *sprite;            // +0x100
   bool animatesParts;                 // +0x108
   bool playing;                       // +0x109
@@ -204,7 +206,7 @@ public:
   virtual void Update(const float &dt);                // 0x4b7da0
   virtual void OnRemoved();           // slot 48, 0x4b997c
   virtual int GetPops() const;        // slot 49, 0x4b99a8
-  virtual void vf50();                // 0x4b4bcc
+  virtual void SetPops(int pops);     // slot 50, 0x4b4bcc
   virtual void AddPops(int pops, CBloon *bloon);           // slot 51, 0x4b718c
   virtual void On(CBloonEscapedEvent *event, bool *stop);  // slot 52, 0x4b9594
   virtual void On(CTowerRemovedEvent *event, bool *stop);  // slot 53, 0x4b77f8, its source is gone

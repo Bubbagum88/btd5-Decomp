@@ -9,11 +9,11 @@
 // MATCH 0x582cc0 _ZN15CTextEffectTask4DrawEv
 // MATCH 0x582d14 _ZN15CTextEffectTask4FireEP6CBloon4Vec2S2_
 // MATCH 0x582d70 _ZN15CTextEffectTask7SetTimeEf
-// MATCH 0x582d90 _ZN15CTextEffectTask9SetUpTextERKN5boost10shared_ptrI5CFontEERKNSt6__ndk112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEERK7CColour
+// MATCH 0x582d90 _ZN15CTextEffectTask9SetUpTextEN5boost10shared_ptrI5CFontEERKNSt6__ndk112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEERK7CColour
 // MATCH 0x582f08 _ZN15CTextEffectTask6UpdateERKf
 // MATCH 0x582fd0 _ZN15CTextEffectTask7SetIconERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
 // MATCH 0x58309c _ZN15CTextEffectTask7SetTextERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x583120 _ZN15CTextEffectTask7SetFadeEffbb
+// MATCH 0x583120 _ZN15CTextEffectTask7SetFadeEbfbf
 #include "../constants/pixel_formats.h"
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
@@ -79,7 +79,7 @@ void CTextEffectTask::SetTime(float t) {
   if ((unsigned)time != (unsigned)t) time = (unsigned)t;
 }
 
-void CTextEffectTask::SetUpText(const boost::shared_ptr<CFont> &f, const std::string &s, const CColour &colour) {
+void CTextEffectTask::SetUpText(boost::shared_ptr<CFont> f, const std::string &s, const CColour &colour) {
   if (text) {
     delete text;
     text = 0;
@@ -122,7 +122,7 @@ void CTextEffectTask::SetText(const std::string &s) {
   if (text) text->SetText(FillIn(format));
 }
 
-void CTextEffectTask::SetFade(float time, float delay, bool on, bool eases) {
+void CTextEffectTask::SetFade(bool on, float time, bool eases, float delay) {
   fades = on;
   easesOut = eases;
   fadeTime = time;

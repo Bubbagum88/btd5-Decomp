@@ -52,6 +52,7 @@ public:
   CBaseScrollerItem *Add(CBaseScrollerItem *item);  // 0x796b38
   CBaseScrollerItem *Insert(CBaseScrollerItem *item, unsigned at);  // 0x796c94
   const std::vector<CBaseScrollerItem *> &GetItems() const { return items; }
+  int GetCount() const { return items.size(); }
   CBaseScrollerItem *GetItem(int i) const;         // 0x7971a0, past the end it starts again
   void Remove(CBaseScrollerItem *item);            // 0x7971e0
   void Delete(int i);                              // 0x7972b0

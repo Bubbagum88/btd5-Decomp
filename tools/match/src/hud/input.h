@@ -59,7 +59,7 @@ public:
   virtual void SpecialKeyDown(unsigned key);                         // 0x7af980
   virtual void SpecialKeyUp(unsigned key);                           // 0x7afa60
   virtual void Wheel(float by);                                       // 0x7afac4
-  virtual void Unknown11() {}
+  virtual void Load(class CTextureManager *textures) {}             // for the pointer, a guess
   virtual void Unknown12() {}
   virtual void Unknown13() {}
   virtual void UpdateController();                                   // 0x7afb20

@@ -16,6 +16,7 @@
 // MATCH 0x76b7f4 _ZN19IConnectionDelegate6FailedEm
 // MATCH 0x76b834 _ZN19IConnectionDelegate6ClosedEm
 // MATCH 0x76b874 _ZN19IConnectionDelegate8ReceivedEmRK15CNetworkMessage
+// MATCH 0x753c04 _ZN5boost15recursive_mutexD2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "assert_reporter.h"

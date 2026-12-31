@@ -119,7 +119,8 @@ struct BattleSystems {        // CGameSystemPointers
   CTextureManager *textures;   // +0x8
   char pad10[8];
   class CTouchInput *touch;    // +0x18
-  char pad20[0x10];
+  char pad20[8];
+  class CFontManager *fonts;   // +0x28
   void *unknown30;             // +0x30, the napalm, stun and daze effects get it
   class CScreenManager *screens;  // +0x38
   char pad40[0x38];
@@ -137,7 +138,9 @@ struct BattleSystems {        // CGameSystemPointers
   class CTowerFactory *towerTypes;  // +0x138
   class CWeaponFactory *weapons[2];  // +0x140, by player
   CBloonFactory *bloonTypes;   // +0x150
-  char pad158[0x28];
+  char pad158[8];
+  class CUpgradeFactory *upgrades;  // +0x160
+  char pad168[0x18];
   class CPlayerProfile *profile;  // +0x180
   struct BattleMode *mode;     // +0x188
   const CGameRules *rules;     // +0x190

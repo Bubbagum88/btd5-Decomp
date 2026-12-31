@@ -12,12 +12,13 @@
 // MATCH 0x8fd708 _ZN14CShieldAbility11QueuePiecesEv
 // MATCH 0x8fd93c _ZN14CShieldAbility12UpdatePiecesERKf
 // MATCH 0x8fdb30 _ZN14CShieldAbility11UpdateStartERKf
-// MATCH 0x8fdc78 _ZN14CShieldAbility2OnEP18CBloonDamagedEventPb
-// MATCH 0x8fdfc0 _ZThn32_N14CShieldAbility2OnEP18CBloonDamagedEventPb
-// MATCH 0x8fdfc8 _ZN14CShieldAbility2OnEP16CBloonSparkEventPb
-// MATCH 0x8fe018 _ZThn48_N14CShieldAbility2OnEP16CBloonSparkEventPb
+// MATCH 0x8fdc78 _ZN14CShieldAbility11HandleEventEP18CBloonDamagedEventRb
+// MATCH 0x8fdfc0 _ZThn32_N14CShieldAbility11HandleEventEP18CBloonDamagedEventRb
+// MATCH 0x8fdfc8 _ZN14CShieldAbility11HandleEventEP16CBloonSparkEventRb
+// MATCH 0x8fe018 _ZThn48_N14CShieldAbility11HandleEventEP16CBloonSparkEventRb
 // MATCH 0x8fe06c _ZN14CShieldAbility10DrawTowersEv
 // MATCH 0x8fe080 _ZN14CShieldAbility4DrawEv
+// MATCH 0x6f3d80 _ZNSt6__ndk16vectorIP11SSpriteInfoNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
 #include "bloon_ability.h"
 #include "bloon_manager.h"
 #include "profile.h"
@@ -42,18 +43,18 @@ CShieldAbility::CShieldAbility(BattleSystems *s, CBloon *b, unsigned t, int c, s
   nextGrow = rand() % 10 + 25;
 
   armour = new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour.json", true), 0);
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour.json", true), 0);
   armour->timeline->state = 0;
   armour->UseMatrixOf(bloon);
   armour->visible = false;
   pieces.push_back(new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_01.json", true), 0));
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_01.json", true), 0));
   pieces.push_back(new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_02.json", true), 0));
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_02.json", true), 0));
   pieces.push_back(new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_03.json", true), 0));
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_03.json", true), 0));
   pieces.push_back(new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_04.json", true), 0));
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_04.json", true), 0));
   for (size_t i = 0; i < pieces.size(); ++i) {
     pieces[i]->timeline->state = 0;
     pieces.at(i)->UseMatrixOf(bloon);
@@ -201,7 +202,7 @@ void CShieldAbility::UpdateStart(const float &dt) {
 }
 
 // What is left of the damage when the shield breaks goes to the bloon.
-void CShieldAbility::On(CBloonDamagedEvent *event, bool *stop) {
+void CShieldAbility::HandleEvent(CBloonDamagedEvent *event, bool &stop) {
   if (shield.Get() <= 0 || growTime > 0) {
     if (!event->unshielded) PlaySound(4);
   } else {
@@ -227,7 +228,7 @@ void CShieldAbility::On(CBloonDamagedEvent *event, bool *stop) {
   }
 }
 
-void CShieldAbility::On(CBloonSparkEvent *event, bool *stop) {
+void CShieldAbility::HandleEvent(CBloonSparkEvent *event, bool &stop) {
   if (shield.Get() <= 0) systems->bloons->effects->AddSpark(event->at, event->angle);
 }
 

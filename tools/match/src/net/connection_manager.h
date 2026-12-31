@@ -42,6 +42,8 @@ public:
   void Connect(tConnectionHandle &handle, IConnectionDelegate *delegate, CConnection::eProtocol protocol, bool reliable,
                SNetworkHost host, const std::string &session);  // 0x7660a0
   void TransportLost(const Transport::Connection &transport);  // 0x76627c
+  // The same address as TransportLost in the binary. Its callers pass a second value that it doesn't read.
+  void Disconnect(const tConnectionHandle &handle, bool unknown);  // 0x76627c
   void Disconnect(const std::string &session);      // 0x76655c
   void CloseListeners(IConnectionDelegate *delegate);  // 0x766674
   bool GetHost(SNetworkHost &host, tConnectionHandle handle);  // 0x766958

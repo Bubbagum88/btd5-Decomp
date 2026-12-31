@@ -256,6 +256,30 @@ A thread of its own ("Network Transport", thread id 5) does everything. Three ti
 ## Transport (`Transport::Context` 0x862ef0)
 
 One context for TCP and one for UDP, both through Boost.Asio and on one `io_service`. V2 packets go through UDP.
+Both sides share the `io_service` and the handle counters (connections, listeners, timers: each counts up from 1). Data behind a handle
+starts with 0xbaadf00d and a reference count, and every callback checks the number first.
+
+TCP (0x86387c-0x867770): sets no-delay and keep-alive on every connection, reads up to 1,024 bytes at a time into the 65,535-byte
+receive buffer. A read of 0 bytes ("Disconnected"), an error or a full buffer ("Receive buffer overflowed") ends the connection. An
+accept that fails closes the listener, unless the process or the system is out of file handles (errors 23, 24).
+
+UDP (0x86eff4-0x873424): an outgoing connection has its own socket and drops packets from any other address. Incoming ones share the
+listener's socket and are told apart by address and port: the first packet from a new address makes a connection, calls the accept
+callback and is then delivered. There is no handshake at this layer. Bytes that don't fit in the receive buffer are lost silently.
+- A check runs every 30 s (0x870f64) and lowers a counter on each connection, any packet sets it back to 2. At 0 the read callback gets
+  "UDP connection timed out". So a silent connection dies after 30 to 60 s.
+
+## The game's queue on the newer connections (`CTransitionalNetworkQueueImpl` 0x860344-0x86153c)
+`CLegacyNetworkQueue` is a front for this one or for the old `CLegacyNetworkQueueImpl`. Both send the same game messages, this one
+through `CConnectionManager`.
+- `Update` sends the waiting messages while connected, then a ping ("ECHO") once the ping timer is below 0. The answer time of the last
+  ping goes out with the next one, and the last ten are kept.
+- After a reconnect the first ping waits 6 s and answers don't count as latency until it is out.
+- Nothing received for the receive timeout: disconnect. Each frame counts for at most 0.05 s, so a phone that slept doesn't time out.
+- A change between WiFi and cellular, or to unknown, disconnects if the queue was made with `watchReachability`.
+- A dropped connection keeps both queues. Only `Disconnect(0, reason)` clears them and gives up the session.
+- Close reasons as text (0x861678): 1 Could Not Establish, 2 Could Not Accept, 3 Local, 4 Read Error, 5 Write Error, 6 Receive Timeout,
+  7 Saturated, 8 Session Expired, 9 Other.
 
 ## Open
 

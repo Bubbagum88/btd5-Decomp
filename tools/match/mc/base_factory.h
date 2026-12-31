@@ -71,6 +71,10 @@ public:
     InfoType *info = GetInfo(file);
     return info ? Instantiate(info) : 0;
   }
+  ProductType *Make(json_spirit::mObject object, std::string name) {
+    InfoType *info = GetInfo(object, name);
+    return info ? Instantiate(info) : 0;
+  }
   void SetFolder(const std::string &f) { folder = f; }
   virtual InfoType *Create(const json_spirit::mObject &object) = 0;
   virtual ProductType *Instantiate(InfoType *info) = 0;

@@ -20,7 +20,7 @@
 #include "status_effect.h"
 
 CDazeStatusEffect::CDazeStatusEffect(CTextureManager *t, void *u, float d, int n)
-    : CModifySpeedStatusEffect(kDaze, 0.5f, d, n), CCompoundSprite(Vec2(0, 0), 0, 0), textures(t), unknown1f0(u) {
+    : CModifySpeedStatusEffect(kDaze, 0.5f, d, n), CCompoundSprite(CVec2(0, 0), 0, 0), textures(t), unknown1f0(u) {
   duration = d;
   left = d;
 }
@@ -40,7 +40,7 @@ void CDazeStatusEffect::Update(const float &dt) {
   if (left <= 0) expired = true;
 }
 void CDazeStatusEffect::Draw() {
-  MoveTo(bloon->GetPosition() + Vec2(0, (bloon->GetBottomRight().y - bloon->GetTopLeft().y) * -0.5f));
+  MoveTo(bloon->GetPosition() + CVec2(0, (bloon->GetBottomRight().y - bloon->GetTopLeft().y) * -0.5f));
   SetScale(bloon->scale);
   if (bloon->visible) CCompoundSprite::Draw(1);
 }

@@ -48,7 +48,7 @@ public:
       failed = true;
       return false;
     }
-    text = std::string(&data[read], length);
+    text = std::string((const char *)&data[read], length);
     read = end;
     return true;
   }
@@ -64,7 +64,7 @@ public:
     return true;
   }
 
-  std::vector<char> data;                           // +0x8
+  std::vector<unsigned char> data;                      // +0x8
   unsigned long id;                                 // +0x20
   unsigned written, read;                           // +0x28, where the next one goes and comes from
   unsigned long time;                               // +0x30, when it came in, in ms

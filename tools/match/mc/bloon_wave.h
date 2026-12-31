@@ -6,7 +6,7 @@
 struct CGameSystemPointers;
 
 struct SWaveInfo {
-  int bloon;
+  unsigned bloon;              // flag
   bool camo, regen;
   unsigned count;
   float start, duration;

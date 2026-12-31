@@ -21,7 +21,7 @@
 RoundManager::RoundManager()
     : spawner(0), unknown28(0), random(0), round(0), spawnCount(0), duration(0), running(false),
       unknown69(false), cratesUsed(0), unknown70(""), extraTowers(1), unknown8c(0) {
-  srand(g_clock.seed);
+  srand(g_clock.now);
   random = new CRndm(rand());
 }
 
@@ -50,7 +50,7 @@ bool RoundManager::IsDone() const { return spawner ? spawner->IsDone() : true; }
 void RoundManager::SetRound(int r) {
   round.Set(r);
   CRoundSetEvent *e = new CRoundSetEvent(r);
-  systems->bus->Post(e);
+  systems->bus->Send(e);
   spawnCount = spawner ? spawner->spawnCount : 0;
   duration = spawner ? spawner->GetDuration() : 0;
 }
@@ -90,7 +90,7 @@ void RoundManager::StartRound(const int &r) {
   std::map<unsigned, CRoundBonus *>::iterator it = bonuses.begin(), end = bonuses.end();
   for (; it != end; ++it)
     if (now % it->first == 0) it->second->Apply();
-  CRoundSpawner *next = loader->Create(rounds, "Generator.rounds");
+  CRound *next = loader->Create(rounds, "Generator.rounds");
   if (!next) next = loader->Create("Generator.rounds");
   if (next) {
     delete spawner;
@@ -103,15 +103,15 @@ void RoundManager::StartRound(const int &r) {
   spawnCount = spawner ? spawner->spawnCount : 0;
   running = true;
   CRoundStartedEvent *e = new CRoundStartedEvent(round.Get(), duration);
-  systems->bus->Post(e);
+  systems->bus->Send(e);
 }
 
-CRoundSpawner *CRoundLoaderFactory::Create(json_spirit::mObject rounds, std::string file) {
+CRound *CRoundLoaderFactory::Create(json_spirit::mObject rounds, std::string file) {
   RoundDefinition *definition = Parse(rounds, file);
   return definition ? Build(definition) : 0;
 }
 
-CRoundSpawner *CRoundLoaderFactory::Create(std::string file) {
+CRound *CRoundLoaderFactory::Create(std::string file) {
   RoundDefinition *definition = Load(file);
   return definition ? Build(definition) : 0;
 }

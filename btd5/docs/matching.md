@@ -22,8 +22,9 @@ See `tools/match/flags.txt`.
 |---|---|
 | `-O3` | GetScaled 0x745b2c: return blocks are tail-duplicated (3-insn epilogue copied into each path). -O2 shares one epilogue. |
 | `-fno-strict-aliasing` | AABoundingBox2D(const CRect&) 0x745ae0: every load stays after the previous store, vptr store first. With TBAA clang hoists all loads. |
-| `-fvisibility=hidden` | vtables and typeinfo of the file's own classes are `adrp+add`. Those of other files go through the GOT, and LLD relaxes that to `adrp+add` where it can. No visibility pragma. |
+| `-fvisibility=hidden` | Own vtables are `adrp+add`. Vtables and typeinfo of classes from other files go through the GOT; LLD 14 relaxes the pairs that sit next to each other to `adrp+add`, and the ones that do not still load from the GOT (CReturnToSenderMovement::Start 0x592694, CGoToTargetMovement::Clone 0x58f470). So declarations are not hidden, and there is no `#pragma GCC visibility push(hidden)`. |
 | `-fstack-protector` | 198 functions with character arrays read TPIDR_EL0 (e.g. 0x465c08). `-strong` adds canaries that the original doesn't have. |
+| `-g` | `CInput::Update` 0x7afb38 is exact only with it (found by the projectile thread). No matched function of the loaders, maps and towers breaks with it. |
 | `-fomit-frame-pointer` | Non-leaf functions save `x30` without `x29` (`stp x30, x19`). |
 | `-ffp-contract=on` (clang 14 default) | Collision::CircleCircle 0x70c380 uses `fmadd` inside one expression. |
 | `-fPIC`, `-ffunction-sections` | Standard NDK flags; no counter-evidence. |
@@ -58,7 +59,7 @@ CRegenStatusEffect::Update 0x54cbfc (operands of one addition). Differences from
 ## Bloon manager, factories, rounds, paths, bosses
 Same folder, plus `src/ability/` for the boss abilities, their effects and the health bar, and `src/transition/` for animated
 values (`CTransitions`, 18 easing curves) and `src/spawner/` for the bloon spawner, `src/boss/` for the boss
-event and `src/event/` for the seasonal events `src/quest/` for the daily quests and `src/net/` for the co-op messages, matchmaking, message queue and sockets. 2,428 functions (806 KB) are exact in the whole of `src/`.
+event and `src/event/` for the seasonal events `src/quest/` for the daily quests, `src/online/` for the online service (rules in online-service.md) and `src/net/` for the co-op messages, matchmaking, message queue and sockets. 3,202 functions (1066 KB) are exact in the whole of `src/`.
 Not exact yet: those two, 0x400bf4 GetBloonsInRange, 0x5575e0, 0x5578e0 and 0x558044 of CPath,
 0x53c104 CStunTowersAbility::Shoot, 0x40b290 (two branches) and 0x40d3a0 of CBossManager. TakeDamage 0x449754 and 0x5578e0 are further off, so match.py doesn't list them.
 What the code does: `mechanics/bosses.md`, `mechanics/generated-rounds.md`, `mechanics/bloon-spawner.md`,

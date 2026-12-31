@@ -11,6 +11,7 @@ class CWeaponSlot;
 class CCompoundSprite;
 
 struct StatChange {
+  StatChange() {}
   StatChange(float s, float a) : scale(s), add(a) {}
   StatChange &operator=(const StatChange &o) {
     scale = o.scale;
@@ -22,10 +23,12 @@ struct StatChange {
 };
 struct PlacementChange {
   PlacementChange(float s, float a) : width(s, a), height(s, a) {}
+  PlacementChange(float ws, float wa, float hs, float ha) : width(ws, wa), height(hs, ha) {}
   StatChange width, height;
 };
 struct OptionalBool {
   OptionalBool() : present(false), value(false) {}
+  OptionalBool(bool p, bool v) : present(p), value(v) {}
   OptionalBool &operator=(const OptionalBool &o) {
     present = o.present;
     value = o.value;
@@ -37,6 +40,7 @@ struct OptionalBool {
 // Where a subtask sits in a weapon: the index in each level of its tasks.
 struct SubtaskPath {
   SubtaskPath() : weapon(0) {}
+  explicit SubtaskPath(unsigned w) : weapon(w) { indices.reserve(5); }
   bool operator==(const SubtaskPath &o) const {
     if (indices.size() != o.indices.size()) return false;
     for (size_t i = 0; i < indices.size(); ++i)
@@ -53,10 +57,7 @@ struct SubtaskChange {
   int slot;
   SubtaskPath path;                   // +0x8
 };
-struct SlotChange {
-  int slot;
-  bool on;
-};
+typedef std::pair<int, bool> SlotChange;
 
 // What a modifier and a list of modifiers have in common.
 class IStatModifier {
@@ -206,6 +207,7 @@ public:
   void Prepare();                                  // 0x4bdd6c, empty
   void Clear(unsigned group);                      // 0x4bc348
   float GetProjectileCutOff(const float &v) const;  // 0x4bc7c4
+  void Copied();                                   // 0x4bdd6c, empty, called after a task got its own copy
 
   typedef std::map<unsigned, CTowerStatModifier> Group;
   std::vector<Group> groups;          // +0x8

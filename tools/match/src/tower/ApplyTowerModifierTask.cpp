@@ -57,7 +57,7 @@ typedef std::map<CBaseTower *, std::vector<std::pair<int, int> > > Applied;
 
 CApplyTowerModifierTask::CApplyTowerModifierTask(CWeaponFactory *f) : CWeaponTask(f), duration(-1), time(0), towersLeft(-1), ownTower(false), newTowers(true), movedTowers(true), range(0), width(0),
       height(0), isArea(false), endsWithUpgrade(false), endsWithTargetMode(false), targetMode(0), list(0),
-      atPlace(false), unknown401(false), replaces(false) {}
+      atPlace(false), notOwnTower(false), replaces(false) {}
 
 CApplyTowerModifierTask::CApplyTowerModifierTask(const CApplyTowerModifierTask &o) = default;
 

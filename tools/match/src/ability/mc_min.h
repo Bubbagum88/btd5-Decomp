@@ -24,6 +24,10 @@ void ReportTamper(const std::string &what);  // 0xb7de28
 template <class T> struct MaskedCopy {
   // The first value of each type fills its key table: 0x40 to 0xff, seeded with the time.
   MaskedCopy() {
+    FillKeys();
+    Set(T());
+  }
+  void FillKeys() {
     if (!ready) {
       boost::random::minstd_rand random(time(0));
       for (unsigned i = 0; i < 16; ++i)
@@ -31,7 +35,6 @@ template <class T> struct MaskedCopy {
       key = rand() % 16;
       ready = true;
     }
-    Set(T());
   }
   void Set(const T &v) {
     value = v;
@@ -54,6 +57,7 @@ template <class T> unsigned char MaskedCopy<T>::kKeys[16][sizeof(T)];
 template <class T> class Obfuscated {
 public:
   Obfuscated(const T &v = T()) { Set(v); }
+  Obfuscated(const T &v, const char *name) { Set(v); }
   Obfuscated(const Obfuscated &o) { Set(o.Get()); }
   Obfuscated &operator=(const Obfuscated &o) {
     Set(o.Get());

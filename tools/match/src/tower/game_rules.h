@@ -38,49 +38,7 @@ class CBaseTower;
 class CCompoundSprite;
 struct SSpriteInfo;
 
-// What a player has to have to buy an upgrade.
-typedef std::pair<ObfuscatedUInt, ObfuscatedFloat> UpgradeLevel;  // Rank, and XP of the tower
-
-struct UpgradeChoice {
-  UpgradeChoice(unsigned p, unsigned l) : path(p), level(l) {}
-  unsigned path, level;
-};
-// What the JSON file of a tower holds. An array of two has one part per upgrade path.
-struct STowerInfo {
-  STowerInfo() : tower(0), cost(0), rankToUnlock(0), confirmsUpgrade(false), sprites(), isNew(false) {}
-  ~STowerInfo();                               // 0x6986d0
-  // Counts the lists after `upgrades` too: goes by the number of upgrades on the first path.
-  UpgradeChoice CountUpgrades() const {
-    size_t paths = upgrades[0].size(), most = 0;
-    for (unsigned i = 0; i < paths; ++i)
-      if (upgrades[i].size() > most) most = upgrades[i].size();
-    return UpgradeChoice(paths, most);
-  }
-  bool Has(const UpgradeChoice &u) const {
-    UpgradeChoice n = CountUpgrades();
-    return u.path < n.path && u.level < n.level;
-  }
-  CBaseTower *tower;                           // towers are copies of it
-  std::string icon;                            // +0x8, Icon
-  std::string menuIcon;                        // +0x20, UI_Icon
-  ObfuscatedUInt cost;                         // +0x38, BaseCost
-  unsigned rankToUnlock;                       // +0x48, RankToUnlock
-  std::vector<ObfuscatedInt> upgradeCost[2];   // +0x50, UpgradePrices
-  std::vector<UpgradeLevel> levels[2];         // +0x80, UpgradeGateway
-  std::vector<std::string> weapons;            // +0xb0, DefaultWeapons
-  std::vector<bool> activeWeapons;             // +0xc8, ActiveWeaponSlots, all if there is no list
-  std::vector<Vec2> weaponOffsets;             // +0xe0, WeaponOffsets
-  std::vector<std::string> upgrades[2];        // +0xf8, Upgrades, names
-  std::vector<std::string> aircraft;           // +0x128, AircraftList
-  std::vector<unsigned> targetModes;           // +0x140, that the player can choose
-  bool confirmsUpgrade;                        // +0x158, ConfirmLevel4FirstUpgrade
-  std::string unknown160;
-  std::vector<SSpriteInfo *> icons[2];         // +0x178, UpgradeIcons
-  std::vector<SSpriteInfo *> avatars[2];       // +0x1a8, UpgradeAvatars
-  CCompoundSprite *sprites[5][5];              // +0x1d8, by upgrades of the left and the right path
-  std::string sprite;                          // +0x2a0, DefaultSprite, if it always looks the same
-  bool isNew;                                  // +0x2b8, NewTower
-};
+#include "../loaders/tower_info.h"
 
 class CGameRules {
 public:
@@ -122,7 +80,9 @@ public:
   char pad10[4];
   float speedBonusScale;       // +0x14
   float speedMultiplier;       // +0x18
-  char pad1c[0x1e];
+  char pad1c[0x18];
+  int startRoundOffset;        // +0x34
+  char pad38[2];
   bool unknown3a;              // +0x3a
   char pad3b[0x1d];
   float moabHealth, moabHealthBonus;  // +0x58, multipliers for MOAB-class bloons, not for bosses

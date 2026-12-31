@@ -4,6 +4,11 @@
 #include "vec2.h"
 #include <typeinfo>
 
+// The path as the compiler saw it: a file next to the framework says "./Events/Observer.h".
+#ifndef OBSERVER_FILE
+#define OBSERVER_FILE "$BUILD/Framework/NewFramework/Events/Observer.h"
+#endif
+
 class IEvent {
 public:
   virtual ~IEvent() {}
@@ -23,6 +28,7 @@ public:
   void Subscribe(IObserver *observer, const std::type_info &type);    // 0x799164
   void Unsubscribe(IObserver *observer, const std::type_info &type);  // 0x7995fc
   void Send(IEvent *event);                                           // 0x799920
+  void Post(IEvent *event);                                           // 0x799ca4, sent by the next Update
 };
 
 void LogProblem(int level, const char *text, const char *file, const char *function, int line);  // 0x752920
@@ -51,7 +57,7 @@ public:
     if (!m) return;
     if (manager && manager != m)
       LogProblem(0, "Trying to unsubscribe from a different manager to our subscribed one",
-                 "$BUILD/Framework/NewFramework/Events/Observer.h", __PRETTY_FUNCTION__, 67);
+                 OBSERVER_FILE, __PRETTY_FUNCTION__, 67);
     m->Unsubscribe(this, typeid(T));
     manager = 0;
   }

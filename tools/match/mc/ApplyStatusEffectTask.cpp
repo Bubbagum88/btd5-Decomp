@@ -1,6 +1,6 @@
 // Makes the effect of a weapon and puts it on the bloon.
 // MATCH 0xa2d29c _ZN22CApplyStatusEffectTaskC2Ev
-// MATCH 0xa2d338 _ZN22CApplyStatusEffectTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa2d338 _ZN22CApplyStatusEffectTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa2dc20 _ZN22CApplyStatusEffectTaskD2Ev
 // MATCH 0xa2dce0 _ZN22CApplyStatusEffectTaskD0Ev
 // MATCH 0xa2dda8 _ZNK22CApplyStatusEffectTask5CloneEv
@@ -24,7 +24,7 @@ CApplyStatusEffectTask::CApplyStatusEffectTask()
 
 CWeaponTask *CApplyStatusEffectTask::Clone() const { return new CApplyStatusEffectTask(*this); }
 
-void CApplyStatusEffectTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CApplyStatusEffectTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   if (!bloon || !targets.Accepts(bloon)) {
     Finish();
     return;

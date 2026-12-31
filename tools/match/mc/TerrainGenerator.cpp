@@ -163,7 +163,7 @@
 // MATCH 0x869a00 _ZN24CTerrainGenStep_Beautify3RunER11TerrainGridRK4Rectj
 // MATCH 0x86ce00 _ZNK11TerrainGrid14TilesByTerrainEv
 // MATCH 0x868440 _ZN24CTerrainGenStep_Specials3RunER11TerrainGridRK4Rectj
-// NEAR  0x868d34 _ZN24CTerrainGenStep_Specials5PlaceER11TerrainGridRK4RectRKiRNSt6__ndk16vectorI5PointNS7_9allocatorIS9_EEEERKjSF_SF_RK4Vec2
+// NEAR  0x868d34 _ZN24CTerrainGenStep_Specials5PlaceER11TerrainGridRK4RectRKiRNSt6__ndk16vectorI5PointNS7_9allocatorIS9_EEEERKjSF_SF_RK5CVec2
 // MATCH 0x65d900 _ZN5boost6detail15sp_counted_base7destroyEv
 // MATCH 0x86acfc _ZNSt6__ndk16vectorIN5boost10shared_ptrI15ITerrainGenStepEENS_9allocatorIS4_EEE21__push_back_slow_pathIS4_EEvOT_
 // MATCH 0x86c278 _ZNSt6__ndk16vectorI14SpecialRequestNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
@@ -548,7 +548,7 @@ template <class T> inline void Shuffle(std::vector<T> &list, const boost::shared
   for (unsigned i = 0; i < list.size(); ++i) std::swap(list[random->Below(list.size())], list[i]);
 }
 
-static inline bool Fits(TerrainGrid &grid, const Rect &village, const Point &at, const Vec2 &size) {
+static inline bool Fits(TerrainGrid &grid, const Rect &village, const Point &at, const CVec2 &size) {
   bool fits = true;
   if (size.x > 1 || size.y > 1)
     for (int j = 0; j < size.y; ++j) {
@@ -575,7 +575,7 @@ static inline bool Fits(TerrainGrid &grid, const Rect &village, const Point &at,
 // there is none, takes the nearest tile further away than first.
 bool CTerrainGenStep_Specials::Place(TerrainGrid &grid, const Rect &village, const int &special,
                                      std::vector<Point> &tiles, const unsigned &start, const unsigned &first,
-                                     const unsigned &last, const Vec2 &size) {
+                                     const unsigned &last, const CVec2 &size) {
   Shuffle(tiles, random);
   unsigned range = last - first;
   unsigned from = start;
@@ -655,7 +655,7 @@ bool CTerrainGenStep_Treasure::Run(TerrainGrid &grid, const Rect &village, unsig
         row = random->Unit() < 0.5 ? village.y - d : village.y + village.h + d - 1;
         column = village.x - d + (int)(random->Unit() * (village.w + 2 * d));
       }
-      Vec2 pos;
+      CVec2 pos;
       pos.y = row;
       pos.x = column;
       unsigned x = pos.x, y = pos.y;
@@ -676,7 +676,7 @@ bool CTerrainGenStep_Treasure::Run(TerrainGrid &grid, const Rect &village, unsig
     long tries = 0;
     bool placed = false;
     while (!placed) {
-      Vec2 pos(column, (int)random->Below(grid.height - 2));
+      CVec2 pos(column, (int)random->Below(grid.height - 2));
       unsigned x = pos.x, y = pos.y;
       TerrainTile &tile = grid.At(x, y);
       if (IsFree(tile, village, x, y)) {

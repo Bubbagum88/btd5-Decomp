@@ -22,7 +22,7 @@ class CAircraft : public CBaseTower {
 public:
   // How it flies. The last two are the Chinook's.
   enum { kPath = 1, kPatrol = 2, kStays = 4, kFollows = 8, kCarries = 0x10, kHunts = 0x20 };
-  CAircraft();                        // 0x4b2900
+  CAircraft(int player);                     // 0x4b2900
   virtual ~CAircraft();
   virtual void Update(const float &dt);
   virtual void OnRemoved();

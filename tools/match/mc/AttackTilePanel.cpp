@@ -10,16 +10,16 @@ int CaptureTierOne(const unsigned &level, const float &a, const unsigned &b, con
 int DifficultyForLevel(const unsigned long &level, const bool &extra);  // 0x6822dc
 }
 
-class CCity {
+class CCityProfile {
 public:
   char pad0[0x30];
   ObfuscatedUInt level;           // +0x30
   char pad40[0x2a8];
 };
-struct Profile {
-  const CCity &CurrentCity() const { return cities[currentCity]; }
+struct CPlayerProfile {
+  const CCityProfile &CurrentCity() const { return cities[currentCity]; }
   char pad0[0x1f8];
-  CCity *cities;                  // +0x1f8
+  CCityProfile *cities;                  // +0x1f8
   char pad200[0x10];
   int currentCity;                // +0x210
 };
@@ -31,7 +31,7 @@ struct GameSystems {
   char pad0[0x140];
   CMVMManager *mvm;               // +0x140
   char pad148[0x60];
-  Profile *profile;               // +0x1a8
+  CPlayerProfile *profile;               // +0x1a8
   char pad1b0[0x80];
   CBloonBeacon *beacon;           // +0x230
 };
@@ -53,7 +53,7 @@ public:
 };
 
 int CAttackTileInfoPanel::GetCaptureTier() const {
-  MVMTile mvm;
+  CAttackData mvm;
   bool isMVM = !cityAttack && systems->mvm->FindTile(GridPoint(tile->Position()), &mvm);
   unsigned level = systems->profile->CurrentCity().level.Get();
   if (isMVM)
@@ -66,7 +66,7 @@ int CAttackTileInfoPanel::GetCaptureTier() const {
 bool CAttackTileInfoPanel::CanSkipBattle() const {
   if (beacon) return false;
   if (attackSlot != -1) return false;
-  MVMTile mvm;
+  CAttackData mvm;
   bool isMVM = !cityAttack && systems->mvm->FindTile(GridPoint(tile->Position()), &mvm);
   unsigned level = systems->profile->CurrentCity().level.Get();
   int tier = GetCaptureTier();
@@ -81,9 +81,9 @@ bool CAttackTileInfoPanel::CanSkipBattle() const {
 }
 
 int CAttackTileInfoPanel::GetDifficulty() const {
-  MVMTile mvm;
+  CAttackData mvm;
   if (!cityAttack && systems->mvm->FindTile(GridPoint(tile->Position()), &mvm))
-    return CITY_FORMULA::DifficultyForLevel(systems->profile->CurrentCity().level.Get(), mvm.used);
+    return CITY_FORMULA::DifficultyForLevel(systems->profile->CurrentCity().level.Get(), mvm.extraStrong);
   if (tile) return (int)tile->GetDifficulty();
   return 0;
 }

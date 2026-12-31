@@ -415,7 +415,7 @@ void CTowerManager::AddTowerXP(unsigned long type, unsigned xp) {
   if (systems->profile->GetTowerXP(type) >= info->levelXP[1]) {
     unsigned long pro = systems->towerTypes->GetProVersion(type);
     systems->profile->UnlockTower(type, pro);
-    systems->events->Send(new CTowerLeveledUpEvent(2, pro, 0));
+    systems->events->Send(new CTowerLeveledUpEvent(pro, 0, 0));
   }
 }
 

@@ -264,11 +264,13 @@ public:
   virtual ~CTowerFactoryBase();
   virtual void vf2();
   virtual STowerInfo *Load(std::string file);      // slot 3
+  virtual void LoadAll();                          // slot 4
   char pad8[0x78];
 };
 class CTowerFactory : public CTowerFactoryBase, public CFlagStringConvertor {
 public:
   STowerInfo *GetInfoByType(unsigned long type);   // 0x390d24
+  void StartCaching();                             // 0x3dd7c8, in a thread of its own
   std::string GetFile(unsigned long type);         // 0x3de6a4
   std::string GetName(unsigned long type) const;   // 0x3de878, the name of the type in the files, "INVALID" if there is none
   CBaseTower *Make(std::string file, int player);  // 0x3e2730
@@ -396,6 +398,7 @@ struct STrackProgress {
 class CPlayerProfile {
 public:
   int GetInputMode() const;                        // 0x4a7d88, 1 = two buttons confirm, 2 = mouse
+  int ToggleInputMode();                           // 0x4a7d24, the new one
   bool TakeFreeTower(unsigned long type);          // 0x4a5c1c
   int CountFreeTowers(const unsigned long &type);  // 0x4757d8
   const float &GetTowerXP(const unsigned long &type) const;  // 0x475828
@@ -429,7 +432,8 @@ public:
   char pad238[0x48];
   std::map<std::string, long> subscriptions;       // +0x280, when each ends
   unsigned long unknown298;                        // goes to the other player of a co-op game
-  char pad2a0[8];
+  char pad2a0[7];
+  bool everyplayOn;                                // +0x2a7
   bool showsTips;                                  // +0x2a8, a guess
   char pad2a9[0x57];
   std::vector<std::string> labs;                   // +0x300, name is a guess
@@ -481,7 +485,9 @@ public:
 #define V(n) virtual void vf##n();
   V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7)
   virtual bool IsAvailable();                      // slot 8
-  V(9) V(10) V(11) V(12) V(13)
+  V(9)
+  virtual void SetAvailable(bool on);
+  V(11) V(12) V(13)
   virtual void Start(bool on);                     // slot 14
   virtual void Stop();
   virtual bool IsRecording();
@@ -543,6 +549,15 @@ public:
 };
 class CWeaponFactory : public CWeaponFactoryBase, public CFlagStringConvertor {};
 
+// Any of the factories.
+class CBaseFactory {
+public:
+  virtual ~CBaseFactory();
+  virtual void vf2();
+  virtual void vf3();
+  virtual void LoadAll();                          // slot 4
+};
+
 class CGameSystemPointers {
 public:
   void *unknown0;
@@ -551,7 +566,7 @@ public:
   class CInput *input;         // +0x18
   class CDeviceInfo *deviceInfo;
   class CFontManager *fonts;   // +0x28
-  void *unknown30;
+  class CBaseFileIO *files;    // +0x30
   class CScreenManager *screens;  // +0x38
   char pad40[0x10];
   class CTransitions *transitions;  // +0x50
@@ -577,12 +592,18 @@ public:
   char pad118[0x20];
   CTowerFactory *towerFactory; // +0x138
   CWeaponFactory *weaponFactory;  // +0x140
-  char pad148[0x38];
+  char pad148[8];
+  CBaseFactory *bloonFactory;  // +0x150
+  char pad158[0x10];
+  CBaseFactory *buildings;     // +0x168, of the specialties, name is ours
+  char pad170[0x10];
   CPlayerProfile *profile;     // +0x180
   CGameData *mode;             // +0x188
   CGameRules *rules;           // +0x190
   CMap *map;                   // +0x198
-  char pad1a0[0x38];
+  class CCloudSaveSystem *cloudSave;  // +0x1a0
+  class C_AdManager *ads;      // +0x1a8
+  char pad1b0[0x28];
   CBossManager *bosses;        // +0x1d8
   char pad1e0[0x38];
   CProjectileSkinDataList *skins;  // +0x218

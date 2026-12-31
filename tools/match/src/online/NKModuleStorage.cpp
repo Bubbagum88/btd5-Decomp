@@ -1,0 +1,63 @@
+// Keeps texts under a name in the online service: the cloud save games. File and method names chosen, class name from the binary.
+// MATCH 0x80363c _GLOBAL__sub_I_NKModuleStorage.cpp
+// MATCH 0x803a58 _ZN5boost11make_sharedINS_9function2IvPK7NKError21NKResponseStorageSaveEEJRS6_EEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x803b94 _ZN5boost10shared_ptrINS_9function2IvPK7NKError21NKResponseStorageSaveEEED2Ev
+// MATCH 0x803bf4 _ZN6NKJSON5ParseI21NKResponseStorageSaveEEbRT_RKNSt6__ndk112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE
+// MATCH 0x803d60 _ZNK5boost9function2IvPK7NKError21NKResponseStorageSaveEclES3_S4_
+// MATCH 0x803f0c _ZN5boost11make_sharedINS_9function2IvPK7NKError21NKResponseStorageLoadEEJRS6_EEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x804048 _ZN5boost10shared_ptrINS_9function2IvPK7NKError21NKResponseStorageLoadEEED2Ev
+// MATCH 0x8040a8 _ZN6NKJSON5ParseI21NKResponseStorageLoadEEbRT_RKNSt6__ndk112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE
+// MATCH 0x804214 _ZNK5boost9function2IvPK7NKError21NKResponseStorageLoadEclES3_S4_
+// MATCH 0x8043b8 _ZN15NKModuleStorage4SaveERK20NKRequestStorageSaveN5boost9function2IvPK7NKError21NKResponseStorageSaveEE
+// MATCH 0x8045d4 _ZN6NKJSON6ToTextI20NKRequestStorageSaveEEKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEERKT_
+// MATCH 0x8046d0 _ZN15NKModuleStorage7OnSavedEPK7NKError17NKMessageResponse14RequestContext
+// MATCH 0x804918 _ZN15NKModuleStorage4LoadERK20NKRequestStorageLoadN5boost9function2IvPK7NKError21NKResponseStorageLoadEE
+// MATCH 0x804b34 _ZN6NKJSON6ToTextI20NKRequestStorageLoadEEKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEERKT_
+// MATCH 0x804c30 _ZN15NKModuleStorage8OnLoadedEPK7NKError17NKMessageResponse14RequestContext
+// MATCH 0x804e70 _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError21NKResponseStorageSaveEENS0_13sp_ms_deleterIS7_EEED2Ev
+// MATCH 0x804ec8 _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError21NKResponseStorageSaveEENS0_13sp_ms_deleterIS7_EEED0Ev
+// MATCH 0x804f1c _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError21NKResponseStorageSaveEENS0_13sp_ms_deleterIS7_EEE7disposeEv
+// MATCH 0x804f68 _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError21NKResponseStorageSaveEENS0_13sp_ms_deleterIS7_EEE11get_deleterERKSt9type_info
+// MATCH 0x804f84 _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError21NKResponseStorageSaveEENS0_13sp_ms_deleterIS7_EEE19get_untyped_deleterEv
+// MATCH 0x804f8c _ZN5boost6detail8function15functor_managerINS_3_bi6bind_tIvNS_4_mfi3mf3Iv15NKModuleStoragePK7NKError17NKMessageResponse14RequestContextEENS3_5list4INS3_5valueIPS7_EENS_3argILi1EEENSI_ILi2EEENSI_ILi3EEEEEEEE6manageERKNS1_15function_bufferERSP_NS1_30functor_manager_operation_typeE
+// MATCH 0x80503c _ZN5boost6detail8function26void_function_obj_invoker3INS_3_bi6bind_tIvNS_4_mfi3mf3Iv15NKModuleStoragePK7NKError17NKMessageResponse14RequestContextEENS3_5list4INS3_5valueIPS7_EENS_3argILi1EEENSI_ILi2EEENSI_ILi3EEEEEEEvSA_SB_SC_E6invokeERNS1_15function_bufferESA_SB_SC_
+// MATCH 0x805074 _ZN5boost3_bi5list4INS0_5valueIP15NKModuleStorageEENS_3argILi1EEENS6_ILi2EEENS6_ILi3EEEEclINS_4_mfi3mf3IvS3_PK7NKError17NKMessageResponse14RequestContextEENS0_7rrlist3ISG_SH_SI_EEEEvNS0_4typeIvEERT_RT0_i
+// MATCH 0x8052cc _ZNK5boost4_mfi3mf3Iv15NKModuleStoragePK7NKError17NKMessageResponse14RequestContextEclEPS2_S5_S6_S7_
+// MATCH 0x8053e8 _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError21NKResponseStorageLoadEENS0_13sp_ms_deleterIS7_EEED2Ev
+// MATCH 0x805440 _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError21NKResponseStorageLoadEENS0_13sp_ms_deleterIS7_EEED0Ev
+// MATCH 0x805494 _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError21NKResponseStorageLoadEENS0_13sp_ms_deleterIS7_EEE7disposeEv
+// MATCH 0x8054e0 _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError21NKResponseStorageLoadEENS0_13sp_ms_deleterIS7_EEE11get_deleterERKSt9type_info
+// MATCH 0x8054fc _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError21NKResponseStorageLoadEENS0_13sp_ms_deleterIS7_EEE19get_untyped_deleterEv
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/empty_string.h"
+#include "../constants/link_names.h"
+#include "nk_modules.h"
+
+// 0x8043b8
+void NKModuleStorage::Save(const NKRequestStorageSave &request, SaveCallback callback) {
+  Request(NKEndpoints::StorageSaveCloud(), NKJSON::ToText(request), kHttpPost, boost::bind(&NKModuleStorage::OnSaved, this, _1, _2, _3),
+          boost::make_shared<SaveCallback>(callback));
+}
+
+// 0x8046d0
+void NKModuleStorage::OnSaved(const NKError *error, NKMessageResponse response, RequestContext context) {
+  NKResponseStorageSave answer;
+  NKJSON::Parse(answer, response.data);
+  boost::shared_ptr<SaveCallback> callback = boost::static_pointer_cast<SaveCallback>(context.user);
+  (*callback)(error, answer);
+}
+
+// 0x804918
+void NKModuleStorage::Load(const NKRequestStorageLoad &request, LoadCallback callback) {
+  Request(NKEndpoints::StorageLoadCloud(), NKJSON::ToText(request), kHttpPost, boost::bind(&NKModuleStorage::OnLoaded, this, _1, _2, _3),
+          boost::make_shared<LoadCallback>(callback));
+}
+
+// 0x804c30
+void NKModuleStorage::OnLoaded(const NKError *error, NKMessageResponse response, RequestContext context) {
+  NKResponseStorageLoad answer;
+  NKJSON::Parse(answer, response.data);
+  boost::shared_ptr<LoadCallback> callback = boost::static_pointer_cast<LoadCallback>(context.user);
+  (*callback)(error, answer);
+}

@@ -3,6 +3,8 @@
 #include <string>
 #include <boost/format.hpp>
 
+#ifndef STRING_HELPER   // the first of the copies counts
+#define STRING_HELPER
 struct StringHelper {
   // printf style, with any number of values.
   template <class... T> static std::string Format(std::string format, T... values) {
@@ -20,3 +22,4 @@ private:
     return Fill(f % value, rest...);
   }
 };
+#endif

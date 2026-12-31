@@ -10,7 +10,7 @@ buildings).
 
 ## Track and difficulty (`CCityBattle::PrepareTileBattle` 0xa5b3d0)
 
-- Track (0x85e018): the terrain's list in `TrackDifficulty.json`, index `clamp((int)(word3 · count), 0, count − 1)`,
+- Track (0x85e018): the terrain's list from `TrackDifficulty.json`, **sorted by difficulty** ([rewards.md](rewards.md)), index `clamp((int)(word3 · count), 0, count − 1)`,
   with `word3` the tile's fourth word as a float. Special tiles have their own list.
 - Setup +0x100: float difficulty (0x86d540, [rounds.md](rounds.md)).
 - Setup +0x104: capture tier ([rewards.md](rewards.md)); a difficulty 1 tile gets 1 while the city is below level 3.
@@ -59,6 +59,9 @@ The tiers are in the round theme: `StartsAt` +0x1ac + 0x18·k, normal multiplier
 +0x1c0 + 0x18·k. The `CashStarve` theme writes its multiplier without `StartsAt` and `Multiplier` children, so the parser
 (0x8443fc) keeps the standard values: that theme pays the same as the others.
 
+Dreadbloon pays `max(1, (20 - level / 2) / 10)`, and 1.5 below boss round 10; other bosses pay 1. Nothing in Sandbox or when the
+rules forbid earning. More of the battle itself: [battle-screen.md](battle-screen.md).
+
 ## Fast forward
 
 Screen +0x618 is the game speed and fast forward sets it to 4.0. 0xae34a4 applies it again when flag +0x61c is set, and
@@ -75,7 +78,7 @@ bought. Checks in order, with `level` = upgrades already bought on that path:
 | 7 | the tower type is in a list at systems +0x118, +0xc8 (what fills it isn't traced) |
 | 8 | the path is at its end, or tower byte +0xe9 is set |
 | 3 | `level == 2` and the other path is above 2, or `level` has reached the rules' cap for this tower and path (0x859690, −1 = none) |
-| 6 | **not researched**: `CCity::IsTowerUpgradeOwned` (0x7e9630) says no for (tower, path, `level`), and the tower isn't in the rules' list at +0xf8 (0x8596d8) |
+| 6 | **not researched**: `CCityProfile::IsTowerUpgradeOwned` (0x7e9630) says no for (tower, path, `level`), and the tower isn't in the rules' list at +0xf8 (0x8596d8) |
 | 1 | cash below the price |
 | 0 | it can be bought |
 

@@ -16,6 +16,7 @@
 #include <cstring>
 #define SOURCE "Networking/Legacy/Multiplayer/LegacyNetworkQueue.cpp"
 #include "legacy_queue.h"
+#include "transitional_queue.h"
 
 struct SImpl {
   SImpl(bool t) : legacy(0), transitional(0), useTransitional(t) {}
