@@ -48,6 +48,7 @@ public:
     float unknown58;
     int unknown5c, unknown60;
   };
+  virtual ~CMainButton();                          // 0x4ea9f0
   CMainButton(CInput *input, IButtonDelegate *delegate, const std::string &name, std::string text, SSpriteInfo *info,
               SSpriteInfo *icon, SStyle style);    // 0x4ea304
   CSprite *AddSprite(SSpriteInfo *info, int unknown2, int unknown3, Vec2 at);  // 0x4eabe0

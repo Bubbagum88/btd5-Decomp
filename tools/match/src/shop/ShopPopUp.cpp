@@ -18,6 +18,15 @@
 // MATCH 0x6be324 _ZN10CShopPopUp11UpdateInputERKf
 // MATCH 0x6be328 _ZN10CShopPopUp6UpdateERKf
 // MATCH 0x6be3e8 _ZN10CShopPopUp6UninitEv
+// MATCH 0x6be47c _ZN10CShopPopUp8OnButtonEP11CBaseButtonRK12SButtonEvent
+// NEAR  0x6bf7f8 _ZN10CShopPopUp2OnEP19CMonkeyMoneyUpdated
+// MATCH 0x6bfa28 _ZThn1064_N10CShopPopUp2OnEP19CMonkeyMoneyUpdated
+// NEAR  0x6be910 _ZN10CShopPopUp12ShowBuyPopupEi
+// MATCH 0x6beca0 _ZN10CShopPopUp7BuyCashEv
+// MATCH 0x6bef48 _ZN10CShopPopUp8BuyLivesEv
+// MATCH 0x6bf208 _ZThn392_N10CShopPopUp8OnButtonEP11CBaseButtonRK12SButtonEvent
+// MATCH 0x6bf274 _ZN13SBuyPopupDataC2EP15IButtonDelegatebiiRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEPvSB_SA_RK7CColourSA_b
+// MATCH 0x6bf39c _ZN10CShopPopUp14NotEnoughMoneyEi
 // MATCH 0x6bf3ac _ZN10CShopPopUp15PurchaseStartedEv
 // MATCH 0x6bf47c _ZThn1056_N10CShopPopUp15PurchaseStartedEv
 // MATCH 0x6bf484 _ZN10CShopPopUp13PurchaseEndedEv
@@ -32,8 +41,6 @@
 // MATCH 0x6bf7d4 _ZThn1056_N10CShopPopUp13RestoreFailedEv
 // MATCH 0x6bf7e0 _ZN10CShopPopUp17PurchaseCancelledENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x6bf7ec _ZThn1056_N10CShopPopUp17PurchaseCancelledENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x6bfa28 _ZThn1064_N10CShopPopUp2OnEP19CMonkeyMoneyUpdated
-// NEAR  0x6bf7f8 _ZN10CShopPopUp2OnEP19CMonkeyMoneyUpdated
 // MATCH 0x6bfa30 _ZN10CShopPopUp7IsReadyEv
 // MATCH 0x6bfa38 _ZThn1048_N10CShopPopUp7IsReadyEv
 // MATCH 0x6bfa40 _ZN10CShopPopUp3vf6Ev
@@ -45,6 +52,8 @@
 // MATCH 0x6bfd8c _ZN16CShopPopUpButtonD0Ev
 // MATCH 0x6bfda4 _ZThn264_N16CShopPopUpButtonD1Ev
 // MATCH 0x6bfdac _ZThn264_N16CShopPopUpButtonD0Ev
+// MATCH 0x6bfdc8 _ZN5boost6detail8function15functor_managerINSt6__ndk19binder1stINS3_10mem_fun1_tIv10CShopPopUpiEEEEE6manageERKNS1_15function_bufferERSA_NS1_30functor_manager_operation_typeE
+// MATCH 0x6bfe78 _ZN5boost6detail8function26void_function_obj_invoker1INSt6__ndk19binder1stINS3_10mem_fun1_tIv10CShopPopUpiEEEEviE6invokeERNS1_15function_bufferEi
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
@@ -56,6 +65,9 @@
 #include "../hud/assert_reporter.h"
 #include "../hud/font.h"
 #include "../hud/info_box_pop_up.h"
+#include "../bloon/string_helper.h"
+#include "../hud/input.h"
+#include "../hud/menu_data.h"
 #include "../hud/screen.h"
 #include "../hud/systems.h"
 #include "shop_pop_up.h"
@@ -69,6 +81,21 @@ public:
   json_spirit::mValue GetValue(const std::string &name, bool useCache);  // 0x80b774
 };
 
+extern const CColour kColourCash;                  // 0xb851f8, the name is a guess
+class CPlayerProfileV1 {                           // the whole class is in profile
+public:
+  bool SpendMonkeyMoney(unsigned amount, const std::string &description, const std::string &map);  // 0x4a5930
+};
+class CGiveLivesEvent : public IEvent {
+public:
+  CGiveLivesEvent(int l) : lives(l) {}
+  int lives;
+};
+void ShowMessageBox(std::string text, std::string title);  // 0x77cea0
+class CGameHudScreen_Phone {                       // the whole class is in hud
+public:
+  void UpdateTexts();                              // 0x71f1a8
+};
 extern const CColour kColourPlayer;                // 0xb851f4, the name is a guess
 void PlaySound(int id);                            // 0x433794
 std::string FormatNumber(int number, const std::string &separator);  // 0x83d148
@@ -221,7 +248,7 @@ void CShopPopUp::Init(IScreenData *d) {
   unknown449 = false;
   json_spirit::mArray disabled;
   try {
-    json_spirit::mValue settings = NKSKUSettings::Get()->GetValue("settings", true);
+    const json_spirit::mValue settings = NKSKUSettings::Get()->GetValue("settings", true);
     if (settings.type() == json_spirit::obj_type) {
       JSON_PropertyReader reader;
       reader.SetObject(settings.get_obj());
@@ -253,4 +280,76 @@ void CShopPopUp::Init(IScreenData *d) {
     break;
   }
   Layout();
+}
+
+void CShopPopUp::OnButton(CBaseButton *button, const SButtonEvent &event) {
+  CInfoBoxPopUp::OnButton(button, event);
+  if (button->name == "MonkeyMoney" || button->name == "Token") {
+    selected = static_cast<CShopPopUpButton *>(button);
+    if (systems->store->GetState() == 4) {
+      systems->store->BuyProduct(selected->product, name, selected->item);
+    } else {
+      ShowMessageBox(loc->GetText(3143, 0), loc->GetText(store->GetState() == 3 ? 3145 : 468, 0));
+    }
+    input->Reset();
+  } else if (button->name == "CashLives") {
+    selected = static_cast<CShopPopUpButton *>(button);
+    HideAllButtons(std::bind1st(std::mem_fun(&CShopPopUp::ShowBuyPopup), this));
+  } else if (button->name == "ConfirmYes" || button->name == "BuyYes") {
+    if (selected->name == "CashLives") {
+      if (selected->product == "Cash")
+        BuyCash();
+      else
+        BuyLives();
+      CBaseScreen *hud = screens->Find("GameHudScreen");
+      if (hud) reinterpret_cast<CGameHudScreen_Phone *>(hud)->UpdateTexts();
+    }
+    selected = 0;
+  } else if (button->name == "ConfirmNo" || button->name == "BuyNo") {
+    selected = 0;
+    input->Reset();
+  } else if (button->name == "ShopPopupClose") {
+    ClosePopup();
+  }
+}
+
+void CShopPopUp::ShowBuyPopup(int) {
+  SText *text = loc->Find(selected->textKey + "_CAPS", 0);
+  SBuyPopupData data(this, false, text ? text->id : 0, 2, StringHelper::Format<unsigned>("$%lu", selected->price), 0, selected->icon,
+                     selected->unknown378, CColour(selected->currency == "Cash" ? kColourCash : kColourRed), selected->unknown348, false);
+  Add(CreateScreen("BuyPopup", CScreen::Instance()->device, systems), &data, -1, 0);
+}
+
+void CShopPopUp::BuyCash() {
+  CPlayerProfile *profile = systems->profile;
+  const unsigned &price = selected->price;
+  if (profile->money < price) {
+    CPopupScreenBase *popup = dynamic_cast<CPopupScreenBase *>(Find("BuyPopup"));
+    popup->HideAllButtons(std::bind1st(std::mem_fun(&CShopPopUp::NotEnoughMoney), this));
+  } else if (reinterpret_cast<CPlayerProfileV1 *>(profile)->SpendMonkeyMoney(price, "Cash Injection", systems->mode->GetMapName())) {
+    systems->mode->AddCash(10000);
+    CPopupScreenBase *popup = dynamic_cast<CPopupScreenBase *>(Find("BuyPopup"));
+    if (popup) popup->HidePopup();
+    ClosePopup();
+    PlaySound(15);
+  } else {
+    PlaySound(15);
+  }
+}
+
+void CShopPopUp::BuyLives() {
+  CPlayerProfile *profile = systems->profile;
+  const unsigned &price = selected->price;
+  if (profile->money < price) {
+    CPopupScreenBase *popup = dynamic_cast<CPopupScreenBase *>(Find("BuyPopup"));
+    popup->HideAllButtons(std::bind1st(std::mem_fun(&CShopPopUp::NotEnoughMoney), this));
+  } else if (reinterpret_cast<CPlayerProfileV1 *>(profile)->SpendMonkeyMoney(price, "More Lives", systems->mode->GetMapName())) {
+    systems->events->Send(new CGiveLivesEvent(200));
+    CPopupScreenBase *popup = dynamic_cast<CPopupScreenBase *>(Find("BuyPopup"));
+    if (popup) popup->HidePopup();
+    ClosePopup();
+    PlaySound(15);
+  } else {
+    PlaySound(15);
+  }
 }

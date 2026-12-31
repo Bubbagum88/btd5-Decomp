@@ -19,6 +19,10 @@ struct SBuyPopupData : public IScreenData {
   SBuyPopupData(IButtonDelegate *d, bool u10, int u14, int u30, const std::string &p, void *u38, const std::string &t, bool u40)
       : delegate(d), unknown10(u10), unknown14(u14), price(p), unknown30(u30), unknown38(u38), unknown40(u40), text(t),
         unknown60(0) {}                            // 0x59a76c
+  SBuyPopupData(IButtonDelegate *d, bool u10, int u14, int u30, const std::string &p, void *u38, void *u60, const std::string &s68,
+                const CColour &c, const std::string &s88, bool u40)
+      : delegate(d), unknown10(u10), unknown14(u14), price(p), unknown30(u30), unknown38(u38), unknown40(u40), unknown60(u60),
+        unknown68(s68), colour(c), unknown88(s88) {}  // 0x6bf274
   virtual ~SBuyPopupData() {}                      // 0x59a860
   IButtonDelegate *delegate;
   bool unknown10;

@@ -370,7 +370,9 @@ public:
   void SetAbilitiesOffset(float v) { abilitiesOffset = v; }
   const SPreferredMonkeyInfo *GetPreferredMonkey() const;  // 0x4719e8
 
-  char pad0[0x78];
+  char pad0[0x60];
+  std::string mapName;                             // +0x60, a guess
+  std::string GetMapName() const { return mapName; }
   int map;                                         // +0x78
   int unknown7c;
   int unknown80;                                   // 3 = nothing is counted, see CTowerSelectionButtons::Update

@@ -6415,3 +6415,8 @@ addr,name,level
 0x67494c,CInfoBoxPopUp::~CInfoBoxPopUp,documented
 0x6b6998,CShopPopUp::LoadAssets,documented
 0x6b6bbc,CShopPopUp::Init,documented
+0x6be47c,CShopPopUp::OnButton,documented
+0x6beca0,CShopPopUp::BuyCash,documented
+0x6bef48,CShopPopUp::BuyLives,documented
+0x6bf274,SBuyPopupData::SBuyPopupData,documented
+0x6bf39c,CShopPopUp::NotEnoughMoney,documented

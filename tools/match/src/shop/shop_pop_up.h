@@ -23,7 +23,7 @@ public:
   std::string unknown348;
   std::string item;                                // +0x360, what the store records
   std::string unknown378;
-  unsigned long price;                             // +0x390, not set here
+  unsigned price;                                  // +0x390, not set here
   std::string unknown398;
   bool unknown3b0;
 };
@@ -70,7 +70,10 @@ public:
   void CreateMonkeyMoneyDisplay();                 // 0x6b8ccc
   void CreateTokenDisplay();                       // 0x6bc02c
   void CreateCashDisplay();                        // 0x6b73b0, name is a guess
-  void Buy();                                      // 0x6beca0, name is a guess
+  void ShowBuyPopup(int);                          // 0x6be910, this and the next two names are guesses
+  void BuyCash();                                  // 0x6beca0
+  void BuyLives();                                 // 0x6bef48
+  void NotEnoughMoney(int) { ShowNotEnoughMoney(this, 0, false); }  // 0x6bf39c
   boost::shared_ptr<CFont> GetFont() { return font; }
 
   bool isPurchaseDone;                             // +0x438
