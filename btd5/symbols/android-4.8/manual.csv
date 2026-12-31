@@ -563,6 +563,7 @@ addr,name,level
 0x5923ac,CReturnToSenderMovement::CReturnToSenderMovement,documented
 0x592534,CReturnToSenderMovement::Clone,named
 0x5925d0,CReturnToSenderMovement::OnBloonPopped,documented
+0x7d8474,void ticpp::Base::FromString<float>,documented
 0x79c9e4,CFont::CFont,documented
 0x79caf8,CFont::~CFont,documented
 0x79cb5c,CFont::~CFont,documented
@@ -603,7 +604,6 @@ addr,name,level
 0x8832e4,SFontDefinition::~SFontDefinition,documented
 0x88336c,void ticpp::Base::FromString<unsigned int>,documented
 0x883914,SFontDefinition::SFontDefinition,documented
-0x8d8474,void ticpp::Base::FromString<float>,documented
 0x8394a8,CRollingAverage::CRollingAverage,documented
 0x8394c0,CRollingAverage::~CRollingAverage,documented
 0x83d424,HashString,documented
