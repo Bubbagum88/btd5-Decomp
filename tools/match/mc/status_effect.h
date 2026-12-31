@@ -17,7 +17,7 @@
 class CBaseTower;
 struct CColour;
 class CWeaponTask;
-class CWeaponDefinition;
+class SWeaponInfo;
 
 // A value that a weapon can have instead of its tower's.
 template <class T> struct Own {
@@ -144,7 +144,7 @@ public:
     float damage;                     // +0x198, below 1, for the next hit
     float shots;                      // +0x19c, below 1, for the next shot
   } left;
-  CWeaponDefinition *def;             // +0x1a0
+  SWeaponInfo *def;             // +0x1a0
 };
 
 class CWeaponSlot {
@@ -162,9 +162,9 @@ public:
   int index;                          // +0x14
 };
 
-class CWeaponDefinition {
+class SWeaponInfo {
 public:
-  virtual ~CWeaponDefinition();
+  virtual ~SWeaponInfo();
 
   char pad8[8];
   CBloonTargetingFilter filter;       // +0x10
@@ -760,7 +760,7 @@ public:
   virtual void Draw() {}
 
   CBezierCurve curve;         // +0x38
-  int moveState;              // +0x78, the bloon's before the effect
+  int layer;              // +0x78, the bloon's before the effect
   float time;                 // +0x7c
 };
 
@@ -779,7 +779,7 @@ public:
 
   Vec2 position, target, direction;  // +0x34
   bool hasTarget;             // +0x4c
-  int moveState;              // +0x50, the bloon's before the effect
+  int layer;              // +0x50, the bloon's before the effect
   unsigned removes;           // +0x54, effects that end when it starts
   float from, to;             // +0x58, the new distance as a part of the old one
 };
@@ -842,7 +842,7 @@ public:
 
   Vec2 offset;                // +0x58, from the tower to where the bloon is held
   bool arrived;               // +0x60
-  int moveState;              // +0x64, the bloon's before the effect
+  int layer;              // +0x64, the bloon's before the effect
 };
 
 // Fires a weapon at the bloon when something happens to it.

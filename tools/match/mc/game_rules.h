@@ -33,7 +33,7 @@ struct Tower {
   TowerCostBuffs costBuffs;    // +0x198
 };
 
-struct TowerDefinition {
+struct STowerInfo {
   char pad0[0x38];
   ObfuscatedUInt cost;         // +0x38
   char pad48[8];
@@ -56,7 +56,7 @@ public:
   unsigned char GetUpgradeCap(const std::string &tower, unsigned char path) const;
   bool IsUpgradeUnlocked(const std::string &name) const;
   int GetUpgradePrice(const Tower &tower, unsigned pathA, unsigned pathB, unsigned base) const;
-  int GetTowerPrice(const Tower &tower, const TowerDefinition &def) const;
+  int GetTowerPrice(const Tower &tower, const STowerInfo &def) const;
   float GetSpeedMultiplier() const;
   float GetCashMultiplier() const;                                 // 0x859688
   float BloonHealthMultiplier(unsigned bloon, int round) const;

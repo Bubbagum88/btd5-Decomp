@@ -4,7 +4,7 @@
 // MATCH 0x859690 _ZNK10CGameRules13GetUpgradeCapERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEh
 // MATCH 0x8596d8 _ZNK10CGameRules17IsUpgradeUnlockedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x85984c _ZNK10CGameRules15GetUpgradePriceERK5Towerjjj
-// MATCH 0x859a08 _ZNK10CGameRules13GetTowerPriceERK5TowerRK15TowerDefinition
+// MATCH 0x859a08 _ZNK10CGameRules13GetTowerPriceERK5TowerRK10STowerInfo
 // MATCH 0x859bb8 _ZN10CGameRules22AddUpgradeCostModifierEm12CostModifier
 // MATCH 0xb0a810 _Z19GetNextUpgradePriceRK10CGameRulesRK5TowerRK17UpgradeDefinitionj
 // MATCH 0x859680 _ZNK10CGameRules18GetSpeedMultiplierEv
@@ -58,7 +58,7 @@ int CGameRules::GetUpgradePrice(const Tower &tower, unsigned pathA, unsigned pat
   return Round<float>(cost / 5.f) * 5.f;
 }
 
-int CGameRules::GetTowerPrice(const Tower &tower, const TowerDefinition &def) const {
+int CGameRules::GetTowerPrice(const Tower &tower, const STowerInfo &def) const {
   float cost = tower.costBuffs.Apply(def.cost.Get() * costScale);
   cost = ApplyTowerModifiers(tower.id, cost * PriceMultiplier(tower.id));
   return Round<float>(cost / 5.f) * 5.f;

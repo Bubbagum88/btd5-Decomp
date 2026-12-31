@@ -12,7 +12,7 @@
 #include "status_effect.h"
 
 CMoveToPathStatusEffect::CMoveToPathStatusEffect(unsigned r, float f, float t)
-    : CStatusEffect(-1), hasTarget(false), moveState(0), removes(r), from(f), to(t) {
+    : CStatusEffect(-1), hasTarget(false), layer(0), removes(r), from(f), to(t) {
   stopsBloon = true;
 }
 
@@ -24,8 +24,8 @@ void CMoveToPathStatusEffect::OnApply() {
     ChooseTarget();
     bloon->RemoveStatus(removes);
   }
-  moveState = bloon->moveState;
-  bloon->SetMoveState(2);
+  layer = bloon->layer;
+  bloon->SetLayer(2);
   bloon->MoveTo(position);
 }
 
@@ -41,7 +41,7 @@ void CMoveToPathStatusEffect::ChooseTarget() {
 }
 
 void CMoveToPathStatusEffect::OnRemove() {
-  if (!bloon->popped) bloon->SetMoveState(moveState);
+  if (!bloon->popped) bloon->SetLayer(layer);
   bloon->offTrack = false;
   bloon->flag297 = false;
 }

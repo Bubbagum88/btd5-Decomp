@@ -44,7 +44,7 @@ void CCreateTowerTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
     CTowerFactory *factory = s->towerTypes;
     CTowerManager *towers = s->towers;
     factory->side = tower->side;
-    made = factory->Make(factory->names.Name(0, towerType) + ".tower");
+    made = factory->Make(factory->Name(0, towerType) + ".tower");
     made->SetColour(colour);
     made->MoveTo(Vec2(x, y));
     made->SetShadow(CColour(0, 0, 0, 64));

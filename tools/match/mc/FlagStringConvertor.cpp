@@ -43,10 +43,8 @@ unsigned long CFlagStringConvertor::Find(unsigned category, const std::string &n
   return 0;
 }
 
-void CFlagStringConvertor::RegisterCategory(unsigned category, const std::string *names, unsigned count, Kind kind) {
-  std::vector<std::string> all;
-  for (unsigned i = 0; i < count; ++i) all.push_back(names[i]);
-  categories[category] = tCategory(kind, all);
+CFlagStringConvertor *MakeEmpty(const std::string *names, unsigned count) {
+  CFlagStringConvertor *c = new CFlagStringConvertor;
+  c->RegisterCategory(0, names, count, CFlagStringConvertor::kFlags);
+  return c;
 }
-
-CFlagStringConvertor *MakeEmpty() { return new CFlagStringConvertor; }

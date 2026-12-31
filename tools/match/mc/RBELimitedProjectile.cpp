@@ -74,7 +74,7 @@ float CountBloons(CBloonFactory *types, const SBloonInfo *info) {
   float n = 1;
   if (!info->children.empty()) {
     for (size_t i = 0; i < info->children.size(); ++i) {
-      const SBloonInfo *child = types->Get(info->children[i]);
+      const SBloonInfo *child = types->GetInfo(info->children[i]);
       n += CountBloons(types, child);
     }
   }

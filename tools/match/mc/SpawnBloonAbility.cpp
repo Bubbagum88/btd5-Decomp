@@ -33,7 +33,7 @@ void CSpawnBloonAbility::Spawn() {
   size_t i = (long)count - (long)left - 2;
   float distance = bloon->distance - half;
   unsigned type = types.at(i);
-  CBloon *b = systems->bloonTypes->Create(systems->bloonTypes->names.Name(0, type) + ".bloon");
+  CBloon *b = systems->bloonTypes->Make(systems->bloonTypes->Name(0, type) + ".bloon");
   b->distance = distance - (float)((int)i * 5);
   systems->bloons->Add(b);
 }

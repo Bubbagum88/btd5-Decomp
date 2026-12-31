@@ -45,7 +45,7 @@ void CDamageSpreadTask::Spread(std::vector<CBloon *> &bloons) {
         if (b->GetTypeFlag() == 2) continue;
         if (b->def->children.empty()) continue;
         if (!b->CanBeHit()) continue;
-        const SBloonInfo *def = systems->bloonTypes->Get(b->def->children[0]);
+        const SBloonInfo *def = systems->bloonTypes->GetInfo(b->def->children[0]);
         float health = def->health * systems->rules->BloonHealthMultiplier(def->type, systems->rounds->round.Get());
         float d = health < damage ? health : damage;
         b->TakeDamage(d, damageTypes, false);

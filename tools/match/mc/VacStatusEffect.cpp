@@ -49,12 +49,12 @@ void CVacStatusEffect::OnApply() {
     float t = duration - w->activeTime;
     left = t < 0 ? 0 : t;
   }
-  moveState = bloon->moveState;
-  bloon->SetMoveState(4);
+  layer = bloon->layer;
+  bloon->SetLayer(4);
 }
 
 void CVacStatusEffect::OnRemove() {
-  if (bloon && !bloon->popped && expired) bloon->SetMoveState(moveState);
+  if (bloon && !bloon->popped && expired) bloon->SetLayer(layer);
 }
 
 inline void CVacStatusEffect::Release(float from) {

@@ -112,7 +112,7 @@ public:
   CBloon *FindStrongestOnScreen();                     // 0x708848
   void GetBloonsInRange(const Vec2 at, float range, std::vector<CBloon *> &out);  // 0x708278
   void RemoveAll();                                // 0x708c74
-  void Draw(unsigned moveStates);                  // 0x708d48
+  void Draw(unsigned layers);                  // 0x708d48
   void DrawEffects();                              // 0x708da0
   void Collide(CProjectile *shot);                 // 0x70a474
   static void ForgetGone(CBloon **bloon);          // 0x70a428

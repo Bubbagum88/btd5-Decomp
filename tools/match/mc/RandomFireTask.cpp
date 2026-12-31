@@ -77,7 +77,7 @@ void CRandomFireTask::Shoot() {
     CTowerFactory *factory = systems->towerTypes;
     CMap *map = systems->map;
     factory->side = tower->side;
-    CBaseTower *t = factory->Make(factory->names.Name(0, towerType) + ".tower");
+    CBaseTower *t = factory->Make(factory->Name(0, towerType) + ".tower");
     Vec2 to = at + offset;
     to.x = Clamp(to.x, bounds.left, bounds.right);
     to.y = Clamp(to.y, bounds.top, bounds.bottom);

@@ -72,7 +72,7 @@ void CReturnToSenderMovement::Return() {
   direction = home - task->GetPosition();
   direction.Normalise();
   returning = true;
-  if (target) target->SetMoveState(4);
+  if (target) target->SetLayer(4);
   if (turnsMOABs && target->GetTypeFlag() >= 0x1000) target->SetAngle(ToDegrees(direction.Angle()) + 90);
 }
 
