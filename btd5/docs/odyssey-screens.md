@@ -19,3 +19,8 @@ Addresses are image offsets. Sources: `tools/match/src/screen/`. The event data 
   start y - 60), (target x, target y - 30), target.
 - The number counts up after the flight, per frame by 1 (under 20 left), 5 (under 100), 10 (under 500) or 100
   (`Update` 0x5096e4).
+
+## The path list (COdysseyPathDisplay)
+- It draws the maps, then their name and prize labels, then, when dimmed, a shade and the end island above it
+  (`Draw` 0x504b4c). While the maps appear, each one's scale follows its own transition (`Update` 0x504bd8).
+- Tapping a map stops the list and sends CPressedMapEvent with the map's index (0x504e50).

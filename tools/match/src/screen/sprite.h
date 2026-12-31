@@ -188,6 +188,7 @@ public:
   virtual void DrawParts(int layer);             // slot 16
   void SetColour(const CColour &c, int corner);  // 0x76231c
   void SetAlpha(float alpha, int corner);        // 0x76243c
+  void SetColour(float r, float g, float b, float a, int corner);  // 0x762388
   CColour colours[4];                            // +0x20
   char pad30[8];
 };

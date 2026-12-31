@@ -6191,3 +6191,8 @@ addr,name,level
 0x50b44c,COdysseyTrackInfoScrollerItem::IsArriving,documented
 0x50b4a8,COdysseyTrackInfoScrollerItem::DrawLabels,documented
 0x50b684,COdysseyTrackInfoScrollerItem::ShowArrived,documented
+0x504b4c,COdysseyPathDisplay::Draw,documented
+0x504bd8,COdysseyPathDisplay::Update,documented
+0x504e48,COdysseyPathDisplay::OnMiddle,documented
+0x504e50,COdysseyPathDisplay::OnTap,documented
+0x504ee8,COdysseyPathDisplay::OnButton,documented
