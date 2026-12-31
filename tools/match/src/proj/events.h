@@ -1,0 +1,78 @@
+// The event manager: classes that want an event derive from CObserver<event>. Class names, and
+// Subscribe's signature, are in the binary; other names are ours.
+#pragma once
+#include "vec2.h"
+#include <typeinfo>
+
+class IEvent {
+public:
+  virtual ~IEvent() {}
+  virtual bool CanWait() { return false; }
+};
+
+class CEventManager;
+class IObserver {
+public:
+  virtual ~IObserver() {}
+  virtual void Receive(IEvent *event, bool *stop) = 0;
+  virtual void ManagerGone() = 0;
+};
+
+class CEventManager {
+public:
+  void Subscribe(IObserver *observer, const std::type_info &type);    // 0x799164
+  void Unsubscribe(IObserver *observer, const std::type_info &type);  // 0x7995fc
+  void Send(IEvent *event);                                           // 0x799920
+};
+
+template <class T> class CObserver : public IObserver {
+public:
+  CObserver() : manager(0) {}
+  virtual ~CObserver() { Observe(0); }
+  virtual void Receive(IEvent *event, bool *stop) {
+    if (typeid(*event) == typeid(T)) On(static_cast<T *>(event), stop);
+  }
+  virtual void ManagerGone() { manager = 0; }
+  virtual void On(T *event, bool *stop) { On(event); }
+  virtual void On(T *event) {}
+  void Observe(CEventManager *m) {
+    if (manager) {
+      manager->Unsubscribe(this, typeid(T));
+      manager = 0;
+    }
+    if (m) {
+      m->Subscribe(this, typeid(T));
+      manager = m;
+    }
+  }
+
+  CEventManager *manager;     // +0x8
+};
+
+class CBloon;
+class CBaseTower;
+class CBaseBloonEvent : public IEvent {
+public:
+  CBaseBloonEvent(CBloon *b) : bloon(b) {}
+  CBloon *bloon;
+};
+class CBloonPoppedEvent : public CBaseBloonEvent {
+public:
+  CBloon *next;               // +0x10, first of what came out
+};
+class CBloonEscapedEvent : public CBaseBloonEvent {
+public:
+  bool leaked;                // +0x10
+};
+class CBloonUpgradedEvent : public CBaseBloonEvent {
+public:
+  CBloon *next;               // +0x10, what it became
+};
+class CTowerRemovedEvent : public IEvent {
+public:
+  CBaseTower *tower;
+};
+class CRoundEndedEvent : public IEvent {
+public:
+  int round;                   // +0x8
+};
