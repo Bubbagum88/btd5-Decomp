@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x8a018c _GLOBAL__sub_I_LuaHelper.cpp
 // MATCH 0x8a0ecc _Z13InsertInTableP9lua_Stateiii
 // MATCH 0x8a0a50 _Z13CallWithTraceP9lua_Stateii
 // MATCH 0x8a0708 _Z13SetLuaSystemsP13IBasePointers
@@ -19,6 +20,10 @@
 // MATCH 0x8a0fb8 _Z8ToObjectP9lua_Statei
 // Helpers of the game's Lua functions.
 #include <boost/system/error_code.hpp>
+#include "../constants/pixel_formats.h"
+#include "../constants/log_channels.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
 #include "lua_helper.h"
 
 static IBasePointers *luaSystems;
