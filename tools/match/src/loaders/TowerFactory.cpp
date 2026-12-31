@@ -22,25 +22,48 @@
 // MATCH 0x3d9b40 _ZN13CTowerFactory11InstantiateEP10STowerInfoi
 // MATCH 0x3da9dc _ZN13CTowerFactory19ApplyPremiumUpgradeEP10CBaseTowerRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
 // MATCH 0x3daa98 _ZN13CTowerFactory8ApplyLabEP10CBaseTowerRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEj
+// NEAR  0x3db138 _ZN13CTowerFactory12MakeAircraftEP10CBaseTowerNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEES8_
+// MATCH 0x3db2d8 _ZN13CTowerFactory19UpdateSpriteGraphicEP10CBaseTowerP10STowerInfo
 // MATCH 0x3db898 _ZN13CTowerFactory23ApplySpecialtyToWeaponsEP10CBaseTowerRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEj
 // MATCH 0x3dba90 _ZN7LoadoutD2Ev
 // NEAR  0x3dbbd0 _ZN14CSpecialtyInfo14GetActiveTiersEj
 // MATCH 0x3dbe94 _ZN13CTowerFactory12ReadModifierERKNSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEER18CTowerStatModifierP21CTowerTargetingFilter
-// NEAR  0x3ddd68 _ZN13CTowerFactory12CacheWeaponsEm
 // MATCH 0x3dd668 _ZN19JSON_PropertyReader12TryReadValueINSt6__ndk16vectorIdNS1_9allocatorIdEEEEEEbRT_RKNS1_12basic_stringIcNS1_11char_traitsIcEENS3_IcEEEE
 // MATCH 0x3dd7c8 _ZN13CTowerFactory12StartCachingEv
+// MATCH 0x3dd9a4 _ZN13CTowerFactory8CacheAllEv
+// NEAR  0x3ddd68 _ZN13CTowerFactory12CacheWeaponsEm
 // MATCH 0x3ddb48 _ZN5boost6threadC2INS_3_bi6bind_tIvNS_4_mfi3mf0Iv13CTowerFactoryEENS2_5list1INS2_5valueIPS6_EEEEEEEEOT_
 // MATCH 0x3ddc74 _ZN5boost6threadaSEOS0_
 // MATCH 0x3de0a0 _ZN13CTowerFactory10KeepSharedEv
 // MATCH 0x3de0ac _ZN13CTowerFactory12ForgetSharedEv
 // MATCH 0x3de0b4 _ZN13CTowerFactory11StopCachingEv
 // MATCH 0x3de144 _ZN13CTowerFactory12ApplyUpgradeEP10STowerInfoP10CBaseTowerRK13UpgradeChoiceRKj
+// MATCH 0x3de6a4 _ZN13CTowerFactory7GetNameEm
+// MATCH 0x3de878 _ZN13CTowerFactory10GetNameKeyEm
+// MATCH 0x3dea3c _ZN13CTowerFactory11GetNameCapsEm
+// MATCH 0x3dec08 _ZN13CTowerFactory14GetDescriptionEm
+// MATCH 0x3dee10 _ZNK13CTowerFactory5IsProEm
+// MATCH 0x3def70 _ZNK13CTowerFactory6HasProEm
 // MATCH 0x3df134 _ZN13CTowerFactory13GetProVersionEm
 // MATCH 0x3df518 _ZN13CTowerFactory16GetNonProVersionEm
+// MATCH 0x3df8fc _ZN13CTowerFactory21GetUpgradeDescriptionEmRK13UpgradeChoice
+// MATCH 0x3dfb4c _ZN12StringHelper6FormatIPKccjEENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_T_T0_T1_
+// MATCH 0x3dfda0 _ZN13CTowerFactory24GetUpgradeDescriptionKeyEmRK13UpgradeChoice
+// MATCH 0x3dffe4 _ZN13CTowerFactory15GetUpgradeTitleEmRK13UpgradeChoice
+// MATCH 0x3e0230 _ZN12StringHelper6FormatIcjPKcEENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_T_T0_T1_
+// MATCH 0x3e0480 _ZN13CTowerFactory18GetUpgradeTitleKeyEmRK13UpgradeChoice
+// MATCH 0x3e06c0 _ZN13CTowerFactory14GetUpgradeIconEmRK13UpgradeChoice
+// MATCH 0x3e074c _ZN13CTowerFactory16GetUpgradeAvatarEmRK13UpgradeChoice
+// MATCH 0x3e07d8 _ZN13CTowerFactory18GetUpgradeProgressEP10CBaseTowerP10STowerInfoj
 // NEAR  0x3e08c0 _ZN13CTowerFactory12UpgradeTowerEP10CBaseTowerP10STowerInfoRKNSt6__ndk112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEER12SUpgradeInfo
 // MATCH 0x3e2234 _ZN13CTowerFactory14UpgradeWeaponsEP10CBaseTowerRKNSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEERKji
 // MATCH 0x3e2618 _ZN10CBaseTower13AddTargetModeEj
+// MATCH 0x3e2730 _ZN13CTowerFactory4MakeENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
 // MATCH 0x3e2820 _ZN13CTowerFactory15AnnounceUnlocksEm
+// MATCH 0x3e2d8c _ZN13CTowerFactory12HasNewTowersEv
+// MATCH 0x3e2e34 _ZN13CTowerFactory14CountNewTowersEv
+// MATCH 0x3e2edc _ZN13CTowerFactory14IsLastAgentNewEv
+// MATCH 0x3e2f00 _ZN13CTowerFactory15IsLastAgentNew2Ev
 // MATCH 0x3e2f24 _ZN13CTowerFactory7SetSkinEP14STowerSkinInfoj
 // MATCH 0x3e37d0 _ZN12CBaseFactoryI10STowerInfo10CBaseTowerE8GetInfosERNSt6__ndk16vectorINS3_4pairINS3_12basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEEPS0_EENS9_ISD_EEEE
 // MATCH 0x3e38c0 _ZN13CTowerFactory11RemoveSkinsEv
@@ -71,6 +94,7 @@
 // MATCH 0x3e572c _ZNSt6__ndk120__shared_ptr_emplaceI12SFactoryDataI10STowerInfoENS_9allocatorIS3_EEE16__on_zero_sharedEv
 // MATCH 0x3e5734 _ZNSt6__ndk120__shared_ptr_emplaceI12SFactoryDataI10STowerInfoENS_9allocatorIS3_EEE21__on_zero_shared_weakEv
 // MATCH 0x3e5738 _ZN12SFactoryDataI10STowerInfoED2Ev
+// MATCH 0x3e5828 _ZN10STowerInfoD2Ev
 // MATCH 0x3e5d68 _ZNSt6__ndk112__hash_tableINS_17__hash_value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEP10STowerInfoEENS_22__unordered_map_hasherIS7_SA_NS_4hashIS7_EELb1EEENS_21__unordered_map_equalIS7_SA_NS_8equal_toIS7_EELb1EEENS5_ISA_EEE4findIS7_EENS_15__hash_iteratorIPNS_11__hash_nodeISA_PvEEEERKT_
 // MATCH 0x3e5f98 _ZNSt6__ndk112__hash_tableINS_17__hash_value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEP10STowerInfoEENS_22__unordered_map_hasherIS7_SA_NS_4hashIS7_EELb1EEENS_21__unordered_map_equalIS7_SA_NS_8equal_toIS7_EELb1EEENS5_ISA_EEE25__emplace_unique_key_argsIS7_JRKNS_21piecewise_construct_tENS_5tupleIJRKS7_EEENSP_IJEEEEEENS_4pairINS_15__hash_iteratorIPNS_11__hash_nodeISA_PvEEEEbEERKT_DpOT0_
 // MATCH 0x3e63dc _ZNSt6__ndk110unique_ptrINS_11__hash_nodeINS_17__hash_value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEP10STowerInfoEEPvEENS_22__hash_node_destructorINS6_ISD_EEEEED2Ev
@@ -96,6 +120,8 @@
 // MATCH 0x3e7624 _ZN5boost6detail17sp_counted_impl_pINS0_11thread_dataINS_3_bi6bind_tIvNS_4_mfi3mf0Iv13CTowerFactoryEENS3_5list1INS3_5valueIPS7_EEEEEEEEE19get_untyped_deleterEv
 // MATCH 0x3e762c _ZNK5boost23enable_shared_from_thisINS_6detail16thread_data_baseEE22_internal_accept_ownerIS2_NS1_11thread_dataINS_3_bi6bind_tIvNS_4_mfi3mf0Iv13CTowerFactoryEENS6_5list1INS6_5valueIPSA_EEEEEEEEEEvPKNS_10shared_ptrIT_EEPT0_
 // MATCH 0x3e772c _ZN5boost21thread_resource_errorC2Ev
+// MATCH 0x3e777c _ZN5boost2io6detail13call_put_headIcNSt6__ndk111char_traitsIcEEcEEvRNS3_13basic_ostreamIT_T0_EEPKv
+// MATCH 0x3e7780 _ZN5boost2io6detail13call_put_lastIcNSt6__ndk111char_traitsIcEEcEEvRNS3_13basic_ostreamIT_T0_EEPKv
 // MATCH 0x3e77a0 _ZNSt6__ndk16vectorIP11CWeaponSlotNS_9allocatorIS2_EEE8__appendEmRKS2_
 // MATCH 0x3e79a8 _ZNSt6__ndk16vectorINS_4pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEP10STowerInfoEENS5_ISA_EEE21__push_back_slow_pathISA_EEvOT_
 #include <boost/system/error_code.hpp>
@@ -182,6 +208,7 @@ struct BattleModeWithPartner {
 class CPlayerProfile {
 public:
   const float &GetTowerXP(const unsigned long &type) const;                       // 0x475828
+  bool HasSeen(unsigned long type) const;                                         // 0x475a04
   unsigned long GetTowerPops(const unsigned long &type) const;                         // 0x4a6b2c
   bool IsTowerUnlocked(const unsigned long &type) const;                          // 0x48a834
   bool unknown4a5ed8(const unsigned long &type) const;                            // 0x4a5ed8
@@ -655,6 +682,20 @@ CBaseTower *CTowerFactory::Instantiate(STowerInfo *info, int player) {
   return t;
 }
 
+inline STowerInfo::~STowerInfo() {
+  if (tower) {
+    delete tower;
+    tower = 0;
+  }
+  for (unsigned player = 0; player < 2; ++player)
+    for (unsigned left = 0; left < 5; ++left)
+      for (unsigned right = 0; right < 5; ++right)
+        if (sprites[player][left][right]) {
+          delete sprites[player][left][right];
+          sprites[player][left][right] = 0;
+        }
+}
+
 // Only one premium upgrade changes towers here: the Monkey Village (0x2000) reaches 104 further.
 void CTowerFactory::ApplyPremiumUpgrade(CBaseTower *t, const std::string &name) {
   if (name == "btd5biggerbeacons") {
@@ -687,7 +728,7 @@ CWeapon *CTowerFactory::AddWeapon(STowerInfo *info, CBaseTower *t, std::string t
   } else {
     t->weapons.reserve(slot + 1);
     t->weapons.resize(slot, 0);
-    for (size_t i = 0; i < slot; ++i)
+    for (unsigned i = 0; i < slot; ++i)
       if (!t->weapons[i]) t->weapons[i] = new CWeaponSlot(0);
     int n = t->weapons.size();
     t->weapons.push_back(new CWeaponSlot(w, n));
@@ -709,11 +750,17 @@ CBaseTower *CTowerFactory::MakeAircraft(CBaseTower *t, std::string type, std::st
   return a;
 }
 
+static inline size_t FindLast(const std::string &text, char c) {
+  const char *p = text.data();
+  for (const char *q = p + text.size(); q != p;)
+    if (*--q == c) return q - p;
+  return std::string::npos;
+}
+
 void CTowerFactory::UpdateSpriteGraphic(CBaseTower *const t, STowerInfo *const d) {
   if (!t) Logger::Get().Log("Game/Factories/TowerFactory.cpp", __PRETTY_FUNCTION__, 0x466, "pTower is NULL");
   STowerInfo *info = d ? d : GetInfo(t->type);
   int player = t ? t->player : 0;
-  CCompoundSprite *s;
   if (!info->sprite[player].empty()) {
     std::string folder("Assets/JSON/TowerSprites/");
     std::string file(info->sprite[player]);
@@ -721,12 +768,12 @@ void CTowerFactory::UpdateSpriteGraphic(CBaseTower *const t, STowerInfo *const d
       SkinSprites::iterator i = skins[player]->sprites.find(file);
       if (i != skins[player]->sprites.end()) file = i->second.folder + i->second.name;
     }
-    size_t slash = file.rfind('/');
+    size_t slash = FindLast(file, '/');
     if (slash != std::string::npos) {
-      folder = file.substr(0, slash + 1);
-      file = file.substr(slash + 1);
+      folder = std::string(file.begin(), file.begin() + (slash + 1));
+      file = std::string(file.begin() + (slash + 1), file.end());
     }
-    s = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite(folder, file, true), 0);
+    t->SetSprite(new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite(folder, file, true), 0));
   } else {
     unsigned left = t->upgrades[0], right = t->upgrades[1];
     if (left > 4 || right > 4) return;
@@ -736,12 +783,12 @@ void CTowerFactory::UpdateSpriteGraphic(CBaseTower *const t, STowerInfo *const d
       return;
     }
     SCompoundSpriteDef *def = from->def;
-    s = new CCompoundSprite(Vec2(0, 0), 0, 0);
+    CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), 0, 0);
     s->SetSprite(def, false, true);
     s->SetTopLeft(from->GetTopLeft());
     s->SetBottomRight(from->GetBottomRight());
+    t->SetSprite(s);
   }
-  t->SetSprite(s);
 }
 
 void CTowerFactory::ApplySpecialtyToWeapons(CBaseTower *t, const std::string &name, unsigned level) {
@@ -885,20 +932,17 @@ void CTowerFactory::CacheAll() {
   boost::mutex::scoped_lock lock(cacheMutex);
   SetThreadName("Weapon Caching");
   KeepShared();
-  bool done = false;
-  while (!stop && !done) {
+  while (!stop) {
+    bool done = false;
     for (unsigned long type = 2; type <= 0x200000000000; type <<= 1) {
-      boost::lock_guard<boost::mutex> guard(stopMutex);
-      if (stop) {
-        done = true;
-        break;
-      }
-      CacheWeapons(type);
-      if (stop || type == 0x200000000000) {
+      boost::mutex::scoped_lock guard(stopMutex);
+      if (!stop) CacheWeapons(type);
+      if (type == 0x200000000000 || stop) {
         done = true;
         break;
       }
     }
+    if (done) break;
   }
   ForgetShared();
 }
@@ -980,6 +1024,44 @@ bool CTowerFactory::ApplyUpgrade(STowerInfo *d, CBaseTower *t, const UpgradeChoi
   return false;
 }
 
+struct SLanguage;
+class CLoc {
+public:
+  std::string GetText(const std::string &key, const SLanguage *language = 0);     // 0x7d56e8, in the binary
+};
+static inline CLoc *Loc(CGameSystemPointers *s) { return *(CLoc **)((char *)s + 0xb8); }
+
+std::string CTowerFactory::GetName(unsigned long type) {
+  if (!GetInfo(type)) return none;
+  std::string key = StringHelper::Format("LOC_%s_TOWER", Name(0, type).c_str());
+  return Loc(systems)->GetText(key);
+}
+
+std::string CTowerFactory::GetNameKey(unsigned long type) {
+  if (!GetInfo(type)) return none;
+  return StringHelper::Format("LOC_%s_TOWER", Name(0, type).c_str());
+}
+
+std::string CTowerFactory::GetNameCaps(unsigned long type) {
+  if (!GetInfo(type)) return none;
+  std::string key = StringHelper::Format("LOC_%s_TOWER_CAPS", Name(0, type).c_str());
+  return Loc(systems)->GetText(key);
+}
+
+std::string CTowerFactory::GetDescription(unsigned long type) {
+  if (!GetInfo(type)) return none;
+  std::string key =
+      StringHelper::Format(Battle()->touch->HasMouse() ? "LOC_TOWER_DESC_OSX_%s" : "LOC_TOWER_DESC_%s", Name(0, type).c_str());
+  return Loc(systems)->GetText(key);
+}
+
+bool CTowerFactory::IsPro(unsigned long type) const { return Name(4, type) == "Pro"; }
+
+bool CTowerFactory::HasPro(unsigned long type) const {
+  std::string kind = Name(4, type);
+  return kind == "NonPro" || kind == "Pro";
+}
+
 unsigned long CTowerFactory::GetProVersion(unsigned long type) {
   std::string kind = Name(4, type);
   if (kind == "NonPro") return Find(0, Name(5, type));
@@ -996,6 +1078,66 @@ unsigned long CTowerFactory::GetNonProVersion(unsigned long type) {
   Logger::Get().Log("Game/Factories/TowerFactory.cpp", "uint64 CTowerFactory::GetNonProVersion(uint64)", 0x65e,
                     "Attempting to get pro version of unsupported tower: %s.", Name(0, type).c_str());
   return 0;
+}
+
+std::string CTowerFactory::GetUpgradeDescription(unsigned long type, const UpgradeChoice &u) {
+  STowerInfo *info = GetInfo(type);
+  if (!info || !info->Has(u)) return none;
+  std::string key =
+      StringHelper::Format("LOC_%s_UPGRADE_DESC_%c%d", Name(0, type).c_str(), u.path == 0 ? 'A' : 'B', u.level + 1);
+  return Loc(systems)->GetText(key);
+}
+
+std::string CTowerFactory::GetUpgradeDescriptionKey(unsigned long type, const UpgradeChoice &u) {
+  STowerInfo *info = GetInfo(type);
+  if (!info || !info->Has(u)) return none;
+  return StringHelper::Format("LOC_%s_UPGRADE_DESC_%c%d", Name(0, type).c_str(), u.path == 0 ? 'A' : 'B', u.level + 1);
+}
+
+std::string CTowerFactory::GetUpgradeTitle(unsigned long type, const UpgradeChoice &u) {
+  STowerInfo *info = GetInfo(type);
+  if (!info || !info->Has(u)) return none;
+  std::string key = StringHelper::Format("LOC_UPGRADE_%c%d_%s", u.path == 0 ? 'A' : 'B', u.level + 1, Name(0, type).c_str());
+  return Loc(systems)->GetText(key);
+}
+
+std::string CTowerFactory::GetUpgradeTitleKey(unsigned long type, const UpgradeChoice &u) {
+  STowerInfo *info = GetInfo(type);
+  if (!info || !info->Has(u)) return none;
+  return StringHelper::Format("LOC_UPGRADE_%c%d_%s", u.path == 0 ? 'A' : 'B', u.level + 1, Name(0, type).c_str());
+}
+
+SSpriteInfo *CTowerFactory::GetUpgradeIcon(unsigned long type, const UpgradeChoice &u) {
+  STowerInfo *info = GetInfo(type);
+  if (info->Has(u) && u.level < info->icons[u.path].size()) return info->icons[u.path][u.level];
+  return 0;
+}
+
+SSpriteInfo *CTowerFactory::GetUpgradeAvatar(unsigned long type, const UpgradeChoice &u) {
+  STowerInfo *info = GetInfo(type);
+  if (info->Has(u) && u.level < info->avatars[u.path].size()) return info->avatars[u.path][u.level];
+  return 0;
+}
+
+struct Progress {
+  Progress();                                                                     // 0x4730f0
+  float GetFraction();                                                            // 0x4730fc, 0 to 1
+  double value, from, to;
+};
+
+// The XP levels go left 1, right 1, left 2, ... so the step to the next one starts at the other path's level.
+float CTowerFactory::GetUpgradeProgress(CBaseTower *t, STowerInfo *info, unsigned path) {
+  if (!info || path > 1) return 0;
+  unsigned level = t->upgrades[path];
+  Progress p;
+  if (level == 0 && path == 0)
+    p.from = 0;
+  else
+    p.from = info->levels[path == 0][level - (path == 0)].xp;
+  p.to = info->levels[path][t->upgrades[path]].xp;
+  unsigned long type = t->type;
+  p.value = Battle()->profile->GetTowerXP(type);
+  return p.GetFraction();
 }
 
 void CTowerFactory::UpgradeTower(CBaseTower *t, STowerInfo *info, const std::string &name, SUpgradeInfo &u) {
@@ -1136,6 +1278,10 @@ void CTowerFactory::UpgradeWeapons(CBaseTower *t, const json_spirit::mObject &ch
 }
 
 // Tells the player about towers and upgrades that this rank, the pops and the XP of the towers unlock.
+CBaseTower *CTowerFactory::Make(std::string file, int player) {
+  return CBaseFactory<STowerInfo, CBaseTower>::Make(file, player);
+}
+
 void CTowerFactory::AnnounceUnlocks(unsigned long rank) {
   for (unsigned long type = 2; type < 0x1000000; type <<= 1) {
     STowerInfo *info = GetInfo(type);
@@ -1159,6 +1305,33 @@ void CTowerFactory::AnnounceUnlocks(unsigned long rank) {
     }
   }
 }
+
+bool CTowerFactory::HasNewTowers() {
+  bool any = false;
+  for (unsigned long type = 2; type < 0x1000000; type <<= 1) {
+    STowerInfo *info = GetInfo(type);
+    if (!info->hideWhenLocked || Battle()->profile->IsTowerUnlocked(type)) {
+      float xp = Battle()->profile->GetTowerXP(type);
+      any = (info->isNew && xp < 20) || any;
+    }
+  }
+  return any;
+}
+
+int CTowerFactory::CountNewTowers() {
+  int n = 0;
+  for (unsigned long type = 2; type < 0x1000000; type <<= 1) {
+    STowerInfo *info = GetInfo(type);
+    if (!info->hideWhenLocked || Battle()->profile->IsTowerUnlocked(type)) {
+      float xp = Battle()->profile->GetTowerXP(type);
+      n += info->isNew && xp < 20;
+    }
+  }
+  return n;
+}
+
+bool CTowerFactory::IsLastAgentNew() { return !Battle()->profile->HasSeen(0x400000000000); }
+bool CTowerFactory::IsLastAgentNew2() { return !Battle()->profile->HasSeen(0x400000000000); }
 
 void CTowerFactory::SetSkin(STowerSkinInfo *s, unsigned player) {
   std::vector<std::pair<std::string, STowerInfo *> > infos;
@@ -1186,7 +1359,7 @@ void CTowerFactory::SetSkin(STowerSkinInfo *s, unsigned player) {
 }
 
 void CTowerFactory::RemoveSkins() {
-  for (int player = 0; player < 2; ++player) {
+  for (unsigned player = 0; player < 2; ++player) {
     for (ReplacedSprites::iterator i = replaced[player].begin(); i != replaced[player].end(); ++i) {
       CSprite *sprite = i->first;
       if (sprite->kind == 1)

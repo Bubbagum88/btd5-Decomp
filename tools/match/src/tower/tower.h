@@ -151,8 +151,8 @@ public:
 
 class CWeaponSlot {
 public:
-  CWeaponSlot(CWeapon *w);            // 0x4beea8
-  CWeaponSlot(CWeapon *w, bool on);   // 0x4beec4
+  CWeaponSlot(int i);                 // 0x4beea8
+  CWeaponSlot(CWeapon *w, int i);     // 0x4beec4
   virtual ~CWeaponSlot();             // 0x4beee8
   void Remove();                      // 0x4bef08, its weapon
   CWeapon *GetWeapon() const;         // 0x4befc4
@@ -162,6 +162,7 @@ public:
 
   CWeapon *weapon;                    // +0x8
   bool enabled;                       // +0x10
+  int index;                          // +0x14
 };
 
 struct CColour {

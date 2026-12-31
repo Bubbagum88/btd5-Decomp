@@ -68,12 +68,29 @@ public:
   void CacheWeapons(unsigned long type);                               // 0x3ddd68
   void StopCaching();                                                  // 0x3de0b4
   bool ApplyUpgrade(STowerInfo *info, CBaseTower *t, const UpgradeChoice &u, const unsigned &path);             // 0x3de144
+  std::string GetName(unsigned long type);                             // 0x3de6a4, in the player's language
+  std::string GetNameKey(unsigned long type);                          // 0x3de878
+  std::string GetNameCaps(unsigned long type);                         // 0x3dea3c
+  std::string GetDescription(unsigned long type);                      // 0x3dec08
+  bool IsPro(unsigned long type) const;                                // 0x3dee10
   bool HasPro(unsigned long type) const;                               // 0x3def70, it is an agent or a Pro agent
   unsigned long GetProVersion(unsigned long type);                     // 0x3df134
   unsigned long GetNonProVersion(unsigned long type);                  // 0x3df518
+  std::string GetUpgradeDescription(unsigned long type, const UpgradeChoice &u);     // 0x3df8fc
+  std::string GetUpgradeDescriptionKey(unsigned long type, const UpgradeChoice &u);  // 0x3dfda0
+  std::string GetUpgradeTitle(unsigned long type, const UpgradeChoice &u);           // 0x3dffe4
+  std::string GetUpgradeTitleKey(unsigned long type, const UpgradeChoice &u);        // 0x3e0480
+  SSpriteInfo *GetUpgradeIcon(unsigned long type, const UpgradeChoice &u);           // 0x3e06c0
+  SSpriteInfo *GetUpgradeAvatar(unsigned long type, const UpgradeChoice &u);         // 0x3e074c
+  float GetUpgradeProgress(CBaseTower *t, STowerInfo *info, unsigned path);          // 0x3e07d8, how much of the XP there is
   void UpgradeTower(CBaseTower *t, STowerInfo *info, const std::string &name, SUpgradeInfo &u);                 // 0x3e08c0
   void UpgradeWeapons(CBaseTower *t, const json_spirit::mObject &changes, const unsigned &path, int only);      // 0x3e2234
+  CBaseTower *Make(std::string file, int player);                      // 0x3e2730
   void AnnounceUnlocks(unsigned long rank);                            // 0x3e2820
+  bool HasNewTowers();                                                 // 0x3e2d8c, that were hardly used so far
+  int CountNewTowers();                                                // 0x3e2e34
+  bool IsLastAgentNew();                                               // 0x3e2edc
+  bool IsLastAgentNew2();                                              // 0x3e2f00
   void SetSkin(STowerSkinInfo *s, unsigned player);                    // 0x3e2f24
   void RemoveSkins();                                                  // 0x3e38c0
   std::vector<unsigned long> GetPopUnlocks();                          // 0x3e3b34

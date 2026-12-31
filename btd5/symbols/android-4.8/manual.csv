@@ -1691,3 +1691,26 @@ addr,name,level
 0x40cfe0,CBossManager::SetupSKUData,documented
 0x40d8e4,CBossUpdatedEvent::~CBossUpdatedEvent,documented
 0x40d3a0,CBossManager::GetTimeText,documented
+0x3db138,CTowerFactory::MakeAircraft,documented
+0x3db2d8,CTowerFactory::UpdateSpriteGraphic,documented
+0x3dd9a4,CTowerFactory::CacheAll,documented
+0x3de6a4,CTowerFactory::GetName,documented
+0x3de878,CTowerFactory::GetNameKey,documented
+0x3dea3c,CTowerFactory::GetNameCaps,documented
+0x3dec08,CTowerFactory::GetDescription,documented
+0x3dee10,CTowerFactory::IsPro,documented
+0x3def70,CTowerFactory::HasPro,documented
+0x3df8fc,CTowerFactory::GetUpgradeDescription,documented
+0x3dfb4c,"StringHelper::Format<char const*, char, unsigned int>",documented
+0x3dfda0,CTowerFactory::GetUpgradeDescriptionKey,documented
+0x3dffe4,CTowerFactory::GetUpgradeTitle,documented
+0x3e0230,"StringHelper::Format<char, unsigned int, char const*>",documented
+0x3e0480,CTowerFactory::GetUpgradeTitleKey,documented
+0x3e06c0,CTowerFactory::GetUpgradeIcon,documented
+0x3e074c,CTowerFactory::GetUpgradeAvatar,documented
+0x3e07d8,CTowerFactory::GetUpgradeProgress,documented
+0x3e2d8c,CTowerFactory::HasNewTowers,documented
+0x3e2e34,CTowerFactory::CountNewTowers,documented
+0x3e2edc,CTowerFactory::IsLastAgentNew,documented
+0x3e2f00,CTowerFactory::IsLastAgentNew2,documented
+0x3e5828,STowerInfo::~STowerInfo,documented
