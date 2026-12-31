@@ -76,3 +76,25 @@ Same folder, second batch: everything on the screen is a `CBasePositionableObjec
   expression compiles differently from a local copy of it.
 - A default shader is found by the FNV-1a hash of the word `default` (0x83d424).
 - Close, not exact: `CSprite::SetColour` (0x836654), `CThickLines::AddJoint` and `AddPiece` (operand order of an add).
+
+## The app and its services
+
+Third batch (decomp PR 208), same folder:
+
+- `CApp` (0x74e63c to 0x750b8c) derives from the systems block that every screen gets a copy of (`CScreenSystems`,
+  constructor 0x75b8f4). Its `Init` creates the services in a fixed order: files, textures, input, fonts, sounds, music, transitions, store,
+  achievements, debug switches, licensing, HTTP, localisation, events, then the screen manager.
+- The developer console (0x76dd58 to 0x76e8bc, `Console/ConsoleCommand.cpp`): commands and variables are two linked
+  lists that fill themselves at start-up. `list_var`, `list_cmd`, `help`, `print` and `set` exist, but what they
+  printed was compiled out. A command that runs moves to the front of the list. A line is cut into at most 32 words.
+- The store (0x83a8b8 to 0x83bfd4, `IAP/StoreInterface.cpp`): `GetProduct` (0x83afb8) compares an id with both the
+  game's id and the platform's id of each product, without case. `BuyProduct` (0x83abc0) needs a connection, reports
+  `Purchase Started` to analytics with `ID` and `Originating Screen`, then hands over to the platform. State
+  (0x83ab24) is 0 to 4: three flags at +0x28 to +0x2a, then 3 offline or 4 online.
+- The message box (0x77cea0) takes the text first and the title second.
+- `CDebugXml` (0x778fac) loads nothing in this build, so every debug switch reads false.
+- `HackDetect::Report` (0x76f9e4) posts `CEvent_HackDetected` at most three times per run.
+- The Android keyboard (0x78543c): Java calls `NK_KeyDown`, `NK_BackSpace`, `NK_InputTextChanged` and
+  `NK_KeyboardHidden`; only key codes 1 to 127 reach the game as text.
+- Close, not exact: `CApp::SetupSprites` (0x74fb94, two registers swapped in the clean-up code) and the console's line
+  splitter (0x76e518, same instructions in another block order).
