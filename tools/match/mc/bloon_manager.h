@@ -68,7 +68,7 @@ struct ScreenSize {
   char pad30[0x10];
   int device;                  // +0x40, 0 = phone, 1 = iPad
   int unknown44;               // a width
-  char pad48[4];
+  int unknown48;               // a height
   int wideWidth;               // +0x4c, name guessed
   char pad50[0x10];
   bool unknown60;

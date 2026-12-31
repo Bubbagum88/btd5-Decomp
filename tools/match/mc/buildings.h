@@ -94,6 +94,8 @@ const std::string &BuildingNameFromId(const BuildingId &id);      // 0x788234
 struct ShortPoint { short x, y; };
 struct BytePoint { unsigned short x : 8, y : 8; };
 struct WidePoint {
+  WidePoint() {}
+  WidePoint(int x_, int y_) : x(x_), y(y_) {}
   bool operator==(const GridPoint &o) const { return x == o.x && y == o.y; }
   long x : 32, y : 32;
 };
@@ -139,6 +141,8 @@ struct TimerEntry {
 class CFogOfWar {
 public:
   int Visibility(const int &x, const int &y) const;    // 0x85ac84, 0 = hidden
+  void Set(const int &x, const int &y, const int &visibility);   // 0x85ab24
+  void UpdateTexture();                                // 0x85ac48
 };
 
 enum BuildingFilter {   // our names, for CityState::FindBuilding
@@ -150,7 +154,7 @@ enum CityObjectType { kObjectProp = 1, kObjectBuilding = 2, kObjectOther = 4 };
 struct CityObject {
   Vec2 offset;
   char pad8[8];
-  class CBaseSprite *sprite;     // +0x10
+  class CSprite *sprite;         // +0x10
   char pad18[8];
   unsigned short flags;          // +0x20, 4 = solid
   unsigned char type;            // +0x22
@@ -178,6 +182,26 @@ unsigned short PathConfiguration(const GridPoint &cell, const CObjectCells &cell
 int TurnToIndex(const GridPoint &turn);                                                  // 0x8f3e18
 const GridPoint TurnFromIndex(unsigned index);                                           // 0x8f3eb8
 
+struct Vec2FromPoint : Vec2 {
+  Vec2FromPoint(const WidePoint &p);   // 0xca6230
+};
+
+struct ViewBounds { float left, right, top, bottom; };
+
+// Turns positions on the map into positions on the screen and back. The name is ours.
+class CCityCamera {
+public:
+  ViewBounds Bounds() const;                           // 0x8740d0
+  Vec2 ToScreen(const Vec2 &world) const;              // 0x874c00
+  Vec2 ToWorld(const Vec2 &screen) const;              // 0x874c8c
+  float Zoom() const { return zoom + extraZoom; }
+
+  char pad0[4];
+  Vec2 center;                                         // +0x4
+  char padc[0x10];
+  float zoom, extraZoom;                               // +0x1c
+};
+
 struct CityState : CTileGrid {
   int CountFinishedTimers() const;                     // 0x713e14
   std::vector<Building *> FindBuildings(BuildingId id) const;                 // 0x713568
@@ -188,14 +212,30 @@ struct CityState : CTileGrid {
   boost::shared_ptr<class CCollectionTimer> FindCollectionTimer(const Building *b) const;   // 0x77f074
   void UpdateGraphic(class CCityManager *manager, Building *b);                             // 0x8f5458
   void RemoveBuilding(const Building *b);              // 0x71b6d8
+  // Both show the tiles up to four away: the ones next to it and those with a chest or a special terrain fully (2),
+  // the others dimmed (1).
+  void RevealAround(const std::vector<int> &ids);      // 0x8f3974
+  void RevealAround(const CTile *tile);                // 0x8f3c3c
+  CTile *TileInView() const;                           // 0x8f3304
+  CTile *MiddleTile() const;                           // 0x8f33c0
+  CTile *TileOnScreen(Vec2 screen) const;              // 0x8f33fc
+  Vec2 ScreenPosition(const CTile *tile) const;        // 0x8f3480
+  Vec2 ScreenPosition(const GridPoint &cell, const CBuildingDefinition *def) const;   // 0x8f34ec
+  void FadeBuildings(float alpha);                     // 0x8f36cc
+  void FadeResources(float alpha);                     // 0x8f3820
   CObjectCells objects;                                // +0x90
   char padb0[0x60];
   std::vector<boost::shared_ptr<Building> > buildings; // +0x110
   std::vector<boost::shared_ptr<Building> > resources; // +0x128
   std::vector<boost::shared_ptr<class CCollectionTimer> > collections;  // +0x140
-  char pad158[0x60];
+  std::vector<boost::shared_ptr<CityObject> > buildingObjects;   // +0x158
+  std::vector<boost::shared_ptr<CityObject> > resourceObjects;   // +0x170
+  std::vector<boost::shared_ptr<CityObject> > stackedObjects;    // +0x188, walls
+  char pad1a0[0x18];
   std::vector<TimerEntry> timers;                      // +0x1b8
-  char pad1d0[0x68];
+  char pad1d0[0x38];
+  class CCityCamera *camera;                           // +0x208
+  char pad210[0x28];
   class CTileSprites *sprites;                         // +0x238
   char pad240[8];
   CFogOfWar *fog;                                      // +0x248
