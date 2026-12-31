@@ -205,3 +205,13 @@ Buying (0x6cd0f8, 0x6cd6c0):
 - Then the profile is saved, the main menu refreshes (slot 25), the money event and SSpecialityBuildingPurchasedEvent
   (building id, new level) are sent and sound 15 plays.
 - "State" turns the premium upgrade of the chosen building on or off; only one can be on.
+
+## Text input box (CTextInputScreen, 0x2f0 bytes)
+
+Source: `tools/match/src/menu/TextInputScreen.cpp`. Init 0x6cf9bc and the key handler 0x6d1ab8 aren't written.
+
+- Send does nothing but shake the text red while it is shorter than the smallest length (+0x2bc). Else the keyboard closes,
+  the delegate gets the text (slot 1) and the box closes.
+- The close button, a button at +0x228 and the back key close without sending. "Input" opens the keyboard again.
+- Paste is only offered where text can be copied (Android). Pasted text goes through the same filter as typed text.
+- Backspaces are counted as they come (+0x2e8) and applied once in the next update.
