@@ -3,6 +3,7 @@
 // MATCH 0x71df88 _ZNK12CCityManager16BuildingsByTowerEv
 // MATCH 0x787410 _ZNK19CBuildingDefinition12GetTowerNameEi
 // MATCH 0x7e94bc _ZNK5CCity17CountUpgradesFromERKmi
+// MATCH 0x7e9574 _ZNK5CCity14HighestUpgradeERKm
 #include "buildings.h"
 #include "profile.h"
 
@@ -35,4 +36,12 @@ int CCity::CountUpgradesFrom(const unsigned long &tower, int level) const {
     for (unsigned i = 0; i < it->second.size(); ++i)
       if (it->second[i] >= level) ++n;
   return n;
+}
+
+int CCity::HighestUpgrade(const unsigned long &tower) const {
+  std::map<unsigned long, std::vector<int> >::const_iterator it = ownedUpgrades.find(tower);
+  int best = 0;
+  if (it != ownedUpgrades.end())
+    for (unsigned i = 0; i < it->second.size(); ++i) best = std::max(it->second[i] + 1, best);
+  return best;
 }

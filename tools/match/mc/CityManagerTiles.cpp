@@ -111,7 +111,7 @@ CTile *const CCityManager::GetTileForIncomingAttack(bool easiest) const {
     if (systems->mvm->FindTile(GridPoint(tile->Position()), &match)) continue;
     if (tile->Chest() != 0 || tile->HasSpecial() || tile->Terrain() == 5) continue;
     if (!border && !city->HasOwnedNeighbour(*tile)) continue;
-    if (systems->cityManager->position == tile->Position()) continue;
+    if (systems->cityManager->attack.position == tile->Position()) continue;
     if (systems->beacons->GetBeaconTile() == tile) continue;
     attackable.push_back(tile);
   }
