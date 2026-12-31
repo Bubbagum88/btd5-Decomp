@@ -12,6 +12,10 @@
 // MATCH 0x7924d0 _ZN19DroidStoreInterface14TestValidationEv
 // NEAR 0x793638 _ZN19DroidStoreInterface18_UpdateProductDataEv
 // MATCH 0x791a5c _ZN19DroidStoreInterface17ValidateSignatureERK15DroidStoreOrder
+// MATCH 0x790fb4 _Z23DroidStore_initCallbackP7_JNIEnvP8_jobjectb
+// MATCH 0x790fd0 _Z36DroidStore_cancelTransactionCallbackP7_JNIEnvP8_jobjectb
+// MATCH 0x790fe0 _ZN19DroidStoreInterface20TransactionCancelledEb
+// MATCH 0x7910a8 _Z34DroidStore_completeRestoreCallbackP7_JNIEnvP8_jobject
 // MATCH 0x7935cc _ZN7_JNIEnv9NewObjectEP7_jclassP10_jmethodIDz
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
@@ -43,8 +47,8 @@ static inline void Fail(CStoreInterface *store, std::string why) { store->Unknow
 void DroidStore_itemCallback(JNIEnv *env, jobject thiz, jobjectArray products);
 void DroidStore_updateTransactionCallback(JNIEnv *env, jobject thiz, jobjectArray orders, jint result, jboolean restored);
 void DroidStore_updateSubscriptionCallback(JNIEnv *env, jobject thiz, jobjectArray orders, jint result);
-void DroidStore_initCallback(JNIEnv *env, jobject thiz, jboolean ready);
-void DroidStore_cancelTransactionCallback(JNIEnv *env, jobject thiz, jboolean failed);
+void DroidStore_initCallback(JNIEnv *env, jobject thiz, bool ready);
+void DroidStore_cancelTransactionCallback(JNIEnv *env, jobject thiz, bool failed);
 void DroidStore_completeRestoreCallback(JNIEnv *env, jobject thiz);
 
 jobject gStore;
@@ -280,3 +284,21 @@ bool DroidStoreInterface::ValidateSignature(const DroidStoreOrder &order) {
   NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x1ee, "0x84 Error - environment, object or pointer NULL");
   return false;
 }
+
+void DroidStore_initCallback(JNIEnv *env, jobject thiz, bool ready) {
+  gInterface->unknown28 = true;
+  gInterface->unknown29 = ready;
+  gInterface->unknown2a = true;
+}
+
+static inline void Failed(CStoreInterface *store, std::string why) { store->PurchaseFailed(why); }
+void DroidStoreInterface::TransactionCancelled(bool failed) {
+  if (failed) Fail(this, "Cancelled");
+  Failed(this, "Cancelled");
+}
+
+void DroidStore_cancelTransactionCallback(JNIEnv *env, jobject thiz, bool failed) {
+  gInterface->TransactionCancelled(failed);
+}
+
+void DroidStore_completeRestoreCallback(JNIEnv *env, jobject thiz) { gInterface->Unknown48(); }

@@ -2039,3 +2039,7 @@ addr,name,level
 0x7924d0,DroidStoreInterface::TestValidation,ported
 0x793638,DroidStoreInterface::_UpdateProductData,documented
 0x791a5c,DroidStoreInterface::ValidateSignature,ported
+0x790fb4,DroidStore_initCallback,ported
+0x790fd0,DroidStore_cancelTransactionCallback,ported
+0x790fe0,DroidStoreInterface::TransactionCancelled,ported
+0x7910a8,DroidStore_completeRestoreCallback,ported
