@@ -67,6 +67,7 @@
 #include "../tower/tower_manager.h"
 #include "../tower/map.h"
 #include "game_profile.h"
+#include "../event/analytics.h"
 
 class CPlayerProfile {
 public:
@@ -89,22 +90,6 @@ static CEventManager *Events(CGameSystemPointers *s) { return *(CEventManager **
 double GetTime();                                                                 // 0x77c5a0, seconds
 std::string GetDeviceName();                                                      // 0x77cae0
 std::string GetLanguageCode();                                                    // 0x77d170
-// What is sent to the maker.
-class CAnalyticsEvent {
-public:
-  CAnalyticsEvent(const std::string &name);                                       // 0x7711e0
-  static CAnalyticsEvent Create(const std::string &name) { return CAnalyticsEvent(name); }
-  ~CAnalyticsEvent();                                                             // 0x7712a8
-  CAnalyticsEvent &Add(const std::string &key, const std::string &value);         // 0x38ec48
-  CAnalyticsEvent &Add(const std::string &key, int value);                        // 0x38eda0
-  char pad0[0x78];
-};
-class CAnalytics {
-public:
-  static CAnalytics *Get();                                                       // 0x770200
-  void Send(const CAnalyticsEvent &event, bool unknown, int unknown2, int unknown3);  // 0x770b28
-  std::string GetDeviceID();                                                      // 0x770e68
-};
 class CWeaponWithTasks {
 public:
   void GetTasks(int unknown, std::vector<class CProjectile *> &out) const;  // 0x531f8c
@@ -215,51 +200,6 @@ std::string CGameProfile::GetFileName(eGameType type) {
       break;
   }
   return name;
-}
-
-unsigned long CGameProfile::GetUsableTower(const std::string &name) const {
-  unsigned long type = systems->towerFactory->Find(0, name);
-  float all = CMultipliers::Get()->Find(0x70);
-  bool pro = systems->towerFactory->IsPro(type);
-  if (all > 0.5f) {
-    if (!pro) {
-      std::string proName = name + "Pro";
-      unsigned long found = systems->towerFactory->Find(0, proName);
-      type = found ? found : type;
-    }
-  } else if (pro) {
-    unsigned long normal = systems->towerFactory->GetNonProVersion(type);
-    STowerInfo *info = systems->towerFactory->GetInfo(normal);
-    if (info) {
-      type = ((CPlayerProfile *)systems->unlocks)->GetTowerXP(normal) < info->levels[0][0].xp ? normal : type;
-    }
-  }
-  return type;
-}
-
-void CGameProfile::ReadMapDifficulty() {
-  CJSONWrapper json(systems->files);
-  json_spirit::mObject object = json.ReadObject("Assets/JSON/tracklist.json");
-  JSON_PropertyReader reader;
-  reader.SetObject(object);
-  json_spirit::mArray tracks;
-  reader.Read(tracks, "Tracks");
-  for (size_t i = 0; i < tracks.size(); ++i) {
-    reader.SetArray(tracks);
-    json_spirit::mArray track;
-    reader.ReadElement(track, i);
-    reader.SetArray(track);
-    std::string file, name;
-    int difficulty;
-    reader.ReadElement(difficulty, 0);
-    reader.ReadElement(file, 1);
-    reader.ReadElement(name, 2);
-    if (file == std::string(map)) mapDifficulty = difficulty;
-  }
-}
-
-void CGameProfile::AdvanceClock(const float &dt) {
-  if (clockRuns) timePlayed += dt;
 }
 
 // Which event battle is on. The class names are ours.
@@ -424,7 +364,7 @@ bool CGameProfile::Load(eGameType type, bool full) {
 
     json_spirit::mArray items;
     reader.Read(items, "Inventory");
-    for (unsigned i = 0; i < items.size(); ++i) {
+    for (size_t i = 0; i < items.size(); ++i) {
       reader.SetArray(items);
       json_spirit::mObject item;
       reader.ReadElement(item, i);
@@ -642,7 +582,7 @@ bool CGameProfile::Load(eGameType type, bool full) {
         if (!t->made.empty()) systems->aircraft->AddMade();
         systems->aircraft->ClearPassive();
         t->PlaceMade();
-        for (unsigned j = 0; j < t->made.size(); ++j) {
+        for (size_t j = 0; j < t->made.size(); ++j) {
           CAircraft *a = (CAircraft *)t->made[j];
           switch (a->type) {
             case 0x40000000000000:
@@ -663,7 +603,7 @@ bool CGameProfile::Load(eGameType type, bool full) {
           }
         }
         if (t->type == 0x4000) {
-          for (unsigned j = 0; j < t->weapons.size(); ++j) {
+          for (size_t j = 0; j < t->weapons.size(); ++j) {
             if (t->weapons[j]) {
               CWeapon *w = t->weapons[j]->GetWeapon();
               if (w && w->type == 0x6b) w->AddToBank(banked);
@@ -680,7 +620,7 @@ bool CGameProfile::Load(eGameType type, bool full) {
             slot = (slot + 1) % t->weapons.size();
           }
         }
-        if ((t->type == 0x20000000000 || t->type == 0x10000000000) && bushPersists >= 0) {
+        if ((t->type == 0x10000000000 || t->type == 0x20000000000) && bushPersists >= 0) {
           for (unsigned j = 0; j < t->weapons.size(); ++j) {
             if (t->weapons[j]) {
               CWeapon *w = t->weapons[j]->GetWeapon();
@@ -702,7 +642,6 @@ bool CGameProfile::Load(eGameType type, bool full) {
               }
             }
           }
-        }
         if (t->type == 0x20000000000) {
           CWeapon *shooter = NULL;
           int shooterSlot = -1;
@@ -752,9 +691,11 @@ bool CGameProfile::Load(eGameType type, bool full) {
             if (!found) LOG(0x3db, "******* Failed to find creeper projectile ***********");
           }
         }
-        for (unsigned j = 0; j < cooldowns.size(); ++j) {
+        }
+        for (size_t j = 0; j < cooldowns.size(); ++j) {
           int slot = cooldowns[j].slot;
-          if (slot >= 0 && slot < t->weapons.size()) {
+          if (slot < 0 || slot >= t->weapons.size()) LOG(0x3e6, "********** weapon cooldown slot (%lu) does not exists *********", slot);
+          else {
             if (t->weapons[slot]) {
               CWeapon *w = t->weapons[slot]->GetWeapon();
               if (w) {
@@ -762,15 +703,13 @@ bool CGameProfile::Load(eGameType type, bool full) {
                 w->activeTime = w->GetCooldown() - cooldowns[j].time;
               }
             }
-          } else {
-            LOG(0x3e6, "********** weapon cooldown slot (%lu) does not exists *********", slot);
           }
         }
         if (systems->rules->unknown3a) {
           t->needsWater = inCrucible;
           if (inCrucible && dummy) {
             int weapon = systems->gameProfile->type == kTheCrucible ? 0xc4 : 0xc5;
-            for (unsigned j = 0; j < dummy->weapons.size(); ++j) {
+            for (size_t j = 0; j < dummy->weapons.size(); ++j) {
               if (dummy->weapons[j] && dummy->weapons[j]->GetWeapon() && dummy->weapons[j]->GetWeapon()->type == weapon) {
                 CWeapon *w = dummy->weapons[j]->GetWeapon();
                 dummy->SetAim(t->GetPosition());
@@ -794,6 +733,51 @@ bool CGameProfile::Load(eGameType type, bool full) {
   ReadMapDifficulty();
   loaded = true;
   return true;
+}
+
+unsigned long CGameProfile::GetUsableTower(const std::string &name) const {
+  unsigned long type = systems->towerFactory->Find(0, name);
+  float all = CMultipliers::Get()->Find(0x70);
+  bool pro = systems->towerFactory->IsPro(type);
+  if (all > 0.5f) {
+    if (!pro) {
+      std::string proName = name + "Pro";
+      unsigned long found = systems->towerFactory->Find(0, proName);
+      type = found ? found : type;
+    }
+  } else if (pro) {
+    unsigned long normal = systems->towerFactory->GetNonProVersion(type);
+    STowerInfo *info = systems->towerFactory->GetInfo(normal);
+    if (info) {
+      type = ((CPlayerProfile *)systems->unlocks)->GetTowerXP(normal) < info->levels[0][0].xp ? normal : type;
+    }
+  }
+  return type;
+}
+
+void CGameProfile::ReadMapDifficulty() {
+  CJSONWrapper json(systems->files);
+  json_spirit::mObject object = json.ReadObject("Assets/JSON/tracklist.json");
+  JSON_PropertyReader reader;
+  reader.SetObject(object);
+  json_spirit::mArray tracks;
+  reader.Read(tracks, "Tracks");
+  for (size_t i = 0; i < tracks.size(); ++i) {
+    reader.SetArray(tracks);
+    json_spirit::mArray track;
+    reader.ReadElement(track, i);
+    reader.SetArray(track);
+    std::string file, name;
+    int difficulty;
+    reader.ReadElement(difficulty, 0);
+    reader.ReadElement(file, 1);
+    reader.ReadElement(name, 2);
+    if (file == std::string(map)) mapDifficulty = difficulty;
+  }
+}
+
+void CGameProfile::AdvanceClock(const float &dt) {
+  if (clockRuns) timePlayed += dt;
 }
 
 bool CGameProfile::Save() const {
@@ -935,7 +919,8 @@ bool CGameProfile::Save() const {
         break;
       }
     }
-    if (pathA == 4 && t->type == 0x800) {
+    boost::uint64_t kind = t->type;
+    if (pathA == 4 && kind == 0x800) {
       json_spirit::Array enabled;
       for (unsigned j = 0; j < t->weapons.size(); ++j) enabled.push_back(t->weapons[j]->IsEnabled());
       o.push_back(json_spirit::Pair("EnabledWeaponSlots", enabled));
@@ -1045,7 +1030,7 @@ bool CGameProfile::Save() const {
       }
     }
     json_spirit::Array cooldowns;
-    for (unsigned j = 0; j < t->weapons.size(); ++j) {
+    for (size_t j = 0; j < t->weapons.size(); ++j) {
       if (t->weapons[j]) {
         CWeapon *w = t->weapons[j]->GetWeapon();
         if (w && w->manual) {
@@ -1070,14 +1055,14 @@ bool CGameProfile::Save() const {
   std::string file = GetFileName(type);
   json.Write(root, file, 1, 0);
   if (GetTime() - start > 5.0) {
-    CAnalytics::Get()->Send(
-        CAnalyticsEvent("slowSave")
+    CTracking::Get()->Send(
+        CTrackingEvent("slowSave")
             .Add("client_version", StringHelper::Format("%s:%i", std::string(systems->app->versionName).c_str(), systems->app->version))
             .Add("device", GetDeviceName())
-            .Add("device_id", CAnalytics::Get()->GetDeviceID())
+            .Add("device_id", CTracking::Get()->GetDeviceID())
             .Add("os_language", GetLanguageCode())
             .Add("save_time", (int)(GetTime() - start))
-            .Add("save_type", "SaveGame"),
+            .Add("save_type", std::string("SaveGame")),
         true, 0, 2);
   }
   return true;
