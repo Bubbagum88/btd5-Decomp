@@ -43,3 +43,5 @@ Addresses are image offsets. Sources: `tools/match/src/screen/`. The event data 
 - While its items appear, each takes its scale from its own transition, then the last part (+0x158) from the fade at
   +0x248; the panel is busy until both are over (`Update` 0x501a64).
 - The "locked" text fades in over 0.5 s, 1 s late when asked to (0x502648).
+- Dragging (0x501d68): once the list may slide and nothing else is moving, a drag of 10 or more moves it sideways,
+  kept between (0 or 150) minus its height at +0x210 and (0 or -150); past -300 counts as scrolled.
