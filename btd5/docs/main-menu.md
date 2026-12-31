@@ -62,3 +62,9 @@ Offers come from `CMultipliers`. The menu takes the first that can show. Kinds 1
 The menu still handles three buttons (+0x308, +0x310, +0x318) for a screen called `FrontendDebug`: one opens and closes its panel, the
 other two and the mouse wheel scroll it. No function of this class makes the buttons. The mode menu and the add-on panel have
 the same kind of leftover (a button that gives Monkey Money). A debug app can use them as they are.
+
+## News feed (`CNewsFeed`)
+
+The news and the event news are two lists (+0x38, +0x50) under one mutex, each sorted by `NewsID`, highest first
+(0x3a5f24, 0x3a6bf8). Event data adds an item (0x3a5220) from `Title`, `Text`, `URL`, `Image`, `ImageContent` and
+`NewsID`, with the event's name and type; one without `Image` is reported and dropped.

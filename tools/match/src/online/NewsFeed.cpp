@@ -1,0 +1,79 @@
+// The news in the main menu.
+// MATCH 0x3a3cac _ZNK5boost6system12system_error4whatEv
+// MATCH 0x3a3f70 _ZNSt6__ndk110__list_impIP9SNewsItemNS_9allocatorIS2_EEED2Ev
+// MATCH 0x3a4b10 _ZN5boost11unique_lockINS_5mutexEED2Ev
+// MATCH 0x3a5220 _ZN9CNewsFeed20AddEventDataFromJSONENSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEES7_S7_
+// MATCH 0x3a5f24 _ZN9CNewsFeed7AddItemEP9SNewsItemRNSt6__ndk14listIS1_NS2_9allocatorIS1_EEEE
+// MATCH 0x3a6bf8 _ZL7IsNewerP9SNewsItemS0_
+// MATCH 0x3a6c40 _ZN9CNewsFeed7GetNewsEv
+// MATCH 0x3a73c0 _ZN5boost6system12system_errorD0Ev
+// MATCH 0x3a7fe4 _ZN5boost11unique_lockINS_5mutexEE4lockEv
+// MATCH 0x3a80a0 _ZN5boost15throw_exceptionINS_10lock_errorEEEvRKT_
+// MATCH 0x3a81e8 _ZN5boost10lock_errorC2EiPKc
+// MATCH 0x3a8244 _ZN5boost6system12system_errorD2Ev
+// MATCH 0x3a8278 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEED1Ev
+// MATCH 0x3a82dc _ZN5boost16exception_detail19error_info_injectorINS_10lock_errorEED2Ev
+// MATCH 0x3a8340 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEEC1ERKS4_
+// MATCH 0x3a8444 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEED0Ev
+// MATCH 0x3a84b0 _ZNK5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEE5cloneEv
+// MATCH 0x3a84fc _ZNK5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEE7rethrowEv
+// MATCH 0x3a8548 _ZThn56_N5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEED1Ev
+// MATCH 0x3a85b0 _ZThn56_N5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEED0Ev
+// MATCH 0x3a8620 _ZTv0_n24_NK5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEE5cloneEv
+// MATCH 0x3a8674 _ZTv0_n32_NK5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEE7rethrowEv
+// MATCH 0x3a86c8 _ZTv0_n40_N5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEED1Ev
+// MATCH 0x3a8734 _ZTv0_n40_N5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEED0Ev
+// MATCH 0x3a87a8 _ZN5boost16exception_detail19error_info_injectorINS_10lock_errorEED0Ev
+// MATCH 0x3a8814 _ZThn56_N5boost16exception_detail19error_info_injectorINS_10lock_errorEED1Ev
+// MATCH 0x3a887c _ZThn56_N5boost16exception_detail19error_info_injectorINS_10lock_errorEED0Ev
+// MATCH 0x3a88ec _ZN5boost10lock_errorD0Ev
+// MATCH 0x3a8928 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEEC1ERKS5_NS5_9clone_tagE
+// MATCH 0x3a8a2c _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEEC1ERKS5_
+// MATCH 0x3a8c9c _ZNSt6__ndk14listIP9SNewsItemNS_9allocatorIS2_EEE6__sortIPFbS2_S2_EEENS_15__list_iteratorIS2_PvEESB_SB_mRT_
+// MATCH 0x3a8ec0 _ZNSt6__ndk14listIP9SNewsItemNS_9allocatorIS2_EEE6insertINS_21__list_const_iteratorIS2_PvEEEENS_15__list_iteratorIS2_S8_EES9_T_SC_PNS_9enable_ifIXsr25__is_cpp17_input_iteratorISC_EE5valueEvE4typeE
+#include "news_feed.h"
+#include "../net/assert_reporter.h"
+
+#define SOURCE "Game/NewsFeed.cpp"
+
+bool CNewsFeed::AddEventDataFromJSON(json_spirit::mObject object, std::string event, std::string type) {
+  SNewsItem *item = new SNewsItem;
+  try {
+    JSON_PropertyReader reader;
+    reader.SetObject(object);
+    reader.TryRead(item->title, "Title");
+    reader.TryRead(item->text, "Text");
+    reader.TryRead(item->url, "URL");
+    reader.TryRead(item->image, "Image");
+    reader.TryRead(item->imageContent, "ImageContent");
+    reader.TryRead(item->newsID, "NewsID");
+    if (item->image == "") {
+      REPORT(0xc3, "No image specified for NewsFeed data");
+      return false;
+    }
+    GetImage(item, item->image);
+    AddItem(item, events);
+    item->event = event;
+    item->type = type;
+    return true;
+  } catch (const std::exception &) {
+  }
+  return false;
+}
+
+static bool IsNewer(SNewsItem *a, SNewsItem *b) {
+  return a->newsID > b->newsID;
+}
+
+void CNewsFeed::AddItem(SNewsItem *item, tNewsItemList &list) {
+  boost::unique_lock<boost::mutex> lock(mutex);
+  list.push_back(item);
+  list.sort(IsNewer);
+}
+
+tNewsItemList CNewsFeed::GetNews() {
+  boost::unique_lock<boost::mutex> lock(mutex);
+  tNewsItemList all;
+  all = news;
+  return all;
+}

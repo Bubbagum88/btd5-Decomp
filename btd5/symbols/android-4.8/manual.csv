@@ -6189,3 +6189,7 @@ addr,name,level
 0x3a34c4,vital_tasks::AppleAttributionTask::~AppleAttributionTask,documented
 0x3a34c8,vital_tasks::AppleAttributionTask::Start,documented
 0x3a34cc,vital_tasks::AppleAttributionTask::IsDone,documented
+0x3a5220,CNewsFeed::AddEventDataFromJSON,documented
+0x3a5f24,CNewsFeed::AddItem,documented
+0x3a6bf8,IsNewer,documented
+0x3a6c40,CNewsFeed::GetNews,documented
