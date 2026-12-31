@@ -3,6 +3,8 @@
 #include <string>
 #include <vector>
 
+typedef unsigned long tConnectionHandle;
+
 class CNetworkMessage {
 public:
   CNetworkMessage() : id(0), written(0), read(0), time(0), failed(false), unknown39(false) { id = NextId(); }

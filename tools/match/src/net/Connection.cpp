@@ -39,7 +39,7 @@
 static std::string GetStateName(CConnection::eState state);
 
 CConnection::CConnection(bool server, bool reliable, eProtocol protocol, const std::string &session)
-    : unknown0(false), shookHands(false), reconnected(false), handle(0), unknown160e8(0), queue(std::make_shared<CDeliveryQueue>()),
+    : garbage(false), shookHands(false), reconnected(false), handle(0), closeReason(0), queue(std::make_shared<CDeliveryQueue>()),
       interval(1), timer(1), session(session), protocol(protocol), state(kCreated), reliable(reliable), server(server), lastSequence(0) {
   if (protocol == kNKMulti2) {
     if (server) {
@@ -90,7 +90,7 @@ bool CConnection::IsHungUp() const {
 bool CConnection::IsServer() const { return server; }
 CConnection::eProtocol CConnection::GetProtocol() const { return protocol; }
 bool CConnection::FlushSend() {
-  if (reliable && !(state == kActive && !unknown16108.empty() && !reconnected)) return true;
+  if (reliable && !(state == kActive && !transports.empty() && !reconnected)) return true;
   if (protocol == kNKMulti2 && state != kActive) return true;
   bool room = true;
   CNetworkMessage message;

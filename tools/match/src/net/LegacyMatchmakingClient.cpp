@@ -40,9 +40,9 @@
 // MATCH 0x7b9094 _ZThn160_N29CLegacyMatchmakingClient_BTD59OnMessageEmR15CNetworkMessage
 // MATCH 0x7b90a0 _ZN29CLegacyMatchmakingClient_BTD516ConnectionOpenedEm
 // MATCH 0x7b90b0 _ZN29CLegacyMatchmakingClient_BTD521ConnectionReconnectedEmRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7b90d4 _ZN29CLegacyMatchmakingClient_BTD518ConnectionAcceptedEmm
-// MATCH 0x7b90e4 _ZN29CLegacyMatchmakingClient_BTD516ConnectionFailedEmRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7b90f4 _ZN29CLegacyMatchmakingClient_BTD516ConnectionClosedEmRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7b90d4 _ZN29CLegacyMatchmakingClient_BTD518ConnectionAcceptedEm
+// MATCH 0x7b90e4 _ZN29CLegacyMatchmakingClient_BTD516ConnectionFailedEm
+// MATCH 0x7b90f4 _ZN29CLegacyMatchmakingClient_BTD516ConnectionClosedEm
 // MATCH 0x7b9104 _ZN29CLegacyMatchmakingClient_BTD515MessageReceivedEmRK15CNetworkMessage
 // MATCH 0x7b98b0 _ZN9LegacyNet26CVersionUnsupportedMessageC2Ev
 // MATCH 0x7b99c4 _ZN21CStringNetworkMessage6DecodeERK15CNetworkMessage
@@ -143,10 +143,10 @@ public:
   CLegacyMatchmakingClient_BTD5(CConnectionManager *manager, std::string host);
   virtual ~CLegacyMatchmakingClient_BTD5();
   virtual void ConnectionOpened(tConnectionHandle handle);
-  virtual void ConnectionAccepted(tConnectionHandle handle, tConnectionHandle listener);
-  virtual void ConnectionReconnected(tConnectionHandle handle, const std::string &reason);
-  virtual void ConnectionFailed(tConnectionHandle handle, const std::string &reason);
-  virtual void ConnectionClosed(tConnectionHandle handle, const std::string &reason);
+  virtual void ConnectionAccepted(tConnectionHandle handle);
+  virtual void ConnectionReconnected(tConnectionHandle handle, const std::string &session);
+  virtual void ConnectionFailed(tConnectionHandle handle);
+  virtual void ConnectionClosed(tConnectionHandle handle);
   virtual bool MessageReceived(tConnectionHandle handle, const CNetworkMessage &message);
   virtual void ConnectionStateChanged(tConnectionHandle handle, CLegacyNetConnectionManager::eConnectionStatus status);
   virtual void OnMessage(tConnectionHandle handle, CNetworkMessage &message) { MessageReceived(handle, message); }
@@ -381,19 +381,19 @@ void CLegacyMatchmakingClient_BTD5::ConnectionOpened(tConnectionHandle handle) {
   ConnectionStateChanged(handle, CLegacyNetConnectionManager::kConnected);
 }
 
-void CLegacyMatchmakingClient_BTD5::ConnectionAccepted(tConnectionHandle handle, tConnectionHandle listener) {
+void CLegacyMatchmakingClient_BTD5::ConnectionAccepted(tConnectionHandle handle) {
   ConnectionStateChanged(handle, CLegacyNetConnectionManager::kConnected);
 }
 
-void CLegacyMatchmakingClient_BTD5::ConnectionReconnected(tConnectionHandle handle, const std::string &reason) {
+void CLegacyMatchmakingClient_BTD5::ConnectionReconnected(tConnectionHandle handle, const std::string &session) {
   AssertFailed(0, "BTD5 doesn't support reconnects", "Networking/Legacy/Multiplayer/BTD5/LegacyMatchmakingClient_BTD5.cpp", __PRETTY_FUNCTION__, 0x196);
 }
 
-void CLegacyMatchmakingClient_BTD5::ConnectionFailed(tConnectionHandle handle, const std::string &reason) {
+void CLegacyMatchmakingClient_BTD5::ConnectionFailed(tConnectionHandle handle) {
   ConnectionStateChanged(handle, CLegacyNetConnectionManager::kConnectionFailed);
 }
 
-void CLegacyMatchmakingClient_BTD5::ConnectionClosed(tConnectionHandle handle, const std::string &reason) {
+void CLegacyMatchmakingClient_BTD5::ConnectionClosed(tConnectionHandle handle) {
   ConnectionStateChanged(handle, CLegacyNetConnectionManager::kDisconnected);
 }
 

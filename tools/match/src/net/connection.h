@@ -6,6 +6,14 @@
 #include "message_queue.h"
 #include "packets.h"
 
+namespace Transport {
+// What the transport knows a connection by.
+struct Connection {
+  tConnectionHandle handle;                         // +0x0
+  unsigned long address;                            // +0x8, meaning not known
+};
+}
+
 class CConnection {
 public:
   enum eProtocol { kKIWI = 0, kNKMulti1 = 1, kNKMulti2 = 2 };
@@ -31,7 +39,10 @@ public:
   void HangUp();                                    // 0x76ceb8
   void Adopt(CConnection *other);                   // 0x76cf18
 
-  bool unknown0;                                    // +0x0
+  void SetState(eState state);                      // 0x76bd5c
+  void SendHandshake();                             // 0x76bdf4
+
+  bool garbage;                                     // +0x0, closed, waits to be deleted
   bool shookHands;                                  // +0x1, it was active once
   bool reconnected;                                 // +0x2, the other side came back, waits for its old connection
   tConnectionHandle handle, adopted;                // +0x8
@@ -39,14 +50,10 @@ public:
   CRingBuffer<std::vector<unsigned char>, 1024> packets;  // +0x50, to send
   tPacketReceiveBuffer received;                    // +0x60a8
 
-private:
-  void SetState(eState state);                      // 0x76bd5c
-  void SendHandshake();                             // 0x76bdf4
-
-  int unknown160e8;                                 // +0x160e8
+  int closeReason;                                  // +0x160e8, for the statistics
   std::shared_ptr<CDeliveryQueue> queue;            // +0x160f0
   float interval, timer;                            // +0x16100, until a handshake or hang-up is sent again
-  std::vector<unsigned char> unknown16108;          // +0x16108
+  std::vector<Transport::Connection> transports;    // +0x16108, the last one is in use
   std::string session;                              // +0x16120
   eProtocol protocol;                               // +0x16138
   eState state;                                     // +0x1613c
