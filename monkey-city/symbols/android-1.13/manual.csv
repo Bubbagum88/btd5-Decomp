@@ -5555,3 +5555,12 @@ addr,name,level
 0x7599bc,CPlayerTaskManager::GiveReward,named
 0x759ba0,CPlayerTaskManager::Find,named
 0x759da8,CPlayerTaskManager::SetShown,named
+0x75c0d0,CPremiumItem::CPremiumItem,named
+0x75c5dc,CPremiumItem::~CPremiumItem,named
+0x75c690,CPremiumItemsManager::CPremiumItemsManager,named
+0x75c6b0,CPremiumItemsManager::~CPremiumItemsManager,named
+0x75e3d0,SProductInfo::SProductInfo,named
+0x75e59c,SProductInfo::~SProductInfo,named
+0x75e748,CPremiumItemsManager::IsValidItemName,named
+0x75e84c,CPremiumItemsManager::GrantPendingPurchases,named
+0x75f394,CPremiumItemsManager::Update,named

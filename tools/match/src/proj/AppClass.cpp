@@ -57,7 +57,7 @@
 // MATCH 0x74eea8 _ZN4CApp8OnResizeEv
 // MATCH 0x74eeb8 _ZN4CApp26ApplicationDidBecomeActiveEv
 // MATCH 0x74efb8 _ZN4CApp9Unknown11Ev
-// MATCH 0x74efbc _ZN4CApp9Unknown12Ev
+// MATCH 0x74efbc _ZN4CApp9Unknown12Eb
 // MATCH 0x74efc0 _ZN4CApp9Unknown13Ev
 // MATCH 0x74efc4 _ZN4CApp4QuitEv
 // MATCH 0x74f088 _ZN4CApp15SetReachabilityEi
@@ -295,7 +295,7 @@ void CApp::ApplicationDidBecomeActive() {
 }
 
 void CApp::Unknown11() {}
-void CApp::Unknown12() {}
+void CApp::Unknown12(bool) {}
 void CApp::Unknown13() {}
 
 void CApp::Quit() {

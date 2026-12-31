@@ -273,6 +273,7 @@ public:
   STowerInfo *GetInfoByType(unsigned long type);   // 0x390d24
   std::string GetFile(unsigned long type);         // 0x3de6a4
   std::string GetDescription(unsigned long type);  // 0x3dec08
+  std::string GetName(unsigned long type) const;   // 0x3de878, the name of the type in the files, "INVALID" if there is none
   void StartCaching();                             // 0x3dd7c8, in a thread of its own
   CBaseTower *Make(std::string file, int player);  // 0x3e2730
   std::string GetUpgradeDescriptionKey(unsigned long type, const UpgradeChoice &u) const;  // 0x3dfda0, of the language file
@@ -445,7 +446,10 @@ public:
   bool showsTips;                                  // +0x2a8, a guess
   char pad2a9[0x57];
   std::vector<std::string> labs;                   // +0x300, name is a guess
-  char pad318[0x30];
+  long nextDailyReward;                            // +0x318, in seconds of the server's clock, name is a guess
+  char pad320[4];
+  int dailyRewardDays;                             // +0x324, days in a row, name is a guess
+  char pad328[0x20];
   unsigned long bloonsPopped;                      // +0x348
   char pad350[0xb0];
   int coopGames;                                   // +0x400, won and lost, name is a guess
@@ -599,7 +603,9 @@ public:
   CPathManager *paths;         // +0x100
   CAircraftManager *aircraft;  // +0x108
   CManualWeaponManager *manualWeapons;  // +0x110
-  char pad118[0x20];
+  char pad118[0x10];
+  class CDailyQuestManager *quests;  // +0x128
+  char pad130[8];
   CTowerFactory *towerFactory; // +0x138
   CWeaponFactory *weaponFactory;  // +0x140
   char pad148[8];
@@ -615,6 +621,8 @@ public:
   class C_AdManager *ads;      // +0x1a8
   char pad1b0[0x28];
   CBossManager *bosses;        // +0x1d8
-  char pad1e0[0x38];
+  char pad1e0[0x28];
+  class CFakeSubscriptions *subscriptions;  // +0x208
+  char pad210[8];
   CProjectileSkinDataList *skins;  // +0x218
 };

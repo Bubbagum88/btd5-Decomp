@@ -28,12 +28,12 @@ public:
 
   bool IsRunning(TRANS_ID id) { return Exists(id, false) && transitions[id]->GetState() == TRANSITION_RUNNING; }
   bool IsPaused(TRANS_ID id) { return Exists(id, false) && transitions[id]->GetState() == TRANSITION_PAUSED; }
+  bool IsDone(TRANS_ID id) { return Exists(id, false) && transitions[id]->GetState() == TRANSITION_DONE; }
   bool IsOver(TRANS_ID id) {
     if (!Exists(id, false)) return false;
     TRANSITION_STATE state = transitions[id]->GetState();
     return state == TRANSITION_DONE || state == TRANSITION_STOPPED;
   }
-  bool IsDone(TRANS_ID id) { return Exists(id, false) && transitions[id]->GetState() == TRANSITION_DONE; }
   CTransition *Get(TRANS_ID id) {
     Exists(id, false);
     return transitions[id];

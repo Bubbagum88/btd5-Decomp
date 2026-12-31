@@ -17,6 +17,7 @@ public:
     values.insert(std::pair<std::string, std::string>(key, StringHelper::Format("%d", value)));
     return *this;
   }
+  CTrackingEvent &operator<<(int value);  // 0x427884, a value written as "%d"
   // Names and values in turn.
   CTrackingEvent &operator<<(const std::string &text) {  // 0x38e1b8
     if (wantsName) {
