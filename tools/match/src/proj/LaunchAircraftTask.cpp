@@ -6,6 +6,7 @@
 // MATCH 0x5600ec _ZN11CWeaponTask6ArriveEv
 // MATCH 0x5600f0 _ZN11CWeaponTask9GetTargetEv
 // MATCH 0x560824 _ZN11CWeaponTask4DrawEv
+// MATCH 0x573b70 _GLOBAL__sub_I_LaunchAircraftTask.cpp
 // MATCH 0x5740b4 _ZN19CLaunchAircraftTaskC2EP14CWeaponFactory
 // MATCH 0x574108 _ZN19CLaunchAircraftTaskD2Ev
 // MATCH 0x574148 _ZN19CLaunchAircraftTaskD0Ev
@@ -15,7 +16,6 @@
 // MATCH 0x574650 _ZN19CLaunchAircraftTask6LaunchEP9CAircraft
 // MATCH 0x574a14 _ZN19CLaunchAircraftTask12FireChildrenEP6CBloon4Vec2S2_
 // MATCH 0x574b1c _ZN19CLaunchAircraftTask8MakePathER10SGraphNode
-// MATCH 0x573b70 _GLOBAL__sub_I_LaunchAircraftTask.cpp
 // Puts an aircraft (or another tower that this tower makes) on the map.
 #include "../constants/pixel_formats.h"
 #include <boost/system/error_code.hpp>

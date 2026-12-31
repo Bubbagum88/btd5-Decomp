@@ -1,6 +1,6 @@
 // CBloon, a bloon in play. Offsets from the disassembly, member names ours.
 #pragma once
-#include "positionable.h"
+#include "sprite.h"
 
 class CStatusEffect {
 public:
@@ -19,7 +19,7 @@ struct BloonState {
   bool canBeHit;
 };
 
-class CBloon : public CBasePositionableObject {
+class CBloon : public CCompoundSprite {
 public:
   void ApplyStatus(CStatusEffect *effect, const bool &force);  // 0x448c9c
   bool Has(unsigned flag) const { return statusFlags & flag; }
@@ -32,7 +32,7 @@ public:
   bool IsInPlay() const { return !popped && CanBeHit(); }
   void SetLayer(int s) { layer = s; }
 
-  char padc8[0x100];
+  char pad1a8[0x20];
   int id;                      // +0x1c8
   struct Ancestors {
     int ids[16];

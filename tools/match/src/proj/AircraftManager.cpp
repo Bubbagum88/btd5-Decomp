@@ -8,6 +8,7 @@
 // MATCH 0x392ddc _ZN13ObjectManagerIP10CBaseTowerE6UpdateERKf
 // MATCH 0x392e24 _ZN13ObjectManagerIP10CBaseTowerE4DrawEv
 // MATCH 0x392e5c _ZN13ObjectManagerIP10CBaseTowerE10SetSystemsEP13BattleSystems
+// MATCH 0x3fc1c0 _GLOBAL__sub_I_AircraftManager.cpp
 // MATCH 0x3fc78c _ZN16CAircraftManagerC2Ev
 // MATCH 0x3fc7f0 _ZN16CAircraftManager9AddShapesEv
 // MATCH 0x3fcef8 _ZN13CTowerManagerD2Ev
@@ -18,7 +19,6 @@
 // MATCH 0x3fd208 _ZN16CAircraftManager8MakePathEv
 // MATCH 0x3fd24c _ZN16CAircraftManagerD2Ev
 // MATCH 0x3fd270 _ZN16CAircraftManagerD0Ev
-// MATCH 0x3fc1c0 _GLOBAL__sub_I_AircraftManager.cpp
 // The aircraft of a battle and the paths that they can fly.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"

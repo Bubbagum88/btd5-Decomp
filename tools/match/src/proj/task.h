@@ -4,6 +4,7 @@
 #include "bloon.h"
 #include "events.h"
 #include "geometry.h"
+#include "object_manager.h"
 #include "positionable.h"
 #include "sprite.h"
 #include "targeting_filter.h"
@@ -34,10 +35,20 @@ public:
 };
 class CWeaponTask;
 class CProjectile;
-class CWeaponTaskManager {
+class CWeaponTaskManager : public ObjectManager<CWeaponTask *> {
 public:
-  virtual ~CWeaponTaskManager();
+  CWeaponTaskManager();
+  virtual ~CWeaponTaskManager() {}
   virtual void Add(CWeaponTask *task);
+  virtual void Remove(CWeaponTask *task);
+  virtual void Clear();
+  virtual void Update(const float &dt);
+  void DrawLayers(unsigned layers);
+  void ForgetGoneTargets();
+  void GetInRange(int kind, const Vec2 &at, float radius, std::vector<CWeaponTask *> &out) const;
+
+  std::vector<CWeaponTask *> added;   // +0x28, while the others are updated
+  bool updating;                      // +0x40
 };
 class CBloonEffects {
 public:
@@ -45,6 +56,7 @@ public:
 };
 class CBloonManager {
 public:
+  static void ForgetGone(CBloon **bloon);          // 0x403450, no bloon when it is gone
   void Collide(CProjectile *projectile);           // 0x402fb0
   void GetBloonsInRange(Vec2 at, float range, std::vector<CBloon *> &out);  // 0x400bf4
   char pad0[0x30];
@@ -121,7 +133,9 @@ struct SBattleMode {
   int side;                    // +0x1a8, of this player
 };
 struct BattleSystems {
-  char pad0[0x18];
+  char pad0[8];
+  CTextureManager *textures;   // +0x8
+  char pad10[8];
   CInput *input;               // +0x18
   char pad20[0x18];
   CScreenManager *screens;     // +0x38
@@ -172,7 +186,7 @@ public:
   virtual void vf2();
   virtual void vf3();
   virtual void vf4();
-  virtual void vf5();
+  virtual float TargetRange(const float &v) const;         // slot 5
   virtual void vf6();
   virtual void vf7();
   virtual void vf8();
@@ -289,12 +303,19 @@ public:
 class CWeapon {
 public:
   void StartReload();         // 0x531730
-  char pad0[0x5c];
+  void AddTask(CWeaponTask *task);     // 0x531f48
+  void RemoveTask(CWeaponTask *task);  // 0x5320c8
+  float GetTargetRange() const { return tower->GetModifiers().TargetRange(range); }
+  char pad0[0x50];
+  CBaseTower *tower;          // +0x50
+  char pad58[4];
   int type;                   // +0x5c
   char pad60[0x60];
   CBloon *target;             // +0xc0
   char padc8[0x58];
   int shotsOut;               // +0x120
+  char pad124[0x4c];
+  float range;                // +0x170
 };
 
 class CWeaponTaskMovement;
