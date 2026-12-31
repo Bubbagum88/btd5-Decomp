@@ -776,6 +776,9 @@ public:
   int GetDay(int round);                                    // 0x4092c8, name is a guess
   char pad0[0x58];
   bool isRunning;                                           // +0x58, name is a guess
+  char pad59[0x90 - 0x59];
+  int dayIndex;                                             // +0x90, name is a guess
+  boost::optional<std::vector<std::string> > GetAllowedTowersForCurrentEvent(int day);  // 0x407e14
   void Update(const float &dt);                             // 0x405f54
   std::string GetRunningId() const;                         // 0x406cd8, name is a guess
   long GetSecondsToNextTry() const;                         // 0x4088e4
@@ -1162,6 +1165,7 @@ public:
   float Value(int id);                           // 0x8622d8
   void Set(int id, int curve, int unknown3, int unknown4, float from, float to, float seconds, bool unknown5);  // 0x862a00
   void Restart(int id);                          // 0x86239c
+  void SetDelay(int id, float delay, int mode);  // 0x8623f0
   void Pause(int id);                            // 0x862300
   void SetRepeat(int id, bool on);               // 0x8623c8, name is a guess
   void Resume(int id);                           // 0x862348

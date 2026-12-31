@@ -1,4 +1,8 @@
 // BTD5
+// MATCH 0x78339c _Z39MainActivity_nativeNotificationReceivedP7_JNIEnvP8_jobjecth
+// MATCH 0x78346c _ZN13SNotificationD2Ev
+// MATCH 0x781f38 _Z21CheckForHighDataUsageP13CEventManager
+// MATCH 0x784204 _ZN24CFrameworkAnalyticsEventD0Ev
 // MATCH 0x7835d8 _ZNSt6__ndk13mapIjiNS_4lessIjEENS_9allocatorINS_4pairIKjiEEEEEC2ESt16initializer_listIS6_ERKS2_
 // MATCH 0x7836b8 _ZNSt6__ndk13mapIjiNS_4lessIjEENS_9allocatorINS_4pairIKjiEEEEED2Ev
 // MATCH 0x78198c _Z18CheckJavaExceptionv
@@ -43,6 +47,10 @@
 // MATCH 0x7836c0 _Z31MainActivity_nativeInputKeyDownP7_JNIEnvP8_jobjectii
 // MATCH 0x7837f8 _Z29MainActivity_nativeInputKeyUpP7_JNIEnvP8_jobjectii
 // NEAR  0x7825e4 _Z23MainActivity_nativeTickP7_JNIEnvP8_jobject
+// MATCH 0x784438 _ZNSt6__ndk15dequeI11STouchEventNS_9allocatorIS1_EEE19__add_back_capacityEv
+// MATCH 0x784a2c _ZNSt6__ndk114__split_bufferIP11STouchEventNS_9allocatorIS2_EEE9push_backEOS2_
+// MATCH 0x784bd8 _ZNSt6__ndk114__split_bufferIP11STouchEventNS_9allocatorIS2_EEE10push_frontEOS2_
+// MATCH 0x784f90 _ZNSt6__ndk16__treeINS_12__value_typeIjiEENS_19__map_value_compareIjS2_NS_4lessIjEELb1EEENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
 // (same calls and logic; the cancelled-touch block and some registers sit differently)
 // Platform/Droid/DroidJNI.cpp: the calls into Java, loading and registration. MainActivity's other native methods are
 // only declared.
@@ -58,6 +66,7 @@
 #include <vector>
 #include "input.h"
 #include "analytics.h"
+#include "events.h"
 #include "droid_render_layer.h"
 #include "render_system.h"
 #include "screen.h"
@@ -67,7 +76,7 @@
 void TestEGLError(const char *call);  // 0x787f74
 CApp *CreateApp(SGraphicsContext *graphics);  // 0x745360
 bool UseImmersiveMode(float margin);          // 0x74585c
-void CheckForHighDataUsage(CEventManager *events);  // 0x781f38
+void CheckForHighDataUsage(CEventManager *const events);  // 0x781f38
 
 __attribute__((visibility("default"))) extern bool largeScreenLayout;  // 0xbe87ae
 __attribute__((visibility("default"))) extern bool tabletLayout;       // 0xbe87af
@@ -91,6 +100,59 @@ struct STouchEvent {
 #include "assert_reporter.h"
 #include "java_class.h"
 
+// An analytics event for the framework's own events, handed to whoever listens.
+class CFrameworkAnalyticsEvent : public IEvent {
+public:
+  CFrameworkAnalyticsEvent(const CTrackingEvent &event) : event(event), unknown10(false), unknown11(false) {}
+  const CTrackingEvent &event;  // +0x8
+  bool unknown10, unknown11;
+};
+
+// As in src/online/notification_manager.h, with the constructor that this file uses.
+struct SNotification {
+  SNotification() { unknown58 = 0; time = 0; id = 0; type = 1; unknown79 = false; }
+  unsigned type;                            // +0x0
+  std::string title;                        // +0x8
+  std::string body;                         // +0x20
+  int64_t time;                             // +0x38
+  std::string unknown40;
+  int unknown58;
+  int id;                                   // +0x5c
+  std::map<std::string, std::string> data;  // +0x60
+  bool launched;                            // +0x78, the player opened the game with it
+  bool unknown79;
+};
+
+class CNotificationManager {
+public:
+  static CNotificationManager *Get();           // 0x81cc30
+  void Received(SNotification &notification);   // 0x81d05c
+};
+
+void MainActivity_nativeNotificationReceived(JNIEnv *, jobject, jboolean launched) {
+  SNotification notification;
+  notification.launched = launched != 0;
+  CNotificationManager::Get()->Received(notification);
+}
+
+// Reports more than 200 MB of mobile data since the phone started, for all apps together.
+void CheckForHighDataUsage(CEventManager *const events) {
+  CJavaClass stats("android/net/TrafficStats");
+  if (!stats.GetClass()) return;
+  jlong received = 0;
+  if (!stats.CallStatic("getMobileRxBytes", "()J", &received)) return;
+  jlong sent = 0;
+  if (!stats.CallStatic("getMobileTxBytes", "()J", &sent)) return;
+  if (received == -1 || sent == -1) return;
+  jlong total = received + sent;
+  long long megabytes = total / 1048576;
+  if (megabytes < 200) return;
+  CTrackingEvent tracked = CTrackingEvent("highMobileDataUsage") << "data_usage_mb" << (int)megabytes;
+  events->Send(new CFrameworkAnalyticsEvent(tracked));
+  NKAssertReporter::Instance().Report("Platform/Droid/DroidJNI.cpp", __PRETTY_FUNCTION__, 0x14d,
+                                      "Detected high data usage by the app (%lld mb), please check me out", megabytes);
+}
+
 jboolean MainActivity_useImmersiveMode(JNIEnv *, jobject, jfloat, jfloat);  // 0x782e00
 void MainActivity_nativeBackPressed(JNIEnv *, jobject);  // 0x782d6c
 void MainActivity_nativeLoad(JNIEnv *, jobject, jobject, jobject);  // 0x781aa8
@@ -111,7 +173,7 @@ void MainActivity_nativeGainedAudioFocus(JNIEnv *, jobject);  // 0x7832c0
 void MainActivity_nativeLostAudioFocus(JNIEnv *, jobject, jboolean);  // 0x7832dc
 jstring MainActivity_nativeGetPublicKey(JNIEnv *, jobject);  // 0x783300
 void MainActivity_nativeOnActivityResult(JNIEnv *, jobject, jint, jint, jobject);  // 0x783324
-void MainActivity_nativeNotificationReceived(JNIEnv *, jobject, jboolean);  // 0x78339c
+void MainActivity_nativeNotificationReceived(JNIEnv *, jobject, jboolean);  // 0x78339c, defined below
 void MainActivity_nativeDeepLinkURI(JNIEnv *, jobject, jstring);  // 0x7834cc
 void MainActivity_nativeInputKeyDown(JNIEnv *, jobject, jint, jint);  // 0x7836c0
 void MainActivity_nativeInputKeyUp(JNIEnv *, jobject, jint, jint);  // 0x7837f8

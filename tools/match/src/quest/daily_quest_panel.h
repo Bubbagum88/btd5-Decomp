@@ -8,14 +8,49 @@
 #include "../hud/text_object.h"
 #include "../hud/screen.h"
 #include "../hud/animation_system.h"
+#include <map>
 #include "../proj/string_helper.h"
 
+// The prize of a quest; screen/game_screen.h has the whole class.
+class CGameRewardData {
+public:
+  typedef std::map<unsigned long, unsigned> Counts;
+  unsigned monkeyMoney, tokens, multiplier, multiplierHours;
+  int specialItem;                                 // +0x10
+  Counts agents, towers;                           // +0x18
+};
+class CPlayerProfileV1 {
+public:
+  bool HasUpgrade(const std::string &id) const;    // 0x476008
+  bool HasRewardMultiplier();                      // 0x4a62e4
+  int GetRewardMultiplier();                       // 0x4a6334
+};
+std::string ToLower(const std::string &s);         // 0x83c6a8
+// The parts of screen/flag_string_convertor.h used here; its string helper clashes.
+class CFlagStringConvertor {
+public:
+  enum Kind { kFlags = 0, kNumbers = 1 };
+  struct tCategory {
+    Kind kind;
+    std::vector<std::string> names;                 // +0x8
+  };
+  typedef std::map<unsigned, tCategory> Categories;
+  virtual ~CFlagStringConvertor() {}
+  const tCategory *GetCategoryPtr(unsigned category) const;  // 0x37f5b4
+  Categories categories;
+};
+class CTowerFactory {
+public:
+  char unknown0[0x80];
+  CFlagStringConvertor names;                      // +0x80
+};
 // The parts of daily_quest.h used here; its includes clash with the interface's.
 class CDailyQuest {
 public:
   char unknown0[0x52];
   bool isLong;                                     // +0x52
-  char unknown53[0xa0 - 0x53];
+  char unknown53[5];
+  CGameRewardData reward;                          // +0x58
   int target;                                      // +0xa0
   bool active;                                     // +0xa4
   bool claimed;                                    // +0xa5
@@ -110,6 +145,10 @@ public:
   CLoc *loc;                                       // +0xb8
   char unknownc0[0x68];
   CDailyQuestManager *quests;                      // +0x128
+  char unknown130[8];
+  CTowerFactory *towerFactory;                     // +0x138
+  char unknown140[0x40];
+  CPlayerProfileV1 *profile;                       // +0x180
 };
 class CDailyQuestInfoPanel : public CBasePositionableObject {
 public:

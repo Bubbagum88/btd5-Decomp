@@ -4,6 +4,7 @@
 #include <jni.h>
 #include <string>
 #include <vector>
+#include "nk_iap.h"
 #include "store_interface.h"
 
 // A purchase as the Java side hands it over.
@@ -36,7 +37,10 @@ public:
   void UpdateSubscriptionCallback(const std::vector<DroidStoreOrder> &orders);  // 0x790c38
   bool ValidatePayload(const DroidStoreOrder &order, std::string &payload);     // 0x7911c4
   void UpdateTransactionCallback(const std::vector<DroidStoreOrder> &orders, bool restored);  // 0x790278
-  void CompletePurchase(const DroidStoreOrder &order, bool restored);            // 0x791e2c, name is ours
+  bool CompletePurchase(const DroidStoreOrder &order, bool restored);            // 0x791e2c, name is ours
+  static void OnPurchaseVerified(DroidStoreInterface *store, DroidStoreOrder order, const NKError *error,
+                                 NKResponsePaymentVerifyAndroid response);       // 0x792a18, name is ours
+  void CompleteOrder(const DroidStoreOrder &order);                              // 0x792f0c, name is ours
   void SetLicenseKey(const std::string &key) { licenseKey = key; }
 
   int store;                // +0xe8, an eStore
