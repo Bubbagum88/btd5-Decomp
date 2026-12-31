@@ -22,7 +22,7 @@ aircraft, the same changes go to every aircraft that the tower made instead of t
 
 ### Weapon changes (`UpgradeWeapons` 0x6ef9a0)
 `SlotIndex` names one slot, else `SlotIndices` several, else it is slot 0. Slots that the tower doesn't have are skipped.
-What happens to the weapon itself is in `CWeaponFactory::ApplyUpgrade` 0x7018a4, not written yet.
+What happens to the weapon and its tasks is in [weapon-files.md](weapon-files.md#upgrades).
 
 ### Tower changes (`UpgradeTower` 0x6ede54)
 | Key | Effect |

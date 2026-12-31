@@ -17,7 +17,7 @@
 class CBaseTower;
 struct CColour;
 class CWeaponTask;
-class SWeaponInfo;
+struct SWeaponInfo;
 
 // A value that a weapon can have instead of its tower's.
 template <class T> struct Own {
@@ -29,6 +29,17 @@ template <class T> struct Own {
   }
   bool set;
   T value;
+};
+
+// How often each path was upgraded.
+struct UpgradeCounts {
+  UpgradeCounts() : first(0), second(0) {}
+  UpgradeCounts &operator=(const UpgradeCounts &o) {
+    first = o.first;
+    second = o.second;
+    return *this;
+  }
+  unsigned first, second;
 };
 
 class CWeapon : public CObserver<CRoundStartedEvent>,
@@ -97,7 +108,7 @@ public:
   Vec2 direction;                     // +0xc0, of the last shot
   float halfArc;                      // +0xc8, for target mode 0x100
   bool hasTarget;                     // +0xcc, shots start at the target
-  Vec2 unknownd0;
+  UpgradeCounts upgrades;             // +0xd0, of its tower that changed its tasks
   Own<bool> camo;                     // +0xd8, whether it sees them
   Own<int> targetMode;                // +0xdc
   bool alongTower;                    // +0xe4, fires where the tower looks
@@ -128,14 +139,14 @@ public:
   ObfuscatedUInt bank;                // +0x150
   float interest;                     // +0x160, factor per round
   unsigned tiers;                     // +0x164, that sacrifices gave
-  ObfuscatedUInt unknown168;
+  ObfuscatedUInt cost;                // +0x168, CostToFire
   bool startsCooling;                 // +0x178, and only counts in rounds
   float targetRange;                  // +0x17c
   float fireDelay;                    // +0x180
   float cooldown;                     // +0x184
   bool goesWhenEmpty;                 // +0x188
-  bool unknown189;
-  bool spriteAims;                    // +0x18a
+  bool canTargetHidden;               // +0x189, CanTargetUnderground
+  bool showsRange;                    // +0x18a
   bool sharesRanges;                  // +0x18b, looks for targets around the other towers too
   int heldModes;                      // +0x18c, target modes in which it doesn't fire
   bool isBaseWeapon;                  // +0x190
@@ -160,14 +171,6 @@ public:
   CWeapon *weapon;                    // +0x8
   bool enabled;                       // +0x10
   int index;                          // +0x14
-};
-
-class SWeaponInfo {
-public:
-  virtual ~SWeaponInfo();
-
-  char pad8[8];
-  CBloonTargetingFilter filter;       // +0x10
 };
 
 struct CColour {

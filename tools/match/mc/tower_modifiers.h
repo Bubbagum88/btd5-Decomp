@@ -22,6 +22,8 @@ struct OptionalBool {
 
 // Where a subtask sits in a weapon: the index in each level of its tasks.
 struct SubtaskPath {
+  SubtaskPath() : weapon(0) {}
+  explicit SubtaskPath(unsigned w) : weapon(w) { indices.reserve(5); }
   bool operator==(const SubtaskPath &o) const {
     size_t n = indices.size();
     if (n != o.indices.size()) return false;
@@ -29,8 +31,8 @@ struct SubtaskPath {
       if (indices[i] != o.indices[i]) return false;
     return true;
   }
-  int pad0;
-  std::vector<int> indices;
+  unsigned weapon;                    // type
+  std::vector<unsigned> indices;
 };
 // A subtask that a modifier turns on or off.
 struct SubtaskChange {

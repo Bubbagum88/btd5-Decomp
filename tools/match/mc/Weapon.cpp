@@ -45,7 +45,7 @@ CWeapon::CWeapon(BattleSystems *s)
       playing(false), keepsFrame(false), drawnEmpty(true), animatesManual(false), animatesTower(true),
       muzzleAngle(0), aimsItself(false), firesInRounds(false), mostShots(0), shotsOut(0), firesByRounds(false),
       roundsBetween(0), roundsWaited(0), bankSize(0), interest(0), tiers(0), startsCooling(false),
-      fireDelay(0), cooldown(0), goesWhenEmpty(false), unknown189(false), spriteAims(true), sharesRanges(false),
+      fireDelay(0), cooldown(0), goesWhenEmpty(false), canTargetHidden(false), showsRange(true), sharesRanges(false),
       heldModes(0), isBaseWeapon(false), left(), def(0) {}
 
 CWeapon::~CWeapon() {
@@ -241,7 +241,7 @@ void CWeapon::Draw() {
   if (sprite) {
     sprite->MoveTo(tower->GetPosition() + spriteOffset);
     if (turnsSprite) {
-      if (aimsItself && target && spriteAims) sprite->SetAngle(direction.Angle() * 180.0f / 3.1415927f + 90.0f);
+      if (aimsItself && target && showsRange) sprite->SetAngle(direction.Angle() * 180.0f / 3.1415927f + 90.0f);
       else sprite->SetAngle(tower->angle);
     }
     if (drawnEmpty || sprite->timeline->state || mostAmmo.Get() < 1 || ammo) sprite->Draw(1);
@@ -394,7 +394,7 @@ CWeapon *CWeapon::Clone() const {
   w->activeTime = activeTime;
   w->direction = direction;
   w->halfArc = halfArc;
-  w->unknownd0 = unknownd0;
+  w->upgrades = upgrades;
   w->camo = camo;
   w->targetMode = targetMode;
   w->needsTarget = needsTarget;
@@ -432,13 +432,13 @@ CWeapon *CWeapon::Clone() const {
   w->enabled = enabled;
   w->goesWhenEmpty = goesWhenEmpty;
   w->def = def;
-  w->unknown189 = unknown189;
+  w->canTargetHidden = canTargetHidden;
   w->alongTower = alongTower;
   w->startsCooling = startsCooling;
-  w->spriteAims = spriteAims;
+  w->showsRange = showsRange;
   w->sharesRanges = sharesRanges;
   w->heldModes = heldModes;
-  w->unknown168 = unknown168;
+  w->cost = cost;
   w->isBaseWeapon = isBaseWeapon;
   w->left = left;
   if (startsCooling) w->ResetCooldown();

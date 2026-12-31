@@ -25,7 +25,7 @@
 #include <algorithm>
 #include "weapon_task.h"
 
-CDamageSpreadTask::CDamageSpreadTask() : radius(0), unknown190(0), damageTypes(0), damage(0), bossScale(1) {}
+CDamageSpreadTask::CDamageSpreadTask() : radius(0), most(0), damageTypes(0), damage(0), bossScale(1) {}
 
 CWeaponTask *CDamageSpreadTask::Clone() const { return new CDamageSpreadTask(*this); }
 
@@ -37,7 +37,7 @@ static bool HasMoreLayers(CBloon *a, CBloon *b) {
 void CDamageSpreadTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
   MoveTo(at);
   CBloonManager *bloons = systems->bloons;
-  CBloonTargetingFilter filter = systems->weapons->Find(source.type.type, source.type.level)->filter;
+  CBloonTargetingFilter filter = systems->weapons->GetInfo(source.type.tower, source.type.weapon)->filter;
   if (!CanTargetCamo()) filter.Add(1, FilterRule(kFilterStatus, 0x400, 1));
   bloons->filter = &filter;
   std::vector<CBloon *> targets;

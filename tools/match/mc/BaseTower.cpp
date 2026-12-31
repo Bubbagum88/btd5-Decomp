@@ -375,7 +375,7 @@ void CBaseTower::Update(const float &dt) {
     for (unsigned i = 0; i < weapons.size(); ++i) {
       if (modifiers.SlotEnabled(weapons[i]->IsEnabled(), i, weapons[i])) {
         CWeapon *w = weapons[i]->GetWeapon();
-        if (w && !w->IsHeld() && !w->manual && w->turnsSprite && w->aimsItself && w->spriteAims && w->target) {
+        if (w && !w->IsHeld() && !w->manual && w->turnsSprite && w->aimsItself && w->showsRange && w->target) {
           Vec2 d = w->GetDirection();
           d.Normalise();
           sum = sum + d;
@@ -506,7 +506,7 @@ float CBaseTower::GetWeaponRange() const {
   for (unsigned i = 0; i < weapons.size(); ++i) {
     if (modifiers.SlotEnabled(weapons[i]->IsEnabled(), i, weapons[i])) {
       CWeapon *w = weapons[i]->GetWeapon();
-      if (w && !w->IsHeld() && w->GetTargetRange() > most && !w->manual && w->spriteAims) most = w->GetTargetRange();
+      if (w && !w->IsHeld() && w->GetTargetRange() > most && !w->manual && w->showsRange) most = w->GetTargetRange();
     }
   }
   return most;

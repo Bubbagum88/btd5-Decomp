@@ -36,6 +36,7 @@ public:
   void SetWeapon(CWeapon *w);                      // 0xa42860
   void SetTower(CBaseTower *t);                    // 0xa42868
   bool CanTargetCamo() const;                      // 0xa42c38
+  void SetSystems(BattleSystems *s) { systems = s; }
 
   CWeapon *weapon;                    // +0xc8
   CBaseTower *tower;                  // +0xd0
@@ -46,19 +47,15 @@ public:
   // Where the task is from.
   struct Source {
     struct Type {
-      Type() : type(0), level(0), unknownc(-1) {}
-      unsigned long type;             // of the tower
-      int level;                      // +0x8
-      int unknownc;
+      Type() : tower(0), weapon(0), slot(-1) {}
+      unsigned long tower;
+      unsigned weapon;                // +0x8
+      int slot;
     };
-    Vec2 at;
+    UpgradeCounts upgrades;
     Type type;                        // +0x8
   } source;                           // +0x120
-  struct Unknown138 {
-    Unknown138() : unknown0(0) {}
-    int unknown0;
-    std::vector<int> unknown8;
-  } unknown138;                       // +0x138
+  SubtaskPath path;                   // +0x138, where it sits in the weapon's file
   BattleSystems *systems;             // +0x158
   CWeaponTaskMovement *movement;              // +0x160
   TowerModifiers modifiers;           // +0x168
@@ -276,7 +273,7 @@ public:
   virtual void SetTime(float t);
   virtual void Draw();
   std::string FillIn(const std::string &s) const;  // 0xa411c8
-  void SetUpText(const boost::shared_ptr<CFont> &font, const std::string &s, const unsigned &colour);  // 0xa413b4
+  void SetUpText(const boost::shared_ptr<CFont> &font, const std::string &s, const CColour &colour);  // 0xa413b4
   void SetIcon(const std::string &texture, const std::string &sprite);  // 0xa415a8
   void SetText(const std::string &s);              // 0xa4168c
 
@@ -366,7 +363,10 @@ public:
   int path;                           // +0x1b8
   bool spreads;                       // +0x1bc, evenly on the path with those that fly already
   bool reloads;                       // +0x1bd
-  struct Area { float left, right, top, bottom; };
+  struct Area {
+    Area(const Vec2 &x, const Vec2 &y) : x(x), y(y) {}
+    Vec2 x, y;                        // from, to
+  };
   std::vector<Area> points;           // +0x1c0, a path through a random point of each
   bool ownPath;                       // +0x1d8
   int most;                           // +0x1dc, at once, -1 = no limit
@@ -470,7 +470,7 @@ public:
   void Spread(std::vector<CBloon *> &bloons);      // 0xa365e4
 
   float radius;                       // +0x18c
-  float unknown190;
+  unsigned most;                      // +0x190, of targets, unused
   unsigned damageTypes;               // +0x194
   unsigned damage;                    // +0x198
   float bossScale;                    // +0x19c
@@ -761,6 +761,13 @@ public:
   void DisableWeapons();                           // 0xa40844
   void RestartSprite();                            // 0xa40934
   void EnableWeapons();                            // 0xa40a04
+  void SetSprite(SCompoundSpriteDef *def) {
+    if (sprite) {
+      delete sprite;
+      sprite = 0;
+    }
+    sprite = new CCompoundSprite(Vec2(0, 0), def, 0);
+  }
 
   unsigned worth[5];                  // +0x18c, of the towers taken, by group
   CCompoundSprite *sprite;            // +0x1a0
@@ -853,6 +860,52 @@ public:
   bool updating;                                   // +0x40
 };
 
+// The weapon of the Bloonchipper: it keeps the bloons it takes in.
+class CBloonStore : public CWeapon,
+                    public CObserver<CBloonEscapedEvent>,
+                    public CObserver<CBloonPoppedEvent>,
+                    public CObserver<CBloonLeftStoreEvent> {
+public:
+  explicit CBloonStore(BattleSystems *s);          // 0x8e6828
+  virtual ~CBloonStore();
+  virtual CWeapon *Clone() const;                  // 0x8e7678
+  virtual void SetTower(CBaseTower *t, bool observe);
+  virtual bool Update(const float &dt);
+  virtual void Draw();
+  virtual void DrawRange();
+  virtual void Fire();
+  virtual bool CanFire(CBloon *b);
+  virtual void On(CBloonEscapedEvent *event, bool *stop);
+  virtual void On(CBloonPoppedEvent *event, bool *stop);
+  virtual void On(CBloonLeftStoreEvent *event, bool *stop);
+  char pad1d8[0x18];
+  unsigned size;                      // +0x1f0, BloonStoreCap
+};
+
+// A weapon has a tree of tasks: the children are what a task starts.
+struct WeaponTaskNode {
+  WeaponTaskNode() : task(0), parent(0) {}
+  ~WeaponTaskNode();                                         // 0x7032b8
+  void SetPath(const SubtaskPath &p);                        // 0x7033dc
+  WeaponTaskNode *Find(const SubtaskPath &p);                // 0x7035bc
+  WeaponTaskNode *FindKind(int kind);                        // 0x703718
+  WeaponTaskNode *Clone(WeaponTaskNode *under) const;        // 0x703780
+
+  SubtaskPath path;
+  CWeaponTask *task;                  // +0x20
+  WeaponTaskNode *parent;             // +0x28
+  std::vector<WeaponTaskNode *> children;  // +0x30
+};
+// What a weapon's file holds.
+struct SWeaponInfo {
+  SWeaponInfo() : weapon(0), tasks(0) {}
+  CWeapon *weapon;                    // the weapons of towers are copies of it
+  WeaponTaskNode *tasks;              // +0x8
+  CBloonTargetingFilter filter;       // +0x10
+  WeaponTaskNode *upgraded[5][5];     // +0x48, the tasks after so many upgrades of each path, made when first needed
+  std::vector<json_spirit::mArray> upgrades[2];  // +0x110, of the tasks
+};
+
 class CWeaponFactory : public CBaseFactory<SWeaponInfo, CWeapon>, public CFlagStringConvertor {
 public:
   CWeaponFactory();                                                                            // 0x68a330
@@ -860,8 +913,21 @@ public:
   virtual CWeapon *Instantiate(SWeaponInfo *info);
 
   void ApplyUpgrade(CWeapon *weapon, const json_spirit::mObject &changes, unsigned path);      // 0x7018a4, in the binary
-  const SWeaponInfo *Find(const unsigned long &type, const int &level);                 // 0x6f7f5c
+  SWeaponInfo *GetInfo(const unsigned long &tower, const unsigned &weapon);                    // 0x6f7f5c
+  using CBaseFactory<SWeaponInfo, CWeapon>::GetInfo;
   // The tasks under `task` in the weapon's tree.
-  void GetTasks(const CWeapon *weapon, std::vector<CWeaponTask *> &out);                       // 0x6f759c
-  void GetChildren(const CWeaponTask *task, std::vector<CWeaponTask *> &out, void *unknown);  // 0x6f7cb0
+  void GetTasks(CWeapon *weapon, std::vector<CWeaponTask *> &out);                       // 0x6f759c
+  void Prepare(CWeapon *weapon);                                                               // 0x702474, unused here
+  void GetChildren(const CWeaponTask *task, std::vector<CWeaponTask *> &out,
+                   const CEnabledSubtaskFilter *enabled);                                      // 0x6f7cb0
+  // The tasks under `path` in the tree for `source`. Only the enabled ones, or all if null.
+  void GetTasks(const CWeaponTask::Source &source, const SubtaskPath &path, std::vector<CWeaponTask *> &out,
+                const CEnabledSubtaskFilter *enabled);                                         // 0x6f7a24
+  // Turns subtasks on and off as the modifiers say.
+  void EnableSubtasks(const TowerModifiers &modifiers, CEnabledSubtaskFilter &enabled, int slot, const SubtaskPath &path);  // 0x6f7310
+  void ReadTasks(json_spirit::mArray tasks, WeaponTaskNode *under);                            // 0x6f6e50
+  void ReadTask(const json_spirit::mObject &object, WeaponTaskNode *node, bool isUpgrade, unsigned operation);  // 0x6f8854
+  CWeaponTaskMovement *ReadMovement(CWeaponTaskMovement *old, unsigned operation);             // 0x700110
+  void FindSprites(std::vector<SSpriteInfo *> &out, const std::vector<std::string> &names, const char *sheet);  // 0x6fff88
+  void UpgradeTasks(json_spirit::mArray &changes, WeaponTaskNode *tasks, const CWeaponTask::Source &source);  // 0x6f815c
 };
