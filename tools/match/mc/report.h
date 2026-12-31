@@ -2,6 +2,7 @@
 #pragma once
 #include <map>
 #include <string>
+#include "string_helper.h"
 
 class ReportEvent {
 public:
@@ -9,6 +10,10 @@ public:
   ~ReportEvent();                                    // 0xb7f7b0
   ReportEvent &operator<<(const std::string &text);  // 0x691e34, a name or its value
   ReportEvent &operator<<(int value);                // 0x693278
+  ReportEvent &Add(const std::string &name, int value) {   // 0x8a8d7c
+    values.insert(std::make_pair(name, StringHelper::Format(std::string("%d"), value)));
+    return *this;
+  }
   ReportEvent &With(const std::string &name, const std::string &value) {
     values.insert(std::make_pair(name, value));
     return *this;

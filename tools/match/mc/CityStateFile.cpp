@@ -29,7 +29,7 @@
 // MATCH 0x749b90 _ZN13JSONInArchive5FieldI11MVMOpponentEERS_RK10NamedValueIT_E
 // MATCH 0x74a488 _ZN13JSONInArchive4LoadI11MVMOpponentEEvRT_
 // MATCH 0x74a61c _ZN11MVMOpponent9SerializeI13JSONInArchiveEEvRT_S3_
-// MATCH 0x7ec724 _ZN18CProfile_CityState4FillERK9CityState
+// MATCH 0x7ec724 _ZN18CProfile_CityState4FillERK15MonkeyCityWorld
 // MATCH 0x7ed2b8 _ZNSt6__ndk16vectorIiNS_9allocatorIiEEE8__appendEm
 // MATCH 0x7ed62c _ZNSt6__ndk16vectorI15SavedCollectionNS_9allocatorIS1_EEE8__appendEm
 // MATCH 0x7ed9a0 _ZNSt6__ndk16vectorI13SavedResearchNS_9allocatorIS1_EEE8__appendEm
@@ -47,7 +47,7 @@
 #include "collection_timer.h"
 #include "report.h"
 
-void CProfile_CityState::Fill(const CityState &city) {
+void CProfile_CityState::Fill(const MonkeyCityWorld &city) {
   tiles = city.ownedTiles;
   attacks = city.attacks;
   buildings.clear();
@@ -58,7 +58,7 @@ void CProfile_CityState::Fill(const CityState &city) {
   upgrades.clear();
   research.clear();
   buildings.reserve(city.buildings.size() + city.resources.size());
-  for (std::vector<boost::shared_ptr<Building> >::const_iterator b = city.buildings.begin(); b != city.buildings.end(); ++b) {
+  for (std::vector<boost::shared_ptr<CBuildingData> >::const_iterator b = city.buildings.begin(); b != city.buildings.end(); ++b) {
     if ((*b)->def->isWall) continue;
     SavedBuilding s;
     s.number = (*b)->number;
@@ -68,7 +68,7 @@ void CProfile_CityState::Fill(const CityState &city) {
     s.id = (*b)->id;
     buildings.push_back(s);
   }
-  for (std::vector<boost::shared_ptr<Building> >::const_iterator b = city.resources.begin(); b != city.resources.end(); ++b) {
+  for (std::vector<boost::shared_ptr<CBuildingData> >::const_iterator b = city.resources.begin(); b != city.resources.end(); ++b) {
     if ((*b)->def->isWall) continue;
     SavedBuilding s;
     s.number = (*b)->number;
@@ -79,7 +79,7 @@ void CProfile_CityState::Fill(const CityState &city) {
     buildings.push_back(s);
   }
   for (std::vector<TimerEntry>::const_iterator t = city.timers.begin(); t != city.timers.end(); ++t) {
-    const Building *b = t->timer->building;
+    const CBuildingData *b = t->timer->building;
     unsigned number = b->number;
     if (!b->built) {
       SavedTimer s;
@@ -117,7 +117,7 @@ void CProfile_CityState::Fill(const CityState &city) {
   }
   for (std::vector<boost::shared_ptr<CCollectionTimer> >::const_iterator t = city.collections.begin(); t != city.collections.end(); ++t) {
     SavedCollection c;
-    const Building *b = (*t)->building;
+    const CBuildingData *b = (*t)->building;
     c.building = b->number;
     c.lastCollected = b->lastCollected;
     collections.push_back(c);

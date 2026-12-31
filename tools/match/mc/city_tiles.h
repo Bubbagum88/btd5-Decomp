@@ -8,7 +8,8 @@ class CTileSprites {
 public:
   CTileSprite *Overlay(int ground, unsigned corner);
   CTileSprite *Overlay2(int ground, unsigned corner);
-  CTileSprite *Ground(int type, const GridPoint &position);
+  CTileSprite *Ground(int type, const CVec2i &position);
+  CTileSprite *Ground(int terrain, int ground, const CVec2i &position);   // 0x872e90, the terrain's own ground if it has one
   CTileSprite *Terrain(int type, unsigned picture);
   CTileSprite *Special(int type, unsigned picture);
   CTileSprite *Special2(int type, unsigned picture);

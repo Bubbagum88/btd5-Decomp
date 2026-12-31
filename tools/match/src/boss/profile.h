@@ -20,10 +20,10 @@ public:
 };
 class CLoc {
 public:
-  std::string GetText(const std::string &key, const SLanguage *language = 0) const;  // 0x7d56e8
-  std::string GetText(unsigned id, const SLanguage *language = 0) const;  // 0x7d5b10
-  bool HasText(const std::string &key) const;       // 0x7d5e10
-  std::string FormatTime(unsigned long seconds) const;  // 0x7d5ecc
+  std::string GetText(const std::string &key, const SLanguage *language = 0);  // 0x7d56e8
+  std::string GetText(unsigned id, const SLanguage *language = 0);  // 0x7d5b10
+  bool HasText(const std::string &key);       // 0x7d5e10
+  std::string FormatTime(long seconds);  // 0x7d5ecc
 };
 
 class CPlayerProfile {

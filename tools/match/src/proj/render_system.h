@@ -7,7 +7,7 @@ class CTexture;
 void LoadTexture(const std::string &name);                                             // 0x829728
 void UnloadTexture(const std::string &name);                                           // 0x8298d4
 void BindTexture(CTexture *texture, int slot);                                         // 0x82993c
-void PushScissor(Vec2 at, Vec2 size);                                                  // 0x8299ac
+void PushScissor(float x, float y, float width, float height);                                                  // 0x8299ac
 void PopScissor();                                                                     // 0x829a50
 void RenderCommand4();                                                                 // 0x829aac
 void RenderCommand7(int a, int b);                                                     // 0x829b08

@@ -41,7 +41,7 @@ public:
   virtual CBoundingGeometryBase *GetScaled(CVec2 scale, CBoundingGeometryBase *into);
   virtual int GetOutline(std::vector<Vec2> &points) const;
   bool Meets(const AABoundingBox2D &o) const;
-  void Set(float l, float r, float t, float b) { left = l; right = r; top = t; bottom = b; }
+  void Set(float l, float r, float t, float b);    // 0x745b18
   const float &GetLeft() const { return left; }
   const float &GetRight() const { return right; }
   const float &GetTop() const { return top; }
@@ -70,6 +70,7 @@ public:
 };
 bool BoxMeetsCircle(const AABoundingBox2D &box, const BoundingCircle2D &circle);
 bool CirclesTouch(const Vec2 &a, const float &ra, const Vec2 &b, const float &rb);
+bool CirclesOverlap(const Vec2 &a, const float &ra, const Vec2 &b, const float &rb);  // 0x76122c, false if they only touch
 bool IsInCircle(const Vec2 &p, const float &radius, const Vec2 &centre);
 bool IsInRect(const float &x, const float &y, const FloatRect &rect);
 bool IsInRect(const Vec2 &p, const FloatRect &rect);

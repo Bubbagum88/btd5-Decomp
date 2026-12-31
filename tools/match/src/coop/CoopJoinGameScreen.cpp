@@ -2,7 +2,7 @@
 // CheckMatchMaking are in the binary, the other names are ours.
 // NEAR  0x628ac4 _ZN19CCoopJoinGameScreenC2EP19CGameSystemPointers
 // MATCH 0x628438 _GLOBAL__sub_I_CoopJoinGameScreen.cpp
-// MATCH 0x628c60 _ZN14SAvailableGameD2Ev
+// MATCH 0x628c60 _ZN19SPrivateGameReqDataD2Ev
 // MATCH 0x628c94 _ZN19CCoopJoinGameScreen4InitEP11IScreenData
 // MATCH 0x629950 _ZNSt6__ndk16vectorIN19CCoopJoinGameScreen8SServiceENS_9allocatorIS2_EEED2Ev
 // MATCH 0x6299c8 _ZN19CCoopJoinGameScreen6UpdateERKf
@@ -56,7 +56,7 @@
 // MATCH 0x62d16c _ZN5boost6detail8function26void_function_obj_invoker1INSt6__ndk19binder1stINS3_10mem_fun1_tIv19CCoopJoinGameScreenNS3_6vectorINS3_12basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEENSB_ISD_EEEEEEEEvSF_E6invokeERNS1_15function_bufferESF_
 // MATCH 0x62d170 _ZNKSt6__ndk19binder1stINS_10mem_fun1_tIv19CCoopJoinGameScreenNS_6vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS7_IS9_EEEEEEEclERKSB_
 // MATCH 0x62d2b8 _ZNKSt6__ndk110mem_fun1_tIv19CCoopJoinGameScreenNS_6vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS6_IS8_EEEEEclEPS1_SA_
-// MATCH 0x62d40c _ZNSt6__ndk16vectorI14SAvailableGameNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
+// MATCH 0x62d40c _ZNSt6__ndk16vectorI19SPrivateGameReqDataNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

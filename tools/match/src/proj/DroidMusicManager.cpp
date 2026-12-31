@@ -1,5 +1,4 @@
 // BTD5
-// MATCH 0x784fcc __cxx_global_array_dtor
 // MATCH 0x369520 _ZN5boost2io6detail13call_put_headIcNSt6__ndk111char_traitsIcEEPKcEEvRNS3_13basic_ostreamIT_T0_EEPKv
 // MATCH 0x369524 _ZN5boost2io6detail13call_put_lastIcNSt6__ndk111char_traitsIcEEPKcEEvRNS3_13basic_ostreamIT_T0_EEPKv
 // MATCH 0x3620c4 _ZN5boost6detail15sp_counted_baseD2Ev
@@ -98,7 +97,6 @@
 // MATCH 0x39baf0 _ZN12StringHelper6FormatIPKcS2_EENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_T_T0_
 // MATCH 0x4302a4 _ZNSt6__ndk113__tree_removeIPNS_16__tree_node_baseIPvEEEEvT_S5_
 // MATCH 0x74f01c _ZN7_JNIEnv14CallVoidMethodEP8_jobjectP10_jmethodIDz
-// MATCH 0x7850f0 _GLOBAL__sub_I_DroidMusicManager.cpp
 // MATCH 0x786020 _Z18CreateMusicManagerP11CBaseFileIO
 // MATCH 0x786088 _ZN17DroidMusicManagerD2Ev
 // MATCH 0x7860b4 _ZN17DroidMusicManagerD0Ev
@@ -117,6 +115,8 @@
 // MATCH 0x786cc0 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPN17DroidMusicManager10SMusicNodeEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE7destroyEPNS_11__tree_nodeISB_PvEE
 // MATCH 0x786d0c _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPN17DroidMusicManager10SMusicNodeEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE4findIS7_EENS_15__tree_iteratorISB_PNS_11__tree_nodeISB_PvEElEERKT_
 // MATCH 0x786e1c _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPN17DroidMusicManager10SMusicNodeEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE12__find_equalIS7_EERPNS_16__tree_node_baseIPvEERPNS_15__tree_end_nodeISM_EERKT_
+// MATCH 0x785d98 __cxx_global_array_dtor
+// MATCH 0x785ebc _GLOBAL__sub_I_DroidMusicManager.cpp
 //
 // Music on Android: com.ninjakiwi.CustomMediaPlayer objects that the activity of the app plays.
 #include <boost/system/error_code.hpp>
@@ -128,6 +128,8 @@
 #include "math_helper.h"
 #include "sound.h"
 #include "string_helper.h"
+
+static jmethodID loadMusic, unloadMusic, playMusic, playMusicNoLoop, pauseMusic, setVolume;  // 0xbe5ea0, set by Load
 
 class DroidMusicManager : public CMusicManager {
 public:
@@ -155,14 +157,12 @@ private:
   typedef std::map<std::string, SMusicNode *> Nodes;
   void CallMediaPlayerMethod(jmethodID method, SMusicNode *node, MediaPlayerMethodMode mode);
 
-  static jmethodID loadMusic, unloadMusic, playMusic, playMusicNoLoop, pauseMusic, setVolume;
 
   Nodes nodes;     // +0x30
   bool unknown48;
   f32 volume;      // +0x4c
 };
 
-jmethodID DroidMusicManager::loadMusic, DroidMusicManager::unloadMusic, DroidMusicManager::playMusic, DroidMusicManager::playMusicNoLoop, DroidMusicManager::pauseMusic, DroidMusicManager::setVolume;
 
 CMusicManager *CreateMusicManager(CBaseFileIO *files) { return new DroidMusicManager(files); }
 

@@ -5,16 +5,16 @@
 #include "mc_min.h"
 #include "positionable.h"
 
-struct GridPoint {
-  GridPoint(int x_, int y_) : x(x_), y(y_) {}
-  GridPoint &operator=(const GridPoint &o) {
+struct CVec2i {
+  CVec2i(int x_, int y_) : x(x_), y(y_) {}
+  CVec2i &operator=(const CVec2i &o) {
     x = o.x;
     y = o.y;
     return *this;
   }
-  GridPoint operator+(const GridPoint &o) const { return GridPoint(x + o.x, y + o.y); }
-  GridPoint operator*(float f) const { return GridPoint(x * f, y * f); }
-  bool operator==(const GridPoint &o) const { return x == o.x && y == o.y; }
+  CVec2i operator+(const CVec2i &o) const { return CVec2i(x + o.x, y + o.y); }
+  CVec2i operator*(float f) const { return CVec2i(x * f, y * f); }
+  bool operator==(const CVec2i &o) const { return x == o.x && y == o.y; }
   template <class A> void Serialize(A &a, A &) { a.Item(x).Item(y); }
   int x, y;
 };
@@ -93,7 +93,7 @@ public:
   float ExtraDifficulty() const { return words.extraDifficulty; }
   float TrackPick() const { return words.trackPick; }
   float Level() const { return (float)terrain->level + (special ? (float)special->level : 0.f); }
-  const GridPoint &Position() const { return position; }
+  const CVec2i &Position() const { return position; }
   // -1 for none
   int Terrain() const { return words.bits.terrain == 0xd ? -1 : (int)words.bits.terrain; }
   int Ground() const { return words.bits.ground == 4 ? -1 : (int)words.bits.ground; }
@@ -107,7 +107,7 @@ public:
 
   CTileSprite *ground, *top, *chest;  // +0xc8
   TileLook look;             // +0xe0
-  GridPoint position;        // +0x158
+  CVec2i position;        // +0x158
   TileWords words;           // +0x160
   TerrainDefinition *terrain;   // +0x170
   SpecialDefinition *special;   // +0x178, null on plain tiles

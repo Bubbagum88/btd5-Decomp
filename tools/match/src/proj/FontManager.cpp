@@ -1,7 +1,6 @@
 // BTD5
 // MATCH 0x79d02c __cxx_global_array_dtor
 // MATCH 0x79d150 __cxx_global_array_dtor.23
-// MATCH 0x363b6c _ZN5boost10shared_ptrI5CFontED2Ev
 // MATCH 0x79d920 _ZN5boost10shared_ptrI13IFontImporterED2Ev
 // MATCH 0x79d980 _ZN5boost10shared_ptrI16CXmlFontImporterED2Ev
 // MATCH 0x79f608 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEN5boost10shared_ptrIK15SFontDefinitionEEEENS_19__map_value_compareIS7_SD_NS_4lessIS7_EELb1EEENS5_ISD_EEE7destroyEPNS_11__tree_nodeISD_PvEE
@@ -24,9 +23,9 @@
 // MATCH 0x79db38 _ZN12CFontManager8SetFontsERKNSt6__ndk16vectorI18SLocalisedFontInfoNS0_9allocatorIS2_EEEE
 // MATCH 0x79dcc4 _ZN12CFontManager7AddFontERK18SLocalisedFontInfo
 // MATCH 0x79deb8 _ZN12CFontManager10UpdateFontERK18SLocalisedFontInfo
-// MATCH 0x79e2d4 _ZN12CFontManager7ReleaseERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x79e2d4 _ZN12CFontManager7ReleaseERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
 // NEAR  0x79e41c _ZN12CFontManager12UnloadUnusedEv
-// MATCH 0x79e78c _ZN12CFontManager6RetainERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x79e78c _ZN12CFontManager6RetainERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
 // MATCH 0x79e978 _ZNK12CFontManager14GetTextureNameEN5boost10shared_ptrI5CFontEE
 // MATCH 0x79ea3c _ZN12CFontManager12LoadIfNeededERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x79ec3c _ZNK12CFontManager14GetTextureNameERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
@@ -46,6 +45,7 @@
 // MATCH 0x79fef0 _ZN5boost6detail18sp_counted_impl_pdIP5CFontNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
 // MATCH 0x79ff0c _ZN5boost6detail18sp_counted_impl_pdIP5CFontNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
 // MATCH 0x7a00f4 _ZN5boost9unordered6detail10table_implINS1_3setINSt6__ndk19allocatorINS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEEESA_NS_4hashISA_EENS4_8equal_toISA_EEEEE12emplace_implIJRKSA_EEENS4_4pairINS0_15iterator_detail10c_iteratorINS1_8ptr_nodeISA_EEEEbEESK_DpOT_
+// MATCH 0x363b6c _ZN5boost10shared_ptrI5CFontED2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"
 #include "../constants/log_channels.h"
@@ -120,7 +120,7 @@ const boost::shared_ptr<CFont> CFontManager::UpdateFont(const SLocalisedFontInfo
   return font;
 }
 
-int CFontManager::Release(const std::string &name) {
+int CFontManager::Release(const std::string &name, const std::string &) {
   boost::shared_ptr<CFont> font = GetFont(name);
   if (!font) return -1;
   int uses = font->Release();
@@ -142,7 +142,7 @@ void CFontManager::UnloadUnused() {
   }
 }
 
-int CFontManager::Retain(const std::string &name) {
+int CFontManager::Retain(const std::string &name, const std::string &) {
   boost::shared_ptr<CFont> font = GetFont(name);
   if (!font) return -1;
   int uses = font->Retain();

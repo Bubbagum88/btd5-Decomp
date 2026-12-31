@@ -97,9 +97,9 @@ public:
   void SetFonts(const std::vector<SLocalisedFontInfo> &fonts);                 // 0x79db38
   const boost::shared_ptr<CFont> AddFont(const SLocalisedFontInfo &info);      // 0x79dcc4
   const boost::shared_ptr<CFont> UpdateFont(const SLocalisedFontInfo &info);   // 0x79deb8
-  int Release(const std::string &name);           // 0x79e2d4
+  int Release(const std::string &name, const std::string &user);           // 0x79e2d4
   void UnloadUnused();                            // 0x79e41c
-  int Retain(const std::string &name);            // 0x79e78c
+  int Retain(const std::string &name, const std::string &user);            // 0x79e78c
   std::string GetTextureName(boost::shared_ptr<CFont> font) const;            // 0x79e978
   bool LoadIfNeeded(const std::string &name);     // 0x79ea3c
   std::string GetTextureName(const std::string &name) const;                   // 0x79ec3c

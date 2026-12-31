@@ -6,13 +6,16 @@
 // MATCH 0x82af20 _ZN25CRenderableColouredObjectD0Ev
 // MATCH 0x82af60 _ZTv0_n24_N25CRenderableColouredObjectD0Ev
 // MATCH 0x82b10c _ZN25CRenderableColouredObject8SetVertsEv
+// MATCH 0x82ae18 _ZN25CRenderableColouredObjectC2Ev
+// MATCH 0x82afb4 _ZN25CRenderableColouredObject7HitTestE4Vec2S0_
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
 #include "assert_reporter.h"
 #include "coloured_object.h"
 
-CRenderableColouredObject::CRenderableColouredObject() : count(6), vertices(0) {
+CRenderableColouredObject::CRenderableColouredObject() : vertices(0) {
+  count = 6;
   vertices = new Vertex[count];
   kind = 1;
 }
@@ -25,7 +28,7 @@ CRenderableColouredObject::~CRenderableColouredObject() {
 }
 
 bool CRenderableColouredObject::HitTest(Vec2 at, Vec2) {
-  float left = 1000, right = -1000, top = 1000, bottom = -1000;
+  float top = 1000, right = -1000, bottom = -1000, left = 1000;
   for (unsigned i = 0; i < count; i++) {
     float x = vertices[i].x, y = vertices[i].y;
     if (x > right) right = x;

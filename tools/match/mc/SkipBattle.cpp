@@ -48,7 +48,7 @@ void OpenBattle(CityScreen *screen, int);  // 0xa65360
 void StartOrSkipBattle(CityScreen *screen, bool skip) {
   if (skip) {
     CCityManager *m = screen->systems->cityManager;
-    const CTile *tile = screen->grid->GetTile(GridPoint(m->attack.position));
+    const CTile *tile = screen->grid->GetTile(CVec2i(m->attack.position));
     SGameScreenPacket packet;
     SetupTileBattle(screen, packet, false, 0);
     screen->results = boost::make_shared<SAttackResults>();

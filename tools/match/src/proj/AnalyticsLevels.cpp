@@ -1,6 +1,8 @@
 // BTD5
 // MATCH 0x771594 _ZN16CAnalyticsLevelsC2Ev
 // MATCH 0x77170c _ZN16CAnalyticsLevels3GetEj
+// MATCH 0x771334 __cxx_global_array_dtor
+// MATCH 0x771458 _GLOBAL__sub_I_AnalyticsLevels.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "analytics.h"

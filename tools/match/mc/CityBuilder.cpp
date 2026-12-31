@@ -1,6 +1,6 @@
 // Puts the buildings of a new or a saved city on its map. Names are ours.
-// MATCH 0x7b7ba0 _Z22PlaceStartingBuildingsPK9CityThemeP12CCityManagerP9CityStateRK9GridPointS8_
-// MATCH 0x7b8308 _ZNK9SavedCity5BuildEP9CityStateP12CCityManagerPK9CityTheme
+// MATCH 0x7b7ba0 _Z22PlaceStartingBuildingsPK9CityThemeP12CCityManagerP15MonkeyCityWorldRK6CVec2iS8_
+// MATCH 0x7b8308 _ZNK9SavedCity5BuildEP15MonkeyCityWorldP12CCityManagerPK9CityTheme
 #include "buildings.h"
 #include "city_tiles.h"
 #include "collection_timer.h"
@@ -26,7 +26,7 @@ struct SavedCity {
     unsigned start, end;
     unsigned char path, tier;
   };
-  bool Build(CityState *city, CCityManager *manager, const CityTheme *theme) const;
+  bool Build(MonkeyCityWorld *city, CCityManager *manager, const CityTheme *theme) const;
   std::vector<int> ownedTiles;
   std::vector<Placed> buildings;       // +0x18
   std::vector<Collected> collected;    // +0x30
@@ -37,27 +37,27 @@ struct SavedCity {
   std::vector<Researched> research;    // +0xa8
 };
 
-GridPoint SizeForTurn(unsigned char turn);                                    // 0x8f3eb8, a table
-void PlaceThemeBuilding(CCityManager *manager, BuildingId id, CityState *city);  // 0x8f643c
+CVec2i SizeForTurn(unsigned char turn);                                    // 0x8f3eb8, a table
+void PlaceThemeBuilding(CCityManager *manager, BuildingId id, MonkeyCityWorld *city);  // 0x8f643c
 
 
-void PlaceStartingBuildings(const CityTheme *theme, CCityManager *manager, CityState *city, const GridPoint &corner, const GridPoint &size) {
-  CreateBuilding(manager, city, HashBuildingId("Windmill"), corner + GridPoint(0, 0), GridPoint(0, 0), false, true, 0, false, 0, 0, 0, 1, 0, false);
-  CreateBuilding(manager, city, HashBuildingId("MonkeyDartHall"), corner + GridPoint(4, 0), GridPoint(0, 0), false, true, 0, false, 0, 0, 0, 1, 0, false);
-  CreateBuilding(manager, city, HashBuildingId("MonkeyDartHall"), corner + GridPoint(8, 0), GridPoint(0, 0), false, true, 0, false, 0, 0, 0, 1, 0, false);
-  CreateBuilding(manager, city, HashBuildingId("MonkeyTownHall"), corner + GridPoint(0, 4), GridPoint(0, 0), false, true, 0, false, 0, 0, 0, 1, 0, false);
-  CreateBuilding(manager, city, HashBuildingId("MonkeyBank"), corner + GridPoint(0, 8), GridPoint(0, 0), false, true, 0, false, 0, 0, 0, 1, 0, false);
-  Building *farm = CreateBuilding(manager, city, HashBuildingId("BananaFarm"), corner + GridPoint(4, 4), GridPoint(0, 0), false, true, 0, false, 0, 0, 0, 1, 0, false);
+void PlaceStartingBuildings(const CityTheme *theme, CCityManager *manager, MonkeyCityWorld *city, const CVec2i &corner, const CVec2i &size) {
+  create_building(manager, *city, HashBuildingId("Windmill"), corner + CVec2i(0, 0), CVec2i(0, 0), false, true, false, false, CBuildingData::kNoResearch, 0, 0, 1, 0, false);
+  create_building(manager, *city, HashBuildingId("MonkeyDartHall"), corner + CVec2i(4, 0), CVec2i(0, 0), false, true, false, false, CBuildingData::kNoResearch, 0, 0, 1, 0, false);
+  create_building(manager, *city, HashBuildingId("MonkeyDartHall"), corner + CVec2i(8, 0), CVec2i(0, 0), false, true, false, false, CBuildingData::kNoResearch, 0, 0, 1, 0, false);
+  create_building(manager, *city, HashBuildingId("MonkeyTownHall"), corner + CVec2i(0, 4), CVec2i(0, 0), false, true, false, false, CBuildingData::kNoResearch, 0, 0, 1, 0, false);
+  create_building(manager, *city, HashBuildingId("MonkeyBank"), corner + CVec2i(0, 8), CVec2i(0, 0), false, true, false, false, CBuildingData::kNoResearch, 0, 0, 1, 0, false);
+  CBuildingData *farm = create_building(manager, *city, HashBuildingId("BananaFarm"), corner + CVec2i(4, 4), CVec2i(0, 0), false, true, false, false, CBuildingData::kNoResearch, 0, 0, 1, 0, false);
   boost::shared_ptr<CCollectionTimer> timer = city->FindCollectionTimer(farm);
   timer->SetRemainder(timer->factoryLimit.Get() * 0.5f);
   for (int y = corner.y; y < corner.y + size.y; ++y)
     for (int x = corner.x; x < corner.x + size.x; ++x)
-      if (!city->objects.Find(GridPoint(x, y), GridPoint(1, 1), true, false))
-        CreateBuilding(manager, city, HashBuildingId("DirtPath"), GridPoint(x, y), GridPoint(0, 0), false, true, 0, false, 0, 0, 0, 1, 0, false);
+      if (!city->objects.Find(CVec2i(x, y), CVec2i(1, 1), true, false))
+        create_building(manager, *city, HashBuildingId("DirtPath"), CVec2i(x, y), CVec2i(0, 0), false, true, false, false, CBuildingData::kNoResearch, 0, 0, 1, 0, false);
   PlaceThemeBuilding(manager, HashBuildingId(std::string(theme->building)), city);
 }
 
-bool SavedCity::Build(CityState *city, CCityManager *manager, const CityTheme *theme) const {
+bool SavedCity::Build(MonkeyCityWorld *city, CCityManager *manager, const CityTheme *theme) const {
   if (buildings.empty()) return false;
   for (std::vector<int>::const_iterator it = ownedTiles.begin(); it != ownedTiles.end(); ++it) {
     CTile *tile = city->GetTile(*it);
@@ -70,7 +70,7 @@ bool SavedCity::Build(CityState *city, CCityManager *manager, const CityTheme *t
     if (b->id == -1) continue;
     const CBuildingDefinition *def = manager->FindDefinition(b->id);
     if (def && def->isWall) continue;
-    GridPoint cell(b->cell % city->objects.width, b->cell / city->objects.width);
+    CVec2i cell(b->cell % city->objects.width, b->cell / city->objects.width);
     bool finished = true, upgrading = false, repairing = false, other = false;
     int start = 0, end = 0;
     for (std::vector<Timed>::const_iterator t = constructions.begin(); t != constructions.end(); ++t)
@@ -104,7 +104,7 @@ bool SavedCity::Build(CityState *city, CCityManager *manager, const CityTheme *t
             break;
           }
     }
-    Building *made = CreateBuilding(manager, city, b->id, cell, SizeForTurn(b->turn), false, finished, upgrading, repairing, other ? 0x10 : 0, start, end,
+    CBuildingData *made = create_building(manager, *city, b->id, cell, SizeForTurn(b->turn), false, finished, upgrading, repairing, other ? CBuildingData::kBloonResearch : CBuildingData::kNoResearch, start, end,
                                     b->unknown7, 0, false);
     if (!made) continue;
     for (std::vector<Collected>::const_iterator c = collected.begin(); c != collected.end(); ++c)

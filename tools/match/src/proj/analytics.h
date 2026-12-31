@@ -10,6 +10,7 @@
 struct SPrice {
   double value;
   SPrice() : value(0) {}
+  SPrice(double value, const char *currency) : value(value), currency(currency) {}
   std::string currency;
 };
 

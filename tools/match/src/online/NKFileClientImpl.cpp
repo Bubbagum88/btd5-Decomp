@@ -135,7 +135,7 @@ std::string GetUrlFolder(const std::string &url) {
 const bool NKFileClientImpl::Download(const std::string &url, NKFileClientCallback_t callback, SHttpTimeoutOptions timeouts, NKResponseRenderOptions options,
                                       bool encrypted) {
   CHECK(!url.empty(), "URL empty, failed to download", 130);
-  NKSKUSettings *settings = NKSKUSettings::Get();
+  NKSession *settings = NKSession::Get();
   std::string folder = GetUrlFolder(url);
   size_t slash = url.rfind('/');
   std::string file = slash == std::string::npos ? url : url.substr(slash + 1);
@@ -168,7 +168,7 @@ const bool NKFileClientImpl::Download(const std::string &url, NKFileClientCallba
   blackboard->busy = false;
   tasks[path] = SFileTask(tree, blackboard, kFileDownload);
   Run(tree, blackboard.get());
-  return blackboard->error.type == 0;
+  return blackboard->error.type == kNKError_None;
 }
 
 // 0x7e4320
@@ -205,7 +205,7 @@ void NKFileClientImpl::Run(boost::shared_ptr<Composite> tree, IBlackboard *b) {
 // 0x7e4884
 const bool NKFileClientImpl::Download(const std::string &group, const std::string &owner, const std::string &file, bool raw, bool packed,
                                       eNKFileClientFilePermissions permissions, NKFileClientCallback_t callback, bool encrypted) {
-  NKSKUSettings *settings = NKSKUSettings::Get();
+  NKSession *settings = NKSession::Get();
   if (permissions != kPublicFile && settings->GetState() != 1) return false;
   CHECK(!file.empty(), "Filename empty, failed to download", 206);
   std::string folder = GetFolder(group, owner);
@@ -237,14 +237,14 @@ const bool NKFileClientImpl::Download(const std::string &group, const std::strin
   blackboard->busy = false;
   tasks[path] = SFileTask(tree, blackboard, kFileDownload);
   Run(tree, blackboard.get());
-  return blackboard->error.type == 0;
+  return blackboard->error.type == kNKError_None;
 }
 
 // 0x7e54b0
 std::string NKFileClientImpl::GetFolder(const std::string &group, std::string owner) {
-  if (owner == "" && NKSKUSettings::Get()->GetState() == 1) owner = NKSKUSettings::Get()->GetUserID();
+  if (owner == "" && NKSession::Get()->GetState() == 1) owner = NKSession::Get()->GetUserID();
   std::stringstream app;
-  app << NKSKUSettings::Get()->GetAppID();
+  app << NKSession::Get()->GetAppID();
   if (group == app.str()) return NKEndpoints::CacheFolder() + owner;
   return NKEndpoints::CacheFolder() + group + "/" + owner;
 }
@@ -318,8 +318,8 @@ void NKFileClientImpl::SaveCachedFileData() {
 // 0x7e654c
 bool NKFileClientImpl::IsDownloading(const std::string &file) const {
   std::stringstream app;
-  app << NKSKUSettings::Get()->GetAppID();
-  std::string folder = GetFolder(app.str(), NKSKUSettings::Get()->GetUserID());
+  app << NKSession::Get()->GetAppID();
+  std::string folder = GetFolder(app.str(), NKSession::Get()->GetUserID());
   std::string path = folder + "/" + file;
   std::map<std::string, SFileTask>::const_iterator task = tasks.find(path);
   if (task == tasks.end()) return false;
@@ -329,12 +329,12 @@ bool NKFileClientImpl::IsDownloading(const std::string &file) const {
 // 0x7e68d0
 const bool NKFileClientImpl::Upload(const std::string &file, const std::vector<char> &data, eNKFileClientFilePermissions permissions,
                                     NKFileClientCallback_t callback, NKFileClientConflictCallback_t conflict, bool force, bool buffered, uint64_t maximumBuffer) {
-  NKSKUSettings *settings = NKSKUSettings::Get();
+  NKSession *settings = NKSession::Get();
   if (settings->GetState() != 1) return false;
   CHECK(!file.empty(), "Filename empty, failed to upload", 618);
   std::stringstream app;
-  app << NKSKUSettings::Get()->GetAppID();
-  std::string folder = GetFolder(app.str(), NKSKUSettings::Get()->GetUserID());
+  app << NKSession::Get()->GetAppID();
+  std::string folder = GetFolder(app.str(), NKSession::Get()->GetUserID());
   std::string path = folder + "/" + file;
   if (tasks.find(path) != tasks.end()) {
     Queue(file, data, permissions, callback, conflict, force, buffered, maximumBuffer);
@@ -352,7 +352,7 @@ const bool NKFileClientImpl::Upload(const std::string &file, const std::vector<c
   blackboard->secret = settings->GetSecret();
   blackboard->environment = settings->GetEnvironment();
   blackboard->group = app.str();
-  blackboard->owner = NKSKUSettings::Get()->GetUserID();
+  blackboard->owner = NKSession::Get()->GetUserID();
   blackboard->file = file;
   blackboard->folder = folder;
   blackboard->permissions = permissions;
@@ -381,5 +381,5 @@ const bool NKFileClientImpl::Upload(const std::string &file, const std::vector<c
   blackboard->busy = false;
   tasks[path] = SFileTask(tree, blackboard, kFileUpload);
   Run(tree, blackboard.get());
-  return blackboard->error.type == 0;
+  return blackboard->error.type == kNKError_None;
 }

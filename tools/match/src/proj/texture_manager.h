@@ -58,8 +58,8 @@ public:
   int GetUses(const std::string &name);                         // 0x84e3b8
   void LoadTexture(const std::string &name, eTextureLoadMethod method);  // 0x84e3e4
   bool Unload(const std::string &name);                         // 0x84e534
-  int Retain(const std::string &name);                          // 0x84e708
-  int Release(const std::string &name);                         // 0x84e75c
+  int Retain(const std::string &name, const std::string &user);                          // 0x84e708
+  int Release(const std::string &name, const std::string &user);                         // 0x84e75c
   bool LoadIfNeeded(const std::string &name);                   // 0x84e7bc
   bool HasTexture(const std::string &name);                     // 0x84e838
   static float GetSpriteScale(eTextureSize size);               // 0x84ec78

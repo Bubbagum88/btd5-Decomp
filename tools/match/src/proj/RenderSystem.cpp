@@ -4,7 +4,7 @@
 // MATCH 0x82978c _ZN22render_system_commands16unload_texture_fERK11CommandArgs
 // MATCH 0x8298d4 _Z13UnloadTextureRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
 // MATCH 0x82993c _Z11BindTextureP8CTexturei
-// MATCH 0x8299ac _Z11PushScissor4Vec2S_
+// MATCH 0x8299ac _Z11PushScissorffff
 // MATCH 0x829a50 _Z10PopScissorv
 // MATCH 0x829aac _Z14RenderCommand4v
 // MATCH 0x829b08 _Z14RenderCommand7ii
@@ -49,8 +49,8 @@ void BindTexture(CTexture *texture, int slot) {
   CRenderQueue::Instance()->Add(SRenderCommand(BIND_TEXTURE, new STextureSlot(texture, slot)));
 }
 
-void PushScissor(Vec2 at, Vec2 size) {
-  SScissor *scissor = new SScissor(at, size);
+void PushScissor(float x, float y, float width, float height) {
+  SScissor *scissor = new SScissor(Vec2(x, y), Vec2(width, height));
   if (CRenderManager::Instance()->Collects()) {
     CRenderManager::Instance()->Submit(SRenderCommand(PUSH_SCISSOR, scissor));
   } else {

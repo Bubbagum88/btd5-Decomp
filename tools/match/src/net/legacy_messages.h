@@ -2,7 +2,7 @@
 #pragma once
 #include "network_message.h"
 
-int GetPlatform();                                  // 0x7bda14
+int GetMatchPlatform();                                  // 0x7bda14
 int GetGameVersion();                               // 0x7bda3c
 
 // A message that is only its tag.
@@ -26,7 +26,7 @@ class CLookingForGameMessage : public CNetworkMessage {
 public:
   CLookingForGameMessage(int r, const std::string &a, const std::string &b, float s) : rating(r), spread(s), player(a), match(b) {
     tag = "PLZ";
-    platform = GetPlatform();
+    platform = GetMatchPlatform();
     version = GetGameVersion();
     Write(tag);
     Write(rating);
@@ -50,7 +50,7 @@ public:
 
 class CCreatePrivateMatchMessage : public CNetworkMessage {
 public:
-  CCreatePrivateMatchMessage(const std::string &p) : tag("CPM"), platform(GetPlatform()), version(GetGameVersion()), player(p) {
+  CCreatePrivateMatchMessage(const std::string &p) : tag("CPM"), platform(GetMatchPlatform()), version(GetGameVersion()), player(p) {
     Write(tag);
     Write(platform);
     Write(version);
