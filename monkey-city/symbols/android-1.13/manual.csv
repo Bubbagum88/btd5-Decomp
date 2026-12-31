@@ -163,7 +163,7 @@ addr,name,level
 0x6aa76c,CBankData::SetValue,named
 0x6ae224,CBankData::GetValueForUser,named
 0x6aae78,CBankData::SetValueForUser,named
-0x804aa0,CPlayerProfile::WriteJSON,named
+0x804aa0,CPlayerProfile::WriteJSON,decompiled
 0x80b03c,CPlayerProfile::ReadJSON,named
 0x6f8854,CWeaponFactory::ReadTask,decompiled
 0x66e8bc,JSON_PropertyReader::TryReadFloat,decompiled
@@ -492,7 +492,7 @@ addr,name,level
 0x67493c,json_spirit::mValue::get_bool,decompiled
 0x6b6460,json_spirit::mValue::get_real,decompiled
 0x6736b0,json_spirit::mValue::get_int64,decompiled
-0x7b86f8,MVMTile::MVMTile,decompiled
+0x7b86f8,CAttackData::CAttackData,decompiled
 0x6bf114,MVMOpponent::MVMOpponent,decompiled
 0x8e6558,CBloonWave::~CBloonWave,decompiled
 0x91cd70,CAttackTileInfoPanel::GetCaptureTier,decompiled
@@ -2947,3 +2947,156 @@ addr,name,level
 0x8e7e84,std::__tree<std::__value_type<unsigned int; TowerModifier>>::destroy,decompiled
 0x8e7ed8,std::unique_ptr<...>,decompiled
 0x8ec150,std::pair<...>,decompiled
+0x83072c,JSONOutArchive::Save<Spending>,decompiled
+0x830d98,JSONOutArchive::Save<CCity>,decompiled
+0x834ddc,JSONOutArchive::Save<TerritoryData>,decompiled
+0x83619c,JSONOutArchive::Save<FriendPresent>,decompiled
+0x836a78,JSONOutArchive::Save<Gift>,decompiled
+0x836e7c,JSONOutArchive::Save<AdTracking>,decompiled
+0x837a4c,JSONOutArchive::Save<NoteData>,decompiled
+0x838168,JSONOutArchive::Save<AlienEvent>,decompiled
+0x7654e4,JSONOutArchive::Save<Reward>,decompiled
+0x81e59c,Spending::Serialize<JSONOutArchive>,decompiled
+0x8350a8,TerritoryData::Serialize<JSONOutArchive>,decompiled
+0x83579c,JSONOutArchive::Save<TerritoryPlayer>,decompiled
+0x8358e0,JSONOutArchive::Save<TerritoryPlayer>,decompiled
+0x836468,FriendPresent::Serialize<JSONOutArchive>,decompiled
+0x836d44,Gift::Serialize<JSONOutArchive>,decompiled
+0x837148,AdTracking::Serialize<JSONOutArchive>,decompiled
+0x838434,AlienEvent::Serialize<JSONOutArchive>,decompiled
+0x838a44,JSONOutArchive::Save<UFO>,decompiled
+0x838b88,JSONOutArchive::Save<UFO>,decompiled
+0x838e54,UFO::Serialize<JSONOutArchive>,decompiled
+0x837d18,NoteData::Serialize<JSONOutArchive>,decompiled
+0x7657b0,Reward::Serialize<JSONOutArchive>,decompiled
+0x835bac,TerritoryPlayer::Serialize<JSONOutArchive>,decompiled
+0x831064,CCity::Serialize<JSONOutArchive>,decompiled
+0x766700,JSONOutArchive::Save<unsigned int; unsigned int>,decompiled
+0x8321b4,JSONOutArchive::Save<std::pair<unsigned int; unsigned int>>,decompiled
+0x8322f8,JSONOutArchive::Save<CappedCounter>,decompiled
+0x8325c4,CappedCounter::Serialize<JSONOutArchive>,decompiled
+0x8327b4,JSONOutArchive::Save<unsigned long; float>,decompiled
+0x832a10,JSONOutArchive::Save<QuestProgress>,decompiled
+0x832b54,JSONOutArchive::Save<QuestProgress>,decompiled
+0x832e20,QuestProgress::Serialize<JSONOutArchive>,decompiled
+0x832f78,JSONOutArchive::Save<unsigned long; std::vector<int>>,decompiled
+0x833318,JSONOutArchive::Save<DefenseProgress>,decompiled
+0x8335e4,DefenseProgress::Serialize<JSONOutArchive>,decompiled
+0x8337e4,JSONOutArchive::Save<GridPoint>,decompiled
+0x833ab4,JSONOutArchive::Save<OpenBattle>,decompiled
+0x833d80,OpenBattle::Serialize<JSONOutArchive>,decompiled
+0x833ed0,JSONOutArchive::Save<BattleMatch>,decompiled
+0x83419c,BattleMatch::Serialize<JSONOutArchive>,decompiled
+0x7eb40c,city_state::BinaryDeserialise,decompiled
+0x7ec0c8,city_state::BinarySerialise,decompiled
+0x7ece94,city_state::ReportError,decompiled
+0x69d164,std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::string; std::string>>::__find_equal<std::string>,decompiled
+0x7ed054,ReportEvent::With,decompiled
+0x66ff14,JSONArchive::~JSONArchive,decompiled
+0x671fd0,std::__deque_base<boost::variant<std::vector<json_spirit::Pair>; std::vector<json_spirit::Value>>>::clear,decompiled
+0x748cd8,JSONInArchive::Load<CAttackData>,decompiled
+0x74a91c,boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const; CAttackData>>; unsigned int; CAttackData>>::operator[],decompiled
+0x74aa90,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const; CAttackData>>; unsigned int; CAttackData>>::reserve_for_insert,decompiled
+0x74ac88,boost::unordered::detail::node_tmp<std::allocator<boost::unordered::detail::ptr_node<std::pair<unsigned int const; CAttackData>>>>::~node_tmp,decompiled
+0x74acfc,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const; CAttackData>>; unsigned int; CAttackData>>::create_buckets,decompiled
+0x74c328,JSONOutArchive::Save<CAttackData>,decompiled
+0x74cd6c,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const; CAttackData>>; unsigned int; CAttackData>>::delete_node,decompiled
+0x7ebc88,decrypt_and_deserialize<JSONArchive; boost::unordered::unordered_map<unsigned int; CAttackData>>,decompiled
+0x7ec4d8,serialize_and_encrypt<JSONArchive; boost::unordered::unordered_map<unsigned int; CAttackData>>,decompiled
+0x7ed448,std::vector<SavedBuilding>::__append,decompiled
+0x7ed7bc,std::vector<SavedTimer>::__append,decompiled
+0x7edb30,JSONInArchive::Load<unsigned int; CAttackData>,decompiled
+0x7ede98,JSONArchive::Serialize<boost::unordered::unordered_map<unsigned int; CAttackData; boost::hash<unsigned int>; std::equal_to<unsigned int>>>,decompiled
+0x7ee010,JSONOutArchive::Save<unsigned int; CAttackData>,decompiled
+0x74c5f4,CAttackData::Serialize<JSONOutArchive>,decompiled
+0x748e6c,CAttackData::Serialize<JSONInArchive>,decompiled
+0x725a7c,JSONOutArchive::Save<MVMOpponent>,decompiled
+0x725d48,MVMOpponent::Serialize<JSONOutArchive>,decompiled
+0x749b90,JSONInArchive::Field<MVMOpponent>,decompiled
+0x74a488,JSONInArchive::Load<MVMOpponent>,decompiled
+0x74a61c,MVMOpponent::Serialize<JSONInArchive>,decompiled
+0x7ec724,CProfile_CityState::Fill,decompiled
+0x7ed2b8,std::vector<int>::__append,decompiled
+0x7ed62c,std::vector<SavedCollection>::__append,decompiled
+0x7ed9a0,std::vector<SavedResearch>::__append,decompiled
+0x743a74,MVMOpponent::MVMOpponent,decompiled
+0x7ecd34,std::vector<SavedBuilding>::reserve,decompiled
+0x7ee244,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const; CAttackData>>; unsigned int; CAttackData>>::assign,decompiled
+0x7ee388,boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<unsigned int const; CAttackData>>; unsigned int; CAttackData>>::assign_buckets,decompiled
+0x7ee61c,boost::unordered::detail::node_holder<std::allocator<boost::unordered::detail::ptr_node<std::pair<unsigned int const; CAttackData>>>>::~node_holder,decompiled
+0x7ee6ac,std::vector<SavedBuilding>::__push_back_slow_path<SavedBuilding const&>,decompiled
+0x7ee84c,std::vector<SavedTimer>::__push_back_slow_path<SavedTimer const&>,decompiled
+0x7ee9ec,std::vector<SavedResearch>::__push_back_slow_path<SavedResearch const&>,decompiled
+0x7eeb48,std::vector<SavedCollection>::__push_back_slow_path<SavedCollection const&>,decompiled
+0x724dd4,JSONOutArchive::BeginObject,decompiled
+0x7260c4,JSONOutArchive::Put<std::vector<json_spirit::Value>>,decompiled
+0x726584,JSONOutArchive::Put<std::vector<json_spirit::Pair>>,decompiled
+0x726b40,std::vector<json_spirit::Value>::__push_back_slow_path<json_spirit::Value const&>,decompiled
+0x726dbc,json_spirit::Pair_impl<json_spirit::Config_vector<std::basic_string<char; std::char_traits<char>>>>::Pair_impl,decompiled
+0x726ed0,std::vector<json_spirit::Pair>::__push_back_slow_path<json_spirit::Pair>,decompiled
+0x7271dc,std::vector<json_spirit::Value>::__push_back_slow_path<json_spirit::Value>,decompiled
+0x73cc58,JSONOutArchive::BeginArray,decompiled
+0x82f9e0,JSONOutArchive::Save<SavedVersion>,decompiled
+0x82fe94,JSONOutArchive::Save<std::basic_string<char; std::char_traits<char>>>,decompiled
+0x82ffe0,JSONOutArchive::Save<std::basic_string<char; std::char_traits<char>>; long>,decompiled
+0x83023c,JSONOutArchive::Save<unsigned int; Obfuscated<unsigned int>>,decompiled
+0x8304a4,JSONOutArchive::Save<std::basic_string<char; std::char_traits<char>>>,decompiled
+0x8305e8,JSONOutArchive::Save<Spending>,decompiled
+0x8309f8,JSONOutArchive::Save<std::basic_string<char; std::char_traits<char>>; unsigned int>,decompiled
+0x830c54,JSONOutArchive::Save<CCity>,decompiled
+0x8331d4,JSONOutArchive::Save<int>,decompiled
+0x8342f4,JSONOutArchive::Save<unsigned int>,decompiled
+0x834438,JSONOutArchive::Save<std::basic_string<char; std::char_traits<char>>; float>,decompiled
+0x834694,JSONOutArchive::Save<std::basic_string<char; std::char_traits<char>>; unsigned long>,decompiled
+0x8348f0,JSONOutArchive::Save<unsigned int>,decompiled
+0x834a3c,JSONOutArchive::Save<long>,decompiled
+0x834b80,JSONOutArchive::Save<std::basic_string<char; std::char_traits<char>>; bool>,decompiled
+0x836058,JSONOutArchive::Save<FriendPresent>,decompiled
+0x836934,JSONOutArchive::Save<Gift>,decompiled
+0x837908,JSONOutArchive::Save<NoteData>,decompiled
+0x838018,JSONOutArchive::Save<Obfuscated<int>>,decompiled
+0x82405c,decrypt_and_deserialize<JSONArchive; CPlayerProfile>,decompiled
+0x822d18,serialize_and_encrypt<JSONArchive; CPlayerProfile>,decompiled
+0x822f64,JSONArchive::Serialize<CPlayerProfile>,decompiled
+0x7f5eac,CPlayerProfile::CPlayerProfile,decompiled
+0x6a1b88,std::__vector_base<Gift>::~__vector_base,decompiled
+0x6a1c34,TerritoryData::~TerritoryData,decompiled
+0x6a1cfc,PlayedMatches::~PlayedMatches,decompiled
+0x6a2380,std::__tree<std::__value_type<unsigned int; Obfuscated<unsigned int>>>::destroy,decompiled
+0x7249fc,std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::string; unsigned int>>::__find_equal<std::string>,decompiled
+0x724cac,std::unique_ptr<...>,decompiled
+0x72eadc,TerritoryData::TerritoryData,decompiled
+0x736880,std::vector<TerritoryPlayer>::vector,decompiled
+0x73eec0,std::__tree_node_base<void*>*& std::__tree<std::__value_type<unsigned int; Obfuscated<unsigned int>>>::__find_equal<unsigned int>,decompiled
+0x73f098,std::unique_ptr<...>,decompiled
+0x747c40,PlayedMatches::PlayedMatches,decompiled
+0x7487d8,std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::string; bool>>::__find_equal<std::string>,decompiled
+0x81e898,std::vector<Spending>::vector,decompiled
+0x81ea58,std::vector<CCity>::vector,decompiled
+0x81eb58,DayNames::DayNames,decompiled
+0x81ec34,std::vector<FriendPresent>::vector,decompiled
+0x81ed50,std::vector<Obfuscated<int>>::vector,decompiled
+0x81ee04,boost::unordered::detail::table_impl<boost::unordered::detail::set<std::allocator<std::string>; std::string>>::table_impl,decompiled
+0x81ef28,boost::unordered::detail::table_impl<boost::unordered::detail::set<std::allocator<std::string>; std::string>>::copy_buckets,decompiled
+0x81f1d8,std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::string; long>>::__find_equal<std::string>,decompiled
+0x81f488,std::unique_ptr<std::__tree_node<std::__value_type<std::string; long>; void*>> std::__tree<std::__value_type<std::string; long>>::__construct_node<std::pair<std::string const; long> const&>,decompiled
+0x821078,std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::string; unsigned long>>::__find_equal<std::string>,decompiled
+0x821328,std::unique_ptr<...>,decompiled
+0x821450,boost::unordered::detail::table_impl<boost::unordered::detail::set<std::allocator<unsigned int>; unsigned int>>::table_impl,decompiled
+0x821594,boost::unordered::detail::table_impl<boost::unordered::detail::set<std::allocator<unsigned int>; unsigned int>>::copy_buckets,decompiled
+0x821ce0,std::enable_if<__is_forward_iterator<Gift*>::value; void>::type std::vector<Gift>::__construct_at_end<Gift*>,decompiled
+0x821df8,std::enable_if<__is_forward_iterator<Obfuscated<int>*>::value; void>::type std::vector<Obfuscated<int>>::__construct_at_end<Obfuscated<int>*>,decompiled
+0xbce148,JSONOutArchive::Save,decompiled
+0xbce174,JSONOutArchive::Save,decompiled
+0xbce1b4,JSONOutArchive::Save,decompiled
+0xbce1f4,JSONOutArchive::Save,decompiled
+0xbce234,JSONOutArchive::Save,decompiled
+0xbce274,JSONOutArchive::Save,decompiled
+0xbce2b8,JSONOutArchive::Save,decompiled
+0xbce2e4,JSONOutArchive::Save,decompiled
+0xbcf590,JSONOutArchive::Put<bool>,decompiled
+0xbcfa04,JSONOutArchive::Put<int>,decompiled
+0xbcfe78,JSONOutArchive::Put<unsigned long>,decompiled
+0xbd02ec,JSONOutArchive::Put<long>,decompiled
+0xbd0760,JSONOutArchive::Put<double>,decompiled
+0xbd0bd4,JSONOutArchive::Put<std::basic_string<char; std::char_traits<char>>>,decompiled

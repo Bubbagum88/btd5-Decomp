@@ -2,7 +2,7 @@
 
 The game keeps one JSON object per player: `CPlayerProfile` (0xc58 bytes), with its cities in `Cities`. The names below are the
 names in the file. They come from the code that reads it: `CPlayerProfile::ReadJSON` 0x80b03c and `CCity` 0x824d6c. The writer is
-0x804aa0. Nothing here was compared with a real save file. How the text is packed on disk is not covered.
+0x804aa0. Nothing here was compared with a real save file.
 
 Reading (`tools/match/mc/save_archive.h`):
 - A value that is missing leaves the member as it is.
@@ -16,6 +16,36 @@ What the reader does besides copying:
   not handed out before the save are not taken over by this path (0x80b03c calls 0x6d1f3c with the same iterator twice).
 - `BestRound` of a contested territory player starts as `HighestRound`.
 - `BuildingUnlock` of a reward is read only if `Building` is empty.
+
+What the writer (0x804aa0) does differently:
+- The special item of a reward is not written.
+- `NKAPIId` is written only when there is an account.
+- `BloonBeaconValid`, `BloonBeaconX` and `BloonBeaconY` come from the beacon manager, not from the profile.
+
+## Files on disk
+
+The profile is a zip file with `Profile.data` and one `City_<number>.data` per city. The zip has a password, which is not recorded here.
+
+`Profile.data` (writer 0x822d18, reader 0x82405c):
+- `DGDATA`, 8 hex digits of the CRC32 (0xca5f34) and the text, in which byte `i` has `0x15 + i % 6` added.
+- The text is JSON: a `version`, then the object below.
+
+`City_<number>.data` (writer 0x7ec0c8, reader 0x7eb40c) is binary. First a magic number and version 1, then eight lists. Each starts
+with a 4-byte count:
+
+| List | Bytes per entry |
+|---|---|
+| captured tiles (tile numbers) | 4 |
+| buildings | 12 |
+| collections | 8 |
+| constructions | 12 |
+| improvements | 12 |
+| repairs | 12 |
+| upgrades | 12 |
+| research | 16 |
+
+After the lists come the attacks by other players, as a 4-byte length and an encrypted JSON text like the one of the profile (a map from
+a number to `CAttackData`), then the times of the city's two span timers (shield and boost), a 4-byte start and end each. The state is collected by `CProfile_CityState::Fill` 0x7ec724; a tile number is `x + width * y`.
 
 ## Profile
 
