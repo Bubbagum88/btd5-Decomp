@@ -7,12 +7,8 @@ the same bytes as the original (relocated fields masked). Tool: `tools/match/`.
 - `.comment`: `Android (8490178, based on r450784d) clang version 14.0.6` and
   `Linker: LLD 14.0.6`. `.note.android.ident` says NDK **r25b** (build 8937393).
   So the game code was built with NDK r25b, LLD 14, target API from the NDK.
-- Two more `.comment` entries come from prebuilt static libraries:
-  `Android clang 3.8.256229` and `GCC 4.9.x 20150123`. Candidates: the
-  third-party libs linked after the game code (zlib 0x8c10ec+, libjpeg
-  0x8ccae0+, Lua 0x8f9734+, OpenSSL 0x91af34-0xa69718). Which lib uses which
-  compiler is not checked yet. These do not need to be rewritten: they can be
-  linked as prebuilt objects (or rebuilt from their public source versions).
+- Two more `.comment` entries come from static libraries: `Android clang 3.8.256229` (Boost) and
+  `GCC 4.9.x 20150123` (zlib, libjpeg, Lua), both from NDK r13b. See "Third-party code" below.
 - libc++ (`std::__ndk1`, 0xa780dc+) is the NDK r25b `libc++_static`; it is
   built with PAC/BTI (`paciasp`), the game code is not.
 - Game code is image 0x3608b0-0x8c10ec: 14,339 functions, 5.6 MB. This count
@@ -84,12 +80,32 @@ What the original source looks like, from what made functions exact:
   `CBloon::Update` became exact with it).
 - Variables of inlined functions get their stack slots before the caller's own.
 
+## Third-party code
+`tools/match/build_libs.sh` rebuilds it from the public sources and `libfind.py` compares every function and writes
+`symbols/android-4.8/library.csv`: 8,525 functions, 2.37 MB exact, about 98% of the library code.
+
+| Library | Built with |
+|---|---|
+| OpenSSL 1.0.2n (`android`, engines included) | r25b clang, the game's flags without `-fvisibility=hidden` |
+| curl 7.57.0 (configure defaults, with OpenSSL and zlib) | r25b clang `-Os`, without `-fomit-frame-pointer` |
+| libpng 1.6.17, TinyXML++, minizip (older than zip64) | r25b clang, the game's flags |
+| Lua 5.3.2 (`LUA_USE_POSIX`, `LUA_COMPAT_5_2`) | GCC 4.9 `-O2` |
+| zlib 1.2.8, libjpeg 9a | GCC 4.9 `-O0` |
+| Boost 1.63.0 libraries | r13b clang 3.8 `-O2`; thread, filesystem and system without `-fvisibility=hidden` |
+| libc++, libc++abi, libunwind | prebuilt in r25b |
+
+- The C libraries built with GCC have no unwind tables, so `functions.csv` doesn't list them. libfind uses exported names
+  and searches the gaps.
+- Not exact: three functions of minizip's `zip.c` (the game has more helper functions, so a changed copy; not traced),
+  15 of Boost.Thread, and a few templates of libc++ and TinyXML++.
+
 ## How the compare works
 `match.py` compiles a source with `flags.txt`, finds each `// MATCH <addr>
 <symbol>` in the object, and compares it word by word with the original at
 that image offset. Bits a relocation fills (adrp/add/ldst lo12/bl/b) are
 masked. LLD 14 relaxes GOT `adrp+ldr` to `adrp+add`; a GOT slot accepts
-either. `--diff` prints both sides. Constants and calls to functions with a known address are checked too.
+either, and if both occur in one function they must agree. LLD also moves a load that follows an `adrp` at the end of a page into a patch
+block (Cortex-A53 erratum 843419, two places); match.py puts it back before comparing. `--diff` prints both sides. Constants and calls to functions with a known address are checked too.
 
 ## What is still missing for a full matching build
 1. NDK r25b sysroot and libc++ headers. Most game code uses `std::string`,
