@@ -1,6 +1,7 @@
 // Where the player picks one of the three paths of an odyssey and sees how far they are
 // NEAR 0x69cf7c _ZN27COdysseyPathSelectionScreen15UpdateFixedStepERKf
 // NEAR 0x69d430 _ZN27COdysseyPathSelectionScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// NEAR 0x69ded8 _ZN27COdysseyPathSelectionScreen8StartRunEv
 // (COdysseyPathSelectionScreen, its name is in the binary; member names are ours). Init isn't written yet.
 // NEAR  0x69a824 _ZN27COdysseyPathSelectionScreenC2EP19CGameSystemPointers
 // MATCH 0x69a94c _ZN27COdysseyPathSelectionScreenD2Ev
@@ -12,11 +13,16 @@
 // MATCH 0x69aae0 _ZN27COdysseyPathSelectionScreen4vf19Ev
 // MATCH 0x69ce28 _ZN27COdysseyPathSelectionScreen6UninitEv
 // NEAR  0x69ceb4 _ZN27COdysseyPathSelectionScreen4vf18ERK9STimeStep
+// MATCH 0x69dd84 _ZN27COdysseyPathSelectionScreen11ContinueRunEv
+// MATCH 0x69e12c _ZN27COdysseyPathSelectionScreen8ResetRunEv
+// MATCH 0x69e2c8 _ZN27COdysseyPathSelectionScreen6NewRunEv
 // MATCH 0x69e6f4 _ZThn392_N27COdysseyPathSelectionScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x69e6fc _ZN27COdysseyPathSelectionScreen4vf10Ev
+// MATCH 0x69e7bc _ZN30SOdysseyConfirmationScreenDataD2Ev
 // MATCH 0x69e8f0 _ZN9CObserverI16CPressedMapEventE7ReceiveEP6IEventPb
 // MATCH 0x69e930 _ZN9CObserverI16CPressedMapEventE11ManagerGoneEv
 // MATCH 0x69e938 _ZN9CObserverI16CPressedMapEventE2OnEPS0_
+// MATCH 0x69e93c _ZN30SOdysseyConfirmationScreenDataD0Ev
 // MATCH 0x69e9f0 _ZN9CObserverI16CPressedMapEventED2Ev
 // MATCH 0x69ea2c _ZN9CObserverI16CPressedMapEventED0Ev
 // MATCH 0x69ea68 _ZN9CObserverI16CPressedMapEventE2OnEPS0_Pb
@@ -54,10 +60,19 @@ public:
   char padc8[0x145 - 0xc8];
   bool started, done;                              // +0x145, Begin sets the first
 };
-struct SOdysseyState {
-  void SetPath(int path);                          // 0x427cc0, on COdysseyManager
+// What of the odyssey's manager the screen uses.
+class COdysseyManager {
+public:
+  void SetPath(int path);                          // 0x427cc0
+  SGameScreenPacket *BuildGamePacket();            // 0x427db8
+  void Track(std::string name);                    // 0x42745c
+  void Reset();                                    // 0x42859c
+  void Start();                                    // 0x42641c
+  void OnMapWon();                                 // 0x427cf8
   int rankRequired;
   int state;                                       // +0x4, above 0 = an odyssey is under way
+  char pad8[0x2c0 - 0x8];
+  int sessions;                                    // +0x2c0
 };
 // What the confirmation before going on is given.
 class COdysseyContinueData : public IScreenData {
@@ -65,6 +80,14 @@ public:
   COdysseyContinueData() : unknown8(false), unknown9(false), unknown10(NULL) {}
   bool unknown8, unknown9;
   void *unknown10;
+};
+
+struct SOdysseyConfirmationScreenData : public IScreenData {
+  explicit SOdysseyConfirmationScreenData(IButtonDelegate *d) : delegate(d) {}
+  virtual ~SOdysseyConfirmationScreenData() {}
+  IButtonDelegate *delegate;
+  std::string text, title;                         // +0x10, which is which is a guess
+  boost::shared_ptr<CFont> font;                   // +0x40
 };
 
 class COdysseyPathSelectionScreen : public CBloonsBaseScreen,
@@ -105,7 +128,7 @@ public:
   COdysseyResultsPanel *results;                   // +0x268
   boost::shared_ptr<CFont> font;                   // +0x270
   int selected;                                    // +0x280
-  SOdysseyState *odyssey;                          // +0x288
+  COdysseyManager *odyssey;                          // +0x288
   bool finished, collecting, collected, refresh;   // +0x290, names are guesses
   int wanted;                                      // +0x294, the path tapped, -1 = none
   int changes;                                     // +0x298, how often another path was picked
@@ -114,8 +137,14 @@ public:
 COdysseyPathSelectionScreen::COdysseyPathSelectionScreen(CGameSystemPointers *systems)
     : CBloonsBaseScreen("OdysseyPathScreen", systems), title(NULL), unknown228(false), unknown22c(0), busy(false),
       shownUnderWay(false), back(NULL), start(NULL),
-      restart(NULL), left(NULL), right(NULL), info(NULL), results(NULL), selected(-1), odyssey(reinterpret_cast<SOdysseyState *>(systems->hunt)),
-      finished(false), collecting(false), collected(false), refresh(false), wanted(-1), changes(0) {}
+      restart(NULL), left(NULL), right(NULL), info(NULL), results(NULL), selected(-1), odyssey(reinterpret_cast<COdysseyManager *>(systems->hunt)),
+      changes(0) {
+  finished = false;
+  collecting = false;
+  collected = false;
+  refresh = false;
+  wanted = -1;
+}
 
 COdysseyPathSelectionScreen::~COdysseyPathSelectionScreen() {}
 
@@ -274,4 +303,49 @@ void COdysseyPathSelectionScreen::OnButton(CBaseButton *button, const SButtonEve
     else
       NewRun();
   }
+}
+
+void COdysseyPathSelectionScreen::ContinueRun() {
+  if (!continueData.unknown8) ++odyssey->sessions;
+  SGameScreenPacket *packet = odyssey->BuildGamePacket();
+  packet->mode = 4;
+  STransitionScreenData data;
+  data.screen = GetScreenForParadigm("GameScreen", CScreen::Instance()->device, systems);
+  data.data = packet;
+  data.unknown20 = dynamic_cast<ITransitionLoader *>(data.screen);
+  screens->Add(new CTransitionScreen(systems), &data, -1, 0);
+}
+
+void COdysseyPathSelectionScreen::ResetRun() {
+  odyssey->Track("OdysseyReset");
+  odyssey->Reset();
+  odyssey->Start();
+  STransitionScreenData data;
+  data.screen = GetScreenForParadigm("OdysseyPathSelectionScreen", CScreen::Instance()->device, systems);
+  screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+}
+
+void COdysseyPathSelectionScreen::StartRun() {
+  SOdysseyConfirmationScreenData data(this);
+  data.title = systems->loc->GetText(311, NULL);
+  data.text = systems->loc->GetText(312, NULL);
+  data.font = font;
+  Add(GetScreenForParadigm("OdysseyConfirmationScreen", CScreen::Instance()->device, systems), &data, -7, 0);
+}
+
+void COdysseyPathSelectionScreen::NewRun() {
+  odyssey->Track("OdysseyStart");
+  if (info)
+    CTracking::Get()->Send(CTrackingEvent("OdysseySelection") << "Started" << "true" << "PathChange" << changes
+                               << "PathScroll" << info->scrolled,
+                           true, 0, 2);
+  odyssey->OnMapWon();
+  systems->profile->SaveTo(files, true, true);
+  SGameScreenPacket *packet = odyssey->BuildGamePacket();
+  packet->mode = 4;
+  STransitionScreenData data;
+  data.screen = GetScreenForParadigm("GameScreen", CScreen::Instance()->device, systems);
+  data.data = packet;
+  data.unknown20 = dynamic_cast<ITransitionLoader *>(data.screen);
+  screens->Add(new CTransitionScreen(systems), &data, -1, 0);
 }
