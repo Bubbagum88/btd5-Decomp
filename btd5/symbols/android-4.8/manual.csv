@@ -6693,3 +6693,7 @@ addr,name,level
 0x7834cc,MainActivity_nativeDeepLinkURI,ported
 0x7836c0,MainActivity_nativeInputKeyDown,ported
 0x7837f8,MainActivity_nativeInputKeyUp,ported
+0x608678,CBloonvasionScreen::Uninit,documented
+0x609338,CBloonvasionScreen::OnButton,documented
+0x609968,CBloonvasionScreen::UpdateFixedStep,documented
+0x60805c,CBloonvasionScreen::UpdateTimes,documented
