@@ -7,6 +7,7 @@ class CDebugRenderObject : public CBasePositionableObject {
 public:
   CDebugRenderObject();            // 0x778c90
   virtual ~CDebugRenderObject();   // 0x778cc0
+  const Vertex &GetLastPoint() const { return vertices[count - 1]; }
 protected:
   void Release() {
     if (vertices) {
