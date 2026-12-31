@@ -17,7 +17,7 @@
 class CBaseTower;
 struct CColour;
 class CWeaponTask;
-class CWeaponDefinition;
+class SWeaponInfo;
 
 // A value that a weapon can have instead of its tower's.
 template <class T> struct Own {
@@ -144,7 +144,7 @@ public:
     float damage;                     // +0x198, below 1, for the next hit
     float shots;                      // +0x19c, below 1, for the next shot
   } left;
-  CWeaponDefinition *def;             // +0x1a0
+  SWeaponInfo *def;             // +0x1a0
 };
 
 class CWeaponSlot {
@@ -162,9 +162,9 @@ public:
   int index;                          // +0x14
 };
 
-class CWeaponDefinition {
+class SWeaponInfo {
 public:
-  virtual ~CWeaponDefinition();
+  virtual ~SWeaponInfo();
 
   char pad8[8];
   CBloonTargetingFilter filter;       // +0x10
@@ -325,7 +325,7 @@ public:
   TowerGround ground;                 // +0x1ba
   bool ignoredByOthers;               // +0x1bc, they can stand where it is
   bool canStack;                      // +0x1bd, CanBePlacedMultipleTimes
-  void *unknown1c0;
+  unsigned long roundToUnlock;        // +0x1c0, of a tower that comes with the map
   bool eatenByBoss;                   // +0x1c8, KillOnBloonContact: the first bloon removes it from `eatRadius`
   float eatRadius;                    // +0x1cc, BloonKillRadius
   bool isRound;                       // +0x1d0, else its place is width by height
@@ -334,15 +334,15 @@ public:
   std::vector<CWeaponSlot *> weapons; // +0x1e0
   bool isPreview;                     // +0x1f8
   int targetMode;                     // +0x1fc
-  std::vector<int> targetModes;       // +0x200, it can be set to
+  std::vector<unsigned> targetModes;  // +0x200, it can be set to
   bool canTargetCamo;                 // +0x218
   bool turns;                         // +0x219, to its target
   Vec2 aim;                           // +0x21c, where the player points
   Vec2 trackPlace;                    // +0x224, last place on the track that a random shot found, x -1 = none
   bool firesFromTarget;               // +0x22c, TargetIsWeaponOrigin
   bool firesInSequence;               // +0x22d, FiresWeaponsInSequence: one weapon of each group at a time
-  std::vector<unsigned> heldWeapons;  // +0x230, ActiveWeaponSlots
-  std::vector<std::vector<unsigned> > groups;  // +0x248
+  std::vector<int> heldWeapons;       // +0x230, PlacementFiringSequence
+  std::vector<std::vector<int> > groups;  // +0x248
   std::vector<unsigned> turn;         // +0x260, place in each group
   std::vector<int> goneSlots;         // +0x278, SlotsToFireOnDestroyAfterPops
   Vec2 muzzle;                        // +0x290, the point FirePosition of its sprite
@@ -438,7 +438,7 @@ public:
   unsigned leg;                       // +0x3e4, of the curves
   std::vector<CBezierCurve> curves;   // +0x3e8
   CBloon *prey;                       // +0x400
-  std::vector<int> unknown408;
+  std::vector<int> allowedModes;      // +0x408, AvailableFlightModes
   bool homeChanged;                   // +0x420, not sent yet
 };
 inline CBaseTower *CBaseTower::GetBase() { return isAircraft ? static_cast<CAircraft *>(this)->base : this; }
@@ -760,7 +760,7 @@ public:
   virtual void Draw() {}
 
   CBezierCurve curve;         // +0x38
-  int moveState;              // +0x78, the bloon's before the effect
+  int layer;              // +0x78, the bloon's before the effect
   float time;                 // +0x7c
 };
 
@@ -779,7 +779,7 @@ public:
 
   Vec2 position, target, direction;  // +0x34
   bool hasTarget;             // +0x4c
-  int moveState;              // +0x50, the bloon's before the effect
+  int layer;              // +0x50, the bloon's before the effect
   unsigned removes;           // +0x54, effects that end when it starts
   float from, to;             // +0x58, the new distance as a part of the old one
 };
@@ -842,7 +842,7 @@ public:
 
   Vec2 offset;                // +0x58, from the tower to where the bloon is held
   bool arrived;               // +0x60
-  int moveState;              // +0x64, the bloon's before the effect
+  int layer;              // +0x64, the bloon's before the effect
 };
 
 // Fires a weapon at the bloon when something happens to it.

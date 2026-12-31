@@ -350,7 +350,7 @@ void CTowerManager::GetByCost(std::vector<CBaseTower *> &out) const {
 }
 void CTowerManager::Upgrade(CBaseTower *t, unsigned path, bool paid) {
   CTowerFactory *factory = systems->towerTypes;
-  TowerDefinition *d = factory->GetDefinition(t->type);
+  STowerInfo *d = factory->GetDefinition(t->type);
   unsigned level = path == 0 ? t->upgrades[0] : t->upgrades[1];
   if (!factory->ApplyUpgrade(d, t, UpgradeChoice(path, level), path)) return;
   t->CountUpgrade(path);

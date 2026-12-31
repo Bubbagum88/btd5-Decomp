@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-30: 1714 functions (438.3 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-30: 1844 functions (535.1 KB) match byte for byte, and 5,671
 library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
@@ -60,7 +60,8 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `SetupTileBattle.cpp`, `ContestedManager.cpp`, `BattleLookup.cpp`, `RulesWriter.cpp` | everything a tile battle starts with ([special-battles.md](special-battles.md)), the JSON rules it writes |
 | `BuildTowerPool.cpp`, `BuildingLookup.cpp`, `ResearchDone.cpp`, `BuildingDone.cpp` | which towers a battle offers; what happens when a building, repair, resource upgrade, bloon research or tower upgrade is finished |
 | `SkipBattle.cpp`, `TileReward.cpp`, `SpecialItems.cpp` | skipping a battle, paying the reward, the items of chests and their bonuses |
-| `JsonReader.cpp` | `JSON_PropertyReader`: values by name or index, with adjustments put on top |
+| `TowerFactory.cpp`, `Factories.cpp`, `BaseFactory.cpp`, `BloonAbilityFactory.cpp` | towers, bloons and abilities from their files ([loaders.md](loaders.md)) |
+| `JsonReader.cpp`, `JsonPropertyReader.cpp`, `FlagStringConvertor.cpp` | `JSON_PropertyReader`: values by name or index, with adjustments put on top |
 | `StatusEffect.cpp`, `StatusEffects.cpp`, `BeeSting.cpp`, `NapalmStatusEffect.cpp`, `StunStatusEffect.cpp`, `DazeStatusEffect.cpp`, `ContestedTerritoryStatusEffect.cpp`, `CrippleMOABEffect.cpp`, `DamageMultiplierStatusEffect.cpp`, `GlueStatusEffect.cpp`, `IceStatusEffect.cpp`, `ModifySpeedStatusEffect.cpp`, `MoveOnCurveStatusEffect.cpp`, `MoveToPathStatusEffect.cpp` | what a shot leaves on a bloon ([status-effects.md](status-effects.md)) |
 | `RegenStatusEffect.cpp`, `ShredBloon.cpp`, `VacStatusEffect.cpp`, `WeaponStatusEffect.cpp`, `ViralFrostStatusEffect.cpp` | regrow, Bloonchipper, vacuum, effects that fire weapons, viral frost |
 | `Path.cpp`, `SparseGraph.cpp`, `SparseGraphHelper.cpp`, `DepthFirstPathFinder.cpp`, `PathManager.cpp`, `PathModifierFactory.cpp` | the track as a graph, its loader, positions on it, entrances and how they change ([tracks.md](tracks.md)) |
@@ -107,7 +108,9 @@ Same logic, not the same bytes yet (`NEAR`):
 | `CBaseTower::~CBaseTower` 0x878c10, `TowerModifiers::SkipsFirstFrame` 0x8801e8 | 29, one extra test before a loop; 17, order of blocks |
 | `CTowerManager::IsAt` 0x76d65c, `DeleteRemoved` 0x76dfd4, `OnTouch` 0x76ef84 | 2, 1 and 9 |
 | `CMapMask::IsAll` 0x908fd4, 0x9091e8, `IsAny` 0x90942c, 0x90963c, `CAreaMapMaskModifier::Touches` 0x909e90 | 59, 66, 43, 33 and 5 |
-| `SPursuitInfo::Stop` 0x8785d4 | 0; the text names a source file with the path of the original build machine |
+| `CWeaponFactory` constructor 0x68a330 | 912, 8 bytes longer |
+| `CBloonAbilityFactory::Create` 0x6bf674 | 27, when a list is cleared |
+| `CTowerFactory::LoadSprites` 0x6e74fc | its static string sits in a block with those of functions that aren't written yet |
 | `AABoundingBox2D::GetScaled` 0xb5bc84 | 41, four products that our build does as one vector |
 | `CMap::GetBounds` 0x7ba6a4, `LoadDefinition` 0x7ba8a0, `LoadMarkers` 0x7bae88 | 1, 14 and 568 of 910 |
 
@@ -288,6 +291,15 @@ What usually decided the last differing words:
 - **`v.push_back(std::move(p))`** or a temporary compares with `b.hs`, a named object with `b.eq`.
 - **Two `Vec2` members** are cleared with 8-byte stores, an array of two isn't.
 - **`GetPosition() + Vec2(c, s) * r`** and the same written per component load the fields in a different order.
+- **The Mac's `qsort`.** The game was built on a Mac. Clang 3.8 sorts stack slots with the C library's `qsort`, and the Mac's puts
+  equal elements in another order than Linux's. `macqsort.c` has that order and `match.py` loads it into clang. Without it,
+  functions with large frames stay a few registers off.
+- **Seen bodies.** If the original saw the body of a function that it still called, it knows which arguments stay unchanged. Then
+  there is no test before a short string is freed (`tbz` on its first byte). Missing or extra tests: a template's body has to be in
+  the header, or must not be (`json_read.h`).
+- **`cmp w,#1` in the landing pads** with an empty handler: there is a `try` around the body.
+- **Statics in functions** share one block per file. Their offsets are right only when all functions with statics are there.
+- **`std::pair`** members are always inlined, a struct's own copy constructor isn't.
 
 ## Library code
 `tools/match/libfind.py` compiles nothing itself: it takes object files, masks the

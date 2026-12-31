@@ -1,0 +1,85 @@
+// The shared part of the factories for towers, weapons, upgrades, game rules, battle setups and rounds. The two for bloons are in
+// Factories.cpp. Only what is destroyed is known of these classes here.
+// MATCH 0x69baa8 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE12SUpgradeInfoEENS_19__map_value_compareIS7_S9_NS_4lessIS7_EELb1EEENS5_IS9_EEE7destroyEPNS_11__tree_nodeIS9_PvEE
+// MATCH 0x696484 _ZN12CBaseFactoryI10STowerInfo10CBaseTowerED2Ev
+// MATCH 0x6965c4 _ZN12CBaseFactoryI10STowerInfo10CBaseTowerED0Ev
+// MATCH 0x6965e8 _ZN12CBaseFactoryI10STowerInfo10CBaseTowerE7GetInfoENSt6__ndk13mapINS3_12basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEEN11json_spirit10Value_implINSB_10Config_mapISA_EEEENS3_4lessISA_EENS8_INS3_4pairIKSA_SF_EEEEEESA_
+// MATCH 0x696728 _ZN12CBaseFactoryI10STowerInfo10CBaseTowerE7GetInfoENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x6968f8 _ZN12CBaseFactoryI10STowerInfo10CBaseTowerE7ReadAllEv
+// MATCH 0x698b04 _ZN12CBaseFactoryI11SWeaponInfo7CWeaponED2Ev
+// MATCH 0x698c44 _ZN12CBaseFactoryI11SWeaponInfo7CWeaponED0Ev
+// MATCH 0x698c68 _ZN12CBaseFactoryI11SWeaponInfo7CWeaponE7GetInfoENSt6__ndk13mapINS3_12basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEEN11json_spirit10Value_implINSB_10Config_mapISA_EEEENS3_4lessISA_EENS8_INS3_4pairIKSA_SF_EEEEEESA_
+// MATCH 0x698da8 _ZN12CBaseFactoryI11SWeaponInfo7CWeaponE7GetInfoENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x698f78 _ZN12CBaseFactoryI11SWeaponInfo7CWeaponE7ReadAllEv
+// MATCH 0x69ac2c _ZN12CBaseFactoryINSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE12SUpgradeInfoNS0_4lessIS7_EENS5_INS0_4pairIKS7_S8_EEEEEESF_ED2Ev
+// MATCH 0x69ad70 _ZN12CBaseFactoryINSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE12SUpgradeInfoNS0_4lessIS7_EENS5_INS0_4pairIKS7_S8_EEEEEESF_ED0Ev
+// MATCH 0x69ad94 _ZN12CBaseFactoryINSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE12SUpgradeInfoNS0_4lessIS7_EENS5_INS0_4pairIKS7_S8_EEEEEESF_E7GetInfoENS1_IS7_N11json_spirit10Value_implINSH_10Config_mapIS7_EEEESA_NS5_INSB_ISC_SL_EEEEEES7_
+// MATCH 0x69aed4 _ZN12CBaseFactoryINSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE12SUpgradeInfoNS0_4lessIS7_EENS5_INS0_4pairIKS7_S8_EEEEEESF_E7GetInfoES7_
+// MATCH 0x69b0a4 _ZN12CBaseFactoryINSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE12SUpgradeInfoNS0_4lessIS7_EENS5_INS0_4pairIKS7_S8_EEEEEESF_E7ReadAllEv
+// MATCH 0x6cf5ac _ZN12CBaseFactoryI14SGameRulesInfo10CGameRulesED2Ev
+// MATCH 0x6cf6ec _ZN12CBaseFactoryI14SGameRulesInfo10CGameRulesED0Ev
+// MATCH 0x6ce1fc _ZN12CBaseFactoryI14SGameRulesInfo10CGameRulesE7GetInfoENSt6__ndk13mapINS3_12basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEEN11json_spirit10Value_implINSB_10Config_mapISA_EEEENS3_4lessISA_EENS8_INS3_4pairIKSA_SF_EEEEEESA_
+// MATCH 0x6ce33c _ZN12CBaseFactoryI14SGameRulesInfo10CGameRulesE7GetInfoENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x6ce50c _ZN12CBaseFactoryI14SGameRulesInfo10CGameRulesE7ReadAllEv
+// MATCH 0x6d2e6c _ZN12CBaseFactoryI10SGameSetupS0_ED2Ev
+// MATCH 0x6d3028 _ZN12CBaseFactoryI10SGameSetupS0_ED0Ev
+// MATCH 0x6d25d4 _ZN12CBaseFactoryI10SGameSetupS0_E7GetInfoENSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEES9_
+// MATCH 0x6d2714 _ZN12CBaseFactoryI10SGameSetupS0_E7GetInfoENSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+// MATCH 0x6d28e4 _ZN12CBaseFactoryI10SGameSetupS0_E7ReadAllEv
+// MATCH 0x6dc710 _ZN12CBaseFactoryINSt6__ndk16vectorI10SRoundInfoNS0_9allocatorIS2_EEEE6CRoundED2Ev
+// MATCH 0x6dc8e0 _ZN12CBaseFactoryINSt6__ndk16vectorI10SRoundInfoNS0_9allocatorIS2_EEEE6CRoundED0Ev
+// MATCH 0x6dbe50 _ZN12CBaseFactoryINSt6__ndk16vectorI10SRoundInfoNS0_9allocatorIS2_EEEE6CRoundE7GetInfoENS0_3mapINS0_12basic_stringIcNS0_11char_traitsIcEENS3_IcEEEEN11json_spirit10Value_implINSE_10Config_mapISD_EEEENS0_4lessISD_EENS3_INS0_4pairIKSD_SI_EEEEEESD_
+// MATCH 0x6dbf90 _ZN12CBaseFactoryINSt6__ndk16vectorI10SRoundInfoNS0_9allocatorIS2_EEEE6CRoundE7GetInfoENS0_12basic_stringIcNS0_11char_traitsIcEENS3_IcEEEE
+// MATCH 0x6dc160 _ZN12CBaseFactoryINSt6__ndk16vectorI10SRoundInfoNS0_9allocatorIS2_EEEE6CRoundE7ReadAllEv
+// MATCH 0x6d304c _ZNSt6__ndk113__vector_baseI9SetupPartNS_9allocatorIS1_EEED2Ev
+// MATCH 0x69baa8 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE12SUpgradeInfoEENS_19__map_value_compareIS7_S9_NS_4lessIS7_EELb1EEENS5_IS9_EEE7destroyEPNS_11__tree_nodeIS9_PvEE
+// MATCH 0x696c38 _ZNK5boost9unordered6detail10table_implINS1_3mapINSt6__ndk19allocatorINS4_4pairIKNS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEP10STowerInfoEEEESB_SE_NS_4hashISB_EENS4_8equal_toISB_EEEEE14find_node_implISB_SK_EEPNS1_8ptr_nodeISF_EEmRKT_RKT0_
+// MATCH 0x696e18 _ZN5boost9unordered6detail10table_implINS1_3mapINSt6__ndk19allocatorINS4_4pairIKNS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEP10STowerInfoEEEESB_SE_NS_4hashISB_EENS4_8equal_toISB_EEEEEixERSC_
+// MATCH 0x6971e4 _ZN5boost9unordered6detail5tableINS1_3mapINSt6__ndk19allocatorINS4_4pairIKNS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEP10STowerInfoEEEESB_SE_NS_4hashISB_EENS4_8equal_toISB_EEEEE14create_bucketsEm
+// MATCH 0x6992b8 _ZNK5boost9unordered6detail10table_implINS1_3mapINSt6__ndk19allocatorINS4_4pairIKNS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEP11SWeaponInfoEEEESB_SE_NS_4hashISB_EENS4_8equal_toISB_EEEEE14find_node_implISB_SK_EEPNS1_8ptr_nodeISF_EEmRKT_RKT0_
+// MATCH 0x699498 _ZN5boost9unordered6detail10table_implINS1_3mapINSt6__ndk19allocatorINS4_4pairIKNS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEP11SWeaponInfoEEEESB_SE_NS_4hashISB_EENS4_8equal_toISB_EEEEEixERSC_
+// MATCH 0x699864 _ZN5boost9unordered6detail5tableINS1_3mapINSt6__ndk19allocatorINS4_4pairIKNS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEP11SWeaponInfoEEEESB_SE_NS_4hashISB_EENS4_8equal_toISB_EEEEE14create_bucketsEm
+// MATCH 0x69b3e4 _ZNK5boost9unordered6detail10table_implINS1_3mapINSt6__ndk19allocatorINS4_4pairIKNS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEPNS4_3mapISB_12SUpgradeInfoNS4_4lessISB_EENS5_INS6_ISC_SE_EEEEEEEEEESB_SK_NS_4hashISB_EENS4_8equal_toISB_EEEEE14find_node_implISB_SQ_EEPNS1_8ptr_nodeISL_EEmRKT_RKT0_
+// MATCH 0x69b5c4 _ZN5boost9unordered6detail10table_implINS1_3mapINSt6__ndk19allocatorINS4_4pairIKNS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEPNS4_3mapISB_12SUpgradeInfoNS4_4lessISB_EENS5_INS6_ISC_SE_EEEEEEEEEESB_SK_NS_4hashISB_EENS4_8equal_toISB_EEEEEixERSC_
+// MATCH 0x69b990 _ZN5boost9unordered6detail5tableINS1_3mapINSt6__ndk19allocatorINS4_4pairIKNS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEPNS4_3mapISB_12SUpgradeInfoNS4_4lessISB_EENS5_INS6_ISC_SE_EEEEEEEEEESB_SK_NS_4hashISB_EENS4_8equal_toISB_EEEEE14create_bucketsEm
+#include "base_factory.h"
+#include "mc_min.h"
+#include <map>
+
+class CBaseTower;
+class CWeapon;
+class CGameRules;
+class CRound;
+struct STowerInfo { ~STowerInfo(); };          // 0x6986d0
+struct SWeaponInfo { ~SWeaponInfo(); };        // 0x69997c
+struct SGameRulesInfo { ~SGameRulesInfo(); };  // 0x6cf710
+struct SUpgradeInfo {
+  json_spirit::mObject a, b;
+  std::vector<json_spirit::mObject> c;         // +0x30
+  json_spirit::mObject d;                      // +0x48
+};
+struct SetupPart {
+  std::string name;
+  std::vector<void *> a;                       // +0x18
+  std::vector<int> b;                          // +0x30
+};
+struct SGameSetup {
+  char pad0[0x20];
+  std::vector<std::string> names;              // +0x20
+  std::vector<ObfuscatedInt> numbers;          // +0x38
+  std::vector<SetupPart> parts;                // +0x50
+};
+struct RoundPart { void *a[3]; };
+struct SRoundInfo {
+  int a;
+  std::string name;                            // +0x8
+  std::vector<RoundPart> parts;                // +0x20
+};
+typedef std::map<std::string, SUpgradeInfo> Upgrades;
+
+template class CBaseFactory<STowerInfo, CBaseTower>;
+template class CBaseFactory<SWeaponInfo, CWeapon>;
+template class CBaseFactory<Upgrades, Upgrades>;
+template class CBaseFactory<SGameRulesInfo, CGameRules>;
+template class CBaseFactory<SGameSetup, SGameSetup>;
+template class CBaseFactory<std::vector<SRoundInfo>, CRound>;

@@ -82,9 +82,30 @@ def targets_of(src, tag='MATCH'):
     return out
 
 
+MAC_BUILT = True    # Monkey City was compiled on a Mac, BTD5 wasn't checked
+_mac_env = None
+
+
+def mac_env():
+    """The environment for clang, with the Mac's qsort in place of the one of Linux (see macqsort.c)."""
+    global _mac_env
+    if _mac_env is None:
+        _mac_env = dict(os.environ)
+        if MAC_BUILT and sys.platform.startswith('linux'):
+            here = os.path.dirname(os.path.abspath(__file__))
+            src = os.path.join(here, 'macqsort.c')
+            lib = os.path.join(tempfile.gettempdir(), 'libmacqsort-%d.so' % os.getuid())
+            if not os.path.exists(lib) or os.path.getmtime(lib) < os.path.getmtime(src):
+                tmp = '%s.%d' % (lib, os.getpid())
+                subprocess.run(['cc', '-O2', '-shared', '-fPIC', '-o', tmp, src], check=True)
+                os.replace(tmp, lib)
+            _mac_env['LD_PRELOAD'] = lib
+    return _mac_env
+
+
 def compile_src(cc, flags, src, obj):
     cmd = [cc] + flags + ['-c', src, '-o', obj]
-    r = subprocess.run(cmd, capture_output=True, text=True)
+    r = subprocess.run(cmd, capture_output=True, text=True, env=mac_env())
     if r.returncode:
         sys.stderr.write(r.stderr)
         raise SystemExit('compile failed: ' + src)
@@ -243,6 +264,8 @@ def main():
     ap.add_argument('--diff', action='store_true', help='print side-by-side asm for mismatches')
     ap.add_argument('--syms', action='store_true', help='print every address the relocations give')
     a = ap.parse_args()
+    global MAC_BUILT
+    MAC_BUILT = a.game == 'mc'
     g = GAMES[a.game]
     so = a.so or os.environ.get(*g['so'])
     cc = a.cc or os.environ.get(*g['cc']).replace('{NDK}', NDK)

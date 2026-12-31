@@ -369,8 +369,8 @@ Round CRoundGeneratorV2::GenerateRound(int budget, int round, const SMonkeyCityR
         reader.Read(wave.camo, "IsCamo");
         reader.Read(wave.regen, "IsRegen");
         reader.Read(wave.count, "Count");
-        reader.ReadFloat(wave.start, "StartTime");
-        reader.ReadFloat(wave.duration, "Duration");
+        reader.Read(wave.start, "StartTime");
+        reader.Read(wave.duration, "Duration");
         waves.push_back(wave);
       }
     }

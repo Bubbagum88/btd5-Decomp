@@ -23,12 +23,15 @@
 // MATCH 0x7bbdec _ZN4CMap12LoadTexturesER19JSON_PropertyReaderRKNSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEE
 // MATCH 0x7bcd78 _ZNSt6__ndk16vectorIN4CMap6MarkerENS_9allocatorIS2_EEE21__push_back_slow_pathIS2_EEvOT_
 // MATCH 0x7bcf18 _ZNSt6__ndk16vectorIN4CMap6MarkerENS_9allocatorIS2_EEE6assignIPS2_EENS_9enable_ifIXaasr21__is_forward_iteratorIT_EE5valuesr16is_constructibleIS2_NS_15iterator_traitsIS9_E9referenceEEE5valueEvE4typeES9_S9_
+// MATCH 0x7bbcc4 _ZN4CMap11LoadEffectsER19JSON_PropertyReaderRKNSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEE
+// MATCH 0x7bc07c _ZN4CMap10LoadTowersER19JSON_PropertyReaderRKNSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEE
 #include "bloon_manager.h"
 #include "logger.h"
 #include "map.h"
 #include "math_helper.h"
 #include "path_manager.h"
 #include "status_effect.h"
+#include "text_object.h"
 #include "tower_manager.h"
 
 CMap::CMap(BattleSystems *s)
@@ -289,5 +292,60 @@ void CMap::LoadTextures(JSON_PropertyReader &reader, const json_spirit::mObject 
       reader.ReadElementValue(texture, i);
       textures.push_back(texture);
     }
+  }
+}
+
+namespace {
+const std::string kEffects[] = {"Fireworks"};
+}
+void CMap::LoadEffects(JSON_PropertyReader &reader, const json_spirit::mObject &object) {
+  reader.SetObject(object);
+  CFlagStringConvertor names;
+  names.RegisterCategory(0, kEffects, 1, CFlagStringConvertor::kFlags);
+  reader.TryRead(effects, "Effects", names, 0);
+}
+
+// The towers that stand on the map from the start of a new game.
+void CMap::LoadTowers(JSON_PropertyReader &reader, const json_spirit::mObject &object) {
+  reader.SetObject(object);
+  json_spirit::mObject start;
+  if (!reader.TryRead(start, "OnNewGame")) return;
+  reader.SetObject(start);
+  json_spirit::mArray towers;
+  if (!reader.TryRead(towers, "Towers")) return;
+  for (unsigned i = 0; i < towers.size(); ++i) {
+    reader.SetArray(towers);
+    json_spirit::mObject one;
+    reader.ReadElement(one, i);
+    reader.SetObject(one);
+    std::string type;
+    reader.Read(type, "Type");
+    std::vector<double> position;
+    reader.Read(position, "Position");
+    float rotation = 0;
+    reader.TryRead(rotation, "Rotation");
+    std::vector<int> upgrades;
+    reader.Read(upgrades, "Upgrades");
+    unsigned long round = 0;
+    reader.TryRead(round, "RoundToUnlock");
+    std::string text;
+    reader.TryRead(text, "ChildText");
+
+    systems->towerTypes->side = 0;
+    CBaseTower *t = systems->towerTypes->Make(type + ".tower");
+    t->MoveTo(Vec2((float)position[0] + mask->origin.x, (float)position[1] + mask->origin.y));
+    if (rotation != 0) {
+      t->SetAngle(rotation);
+      t->SetMuzzleAngle(ToRadians(rotation));
+    }
+    t->unknown125 = false;
+    t->roundToUnlock = round;
+    for (int n = 0; n < upgrades[0]; ++n) systems->towers->Upgrade(t, 0, false);
+    for (int n = 0; n < upgrades[1]; ++n) systems->towers->Upgrade(t, 1, false);
+    t->SetShadow(CColour(0, 0, 0, 0x40));
+    systems->towers->Add(t);
+    if (!text.empty())
+      t->sprite->AddChild(new CTextObject(Vec2(static_cast<const Vec2 &>(Vec2(6, 7))),
+                                          systems->fonts->Get("oetztype_24_black_stroke"), text));
   }
 }

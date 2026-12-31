@@ -12,7 +12,7 @@
 
 const float kFlightTime = 0.8f;
 
-CMoveOnCurveStatusEffect::CMoveOnCurveStatusEffect(float d) : CStatusEffect(-1), moveState(0), time(0) {
+CMoveOnCurveStatusEffect::CMoveOnCurveStatusEffect(float d) : CStatusEffect(-1), layer(0), time(0) {
   duration = d;
   left = d;
 }
@@ -38,14 +38,14 @@ void CMoveOnCurveStatusEffect::OnApply() {
     bloon->MoveTo(curve.GetPoint(time / kFlightTime));
   }
   bloon->offTrack = true;
-  moveState = bloon->moveState;
-  bloon->SetMoveState(4);
+  layer = bloon->layer;
+  bloon->SetLayer(4);
 }
 
 void CMoveOnCurveStatusEffect::OnRemove() {
   if (bloon && !bloon->popped && expired) {
     bloon->RemoveStatus(kBloonChipperSuck);
-    bloon->SetMoveState(moveState);
+    bloon->SetLayer(layer);
     bloon->offTrack = false;
     bloon->flag297 = false;
   }

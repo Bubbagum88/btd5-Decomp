@@ -14,25 +14,8 @@
 // MATCH 0xa4168c _ZN15CTextEffectTask7SetTextERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 #include "movement.h"
 #include "string_helper.h"
+#include "text_object.h"
 
-class CTextObject : public CBasePositionableObject {
-public:
-  CTextObject(const boost::shared_ptr<CFont> &font, const std::string &text);  // 0xc7ec74
-  virtual ~CTextObject();
-#define V(n) virtual void text##n();
-  V(48) V(49) V(50) V(51) V(52) V(53) V(54) V(55) V(56)
-  virtual void SetColour(const CColour &c, int unknown);
-  V(58) V(59) V(60) V(61)
-  virtual void SetText(const std::string &s);
-  virtual float GetWidth();
-#undef V
-
-  char padc8[0x30];
-  std::string text;                   // +0xf8
-  char pad110[0x10];
-  CColour colour;                     // +0x120
-  char pad128[0x80];
-};
 // All places of `what` in `s` changed to `with`.
 std::string ReplaceAll(const std::string &s, const std::string &what, const std::string &with);
 

@@ -1,36 +1,36 @@
 {
   "build": "android-1.13",
-  "functions_in_scope": 22895,
-  "code_bytes_in_scope": 11798792,
-  "score": 0.1449,
-  "named_code": 0.1664,
-  "documented_code": 0.0525,
-  "documented_functions": 1623,
-  "decompiled_code": 0.0314,
+  "functions_in_scope": 22868,
+  "code_bytes_in_scope": 11789368,
+  "score": 0.1503,
+  "named_code": 0.1713,
+  "documented_code": 0.0596,
+  "documented_functions": 1730,
+  "decompiled_code": 0.039,
   "by_level": {
     "decompiled": {
-      "functions": 1522,
-      "bytes": 370516
+      "functions": 1632,
+      "bytes": 459376
     },
     "documented": {
-      "functions": 101,
-      "bytes": 249396
+      "functions": 98,
+      "bytes": 243068
     },
     "named": {
-      "functions": 2958,
-      "bytes": 1343504
+      "functions": 2925,
+      "bytes": 1317316
     },
     "located": {
-      "functions": 6570,
-      "bytes": 1336072
+      "functions": 6547,
+      "bytes": 1313108
     },
     "unknown": {
-      "functions": 11744,
-      "bytes": 8499304
+      "functions": 11666,
+      "bytes": 8456500
     }
   },
   "third_party": {
-    "functions": 8444,
-    "bytes": 1990684
+    "functions": 8471,
+    "bytes": 2000108
   }
 }

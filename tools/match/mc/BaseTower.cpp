@@ -68,7 +68,7 @@ CBaseTower::CBaseTower()
       colour(0xff, 0xff, 0xff, 0xff), rangeColour(0, 0, 0, 0x40), shownRange(35), playing(false),
       skipsFirstFrame(false), keepsFrame(false), animationSlot(-1), animatesParts(false), weaponsOnTop(false),
       confirmsUpgrade(false), removed(false), firesAndGoes(false), popsToGo(-1), unknown174(0), upgrading(0), worth(0),
-      changed(false), inWater(false), ground(true, false), ignoredByOthers(false), canStack(false), unknown1c0(0), eatenByBoss(false), eatRadius(0),
+      changed(false), inWater(false), ground(true, false), ignoredByOthers(false), canStack(false), roundToUnlock(0), eatenByBoss(false), eatRadius(0),
       isRound(true), radius(20), width(0), height(0), isPreview(false), turns(false),
       aim(Vec2(GetScreenSize().width * 0.5f, GetScreenSize().height * 0.5f)), trackPlace(-1, -1), firesFromTarget(false),
       firesInSequence(false), muzzleAngle(0), everyShots(0), shots(0), source(0), duration(-1), age(0), side(0),
@@ -181,9 +181,10 @@ void CBaseTower::AddPops(int pops) {
 void CBaseTower::SetTargetMode(int mode, bool fire) {
   targetMode = mode;
   if (!fire) return;
-  for (std::vector<unsigned>::iterator i = heldWeapons.begin(); i != heldWeapons.end(); ++i) {
-    if (*i < weapons.size()) {
-      CWeapon *w = weapons[*i]->GetWeapon();
+  for (std::vector<int>::iterator i = heldWeapons.begin(); i != heldWeapons.end(); ++i) {
+    unsigned slot = *i;
+    if (slot < weapons.size()) {
+      CWeapon *w = weapons[slot]->GetWeapon();
       if (w && !(w->heldModes & targetMode)) {
         w->SetTarget(0);
         w->Fire();
@@ -192,9 +193,10 @@ void CBaseTower::SetTargetMode(int mode, bool fire) {
   }
 }
 void CBaseTower::FireHeldWeapons(bool unknown) {
-  for (std::vector<unsigned>::iterator i = heldWeapons.begin(); i != heldWeapons.end(); ++i) {
-    if (*i < weapons.size()) {
-      CWeapon *w = weapons[*i]->GetWeapon();
+  for (std::vector<int>::iterator i = heldWeapons.begin(); i != heldWeapons.end(); ++i) {
+    unsigned slot = *i;
+    if (slot < weapons.size()) {
+      CWeapon *w = weapons[slot]->GetWeapon();
       if (w && ((!unknown && w->heldModes == 0) || !(w->heldModes & targetMode))) {
         w->SetTarget(0);
         w->Fire();

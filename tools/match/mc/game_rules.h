@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 #include "mc_min.h"
+#include "vec2.h"
 
 typedef unsigned long TowerId;
 
@@ -33,21 +34,37 @@ struct Tower {
   TowerCostBuffs costBuffs;    // +0x198
 };
 
-struct TowerDefinition {
-  char pad0[0x38];
-  ObfuscatedUInt cost;         // +0x38
-  char pad48[8];
-  std::vector<ObfuscatedInt> upgradeCost[2];  // +0x50, one list per path
-};
+class CBaseTower;
+class CCompoundSprite;
+struct SSpriteInfo;
 
-struct UpgradeLevel {
-  char pad0[0x20];
-};
+// What a player has to have to buy an upgrade.
+typedef std::pair<ObfuscatedUInt, ObfuscatedFloat> UpgradeLevel;  // Rank, and XP of the tower
 
-struct UpgradeDefinition {
-  char pad0[0x50];
-  std::vector<ObfuscatedInt> cost[2];  // +0x50, one list per path
-  std::vector<UpgradeLevel> levels[2];  // +0x80
+// What the JSON file of a tower holds. An array of two has one part per upgrade path.
+struct STowerInfo {
+  STowerInfo() : tower(0), cost(0), rankToUnlock(0), confirmsUpgrade(false), sprites(), isNew(false) {}
+  ~STowerInfo();                               // 0x6986d0
+  CBaseTower *tower;                           // towers are copies of it
+  std::string icon;                            // +0x8, Icon
+  std::string menuIcon;                        // +0x20, UI_Icon
+  ObfuscatedUInt cost;                         // +0x38, BaseCost
+  unsigned rankToUnlock;                       // +0x48, RankToUnlock
+  std::vector<ObfuscatedInt> upgradeCost[2];   // +0x50, UpgradePrices
+  std::vector<UpgradeLevel> levels[2];         // +0x80, UpgradeGateway
+  std::vector<std::string> weapons;            // +0xb0, DefaultWeapons
+  std::vector<bool> activeWeapons;             // +0xc8, ActiveWeaponSlots, all if there is no list
+  std::vector<Vec2> weaponOffsets;             // +0xe0, WeaponOffsets
+  std::vector<std::string> upgrades[2];        // +0xf8, Upgrades, names
+  std::vector<std::string> aircraft;           // +0x128, AircraftList
+  std::vector<unsigned> targetModes;           // +0x140, that the player can choose
+  bool confirmsUpgrade;                        // +0x158, ConfirmLevel4FirstUpgrade
+  std::string unknown160;
+  std::vector<SSpriteInfo *> icons[2];         // +0x178, UpgradeIcons
+  std::vector<SSpriteInfo *> avatars[2];       // +0x1a8, UpgradeAvatars
+  CCompoundSprite *sprites[5][5];              // +0x1d8, by upgrades of the left and the right path
+  std::string sprite;                          // +0x2a0, DefaultSprite, if it always looks the same
+  bool isNew;                                  // +0x2b8, NewTower
 };
 
 class CGameRules {
@@ -56,7 +73,7 @@ public:
   unsigned char GetUpgradeCap(const std::string &tower, unsigned char path) const;
   bool IsUpgradeUnlocked(const std::string &name) const;
   int GetUpgradePrice(const Tower &tower, unsigned pathA, unsigned pathB, unsigned base) const;
-  int GetTowerPrice(const Tower &tower, const TowerDefinition &def) const;
+  int GetTowerPrice(const Tower &tower, const STowerInfo &def) const;
   float GetSpeedMultiplier() const;
   float GetCashMultiplier() const;                                 // 0x859688
   float BloonHealthMultiplier(unsigned bloon, int round) const;

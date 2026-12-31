@@ -1,5 +1,9 @@
 // The towers of a battle. Method names are ours.
 #pragma once
+#include <boost/shared_ptr.hpp>
+#pragma GCC visibility push(default)
+#include <boost/thread/mutex.hpp>
+#pragma GCC visibility pop
 #include <string>
 #include <vector>
 #include "vec2.h"
@@ -112,15 +116,27 @@ struct UpgradeChoice {
   UpgradeChoice(unsigned p, unsigned l) : path(p), level(l) {}
   unsigned path, level;
 };
-class CTowerFactory {
+class CTowerFactory : public CBaseFactory<STowerInfo, CBaseTower>, public CFlagStringConvertor {
 public:
-  virtual ~CTowerFactory();
+  CTowerFactory();                                 // 0x687940
+  virtual ~CTowerFactory() {}                      // 0x6f000c
+  using CBaseFactory<STowerInfo, CBaseTower>::GetInfo;
+  virtual STowerInfo *GetInfo(std::string file);   // 0x6e28fc
+  virtual STowerInfo *Create(const json_spirit::mObject &object);  // 0x6e2a04
+  virtual CBaseTower *Instantiate(STowerInfo *info);  // 0x6e7d80
+  virtual void KeepShared();                       // 0x6ec674
+  virtual void ForgetShared();                     // 0x6ec680
+
   CBaseTower *Make(std::string type);              // 0x6efee0
-  TowerDefinition *GetDefinition(unsigned long type);  // 0x694c38
-  bool ApplyUpgrade(TowerDefinition *d, CBaseTower *t, const UpgradeChoice &u, const unsigned &path);  // 0x6ec6fc
-  void SetSprite(CBaseTower *t, TowerDefinition *d);   // 0x6e8e30, that its upgrades give
-  char pad8[0x98];
-  CFlagStringConvertor names;         // +0xa0
-  char padc0[0x18];
-  int side;                           // +0xd8, of the next tower
+  void FindSprites(std::vector<SSpriteInfo *> &out, const std::vector<std::string> &names, const char *sheet);  // 0x6e7374
+  void LoadSprites(const json_spirit::mObject &object, STowerInfo *info);  // 0x6e74fc
+  STowerInfo *GetDefinition(unsigned long type);   // 0x694c38
+  bool ApplyUpgrade(STowerInfo *d, CBaseTower *t, const UpgradeChoice &u, const unsigned &path);  // 0x6ec6fc
+  void SetSprite(CBaseTower *t, STowerInfo *d);    // 0x6e8e30, that its upgrades give
+
+  std::string unknownc0;                           // +0xc0
+  int side;                                        // +0xd8, of the next tower
+  boost::shared_ptr<void> shared;                  // +0xe0
+  boost::mutex mutex;                              // +0xf0
+  bool keepsShared, unknown119;                    // +0x118
 };

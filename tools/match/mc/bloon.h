@@ -3,6 +3,8 @@
 #include "game_rules.h"
 #include "path.h"
 #include "mc_min.h"
+#include "base_factory.h"
+#include "flag_string_convertor.h"
 #include "sprite.h"
 #include <boost/intrusive/list_hook.hpp>
 #include <map>
@@ -11,17 +13,20 @@ struct Projectile;
 class CBloon;
 class CBloon;
 struct SBloonInfo {
+  SBloonInfo()
+      : childStatuses(0), type(0), rbe(0), radius(0), targetRadius(0), speed(0), speedScale(1), hidesInTunnels(true),
+        turns(false), health(0) {}
   std::vector<std::string> children;  // what comes out
   unsigned childStatuses;      // +0x18, kRegen and kCamo, for the children
-  char pad1c[0x1c];
+  std::string picture;         // +0x20, SpriteFile
   unsigned type;               // +0x38, one bit per type
-  int rbe;                     // +0x3c
-  char pad40[8];
+  unsigned rbe;                // +0x3c
+  float radius;                // +0x40
+  float targetRadius;          // +0x44, HitAddon, added to the range of what aims at it
   float speed;                 // +0x48
   float speedScale;            // +0x4c
   bool hidesInTunnels;         // +0x50
   bool turns;                  // +0x51, to the direction of the track
-  char pad52[6];
   std::map<int, float> healthTimes;  // +0x58, place in the animation by health left
   std::map<int, CCompoundSprite *> damageSprites;  // +0x70, picture by health left
   mutable float health;        // +0x88
@@ -42,50 +47,33 @@ class CWeaponTaskManager;
 class CWeaponFactory;
 
 class CBloon;
-class CFlagStringConvertor {
-public:
-  virtual ~CFlagStringConvertor();
-  std::string Name(int category, unsigned long flag) const;  // 0x69d620, 0 = bloons
-private:
-  char pad8[0x18];
-};
 // What the four boss abilities read from their JSON files.
 struct SBloonAbilityInfo {
-  int count;                           // how many times it is used over the life of the boss
+  int count;                           // NumSections, how many times it is used over the life of the boss
   std::vector<std::vector<unsigned> > bloons;  // +0x8, by boss level: bloon types to spawn
-  std::vector<float> slowScales;       // +0x20, of the time between shots
-  std::vector<int> slowRadii;          // +0x38
-  std::vector<float> stunDelays;       // +0x50, seconds between shots
-  std::vector<float> shields;          // +0x68
+  std::vector<float> slowScales;       // +0x20, SlowModifer, of the time between shots
+  std::vector<int> slowRadii;          // +0x38, RadiusIncrease
+  std::vector<float> stunDelays;       // +0x50, Cooldown, seconds between shots
+  std::vector<float> shields;          // +0x68, RegenPercentages
 };
-class CBloonAbilityFactory {
+class CBloonAbilityFactory : public CBaseFactory<SBloonAbilityInfo, SBloonAbilityInfo>, public CFlagStringConvertor {
 public:
-  virtual ~CBloonAbilityFactory();
-  virtual void vf2();
-  virtual const SBloonAbilityInfo *Get(std::string file);
-  const SBloonAbilityInfo *GetInfo(unsigned type);         // 0x6c2cdc
-
-  char pad8[0x98];
-  CFlagStringConvertor names;                              // +0xa0
+  CBloonAbilityFactory();
+  virtual SBloonAbilityInfo *Create(const json_spirit::mObject &object);  // 0x6bf674
+  virtual SBloonAbilityInfo *Instantiate(SBloonAbilityInfo *);     // 0x6c0188
+  const SBloonAbilityInfo *GetByType(unsigned type);               // 0x6c2cdc
 };
 
-class CBloonFactory {
+class CBloonFactory : public CBaseFactory<SBloonInfo, CBloon>, public CFlagStringConvertor {
 public:
-  virtual ~CBloonFactory();
-  virtual void vf2();
-  virtual const SBloonInfo *Get(std::string file);
-  virtual void vf4();
-  virtual CBloon *Instantiate(const SBloonInfo *info);     // 0x6c0704
-  virtual CBloon *SpawnCopy(const SBloonInfo *info);       // 0x6c1a48
+  CBloonFactory();                                         // 0x68e700
+  virtual SBloonInfo *Create(const json_spirit::mObject &object);  // 0x6c0704
+  virtual CBloon *Instantiate(SBloonInfo *info);           // 0x6c1a48
 
-  const SBloonInfo *GetInfo(unsigned type);                // 0x6c2ae0, by flag
-  CBloon *Create(std::string file);                        // 0x6c2bb0
+  const SBloonInfo *GetByType(unsigned type);              // 0x6c2ae0, by flag
+  CBloon *Make(std::string file);                          // 0x6c2bb0
   void AddAbilities(CBloon *bloon);                        // 0x6c20ac
   void CreateChildren(const CBloon *bloon, std::vector<CBloon *> &out);  // 0x6c28c4
-
-  struct BattleSystems *systems;                           // +0x8
-  char pad10[0x90];
-  CFlagStringConvertor names;                              // +0xa0
 };
 
 struct BloonAbility {
@@ -118,7 +106,8 @@ struct BattleSystems {
   CTextureManager *textures;   // +0x8
   char pad10[8];
   class CTouchInput *touch;    // +0x18
-  char pad20[0x10];
+  char pad20[8];
+  class CFontManager *fonts;   // +0x28
   void *files;                 // +0x30
   class CScreenManager *screens;  // +0x38
   char pad40[0x88];
@@ -161,6 +150,7 @@ enum {
   kContestedTerritory = 0x10000000, kDamageMultiplier = 0x20000000
 };
 enum { kBloonCamo = 1, kBloonRegrow = 2 };
+enum { kBloonarius = 0x10000, kBlastapopoulos = 0x20000, kVortex = 0x40000, kDreadbloon = 0x80000 };
 
 struct SByDistanceListTag;
 struct SByStrengthListTag;
@@ -229,7 +219,7 @@ public:
   void SetProperties(unsigned properties);                     // 0x77abc0
   void SetRegrowType(unsigned type) { regrowType = type; }
   void SetDamageTaken(float v) { damageTaken = v; }
-  void SetMoveState(int s) { moveState = s; }
+  void SetLayer(int s) { layer = s; }
   bool Has(unsigned flag) const { return statusFlags & flag; }
   bool IsImmune(unsigned flags) const { return statusImmunity & flags; }
   bool HasAbility(int n) const { return abilities >> n & 1; }
@@ -248,7 +238,7 @@ public:
   unsigned statusImmunity;     // +0x280
   unsigned damageImmunity;     // +0x284
   unsigned abilities;          // +0x288, of bosses: 1 spawns bloons, 2 stuns towers, 4 slows them, 8 shield
-  int moveState;               // +0x28c
+  unsigned layer;          // +0x28c, 1 on the ground, 2 over the middle, 4 in the air
   unsigned properties;         // +0x290, kBloonCamo, kBloonRegrow
   BloonState state;            // +0x294
   bool offTrack;               // +0x296

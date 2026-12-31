@@ -300,9 +300,9 @@ void CBloonManager::RemoveAll() {
   }
 }
 
-void CBloonManager::Draw(unsigned moveStates) {
+void CBloonManager::Draw(unsigned layers) {
   for (std::vector<CBloon *>::iterator i = objects.begin(); i != objects.end(); ++i)
-    if ((*i)->moveState & moveStates) (*i)->Draw();
+    if ((*i)->layer & layers) (*i)->Draw();
 }
 
 void CBloonManager::DrawEffects() { effects->Draw(); }
@@ -463,7 +463,7 @@ void CBloonManager::Update(const float &dt) {
 }
 
 void CBloonManager::Regrow(CBloon *bloon, std::vector<CBloon *> &out) {
-  CBloon *b = systems->bloonTypes->Create(systems->bloonTypes->names.Name(0, bloon->regrowType) + ".bloon");
+  CBloon *b = systems->bloonTypes->Make(systems->bloonTypes->Name(0, bloon->regrowType) + ".bloon");
   systems->events->Send(new CBloonUpgradedEvent(bloon, b));
   if (!b) return;
   bloon->PopLayer(true);

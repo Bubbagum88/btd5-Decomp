@@ -42,7 +42,7 @@ public:
   void Unsubscribe(CEventManager *m) {
     if (!m) return;
     if (manager && manager != m)
-      LogProblem(0, "Trying to unsubscribe from a different manager to our subscribed one", "Observer.h", __PRETTY_FUNCTION__, 67);
+      LogProblem(0, "Trying to unsubscribe from a different manager to our subscribed one", "$BUILD/Observer.h", __PRETTY_FUNCTION__, 67);
     m->Unsubscribe(this, typeid(T));
     manager = 0;
   }
