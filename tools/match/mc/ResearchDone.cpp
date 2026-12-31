@@ -40,7 +40,7 @@ void CompleteTowerResearch(GameSystems &systems, Building *b) {
     unsigned long type = tower->id;
     int count = systems.profile->CurrentCity().CountUpgradesFrom(type, 3);
     BuildingId id = systems.cityManager->BuildingsByTower()[type];
-    const BuildingDefinition *def = systems.cityManager->FindDefinition(id);
+    const CBuildingDefinition *def = systems.cityManager->FindDefinition(id);
     if (def && def->category == 0) systems.cityManager->SetBuildingLevel(id, count + 1);
   }
   b->end = now;

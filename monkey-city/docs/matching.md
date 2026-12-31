@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-31: 1,985 game functions (671.6 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-31: 2,084 game functions (744.3 KB) match byte for byte, and 5,671
 library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
 apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
@@ -64,6 +64,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `SkipBattle.cpp`, `TileReward.cpp`, `SpecialItems.cpp` | skipping a battle, paying the reward, the items of chests and their bonuses |
 | `TowerFactory.cpp`, `Factories.cpp`, `BaseFactory.cpp`, `BloonAbilityFactory.cpp` | towers, bloons and abilities from their files ([loaders.md](loaders.md)), making and upgrading towers ([upgrades.md](upgrades.md)) |
 | `WeaponFactory.cpp`, `WeaponTaskNode.cpp`, `UpgradeFactory.cpp` | weapons, their tasks and movements, and upgrades from their files ([weapon-files.md](weapon-files.md)); `ReadTask` 0x6f8854 (30.5 KB) is the largest match so far |
+| `BuildingDefinitionFactory.cpp`, `BuildingDefinition.cpp`, `ResourceBuildingUpgradeFactory.cpp`, `TowerBuildingUpgradeFactory.cpp`, `BloonResearch.cpp`, `BloonResearchFactory.cpp`, `SpecialMissionFactory.cpp`, `KnowledgeBountyFactory.cpp` | files of the city: buildings and where they stand, upgrades, research, special missions, Knowledge bounties. `CBuildingDefinitionFactory::Load` 0x6c4ebc is 16.3 KB |
 | `GameRuleFactory.cpp`, `GameSetupFactory.cpp`, `RoundFactory.cpp`, `KnowledgeFactory.cpp`, `TowerModifierReader.cpp` | rules, setup and rounds of a game mode ([battle-files.md](battle-files.md)); Monkey Knowledge and tower modifiers ([knowledge.md](knowledge.md)) |
 | `JsonReader.cpp`, `JsonPropertyReader.cpp`, `FlagStringConvertor.cpp` | `JSON_PropertyReader`: values by name or index, with adjustments put on top |
 | `StatusEffect.cpp`, `StatusEffects.cpp`, `BeeSting.cpp`, `NapalmStatusEffect.cpp`, `StunStatusEffect.cpp`, `DazeStatusEffect.cpp`, `ContestedTerritoryStatusEffect.cpp`, `CrippleMOABEffect.cpp`, `DamageMultiplierStatusEffect.cpp`, `GlueStatusEffect.cpp`, `IceStatusEffect.cpp`, `ModifySpeedStatusEffect.cpp`, `MoveOnCurveStatusEffect.cpp`, `MoveToPathStatusEffect.cpp` | what a shot leaves on a bloon ([status-effects.md](status-effects.md)) |
@@ -328,6 +329,19 @@ What usually decided the last differing words:
 - **A string argument that isn't destroyed after the call**: the called function was visible, so it is `inline` in a header.
 - **Zeroing of a map's whole node** that isn't cut short: the value has a constructor of its own. With an implicit one, clang zeroes the
   value apart. Marking the constructor `inline` raises the size limit for inlining it.
+- **A loop counter kept apart from its `+ 1`** (`add w26,w25,#1`): the loop runs `for (int i = 1; i <= n; ++i)` and the body uses `i`.
+- **A constructor inlined as zeroing, then a call with (this, text), and a handler that joins the code again before the destructor**:
+  `Archive a; try { a.Open(text); a >> value; } catch (X &) {}` in the body itself. A helper function puts the object elsewhere in the frame.
+- **Copy assignment (`assign`) where a move would do**: the class declares its destructor.
+- **The rest of a long loop body behind a check**: `if (known) continue;` and a nested `if` give the same instructions but other
+  registers and landing pads. Try it early for a large loop.
+- **`b.eq` against the vector's end instead of `b.hs`** in `push_back`: the argument is a named variable (`const T &`), so the element
+  type is the variable's type, enums included. A temporary gives `b.hs`.
+- **`cmp begin, end` with `begin` first** is `empty()`, `size() == 0` compares the other way around.
+- **A map walk that copies the iterator before the climb** is `it++`, not `++it`.
+- **An element's struct of two ints moved as one 64-bit register**: it is copied first, then added to (`GridPoint(p) + GridPoint(x, y)`).
+- **Tools:** `trc.py` and `trace.py` (in the project files, `match-tools`) run a function's instructions without its branches and list the calls with the
+  texts and stack offsets of their arguments: JSON keys that the compiler wrote as numbers, and a wrong order of the variables.
 
 ## Start-up code
 Nearly every file of the game has a function that fills the constants of the headers it includes (`_GLOBAL__sub_I_<file>`), at

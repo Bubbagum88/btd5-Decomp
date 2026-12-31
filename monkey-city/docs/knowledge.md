@@ -50,6 +50,13 @@ Levels past 15 are ignored.
 * Doubles are converted to float with `fcvt`. Tower names go through a flag table (reader 0x6831f8),
   assumed to be the tower-type table (flag-tables.md, 0x687940).
 
+## Bounty file (`CMonkeyKnowledgeBountyFactory::Load`, 0x6d41e0)
+
+For each object in `Data`: `_ID` (`mkp`, `wkp`, `amkp`, `rhs`, `boosts`, `crates`, `boss_abilities`, `cash`, `bloonstones` or
+`secret`), `requiredLevel`, and `rewards`, a JSON text that an archive reads into the 0x190-byte reward record (0x67657c). A text
+that the archive can't read leaves the record as it is. `GetTypes(level)` 0x6d4114 gives every kind with
+`requiredLevel <= level`.
+
 ## Fold into the battle rules (0xad8f08)
 
 While building the battle `CGameRules` (screen+0x690, later systems+0x1b8), the screen walks the
