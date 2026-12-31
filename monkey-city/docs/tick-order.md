@@ -28,7 +28,7 @@ Differences from BTD5 (0x39fc80):
 | Game data (clock) pointer | `systems+0x188`, clock double `+0x18`, run flag `+0x20` | `systems+0x1B0`, clock double `+0x10`, run flag `+0x18` (`GameData::AdvanceClock` 0x7f3a34) |
 
 With no `ClearDeadTargets`, a projectile's target pointer (`+0x280` in BTD5) is not nulled when its
-bloon is popped or leaks; what the projectile does with it then was not traced.
+bloon is popped or leaks. (The function exists, 0x775e60, but only the clean-up of a battle, 0x6a1a60, calls it.) What the projectile does with it then was not traced.
 
 ## 2. Weapon tasks (0x775a58)
 

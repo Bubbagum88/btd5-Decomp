@@ -20,7 +20,7 @@ the table says otherwise. Nothing was checked in the running game. The BTD5 vers
 | Harpoon | Holds one bloon, with a line from where it was fired. A hit uses pierce but fires no subtasks; those are fired at the held bloon when it arrives. | `Harpoon.cpp`, `Fire` 0xa38af8: load order |
 | Overclock | The player picks a tower, the subtasks are fired there. | `OverclockTowerTask.cpp` |
 | Boost | Also fires the weapon. Its cooldown is reset; the reload clock is set to cooldown - 30. | `TowerBoostTask.cpp` |
-| Restore ammunition | `amount` goes to the first weapon that uses ammunition, or one by one to the weapons that aren't full, or to a fixed weapon. | `RestoreAmmoTask.cpp` |
+| Restore ammunition | `amount` goes to the first automatic weapon, or one by one to the weapons that aren't full, or to a fixed weapon. | `RestoreAmmoTask.cpp` |
 | Launch aircraft | At most `most` living ones per tower. They copy the side and get a seed from the tower. With a path they spread evenly along it. | `LaunchAircraftTask.cpp`, 0xa3940c differs |
 | Change terrain | Towers can stand on a circle or an area. They go when the tower that made it goes. Its subtasks are fired at each tower placed there. | `ChangeTerrainTask.cpp`, 0xa32d38 differs |
 | Make a tower | Copies the side, and optionally upgrades. Its time counts only while a round is on, unless the weapon runs between rounds. Fires subtasks when the time is up. | `CreateTowerTask.cpp` |

@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-30: 1411 functions (357.4 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-30: 1512 functions (387.8 KB) match byte for byte, and 5,671
 library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
@@ -59,7 +59,8 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `JsonReader.cpp` | `JSON_PropertyReader`: values by name or index, with adjustments put on top |
 | `StatusEffect.cpp`, `StatusEffects.cpp`, `BeeSting.cpp`, `NapalmStatusEffect.cpp`, `StunStatusEffect.cpp`, `DazeStatusEffect.cpp`, `ContestedTerritoryStatusEffect.cpp`, `CrippleMOABEffect.cpp`, `DamageMultiplierStatusEffect.cpp`, `GlueStatusEffect.cpp`, `IceStatusEffect.cpp`, `ModifySpeedStatusEffect.cpp`, `MoveOnCurveStatusEffect.cpp`, `MoveToPathStatusEffect.cpp` | what a shot leaves on a bloon ([status-effects.md](status-effects.md)) |
 | `RegenStatusEffect.cpp`, `ShredBloon.cpp`, `VacStatusEffect.cpp`, `WeaponStatusEffect.cpp`, `ViralFrostStatusEffect.cpp` | regrow, Bloonchipper, vacuum, effects that fire weapons, viral frost |
-| `Path.cpp`, `SparseGraph.cpp` | the track as a graph, positions on it |
+| `Path.cpp`, `SparseGraph.cpp`, `SparseGraphHelper.cpp`, `DepthFirstPathFinder.cpp`, `PathManager.cpp`, `PathModifierFactory.cpp` | the track as a graph, its loader, positions on it, entrances and how they change ([tracks.md](tracks.md)) |
+| `Weapon.cpp`, `WeaponSlot.cpp`, `WeaponTaskManager.cpp`, `EventManager.cpp`, `BloonEffects.cpp` | when a tower's weapons fire, ammunition, banks; events ([weapons.md](weapons.md)) |
 | `WeaponTask.cpp`, `ApplyDamageTask.cpp`, `MultiFireTask.cpp`, `AreaOfEffectTask.cpp`, `DamageSpreadTask.cpp`, `RayIntersectionTask.cpp`, `ApplyStatusEffectTask.cpp`, `TimerFireTask.cpp`, `RandomFireTask.cpp`, `TargetingFilter.cpp`, `Line.cpp` and the other `*Task.cpp` | what a shot does ([weapon-tasks.md](weapon-tasks.md)) |
 | `BloonAbility.cpp`, `SpawnBloonAbility.cpp`, `StunTowersAbility.cpp`, `SlowTowersAbility.cpp`, `ShieldAbility.cpp`, `BossHealth.cpp` | boss abilities ([bosses.md](bosses.md)) |
 | `Projectile.cpp`, `ForwardMovement.cpp`, `GoToTargetMovement.cpp`, `MotionCurveMovement.cpp`, `MoveToTouchMovement.cpp`, `RotateAroundTowerMovement.cpp`, `TargetMovement.cpp`, `ReturnToSenderMovement.cpp`, `BeeMovement.cpp`, `BeeSwarmMovement.cpp`, `WeaponTaskMovement.cpp` | projectiles: pierce, hits, how they end; every way they move ([projectiles.md](projectiles.md)) |
@@ -96,6 +97,8 @@ Same logic, not the same bytes yet (`NEAR`):
 | `CHarpoon::Fire` 0xa38af8, `CChainWeaponTask::Update` 0xa31e54, `CRBELimitedProjectile::Clone` 0xa3e158 | order of loads or blocks |
 | `CSacrificeTask::EnableWeapons` 0xa40a04, `CApplyTowerModifierTask::Fire` 0xa2f2ac | 2 and 1 |
 | `CRandomFireTask::Shoot` 0xa3eb80 | 14, two registers swapped, direction of one counter |
+| `CWeapon::GetMuzzle` 0x8ead78, `Fire` 0x8eae8c, `CEventManager::Send` 0xbaf478 | 6 and 4; order of instructions |
+| `CSparseGraphHelper::Load` 0xa44df8 | 5, when the y of a point is loaded |
 | `CBloonSpawnedEventWeaponTask::On` 0xa30f14 (thunk) | 52, how `this` is adjusted |
 
 Seen on the way:
@@ -270,6 +273,14 @@ Template names can have the wrong type arguments: `map<string,int>` and
 `map<string,float>` compile to the same bytes. zlib was tried and does not match with
 these flags. Lua, curl, libjpeg are not done. TinyXML++ is partly
 done: the game's copy is a newer version, and functions that throw hold its line numbers.
+- **Destructors.** An implicit one, an inline `{}` and one in the `.cpp` file inline their bases differently.
+- **`std::map::find`** and a test of the result in the same function compare with `end()` twice; an inline `const` helper that
+  returns the value or 0 compares once.
+- **Alloca order** (stack offsets of temporaries) follows the order of blocks in the source, code order needn't: swap
+  `if`/`else` or `case` blocks when only offsets differ.
+- **`unsigned long n = v.size();`** before the test keeps the `asr` apart from the `cmp`.
+- **Copying a small struct with `ldr q0`** needs a type without constructors.
+- **Queue loops.** `for (; !q.empty(); q.pop_front())` and `while` with a pop at the end differ in the block-size compare.
 
 ## What is left
 | Part | Functions | Bytes |
