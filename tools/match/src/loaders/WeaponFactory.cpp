@@ -57,19 +57,6 @@ struct ColourRatio {
 };
 unsigned FindSound(const std::string &name);  // 0x7689b4
 
-// What a weapon can and can't aim at.
-unsigned CWeaponFactory::ReadTargetingFilter(const json_spirit::mObject &object, CTargetingFilter &filter, int mode) {
-  unsigned long value = 0;
-  CBloonFactory *bloons = Battle()->bloonTypes;
-  reader.SetObject(object);
-  if (reader.TryRead(value, "TowerType", *Battle()->towerTypes, 0)) filter.Add(1, FilterRule(kFilterType, value, mode));
-  if (reader.TryRead(value, "BloonType", *bloons, 0)) filter.Add(1, FilterRule(kFilterType, value, mode));
-  if (reader.TryRead(value, "StatusEffect", *bloons, 1)) filter.Add(1, FilterRule(kFilterStatus, value, mode));
-  if (reader.TryRead(value, "StatusImmunity", *bloons, 1)) filter.Add(1, FilterRule(kFilterStatusImmunity, value, mode));
-  if (reader.TryRead(value, "DamageImmunity", *this, 1)) filter.Add(1, FilterRule(kFilterDamageImmunity, value, mode));
-  return value;
-}
-
 SWeaponInfo *CWeaponFactory::Create(const json_spirit::mObject &object) {
   try {
     reader.SetObject(object);
@@ -174,17 +161,17 @@ SWeaponInfo *CWeaponFactory::Create(const json_spirit::mObject &object) {
   return 0;
 }
 
-void CWeaponFactory::ReadTasks(json_spirit::mArray tasks, WeaponTaskNode *under) {
-  reader.SetArray(tasks);
-  for (unsigned i = 0; i < tasks.size(); ++i) {
-    reader.SetArray(tasks);
-    json_spirit::mObject task;
-    reader.ReadElement(task, i);
-    WeaponTaskNode *node = new WeaponTaskNode;
-    reader.SetObject(task);
-    ReadTask(task, node, false, 0);
-    under->children.push_back(node);
-  }
+// What a weapon can and can't aim at.
+unsigned CWeaponFactory::ReadTargetingFilter(const json_spirit::mObject &object, CTargetingFilter &filter, int mode) {
+  unsigned long value = 0;
+  CBloonFactory *bloons = Battle()->bloonTypes;
+  reader.SetObject(object);
+  if (reader.TryRead(value, "TowerType", *Battle()->towerTypes, 0)) filter.Add(1, FilterRule(kFilterType, value, mode));
+  if (reader.TryRead(value, "BloonType", *bloons, 0)) filter.Add(1, FilterRule(kFilterType, value, mode));
+  if (reader.TryRead(value, "StatusEffect", *bloons, 1)) filter.Add(1, FilterRule(kFilterStatus, value, mode));
+  if (reader.TryRead(value, "StatusImmunity", *bloons, 1)) filter.Add(1, FilterRule(kFilterStatusImmunity, value, mode));
+  if (reader.TryRead(value, "DamageImmunity", *this, 1)) filter.Add(1, FilterRule(kFilterDamageImmunity, value, mode));
+  return value;
 }
 
 // Shows what the skin has in place of the sprite, and keeps what there was.
@@ -285,10 +272,20 @@ void CWeaponFactory::GetTasks(CWeapon *weapon, std::vector<CWeaponTask *> &out) 
     if (out[i]) out[i]->systems = weapon->systems;
 }
 
-// Only fills the cache of upgraded trees.
-void CWeaponFactory::Prepare(CWeapon *weapon) {
-  std::vector<CWeaponTask *> tasks;
-  GetTasks(weapon, tasks);
+void CWeaponFactory::GetChildren(const CWeaponTask *task, std::vector<CWeaponTask *> &out,
+                                 const CEnabledSubtaskFilter *enabled) {
+  CEnabledSubtaskFilter filter(enabled ? *enabled : task->enabled);
+  EnableSubtasks(task->modifiers, filter, task->source.type.slot, SubtaskPath(task->path));
+  GetTasks(task->source, task->path, out, &filter);
+  for (unsigned i = 0; i < out.size(); ++i)
+    if (out[i]) out[i]->systems = task->systems;
+}
+
+SWeaponInfo *CWeaponFactory::GetInfo(const unsigned long &tower, const unsigned &weapon) {
+  std::string towerName;
+  towerName = Battle()->towerTypes->Name(0, tower);
+  std::string name = Name(0, weapon);
+  return GetInfo(towerName + "/" + name + ".weapon");
 }
 
 void CWeaponFactory::GetTasks(const CWeaponTask::Source &source, const SubtaskPath &path, std::vector<CWeaponTask *> &out,
@@ -315,22 +312,6 @@ void CWeaponFactory::GetTasks(const CWeaponTask::Source &source, const SubtaskPa
       out.push_back(t);
     }
   }
-}
-
-void CWeaponFactory::GetChildren(const CWeaponTask *task, std::vector<CWeaponTask *> &out,
-                                 const CEnabledSubtaskFilter *enabled) {
-  CEnabledSubtaskFilter filter(enabled ? *enabled : task->enabled);
-  EnableSubtasks(task->modifiers, filter, task->source.type.slot, SubtaskPath(task->path));
-  GetTasks(task->source, task->path, out, &filter);
-  for (unsigned i = 0; i < out.size(); ++i)
-    if (out[i]) out[i]->systems = task->systems;
-}
-
-SWeaponInfo *CWeaponFactory::GetInfo(const unsigned long &tower, const unsigned &weapon) {
-  std::string towerName;
-  towerName = Battle()->towerTypes->Name(0, tower);
-  std::string name = Name(0, weapon);
-  return GetInfo(towerName + "/" + name + ".weapon");
 }
 
 void CWeaponFactory::UpgradeTasks(json_spirit::mArray &changes, WeaponTaskNode *tasks, const CWeaponTask::Source &source) {
@@ -388,6 +369,19 @@ void CWeaponFactory::UpgradeTasks(json_spirit::mArray &changes, WeaponTaskNode *
     }
   }
   delete path;
+}
+
+void CWeaponFactory::ReadTasks(json_spirit::mArray tasks, WeaponTaskNode *under) {
+  reader.SetArray(tasks);
+  for (unsigned i = 0; i < tasks.size(); ++i) {
+    reader.SetArray(tasks);
+    json_spirit::mObject task;
+    reader.ReadElement(task, i);
+    WeaponTaskNode *node = new WeaponTaskNode;
+    reader.SetObject(task);
+    ReadTask(task, node, false, 0);
+    under->children.push_back(node);
+  }
 }
 
 CWeaponTaskMovement *CWeaponFactory::ReadMovement(CWeaponTaskMovement *old, unsigned operation) {
@@ -1293,6 +1287,12 @@ void CWeaponFactory::ApplyUpgrade(CWeapon *weapon, const json_spirit::mObject &c
     }
     } catch (JSON_PropertyException &) {
   }
+}
+
+// Only fills the cache of upgraded trees.
+void CWeaponFactory::Prepare(CWeapon *weapon) {
+  std::vector<CWeaponTask *> tasks;
+  GetTasks(weapon, tasks);
 }
 
 void CWeaponFactory::SetSkin(SProjectileSkinInfo *s) {

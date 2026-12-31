@@ -38,6 +38,7 @@
 // MATCH 0x3c09d0 _ZNSt6__ndk112__hash_tableINS_17__hash_value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEP14SGameRulesInfoEENS_22__unordered_map_hasherIS7_SA_NS_4hashIS7_EELb1EEENS_21__unordered_map_equalIS7_SA_NS_8equal_toIS7_EELb1EEENS5_ISA_EEE25__emplace_unique_key_argsIS7_JRKNS_21piecewise_construct_tENS_5tupleIJRKS7_EEENSP_IJEEEEEENS_4pairINS_15__hash_iteratorIPNS_11__hash_nodeISA_PvEEEEbEERKT_DpOT0_
 // MATCH 0x3c0e14 _ZNSt6__ndk110unique_ptrINS_11__hash_nodeINS_17__hash_value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEP14SGameRulesInfoEEPvEENS_22__hash_node_destructorINS6_ISD_EEEEED2Ev
 // MATCH 0x3c0e50 _ZNSt6__ndk112__hash_tableINS_17__hash_value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEP14SGameRulesInfoEENS_22__unordered_map_hasherIS7_SA_NS_4hashIS7_EELb1EEENS_21__unordered_map_equalIS7_SA_NS_8equal_toIS7_EELb1EEENS5_ISA_EEE8__rehashEm
+// MATCH 0x36c790 _ZNSt6__ndk113__vector_baseINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEED2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
@@ -86,6 +87,18 @@ public:
 
 CGameRuleFactory::CGameRuleFactory() : CBaseFactory<SGameRulesInfo, CGameRules>(DataPtr()), base(0), copiesBase(true), adjusting(false) {
   SetFolder("Assets/JSON/GameModeDefinitions/");
+}
+
+SGameRulesInfo *CGameRuleFactory::ApplyAdjustment(const json_spirit::mObject &object) {
+  if (base) {
+    reader.optional = true;
+    adjusting = true;
+    Create(object);
+    adjusting = false;
+    reader.optional = false;
+    return base;
+  }
+  return 0;
 }
 
 SGameRulesInfo *CGameRuleFactory::Create(const json_spirit::mObject &object) {
@@ -249,18 +262,6 @@ SGameRulesInfo *CGameRuleFactory::Create(const json_spirit::mObject &object) {
     Logger::Get().Log("Game/Factories/GameRuleFactory.cpp", __PRETTY_FUNCTION__, 0x158, e.what());
   }
   return info;
-}
-
-SGameRulesInfo *CGameRuleFactory::ApplyAdjustment(const json_spirit::mObject &object) {
-  if (base) {
-    reader.optional = true;
-    adjusting = true;
-    Create(object);
-    adjusting = false;
-    reader.optional = false;
-    return base;
-  }
-  return 0;
 }
 
 CGameRules *CGameRuleFactory::Instantiate(SGameRulesInfo *info, int32) {

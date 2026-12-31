@@ -11,6 +11,7 @@
 // MATCH 0x4ae4e0 _ZN15CGameRewardData3AddERKS_
 // MATCH 0x4ae984 _ZN15CGameRewardData11CreateIconsER19CGameSystemPointersRKN5boost10shared_ptrI5CFontEEf
 // MATCH 0x4b0128 _ZN15CGameRewardData16CreateRewardIconER19CGameSystemPointersN5boost10shared_ptrI5CFontEENSt6__ndk112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEESC_SC_5CRGBAf
+// MATCH 0x363b6c _ZN5boost10shared_ptrI5CFontED2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
