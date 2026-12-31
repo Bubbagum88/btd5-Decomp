@@ -62,6 +62,7 @@
 #include "../bloon/string_helper.h"
 #include "game_hud_screen.h"
 #include "game_screen.h"
+#include "info_box_pop_up.h"
 #include "input.h"
 #include "math_helper.h"
 #include "network_events.h"
@@ -139,20 +140,13 @@ struct STowerUpgradeData : public IScreenData {
 struct SBloonSpawningData : public IScreenData {
   CBasePositionableObject *button;
 };
-struct SInfoBoxPopUpData : public IScreenData {
-  SInfoBoxPopUpData();                             // 0x674788
-  virtual ~SInfoBoxPopUpData();                    // 0x59a354
-  int unknown8;
-  CColour colour;
-  void *unknown10[0x20];
-};
 struct SShopPopUpData : public SInfoBoxPopUpData {
   int unknown110;
   bool unknown114;
 };
-class CTowerUpgradeMenu : public CBaseScreen {
+class CTowerUpgradeMenu : public CBloonsBaseScreen {
 public:
-  char pad158[0x448];
+  char pad188[0x418];
   bool onRight;                                    // +0x5a0
 };
 

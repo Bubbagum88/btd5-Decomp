@@ -1,6 +1,6 @@
 // CAbilitySelectionButton: the button of an activated ability in a battle.
 // MATCH 0x4bf764 _GLOBAL__sub_I_AbilitySelectionButton.cpp
-// MATCH 0x4bfca8 _ZN23CAbilitySelectionButtonC2EP11SSpriteInfoRKN5boost10shared_ptrI5CFontEERKNSt6__ndk13setIP7CWeaponNS8_4lessISB_EENS8_9allocatorISB_EEEE
+// MATCH 0x4bfca8 _ZN23CAbilitySelectionButtonC2EP11SSpriteInfoN5boost10shared_ptrI5CFontEERKNSt6__ndk13setIP7CWeaponNS6_4lessIS9_EENS6_9allocatorIS9_EEEE
 // MATCH 0x4bfeb8 _ZNSt6__ndk13setIP7CWeaponNS_4lessIS2_EENS_9allocatorIS2_EEED2Ev
 // MATCH 0x4bfec0 _ZN23CAbilitySelectionButtonD2Ev
 // MATCH 0x4bff14 _ZN23CAbilitySelectionButtonD0Ev
@@ -31,7 +31,7 @@
 static const float kCooldownRadius = 10;
 static const UColour kCooldownColour = {0xc00000ff};
 
-CAbilitySelectionButton::CAbilitySelectionButton(SSpriteInfo *info, const boost::shared_ptr<CFont> &font, const std::set<CWeapon *> &a)
+CAbilitySelectionButton::CAbilitySelectionButton(SSpriteInfo *info, boost::shared_ptr<CFont> font, const std::set<CWeapon *> &a)
     : icon(0), countText(0), ready(0), abilities(a) {
   icon = new CSprite(0, 0, info, false);
   icon->SetParent(this);

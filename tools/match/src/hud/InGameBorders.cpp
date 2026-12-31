@@ -1,7 +1,7 @@
 // The wooden borders beside the map on a tablet.
 // MATCH 0x5dad9c _GLOBAL__sub_I_InGameBorders.cpp
 // MATCH 0x5db2e8 _ZN14CInGameBordersC2EP19CGameSystemPointers
-// MATCH 0x5db3a0 _ZN17CBloonsBaseScreenD2Ev
+// MATCH 0x5db3a0 _ZN14CInGameBordersD2Ev
 // MATCH 0x5db430 _ZN14CInGameBordersD0Ev
 // MATCH 0x5db4c8 _ZN14CInGameBorders4DrawEv
 // MATCH 0x5db544 _ZN14CInGameBorders4InitEP11IScreenData
@@ -18,6 +18,8 @@
 
 CInGameBorders::CInGameBorders(CGameSystemPointers *s)
     : CBloonsBaseScreen("InGameBorders", s), shown(false), screen(0), left(0), right(0), leftFill(0), rightFill(0) {}
+
+CInGameBorders::~CInGameBorders() {}
 
 void CInGameBorders::Init(IScreenData *data) {
   CBaseScreen::Init(data);

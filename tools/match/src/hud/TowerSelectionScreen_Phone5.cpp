@@ -263,7 +263,7 @@ void CTowerSelectionScreen_Phone5::UpdateStates(CDynamicScroller *list) {
 }
 
 void CTowerSelectionScreen_Phone5::Uninit() {
-  CBloonsBaseScreen::Uninit();
+  CBaseScreen::Uninit();
 #define DELETE(p) \
   if (p) { \
     delete p; \

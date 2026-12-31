@@ -3,6 +3,7 @@
 #pragma once
 #include <boost/random/linear_congruential.hpp>
 #include <map>
+#include <set>
 #include <string>
 #include <vector>
 #include "../bloon/flag_string_convertor.h"
@@ -27,6 +28,7 @@ public:
   CWeapon *GetWeapon() const;                      // 0x4befc4
   void *vtable;
   CWeapon *weapon;                                 // +0x8
+  bool IsEnabled() const { return enabled; }
   bool enabled;                                    // +0x10
   int index;
 };
@@ -147,6 +149,12 @@ public:
 #undef V
   virtual void Fire(void *target);                 // slot 14
   CBaseTower *GetTower() const;                    // 0x531380
+  unsigned GetType() const { return type; }
+  bool IsActive() const {
+    CBaseTower *tower = GetTower();
+    CWeaponSlot *slot = tower->GetSlot(const_cast<CWeapon *>(this));
+    return tower->modifiers.IsWeaponActive(slot->IsEnabled(), tower->IndexOf(slot), slot);
+  }
   float GetCooldown() const {
     return manual ? tower->GetModifiers().GetAbilityCooldown(cooldown) : tower->GetModifiers().GetCooldown(cooldown);
   }
@@ -157,7 +165,7 @@ public:
   char pad38[0x18];
   CBaseTower *tower;                               // +0x50
   int state;                                       // +0x58
-  int unknown5c;
+  unsigned type;                                   // +0x5c, a number
   float cooldownLeft;                              // +0x60
   char pad64[0x8b];
   bool manual;                                     // +0xef, the player fires it
@@ -283,6 +291,8 @@ public:
   bool TakeFreeTower(unsigned long type);          // 0x471444
   int CountFreeTowers(unsigned long type);         // 0x45f804
   void SpendCash(double cash);                     // 0x4713f0
+  void SetAgentsOffset(float v) { agentsOffset = v; }
+  void SetAbilitiesOffset(float v) { abilitiesOffset = v; }
   const SPreferredMonkeyInfo *GetPreferredMonkey() const;  // 0x4719e8
 
   char pad0[0x78];
@@ -299,6 +309,7 @@ public:
   int side;                                        // +0x1a8, of a co-op game
   char pad1ac[0xc8];
   float shopOffset;                                // +0x274, how far the tower shop is scrolled
+  float agentsOffset, abilitiesOffset;             // +0x278, and the two lists of the ability bar
 };
 class CPlayerProfile {
 public:
@@ -372,6 +383,8 @@ public:
 class CRoundManager {
 public:
   bool IsOver() const;                             // 0x4312b4, all bloons of the round came
+  char pad0[0x34];
+  bool running;                                    // +0x34
 };
 class CBossManager {
 public:
@@ -393,6 +406,19 @@ public:
   char pad0[0xd0];
   CBaseTower *tower;                               // +0xd0
 };
+
+// The weapons that the player fires, by their type.
+class CManualWeaponManager {
+public:
+  char pad0[0x38];
+  std::map<unsigned, std::set<CWeapon *> > weapons;  // +0x38
+};
+class CWeaponFactoryBase {
+public:
+  virtual ~CWeaponFactoryBase();
+  char pad8[0x78];
+};
+class CWeaponFactory : public CWeaponFactoryBase, public CFlagStringConvertor {};
 
 class CGameSystemPointers {
 public:
@@ -421,9 +447,11 @@ public:
   CRoundManager *rounds;       // +0xf8
   CPathManager *paths;         // +0x100
   CAircraftManager *aircraft;  // +0x108
-  char pad110[0x28];
+  CManualWeaponManager *manualWeapons;  // +0x110
+  char pad118[0x20];
   CTowerFactory *towerFactory; // +0x138
-  char pad140[0x40];
+  CWeaponFactory *weaponFactory;  // +0x140
+  char pad148[0x38];
   CPlayerProfile *profile;     // +0x180
   CGameData *mode;             // +0x188
   CGameRules *rules;           // +0x190

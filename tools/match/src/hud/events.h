@@ -87,6 +87,26 @@ class CTowerRemovedEvent : public CBaseTowerEvent {
 public:
   CTowerRemovedEvent(CBaseTower *t) : CBaseTowerEvent(t) {}
 };
+class CTowerSpawnedEvent : public CBaseTowerEvent {
+public:
+  CTowerSpawnedEvent(CBaseTower *t) : CBaseTowerEvent(t) {}
+};
+// A tower got an ability or lost it.
+class CTowerAddedManualWeaponEvent : public CBaseTowerEvent {
+public:
+  class CWeapon *weapon;       // +0x10
+};
+class CTowerRemovedManualWeaponEvent : public CBaseTowerEvent {
+public:
+  CWeapon *weapon;             // +0x10
+};
+class CTowerPurchaseAgentEvent : public IEvent {};
+class CTowerLeveledUpEvent : public IEvent {
+public:
+  int level;                   // +0x8
+  unsigned long type;          // +0x10
+  unsigned long unknown18;
+};
 class CTowerMovedEvent : public CBaseTowerEvent {
 public:
   CTowerMovedEvent(CBaseTower *t, bool c, float x) : CBaseTowerEvent(t), carried(c), fromX(x) {}

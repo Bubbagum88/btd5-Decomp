@@ -16,7 +16,7 @@ class CTowerSelectionButtons : public CBaseScrollerItem {
 public:
   // `price` is drawn over the tower and belongs to this afterwards.
   CTowerSelectionButtons(unsigned long type, SSpriteInfo *icon, SSpriteInfo *box, const std::string &file, const std::string &name,
-                         const boost::shared_ptr<CFont> &font, CBasePositionableObject *price, CGameSystemPointers *systems);  // 0x5244c4
+                         boost::shared_ptr<CFont> font, CBasePositionableObject *price, CGameSystemPointers *systems);  // 0x5244c4
   virtual ~CTowerSelectionButtons();               // 0x524cec
   virtual void Draw(bool withChildren);            // 0x5250f4
   virtual void Update(const float &dt);            // 0x524e74

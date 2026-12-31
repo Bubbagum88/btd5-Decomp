@@ -1,6 +1,6 @@
 // CTowerSelectionButtons: a tower in the shop of a battle.
 // MATCH 0x523f80 _GLOBAL__sub_I_TowerSelectionButtons.cpp
-// MATCH 0x5244c4 _ZN22CTowerSelectionButtonsC2EmP11SSpriteInfoS1_RKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEESA_RKN5boost10shared_ptrI5CFontEEP23CBasePositionableObjectP19CGameSystemPointers
+// MATCH 0x5244c4 _ZN22CTowerSelectionButtonsC2EmP11SSpriteInfoS1_RKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEESA_N5boost10shared_ptrI5CFontEEP23CBasePositionableObjectP19CGameSystemPointers
 // MATCH 0x524cec _ZN22CTowerSelectionButtonsD2Ev
 // MATCH 0x524e5c _ZN22CTowerSelectionButtonsD0Ev
 // MATCH 0x524e74 _ZN22CTowerSelectionButtons6UpdateERKf
@@ -27,7 +27,7 @@
 inline Vec2 Rounded(const Vec2 &v) { return Vec2(RoundToInteger(v.x), RoundToInteger(v.y)); }
 
 CTowerSelectionButtons::CTowerSelectionButtons(unsigned long t, SSpriteInfo *iconInfo, SSpriteInfo *boxInfo, const std::string &f,
-                                               const std::string &n, const boost::shared_ptr<CFont> &font,
+                                               const std::string &n, boost::shared_ptr<CFont> font,
                                                CBasePositionableObject *p, CGameSystemPointers *s)
     : systems(s), showsBox(true), cross(0), lock(0), icon(0), box(0), price(0), preferredIn(0), preferredOut(0), type(0),
       unknown16c(false), freeOwned(0), freeHere(0), normalIcon(0), greyIcon(0) {

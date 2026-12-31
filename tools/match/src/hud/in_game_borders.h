@@ -13,7 +13,7 @@ struct SInGameBordersData : public IScreenData {
 class CInGameBorders : public CBloonsBaseScreen {
 public:
   CInGameBorders(CGameSystemPointers *systems);    // 0x5db2e8
-  virtual ~CInGameBorders() {}                     // 0x5db3a0
+  virtual ~CInGameBorders();                       // 0x5db3a0
   virtual void Init(IScreenData *data);            // 0x5db544
   virtual void Uninit();                           // 0x5db954
   virtual void Draw();                             // 0x5db4c8

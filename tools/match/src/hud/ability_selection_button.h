@@ -14,12 +14,13 @@ struct SSpriteInfo;
 // One button stands for the same ability of all the towers that have it.
 class CAbilitySelectionButton : public CBaseScrollerItem {
 public:
-  CAbilitySelectionButton(SSpriteInfo *icon, const boost::shared_ptr<CFont> &font, const std::set<CWeapon *> &abilities);  // 0x4bfca8
+  CAbilitySelectionButton(SSpriteInfo *icon, boost::shared_ptr<CFont> font, const std::set<CWeapon *> &abilities);  // 0x4bfca8
   virtual ~CAbilitySelectionButton();              // 0x4bfec0
   virtual void Draw(bool withChildren);            // 0x4bff70
   virtual void Update(const float &dt);            // 0x4c00e8
 
   void Use();                                      // 0x4bffc4
+  unsigned GetReady() const { return ready; }
   void UseFirstReady();                            // 0x4bffc8
   void UpdateCooldown();                           // 0x4c0370
 
