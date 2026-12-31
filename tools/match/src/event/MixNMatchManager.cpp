@@ -1,4 +1,5 @@
 // The Mix 'n' Match event: its map and prizes by cycle.
+// MATCH 0x419a74 _GLOBAL__sub_I_MixNMatchManager.cpp
 // MATCH 0x41a43c _ZN17CMixNMatchManagerC2Ev
 // MATCH 0x41a4b4 _ZN17CMixNMatchManagerD2Ev
 // MATCH 0x41a610 _ZN17CMixNMatchManagerD0Ev
@@ -54,8 +55,8 @@ extern const char *const kMixNMatchEvent __attribute__((visibility("default")));
 #define LOG(line, ...) Logger::Get().Log(SOURCE, __PRETTY_FUNCTION__, line, __VA_ARGS__)
 #define PROBLEM(line, text) Problem(0, text, SOURCE, __PRETTY_FUNCTION__, line)
 
-static const std::string kDefaultReward = "monkeyMoney_100";
-static const std::string kDefaultTrack = "monkey_lane";
+const std::string CMixNMatchManager::kDefaultReward = "monkeyMoney_100";
+const std::string CMixNMatchManager::kDefaultTrack = "monkey_lane";
 
 CMixNMatchManager::CMixNMatchManager() : systems(0), ready(false), active(false), cycles(0) {}
 CMixNMatchManager::~CMixNMatchManager() {}

@@ -102,7 +102,9 @@ struct BattleMode {
   char pad18[0x5c];
   int kind;                    // +0x74
   int event;                   // +0x78, 7 = The Crucible
-  char pad7c[0x74];
+  char pad7c[0x24];
+  int round;                   // +0xa0
+  char pada4[0x4c];
   bool paused;                 // +0xf0
   char padf1[0x67];
   std::vector<Vec2> placed;    // +0x158, where the player puts towers that a tower makes (offset from Monkey City, not checked)

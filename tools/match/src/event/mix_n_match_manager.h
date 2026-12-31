@@ -2,23 +2,8 @@
 // CMixNMatchManager and the methods with a comment "in the binary" have their original names.
 #pragma once
 #include "../boss/game_packet.h"
+#include "game_data.h"
 #include "timed_event_helper.h"
-
-struct SMixNMatchInfo {
-  SMixNMatchInfo(std::string id) : track("monkey_lane"), halloween(false), christmas(false), end(0), id(id), cycle(-1) {}
-  std::string track;
-  bool halloween, christmas;
-  CGameRewardData rewards;                          // +0x20
-  unsigned long end;                                // +0x68, of the cycle
-  std::string id;                                   // +0x70
-  int cycle;                                        // +0x88
-};
-class CGameData {
-public:
-  const SMixNMatchInfo *GetMixNMatch() const;       // 0x471b6c
-  std::string GetMixNMatchId() const;               // 0x471b74
-  long GetMixNMatchCycle() const;                   // 0x471b84
-};
 
 class CMixNMatchManager {
 public:
@@ -54,6 +39,7 @@ public:
     return event ? SpecialTimedEventHelper::GetCycle(event, event->refreshHours) : -1;
   }
 
+  static const std::string kDefaultReward, kDefaultTrack;
   CGameSystemPointers *systems;                     // +0x8
   std::vector<std::vector<std::string>> rewardNames;  // +0x10, by cycle
   std::map<std::string, std::vector<std::string>> trackLists;  // +0x28

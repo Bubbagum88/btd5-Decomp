@@ -251,6 +251,11 @@ public:
   float GetHeight() const { return modifiers.GetPlacementWidth(height); }
   bool CanGo() const { return unknown135 && !unknown136; }
   CBaseTower *GetBase();
+  void SetNeedsWater(bool on) {
+    needsWater = on;
+    if (!made.empty())
+      for (size_t i = 0; i < made.size(); ++i) made[i]->needsWater = on;
+  }
   void MarkChanged() {
     changed = true;
     unsigned n = made.size();
@@ -330,7 +335,7 @@ public:
   boost::random::minstd_rand random; // +0x2e8, of NextRandom
   bool aimChanged;                    // +0x2ec, not sent yet
   bool highlighted;                   // +0x2ed, drawn larger
-  bool needsWater;                    // +0x2ee, cleared when its modifier is gone
+  bool needsWater;                    // +0x2ee, also set for a tower on a plinth of The Crucible; cleared when its modifier is gone
   float highlightScale;               // +0x2f0
   int player;                         // +0x2f4
 };

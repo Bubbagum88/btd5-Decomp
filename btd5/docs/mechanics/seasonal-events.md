@@ -57,3 +57,15 @@ missing there uses the entry `default`.
 - Special building: `addBuilding` 1 always, 2 when the top bit of the next number is set. One of the towers is picked at
   random until one with a special building is found; towers without one are taken out.
 - In the skin event, `skin` only stays on while the settings' normal rewards are on (`settings +0x2c`).
+
+## The Crucible (`btd5_thecrucible`, `CTheCrucibleManager`)
+- One fixed map (`map` of the event), Medium: mode 7, difficulty 1, files `Default/Default.mode`, `Difficulty/Medium.mode`,
+  `special_missions/the_crucible.mode` (`BuildGamePacket` 0x43cb2c). Cycles of `refreshHours` only change the prizes. No rank
+  is needed (`GetEvent` 0x43ae80).
+- The plinths belong to a tower that the game screen holds (+0x888). Its weapon for them has type 0xc4 when the game belongs to
+  the event (the number at `CGameData +0x78` is 7), else 0xc5, so the map works outside the event with another weapon.
+- `PlaceOnPlinth` 0x43cf48: when that weapon is automatic and cooling or ready, it aims at the placed tower, fires at once and
+  starts its cooldown again. The tower and the towers it made are marked (+0x2ee). Towers with a type above 2^45, and the types
+  2^19, 2^20, 2^40 and 2^41, do nothing there. The side (left or right half of the screen) only picks the pictures.
+- While a tower is dragged over a plinth (0x43c5d8) it already has the tower modifier of the weapon's first task of kind 15, so
+  the player sees its range. The modifier goes when the tower leaves the plinth or is placed (0x43c7b4).

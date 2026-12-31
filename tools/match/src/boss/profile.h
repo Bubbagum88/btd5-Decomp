@@ -29,6 +29,9 @@ public:
   void ClearMixNMatchEvent();                       // 0x4891c0
   void SetMixNMatchEvent(std::string id) { mixNMatchEvent = id; }
   std::string GetMixNMatchEvent() const { return mixNMatchEvent; }
+  void ClearCrucibleEvent();                        // 0x489180
+  void SetCrucibleEvent(std::string id) { crucibleEvent = id; }
+  std::string GetCrucibleEvent() const { return crucibleEvent; }
   void ClearBossEvent();                            // 0x48913c
   void Save(CFileSystem *files, bool now, bool upload);  // 0x48ab5c, meaning of the two flags not traced
   void SetBossEvent(std::string id) { bossEvent = id; }
@@ -53,7 +56,8 @@ public:
   int bloonvasionDay;                               // +0x5b0, only cleared here
   int unused5b4;                                    // -1 when a day starts
   int bloonvasionPaid, bloonvasionRounds;           // +0x5b8, the rounds that prizes were given for, and those reached
-  std::string preferredMonkeyEvent, crucibleEvent;  // +0x5c0, order not checked
+  std::string crucibleEvent;                        // +0x5c0
+  std::string unknown5d8;
   char pad5f0[8];
   std::string mixNMatchEvent;                       // +0x5f8
 };
