@@ -169,13 +169,18 @@ const bool TryParse(NKMessageResponseFileStorage &message, const json_spirit::mO
 const bool TryParse(NKEndpointFileOptions &message, const json_spirit::mObject &object);                      // 0x7fdf14
 const bool TryParse(NKMessageResponseFile &message, const json_spirit::mObject &object);                      // 0x7fe3b0
 
-  template <class T> bool Parse(T &message, const std::string &text) {
-    if (text.empty()) return false;
+// 0x7f23e4, 0x802e00, 0x803bf4, 0x8040a8, 0x806058, 0x8073f0
+template <class T> bool Parse(T &message, const std::string &text) {
+  if (text.empty()) return false;
+  try {
     json_spirit::mValue value;
     CJSONWrapper reader(NULL);
     if (!reader.ParseUnencryptedJSONData(text.data(), text.length(), value, true)) return false;
     return TryParse(message, value.get_obj());
+  } catch (const std::exception &) {
+    return false;
   }
+}
 
 std::string GetString(const json_spirit::mObject &object, std::string key);  // 0x7f7b20
 uint64_t GetUInt(const json_spirit::mObject &object, std::string key);       // 0x7f7d3c
@@ -186,4 +191,17 @@ namespace NKJSONCPP {
 bool GetBool(const Json::Value &object, std::string key);                    // 0x7fe56c
 void Write(const NKRequestPushRegister &message, Json::Value &object);       // 0x7fe728
 const bool TryParse(NKResponsePushRegister &message, const Json::Value &object);  // 0x7fe8c4
+
+// 0x81e39c
+template <class T> bool Parse(T &message, const std::string &text) {
+  if (text.empty()) return false;
+  try {
+    Json::Value value;
+    CJSONWrapper reader(NULL);
+    if (!reader.ParseJSONData(text.data(), text.length(), value, true)) return false;
+    return TryParse(message, value);
+  } catch (const std::exception &) {
+    return false;
+  }
+}
 }

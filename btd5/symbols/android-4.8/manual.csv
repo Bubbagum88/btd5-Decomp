@@ -2232,3 +2232,44 @@ addr,name,level
 0x8020cc,HttpCallbackFunctor::OnSuccess,documented
 0x802134,HttpCallbackFunctor::OnFailure,documented
 0x7f80dc,NKJSON::Write,documented
+0x7f6700,NKManager::NKManager,documented
+0x7f6788,NKManager::Init,documented
+0x7f69b4,NKManager::GetSettings,documented
+0x7f6a10,NKManager::GetCrossPromo,documented
+0x7f6a18,NKManager::GetModules,documented
+0x7f6a20,NKManager::GetSecret,documented
+0x7f6a28,NKManager::GetAppID,documented
+0x7f6a30,NKManager::GetSkuID,documented
+0x7f6a38,NKManager::SyncTime,documented
+0x7f6a54,NKManager::RequestTime,documented
+0x7f6b30,NKManager::OnServerTime,documented
+0x7f6bbc,NKManager::GetLocalTime,documented
+0x7f6ce8,NKManager::IsTimeSynced,documented
+0x7f6cf0,NKManager::GetTime,documented
+0x7f6d38,SNKManagerBlackboard::~SNKManagerBlackboard,documented
+0x7f6df8,SNKManagerBlackboard::~SNKManagerBlackboard,documented
+0x7f6e10,NKModuleUtility::~NKModuleUtility,documented
+0x802848,NKModuleIAPVerification::VerifyAndroid,documented
+0x802a64,std::basic_string<char; std::char_traits<char>; std::allocator<char> > NKJSON::ToText<NKRequestPaymentVerifyAndroid>,documented
+0x802b60,NKModuleIAPVerification::OnAndroidVerified,documented
+0x802e00,bool NKJSON::Parse<NKResponsePaymentVerifyAndroid>,documented
+0x81de24,NKModulePush::Register,documented
+0x81e040,std::basic_string<char; std::char_traits<char>; std::allocator<char> > NKJSONCPP::ToText<NKRequestPushRegister>,documented
+0x81e0ec,NKModulePush::OnRegistered,documented
+0x81e39c,bool NKJSONCPP::Parse<NKResponsePushRegister>,documented
+0x803bf4,bool NKJSON::Parse<NKResponseStorageSave>,documented
+0x8040a8,bool NKJSON::Parse<NKResponseStorageLoad>,documented
+0x8043b8,NKModuleStorage::Save,documented
+0x8045d4,std::basic_string<char; std::char_traits<char>; std::allocator<char> > NKJSON::ToText<NKRequestStorageSave>,documented
+0x8046d0,NKModuleStorage::OnSaved,documented
+0x804918,NKModuleStorage::Load,documented
+0x804b34,std::basic_string<char; std::char_traits<char>; std::allocator<char> > NKJSON::ToText<NKRequestStorageLoad>,documented
+0x804c30,NKModuleStorage::OnLoaded,documented
+0x805a94,NKModuleUser::LinkGoogleplayIds,documented
+0x805cb0,std::basic_string<char; std::char_traits<char>; std::allocator<char> > NKJSON::ToText<NKRequestUserLinkGoogleplayIds>,documented
+0x805dac,NKModuleUser::OnGoogleplayIdsLinked,documented
+0x806058,bool NKJSON::Parse<NKResponseUserLinkGoogleplayIds>,documented
+0x806c7c,NKModuleUtility::GetTime,documented
+0x807044,std::basic_string<char; std::char_traits<char>; std::allocator<char> > NKJSON::ToText<NKRequestUtilityTime>,documented
+0x807140,NKModuleUtility::OnTime,documented
+0x8073f0,bool NKJSON::Parse<NKResponseUtilityTime>,documented

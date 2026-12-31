@@ -57,6 +57,7 @@ public:
 };
 
 struct NKError {
+  NKError();  // 0x7f2b0c
   NKError(int t, const std::string &n, const std::string &m, const std::string &f = "", int c = -1) : type(t), name(n), message(m), fix(f), code(c) {}
 
   int type;             // 2 = no answer, 3 = refused, 8 = wrong signature
@@ -104,7 +105,7 @@ public:
   void ProcessResponse(const SHttpRequest &request);   // 0x7ff6ac
   void Retry(RequestContext context);                  // 0x800c94
   void Request(NKEndpoints::Endpoint endpoint, std::string data, HTTP_METHOD method, RequestContext::Callback callback,
-               boost::shared_ptr<boost::function_base> user, long timeout, int attempts, long unknown);  // 0x8012f8
+               boost::shared_ptr<boost::function_base> user, long timeout = -1, int attempts = 0, long unknown = -1);  // 0x8012f8
   void Request(std::string path, std::string data, HTTP_METHOD method, RequestContext::Callback callback,
                boost::shared_ptr<boost::function_base> user, long timeout = -1, int attempts = 0, long unknown = -1);  // 0x80160c
 
