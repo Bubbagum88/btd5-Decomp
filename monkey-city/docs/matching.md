@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-31: 5,814 game functions (1,490 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-31: 5,915 game functions (1,501 KB) match byte for byte, and 5,671
 library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
 apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
@@ -93,6 +93,8 @@ Same logic, not the same bytes yet (`NEAR`):
 
 | Function | Words that differ |
 |---|---|
+| `CPlayerTaskManager::StartQuests` 0x757fd8 | 429 of 587, registers and when temporary strings are freed |
+| `CPlayerTaskManager::IsPossible` 0x758e18 | 22 words, two stack slots are swapped |
 | `CAircraftManager::Steer` 0x7042f4 | 52 of 88, the loop and the rectangle test are laid out differently |
 | `CBasePositionableObject::Draw` 0xb7000c | 9 of 22, the compiler puts the tail call after the return |
 | `CBasePositionableObject::SetParent` 0xb70340 | the original tests the bool with a separate `and` |
