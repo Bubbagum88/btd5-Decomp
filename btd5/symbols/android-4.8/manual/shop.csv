@@ -192,3 +192,5 @@ addr,name,level
 0x6bf39c,CShopPopUp::NotEnoughMoney,documented
 0x6bf210,CShopPopUp::SetState,documented
 0x6bf7f8,CShopPopUp::On,documented
+0x4d33ac,SChallenge::~SChallenge,documented
+0x4eae94,CMainButton::vf21,documented

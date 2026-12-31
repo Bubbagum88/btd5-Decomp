@@ -56,6 +56,7 @@
 // MATCH 0x6bfdac _ZThn264_N16CShopPopUpButtonD0Ev
 // MATCH 0x6bfdc8 _ZN5boost6detail8function15functor_managerINSt6__ndk19binder1stINS3_10mem_fun1_tIv10CShopPopUpiEEEEE6manageERKNS1_15function_bufferERSA_NS1_30functor_manager_operation_typeE
 // MATCH 0x6bfe78 _ZN5boost6detail8function26void_function_obj_invoker1INSt6__ndk19binder1stINS3_10mem_fun1_tIv10CShopPopUpiEEEEviE6invokeERNS1_15function_bufferEi
+// MATCH 0x4eae94 _ZN11CMainButton4vf21Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

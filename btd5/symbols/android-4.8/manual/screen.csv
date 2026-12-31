@@ -330,3 +330,16 @@ addr,name,level
 0x609338,CBloonvasionScreen::OnButton,documented
 0x609968,CBloonvasionScreen::UpdateFixedStep,documented
 0x60805c,CBloonvasionScreen::UpdateTimes,documented
+0x69cf7c,COdysseyPathSelectionScreen::UpdateFixedStep,documented
+0x69d430,COdysseyPathSelectionScreen::OnButton,documented
+0x69a94c,COdysseyPathSelectionScreen::~COdysseyPathSelectionScreen,documented
+0x69aa90,COdysseyPathSelectionScreen::~COdysseyPathSelectionScreen,documented
+0x69aae0,COdysseyPathSelectionScreen::vf19,documented
+0x69e6fc,COdysseyPathSelectionScreen::vf10,documented
+0x69e8f0,CObserver<CPressedMapEvent>::Receive,documented
+0x69e930,CObserver<CPressedMapEvent>::ManagerGone,documented
+0x69e938,CObserver<CPressedMapEvent>::On,documented
+0x69e9f0,CObserver<CPressedMapEvent>::~CObserver,documented
+0x69ea2c,CObserver<CPressedMapEvent>::~CObserver,documented
+0x69ea68,CObserver<CPressedMapEvent>::On,documented
+0x6006e8,COdysseyContinueData::~COdysseyContinueData,documented

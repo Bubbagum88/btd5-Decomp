@@ -400,3 +400,14 @@ addr,name,level
 0x6b110c,CSaveDataScreen::OnTransitionDone,documented
 0x6b1188,CSaveDataScreen::OnChildScreen,documented
 0x6b11a8,CSaveDataScreen::OnBack,documented
+0x61a9e8,CAchievementScoreDelegate::score7,documented
+0x61a9ec,CAchievementScoreDelegate::score8,documented
+0x61a9f0,CAchievementScoreDelegate::score9,documented
+0x61a9f4,CAchievementScoreDelegate::score10,documented
+0x61a9f8,CAchievementScoreDelegate::score11,documented
+0x61a9d4,CAchievementScoreDelegate::OnLoggedIn,documented
+0x61a9d8,CAchievementScoreDelegate::OnLoggedOut,documented
+0x61a9dc,CAchievementScoreDelegate::OnFriends,documented
+0x61a9e0,CAchievementScoreDelegate::OnFriends,documented
+0x61a9e4,CAchievementScoreDelegate::OnNoFriends,documented
+0x61a9fc,CAchievementScoreDelegate::OnScores,documented
