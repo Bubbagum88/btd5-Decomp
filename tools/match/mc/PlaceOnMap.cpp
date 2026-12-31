@@ -48,7 +48,7 @@ void UpdateCorners(CityState *city, CTile *tile) {
       const GridPoint own(tile->Position());
       const CTile *next = city->GetTile(own + sides[corner][i]);
       if (next) {
-        found = city->objects.Find(next->Position() * 4.f, PointFromVec2(Vec2(4, 4)), 1, 0x80) != 0;
+        found = city->objects.Find(next->Position() * 4.f, PointFromVec2(CVec2(4, 4)), 1, 0x80) != 0;
         both &= found;
       } else {
         both = found = false;

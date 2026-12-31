@@ -33,7 +33,7 @@ struct SVictoryPanelData : SPanelData {
   std::vector<int> unknown30;       // its type is not known
 };
 
-class CPanelInitEvent : public GameEvent {
+class CPanelInitEvent : public IEvent {
 public:
   CPanelInitEvent(int p, boost::shared_ptr<SPanelData> d) : panel(p), data(d), unknown20(false), unknown21(false) {}
   virtual ~CPanelInitEvent() {}
@@ -68,17 +68,17 @@ void StartOrSkipBattle(CityScreen *screen, bool skip) {
       if (screen->systems->profile->CityLevel() >= 12) {
         float roll = rand() / (RAND_MAX + 1.0);
         if (roll <= 0.1f) {
-          screen->systems->profile->ancientPacks += 1;
-          screen->systems->profile->packs += 1;
+          screen->systems->profile->packs[1] += 1;
+          screen->systems->profile->packs[0] += 1;
           data->packs = 1;
           data->ancientPacks = 1;
         } else {
-          screen->systems->profile->packs += 1;
+          screen->systems->profile->packs[0] += 1;
           data->packs = 1;
         }
       }
     }
-    screen->bus->Post(new CPanelInitEvent(2, data));
+    screen->bus->Send(new CPanelInitEvent(2, data));
   } else {
     screen->unknown928 = false;
     OpenBattle(screen, 0);

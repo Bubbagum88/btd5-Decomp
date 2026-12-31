@@ -48,10 +48,10 @@ class CWeapon : public CObserver<CRoundStartedEvent>,
 public:
   explicit CWeapon(BattleSystems *s);                        // 0x8e8ed8
   virtual ~CWeapon();
-  virtual void On(CRoundStartedEvent *event, bool *stop);
+  virtual void HandleEvent(CRoundStartedEvent *event, bool &stop);
   virtual CWeapon *Clone() const;                            // slot 6
-  virtual void On(CRoundEndedEvent *event, bool *stop);
-  virtual void On(CTowerSpawnedEvent *event, bool *stop);
+  virtual void HandleEvent(CRoundEndedEvent *event, bool &stop);
+  virtual void HandleEvent(CTowerSpawnedEvent *event, bool &stop);
   virtual void SetTower(CBaseTower *t, bool observe);
   virtual bool Update(const float &dt);                      // slot 10, true if it was fired
   virtual void Draw();
@@ -73,7 +73,7 @@ public:
   void RemoveTask(CWeaponTask *task);                        // 0x8eaca4
   void EnableSubtask(unsigned id);                           // 0x8eacf8
   void DisableSubtask(unsigned id);                          // 0x8ead38
-  Vec2 GetMuzzle() const;                                    // 0x8ead78
+  CVec2 GetMuzzle() const;                                    // 0x8ead78
   void AddModifier(int every, const TowerModifier &m);       // 0x8eae34, for every n-th shot
   void AddToBank(int money);                                 // 0x8eb4c4
   void PayBank();                                            // 0x8eb6bc
@@ -82,7 +82,7 @@ public:
   float GetTargetRange() const;
   void SetTarget(CBloon *b) { target = b; }
   bool AimsItself() const { return aimsItself; }
-  Vec2 GetDirection() const { return direction; }
+  CVec2 GetDirection() const { return direction; }
   float GetHalfArc() const;
   void SetTime(float t) { activeTime = t; }
   bool IsShort() const { return ammo < GetMostAmmo(); }
@@ -95,7 +95,7 @@ public:
   enum { kFiring, kCooling, kReady };
   BattleSystems *systems;             // +0x30
   bool automatic;                     // +0x38, fires without the player
-  Vec2 spriteOffset;                  // +0x3c, from the tower
+  CVec2 spriteOffset;                  // +0x3c, from the tower
   CBaseTower *tower;                  // +0x48
   int slot;                           // +0x50, 0 = the tower's main weapon
   int state;                          // +0x54
@@ -105,7 +105,7 @@ public:
   int mostTasks;                      // +0x78, below 0 = any number
   CEnabledSubtaskFilter enabled;      // +0x80
   CBloon *target;                     // +0xb8
-  Vec2 direction;                     // +0xc0, of the last shot
+  CVec2 direction;                     // +0xc0, of the last shot
   float halfArc;                      // +0xc8, for target mode 0x100
   bool hasTarget;                     // +0xcc, shots start at the target
   UpgradeCounts upgrades;             // +0xd0, of its tower that changed its tasks
@@ -126,7 +126,7 @@ public:
   bool keepsFrame;                    // +0x10a, after the animation
   bool drawnEmpty;                    // +0x10b, also without ammunition
   bool animatesManual, animatesTower; // +0x10c
-  Vec2 muzzle;                        // +0x110, relative to the sprite
+  CVec2 muzzle;                        // +0x110, relative to the sprite
   float muzzleAngle;                  // +0x118
   bool aimsItself;                    // +0x11c, not the tower
   bool firesInRounds;                 // +0x11d, without a target
@@ -207,24 +207,24 @@ public:
   virtual void DrawTower();           // 0x87b66c
   virtual void OnRemoved();           // 0x87c180
   virtual int GetPops() const;        // 0x87c1c8
-  virtual void vf51();
+  virtual void SetPops(int pops);
   virtual void AddPops(int pops);     // 0x8795e8
-  virtual void On(CTowerRemovedEvent *event, bool *stop);  // 0x879b44, its source is gone
+  virtual void HandleEvent(CTowerRemovedEvent *event, bool &stop);  // 0x879b44, its source is gone
   virtual void SendAim(struct AimList &out);           // 0x87bfd0
   CWeaponSlot *GetSlot(CWeapon *weapon) const;               // 0x879fa0
   int IndexOf(CWeaponSlot *slot) const;                      // 0x879f6c
   void WeaponFires(CWeaponSlot *slot);    // 0x87933c, starts the animation
   void WeaponReady(CWeaponSlot *slot);    // 0x8794b0, resets it
   void WeaponCools(CWeaponSlot *slot);    // 0x8795e4, empty
-  Vec2 GetMuzzle() const;             // 0x879ffc
+  CVec2 GetMuzzle() const;             // 0x879ffc
   int GetSide() const { return side; }
-  Vec2 GetAim() const { return aim; }
-  Vec2 GetTrackPlace() const { return trackPlace; }
+  CVec2 GetAim() const { return aim; }
+  CVec2 GetTrackPlace() const { return trackPlace; }
   bool CanTargetCamo() const { return modifiers.CanTargetCamo(canTargetCamo); }
   void AddTargetMode(unsigned m) { targetModes.push_back(m); }
   PlaceRect GetPlace() const;         // 0x87bbb0
   float GetRadius() const { return modifiers.Footprint(radius); }
-  Vec2 GetPlaceSize() const { return Vec2(modifiers.Footprint(width), modifiers.Footprint(height)); }
+  CVec2 GetPlaceSize() const { return CVec2(modifiers.Footprint(width), modifiers.Footprint(height)); }
   float GetWidth() const { return modifiers.Footprint(width); }
   float GetHeight() const { return modifiers.Footprint(height); }
   ShownRange GetShownRange() const { return shownRange; }
@@ -242,21 +242,21 @@ public:
   void SetColour(CColour c) { colour = c; }
   void SetShadow(const CColour &c);   // 0x879c90
   void SetSource(CBaseTower *t);      // 0x879ad8, goes when that one goes
-  void SetTrackPlace(Vec2 at);        // 0x879f60
+  void SetTrackPlace(CVec2 at);        // 0x879f60
   void PlaceMade();                   // 0x87bd38
   void PlayAnimation();               // 0x8793e8
   void ResetAnimation();              // 0x87be34
   void Finish();                      // 0x8792a0, removes what it made
   void SetTargetMode(int mode, bool fire);     // 0x8796e8
   void EnableWeapons();               // 0x879988
-  void MoveMade(Vec2 to);             // 0x879bdc
+  void MoveMade(CVec2 to);             // 0x879bdc
   void TurnMade(float degrees);       // 0x879c34
   void SetSprite(CCompoundSprite *s);          // 0x879c9c
   void RemoveMade(CBaseTower *t);     // 0x87bca8
   void OnBloonEscape(CBloon *bloon);  // 0x87bf20
   void SetMuzzleAngle(float degrees); // 0x87c0a8
   bool Shoot(const float &dt, CWeapon *weapon);        // 0x87a6b0
-  CBloon *FindTarget(CWeapon *weapon, const Vec2 &at, const float &range) const;  // 0x87af00
+  CBloon *FindTarget(CWeapon *weapon, const CVec2 &at, const float &range) const;  // 0x87af00
   void DrawSprite(bool shadow);       // 0x87b6e4
   void Start();                       // 0x87988c, after it is placed
   void Announce();                    // 0x879844, its manual weapons
@@ -264,7 +264,7 @@ public:
   void UpdateTimer(const float &dt);  // 0x87a0a4
   void ShowRange(bool on);            // 0x879c84
   void Highlight(bool on);            // 0x87c108, larger
-  void SetAim(Vec2 at);               // 0x879e8c, turns to it
+  void SetAim(CVec2 at);               // 0x879e8c, turns to it
   void DrawRange();                   // 0x87b3d0
   void CountUpgrade(unsigned path);   // 0x87bda0
   // Shows how long it takes to build.
@@ -283,6 +283,11 @@ public:
   }
   void AddUser();                     // 0x878760, counts who points to the tower
   void RemoveUser();                  // 0x878770
+  void SetSeed(unsigned s) {
+    random.seed(s);
+    seed = s;
+  }
+  void SetId(int id) { towerId = id; }
   unsigned NextRandom();              // 0x87c06c
   float NextRandomUnit() { return NextRandom() / (float)RAND_MAX; }
 
@@ -319,7 +324,7 @@ public:
   bool removed;                       // +0x16b
   bool firesAndGoes;                  // +0x16c, FireWeaponsAndDestroy
   int popsToGo;                       // +0x170, DestroyAfterPops, not above 0 = stays
-  int unknown174;
+  int roundsLived;                    //
   int upgrades[2];                    // +0x178, left and right path
   unsigned upgrading;                 // +0x180, path of the upgrade that is being bought
   ObfuscatedUInt worth;               // +0x184, what was paid
@@ -341,15 +346,15 @@ public:
   std::vector<unsigned> targetModes;  // +0x200, it can be set to
   bool canTargetCamo;                 // +0x218
   bool turns;                         // +0x219, to its target
-  Vec2 aim;                           // +0x21c, where the player points
-  Vec2 trackPlace;                    // +0x224, last place on the track that a random shot found, x -1 = none
+  CVec2 aim;                           // +0x21c, where the player points
+  CVec2 trackPlace;                    // +0x224, last place on the track that a random shot found, x -1 = none
   bool firesFromTarget;               // +0x22c, TargetIsWeaponOrigin
   bool firesInSequence;               // +0x22d, FiresWeaponsInSequence: one weapon of each group at a time
   std::vector<int> heldWeapons;       // +0x230, PlacementFiringSequence
   std::vector<std::vector<int> > groups;  // +0x248
   std::vector<unsigned> turn;         // +0x260, place in each group
   std::vector<int> goneSlots;         // +0x278, SlotsToFireOnDestroyAfterPops
-  Vec2 muzzle;                        // +0x290, the point FirePosition of its sprite
+  CVec2 muzzle;                        // +0x290, the point FirePosition of its sprite
   float muzzleAngle;                  // +0x298
   std::vector<int> escapeSlots;       // +0x2a0, SlotsToFireOnBloonEscape
   std::vector<int> everyNthSlots;     // +0x2b8, SlotsToFireEveryNShots
@@ -372,9 +377,9 @@ struct SPursuitInfo : public CObserver<CBloonEscapedEvent>,
   SPursuitInfo();                     // 0x8784c4
   void Start(CEventManager *events, class CAircraft *a);  // 0x8784f8
   void Stop(CEventManager *events);                       // 0x8785d4
-  virtual void On(CBloonEscapedEvent *event, bool *stop);   // 0x8783c8
-  virtual void On(CBloonPoppedEvent *event, bool *stop);    // 0x878454
-  virtual void On(CBloonUpgradedEvent *event, bool *stop);  // 0x87848c
+  virtual void HandleEvent(CBloonEscapedEvent *event, bool &stop);   // 0x8783c8
+  virtual void HandleEvent(CBloonPoppedEvent *event, bool &stop);    // 0x878454
+  virtual void HandleEvent(CBloonUpgradedEvent *event, bool &stop);  // 0x87848c
   CBloon *target;                     // +0x30
   CAircraft *aircraft;                // +0x38
 };
@@ -394,13 +399,26 @@ public:
   virtual void AddPops(int pops);     // 0x877bf4
   virtual void SendAim(struct AimList &out);  // 0x877b18
   void SetBase(CBaseTower *t);        // 0x875db0
-  void FlyAround(Vec2 at);            // 0x876edc
+  void FlyAround(CVec2 at);            // 0x876edc
   void FlyAlong(const struct SGraphNode &line);  // 0x876d90
   void SetPath(int kind, bool restart);       // 0x876fec
   void TakeOff();                     // 0x875df4
-  void SetHome(Vec2 at);              // 0x877bc8
-  Vec2 GetHome() const { return home; }
+  void SetHome(CVec2 at);              // 0x877bc8
+  CVec2 GetHome() const { return home; }
   void SetMode(int m);                // 0x8770ec
+  void SetPatrol(CVec2 a, CVec2 b, int to) {
+    patrolA = a;
+    patrolB = b;
+    patrolTo = to;
+  }
+  void Carry(int id, CVec2 to) {
+    carriedId = id;
+    carriedTo = to;
+    carrying = false;
+    waiting = false;
+    wait = 0;
+    reserved = 0;
+  }
   float GetPathLength() const;        // 0x876d7c
   float GetAlong() const { return along; }
   CBloon *FindPrey() const;           // 0x875e3c
@@ -410,7 +428,7 @@ public:
   void FlyToPath(float dt);           // 0x877308
   void KeepApart(float dt);           // 0x877768, from other aircraft
   void Turn(float dt);                // 0x8778e8
-  void MoveInside(Vec2 to);           // the map
+  void MoveInside(CVec2 to);           // the map
 
   int mode;                           // +0x300
   int modeBefore;                     // +0x304
@@ -420,17 +438,17 @@ public:
   int kind;                           // +0x320, which of the shared paths
   bool onPath;                        // +0x324
   float along;                        // +0x328, place on the path
-  Vec2 direction;                     // +0x32c
-  Vec2 centre;                        // +0x334, of the path
+  CVec2 direction;                     // +0x32c
+  CVec2 centre;                        // +0x334, of the path
   bool leaves;                        // +0x33c, at the end of the path
-  Vec2 home;                          // +0x340
+  CVec2 home;                          // +0x340
   int carriedId;                      // +0x348, the tower it moves
-  Vec2 carriedTo;                     // +0x34c
+  CVec2 carriedTo;                     // +0x34c
   bool carrying;                      // +0x354
   bool waiting;                       // +0x355
   float wait;                         // +0x358
   CMapMaskModifier *reserved;         // +0x360, the place it carries the tower to
-  Vec2 patrolA, patrolB;              // +0x368
+  CVec2 patrolA, patrolB;              // +0x368
   int patrolTo;                       // +0x378
   SPursuitInfo pursuit;               // +0x380
   CBasePositionableObject *top;       // +0x3c0, drawn before the tower
@@ -745,7 +763,7 @@ public:
   virtual float ModifySpeed(float s) const;
 
   std::vector<CCompoundSprite *> sprites;  // +0x40, the first `playing` are in use
-  std::vector<Vec2> directions;            // +0x58
+  std::vector<CVec2> directions;            // +0x58
   size_t playing;             // +0x70
   float spriteTime;           // +0x78
   SCompoundSpriteDef *defs[4];             // +0x80
@@ -781,7 +799,7 @@ public:
   virtual void Draw() {}
   void ChooseTarget();                             // 0x904eb0
 
-  Vec2 position, target, direction;  // +0x34
+  CVec2 position, target, direction;  // +0x34
   bool hasTarget;             // +0x4c
   int layer;              // +0x50, the bloon's before the effect
   unsigned removes;           // +0x54, effects that end when it starts
@@ -840,11 +858,11 @@ public:
   virtual void OnRemove();
   virtual void Update(const float &dt);
   virtual void Draw() {}
-  virtual void On(CBloonPoppedEvent *event, bool *stop);
-  virtual void On(CTowerRemovedEvent *event, bool *stop);
+  virtual void HandleEvent(CBloonPoppedEvent *event, bool &stop);
+  virtual void HandleEvent(CTowerRemovedEvent *event, bool &stop);
   void Release(float from);
 
-  Vec2 offset;                // +0x58, from the tower to where the bloon is held
+  CVec2 offset;                // +0x58, from the tower to where the bloon is held
   bool arrived;               // +0x60
   int layer;              // +0x64, the bloon's before the effect
 };

@@ -88,28 +88,20 @@ public:
   void RemoveForBloon(CBloon *bloon);               // 0x705df0
   void Add(class CBloonAbility *a) { abilities.push_back(a); }
   virtual ~BloonAbilityList();
+  void DrawBelow();                                 // 0x705da0, below the aircraft
+  void DrawAbove();                                 // 0x705d50
   std::vector<class CBloonAbility *> abilities;     // +0x8
 };
 struct Opponent {
-  Opponent() : unknown18(0) {}
+  Opponent() : money(0), freeplay(0) {}
   std::string name;
-  unsigned long unknown18;
+  float money;                // +0x18
+  int freeplay;               // +0x1c, 2 = no longer possible
   std::vector<std::string> unknown20, unknown38;
   std::vector<unsigned> unknown50;
 };
-struct BattleMode {
-  char pad0[0x10];
-  double time;                 // +0x10
-  char pad18[0x5c];
-  int kind;                    // +0x74
-  char pad78[0x100];
-  bool paused;                 // +0x178
-  std::vector<Vec2> placed;    // +0x180, where the player puts towers that a tower makes
-  char pad198[0x38];
-  int side;                    // +0x1d0, of this player
-  char pad1d4[0x1c];
-  Opponent opponent;           // +0x1f0
-};
+class CGameProfile;
+class CMap;
 struct BattleSystems {
   char pad0[8];
   CTextureManager *textures;   // +0x8
@@ -121,7 +113,10 @@ struct BattleSystems {
   class CScreenManager *screens;  // +0x38
   char pad40[0x18];
   struct { char pad0[0x2c]; bool flag2c; } *system58;  // +0x58
-  char pad60[0x68];
+  char pad60[8];
+  class CDebugXml *debug;      // +0x68
+  char pad70[0x58];
+  void Update(const float &dt);  // 0x6a1b08, bloons, tasks, towers, rounds, aircraft and abilities
   CEventManager *events;       // +0xc8
   char padd0[0x10];
   CBloonManager *bloons;       // +0xe0
@@ -130,19 +125,24 @@ struct BattleSystems {
   CRoundManager *rounds;       // +0xf8
   class CPathManager *paths;   // +0x100
   class CAircraftManager *aircraft;  // +0x108
-  char pad110[0x48];
+  char pad110[0x10];
+  class CAchievementManager *achievements;  // +0x120
+  class CScreenTicker *unknown128;  // +0x128, what 0x772b20 updates isn't traced
+  char pad130[0x28];
   class CTowerFactory *towerTypes;  // +0x158
   CWeaponFactory *weapons;     // +0x160
   CBloonFactory *bloonTypes;   // +0x168
-  char pad170[8];
+  class CRoundFactory *roundTypes;  // +0x170
   class CUpgradeFactory *upgrades;  // +0x178
   struct Knowledge *knowledge; // +0x180
   char pad188[8];
   CBloonAbilityFactory *abilityTypes;  // +0x190
   struct CSpecialItemManager *items; // +0x198
   char pad1a0[8];
-  struct Profile *profile;    // +0x1a8
-  struct BattleMode *mode;     // +0x1b0
+  struct CPlayerProfile *profile;    // +0x1a8
+  class CGameProfile *mode;    // +0x1b0
+  void SetMode(CGameProfile *m) { mode = m; }
+  void SetMap(CMap *m) { map = m; }
   const CGameRules *rules;     // +0x1b8
   class CMap *map;             // +0x1c0
   char pad1c8[8];
@@ -198,7 +198,7 @@ struct BloonState {
 
 class CBloon : public CCompoundSprite, public ByDistanceHook, public ByStrengthHook {
 public:
-  CBloon(SCompoundSpriteDef *def, Vec2 at);        // 0x779654
+  CBloon(SCompoundSpriteDef *def, CVec2 at);        // 0x779654
   virtual ~CBloon();
   virtual void Update(const float &dt);
 

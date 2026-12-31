@@ -3,6 +3,8 @@
 // MATCH 0x719050 _ZN12CCityManager18AddBuildingEffectsEPK8Building
 // MATCH 0x71894c _ZN12CCityManager21RemoveBuildingEffectsEPK8Building
 // MATCH 0x71ac10 _ZN12CCityManager14BreakBuildingsEi
+// MATCH 0x711ae8 _ZNSt6__ndk124uniform_int_distributionIlEclINS_12__rs_defaultEEElRT_RKNS1_10param_typeE
+// MATCH 0x72281c _ZNSt6__ndk16vectorIP8BuildingNS_9allocatorIS2_EEE21__push_back_slow_pathIS2_EEvOT_
 #include <algorithm>
 #include "constants/game_constants.h"
 #include "buildings.h"
@@ -29,7 +31,7 @@ void CCityManager::RemoveBuildingEffects(const Building *b) {
   BuildingId id = b->id;
   int level = b->level;
   powerUsed -= info->power.Get();
-  if (info->power.Get() > 0) systems->bus->Post(new CPowerUpdated);
+  if (info->power.Get() > 0) systems->bus->Send(new CPowerUpdated);
   if (!b->built) return;
   if (id == GetSpecialBuildingId(kBloonInflationFactory)) {
     bloontoniumCapacity -= kBloontoniumPerStorage.Get();
@@ -39,7 +41,7 @@ void CCityManager::RemoveBuildingEffects(const Building *b) {
   if (!def) return;
   if (id == GetSpecialBuildingId(kWindmill) || id == GetSpecialBuildingId(kWatermill)) {
     powerCapacity -= def->FindTier(level)->value.Get();
-    systems->bus->Post(new CPowerUpdated);
+    systems->bus->Send(new CPowerUpdated);
   } else if (id == GetSpecialBuildingId(kMonkeyBank)) {
     cashCapacity -= def->FindTier(level)->value.Get();
   }

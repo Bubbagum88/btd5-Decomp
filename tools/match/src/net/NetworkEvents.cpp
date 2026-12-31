@@ -165,7 +165,6 @@
 // MATCH 0x3b51b4 _Z18GetValueFromObjectIdEbPKNSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEERT_S7_
 // MATCH 0x3b5284 _ZNK11json_spirit10Value_implINS_10Config_mapINSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEEEE8get_realEv
 // MATCH 0x3b534c _ZN5boost6detail7variant15visitation_implIN4mpl_4int_ILi0EEENS1_20visitation_impl_stepINS_3mpl6l_iterINS7_6l_itemINS3_5long_ILl8EEENS_17recursive_wrapperINSt6__ndk13mapINSD_12basic_stringIcNSD_11char_traitsIcEENSD_9allocatorIcEEEEN11json_spirit10Value_implINSL_10Config_mapISK_EEEENSD_4lessISK_EENSI_INSD_4pairIKSK_SP_EEEEEEEENS9_INSA_ILl7EEENSC_INSD_6vectorISP_NSI_ISP_EEEEEENS9_INSA_ILl6EEESK_NS9_INSA_ILl5EEEbNS9_INSA_ILl4EEElNS9_INSA_ILl3EEEdNS9_INSA_ILl2EEENSL_4NullENS9_INSA_ILl1EEEmNS7_5l_endEEEEEEEEEEEEEEEEEEENS8_IS1A_EEEENS1_14invoke_visitorINS1_11get_visitorIKdEEEEPKvNS_7variantISX_JS12_SK_bldS18_mEE18has_fallback_type_EEENT1_11result_typeEiiRS1W_T2_NS3_5bool_ILb0EEET3_PT_PT0_
-// MATCH 0x3b5390 _ZN5boost6detail7variant13forced_returnIPKlEET_v
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include <sstream>
@@ -178,21 +177,14 @@
 #include "network_message.h"
 #include "network_events.h"
 
+class CLegacyNetworkQueue {                         // legacy_queue.h has the whole class
+public:
+  void Send(const CNetworkMessage &message);        // 0x7cb2e8
+};
+
 #define LOG(line, ...) Logger::Get().Log(SOURCE, __PRETTY_FUNCTION__, line, __VA_ARGS__)
 
 namespace LegacyNet {
-class CGameEventNetworkMessage : public CNetworkMessage {
-public:
-  CGameEventNetworkMessage(const std::string &p) {
-    CNetworkMessage::Write("GE", p);
-  }
-  virtual bool Decode(const CNetworkMessage &message) {
-    data = message.data;
-    std::string kind;
-    return Read(kind) && kind == "GE" && Read(payload);
-  }
-  std::string payload;                              // +0x40
-};
 // A message of a kind, from the bytes of any message.
 template <class T> struct CReceived {
   CReceived(const CNetworkMessage &raw) : message("") { valid = message.Decode(raw); }

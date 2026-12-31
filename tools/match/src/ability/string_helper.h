@@ -1,10 +1,10 @@
 // StringHelper is in the binary (in an error text of Format).
 #pragma once
-#ifndef STRING_HELPER
-#define STRING_HELPER
 #include <string>
 #include <boost/format.hpp>
 
+#ifndef STRING_HELPER   // the first of the two copies (ability/, loaders/) counts
+#define STRING_HELPER
 struct StringHelper {
   static std::string Format(std::string format) {
     static const std::string error = "Empty format string passed to StringHelper::Format()";

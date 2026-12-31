@@ -2,11 +2,11 @@
 // MATCH 0x8e8ed8 _ZN7CWeaponC2EP13BattleSystems
 // MATCH 0x8e9494 _ZN7CWeaponD2Ev
 // MATCH 0x8e9824 _ZN7CWeaponD0Ev
-// MATCH 0x8e9898 _ZN7CWeapon2OnEP18CRoundStartedEventPb
+// MATCH 0x8e9898 _ZN7CWeapon11HandleEventEP18CRoundStartedEventRb
 // MATCH 0x8e9964 _ZNK7CWeapon11GetMostAmmoEv
 // MATCH 0x8e99c0 _ZN7CWeapon13ResetCooldownEv
-// MATCH 0x8e9a10 _ZN7CWeapon2OnEP16CRoundEndedEventPb
-// MATCH 0x8e9cd0 _ZN7CWeapon2OnEP18CTowerSpawnedEventPb
+// MATCH 0x8e9a10 _ZN7CWeapon11HandleEventEP16CRoundEndedEventRb
+// MATCH 0x8e9cd0 _ZN7CWeapon11HandleEventEP18CTowerSpawnedEventRb
 // MATCH 0x8e9dc4 _ZNK7CWeapon6IsHeldEv
 // MATCH 0x8e9ddc _ZN7CWeapon8SetTowerEP10CBaseTowerb
 // MATCH 0x8e9edc _ZN7CWeapon8AnnounceEv
@@ -30,6 +30,10 @@
 // MATCH 0x8eb6bc _ZN7CWeapon7PayBankEv
 // MATCH 0x8eb818 _ZN7CWeapon9SetSpriteEP15CCompoundSprite
 // MATCH 0x8eb99c _ZNK7CWeapon5CloneEv
+// MATCH 0x8e7b98 _ZNSt6__ndk16__treeINS_12__value_typeIj13TowerModifierEENS_19__map_value_compareIjS3_NS_4lessIjEELb1EEENS_9allocatorIS3_EEE14__assign_multiINS_21__tree_const_iteratorIS3_PNS_11__tree_nodeIS3_PvEElEEEEvT_SI_
+// MATCH 0x8e7e84 _ZNSt6__ndk16__treeINS_12__value_typeIj13TowerModifierEENS_19__map_value_compareIjS3_NS_4lessIjEELb1EEENS_9allocatorIS3_EEE7destroyEPNS_11__tree_nodeIS3_PvEE
+// MATCH 0x8e7ed8 _ZNSt6__ndk16__treeINS_12__value_typeIj13TowerModifierEENS_19__map_value_compareIjS3_NS_4lessIjEELb1EEENS_9allocatorIS3_EEE16__construct_nodeIJRKNS_4pairIKjS2_EEEEENS_10unique_ptrINS_11__tree_nodeIS3_PvEENS_22__tree_node_destructorINS8_ISK_EEEEEEDpOT_
+// MATCH 0x8ec150 _ZNSt6__ndk16__treeINS_12__value_typeIj13TowerModifierEENS_19__map_value_compareIjS3_NS_4lessIjEELb1EEENS_9allocatorIS3_EEE25__emplace_unique_key_argsIjJRKNS_21piecewise_construct_tENS_5tupleIJOjEEENSF_IJEEEEEENS_4pairINS_15__tree_iteratorIS3_PNS_11__tree_nodeIS3_PvEElEEbEERKT_DpOT0_
 #include "weapon_task.h"
 #include "game_rules.h"
 #include "math_helper.h"
@@ -56,7 +60,7 @@ CWeapon::~CWeapon() {
   }
 }
 
-void CWeapon::On(CRoundStartedEvent *event, bool *stop) {
+void CWeapon::HandleEvent(CRoundStartedEvent *event, bool &stop) {
   if (reloadsEachRound) {
     ammo = GetMostAmmo();
     cooldown = CooldownForRound();
@@ -75,7 +79,7 @@ void CWeapon::ResetCooldown() {
   if (tower) tower->WeaponCools(tower->GetSlot(this));
 }
 
-void CWeapon::On(CRoundEndedEvent *event, bool *stop) {
+void CWeapon::HandleEvent(CRoundEndedEvent *event, bool &stop) {
   target = 0;
   unsigned money = bank.Get();
   if (interest > 0) bank = unsigned(money * tower->modifiers.InterestMultiplier(interest));
@@ -90,7 +94,7 @@ void CWeapon::On(CRoundEndedEvent *event, bool *stop) {
   }
 }
 
-void CWeapon::On(CTowerSpawnedEvent *event, bool *stop) {
+void CWeapon::HandleEvent(CTowerSpawnedEvent *event, bool &stop) {
   if (reloadsEachRound && systems->rounds->playing && tower == event->tower) {
     ammo = GetMostAmmo();
     cooldown = CooldownForRound();
@@ -117,7 +121,7 @@ void CWeapon::Announce() {
   }
 }
 
-static inline float Degrees(const Vec2 &v) { return v.Angle() * 180.0f / 3.1415927f + 90.0f; }
+static inline float Degrees(const CVec2 &v) { return v.Angle() * 180.0f / 3.1415927f + 90.0f; }
 
 void CWeapon::AimAtTarget() {
   if (target) {
@@ -265,9 +269,9 @@ void CWeapon::EnableSubtask(unsigned id) { enabled.Remove(1, FilterRule(1, 1UL <
 
 void CWeapon::DisableSubtask(unsigned id) { enabled.Add(1, FilterRule(1, 1UL << id, 1)); }
 
-Vec2 CWeapon::GetMuzzle() const {
+CVec2 CWeapon::GetMuzzle() const {
   float a = muzzleAngle;
-  Vec2 v = muzzle;
+  CVec2 v = muzzle;
   if (sprite) a += sprite->angle * 3.1415927f / 180.0f;
   v.SetAngle(a);
   return v + tower->GetPosition();
@@ -295,10 +299,10 @@ void CWeapon::Fire() {
       t->modifiers.Prepare();
       t->canTargetCamo = t->modifiers.CanTargetCamo(t->canTargetCamo);
       manager->Add(t);
-      Vec2 at = tower->GetMuzzle();
-      Vec2 d;
+      CVec2 at = tower->GetMuzzle();
+      CVec2 d;
       if (alongTower) {
-        d = Vec2(1, 0);
+        d = CVec2(1, 0);
         d.SetAngle(ToRadians(tower->angle - 90));
       } else if (tower->targetMode & 0xc0) {
         if (tower->firesFromTarget || hasTarget) at = tower->GetAim();
@@ -353,11 +357,11 @@ void CWeapon::SetSprite(CCompoundSprite *s) {
     t->SetTime(0.0001f, false);
     CSpriteTrack *track = t->Find("FirePosition");
     if (track) {
-      Vec2 at = track->points->at;
+      CVec2 at = track->points->at;
       muzzle = at;
       muzzleAngle = at.Angle();
     } else {
-      muzzle = Vec2();
+      muzzle = CVec2();
       muzzleAngle = 0;
     }
     if (!animatesParts) {
@@ -380,7 +384,7 @@ CWeapon *CWeapon::Clone() const {
   CWeapon *w = new CWeapon(systems);
   if (sprite) {
     SCompoundSpriteDef *def = sprite->def;
-    CCompoundSprite *s = new CCompoundSprite(Vec2(), 0, 0);
+    CCompoundSprite *s = new CCompoundSprite(CVec2(), 0, 0);
     s->SetSprite(def, false, true);
     s->SetTopLeft(sprite->GetTopLeft());
     s->SetBottomRight(sprite->GetBottomRight());

@@ -2,8 +2,8 @@
 // MATCH 0x90a59c _ZN13CPathPositionC2Ev
 // MATCH 0x90a5b4 _ZN5CPathC2EP12CSparseGraph
 // MATCH 0x90a6dc _ZN5CPathD2Ev
-// MATCH 0x90a7b0 _ZNK5CPath11FindClosestERK4Vec2RfS3_RS0_b
-// MATCH 0x90aa7c _ZNK5CPath11FindClosestERK4Vec2ffRS0_S3_
+// MATCH 0x90a7b0 _ZNK5CPath11FindClosestERK5CVec2RfS3_RS0_b
+// MATCH 0x90aa7c _ZNK5CPath11FindClosestERK5CVec2ffRS0_S3_
 // MATCH 0x90ad00 _ZNK5CPath4FindERKfR9PathIndexS3_S3_
 // MATCH 0x90adf0 _ZNK5CPath6LengthEv
 // MATCH 0x90ae10 _ZNK5CPath16GetStartPositionEv
@@ -11,12 +11,13 @@
 // MATCH 0x90b240 _ZNK5CPath11GetPositionERKfRK13CPathPosition
 // MATCH 0x90b558 _ZNK5CPath4FindERKfRK13CPathPositionR9PathIndexS6_S6_
 // MATCH 0x90b80c _ZN5CPath8SetNodesERKNSt6__ndk16vectorIiNS0_9allocatorIiEEEE
+// MATCH 0x90baa0 _ZNSt6__ndk16vectorINS0_IfNS_9allocatorIfEEEENS1_IS3_EEE21__push_back_slow_pathIS3_EEvOT_
 #include "path.h"
 #include "logger.h"
 
 class CDebugLines {
 public:
-  CDebugLines(const Vec2 &at, const int &colour);  // 0xb863d8
+  CDebugLines(const CVec2 &at, const int &colour);  // 0xb863d8
   virtual ~CDebugLines();
   void Clear();                                    // 0xb8663c
   char pad8[0x108];
@@ -27,7 +28,7 @@ const unsigned kTunnel = 4, kUnderBridge = 8;
 CPathPosition::CPathPosition() : flags(0), t(0), kind(0), distance(0) {}
 
 CPath::CPath(CSparseGraph *g) : graph(g) {
-  lines = new CDebugLines(Vec2(), -1);
+  lines = new CDebugLines(CVec2(), -1);
   drawn = false;
 }
 
@@ -38,7 +39,7 @@ CPath::~CPath() {
   }
 }
 
-void CPath::FindClosest(const Vec2 &to, float &away, float &distance, Vec2 &step, bool notHidden) const {
+void CPath::FindClosest(const CVec2 &to, float &away, float &distance, CVec2 &step, bool notHidden) const {
   float best = 3.4028235e+38f;
   for (unsigned long i = 0; i < nodes.size(); ++i) {
     const SGraphNode *node = graph->GetNode(nodes[i]);
@@ -46,16 +47,16 @@ void CPath::FindClosest(const Vec2 &to, float &away, float &distance, Vec2 &step
     for (unsigned long j = 0; j < node->points.size(); ++j) {
       if (j == node->points.size() - 1 && i == nodes.size() - 1) continue;
       unsigned long next = j == node->points.size() - 1 ? i + 1 : i;
-      Vec2 from = node->points[j];
+      CVec2 from = node->points[j];
       unsigned long nextPoint = next == i ? j + 1 : 0;
       if (j == node->points.size() - 1 && notHidden && i < nodes.size() - 1) {
         unsigned flags = graph->GetNodeLinkTo(nodes[i], nodes[i + 1]).flags;
         if ((flags | graph->GetNode(nodes[i + 1])->flags) & kTunnel) continue;
       }
       graph->GetNode(nodes[next]);
-      Vec2 end = graph->GetNode(nodes[next])->points[nextPoint];
-      Vec2 closest = ClosestOnLine(from, end, to, true);
-      Vec2 off = closest - to;
+      CVec2 end = graph->GetNode(nodes[next])->points[nextPoint];
+      CVec2 closest = ClosestOnLine(from, end, to, true);
+      CVec2 off = closest - to;
       float d = off.LengthSquared();
       if (d <= best) {
         away = off.Length();
@@ -68,7 +69,7 @@ void CPath::FindClosest(const Vec2 &to, float &away, float &distance, Vec2 &step
   }
 }
 
-void CPath::FindClosest(const Vec2 &to, float angle, float spread, Vec2 &position, Vec2 &direction) const {
+void CPath::FindClosest(const CVec2 &to, float angle, float spread, CVec2 &position, CVec2 &direction) const {
   if (nodes.empty()) return;
   float a = ToRadians(angle);
   float s = ToRadians(spread);
@@ -84,7 +85,7 @@ void CPath::FindClosest(const Vec2 &to, float angle, float spread, Vec2 &positio
         bool last = j == (int)node->points.size() - 1;
         int after = last ? j : j + 1;
         int before = last ? j - 1 : j;
-        Vec2 along = node->points[after] - node->points[before];
+        CVec2 along = node->points[after] - node->points[before];
         along.Normalise();
         float b = along.Angle();
         while (b < a - 3.1415927f) b += 6.2831855f;
@@ -130,11 +131,11 @@ float CPath::Length() const {
   return 0;
 }
 
-const Vec2 CPath::GetStartPosition() const {
+const CVec2 CPath::GetStartPosition() const {
   if (nodes.empty()) {
     Logger::Get().Log("Game/Objects/Maps/Paths/Path.cpp", "const CVec2 CPath::GetStartPosition() const", 0xeb,
                       "No nodes in path");
-    return Vec2(1, 1) * -1;
+    return CVec2(1, 1) * -1;
   }
   return graph->GetNode(nodes[0])->points[0];
 }
@@ -158,11 +159,11 @@ CPathPosition CPath::GetPosition(const float &distance) const {
     if (graph->GetNode(nodes[before.a])->flags & kUnderBridge) p.flags |= 0x800;
   } else {
     float t = (distance - lengths[before.a][before.b]) / (lengths[after.a][after.b] - lengths[before.a][before.b]);
-    Vec2 a = graph->GetNode(nodes[before.a])->points[before.b];
-    Vec2 b = graph->GetNode(nodes[after.a])->points[after.b];
+    CVec2 a = graph->GetNode(nodes[before.a])->points[before.b];
+    CVec2 b = graph->GetNode(nodes[after.a])->points[after.b];
     p.t = t;
-    Vec2 step = b - a;
-    Vec2 at = a + step * t;
+    CVec2 step = b - a;
+    CVec2 at = a + step * t;
     p.step = step;
     p.position = at;
     if (graph->GetNode(nodes[after.a])->flags & kTunnel) p.flags |= 0x400;
@@ -197,11 +198,11 @@ CPathPosition CPath::GetPosition(const float &distance, const CPathPosition &las
   } else {
     float from = lengths[p.before.a][p.before.b];
     float t = (distance - from) / (lengths[p.after.a][p.after.b] - from);
-    Vec2 a = graph->GetNode(nodes[p.before.a])->points[p.before.b];
-    Vec2 b = graph->GetNode(nodes[p.after.a])->points[p.after.b];
+    CVec2 a = graph->GetNode(nodes[p.before.a])->points[p.before.b];
+    CVec2 b = graph->GetNode(nodes[p.after.a])->points[p.after.b];
     p.t = t;
-    Vec2 step = b - a;
-    Vec2 at = a + step * t;
+    CVec2 step = b - a;
+    CVec2 at = a + step * t;
     p.step = step;
     p.position = at;
     if (graph->GetNode(nodes[p.after.a])->flags & kTunnel) p.flags |= 0x400;

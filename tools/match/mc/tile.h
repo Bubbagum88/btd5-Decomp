@@ -7,9 +7,15 @@
 
 struct GridPoint {
   GridPoint(int x_, int y_) : x(x_), y(y_) {}
+  GridPoint &operator=(const GridPoint &o) {
+    x = o.x;
+    y = o.y;
+    return *this;
+  }
   GridPoint operator+(const GridPoint &o) const { return GridPoint(x + o.x, y + o.y); }
   GridPoint operator*(float f) const { return GridPoint(x * f, y * f); }
   bool operator==(const GridPoint &o) const { return x == o.x && y == o.y; }
+  template <class A> void Serialize(A &a, A &) { a.Item(x).Item(y); }
   int x, y;
 };
 

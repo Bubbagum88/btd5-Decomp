@@ -24,7 +24,7 @@ std::string SpecialItemName(const unsigned &item) {
 }
 
 void ApplyReward(CityScreen *screen, TileReward &reward) {
-  Profile *profile = screen->systems->profile;
+  CPlayerProfile *profile = screen->systems->profile;
   profile->CurrentCity().AddCash(reward.cash.Get());
   profile->CurrentCity().AddXP(reward.xp.Get(), "TileCapture");
   profile->AddBloonstones(reward.bloonstones.Get());

@@ -71,10 +71,18 @@ public:
   bool failed, unknown39;                           // +0x38
 };
 
-// The queue that sends them (legacy_queue.h has the whole class).
-#ifndef LEGACY_QUEUE_H
-class CLegacyNetworkQueue {
+namespace LegacyNet {
+// An event of the game.
+class CGameEventNetworkMessage : public CNetworkMessage {
 public:
-  void Send(const CNetworkMessage &message);        // 0x7cb2e8
+  CGameEventNetworkMessage(const std::string &p) {
+    CNetworkMessage::Write("GE", p);
+  }
+  virtual bool Decode(const CNetworkMessage &message) {
+    data = message.data;
+    std::string kind;
+    return Read(kind) && kind == "GE" && Read(payload);
+  }
+  std::string payload;                              // +0x40
 };
-#endif
+}

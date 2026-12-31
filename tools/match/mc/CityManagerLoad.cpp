@@ -5,7 +5,7 @@
 // MATCH 0x722e14 _ZN10NKUserInfoD2Ev
 // MATCH 0x7163e8 _ZN12CCityManager8LoadDataEv
 // MATCH 0x7166bc _ZN5boost11make_sharedI9CAssetBagJRP11GameSystemsRA12_KcEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x7168e4 _ZN5boost11make_sharedI14CAvatarLibraryJP15CTextureManagerP11CFileSystemEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x7168e4 _ZN5boost11make_sharedI14CAvatarLibraryJP15CTextureManagerP11CBaseFileIOEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
 // MATCH 0x716a44 _ZN12CCityManager23LoadBuildingDefinitionsEv
 // MATCH 0x716e48 _ZN12CCityManager20LoadResourceUpgradesEv
 // MATCH 0x717050 _ZN12CCityManager17LoadTowerUpgradesEv
@@ -59,6 +59,7 @@
 // MATCH 0x7234cc _ZN5boost6detail17sp_counted_impl_pI32CSpecialMissionDefinitionFactoryE19get_untyped_deleterEv
 // MATCH 0x713338 _ZN5boost6detail15sp_counted_baseD2Ev
 // MATCH 0x722d64 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE11NKUserEntryEENS_19__map_value_compareIS7_S9_NS_4lessIS7_EELb1EEENS5_IS9_EEE7destroyEPNS_11__tree_nodeIS9_PvEE
+// MATCH 0x669f84 _ZNSt6__ndk16__treeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_4lessIS6_EENS4_IS6_EEE7destroyEPNS_11__tree_nodeIS6_PvEE
 #include <map>
 #include <set>
 #include <boost/make_shared.hpp>
@@ -76,7 +77,7 @@ public:
 };
 class CAvatarLibrary {
 public:
-  CAvatarLibrary(CTextureManager *textures, CFileSystem *files);
+  CAvatarLibrary(CTextureManager *textures, CBaseFileIO *files);
   virtual ~CAvatarLibrary();
   char pad8[0xa0];
 };

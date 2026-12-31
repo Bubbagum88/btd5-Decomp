@@ -8,9 +8,9 @@
 // MATCH 0x6cf560 _ZNSt6__ndk16__treeINS_12__value_typeIjP11CRoundBonusEENS_19__map_value_compareIjS4_NS_4lessIjEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
 // MATCH 0x6cea24 _ZNSt6__ndk16__treeINS_12__value_typeIjfEENS_19__map_value_compareIjS2_NS_4lessIjEELb1EEENS_9allocatorIS2_EEE12__find_equalIjEERPNS_16__tree_node_baseIPvEENS_21__tree_const_iteratorIS2_PNS_11__tree_nodeIS2_SC_EElEESF_RKT_
 // MATCH 0x6cebfc _ZNSt6__ndk16__treeINS_12__value_typeImfEENS_19__map_value_compareImS2_NS_4lessImEELb1EEENS_9allocatorIS2_EEE12__find_equalImEERPNS_16__tree_node_baseIPvEENS_21__tree_const_iteratorIS2_PNS_11__tree_nodeIS2_SC_EElEESF_RKT_
-// MATCH 0x6cedd4 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEEEENS_19__map_value_compareIS7_SD_NS_4lessIS7_EELb1EEENS5_ISD_EEE12__find_equalIS7_EERPNS_16__tree_node_baseIPvEENS_21__tree_const_iteratorISD_PNS_11__tree_nodeISD_SM_EElEESP_RKT_
+// MATCH 0x6cedd4 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_6vectorIhNS5_IhEEEEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE12__find_equalIS7_EERPNS_16__tree_node_baseIPvEENS_21__tree_const_iteratorISB_PNS_11__tree_nodeISB_SK_EElEESN_RKT_
 // MATCH 0x6cf084 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_6vectorIhNS5_IhEEEEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE16__construct_nodeIJRKNS_4pairIKS7_SA_EEEEENS_10unique_ptrINS_11__tree_nodeISB_PvEENS_22__tree_node_destructorINS5_ISR_EEEEEEDpOT_
-// MATCH 0x6cf264 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEEEENS_19__map_value_compareIS7_SD_NS_4lessIS7_EELb1EEENS5_ISD_EEE12__find_equalIS7_EERPNS_16__tree_node_baseIPvEESP_RKT_
+// MATCH 0x6cf264 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_6vectorIhNS5_IhEEEEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE12__find_equalIS7_EERPNS_16__tree_node_baseIPvEESN_RKT_
 // MATCH 0x6cf388 _ZNSt6__ndk16__treeINS_12__value_typeIjP11CRoundBonusEENS_19__map_value_compareIjS4_NS_4lessIjEELb1EEENS_9allocatorIS4_EEE12__find_equalIjEERPNS_16__tree_node_baseIPvEENS_21__tree_const_iteratorIS4_PNS_11__tree_nodeIS4_SE_EElEESH_RKT_
 // MATCH 0x6ce9d8 _ZNSt6__ndk16__treeINS_12__value_typeIjfEENS_19__map_value_compareIjS2_NS_4lessIjEELb1EEENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
 // MATCH 0x6cf8e0 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_6vectorIhNS5_IhEEEEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE16__construct_nodeIJRKNS_21piecewise_construct_tENS_5tupleIJRKS7_EEENSM_IJEEEEEENS_10unique_ptrINS_11__tree_nodeISB_PvEENS_22__tree_node_destructorINS5_ISU_EEEEEEDpOT_
@@ -33,32 +33,7 @@
 #include "bloon_manager.h"
 #include "tower_manager.h"
 #include "round_bonus.h"
-
-struct SGameRulesInfo {
-  SGameRulesInfo();
-  bool canEarnMoney, canSave, pauseBetweenRounds;
-  int targetRound;                 // +0x4
-  float priceModifier, sellPriceModifier, speedModifier, speedMultiplier;  // +0x8
-  int towerLifespan;               // +0x18
-  int consumeMostExpensiveTowerRounds;  // +0x1c
-  unsigned moneyPerRound;          // +0x20
-  float popRewardMultiplier;       // +0x24
-  bool towersAutoUpgrade;          // +0x28
-  int loseLivesGracePeriod, loseLivesTimer, loseLivesAmount;  // +0x2c
-  int maxNumberOfEachTower, maxNumberOfTotalTowers;           // +0x38
-  unsigned long lockedTowers;      // +0x40, flags
-  unsigned camoBloons;             // +0x48, flags
-  bool noRegen;                    // +0x4c
-  float moabHealth;                // +0x50
-  std::vector<std::string> blockedPremiumUpgrades, blockedSpecialties, blockedLabUpgrades;  // +0x58
-  std::vector<signed char> bloonShifts;                            // +0xa0
-  std::map<unsigned, float> bloonHealth;                           // +0xb8
-  std::map<TowerId, float> priceMultipliers;                       // +0xd0
-  std::map<std::string, std::vector<unsigned char> > upgradeCaps;  // +0xe8
-  std::vector<std::string> unlockedUpgradeTowers;                  // +0x100
-  std::vector<CRoundBonus *> startBonuses;                         // +0x118
-  std::map<unsigned, CRoundBonus *> roundBonuses;                  // +0x130, by how many rounds lie between
-};
+#include "game_rule_factory.h"
 
 SGameRulesInfo::SGameRulesInfo()
     : speedMultiplier(1), towerLifespan(-1), consumeMostExpensiveTowerRounds(-1), moneyPerRound(0), popRewardMultiplier(1),
@@ -66,17 +41,6 @@ SGameRulesInfo::SGameRulesInfo()
       maxNumberOfTotalTowers(-1), lockedTowers(0), camoBloons(0), noRegen(false) {
   bloonShifts.resize(20, 0);
 }
-
-class CGameRuleFactory : public CBaseFactory<SGameRulesInfo, CGameRules> {
-public:
-  CGameRuleFactory();                                                  // 0x6cab84
-  virtual SGameRulesInfo *Create(const json_spirit::mObject &object);  // 0x6cac98
-  virtual CGameRules *Instantiate(SGameRulesInfo *info);               // 0x6ce13c
-
-  SGameRulesInfo *base;          // +0xa0, what the next file changes, or null
-  bool copiesBase;               // +0xa8, false: changes it in place
-  bool adjusts;                  // +0xa9, adds the numbers of the file
-};
 
 CGameRuleFactory::CGameRuleFactory() : base(0), copiesBase(true), adjusts(false) {
   SetFolder("Assets/JSON/GameModeDefinitions/");

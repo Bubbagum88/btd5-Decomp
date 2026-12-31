@@ -1,6 +1,6 @@
 // Turns subtasks of the weapon on and off.
 // MATCH 0xa3247c _ZN25CChangeSubtaskEnabledTaskC2Ev
-// MATCH 0xa324b8 _ZN25CChangeSubtaskEnabledTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa324b8 _ZN25CChangeSubtaskEnabledTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa3255c _ZN25CChangeSubtaskEnabledTaskD2Ev
 // MATCH 0xa325ec _ZN25CChangeSubtaskEnabledTaskD0Ev
 // MATCH 0xa32684 _ZNK25CChangeSubtaskEnabledTask5CloneEv
@@ -16,7 +16,7 @@ CChangeSubtaskEnabledTask::CChangeSubtaskEnabledTask() {}
 
 CWeaponTask *CChangeSubtaskEnabledTask::Clone() const { return new CChangeSubtaskEnabledTask(*this); }
 
-void CChangeSubtaskEnabledTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CChangeSubtaskEnabledTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   CWeapon *w = weapon;
   for (unsigned i = 0; i < enable.size(); ++i) w->EnableSubtask(enable[i]);
   for (unsigned i = 0; i < disable.size(); ++i) w->DisableSubtask(disable[i]);

@@ -5,7 +5,7 @@
 #include "buildings.h"
 #include "profile.h"
 
-class CTowerUpgradeComplete : public GameEvent {
+class CTowerUpgradeComplete : public IEvent {
 public:
   CTowerUpgradeComplete(unsigned long t, int p, int i, int x, Building *b, bool v)
       : tower(t), path(p), tier(i), xp(x), building(b), flag(v) {}
@@ -34,7 +34,7 @@ void CompleteTowerResearch(GameSystems &systems, Building *b) {
   const TowerUpgradeResearch *upgrade = tower->tiers[path][tier];
   b->researching = 0;
   b->upgrading = 0;
-  systems.bus->Post(new CTowerUpgradeComplete(tower->tower, path, tier, upgrade->xpGiven.Get(), b, true));
+  systems.bus->Send(new CTowerUpgradeComplete(tower->tower, path, tier, upgrade->xpGiven.Get(), b, true));
   if (tier + 1 >= b->level) systems.cityManager->SetBuildingLevel(b->def->id, tier + 2);
   if (tier == 3) {
     unsigned long type = tower->tower;
@@ -45,6 +45,6 @@ void CompleteTowerResearch(GameSystems &systems, Building *b) {
   }
   b->end = now;
   systems.cityManager->state.lock()->RemoveTimer(b);
-  systems.bus->Post(new CUpdateBuildingGraphic(b));
+  systems.bus->Send(new CUpdateBuildingGraphic(b));
   SaveBuildingTimer(systems, b, systems.cityManager->state.lock().get(), 2);
 }

@@ -33,6 +33,10 @@ public:
     TRANSITION_STATE state = transitions[id]->GetState();
     return state == TRANSITION_DONE || state == TRANSITION_STOPPED;
   }
+  CTransition *Get(TRANS_ID id) {
+    Exists(id, false);
+    return transitions[id];
+  }
 
 private:
   bool Valid(TRANS_ID id) const { return id >= 0 && id < (int)transitions.size(); }

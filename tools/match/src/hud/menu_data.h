@@ -1,0 +1,35 @@
+// What the pop-ups that ask something show. The class names are in the binary, member names are ours.
+#pragma once
+#include <string>
+#include "base_screen.h"
+#include "colour.h"
+
+class IButtonDelegate;
+struct SConfirmationScreenData : public IScreenData {
+  SConfirmationScreenData() : delegate(0), unknown40(0), unknown44(0), unknown48(0), unknown50(0) {}
+  virtual ~SConfirmationScreenData() {}            // 0x59a314
+  IButtonDelegate *delegate;
+  std::string title, text;                         // +0x10
+  int unknown40, unknown44;
+  void *unknown48;
+  int unknown50;
+};
+// What the pop-up asks before something is bought for Monkey Money.
+struct SBuyPopupData : public IScreenData {
+  SBuyPopupData(IButtonDelegate *d, bool u10, int u14, int u30, const std::string &p, void *u38, const std::string &t, bool u40)
+      : delegate(d), unknown10(u10), unknown14(u14), price(p), unknown30(u30), unknown38(u38), unknown40(u40), text(t),
+        unknown60(0) {}                            // 0x59a76c
+  virtual ~SBuyPopupData() {}                      // 0x59a860
+  IButtonDelegate *delegate;
+  bool unknown10;
+  int unknown14;
+  std::string price;                               // +0x18
+  int unknown30;
+  void *unknown38;
+  bool unknown40;
+  std::string text;                                // +0x48
+  void *unknown60;
+  std::string unknown68;
+  CColour colour;                                  // +0x80
+  std::string unknown88;
+};

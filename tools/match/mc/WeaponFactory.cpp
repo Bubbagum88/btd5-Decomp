@@ -113,7 +113,7 @@ SWeaponInfo *CWeaponFactory::Create(const json_spirit::mObject &object) {
     reader.TryRead(w->isBaseWeapon, "IsBaseWeapon");
     std::vector<double> offset;
     if (reader.TryRead(offset, "LaunchOffset")) {
-      Vec2 at(offset[0], offset[1]);
+      CVec2 at(offset[0], offset[1]);
       w->muzzle = at;
       w->muzzleAngle = at.Angle();
     }
@@ -129,7 +129,7 @@ SWeaponInfo *CWeaponFactory::Create(const json_spirit::mObject &object) {
     if (reader.TryRead(sprite, "DefaultSprite")) {
       const std::string folder("Assets/JSON/TowerSprites/");
       SCompoundSpriteDef *def = textures->GetCompoundSprite(folder, sprite, true);
-      w->SetSprite(new CCompoundSprite(Vec2(0, 0), def, 0));
+      w->SetSprite(new CCompoundSprite(CVec2(0, 0), def, 0));
     }
     reader.TryRead(w->aimsItself, "TargetsIndependently");
     reader.TryRead(w->firesInRounds, "CanFireWithNoTargetsAndRoundInProgress");
@@ -428,11 +428,11 @@ CWeaponTaskMovement *CWeaponFactory::ReadMovement(CWeaponTaskMovement *old, unsi
       json_spirit::mArray curve;
       reader.ReadElement(curve, i);
       reader.SetArray(curve);
-      std::vector<Vec2> points;
+      std::vector<CVec2> points;
       for (unsigned j = 0; j < curve.size(); ++j) {
         std::vector<double> at;
         reader.ReadElement(at, j);
-        points.push_back(Vec2(at[0], at[1]));
+        points.push_back(CVec2(at[0], at[1]));
       }
       m->Add(CBezierCurve(points[0], points[1], points[2], points[3]));
     }
@@ -529,14 +529,14 @@ void CWeaponFactory::ReadTask(const json_spirit::mObject &object, WeaponTaskNode
         if (info) t->SetSprite(info);
         else if (def) t->SetSprite(def);
       } else if (kind == 0x10) {
-        t = def ? new CHarpoon(Vec2(0, 0), def) : new CHarpoon(Vec2(0, 0), info);
+        t = def ? new CHarpoon(CVec2(0, 0), def) : new CHarpoon(CVec2(0, 0), info);
       } else if (kind == 0x1f) {
-        t = def ? new CRBELimitedProjectile(Vec2(0, 0), def) : new CRBELimitedProjectile(Vec2(0, 0), info);
+        t = def ? new CRBELimitedProjectile(CVec2(0, 0), def) : new CRBELimitedProjectile(CVec2(0, 0), info);
         unsigned most = 0;
         reader.TryRead(most, "MaxRBE");
         static_cast<CRBELimitedProjectile *>(t)->most = most;
       } else {
-        t = def ? new CProjectile(Vec2(0, 0), def) : new CProjectile(Vec2(0, 0), info);
+        t = def ? new CProjectile(CVec2(0, 0), def) : new CProjectile(CVec2(0, 0), info);
       }
       unsigned pierce = t->pierce;
       reader.Read(pierce, "NumPersists");
@@ -703,7 +703,7 @@ void CWeaponFactory::ReadTask(const json_spirit::mObject &object, WeaponTaskNode
         for (unsigned i = 0; i < offsets.size(); ++i) {
           json_spirit::mArray offset;
           reader.ReadElement(offset, i);
-          Vec2 at(offset[0].get_real(), offset[1].get_real());
+          CVec2 at(offset[0].get_real(), offset[1].get_real());
           t->muzzles.push_back(at);
           t->muzzleAngles.push_back(at.Angle());
         }
@@ -795,7 +795,7 @@ void CWeaponFactory::ReadTask(const json_spirit::mObject &object, WeaponTaskNode
       reader.TryRead(t->turns, "UseDirection");
       reader.TryRead(t->onTower, "AppliedToTower");
       std::vector<double> place;
-      if (reader.TryRead(place, "Position")) t->SetPlace(Vec2(place[0], place[1]));
+      if (reader.TryRead(place, "Position")) t->SetPlace(CVec2(place[0], place[1]));
       reader.TryRead(t->loops, "LoopForever");
       if (reader.TryRead(t->duration, "Duration")) t->hasDuration = true;
       reader.TryRead(t->start, "AnimationStartTime");
@@ -897,7 +897,7 @@ void CWeaponFactory::ReadTask(const json_spirit::mObject &object, WeaponTaskNode
       reader.TryRead(t->duration, "TowerDuration");
       std::vector<double> origin;
       if (reader.TryRead(origin, "PathOrigin")) {
-        t->place = Vec2(origin[0], origin[1]);
+        t->place = CVec2(origin[0], origin[1]);
         t->atPlace = true;
       }
       json_spirit::mArray path;
@@ -911,12 +911,12 @@ void CWeaponFactory::ReadTask(const json_spirit::mObject &object, WeaponTaskNode
           json_spirit::mArray x, y;
           reader.ReadElement(x, 0);
           reader.ReadElement(y, 1);
-          Vec2 xs;
+          CVec2 xs;
           reader.SetArray(x);
           reader.ReadElement(xs.x, 0);
           reader.ReadElement(xs.y, 1);
           reader.SetArray(point);
-          Vec2 ys;
+          CVec2 ys;
           reader.SetArray(y);
           reader.ReadElement(ys.x, 0);
           reader.ReadElement(ys.y, 1);
@@ -989,7 +989,7 @@ void CWeaponFactory::ReadTask(const json_spirit::mObject &object, WeaponTaskNode
       if (reader.TryRead(t->radius, "Radius")) t->isArea = false;
       std::vector<double> area;
       if (reader.TryRead(area, "Area")) {
-        t->size = Vec2(area[0], area[1]);
+        t->size = CVec2(area[0], area[1]);
         t->isArea = true;
       }
       reader.Read((unsigned &)t->terrain, "Mask", *this, 7);
@@ -1185,7 +1185,7 @@ void CWeaponFactory::ApplyUpgrade(CWeapon *weapon, const json_spirit::mObject &c
           const std::string folder("Assets/JSON/TowerSprites/");
           SCompoundSpriteDef *def = textures->GetCompoundSprite(folder, sprite, true);
           if (weapon->sprite) delete weapon->sprite;
-          weapon->SetSprite(new CCompoundSprite(Vec2(0, 0), def, 0));
+          weapon->SetSprite(new CCompoundSprite(CVec2(0, 0), def, 0));
         }
         CBloonStore *store = dynamic_cast<CBloonStore *>(weapon);
         if (store) reader.TryRead(store->size, "BloonStoreCap");

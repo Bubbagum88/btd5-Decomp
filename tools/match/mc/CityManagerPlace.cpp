@@ -12,6 +12,14 @@
 // MATCH 0x72203c _ZN14CResourceEventD2Ev
 // MATCH 0x722090 _ZN14CResourceEventD0Ev
 // MATCH 0x7220e0 _ZN25CBuildingDemolishCompleteD0Ev
+// MATCH 0x665680 _ZNSt6__ndk1plIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_12basic_stringIT_T0_T1_EEPKS6_RKS9_
+// MATCH 0x666024 _ZNSt6__ndk113basic_ostreamIcNS_11char_traitsIcEEElsEi
+// MATCH 0x697650 _ZN12StringHelper6FormatIiEENSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES7_T_
+// MATCH 0x697a4c _ZN5boost12basic_formatIcNSt6__ndk111char_traitsIcEENS1_9allocatorIcEEE5clearEv
+// MATCH 0x697b38 _ZN5boost2io6detail13call_put_headIcNSt6__ndk111char_traitsIcEEiEEvRNS3_13basic_ostreamIT_T0_EEPKv
+// MATCH 0x697b3c _ZN5boost2io6detail13call_put_lastIcNSt6__ndk111char_traitsIcEEiEEvRNS3_13basic_ostreamIT_T0_EEPKv
+// MATCH 0x6a2c88 _ZN12StringHelper6FormatIPKcS2_EENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_T_T0_
+// MATCH 0x6a4674 _ZN12StringHelper10FormatNextIPKcJS2_EEENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEERN5boost12basic_formatIcS6_S8_EET_DpT0_
 #include <algorithm>
 #include "buildings.h"
 #include "collection_timer.h"
@@ -23,21 +31,21 @@
 #include "sprite.h"
 #include "string_helper.h"
 
-class RefreshBuildingGraphic : public GameEvent {
+class RefreshBuildingGraphic : public IEvent {
 public:
   RefreshBuildingGraphic(const CBuildingDefinition *d, int l) : def(d), level(l) {}
   virtual ~RefreshBuildingGraphic() {}
   const CBuildingDefinition *def;
   int level;
 };
-class CBuildingDemolishComplete : public GameEvent {
+class CBuildingDemolishComplete : public IEvent {
 public:
   CBuildingDemolishComplete(BuildingId i, Building *b) : id(i), building(b) {}
   virtual ~CBuildingDemolishComplete() {}
   BuildingId id;
   Building *building;
 };
-class CResourceEvent : public GameEvent {
+class CResourceEvent : public IEvent {
 public:
   CResourceEvent(const std::string &action, const std::string &building);  // 0x719d48
   virtual ~CResourceEvent() {}
@@ -67,7 +75,7 @@ void RemoveFromMap(CCityManager *manager, CityState *city, Building *b, bool unk
 void CCityManager::SetBuildingLevel(BuildingId id, int level) {
   const CBuildingDefinition *def = definitions->Find(id);
   if (!def) return;
-  systems->bus->Post(new RefreshBuildingGraphic(def, level));
+  systems->bus->Send(new RefreshBuildingGraphic(def, level));
   std::string category = BuildingCategoryName(def->displayCategory);
   std::string file = StringHelper::Format(def->graphic.c_str(), level);
   if (!systems->files->Exists(StringHelper::Format("Assets/JSON/BuildingSprites/%s/%s.json", category.c_str(), file.c_str()), systems->files->policy)) return;
@@ -99,17 +107,17 @@ void CCityManager::FinishResourceUpgrade(Building *b) {
     b->level = level + 1;
     state.lock()->UpdateGraphic(this, b);
   }
-  systems->bus->Post(new RefreshBuildingGraphic(b->def, b->level));
+  systems->bus->Send(new RefreshBuildingGraphic(b->def, b->level));
   if (b->def->id == GetSpecialBuildingId(kMonkeyBank)) {
-    systems->bus->Post(new CResourceEvent("Upgrade", "Bank"));
+    systems->bus->Send(new CResourceEvent("Upgrade", "Bank"));
   } else if (b->def->id == GetSpecialBuildingId(kBananaFarm)) {
     const CResourceBuildingUpgradeDefinition *farm = resourceUpgrades->Find(b->id);
     boost::shared_ptr<CCollectionTimer> timer = state.lock()->FindCollectionTimer(b);
     timer->Reset();
     timer->factoryLimit.Set(farm->FindTier(b->level)->value.Get());
-    systems->bus->Post(new CResourceEvent("Upgrade", "BananaFarm"));
+    systems->bus->Send(new CResourceEvent("Upgrade", "BananaFarm"));
   } else if (b->def->id == GetSpecialBuildingId(kWindmill) || b->def->id == GetSpecialBuildingId(kWatermill)) {
-    systems->bus->Post(new CResourceEvent("Upgrade", "Power"));
+    systems->bus->Send(new CResourceEvent("Upgrade", "Power"));
   }
   AddBuildingEffects(b);
 }
@@ -169,7 +177,7 @@ void CityState::RemoveBuilding(const Building *b) {
 
 void CCityManager::ForgetBuilding(Building *b) {
   CBuildingDemolishComplete *event = new CBuildingDemolishComplete(b->def->id, b);
-  systems->bus->Post(event);
+  systems->bus->Send(event);
   RemoveBuildingEffects(b);
   state.lock()->RemoveBuilding(b);
   CountBananaBarns();
@@ -179,14 +187,14 @@ void CCityManager::RemoveBuilding(Building *b, bool onlyFromMap, bool unknown) {
   boost::shared_ptr<CityState> city = state.lock();
   if (!city) return;
   CCityScreenBase *screen = dynamic_cast<CCityScreenBase *>(systems->screens->FindAny("CityScreen"));
-  if (systems->online130->offline) {
+  if (systems->online130->GetFlags().offline) {
     RemoveFromMap(this, city.get(), b, unknown, screen ? screen->world : 0);
     return;
   }
   RemoveFromMap(this, city.get(), b, false, screen ? screen->world : 0);
   if (onlyFromMap) return;
   CBuildingDemolishComplete *event = new CBuildingDemolishComplete(b->def->id, b);
-  systems->bus->Post(event);
+  systems->bus->Send(event);
   RemoveBuildingEffects(b);
   city->RemoveBuilding(b);
   CountBananaBarns();

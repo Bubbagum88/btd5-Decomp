@@ -6,7 +6,7 @@
 // MATCH 0xa41168 _ZNK15CTextEffectTask5CloneEv
 // MATCH 0xa411c8 _ZNK15CTextEffectTask6FillInERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0xa412d0 _ZN15CTextEffectTask4DrawEv
-// MATCH 0xa41334 _ZN15CTextEffectTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa41334 _ZN15CTextEffectTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa41394 _ZN15CTextEffectTask7SetTimeEf
 // NEAR  0xa413b4 _ZN15CTextEffectTask9SetUpTextERKN5boost10shared_ptrI5CFontEERKNSt6__ndk112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEERK7CColour
 // MATCH 0xa41590 _ZN15CTextEffectTask6UpdateERKf
@@ -65,7 +65,7 @@ void CTextEffectTask::Draw() {
   if (icon) icon->Draw(1);
 }
 
-void CTextEffectTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CTextEffectTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   MoveTo(at);
   if (movement) movement->Start(this, bloon, at, direction);
 }

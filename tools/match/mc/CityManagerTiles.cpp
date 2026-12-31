@@ -9,6 +9,11 @@
 // MATCH 0x72380c _ZN5boost9unordered6detail5tableINS1_3setINSt6__ndk19allocatorIiEEiNS_4hashIiEENS4_8equal_toIiEEEEE14create_bucketsEm
 // MATCH 0x723924 _ZN5boost9unordered6detail10table_implINS1_3setINSt6__ndk19allocatorIiEEiNS_4hashIiEENS4_8equal_toIiEEEEE12emplace_implIJiEEENS4_4pairINS0_15iterator_detail10c_iteratorINS1_8ptr_nodeIiEEEEbEERKiDpOT_
 // MATCH 0x7243c4 _ZNSt6__ndk17__sort4IRPFbPK5CTileS3_EPPS1_EEjT0_S9_S9_S9_T_
+// MATCH 0x723a64 _ZNSt6__ndk16vectorIP5CTileNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
+// MATCH 0x723bc8 _ZNSt6__ndk16vectorIP5CTileNS_9allocatorIS2_EEE6assignIPS2_EENS_9enable_ifIXaasr21__is_forward_iteratorIT_EE5valuesr16is_constructibleIS2_NS_15iterator_traitsIS9_E9referenceEEE5valueEvE4typeES9_S9_
+// MATCH 0x723d60 _ZNSt6__ndk16__sortIRPFbPK5CTileS3_EPPS1_EEvT0_S9_T_
+// MATCH 0x724550 _ZNSt6__ndk118__insertion_sort_3IRPFbPK5CTileS3_EPPS1_EEvT0_S9_T_
+// MATCH 0x724698 _ZNSt6__ndk127__insertion_sort_incompleteIRPFbPK5CTileS3_EPPS1_EEbT0_S9_T_
 // The name of GetTileForIncomingAttack is in the binary, the other names are ours.
 #include <algorithm>
 #include <stdlib.h>
@@ -107,7 +112,7 @@ CTile *const CCityManager::GetTileForIncomingAttack(bool easiest) const {
   for (std::vector<CTile *>::const_iterator it = tiles.begin(); it != tiles.end(); ++it) {
     CTile *tile = *it;
     if (!tile) continue;
-    MVMTile match;
+    CAttackData match;
     if (systems->mvm->FindTile(GridPoint(tile->Position()), &match)) continue;
     if (tile->Chest() != 0 || tile->HasSpecial() || tile->Terrain() == 5) continue;
     if (!border && !city->HasOwnedNeighbour(*tile)) continue;
