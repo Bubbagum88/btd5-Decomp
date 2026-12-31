@@ -102,8 +102,8 @@ public:
   void RemoveObject(CBasePositionableObject *object);            // 0x6a3ffc, name is a guess
 
   int unknown1f8;
-  bool unknown1fc, unknown1fd;
-  char pad1fe[0x210 - 0x1fe];
+  bool unknown1fc, unknown1fd, unknown1fe;
+  char pad1ff[0x210 - 0x1ff];
   CBasePositionableObject *content;                // +0x210, name is a guess
   char pad218[0x228 - 0x218];
   CBasePositionableObject *unknown228;
