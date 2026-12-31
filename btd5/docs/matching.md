@@ -27,6 +27,7 @@ See `tools/match/flags.txt`.
 | `-O3` | GetScaled 0x745b2c: return blocks are tail-duplicated (3-insn epilogue copied into each path). -O2 shares one epilogue. |
 | `-fno-strict-aliasing` | AABoundingBox2D(const CRect&) 0x745ae0: every load stays after the previous store, vptr store first. With TBAA clang hoists all loads. |
 | `-fvisibility=hidden` | Own vtables are `adrp+add`. Vtables and typeinfo of classes from other files go through the GOT; LLD 14 relaxes the pairs that sit next to each other to `adrp+add`, and the ones that do not still load from the GOT (CReturnToSenderMovement::Start 0x592694, CGoToTargetMovement::Clone 0x58f470). So declarations are not hidden, and there is no `#pragma GCC visibility push(hidden)`. |
+| `-fstack-protector` | 198 functions with character arrays read TPIDR_EL0 (e.g. 0x465c08). `-strong` adds canaries that the original doesn't have. |
 | `-fomit-frame-pointer` | Non-leaf functions save `x30` without `x29` (`stp x30, x19`). |
 | `-ffp-contract=on` (clang 14 default) | Collision::CircleCircle 0x70c380 uses `fmadd` inside one expression. |
 | `-fPIC`, `-ffunction-sections` | Standard NDK flags; no counter-evidence. |
@@ -39,20 +40,46 @@ AABoundingBox2D ctor x2, Set, GetScaled (dynamic_cast + assert path, SLP
 vectorised), Contains; Economy::AddCash, SpendCash (event dispatch, tail
 call); Math::ClampFloat, RoundHalfUp, DegreesFromDir; Collision::CircleCircle (fmadd).
 
-The compiler here is **upstream LLVM 14.0.6** (GitHub release), not the NDK
-build: `dl.google.com` is blocked in cloud sessions. All 11 matched anyway.
-The Android build carries a few cherry-picks, so some functions may need the
-real NDK. To get it: download `android-ndk-r25b-linux.zip` on the PC, put it
-in the gitignored `secrets/` folder, stage it, and set
-`MATCH_CC=<ndk>/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++`.
+The compiler is the NDK r25b's own clang (`BTD5_NDK`, from dl.google.com), with its libc++, Boost 1.63.0 and
+json_spirit 4.06.
+
+## File layout
+- .text is in link order. Each file is: destructors of its constant arrays, `_GLOBAL__sub_I_<file>`, then its
+  functions in source order, then the inline ones that no earlier file had.
+- The start-up code shows which constant headers a file includes, and in which order. `tools/match/src/startup.txt`
+  has that for 515 of 613 files; `tools/match/src/constants/` has the headers.
+
+## Bloons
+`tools/match/src/bloon/`: CBloon and 24 status effects, from Monkey City's sources. All but 4 functions are exact:
+CBloon::Update 0x449144, MoveAlongPath 0x449408, TakeDamage 0x449754 (same code, other order) and
+CRegenStatusEffect::Update 0x54cbfc (operands of one addition). Differences from Monkey City that change play:
+- Cripple MOAB: ZOMG (0x8000) at most 0.5 s, BFB (0x4000) at most 2 s, MOABs the full time.
+- Regrow: glue doesn't slow it. Losing the effect takes the regrow property away.
+- Viral frost: gives its remaining time and `spreads - 1` to every ice and frost task (Monkey City has a bug here).
+- The Bloonchipper has no DDT case: a MOAB takes 2 hits of 100, bigger ones 6.
+- Foam and the signal flare share status bit 0x8000.
+
+## Bloon manager, factories, rounds, paths, bosses
+Same folder, plus `src/ability/` for the boss abilities. 807 functions (272,600 bytes) are exact in the whole of `src/`.
+Not exact yet: those four, 0x400bf4 GetBloonsInRange, 0x5575e0, 0x5578e0 and 0x558044 of CPath, 0x58a01c JSONToNode,
+0x53c104 CStunTowersAbility::Shoot. TakeDamage 0x449754 and 0x5578e0 are further off, so match.py doesn't list them.
+What the code does: `mechanics/bosses.md`, `mechanics/generated-rounds.md`.
+
+What the original source looks like, from what made functions exact:
+- One landing pad per scope that holds a variable or temporary. `T *p; Call(); p = ...` and `Call(); T *p = ...` differ.
+- `std::max(0.f, x)` gives fmaxnm, `std::max(x, 0.f)` fmax; `std::min` the same way.
+- Two statements never fuse: `float h = k*x; f(x - h)` gives fmul + fsub, `f(x - k*x)` gives fmsub.
+- The key table of the masked numbers must be defined in the header (`MaskedCopy::kKeys`, `mc_min.h`). Only then does
+  the compiler know its size, and that it can't overlap an object member, and loads all bytes before it stores.
+- Texts from `__PRETTY_FUNCTION__` show the original's types: `int32`, `CVec2`, `const bool`.
+- Variables of inlined functions get their stack slots before the caller's own.
 
 ## How the compare works
 `match.py` compiles a source with `flags.txt`, finds each `// MATCH <addr>
 <symbol>` in the object, and compares it word by word with the original at
 that image offset. Bits a relocation fills (adrp/add/ldst lo12/bl/b) are
 masked. LLD 14 relaxes GOT `adrp+ldr` to `adrp+add`; a GOT slot accepts
-either. `--diff` prints both sides. Not checked yet: that each relocation
-points at the right target symbol (needs the symbol map; next step).
+either. `--diff` prints both sides. Constants and calls to functions with a known address are checked too.
 
 ## What is still missing for a full matching build
 1. NDK r25b sysroot and libc++ headers. Most game code uses `std::string`,

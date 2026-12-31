@@ -1,4 +1,7 @@
 // BTD5
+// MATCH 0x59198c __cxx_global_array_dtor
+// MATCH 0x591ab0 __cxx_global_array_dtor.23
+// MATCH 0x591bd4 __cxx_global_array_dtor.45
 // MATCH 0x591e60 _GLOBAL__sub_I_ReturnToSenderMovement.cpp
 // MATCH 0x5923ac _ZN23CReturnToSenderMovementC2Ev
 // MATCH 0x592418 _ZN23CReturnToSenderMovementD2Ev

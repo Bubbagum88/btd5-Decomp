@@ -1,4 +1,8 @@
 // BTD5
+// MATCH 0x3fbc7c __cxx_global_array_dtor
+// MATCH 0x3fbec4 __cxx_global_array_dtor.45
+// MATCH 0x3fbda0 __cxx_global_array_dtor.25
+// MATCH 0x3fc150 __cxx_global_array_dtor.50
 // MATCH 0x361084 _ZN10SGraphNodeD2Ev
 // MATCH 0x392af4 _ZN13ObjectManagerIP10CBaseTowerED2Ev
 // MATCH 0x392b74 _ZN13ObjectManagerIP10CBaseTowerED0Ev

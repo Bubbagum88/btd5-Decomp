@@ -1,5 +1,4 @@
 // BTD5
-// MATCH 0x8215f8 _GLOBAL__sub_I_MathHelper.cpp
 // MATCH 0x821d74 _Z3AbsRKf
 // MATCH 0x821d80 _Z4SqrtRKf
 // MATCH 0x821d8c _Z3SinRKf
@@ -25,8 +24,6 @@
 // MATCH 0x821f90 _Z5ClampRKiS0_S0_
 // Small math functions.
 #include <boost/system/error_code.hpp>
-#include "../constants/pixel_formats.h"
-#include "../constants/log_channels.h"
 #include <math.h>
 #include "math_helper.h"
 

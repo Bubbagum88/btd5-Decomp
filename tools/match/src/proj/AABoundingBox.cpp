@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x74586c __cxx_global_array_dtor
 // MATCH 0x745990 _GLOBAL__sub_I_AABoundingBox.cpp
 // MATCH 0x745ae0 _ZN15AABoundingBox2DC2ERK9PlaceRect
 // MATCH 0x745b2c _ZN15AABoundingBox2D9GetScaledE4Vec2P21CBoundingGeometryBase

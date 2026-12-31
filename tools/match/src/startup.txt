@@ -1,7 +1,8 @@
 # Start-up functions of BTD5 files (`_GLOBAL__sub_I_<file>`), from .init_array. A line names the headers of
 # constants/ in the order that the file includes them (error_code is <boost/system/error_code.hpp>); the
-# indented addresses below are the files with exactly those. .init_array is in link order, and a file's
-# functions end where its start-up function begins, so this is also the list of where files end.
+# indented addresses below are the files with exactly those. .init_array is in link order. The start-up code
+# (destructors of the constants, then this function) comes BEFORE the file's own functions, so this is also the
+# list of where files begin.
 # match.py skips an address that a source has in a MATCH line.
 error_code log_channels pixel_formats empty_string
   0x36298c 0x55b030 0x55c848 0x79c75c

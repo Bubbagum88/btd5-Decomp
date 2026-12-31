@@ -1,4 +1,7 @@
 // BTD5
+// MATCH 0x592c84 __cxx_global_array_dtor
+// MATCH 0x592da8 __cxx_global_array_dtor.25
+// MATCH 0x592ecc __cxx_global_array_dtor.45
 // MATCH 0x593158 _GLOBAL__sub_I_RotateAroundTowerMovement.cpp
 // MATCH 0x59369c _ZN26CRotateAroundTowerMovementC2Ev
 // MATCH 0x5936dc _ZN26CRotateAroundTowerMovementD2Ev

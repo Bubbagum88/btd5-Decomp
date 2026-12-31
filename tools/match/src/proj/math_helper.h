@@ -3,6 +3,7 @@
 #include <stdlib.h>
 
 float Abs(const float &v);                                       // 0x821d74
+unsigned NextPowerOfTwo(unsigned v);                              // 0x821f64
 float Sqrt(const float &v);                                      // 0x821d80
 float Sin(const float &radians);                                 // 0x821d8c
 float Cos(const float &radians);                                 // 0x821da0

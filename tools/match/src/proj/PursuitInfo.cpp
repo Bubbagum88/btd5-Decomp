@@ -1,4 +1,6 @@
 // BTD5
+// MATCH 0x4b52a4 __cxx_global_array_dtor
+// MATCH 0x4b53c8 __cxx_global_array_dtor.23
 // MATCH 0x4b54ec _GLOBAL__sub_I_PursuitInfo.cpp
 // MATCH 0x4b576c _ZN12SPursuitInfo2OnEP18CBloonEscapedEventPb
 // MATCH 0x4b5814 _ZN12SPursuitInfo2OnEP17CBloonPoppedEventPb

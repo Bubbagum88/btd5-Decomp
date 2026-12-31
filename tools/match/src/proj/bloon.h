@@ -32,7 +32,7 @@ public:
   bool IsInPlay() const { return !popped && CanBeHit(); }
   void SetLayer(int s) { layer = s; }
 
-  char pad1a8[0x20];
+  char pad1a1[0x27];
   int id;                      // +0x1c8
   struct Ancestors {
     int ids[16];

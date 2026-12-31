@@ -1,4 +1,7 @@
 // BTD5
+// MATCH 0x58ae10 __cxx_global_array_dtor
+// MATCH 0x58af34 __cxx_global_array_dtor.23
+// MATCH 0x58b058 __cxx_global_array_dtor.45
 // MATCH 0x58b2e4 _GLOBAL__sub_I_BeeMovement.cpp
 // MATCH 0x58b830 _ZN12CBeeMovementC2Ev
 // MATCH 0x58b890 _ZN12CBeeMovementD2Ev

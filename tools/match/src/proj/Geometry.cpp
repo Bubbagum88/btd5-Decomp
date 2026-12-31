@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x70c120 __cxx_global_array_dtor
 // MATCH 0x70c244 _GLOBAL__sub_I_Geometry.cpp
 // MATCH 0x70c380 _Z12CirclesTouchRK4Vec2RKfS1_S3_
 // MATCH 0x70c3b4 _Z10RayTouchesRK4Vec2S1_S1_RKf

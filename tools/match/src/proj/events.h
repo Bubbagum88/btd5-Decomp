@@ -22,10 +22,15 @@ class CEventManager {
 public:
   void Subscribe(IObserver *observer, const std::type_info &type);    // 0x799164
   void Unsubscribe(IObserver *observer, const std::type_info &type);  // 0x7995fc
+  void Post(IEvent *event);                                           // 0x799ca4, sent by the next Update
   void Send(IEvent *event);                                           // 0x799920
 };
 
-void LogProblem(int level, const char *text, const char *file, const char *function, int line);  // 0x752920
+int LogProblem(int level, const char *text, const char *file, const char *function, int line);  // 0x752920
+
+#ifndef OBSERVER_FILE  // the path as each source saw it
+#define OBSERVER_FILE "$BUILD/Framework/NewFramework/Events/Observer.h"
+#endif
 
 template <class T> class CObserver : public IObserver {
 public:
@@ -51,7 +56,7 @@ public:
     if (!m) return;
     if (manager && manager != m)
       LogProblem(0, "Trying to unsubscribe from a different manager to our subscribed one",
-                 "$BUILD/Framework/NewFramework/Events/Observer.h", __PRETTY_FUNCTION__, 67);
+                 OBSERVER_FILE, __PRETTY_FUNCTION__, 67);
     m->Unsubscribe(this, typeid(T));
     manager = 0;
   }

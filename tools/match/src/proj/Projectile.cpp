@@ -1,6 +1,10 @@
 // BTD5
-// MATCH 0x36c170 _ZNSt6__ndk127__tree_balance_after_insertIPNS_16__tree_node_baseIPvEEEEvT_S5_
-// MATCH 0x3bb038 _ZNSt6__ndk16__treeINS_12__value_typeIifEENS_19__map_value_compareIiS2_NS_4lessIiEELb1EEENS_9allocatorIS2_EEE14__assign_multiINS_21__tree_const_iteratorIS2_PNS_11__tree_nodeIS2_PvEElEEEEvT_SH_
+// MATCH 0x57765c __cxx_global_array_dtor
+// MATCH 0x5778a4 __cxx_global_array_dtor.45
+// MATCH 0x577780 __cxx_global_array_dtor.25
+// MATCH 0x577b30 __cxx_global_array_dtor.86
+// MATCH 0x394fd0 _ZNSt6__ndk16__treeINS_12__value_typeIifEENS_19__map_value_compareIiS2_NS_4lessIiEELb1EEENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
+// MATCH 0x3d118c _ZNSt6__ndk16vectorIiNS_9allocatorIiEEE6assignIPiEENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIiNS_15iterator_traitsIS7_E9referenceEEE5valueEvE4typeES7_S7_
 // MATCH 0x3fab20 _ZNSt6__ndk16vectorI10FilterRuleNS_9allocatorIS1_EEE6assignIPS1_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsIS8_E9referenceEEE5valueEvE4typeES8_S8_
 // MATCH 0x4b99b0 _ZN9CObserverI18CTowerRemovedEventED2Ev
 // MATCH 0x4b99ec _ZN9CObserverI18CTowerRemovedEventED0Ev
@@ -17,8 +21,8 @@
 // MATCH 0x577f90 _GLOBAL__sub_I_Projectile.cpp
 // MATCH 0x578b18 _Z9NextHitIdv
 // MATCH 0x578b2c _ZN11CProjectileC2E4Vec2P11SSpriteInfoP14CWeaponFactory
-// MATCH 0x578d14 _ZN11CProjectileC2E4Vec2P18SCompoundSpriteDefP14CWeaponFactory
-// MATCH 0x578f2c _ZN11CProjectileC2E4Vec2P18SCompoundSpriteDefRKS0_S4_P14CWeaponFactory
+// MATCH 0x578d14 _ZN11CProjectileC2E4Vec2P15SCompoundSpriteP14CWeaponFactory
+// MATCH 0x578f2c _ZN11CProjectileC2E4Vec2P15SCompoundSpriteRKS0_S4_P14CWeaponFactory
 // MATCH 0x579164 _ZN11CProjectileD2Ev
 // MATCH 0x5792a0 _ZThn416_N11CProjectileD1Ev
 // MATCH 0x5792a8 _ZThn432_N11CProjectileD1Ev
@@ -33,7 +37,7 @@
 // MATCH 0x5796c8 _ZN11CProjectile4FireEP6CBloon4Vec2S2_
 // MATCH 0x579aa4 _ZN11CProjectile11GetSubtasksERKNSt6__ndk16vectorIiNS0_9allocatorIiEEEERNS1_IP11CWeaponTaskNS2_IS8_EEEE
 // MATCH 0x579c08 _ZN11CProjectile9SetSpriteEP11SSpriteInfo
-// MATCH 0x579cd0 _ZN11CProjectile9SetSpriteEP18SCompoundSpriteDef
+// MATCH 0x579cd0 _ZN11CProjectile9SetSpriteEP15SCompoundSprite
 // MATCH 0x579dc4 _ZN11CProjectile6UpdateERKf
 // MATCH 0x57a004 _ZN11CProjectile4DrawEv
 // MATCH 0x57a07c _ZN11CProjectile3HitEP6CBloon
@@ -67,20 +71,20 @@ unsigned NextHitId() { return ++lastHitId; }
 CProjectile::CProjectile(Vec2 at, SSpriteInfo *info, CWeaponFactory *w) : CWeaponTask(w), PROJECTILE_FIELDS {
   SetPosition(at.x, at.y);
   sprite = new CSprite(0, 0, info, 0);
-  sprite->UseMatrixOf(this);
+  sprite->SetParent(this);
   hitId = NextHitId();
 }
 
-CProjectile::CProjectile(Vec2 at, SCompoundSpriteDef *def, CWeaponFactory *w) : CWeaponTask(w), PROJECTILE_FIELDS {
+CProjectile::CProjectile(Vec2 at, SCompoundSprite *def, CWeaponFactory *w) : CWeaponTask(w), PROJECTILE_FIELDS {
   SetPosition(at.x, at.y);
   CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), 0, 0);
   sprite = s;
   s->SetSprite(def, true, true);
-  s->UseMatrixOf(this);
+  s->SetParent(this);
   hitId = NextHitId();
 }
 
-CProjectile::CProjectile(Vec2 at, SCompoundSpriteDef *def, const Vec2 &topLeft, const Vec2 &bottomRight, CWeaponFactory *w)
+CProjectile::CProjectile(Vec2 at, SCompoundSprite *def, const Vec2 &topLeft, const Vec2 &bottomRight, CWeaponFactory *w)
     : CWeaponTask(w), PROJECTILE_FIELDS {
   SetPosition(at.x, at.y);
   CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), 0, 0);
@@ -88,7 +92,7 @@ CProjectile::CProjectile(Vec2 at, SCompoundSpriteDef *def, const Vec2 &topLeft, 
   s->SetSprite(def, false, true);
   s->SetTopLeft(topLeft);
   s->SetBottomRight(bottomRight);
-  s->UseMatrixOf(this);
+  s->SetParent(this);
   hitId = NextHitId();
 }
 
@@ -102,7 +106,7 @@ CProjectile::~CProjectile() {
 
 CWeaponTask *CProjectile::Clone() const {
   CProjectile *p;
-  if (sprite->kind == 2) {
+  if (sprite->spriteKind == 2) {
     CCompoundSprite *s = static_cast<CCompoundSprite *>(sprite);
     p = new CProjectile(GetPosition(), s->def, s->GetTopLeft(), s->GetBottomRight(), weapons);
   } else {
@@ -190,7 +194,7 @@ void CProjectile::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
   }
   if (sprite) {
     if (!fixedAngle) SetAngle(ToDegrees(direction.Angle()) + 90);
-    if (sprite->kind == 2) {
+    if (sprite->spriteKind == 2) {
       CCompoundSprite *s = static_cast<CCompoundSprite *>(sprite);
       if (s->timeline) {
         if (loops)
@@ -200,8 +204,8 @@ void CProjectile::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
       }
       s = static_cast<CCompoundSprite *>(sprite);
       for (unsigned i = 0; i < s->parts.size(); ++i) {
-        if (s->parts[i]->kind == 2) {
-          CSpriteTimeline *t = static_cast<CCompoundSprite *>(s->parts[i])->timeline;
+        if (s->parts[i]->spriteKind == 2) {
+          CAnimationSystem *t = static_cast<CCompoundSprite *>(s->parts[i])->timeline;
           if (t) t->Loop(false);
         }
       }
@@ -225,23 +229,23 @@ void CProjectile::GetSubtasks(const std::vector<int> &ids, std::vector<CWeaponTa
 }
 
 void CProjectile::SetSprite(SSpriteInfo *info) {
-  if (sprite->kind == 1) {
+  if (sprite->spriteKind == 1) {
     sprite->SetSprite(info, true);
     return;
   }
   float a = sprite->angle;
   delete sprite;
   sprite = new CSprite(0, 0, info, 0);
-  sprite->UseMatrixOf(this);
+  sprite->SetParent(this);
   if (!fixedAngle) sprite->SetAngle(a);
 }
 
-void CProjectile::SetSprite(SCompoundSpriteDef *def) {
-  if (sprite->kind != 2) {
+void CProjectile::SetSprite(SCompoundSprite *def) {
+  if (sprite->spriteKind != 2) {
     float a = sprite->angle;
     delete sprite;
     CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), def, 0);
-    s->UseMatrixOf(this);
+    s->SetParent(this);
     if (!fixedAngle) s->SetAngle(a);
     sprite = s;
   } else {
@@ -272,7 +276,7 @@ void CProjectile::Update(const float &dt) {
     }
     if (timesByPierce.empty()) {
       sprite->Update(dt);
-    } else if (sprite->kind == 2) {
+    } else if (sprite->spriteKind == 2) {
       static_cast<CCompoundSprite *>(sprite)->SetTime(float(Below(timesByPierce, pierce)->second));
     }
   }
@@ -284,9 +288,9 @@ void CProjectile::Update(const float &dt) {
 }
 
 void CProjectile::Draw() {
-  UpdateMatrix(0);
+  UpdateMatrix(false);
   if (!sprite) return;
-  if (sprite->kind == 2) {
+  if (sprite->spriteKind == 2) {
     if (static_cast<CCompoundSprite *>(sprite)->def) sprite->Draw(1);
   } else {
     if (sprite->GetSprite()) sprite->Draw(0);

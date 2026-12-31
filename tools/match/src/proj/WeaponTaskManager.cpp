@@ -1,4 +1,7 @@
 // BTD5
+// MATCH 0x4461d4 __cxx_global_array_dtor
+// MATCH 0x4462f8 __cxx_global_array_dtor.23
+// MATCH 0x44641c _GLOBAL__sub_I_WeaponTaskManager.cpp
 // MATCH 0x44669c _ZN18CWeaponTaskManagerC2Ev
 // MATCH 0x4466c4 _ZN18CWeaponTaskManager5ClearEv
 // MATCH 0x446740 _ZN13ObjectManagerIP11CWeaponTaskE5ClearEv
@@ -17,7 +20,6 @@
 // MATCH 0x446fb4 _ZN13ObjectManagerIP11CWeaponTaskED2Ev
 // MATCH 0x447034 _ZN13ObjectManagerIP11CWeaponTaskED0Ev
 // MATCH 0x4470b4 _ZN13ObjectManagerIP11CWeaponTaskE6UpdateERKf
-// MATCH 0x44641c _GLOBAL__sub_I_WeaponTaskManager.cpp
 // All shots, effects and other tasks of weapons that are under way.
 #include "../constants/pixel_formats.h"
 #include <boost/system/error_code.hpp>

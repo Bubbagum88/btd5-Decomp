@@ -1,21 +1,36 @@
 # BTD5 (Android 4.8). Compiler and headers: NDK r25b, clang 14.0.6 (r450784d), from .comment and
 # .note.android.ident. {R25} is replaced by BTD5_NDK (android-ndk-r25b), {BOOST} by MC_BOOST,
-# {JSON_SPIRIT} by MC_JSON_SPIRIT, {TICPP} by MC_TICPP: the same library versions as Monkey City.
+# {JSON_SPIRIT} by MC_JSON_SPIRIT, {TICPP} by MC_TICPP, {UTF8} by MC_UTF8 (utfcpp 2.3.4), {JSONCPP} by MC_JSONCPP (jsoncpp 1.8.1, the whole source tree's include/ folder): the same library versions as Monkey City.
+# jsoncpp 1.8.1 is 1.8.2 (Utilities/cmjsoncpp of CMake 3.16.3, without its cmsys include) with Reader::parse(string) of 1.8.0.
+# {HASHLIB} by BTD5_HASHLIB: trunk/src of hashlib2plus 0.3.4 (SourceForge).
+# {LUA} by BTD5_LUA: lua.h, luaconf.h, lualib.h and lauxlib.h of Lua 5.3 (the game has 5.3.2; Ubuntu's lua5.3_5.3.6.orig.tar.gz does), and a
+# lua.hpp that includes the last three in extern "C".
+# {CURL} by BTD5_CURL: the include folder of curl (the game has 7.57.0; Ubuntu's curl_7.58.0.orig.tar.gz does).
+# {JPEG} by BTD5_JPEG (jpeglib.h, jmorecfg.h, jerror.h of libjpeg 9a, and its jconfig.txt as jconfig.h) and {PNG} by BTD5_PNG (png.h, pngconf.h
+# of libpng 1.6.17, and its scripts/pnglibconf.h.prebuilt as pnglibconf.h).
 # Each flag below is backed by a matched function, see btd5/docs/matching.md.
 --target=aarch64-none-linux-android21
 -isystem {BOOST}
 -isystem {JSON_SPIRIT}
 -isystem {TICPP}
+-isystem {UTF8}
+-isystem {JSONCPP}
+-isystem {JPEG}
+-isystem {HASHLIB}
+-isystem {LUA}
+-isystem {CURL}
+-isystem {PNG}
 -DTIXML_USE_TICPP
 -DNDEBUG
 -O3
+-g                         # the Cortex-A53 nop of CInput::Update 0x7afb38 (at 0x7afc20) starts its block: a debug value comes before
 -fPIC
 -ffunction-sections
 -fdata-sections
 -fvisibility=hidden        # vtable refs are adrp+add, not GOT loads
 -fno-strict-aliasing       # loads are not hoisted past stores of another type
 -fomit-frame-pointer       # non-leaf functions save x30 without x29
--fstack-protector          # CBeeMovement::OnHit 0x58bcc8 passes the address of a local and has no canary
+-fstack-protector          # canaries only in functions with character arrays (198 read TPIDR_EL0)
 -funwind-tables
 -std=c++11
 -w

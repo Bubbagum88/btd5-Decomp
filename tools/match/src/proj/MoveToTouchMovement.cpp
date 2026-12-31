@@ -1,4 +1,7 @@
 // BTD5
+// MATCH 0x590b24 __cxx_global_array_dtor
+// MATCH 0x590d6c __cxx_global_array_dtor.45
+// MATCH 0x590c48 __cxx_global_array_dtor.23
 // MATCH 0x590ff8 _GLOBAL__sub_I_MoveToTouchMovement.cpp
 // MATCH 0x591684 _ZN20CMoveToTouchMovementC2Ev
 // MATCH 0x591710 _ZN20CMoveToTouchMovementD2Ev

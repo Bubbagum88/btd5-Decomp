@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x879b9c __cxx_global_array_dtor
 // MATCH 0x879cc0 _GLOBAL__sub_I_Angles.cpp
 // MATCH 0x879dfc _Z7ToAngle4Vec2
 // MATCH 0x879e34 _Z9FromAngleff
