@@ -2363,3 +2363,20 @@ addr,name,level
 0x41450c,CFakeSubscriptions::GetAwardsLeft,documented
 0x414534,Obfuscated<unsigned long>::Obfuscated,documented
 0x414a08,MaskedCopy<unsigned long>::FillKeys,documented
+0x435530,CMultipliers::Get,documented
+0x43558c,CMultipliers::CMultipliers,documented
+0x435644,CMultipliers::ParseType,documented
+0x43594c,CMultipliers::Find,documented
+0x435a28,CMultipliers::Init,documented
+0x435a70,CMultipliers::Refresh,documented
+0x435c78,CMultipliers::Clear,documented
+0x435d6c,CMultipliers::Set,documented
+0x43602c,CMultipliers::Entry::Entry,documented
+0x4361c4,CMultipliers::Entry::~Entry,documented
+0x436284,CMultipliers::Update,documented
+0x43745c,CMultipliers::AddEvent,documented
+0x437ea8,CSpecialEvents::SpecialEvent::SpecialEvent,documented
+0x43809c,CMultipliers::GetEntry,documented
+0x4380e4,CMultipliers::Remove,documented
+0x4381f4,CMultipliers::GetButtons,documented
+0x438438,CSpecialsLoadedEvent::~CSpecialsLoadedEvent,documented

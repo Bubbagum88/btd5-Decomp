@@ -13,7 +13,6 @@ public:
   class SpecialEvent {
   public:
     SpecialEvent(const json_spirit::mObject &json);  // 0x833fc4
-    SpecialEvent(const SpecialEvent &o);             // 0x437ea8
     virtual ~SpecialEvent() {}
     std::string type;                              // +0x8, which class it becomes
     std::string id;                                // +0x20

@@ -237,3 +237,16 @@ A reward that a player can collect once a day. The profile keeps them by type (`
 - It is ready when awards are left and more than 86,399,999 ms of server time have passed since the last one (0x4140bc).
 - Collecting (0x414218) takes one award off, stores the server time, gives the reward and removes the subscription at 0 awards.
 - The key table of an obfuscated value is filled by a function of its own (`MaskedCopy<T>::FillKeys`, 0x414a08 for 64 bits).
+
+## Event multipliers (`src/event/Multipliers.cpp`, 0x435530-0x4386a4)
+One entry by kind: a modifier for the rewards, and what the menu shows (icon, text, colour, end time, product ids).
+- Kinds: Monkey Money 0x65, tokens 0x6f, Pro Agents 0x70, sale 0x71, Preferred Monkey 0x96, Monkey Team 0x97, The Crucible 0x98,
+  Mix 'n' Match 0x99, promotions of other games 200-206.
+- `Find` (0x43594c) gives the modifier of a kind. Without an entry it is 1, and 0 for the sale, Pro Agents, the seasonal events and the
+  promotions.
+- `Refresh` (0x435a70) clears the list and enters only the bought Monkey Money boost: the profile's boost (0x4a6334), times 1.5 with the
+  product `btd5monkeymoneybooster_sub`. It does nothing until the next `Update` has run.
+- `Update` (0x436284) adds the running events. A Monkey Money event multiplies the boost that is there already (0x43745c), so both count.
+- A sale is taken out again when the player owns one of its upgrades.
+- The menu gets a button for a Monkey Money event only from a modifier of 2 on (0x4381f4). The Mix 'n' Match button has another icon for
+  Halloween and Christmas.
