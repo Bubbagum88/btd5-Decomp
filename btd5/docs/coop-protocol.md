@@ -232,6 +232,13 @@ Only V2 has a handshake. A KIWI or V1 connection sends as soon as something wait
   second queue of 1024 until the ones before it are there (0x77b1f8).
 * Every message carries the last number received. An acknowledge of its own goes out only if nothing else waits (0x76c4a8).
 * A connection without numbers (unreliable) sends each message once and takes them in any order.
+* Received messages wait in a queue per connection until the game thread takes them (`CMessageQueue` 0x7db678-0x7dd494).
+* Close reasons that the manager counts (`CConnectionStats` 0x77bf70): 0 closed, 1 connecting failed, 2 accepted on a port nobody listens
+  to any more, 3 no delegate, 4 read error, 7 no answer.
+
+## Transport (`Transport::Context` 0x862ef0)
+
+One context for TCP and one for UDP, both through Boost.Asio and on one `io_service`. V2 packets go through UDP.
 
 ## Open
 

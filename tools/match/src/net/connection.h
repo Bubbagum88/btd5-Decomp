@@ -5,14 +5,7 @@
 #include "legacy_connection.h"
 #include "message_queue.h"
 #include "packets.h"
-
-namespace Transport {
-// What the transport knows a connection by.
-struct Connection {
-  tConnectionHandle handle;                         // +0x0
-  unsigned long address;                            // +0x8, meaning not known
-};
-}
+#include "transport_types.h"
 
 class CConnection {
 public:
