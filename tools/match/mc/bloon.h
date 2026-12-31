@@ -32,6 +32,8 @@ class CRoundManager {
 public:
   char pad0[0x50];
   ObfuscatedInt round;         // +0x50
+  char pad60[8];
+  bool playing;                // +0x68
 };
 class CEventManager;
 class CBloonManager;
@@ -49,10 +51,10 @@ private:
 // What the four boss abilities read from their JSON files.
 struct SBloonAbilityInfo {
   int count;                           // how many times it is used over the life of the boss
-  std::vector<std::vector<int> > bloons;  // +0x8, by boss level: bloon types to spawn
-  std::vector<float> slowRadii;        // +0x20
-  std::vector<float> slowTimes;        // +0x38
-  std::vector<float> stunRadii;        // +0x50
+  std::vector<std::vector<unsigned> > bloons;  // +0x8, by boss level: bloon types to spawn
+  std::vector<float> slowScales;       // +0x20, of the time between shots
+  std::vector<int> slowRadii;          // +0x38
+  std::vector<float> stunDelays;       // +0x50, seconds between shots
   std::vector<float> shields;          // +0x68
 };
 class CBloonAbilityFactory {
@@ -102,11 +104,17 @@ public:
 struct BattleMode {
   char pad0[0x74];
   int kind;                    // +0x74
+  char pad78[0x108];
+  std::vector<Vec2> placed;    // +0x180, where the player puts towers that a tower makes
+  char pad198[0x38];
+  int side;                    // +0x1d0, of this player
 };
 struct BattleSystems {
   char pad0[8];
   CTextureManager *textures;   // +0x8
-  char pad10[0x20];
+  char pad10[8];
+  class CTouchInput *touch;    // +0x18
+  char pad20[0x10];
   void *unknown30;
   class CScreenManager *screens;  // +0x38
   char pad40[0x88];
@@ -114,9 +122,12 @@ struct BattleSystems {
   char padd0[0x10];
   CBloonManager *bloons;       // +0xe0
   CWeaponTaskManager *tasks;   // +0xe8
-  char padf0[8];
+  class CTowerManager *towers; // +0xf0
   CRoundManager *rounds;       // +0xf8
-  char pad100[0x60];
+  class CPathManager *paths;   // +0x100
+  class CTowerList *placed;    // +0x108
+  char pad110[0x48];
+  class CTowerFactory *towerTypes;  // +0x158
   CWeaponFactory *weapons;     // +0x160
   CBloonFactory *bloonTypes;   // +0x168
   char pad170[0x20];
@@ -125,7 +136,8 @@ struct BattleSystems {
   struct Profile *profile;    // +0x1a8
   struct BattleMode *mode;     // +0x1b0
   const CGameRules *rules;     // +0x1b8
-  char pad1c0[0x10];
+  class CMap *map;             // +0x1c0
+  char pad1c8[8];
   class CTrackScreen *track;   // +0x1d0
   char pad1d8[0x40];
   BloonAbilityList *abilities; // +0x218
@@ -212,6 +224,7 @@ public:
   void TakeDamage(float damage, unsigned types, bool force);   // 0x77a6d0
   void SetProperties(unsigned properties);                     // 0x77abc0
   void SetRegrowType(unsigned type) { regrowType = type; }
+  void SetDamageTaken(float v) { damageTaken = v; }
   void SetMoveState(int s) { moveState = s; }
   bool Has(unsigned flag) const { return statusFlags & flag; }
   bool IsImmune(unsigned flags) const { return statusImmunity & flags; }

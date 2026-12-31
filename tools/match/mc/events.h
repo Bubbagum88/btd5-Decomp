@@ -87,6 +87,28 @@ class CTowerRemovedEvent : public IEvent {
 public:
   CBaseTower *tower;
 };
+class CTowerSpawnedEvent : public IEvent {
+public:
+  CBaseTower *tower;
+};
+class CTowerUpgradedEvent : public IEvent {
+public:
+  CBaseTower *tower;
+};
+class CTowerMovedEvent : public IEvent {
+public:
+  CBaseTower *tower;
+};
+class CTowerSoldEvent : public IEvent {
+public:
+  CBaseTower *tower;
+};
+// A boss shoots at a tower to stun it.
+class CBloonStunProjectileEvent : public CBaseBloonEvent {
+public:
+  CBloonStunProjectileEvent(CBloon *b, Vec2 f, Vec2 t) : CBaseBloonEvent(b), from(f), to(t) {}
+  Vec2 from, to;              // +0x10
+};
 class CBloonLeftStoreEvent : public CBaseBloonEvent {
 public:
   CBloonLeftStoreEvent(CBloon *b) : CBaseBloonEvent(b) {}
@@ -98,4 +120,20 @@ public:
   CBloonSparkEvent(CBloon *b, Vec2 p, float a) : CBaseBloonEvent(b), at(p), angle(a) {}
   Vec2 at;                    // +0x10
   float angle;                // +0x18
+};
+class CGiveMoneyEvent : public IEvent {
+public:
+  CGiveMoneyEvent(int m) : money(m) {}
+  int money;                  // +0x8
+};
+class CGiveLivesEvent : public IEvent {
+public:
+  CGiveLivesEvent(unsigned n) : lives(n) {}
+  unsigned lives;             // +0x8
+};
+class CTowerAddedManualWeaponEvent : public IEvent {
+public:
+  CTowerAddedManualWeaponEvent(CBaseTower *t, class CWeapon *w) : tower(t), weapon(w) {}
+  CBaseTower *tower;          // +0x8
+  CWeapon *weapon;            // +0x10
 };

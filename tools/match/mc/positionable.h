@@ -18,8 +18,8 @@ public:
   virtual void vf10();
   virtual void MoveTo(Vec2 to);             // 0x65c688
   virtual void MoveTo(float x, float y);
-  virtual void vf13();
-  virtual void vf14();
+  virtual void SetX(float x);
+  virtual void SetY(float y);
   virtual void vf15();
   virtual void vf16();
   virtual void vf17();
@@ -34,7 +34,7 @@ public:
   virtual void vf26();
   virtual void vf27();
   virtual void vf28();
-  virtual void vf29();
+  virtual void SetAnchor(int place);         // 2 = right or left edge, not traced
   virtual void vf30();
   virtual void vf31();
   virtual void vf32();
@@ -72,7 +72,12 @@ public:
 private:
   char pad19[7];
   CBasePositionableObject *parent;          // +0x20
-  char pad28[0x78];
+  char pad28[0x14];
+public:
+  Vec2 size;                 // +0x3c
+  Vec2 halfSize;             // +0x44
+private:
+  char pad4c[0x54];
 public:
   int id;                    // +0xa0
 private:

@@ -11,6 +11,7 @@
 #include "tower_modifiers.h"
 
 class CBaseTower;
+struct CColour;
 class CWeaponTask;
 class CWeaponDefinition;
 
@@ -32,15 +33,25 @@ public:
   void GetTasks(int kind, std::vector<CWeaponTask *> &out);  // 0x8eac1c
 
   float GetTargetRange() const;
+  void StartReload();                                        // 0x8ea354
   void ResetCooldown();                                      // 0x8e99c0
   void EnableSubtask(unsigned id);                           // 0x8eacf8
   void DisableSubtask(unsigned id);                          // 0x8ead38
+  void AddToBank(int money);                                 // 0x8eb4c4
+  void AddModifier(int source, const TowerModifier &m);      // 0x8eae34
   void SetTarget(CBloon *b) { target = b; }
+  void SetTime(float t) { activeTime = t; }
 
-  char pad8[0x40];
+  float GetCooldown() const;                                 // 0x8ea7f4
+  bool IsShort() const { return ammo < GetMostAmmo(); }
+  int GetMostAmmo() const;                                   // 0x8e9964
+
+  char pad8[0x30];
+  bool hasAmmo;                       // +0x38
+  char pad39[0xf];
   CBaseTower *tower;                  // +0x48
   int slot;                           // +0x50, 0 = the tower's main weapon
-  char pad54[4];
+  int state;                          // +0x54, 1 = cooling down
   int type;                           // +0x58
   float activeTime;                   // +0x5c
   char pad60[0x58];
@@ -50,9 +61,16 @@ public:
   char padcd[0xf];
   bool ownTargetMode;                 // +0xdc
   int targetMode;                     // +0xe0
-  char pade4[0x40];
+  char pade4[3];
+  bool manual;                        // +0xe7, the player fires it
+  bool runsBetweenRounds;             // +0xe8, tasks count down without a round
+  char pade9[0x13];
+  int ammo;                           // +0xfc
+  char pad100[0x24];
   int beesOut;                        // +0x124
-  char pad128[0x54];
+  char pad128[0x3c];
+  unsigned tiers;                     // +0x164, that sacrifices gave
+  char pad168[0x14];
   float targetRange;                  // +0x17c
   char pad180[0x14];
   float pierceLeft;                   // +0x194, below 1, for the next shot
@@ -65,6 +83,8 @@ class CWeaponSlot {
 public:
   CWeapon *GetWeapon() const;         // 0x881dbc
   void SetEnabled(bool on) { enabled = on; }
+  bool IsEnabled() const { return enabled; }
+  void Remove();                      // 0x881c90, its weapon
 
   char pad0[0x10];
   bool enabled;                       // +0x10
@@ -76,6 +96,16 @@ public:
 
   char pad8[8];
   CBloonTargetingFilter filter;       // +0x10
+};
+
+struct CColour {
+  CColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a);  // 0xca6254
+  explicit CColour(unsigned rgba);                 // 0xca6270
+  CColour(const CColour &o);                       // 0xca6278
+  ~CColour();                                      // 0xca62d0
+  operator unsigned() const { return *reinterpret_cast<const unsigned *>(this); }
+  unsigned char r, g, b, a;
+  int unknown4;
 };
 
 class CBaseTower : public CBasePositionableObject {
@@ -90,35 +120,89 @@ public:
   int GetSide() const { return side; }
   Vec2 GetAim() const { return aim; }
   float GetWeaponRange() const;       // 0x87b2a4, the longest
+  void AddMade(CBaseTower *t);        // 0x87bc5c
+  void SetSystems(BattleSystems *s);  // 0x879b84
+  const int &GetUpgrades(int path) const { return upgrades[path]; }
+  CBaseTower *GetBase();              // the tower that an aircraft is from, else this one
+  void MarkChanged() {
+    changed = true;
+    size_t n = made.size();
+    for (size_t i = 0; i < n; ++i) made[i]->changed = true;
+  }
+  void SetColour(CColour c) { colour = c; }
+  void SetShadow(const CColour &c);   // 0x879c90
+  void SetSource(CBaseTower *t);      // 0x879ad8, goes when that one goes
+  void SetTrackPlace(Vec2 at);        // 0x879f60
+  void PlaceMade();                   // 0x87bd38
+  void AddPop();                      // 0x8793e8
   void AddUser();                     // 0x878760, counts who points to the tower
   void RemoveUser();                  // 0x878770
   unsigned NextRandom();              // 0x87c06c
   float NextRandomUnit() { return NextRandom() / (float)RAND_MAX; }
 
-  char padc8[0x18];
+  char padc8[0x10];
+  unsigned seed;                      // +0xd8
+  char paddc[4];
   BattleSystems *systems;             // +0xe0
-  char pade8[0x20];
+  bool isAircraft;                    // +0xe8
+  char pade9[0xf];
+  unsigned long type;                 // +0xf8
+  char pad100[8];
   std::vector<CBaseTower *> made;     // +0x108, by this tower
   int popCount;                       // +0x120
-  char pad124[0xc];
+  char pad124;
+  bool unknown125, unknown126;        // used by CChangeTerrainTask
+  char pad127[9];
   CBaseTower *carrier;                // +0x130, the tower this one belongs to
-  char pad138[0x10];
+  bool unknown138;                    // cleared for a tower that makes others
+  char pad139[0xf];
   CCompoundSprite *sprite;            // +0x148
-  char pad150[0x1b];
+  unsigned colour;                    // +0x150
+  char pad154[0x17];
   bool removed;                       // +0x16b
-  char pad16c[0x2c];
+  char pad16c[0xc];
+  int upgrades[2];                    // +0x178, left and right path
+  char pad180[4];
+  ObfuscatedUInt worth;               // +0x184, what was paid
+  char pad194[4];
   TowerModifiers modifiers;           // +0x198
-  char pad1b8[0x1c];
+  bool changed;                       // +0x1b8, its numbers have to be worked out again
+  char pad1b9[0x1b];
   float range;                        // +0x1d4
   char pad1d8[8];
   std::vector<CWeaponSlot *> weapons; // +0x1e0
   char pad1f8[4];
   int targetMode;                     // +0x1fc
-  char pad200[0x1c];
+  char pad200[0x18];
+  bool canTargetCamo;                 // +0x218
   Vec2 aim;                           // +0x21c, where the player points
-  char pad224[0xc4];
+  Vec2 trackPlace;                    // +0x224, last place on the track that a random shot found, x -1 = none
+  char pad22c[0xb4];
+  float duration;                     // +0x2e0, below 0 = stays
+  char pad2e4[4];
   int side;                           // +0x2e8
+  boost::random::minstd_rand0 random; // +0x2ec, of NextRandom
 };
+class CAircraft : public CBaseTower {
+public:
+  virtual ~CAircraft();
+  void SetBase(CBaseTower *t);        // 0x875db0
+  void FlyAround(Vec2 at);            // 0x876edc
+  void FlyAlong(const struct FlightPath &p);  // 0x876d90
+  void SetPath(int kind, bool restart);       // 0x876fec
+  void TakeOff();                     // 0x875df4
+  void SetHome(Vec2 at);              // 0x877bc8
+  float GetPathLength() const;        // 0x876d7c
+  float GetAlong() const { return along; }
+
+  char pad2f0[0x38];
+  float along;                        // +0x328, place on the path
+  char pad32c[0xa4];
+  CBaseTower *base;                   // +0x3d0
+  char pad3d8[8];
+  bool homing;                        // +0x3e0, flies to bloons
+};
+inline CBaseTower *CBaseTower::GetBase() { return isAircraft ? static_cast<CAircraft *>(this)->base : this; }
 inline float CWeapon::GetTargetRange() const { return tower->modifiers.TargetRange(targetRange, slot); }
 
 class CStatusEffect {

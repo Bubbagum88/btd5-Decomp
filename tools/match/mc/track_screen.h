@@ -8,4 +8,8 @@ struct TrackBounds {
 class CTrackScreen {
 public:
   TrackBounds GetBounds(const int &side) const;    // 0xadc944
+  void ShowSmoke(class CBaseTower *t);             // 0xae19f4
+
+  char pad0[0x580];
+  bool unknown580;
 };

@@ -4,7 +4,11 @@
 #include <vector>
 #include "positionable.h"
 
-struct SSpriteInfo;
+struct CTexture;
+struct SSpriteInfo {
+  void *unknown0;
+  CTexture *texture;
+};
 struct SCompoundSpriteDef;
 
 class CTextureManager {
@@ -22,12 +26,18 @@ struct CSpriteTimeline {
   void Loop(bool children);                        // 0xb611b0
   float length, time;
   char pad8[0x68];
+  void GoToEnd() {
+    SetTime(0, false);
+    GoTo(length - 0.005f);
+  }
+  bool IsPlaying() const { return state >= 1 && state <= 5; }
   int state;                 // +0x70, 0 = finished
 };
 
 class CSprite : public CBasePositionableObject {
 public:
   CSprite(float x, float y, SSpriteInfo *info, bool centre);
+  CSprite(Vec2 at, SSpriteInfo *info, bool centre);  // the same function, its parameters aren't known
   virtual ~CSprite();
   virtual void Draw(int pass);
   virtual void sprite48();
@@ -36,7 +46,7 @@ public:
   virtual void sprite51();
   virtual Vec2 GetTopLeft();
   virtual Vec2 GetBottomRight();
-  virtual void sprite54();
+  virtual void SetShader(struct CShader *shader);
   virtual void sprite55();
   virtual void sprite56();
   virtual void sprite57();
@@ -57,7 +67,9 @@ public:
   void SetSprite(SSpriteInfo *info, bool force);   // 0xc7686c
 
   SSpriteInfo *info;         // +0xc8
-  char padd0[0x30];
+  char padd0[0x18];
+  CTexture *texture;         // +0xe8
+  char padf0[0x10];
   int kind;                  // +0x100, 2 = compound
   int unknown104;
   void *unknown108, *unknown110, *unknown118, *unknown120, *unknown128, *unknown130;

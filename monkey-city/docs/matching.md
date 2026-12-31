@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-30: 1167 functions (298.5 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-30: 1411 functions (357.4 KB) match byte for byte, and 5,671
 library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
@@ -61,6 +61,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `RegenStatusEffect.cpp`, `ShredBloon.cpp`, `VacStatusEffect.cpp`, `WeaponStatusEffect.cpp`, `ViralFrostStatusEffect.cpp` | regrow, Bloonchipper, vacuum, effects that fire weapons, viral frost |
 | `Path.cpp`, `SparseGraph.cpp` | the track as a graph, positions on it |
 | `WeaponTask.cpp`, `ApplyDamageTask.cpp`, `MultiFireTask.cpp`, `AreaOfEffectTask.cpp`, `DamageSpreadTask.cpp`, `RayIntersectionTask.cpp`, `ApplyStatusEffectTask.cpp`, `TimerFireTask.cpp`, `RandomFireTask.cpp`, `TargetingFilter.cpp`, `Line.cpp` and the other `*Task.cpp` | what a shot does ([weapon-tasks.md](weapon-tasks.md)) |
+| `BloonAbility.cpp`, `SpawnBloonAbility.cpp`, `StunTowersAbility.cpp`, `SlowTowersAbility.cpp`, `ShieldAbility.cpp`, `BossHealth.cpp` | boss abilities ([bosses.md](bosses.md)) |
 | `Projectile.cpp`, `ForwardMovement.cpp`, `GoToTargetMovement.cpp`, `MotionCurveMovement.cpp`, `MoveToTouchMovement.cpp`, `RotateAroundTowerMovement.cpp`, `TargetMovement.cpp`, `ReturnToSenderMovement.cpp`, `BeeMovement.cpp`, `BeeSwarmMovement.cpp`, `WeaponTaskMovement.cpp` | projectiles: pierce, hits, how they end; every way they move ([projectiles.md](projectiles.md)) |
 | `BloonManager.cpp`, `BloonFactory.cpp` | the grid of bloons, target searches, collisions, popping, regrowing, making bloons |
 | `Geometry.cpp`, `Angles.cpp`, `MathHelper.cpp`, `BezierCurve.cpp`, `WorldPosition.cpp` | the game's math functions, curves, positions of nested objects |
@@ -90,6 +91,11 @@ Same logic, not the same bytes yet (`NEAR`):
 | `CReturnToSenderMovement::Update` 0xa49618 | order of blocks, one pointer kept in a register |
 | `CBloonManager::GetBloonsInRange` 0x708278 | 11, choice of registers in the counting loop |
 | `CBloonFactory::SpawnCopy` 0x6c1a48, `AddAbilities` 0x6c20ac | 17 and 8, two swapped registers; when the boss level is widened |
+| `BossHealth` 0x70f23c, `CShieldAbility::Update` 0x8fcdd0 | order of instructions |
+| `CCollectableTask` 0xa3375c, 0xa33a20, `CTextEffectTask` 0xa413b4, `CLaunchAircraftTask` 0xa3940c, `CChangeTerrainTask` 0xa32d38 | order of loads, registers |
+| `CHarpoon::Fire` 0xa38af8, `CChainWeaponTask::Update` 0xa31e54, `CRBELimitedProjectile::Clone` 0xa3e158 | order of loads or blocks |
+| `CSacrificeTask::EnableWeapons` 0xa40a04, `CApplyTowerModifierTask::Fire` 0xa2f2ac | 2 and 1 |
+| `CRandomFireTask::Shoot` 0xa3eb80 | 14, two registers swapped, direction of one counter |
 | `CBloonSpawnedEventWeaponTask::On` 0xa30f14 (thunk) | 52, how `this` is adjusted |
 
 Seen on the way:
@@ -234,6 +240,17 @@ What usually decided the last differing words:
 - **Order of locals.** `int x1 = c.x1, y1 = c.y1;` before nested loops decides the order in which a returned struct is
   taken apart; a local for `size()` decides the direction of the loop.
 - **`best = &*i`** in an `if` keeps a branch, `best = b` becomes `csel`.
+- **`h > 0 ? h : 0`** becomes `fmaxnm`; `!(x >= y)` gives `b.lt`. Compare with a double constant when the original has `fcvt`.
+- **Stack protector.** `char pad[]` in a struct on the stack turns it on; use `int` padding.
+- **`dynamic_cast`.** Type info through the GOT needs a non-inline virtual destructor in the target class, a direct
+  `adrp` a class with only pure or inline virtuals.
+- **`push_back(lvalue)`** compares with `b.eq`, `push_back(rvalue)` with `b.hs`.
+- **`const int &` getters** stop two neighbouring ints from being loaded as one 64-bit value; a local copy of one argument
+  before the call decides which load comes first.
+- **Function-local statics** need the statics of `boost/none.hpp` and `boost/system/error_code.hpp` for the right offsets.
+- **Undefined registers at a call** mean an unused parameter of a function in the same file.
+- **Loops that end on two tests:** `while (!found && tries <= 100) { ...; ++tries; }` and
+  `if (tries++ > 100) break;` give different code; try both.
 
 ## Library code
 `tools/match/libfind.py` compiles nothing itself: it takes object files, masks the
