@@ -7,7 +7,9 @@
 #include "font.h"
 #include "renderable.h"
 
-struct SLanguage;
+struct SLanguage {
+  std::string code;                                // "en", "ja"
+};
 struct SText {
   unsigned short id;                               // its number in the language file
   std::string key;                                 // +0x8
@@ -19,6 +21,9 @@ public:
   std::string GetText(const std::string &key, const SLanguage *language) const;  // 0x7d56e8
   std::string GetText(unsigned id, const SLanguage *language);  // 0x7d5b10, 0 = the one chosen
   const SLanguage *GetLanguage(std::string code, bool unknown);  // 0x7d3b1c, name is a guess
+
+  char pad0[0x28];
+  const SLanguage *language;                       // +0x28, the one chosen
 };
 
 // One line of it.
@@ -53,7 +58,7 @@ public:
   virtual void SetColours(const CColour &one, const CColour &other, int first);  // 0x842804, of every second corner
   virtual void SetText(const std::string &s);      // 0x844bcc
   virtual void RefreshVertices();                  // 0x844e20, name in the binary, puts the letters in their places
-  virtual size_t GetLineCount() const { return lineWidths.size(); }
+  virtual int GetLineCount() const { return lineWidths.size(); }
   virtual float GetLineWidth(int line) const;      // 0x845568
   void Build() { RefreshVertices(); }
 

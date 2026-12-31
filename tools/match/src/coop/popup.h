@@ -12,6 +12,7 @@
 #include "../hud/screen.h"
 #include "../hud/systems.h"
 #include "../hud/text_object.h"
+#include "../hud/toggle_button.h"
 
 class CDeviceInfo {
 public:
@@ -45,19 +46,6 @@ public:
   char pad23d[0x2d8 - 0x23d];
   bool looksEnabled;                               // +0x2d8, name is a guess
   char pad2d9[7];
-};
-
-// A check box.
-class CToggleButton : public CSpriteButton {
-public:
-  CToggleButton(CInput *input, IButtonDelegate *delegate, const std::string &name, SSpriteInfo *info, SSpriteInfo *icon,
-                SSpriteInfo *onIcon, bool on, const Vec2 &at, const Vec2 &unknown);  // 0x51e5f8
-  virtual ~CToggleButton();                        // 0x51e76c
-  virtual void SetAnchor(int place);               // 0x51e9e4
-  virtual void OnDeleteChildren();                 // 0x51e84c
-  bool IsOn() const;                               // 0x51e974
-  void SetOn(bool on);                             // 0x51e998
-  char pad240[0x290 - 0x240];
 };
 
 class CPopupScreenBase : public CBloonsBaseScreen, public IButtonDelegate {
@@ -132,7 +120,10 @@ public:
   char pad2f8[0x340 - 0x2f8];
   CMainButton *closeButton;                        // +0x340
   CColour titleColour;                             // +0x348, name is a guess
-  char pad34c[0x364 - 0x34c];
+  char pad34c[8];
+  float textWidth, textScale;                      // +0x354, of AddText, these three are guesses
+  int textAlign;                                   // +0x35c
+  char pad360[4];
   SLayout layout;                                  // +0x364
   CMainButton::SStyle style;                       // +0x378
   boost::function1<void, int> onHidden;            // +0x3e0, name is a guess

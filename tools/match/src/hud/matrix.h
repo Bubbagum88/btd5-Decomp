@@ -15,6 +15,7 @@ struct Vec3 {
   }
   Vec3 operator+(const Vec3 &o) const { return Vec3(x + o.x, y + o.y, z + o.z); }
   float x, y, z;
+  Vec2 XY() const { return Vec2(x, y); }
 };
 
 struct Matrix {
