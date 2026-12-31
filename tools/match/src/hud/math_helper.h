@@ -23,4 +23,9 @@ float ToRadians(const float &degrees);                           // 0x821eec
 float ToDegrees(const float &radians);                           // 0x821f10
 float Mod(const float &v, const float &by);                      // 0x821f34
 float Lerp(const float &from, const float &to, const float &t);  // 0x821f4c
-
+// Whether the number is between the two, in either order. The reference matters for the order of the operands.
+inline bool IsBetween(const float &v, float a, float b) {
+  float low = a < b ? a : b;
+  float high = a > b ? a : b;
+  return v > low && v <= high;
+}

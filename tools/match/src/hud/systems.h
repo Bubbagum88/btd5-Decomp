@@ -226,14 +226,21 @@ public:
   bool FindClosest(const Vec2 &to, CPath *&path, float &distance, float most, bool notHidden) const;  // 0x559758
 };
 
-// What the menus hand to a battle.
-struct BattleMode {
+// A battle: what the menus chose for it, its cash and free towers.
+class CGameData {
+public:
+  bool TakeFreeTower(unsigned long type);          // 0x471444
+  int CountFreeTowers(unsigned long type);         // 0x45f804
+  void SpendCash(double cash);                     // 0x4713f0
+
   char pad0[0x78];
-  int map;                     // +0x78
+  int map;                                         // +0x78
   int unknown7c;
-  int unknown80;
-  char pad84[0x124];
-  int side;                    // +0x1a8, of a co-op game
+  int unknown80;                                   // 3 = nothing is counted, see CTowerSelectionButtons::Update
+  char pad84[0x14];
+  double cash;                                     // +0x98
+  char pada0[0x108];
+  int side;                                        // +0x1a8, of a co-op game
 };
 class CPlayerProfile {
 public:
@@ -248,17 +255,6 @@ class CGameRules {
 public:
   int GetTowerPrice(const CBaseTower *tower, const STowerInfo *info) const;  // 0x4b1c30
 };
-// Cash, lives and free towers of a battle.
-class CGameData {
-public:
-  bool TakeFreeTower(unsigned long type);          // 0x471444
-  int CountFreeTowers(unsigned long type);         // 0x45f804
-  void SpendCash(double cash);                     // 0x4713f0
-
-  char pad0[0x98];
-  double cash;                                     // +0x98
-};
-
 // What fires while a tower picks another one, see src/tower/OverclockTowerTask.cpp.
 class COverclockTowerTask {
 public:
@@ -275,7 +271,9 @@ public:
   CTextureManager *textures;   // +0x8
   void *unknown10;
   class CInput *input;         // +0x18
-  char pad20[0x58];
+  char pad20[0x30];
+  class CTransitions *transitions;  // +0x50
+  char pad58[0x20];
   CConnection *connection;     // +0x78
   char pad80[0x38];
   class CLoc *loc;             // +0xb8
@@ -290,7 +288,7 @@ public:
   CTowerFactory *towerFactory; // +0x138
   char pad140[0x40];
   CPlayerProfile *profile;     // +0x180
-  BattleMode *mode;            // +0x188
+  CGameData *mode;             // +0x188
   char pad190[8];
   CMap *map;                   // +0x198
 };
