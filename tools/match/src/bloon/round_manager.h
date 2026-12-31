@@ -48,6 +48,7 @@ public:
   CGameSystemPointers *systems;
   CRound *current;                    // +0x8
   std::vector<std::string> files;     // +0x10, the first that has the round is used
+  int GetRound() const { return round; }
   int round;                          // +0x28
   int bloonCount;                     // +0x2c
   float duration;                     // +0x30

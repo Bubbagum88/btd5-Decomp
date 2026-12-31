@@ -4,6 +4,7 @@
 // MATCH 0x58a948 _ZN21CDepthFirstPathFinderD2Ev
 // MATCH 0x58a94c _ZN21CDepthFirstPathFinderD0Ev
 // MATCH 0x58a950 _ZN21CDepthFirstPathFinder4FindERKiS1_P5CPath
+// MATCH 0x58ac74 _ZN21CDepthFirstPathFinder5VisitERKiS1_RNSt6__ndk16vectorIbNS2_9allocatorIbEEEERNS3_IiNS4_IiEEEE
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "path_finder.h"
@@ -29,12 +30,8 @@ bool CDepthFirstPathFinder::Find(const int &from, const int &to, CPath *path) {
 
 bool CDepthFirstPathFinder::Visit(const int &node, const int &to, std::vector<bool> &seen, std::vector<int> &next) {
   seen[node] = true;
-  if (node == to) return true;
-  if (to == -1) {
-    if (graph->GetNodeLinkCount(node) == 0) return true;
-    if (graph->GetLink(node, 0).to == node) return true;
-  }
-  for (unsigned i = 0; i < graph->GetNodeLinkCount(node); ++i) {
+  if (node == to || (to == -1 && (graph->GetNodeLinkCount(node) == 0 || graph->GetLink(node, 0).to == node))) return true;
+  for (int i = 0; i < graph->GetNodeLinkCount(node); ++i) {
     if (graph->GetLink(node, i).flags & 1) {
       int to_ = graph->GetLink(node, i).to;
       if (!seen[to_] && Visit(to_, to, seen, next)) {

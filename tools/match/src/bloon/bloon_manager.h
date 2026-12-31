@@ -129,7 +129,7 @@ public:
   int frozenHitSound, ceramicHitSound, metalHitSound, moabHitSound;
   int moabPopSound;                   // +0x30ac
   CPath *path;                        // +0x30b0
-  CPath *bossPath;                    // +0x30b8
+  CPath *reversedPath;                // +0x30b8, with tracks loaded both ways
   CSpatialHashing *hashing;           // +0x30c0, not used
   CBloonEffects *effects;             // +0x30c8
   std::vector<CBloon *> gone;         // +0x30d0, deleted at the next update
