@@ -378,6 +378,7 @@ public:
   bool IsUpgradeUnlocked(const unsigned long &type, unsigned path, unsigned tier) const;  // 0x48a8c4
   bool HasAllUpgrades(const unsigned long &type) const;      // 0x4a5ed8, bought
   void Save(class CFileSystem *files, bool unknown1, bool unknown2);  // 0x48ab5c
+  void SetLanguage(const std::string &code);       // 0x4a7dd0
   struct STrackProgress *GetTrack(std::string track);  // 0x4a6598, or 0, name is a guess
   std::vector<std::string> &GetSpecialtyList();    // 0x4a7864
   int GetSpecialtyLevel(const std::string &name);  // 0x4a762c
