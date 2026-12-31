@@ -101,6 +101,7 @@ public:
   CTextObject *SetTitle(std::string text);                 // 0x6a27d4
   void ChangeTitle(unsigned text);                 // 0x6a29c4, name is a guess
   CTextObject *AddText(std::string text, CColour colour);  // 0x6a2b08, name is a guess
+  CBasePositionableObject *MakeSection(int kind, Vec2 at);  // 0x6a21d8, name is a guess
   void AddOnTop(CBasePositionableObject *object, void *unknown2, bool unknown3, int row);  // 0x6a2c28, name is a guess
   void AddCorner(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
                  unsigned flips);                  // 0x6a2d84, name is a guess

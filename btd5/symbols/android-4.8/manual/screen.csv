@@ -330,6 +330,11 @@ addr,name,level
 0x609338,CBloonvasionScreen::OnButton,documented
 0x609968,CBloonvasionScreen::UpdateFixedStep,documented
 0x60805c,CBloonvasionScreen::UpdateTimes,documented
+0x64142c,CDailyChallengeSelectDifficulty::OnButton,documented
+0x63e6c8,CDailyChallengeSelectDifficulty::CDailyChallengeSelectDifficulty,documented
+0x641378,CDailyChallengeSelectDifficulty::UpdateFixedStep,documented
+0x641380,CDailyChallengeSelectDifficulty::Uninit,documented
+0x64172c,CDailyChallengeSelectDifficulty::Open,documented
 0x69cf7c,COdysseyPathSelectionScreen::UpdateFixedStep,documented
 0x69d430,COdysseyPathSelectionScreen::OnButton,documented
 0x69a94c,COdysseyPathSelectionScreen::~COdysseyPathSelectionScreen,documented

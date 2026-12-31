@@ -161,3 +161,4 @@ addr,name,level
 0x4730f0,SProgress::SProgress,documented
 0x4730fc,SProgress::GetFraction,documented
 0x47315c,SProgress::Add,documented
+0x4a9724,CMonkeyMoneyEarned::~CMonkeyMoneyEarned,documented

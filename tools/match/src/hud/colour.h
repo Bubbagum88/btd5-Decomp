@@ -29,6 +29,7 @@ struct CColour {
 
 extern const CColour kColourGreen;       // 0xb851f0 (94, 214, 0)
 extern const CColour kColourRed;         // 0xb85214 (233, 0, 0)
+extern const CColour kColourWhite;       // 0xb8521c
 
 struct SFloatColour {
   SFloatColour() : r(1), g(1), b(1), a(1) {}
