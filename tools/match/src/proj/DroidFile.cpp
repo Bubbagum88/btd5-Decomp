@@ -1,10 +1,10 @@
 // BTD5
 // MATCH 0x3620e4 _ZN5boost6detail15sp_counted_base7destroyEv
-// MATCH 0x77d670 _ZN11CBaseFileIO5CFileC2EPS_
+// MATCH 0x77d670 _ZN11CBaseFileIO5CFileC2EPv
 // MATCH 0x77d8cc _ZN11CBaseFileIO5CFileD2Ev
 // MATCH 0x77d980 _ZN11CBaseFileIO5CFileD0Ev
 // MATCH 0x77d998 _ZN11CBaseFileIO5CFile4OpenERKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE13eFileOpenModeRS7_
-// MATCH 0x77dd98 _ZN11CBaseFileIO5CFile10UpdateSizeEv
+// MATCH 0x77dd98 _ZNK11CBaseFileIO5CFile10UpdateSizeEv
 // MATCH 0x77ddf8 _ZN11CBaseFileIO5CFile5CloseEN5IFile19eWriteSyncBehaviourE
 // MATCH 0x77df3c _ZN11CBaseFileIO5CFile10SyncToDiskEv
 // MATCH 0x77e134 _ZNK11CBaseFileIO5CFile11CheckUsableERNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE13eFileOpenMode
@@ -60,8 +60,8 @@ struct CFilePlatformData {
   bool isAsset;
 };
 
-CBaseFileIO::CFile::CFile(CBaseFileIO *io) : size(0), position(0) {
-  this->io = io;
+CBaseFileIO::CFile::CFile(void *unknown) : size(0), position(0) {
+  unknown8 = unknown;
   platform = boost::make_shared<CFilePlatformData>();
 }
 
@@ -97,7 +97,7 @@ bool CBaseFileIO::CFile::Open(const std::string &name, eFileOpenMode how, std::s
   return platform->handle != 0;
 }
 
-void CBaseFileIO::CFile::UpdateSize() {
+void CBaseFileIO::CFile::UpdateSize() const {
   if (platform->isAsset) {
     size = AAsset_getLength(platform->asset);
   } else {

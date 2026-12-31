@@ -33,6 +33,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # A `__FILE__` of the original names the developer's folder, which stays out of the sources.
 # They write "$BUILD/JSON_Read.h" instead: only the part after $BUILD has to be the same.
 BUILD = b'$BUILD/'
+LEFT_OUT = b'<left out>\0'
 
 # AArch64 relocation type -> instruction bits the linker fills in.
 MASKS = {}
@@ -203,6 +204,8 @@ def check_refs(obj, allsyms, relocs, orig, addr, img):
             if want.startswith(BUILD):       # path on the build machine: compare its end only
                 path = img.read(tgt, 512).split(b'\0')[0] + b'\0'
                 ok = path.startswith(b'/') and path.endswith(want[len(BUILD) - 1:])
+            elif want == LEFT_OUT:           # a password: only that there is a text
+                ok = img.read(tgt, 1).isalnum()
             else:
                 ok = img.read(tgt, n) == want
             if not ok:
