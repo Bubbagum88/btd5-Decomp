@@ -269,6 +269,18 @@ callback and is then delivered. There is no handshake at this layer. Bytes that 
 - A check runs every 30 s (0x870f64) and lowers a counter on each connection, any packet sets it back to 2. At 0 the read callback gets
   "UDP connection timed out". So a silent connection dies after 30 to 60 s.
 
+## The game's queue on the newer connections (`CTransitionalNetworkQueueImpl` 0x860344-0x86153c)
+`CLegacyNetworkQueue` is a front for this one or for the old `CLegacyNetworkQueueImpl`. Both send the same game messages, this one
+through `CConnectionManager`.
+- `Update` sends the waiting messages while connected, then a ping ("ECHO") once the ping timer is below 0. The answer time of the last
+  ping goes out with the next one, and the last ten are kept.
+- After a reconnect the first ping waits 6 s and answers don't count as latency until it is out.
+- Nothing received for the receive timeout: disconnect. Each frame counts for at most 0.05 s, so a phone that slept doesn't time out.
+- A change between WiFi and cellular, or to unknown, disconnects if the queue was made with `watchReachability`.
+- A dropped connection keeps both queues. Only `Disconnect(0, reason)` clears them and gives up the session.
+- Close reasons as text (0x861678): 1 Could Not Establish, 2 Could Not Accept, 3 Local, 4 Read Error, 5 Write Error, 6 Receive Timeout,
+  7 Saturated, 8 Session Expired, 9 Other.
+
 ## Open
 
 * Type 41 (type only; the ally slider drops a pending entry) and the remaining field meanings.

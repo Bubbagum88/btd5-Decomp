@@ -58,7 +58,7 @@ CRegenStatusEffect::Update 0x54cbfc (operands of one addition). Differences from
 ## Bloon manager, factories, rounds, paths, bosses
 Same folder, plus `src/ability/` for the boss abilities, their effects and the health bar, and `src/transition/` for animated
 values (`CTransitions`, 18 easing curves) and `src/spawner/` for the bloon spawner, `src/boss/` for the boss
-event and `src/event/` for the seasonal events `src/quest/` for the daily quests and `src/net/` for the co-op messages, matchmaking, message queue and sockets. 2,709 functions (890 KB) are exact in the whole of `src/`.
+event and `src/event/` for the seasonal events `src/quest/` for the daily quests and `src/net/` for the co-op messages, matchmaking, message queue and sockets. 2,731 functions (896 KB) are exact in the whole of `src/`.
 Not exact yet: those two, 0x400bf4 GetBloonsInRange, 0x5575e0, 0x5578e0 and 0x558044 of CPath,
 0x53c104 CStunTowersAbility::Shoot, 0x40b290 (two branches) and 0x40d3a0 of CBossManager. TakeDamage 0x449754 and 0x5578e0 are further off, so match.py doesn't list them.
 What the code does: `mechanics/bosses.md`, `mechanics/generated-rounds.md`, `mechanics/bloon-spawner.md`,
