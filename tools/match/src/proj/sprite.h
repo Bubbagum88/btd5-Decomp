@@ -6,13 +6,13 @@
 #include "positionable.h"
 #include "renderable.h"
 
-struct SCompoundSpriteDef;
+struct SCompoundSprite;
 
 class CTextureManager {
 public:
   SSpriteInfo *GetSpriteInfoPtr(const std::string &texture, const std::string &sprite);
   // Loads a sprite made of parts from a JSON file.
-  SCompoundSpriteDef *GetCompoundSprite(const std::string &folder, const std::string &file, bool keep);
+  SCompoundSprite *GetCompoundSprite(const std::string &folder, const std::string &file, bool keep);
 };
 
 // Corners of a sprite, for its colours.
@@ -68,7 +68,9 @@ class CEventManager;
 // Something placed in a JSON file. CStageObject, CSpriteObject and CCompoundObject are in the binary, member names are ours.
 class CStageObject {
 public:
+  CStageObject() : position(0, 0), anchorAt(0, 0), scale(0, 0) {}
   virtual ~CStageObject() {}
+  virtual bool HasSource() const = 0;    // our name
   int kind;                       // +0x8, 1 = sprite, 2 = compound sprite
   int id;
   Vec2 position;                  // +0x10
@@ -81,27 +83,32 @@ public:
 };
 class CSpriteObject : public CStageObject {
 public:
+  CSpriteObject() : info(0) { kind = 1; }
   virtual ~CSpriteObject() {}
+  virtual bool HasSource() const { return info != 0; }     // 0x858a74
   SSpriteInfo *info;              // +0x40
 };
 class CCompoundObject : public CStageObject {
 public:
+  CCompoundObject() : def(0) { kind = 2; }
   virtual ~CCompoundObject() {}
-  SCompoundSpriteDef *def;        // +0x40
+  virtual bool HasSource() const { return def != 0; }      // 0x858aac
+  SCompoundSprite *def;        // +0x40
 };
 // A sprite made of parts, as loaded.
-struct SCompoundSpriteDef {
+struct SCompoundSprite {
   std::vector<CStageObject *> parts;
   CAnimationSystem *timeline;     // +0x18
   CTexture *texture;
-  char pad28[0x30];
+  std::string name;               // +0x28
+  char pad40[0x18];
   Vec2 anchorAt;                  // +0x58
   int anchorX, anchorY;           // +0x60
 };
 
 class CCompoundSprite : public CSprite {
 public:
-  CCompoundSprite(const Vec2 &at, SCompoundSpriteDef *def, CEventManager *events);  // 0x762c0c
+  CCompoundSprite(const Vec2 &at, SCompoundSprite *def, CEventManager *events);  // 0x762c0c
   virtual ~CCompoundSprite();                                    // 0x762d38
   virtual void Draw(bool withChildren);                          // 0x763ae8
   virtual void Update(const float &dt);                          // 0x76393c
@@ -122,8 +129,8 @@ public:
   virtual void SetAllTints(const SFloatColour &c);               // 0x764444
   virtual std::string *GetTextureName();                         // 0x763dc0, a new string or 0
 
-  void SetSprite(SCompoundSpriteDef *def, const bool &measure, const bool &canBeStatic);  // 0x762d28
-  void Load(SCompoundSpriteDef *def, const bool &measure, const bool &canBeStatic);       // 0x762f10
+  void SetSprite(SCompoundSprite *def, const bool &measure, const bool &canBeStatic);  // 0x762d28
+  void Load(SCompoundSprite *def, const bool &measure, const bool &canBeStatic);       // 0x762f10
   void Clear() {
     if (timeline) {
       delete timeline;
@@ -159,7 +166,7 @@ public:
   std::vector<CSprite *> parts;   // +0x148
   std::vector<CCompoundSprite *> compounds;  // +0x160, the parts that are compound sprites
   CAnimationSystem *timeline;     // +0x178
-  SCompoundSpriteDef *def;        // +0x180
+  SCompoundSprite *def;        // +0x180
   int count;
   Vec2 topLeft, bottomRight;      // +0x18c
   unsigned ownColour;             // +0x19c

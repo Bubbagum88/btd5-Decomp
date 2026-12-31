@@ -1,33 +1,33 @@
 // BTD5
-// MATCH 0x74bcf4 _ZN16CAnimationSystem7SetTimeERKfb
-// MATCH 0x74c3a8 _ZN16CAnimationSystem5ApplyEP7CSpriteRKNSt6__ndk16vectorIP9SKeyframeNS2_9allocatorIS5_EEEERNS_5SSpanE
-// MATCH 0x74c298 _ZN16CAnimationSystem8AddTrackEP15SAnimationTrack
-// MATCH 0x74c83c _ZN16CAnimationSystem4GoToEf
-// MATCH 0x74cbac _ZNK16CAnimationSystem13GetFirstFrameEv
-// MATCH 0x74cc68 _ZNK16CAnimationSystem22GetTimelineChangeFlagsEj
-// MATCH 0x74d658 _ZNSt6__ndk16vectorIP15SAnimationTrackNS_9allocatorIS2_EEE6assignIPS2_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS2_NS_15iterator_traitsIS9_E9referenceEEE5valueEvE4typeES9_S9_
-// MATCH 0x74cebc _ZNSt6__ndk16__treeINS_12__value_typeIfP11STimedEventEENS_19__map_value_compareIfS4_NS_4lessIfEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
-// MATCH 0x74422c _ZNSt6__ndk16__treeINS_12__value_typeIjPNS_6vectorIP9SKeyframeNS_9allocatorIS4_EEEEEENS_19__map_value_compareIjS9_NS_4lessIjEELb1EEENS5_IS9_EEE7destroyEPNS_11__tree_nodeIS9_PvEE
 // MATCH 0x36c170 _ZNSt6__ndk127__tree_balance_after_insertIPNS_16__tree_node_baseIPvEEEEvT_S5_
+// MATCH 0x74422c _ZNSt6__ndk16__treeINS_12__value_typeIjPNS_6vectorIP9SKeyframeNS_9allocatorIS4_EEEEEENS_19__map_value_compareIjS9_NS_4lessIjEELb1EEENS5_IS9_EEE7destroyEPNS_11__tree_nodeIS9_PvEE
+// MATCH 0x74b740 _GLOBAL__sub_I_AnimationSystem.cpp
 // MATCH 0x74b8a0 _ZN16CAnimationSystemC2EP15CCompoundSprite
 // MATCH 0x74b978 _ZN16CAnimationSystemC2ERKS_P15CCompoundSprite
 // MATCH 0x74bae4 _ZN16CAnimationSystemD2Ev
 // MATCH 0x74bb30 _ZN16CAnimationSystem6UpdateERKf
+// MATCH 0x74bcf4 _ZN16CAnimationSystem7SetTimeERKfb
 // MATCH 0x74be5c _ZN16CAnimationSystem8SetSpeedEfb
 // MATCH 0x74becc _ZN16CAnimationSystem3AddEjPNSt6__ndk16vectorIP9SKeyframeNS0_9allocatorIS3_EEEE
 // MATCH 0x74c1a4 _ZN16CAnimationSystem8AddEventERKfP11STimedEvent
+// MATCH 0x74c298 _ZN16CAnimationSystem11AddVariableEP15SCustomVariable
+// MATCH 0x74c3a8 _ZN16CAnimationSystem5ApplyEP7CSpriteRKNSt6__ndk16vectorIP9SKeyframeNS2_9allocatorIS5_EEEERNS_5SSpanE
 // MATCH 0x74c6e8 _ZN15SKeyframeValues10SetBetweenERKS_S1_RKf
 // MATCH 0x74c800 _ZN16CAnimationSystem4PlayEb
+// MATCH 0x74c83c _ZN16CAnimationSystem4GoToEf
 // MATCH 0x74c854 _ZN16CAnimationSystem9PlayToEndEb
 // MATCH 0x74c8dc _ZN16CAnimationSystem12LoopChildrenEb
 // MATCH 0x74c940 _ZN16CAnimationSystem4LoopEb
 // MATCH 0x74c9ac _ZN16CAnimationSystem7StopAllEv
 // MATCH 0x74ca0c _ZN16CAnimationSystem11PlayToStartEfb
 // MATCH 0x74cacc _ZN16CAnimationSystem4FindERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x74cbac _ZNK16CAnimationSystem13GetFirstFrameEv
+// MATCH 0x74cc68 _ZNK16CAnimationSystem22GetTimelineChangeFlagsEj
 // MATCH 0x74cd4c _ZNSt6__ndk16vectorIN16CAnimationSystem5SSpanENS_9allocatorIS2_EEE6assignIPS2_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS2_NS_15iterator_traitsIS9_E9referenceEEE5valueEvE4typeES9_S9_
+// MATCH 0x74cebc _ZNSt6__ndk16__treeINS_12__value_typeIfP11STimedEventEENS_19__map_value_compareIfS4_NS_4lessIfEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
 // MATCH 0x74cef8 _ZNSt6__ndk16__treeINS_12__value_typeIjPNS_6vectorIP9SKeyframeNS_9allocatorIS4_EEEEEENS_19__map_value_compareIjS9_NS_4lessIjEELb1EEENS5_IS9_EEE14__assign_multiINS_21__tree_const_iteratorIS9_PNS_11__tree_nodeIS9_PvEElEEEEvT_SN_
 // MATCH 0x74d2a8 _ZNSt6__ndk16__treeINS_12__value_typeIfP11STimedEventEENS_19__map_value_compareIfS4_NS_4lessIfEELb1EEENS_9allocatorIS4_EEE14__assign_multiINS_21__tree_const_iteratorIS4_PNS_11__tree_nodeIS4_PvEElEEEEvT_SJ_
-// MATCH 0x74b740 _GLOBAL__sub_I_AnimationSystem.cpp
+// MATCH 0x74d658 _ZNSt6__ndk16vectorIP15SCustomVariableNS_9allocatorIS2_EEE6assignIPS2_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS2_NS_15iterator_traitsIS9_E9referenceEEE5valueEvE4typeES9_S9_
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
@@ -150,7 +150,7 @@ void CAnimationSystem::Add(unsigned part, tKeyframeVector *keys) {
 
 void CAnimationSystem::AddEvent(const float &at, STimedEvent *event) { events.insert(std::make_pair(at, event)); }
 
-void CAnimationSystem::AddTrack(SAnimationTrack *track) { tracks.push_back(track); }
+void CAnimationSystem::AddVariable(SCustomVariable *v) { variables.push_back(v); }
 
 static inline void Show(CSprite *part, const SKeyframeValues &v, unsigned char flags) {
   part->visible = v.visible;
@@ -226,13 +226,13 @@ void SKeyframeValues::SetBetween(const SKeyframeValues &from, const SKeyframeVal
   position = from.position + (to.position - from.position) * t;
   angle = from.angle + (to.angle - from.angle) * t;
   scale = from.scale + (to.scale - from.scale) * t;
-  if (from.colour.colour.value == to.colour.colour.value) {
+  if (from.colour.Value() == to.colour.Value()) {
     colour = from.colour;
   } else {
-    colour.colour.r = (int)(from.colour.colour.r + (to.colour.colour.r - from.colour.colour.r) * t);
-    colour.colour.g = (int)(from.colour.colour.g + (to.colour.colour.g - from.colour.colour.g) * t);
-    colour.colour.b = (int)(from.colour.colour.b + (to.colour.colour.b - from.colour.colour.b) * t);
-    colour.colour.a = (int)(from.colour.colour.a + (to.colour.colour.a - from.colour.colour.a) * t);
+    colour.r = (int)(from.colour.r + (to.colour.r - from.colour.r) * t);
+    colour.g = (int)(from.colour.g + (to.colour.g - from.colour.g) * t);
+    colour.b = (int)(from.colour.b + (to.colour.b - from.colour.b) * t);
+    colour.a = (int)(from.colour.a + (to.colour.a - from.colour.a) * t);
   }
   anchorX = from.anchorX;
   anchorY = from.anchorY;
@@ -305,9 +305,9 @@ void CAnimationSystem::PlayToStart(float s, bool children) {
   }
 }
 
-SAnimationTrack *CAnimationSystem::Find(const std::string &name) {
-  for (unsigned i = 0, n = tracks.size(); i < n; ++i) {
-    SAnimationTrack *t = tracks[i];
+SCustomVariable *CAnimationSystem::Find(const std::string &name) {
+  for (unsigned i = 0, n = variables.size(); i < n; ++i) {
+    SCustomVariable *t = variables[i];
     if (t->name == name) return t;
   }
   return 0;

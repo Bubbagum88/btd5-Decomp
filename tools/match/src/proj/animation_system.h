@@ -1,6 +1,7 @@
 // The clock and keyframes of an animated sprite. CAnimationSystem, tKeyframeVector and the names of Add and
 // GetTimelineChangeFlags are in the binary, the rest is ours.
 #pragma once
+#include <cstring>
 #include <map>
 #include <string>
 #include <vector>
@@ -24,7 +25,7 @@ struct SKeyframeValues {
   unsigned char flags;       // EKeyframeFlags
 };
 struct SKeyframe {
-  void *unknown0;
+  virtual ~SKeyframe() {}
   float time;                // +0x8
   unsigned index;            // +0xc, in its timeline, -1 = not known
   SKeyframeValues values;    // +0x10
@@ -34,10 +35,29 @@ typedef std::vector<SKeyframe *> tKeyframeVector;
 struct STimedEvent {
   std::string type, name;
 };
-struct SAnimationTrack {
+// A named value of an animation.
+struct SCustomVariable {
+  enum EType { NONE, FLOAT, UNSIGNED, INT, POINT, UNSIGNEDS, FLOATS };
+  template <class T> struct SArray {
+    SArray(const std::vector<T> &from) {
+      unsigned n = from.size();
+      values = new T[n];
+      memcpy(values, from.data(), n * sizeof(T));
+      count = n;
+    }
+    T *values;
+    int count;
+  };
   std::string name;
-  char pad18[8];
-  struct Point { Vec2 at; } *points;               // +0x20
+  int type;                  // +0x18, EType
+  union {                    // +0x20
+    float f;
+    unsigned u;
+    int i;
+    Vec2 *point;
+    SArray<unsigned> *unsigneds;
+    SArray<float> *floats;
+  };
 };
 
 class CAnimationSystem {
@@ -52,7 +72,7 @@ public:
   void SetSpeed(float speed, bool children);                             // 0x74be5c
   void Add(unsigned part, tKeyframeVector *keys);                        // 0x74becc
   void AddEvent(const float &time, STimedEvent *event);                  // 0x74c1a4
-  void AddTrack(SAnimationTrack *track);                                 // 0x74c298
+  void AddVariable(SCustomVariable *v);                                 // 0x74c298
   void Play(bool once);                                                  // 0x74c800
   void GoTo(float time);                                                 // 0x74c83c, plays until then
   void PlayToEnd(bool children);                                         // 0x74c854
@@ -60,7 +80,7 @@ public:
   void Loop(bool children);                                              // 0x74c940
   void StopAll();                                                        // 0x74c9ac
   void PlayToStart(float speed, bool children);                          // 0x74ca0c
-  SAnimationTrack *Find(const std::string &name);                        // 0x74cacc
+  SCustomVariable *Find(const std::string &name);                        // 0x74cacc
   const SKeyframe *GetFirstFrame() const;                                // 0x74cbac, the first after the start
   unsigned GetTimelineChangeFlags(unsigned part) const;                  // 0x74cc68
 
@@ -85,7 +105,7 @@ private:
 
   std::map<unsigned, tKeyframeVector *> timelines;  // +0x10, by part
   std::map<float, STimedEvent *> events;            // +0x28
-  std::vector<SAnimationTrack *> tracks;            // +0x40
+  std::vector<SCustomVariable *> variables;         // +0x40
   std::vector<SSpan> spans;                         // +0x58, the current keyframes of each timeline
 public:
   int state;                                        // +0x70

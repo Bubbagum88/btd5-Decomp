@@ -17,7 +17,7 @@ inline unsigned PackColour(unsigned char r, unsigned char g, unsigned char b, un
   return c.value;
 }
 
-struct CColour {
+union CColour {
   CColour();                             // 0x879af4
   CColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a);  // 0x879afc
   CColour(unsigned colour);              // 0x879b1c
@@ -25,12 +25,20 @@ struct CColour {
   CColour(const struct SFloatColour &c);  // 0x879b30
   ~CColour();                            // 0x879b7c
   struct SFloatColour ToFloat() const;   // 0x844b90
-  UColour colour;
+  const UColour &Packed() const { return *(const UColour *)this; }
+  UColour &Packed() { return *(UColour *)this; }
+  // All four at once.
+  unsigned &Value() { return *(unsigned *)this; }
+  const unsigned &Value() const { return *(const unsigned *)this; }
+  float asFloat;
+  struct {
+    unsigned char r, g, b, a;
+  };
 };
 
 struct SFloatColour {
   SFloatColour() : r(1), g(1), b(1), a(1) {}
-  SFloatColour(const CColour &c) : r(c.colour.r / 255.0f), g(c.colour.g / 255.0f), b(c.colour.b / 255.0f), a(c.colour.a / 255.0f) {}
+  SFloatColour(const CColour &c) : r(c.r / 255.0f), g(c.g / 255.0f), b(c.b / 255.0f), a(c.a / 255.0f) {}
   SFloatColour operator*(const SFloatColour &o) const {
     SFloatColour c;
     c.r = r * o.r;

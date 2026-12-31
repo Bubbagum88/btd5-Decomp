@@ -26,21 +26,21 @@ void Vec4::Transform(const Matrix &by) {
   w = d;
 }
 
-CColour::CColour() { colour.value = 0; }
+CColour::CColour() { Value() = 0; }
 
 CColour::CColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a) {
-  colour.value = PackColour(r, g, b, a);
+  Value() = PackColour(r, g, b, a);
 }
 
-CColour::CColour(unsigned c) { colour.value = c; }
+CColour::CColour(unsigned c) { Value() = c; }
 
-CColour::CColour(const CColour &o) { colour.value = o.colour.value; }
+CColour::CColour(const CColour &o) { Value() = o.Value(); }
 
 CColour::CColour(const SFloatColour &c) {
-  colour.r = (unsigned char)(c.r * 255);
-  colour.g = (unsigned char)(c.g * 255);
-  colour.b = (unsigned char)(c.b * 255);
-  colour.a = (unsigned char)(c.a * 255);
+  r = (unsigned char)(c.r * 255);
+  g = (unsigned char)(c.g * 255);
+  b = (unsigned char)(c.b * 255);
+  a = (unsigned char)(c.a * 255);
 }
 
 CColour::~CColour() {}

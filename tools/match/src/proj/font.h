@@ -6,6 +6,7 @@
 #include <map>
 #include <string>
 #include <vector>
+#include "file_io.h"
 #include "colour.h"
 #include "texture.h"
 #include "vec2.h"
@@ -67,32 +68,6 @@ struct SLocalisedFontInfo {
   bool unknown35, unknown36;
   CColour colour;     // +0x38
   float unknown3c;
-};
-
-class IFile {
-public:
-  virtual ~IFile();
-  virtual void unknown2();
-  virtual const std::string &GetPath() const;   // +0x18
-  virtual void unknown4();
-  virtual void unknown5();
-  virtual void unknown6();
-  virtual bool Read(std::string &text);         // +0x38
-};
-
-class CFilePolicy {
-  char unknown0[8];
-};
-
-enum eFileOpenMode { OPEN_READ = 1 };
-
-class CBaseFileIO {
-public:
-  IFile *OpenFile(const std::string &path, const CFilePolicy &policy, eFileOpenMode mode);  // 0x75934c
-  bool FileExists(const std::string &path, const CFilePolicy &policy);                      // 0x7598e8
-
-  char unknown0[0x20];
-  CFilePolicy assets;    // +0x20
 };
 
 class CTextureManager {

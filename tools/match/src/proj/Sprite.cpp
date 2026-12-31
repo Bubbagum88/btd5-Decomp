@@ -78,18 +78,18 @@ void CSprite::SetColour(const CColour &c, int corner) {
   if (!vertices) return;
   switch (corner) {
     case TOP_LEFT:
-      vertices[0].colour.value = c.colour.value;
-      vertices[5].colour.value = c.colour.value;
+      vertices[0].colour.value = c.Value();
+      vertices[5].colour.value = c.Value();
       break;
-    case TOP_RIGHT: vertices[1].colour.value = c.colour.value; break;
-    case BOTTOM_LEFT: vertices[4].colour.value = c.colour.value; break;
+    case TOP_RIGHT: vertices[1].colour.value = c.Value(); break;
+    case BOTTOM_LEFT: vertices[4].colour.value = c.Value(); break;
     case BOTTOM_RIGHT:
-      vertices[2].colour.value = c.colour.value;
-      vertices[3].colour.value = c.colour.value;
+      vertices[2].colour.value = c.Value();
+      vertices[3].colour.value = c.Value();
       break;
     case ALL_CORNERS:
       if (count) {
-        for (int i = 0; i < 6; ++i) vertices[i].colour.value = c.colour.value;
+        for (int i = 0; i < 6; ++i) vertices[i].colour.value = c.Value();
       }
       break;
   }

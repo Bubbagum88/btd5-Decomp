@@ -15,8 +15,8 @@
 // MATCH 0x577f90 _GLOBAL__sub_I_Projectile.cpp
 // MATCH 0x578b18 _Z9NextHitIdv
 // MATCH 0x578b2c _ZN11CProjectileC2E4Vec2P11SSpriteInfoP14CWeaponFactory
-// MATCH 0x578d14 _ZN11CProjectileC2E4Vec2P18SCompoundSpriteDefP14CWeaponFactory
-// MATCH 0x578f2c _ZN11CProjectileC2E4Vec2P18SCompoundSpriteDefRKS0_S4_P14CWeaponFactory
+// MATCH 0x578d14 _ZN11CProjectileC2E4Vec2P15SCompoundSpriteP14CWeaponFactory
+// MATCH 0x578f2c _ZN11CProjectileC2E4Vec2P15SCompoundSpriteRKS0_S4_P14CWeaponFactory
 // MATCH 0x579164 _ZN11CProjectileD2Ev
 // MATCH 0x5792a0 _ZThn416_N11CProjectileD1Ev
 // MATCH 0x5792a8 _ZThn432_N11CProjectileD1Ev
@@ -31,7 +31,7 @@
 // MATCH 0x5796c8 _ZN11CProjectile4FireEP6CBloon4Vec2S2_
 // MATCH 0x579aa4 _ZN11CProjectile11GetSubtasksERKNSt6__ndk16vectorIiNS0_9allocatorIiEEEERNS1_IP11CWeaponTaskNS2_IS8_EEEE
 // MATCH 0x579c08 _ZN11CProjectile9SetSpriteEP11SSpriteInfo
-// MATCH 0x579cd0 _ZN11CProjectile9SetSpriteEP18SCompoundSpriteDef
+// MATCH 0x579cd0 _ZN11CProjectile9SetSpriteEP15SCompoundSprite
 // MATCH 0x579dc4 _ZN11CProjectile6UpdateERKf
 // MATCH 0x57a004 _ZN11CProjectile4DrawEv
 // MATCH 0x57a07c _ZN11CProjectile3HitEP6CBloon
@@ -69,7 +69,7 @@ CProjectile::CProjectile(Vec2 at, SSpriteInfo *info, CWeaponFactory *w) : CWeapo
   hitId = NextHitId();
 }
 
-CProjectile::CProjectile(Vec2 at, SCompoundSpriteDef *def, CWeaponFactory *w) : CWeaponTask(w), PROJECTILE_FIELDS {
+CProjectile::CProjectile(Vec2 at, SCompoundSprite *def, CWeaponFactory *w) : CWeaponTask(w), PROJECTILE_FIELDS {
   SetPosition(at.x, at.y);
   CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), 0, 0);
   sprite = s;
@@ -78,7 +78,7 @@ CProjectile::CProjectile(Vec2 at, SCompoundSpriteDef *def, CWeaponFactory *w) : 
   hitId = NextHitId();
 }
 
-CProjectile::CProjectile(Vec2 at, SCompoundSpriteDef *def, const Vec2 &topLeft, const Vec2 &bottomRight, CWeaponFactory *w)
+CProjectile::CProjectile(Vec2 at, SCompoundSprite *def, const Vec2 &topLeft, const Vec2 &bottomRight, CWeaponFactory *w)
     : CWeaponTask(w), PROJECTILE_FIELDS {
   SetPosition(at.x, at.y);
   CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), 0, 0);
@@ -234,7 +234,7 @@ void CProjectile::SetSprite(SSpriteInfo *info) {
   if (!fixedAngle) sprite->SetAngle(a);
 }
 
-void CProjectile::SetSprite(SCompoundSpriteDef *def) {
+void CProjectile::SetSprite(SCompoundSprite *def) {
   if (sprite->spriteKind != 2) {
     float a = sprite->angle;
     delete sprite;

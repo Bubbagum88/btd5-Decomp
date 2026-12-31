@@ -367,8 +367,8 @@ unsigned NextHitId();                 // 0x578b18
 class CProjectile : public CWeaponTask, public CObserver<CRoundEndedEvent>, public CObserver<CTowerRemovedEvent> {
 public:
   CProjectile(Vec2 at, SSpriteInfo *info, CWeaponFactory *w);         // 0x578b2c
-  CProjectile(Vec2 at, SCompoundSpriteDef *def, CWeaponFactory *w);   // 0x578d14
-  CProjectile(Vec2 at, SCompoundSpriteDef *def, const Vec2 &topLeft, const Vec2 &bottomRight, CWeaponFactory *w);  // 0x578f2c
+  CProjectile(Vec2 at, SCompoundSprite *def, CWeaponFactory *w);   // 0x578d14
+  CProjectile(Vec2 at, SCompoundSprite *def, const Vec2 &topLeft, const Vec2 &bottomRight, CWeaponFactory *w);  // 0x578f2c
   virtual ~CProjectile();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
@@ -388,7 +388,7 @@ public:
 
   void GetSubtasks(const std::vector<int> &ids, std::vector<CWeaponTask *> &out);  // 0x579aa4
   void SetSprite(SSpriteInfo *info);               // 0x579c08
-  void SetSprite(SCompoundSpriteDef *def);         // 0x579cd0
+  void SetSprite(SCompoundSprite *def);         // 0x579cd0
   void CheckImmunity(CWeaponTask *task, CBloon *bloon, bool &canPop, bool &notFrozen);  // 0x57a380
   bool HasHit(CBloon *bloon) const;                // 0x57a428
   void AddHit(int id);                             // 0x57632c, in another file
@@ -434,7 +434,7 @@ enum { kHitsMOABsOnce = 1, kHitsOnArrival = 4 };
 class CRBELimitedProjectile : public CProjectile {
 public:
   CRBELimitedProjectile(const Vec2 &at, SSpriteInfo *info, CWeaponFactory *w);        // 0x57b0fc
-  CRBELimitedProjectile(const Vec2 &at, SCompoundSpriteDef *def, CWeaponFactory *w);  // 0x57b13c
+  CRBELimitedProjectile(const Vec2 &at, SCompoundSprite *def, CWeaponFactory *w);  // 0x57b13c
   virtual ~CRBELimitedProjectile();
   virtual CWeaponTask *Clone() const;
   virtual void Finish();

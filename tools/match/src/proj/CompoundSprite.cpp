@@ -1,6 +1,6 @@
 // BTD5
-// MATCH 0x762f10 _ZN15CCompoundSprite4LoadEP18SCompoundSpriteDefRKbS3_
-// MATCH 0x762d28 _ZN15CCompoundSprite9SetSpriteEP18SCompoundSpriteDefRKbS3_
+// MATCH 0x762f10 _ZN15CCompoundSprite4LoadEP15SCompoundSpriteRKbS3_
+// MATCH 0x762d28 _ZN15CCompoundSprite9SetSpriteEP15SCompoundSpriteRKbS3_
 // NEAR  0x763460 _ZN15CCompoundSprite18RecalculateExtentsEb
 // MATCH 0x7637e4 _ZN15CCompoundSprite7OnEndedEv
 // MATCH 0x76382c _ZN15CCompoundSprite8OnLoopedEv
@@ -13,7 +13,7 @@
 // MATCH 0x36cdac _ZN24CRenderableTextureObject10SetTextureEP8CTexture
 // MATCH 0x36cdb4 _ZN7CSprite9GetSpriteEv
 // MATCH 0x36cdbc _ZN7CSprite7SetTintERK12SFloatColour
-// MATCH 0x762c0c _ZN15CCompoundSpriteC2ERK4Vec2P18SCompoundSpriteDefP13CEventManager
+// MATCH 0x762c0c _ZN15CCompoundSpriteC2ERK4Vec2P15SCompoundSpriteP13CEventManager
 // MATCH 0x762d38 _ZN15CCompoundSpriteD2Ev
 // MATCH 0x762e4c _ZN15CCompoundSpriteD0Ev
 // MATCH 0x762e64 _ZN15CCompoundSprite16OnDeleteChildrenEv
@@ -78,7 +78,7 @@ public:
 
 int CCompoundSprite::matricesMade;           // 0xbda5d8
 
-CCompoundSprite::CCompoundSprite(const Vec2 &at, SCompoundSpriteDef *d, CEventManager *e)
+CCompoundSprite::CCompoundSprite(const Vec2 &at, SCompoundSprite *d, CEventManager *e)
     : CSprite(at, 0, false), root(0), events(e), timeline(0), def(0), count(0), ownColour(0xffffffff), mustPlace(true) {
   root = new CBasePositionableObject();
   root->SetParent(this);
@@ -86,7 +86,7 @@ CCompoundSprite::CCompoundSprite(const Vec2 &at, SCompoundSpriteDef *d, CEventMa
   SetSprite(d, true, true);
 }
 
-void CCompoundSprite::SetSprite(SCompoundSpriteDef *d, const bool &measure, const bool &canBeStatic) {
+void CCompoundSprite::SetSprite(SCompoundSprite *d, const bool &measure, const bool &canBeStatic) {
   if (d) {
     def = d;
     Load(d, measure, canBeStatic);
@@ -128,7 +128,7 @@ void CCompoundSprite::OnDeleteChildren() {
   }
 }
 
-void CCompoundSprite::Load(SCompoundSpriteDef *d, const bool &measure, const bool &canBeStatic) {
+void CCompoundSprite::Load(SCompoundSprite *d, const bool &measure, const bool &canBeStatic) {
   Clear();
   timeline = d->timeline ? new CAnimationSystem(*d->timeline, this) : 0;
   texture = d->texture;
@@ -315,12 +315,12 @@ CSprite *CCompoundSprite::GetPart(unsigned index) const {
 void CCompoundSprite::SetColour(const CColour &c, int corner) {
   CSprite::SetColour(c, corner);
   for (size_t i = 0, n = parts.size(); i < n; i++) parts[i]->SetOwnColour(SFloatColour(c));
-  ownColour = c.colour.value;
+  ownColour = c.Value();
 }
 
 void CCompoundSprite::SetRGB(unsigned char r, unsigned char g, unsigned char b, int corner) {
   CSprite::SetRGB(r, g, b, corner);
-  ownColour = CColour(r, g, b, CColour(ownColour).colour.a).colour.value;
+  ownColour = CColour(r, g, b, CColour(ownColour).a).Value();
   SFloatColour f = CColour(ownColour);
   for (size_t i = 0, n = parts.size(); i < n; i++) parts[i]->SetOwnColour(f);
 }
@@ -329,13 +329,13 @@ void CCompoundSprite::SetAlpha(float alpha, int corner) {
   CSprite::SetAlpha(alpha, corner);
   CColour c(ownColour);
   unsigned char a = (unsigned char)(alpha * 255);
-  c.colour.a = a;
-  ownColour = c.colour.value;
+  c.a = a;
+  ownColour = c.Value();
   SFloatColour f = CColour(ownColour);
   for (size_t i = 0, n = parts.size(); i < n; i++) {
     if (parts[i]->spriteKind == 2) {
       CColour old = parts[i]->GetColour(ALL_CORNERS);
-      parts[i]->SetColour(CColour(old.colour.r, old.colour.g, old.colour.b, a), ALL_CORNERS);
+      parts[i]->SetColour(CColour(old.r, old.g, old.b, a), ALL_CORNERS);
     } else {
       parts[i]->SetOwnColour(f);
     }
@@ -345,8 +345,8 @@ void CCompoundSprite::SetAlpha(float alpha, int corner) {
 void CCompoundSprite::SetAlpha(unsigned char alpha, int corner) {
   CSprite::SetAlpha(alpha, corner);
   CColour c(ownColour);
-  c.colour.a = alpha;
-  ownColour = c.colour.value;
+  c.a = alpha;
+  ownColour = c.Value();
   SFloatColour f = CColour(ownColour);
   for (size_t i = 0, n = parts.size(); i < n; i++) parts[i]->SetOwnColour(f);
 }
@@ -369,4 +369,4 @@ void CCompoundSprite::SetAllTints(const SFloatColour &c) {
 
 CColour CCompoundSprite::GetColour(int corner) const { return CColour(ownColour); }
 
-float CCompoundSprite::GetAlpha(int corner) const { return CColour(ownColour).colour.a / 255.0f; }
+float CCompoundSprite::GetAlpha(int corner) const { return CColour(ownColour).a / 255.0f; }

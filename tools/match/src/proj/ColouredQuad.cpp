@@ -43,64 +43,64 @@ CColouredQuad::CColouredQuad(Vec2 at, Vec2 s) {
   size = s;
   halfSize = size * 0.5f;
   SetVerts();
-  for (int i = 0; i <= ALL; i++) colours[i].colour.value = 0xffffffff;
+  for (int i = 0; i <= ALL; i++) colours[i].Value() = 0xffffffff;
 }
 
 void CColouredQuad::SetColour(const CColour &c, int corner) {
-  unsigned value = c.colour.value;
+  unsigned value = c.Value();
   if (corner == ALL) {
-    for (int i = 0; i < 4; i++) colours[i].colour.value = value;
+    for (int i = 0; i < 4; i++) colours[i].Value() = value;
   } else {
-    colours[corner].colour.value = value;
+    colours[corner].Value() = value;
   }
 }
 
 void CColouredQuad::SetColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a, int corner) {
   unsigned value = PackColour(r, g, b, a);
   if (corner == ALL) {
-    for (int i = 0; i < 4; i++) colours[i].colour.value = value;
+    for (int i = 0; i < 4; i++) colours[i].Value() = value;
   } else {
-    colours[corner].colour.value = value;
+    colours[corner].Value() = value;
   }
 }
 
 void CColouredQuad::SetColour(float r, float g, float b, float a, int corner) {
   unsigned value = PackColour(r * 255, g * 255, b * 255, a * 255);
   if (corner == ALL) {
-    for (int i = 0; i < 4; i++) colours[i].colour.value = value;
+    for (int i = 0; i < 4; i++) colours[i].Value() = value;
   } else {
-    colours[corner].colour.value = value;
+    colours[corner].Value() = value;
   }
 }
 
 void CColouredQuad::SetRGB(unsigned char r, unsigned char g, unsigned char b, int corner) {
   if (corner == ALL) {
     for (int i = 0; i < 4; i++) {
-      colours[i].colour.r = r;
-      colours[i].colour.g = g;
-      colours[i].colour.b = b;
+      colours[i].r = r;
+      colours[i].g = g;
+      colours[i].b = b;
     }
   } else {
-    colours[corner].colour.r = r;
-    colours[corner].colour.g = g;
-    colours[corner].colour.b = b;
+    colours[corner].r = r;
+    colours[corner].g = g;
+    colours[corner].b = b;
   }
 }
 
 void CColouredQuad::SetAlpha(float a, int corner) {
   unsigned char value = a * 255;
   if (corner == ALL) {
-    for (int i = 0; i < 4; i++) colours[i].colour.a = value;
+    for (int i = 0; i < 4; i++) colours[i].a = value;
   } else {
-    colours[corner].colour.a = value;
+    colours[corner].a = value;
   }
 }
 
 void CColouredQuad::SetAlpha(unsigned char a, int corner) {
   if (corner == ALL) {
-    for (int i = 0; i < 4; i++) colours[i].colour.a = a;
+    for (int i = 0; i < 4; i++) colours[i].a = a;
   } else {
-    colours[corner].colour.a = a;
+    colours[corner].a = a;
   }
 }
 
@@ -109,10 +109,10 @@ const CColour &CColouredQuad::GetColour(int corner) {
   colours[ALL] = CColour(0u);
   unsigned r = 0, g = 0, b = 0, a = 0;
   for (int i = 0; i < 4; i++) {
-    r += colours[i].colour.r;
-    g += colours[i].colour.g;
-    b += colours[i].colour.b;
-    a += colours[i].colour.a;
+    r += colours[i].r;
+    g += colours[i].g;
+    b += colours[i].b;
+    a += colours[i].a;
   }
   colours[ALL] = CColour(r / 4, g / 4, b / 4, a / 4);
   return colours[ALL];
@@ -122,12 +122,12 @@ void CColouredQuad::Draw(bool withChildren) {
   if (!visible) return;
   if (changed) SetVerts();
   UpdateMatrix(false);
-  vertices[0].colour = colours[0].colour.value;
-  vertices[1].colour = colours[1].colour.value;
-  vertices[2].colour = colours[2].colour.value;
-  vertices[3].colour = colours[2].colour.value;
-  vertices[4].colour = colours[3].colour.value;
-  vertices[5].colour = colours[0].colour.value;
+  vertices[0].colour = colours[0].Value();
+  vertices[1].colour = colours[1].Value();
+  vertices[2].colour = colours[2].Value();
+  vertices[3].colour = colours[2].Value();
+  vertices[4].colour = colours[3].Value();
+  vertices[5].colour = colours[0].Value();
   if (IRenderBatch *batch = CRenderManager::Instance()->Get(this)) batch->Add(vertices, count, this);
   if (withChildren) CBasePositionableObject::DrawChildren();
 }

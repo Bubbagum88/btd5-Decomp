@@ -1,7 +1,7 @@
 // BTD5
 // MATCH 0x57abb8 _GLOBAL__sub_I_RBELimitedProjectile.cpp
 // MATCH 0x57b0fc _ZN21CRBELimitedProjectileC2ERK4Vec2P11SSpriteInfoP14CWeaponFactory
-// MATCH 0x57b13c _ZN21CRBELimitedProjectileC2ERK4Vec2P18SCompoundSpriteDefP14CWeaponFactory
+// MATCH 0x57b13c _ZN21CRBELimitedProjectileC2ERK4Vec2P15SCompoundSpriteP14CWeaponFactory
 // MATCH 0x57b17c _ZN21CRBELimitedProjectileD2Ev
 // MATCH 0x57b180 _ZThn416_N21CRBELimitedProjectileD1Ev
 // MATCH 0x57b188 _ZThn432_N21CRBELimitedProjectileD1Ev
@@ -21,7 +21,7 @@
 
 CRBELimitedProjectile::CRBELimitedProjectile(const Vec2 &at, SSpriteInfo *info, CWeaponFactory *w)
     : CProjectile(at, info, w), taken(0) {}
-CRBELimitedProjectile::CRBELimitedProjectile(const Vec2 &at, SCompoundSpriteDef *def, CWeaponFactory *w)
+CRBELimitedProjectile::CRBELimitedProjectile(const Vec2 &at, SCompoundSprite *def, CWeaponFactory *w)
     : CProjectile(at, def, w), taken(0) {}
 
 CRBELimitedProjectile::~CRBELimitedProjectile() {}

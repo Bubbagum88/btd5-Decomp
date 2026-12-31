@@ -324,7 +324,7 @@ void CTextObject::SetFont(const boost::shared_ptr<CFont> &f) {
   }
   font = f;
   outlined = f->unknown40;
-  outlineColour.colour.value = f->colour.colour.value;
+  outlineColour.Value() = f->colour.Value();
   outlineWidth = f->unknown48;
   refresh = true;
 }
@@ -355,16 +355,16 @@ void CTextObject::SetAnchors(int x, int y) {
 }
 
 void CTextObject::SetAlpha(float alpha) {
-  bottom.colour.a = top.colour.a = (unsigned char)(int)(alpha * 255.0f);
-  for (unsigned i = 0; i < count; ++i) vertices[i].colour.a = top.colour.a;
+  bottom.a = top.a = (unsigned char)(int)(alpha * 255.0f);
+  for (unsigned i = 0; i < count; ++i) vertices[i].colour.a = top.a;
 }
 
 void CTextObject::SetColour(const CColour &colour, int from) {
-  top.colour = colour.colour;
-  bottom.colour = colour.colour;
+  top.Packed() = colour.Packed();
+  bottom.Packed() = colour.Packed();
   static const CColour kWhite(255, 255, 255, 255);
   for (unsigned i = from * 6; i < count; ++i) {
-    vertices[i].colour = font->IsSdf() ? kWhite.colour : colour.colour;
+    vertices[i].colour = font->IsSdf() ? kWhite.Packed() : colour.Packed();
   }
 }
 
@@ -379,7 +379,7 @@ void CTextObject::SetColour(const CColour &colour, const std::string &part) {
     CountSpaces(part, part.length(), spacesInside);
     unsigned at = (before - spacesBefore) * 6u;
     unsigned n = (length - spacesInside) * 6u;
-    for (unsigned k = 0; k < n && at + k < count; ++k) vertices[at + k].colour.value = colour.colour.value;
+    for (unsigned k = 0; k < n && at + k < count; ++k) vertices[at + k].colour.value = colour.Value();
     from += part.length();
   }
 }
@@ -413,17 +413,17 @@ void CTextObject::SetColour(const CColour &colour, const std::string &open, std:
   for (std::vector<std::pair<unsigned, unsigned> >::iterator i = ranges.begin(), end = ranges.end(); i != end; ++i) {
     unsigned at = i->first;
     unsigned n = i->second;
-    for (unsigned k = 0; k < n && at + k < count; ++k) vertices[at + k].colour.value = colour.colour.value;
+    for (unsigned k = 0; k < n && at + k < count; ++k) vertices[at + k].colour.value = colour.Value();
   }
 }
 
 void CTextObject::SetGradient(const CColour &t, const CColour &b, int from) {
-  top.colour = t.colour;
-  bottom.colour = b.colour;
+  top.Packed() = t.Packed();
+  bottom.Packed() = b.Packed();
   static const CColour kWhite(255, 255, 255, 255);
   static const CColour kBlack(0, 0, 0, 255);
   for (unsigned i = from * 6; i < count; ++i) {
-    vertices[i].colour = !font->IsSdf() ? i % 2 ? b.colour : t.colour : i % 2 ? kBlack.colour : kWhite.colour;
+    vertices[i].colour = !font->IsSdf() ? i % 2 ? b.Packed() : t.Packed() : i % 2 ? kBlack.Packed() : kWhite.Packed();
   }
 }
 
@@ -577,7 +577,7 @@ void CTextObject::Draw(bool withChildren) {
         if (batch) {
           TextureVertex *copy = new TextureVertex[count];
           memcpy(copy, first, count * sizeof(TextureVertex));
-          UColour colour = CColour(shadowColour.ToFloat() * tint).colour;
+          UColour colour = CColour(shadowColour.ToFloat() * tint).Packed();
           for (unsigned i = 0; i < count; ++i) {
             first[i].x = shadowOffset.x + first[i].x;
             first[i].y = shadowOffset.y + first[i].y;
@@ -645,7 +645,7 @@ void CTextObject::RefreshVertices() {
   }
   texture = font->GetDefinition()->pages[0];
   shader = font->GetDefinition()->sdf ? kSdfShader : kDefaultShader;
-  if (top.colour.value == bottom.colour.value)
+  if (top.Value() == bottom.Value())
     SetColour(top, 0);
   else
     SetGradient(top, bottom, 0);

@@ -34,6 +34,7 @@ struct Vec2 {
     v.Normalise();
     return v;
   }
+  bool operator!=(const Vec2 &o) const { return x != o.x || y != o.y; }
   float LengthSquared() const { return x * x + y * y; }
   // 0 to 2 pi.
   float Angle() const {
