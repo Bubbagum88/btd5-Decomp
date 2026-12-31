@@ -1,21 +1,54 @@
 // JSON_PropertyReader: named values from a json_spirit object, plus the same names in
 // a second object that is added on top (used for difficulty and event changes).
+// MATCH 0x6c1854 
+// MATCH 0x6b60d4 _ZN19JSON_PropertyReader9ReadValueIdEEvRT_NSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x665780 _ZN19JSON_PropertyReader7TryReadINSt6__ndk16vectorIN11json_spirit10Value_implINS3_10Config_mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEEEEENS9_ISD_EEEEEEbRT_RKSB_
+// MATCH 0x665e58 _Z17GetValueFromArrayINSt6__ndk16vectorIN11json_spirit10Value_implINS2_10Config_mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEEEEENS8_ISC_EEEEEbPKSE_RT_i
+// MATCH 0x669308 _ZN19JSON_PropertyReader4ReadERNSt6__ndk16vectorIN11json_spirit10Value_implINS2_10Config_mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEEEEENS8_ISC_EEEESA_
+// MATCH 0x66956c _ZN19JSON_PropertyReader9ReadValueINSt6__ndk16vectorIN11json_spirit10Value_implINS3_10Config_mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEEEEENS9_ISD_EEEEEEvRT_SB_
+// MATCH 0x6698a4 _Z18GetValueFromObjectINSt6__ndk16vectorIN11json_spirit10Value_implINS2_10Config_mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEEEEENS8_ISC_EEEEEbPKNS0_3mapISA_SC_NS0_4lessISA_EENS8_INS0_4pairIKSA_SC_EEEEEERT_SA_
+// MATCH 0x669a4c _ZN19JSON_PropertyReader16ReadElementValueINSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEEEvRT_i
+// MATCH 0x669d00 _Z17GetValueFromArrayINSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEEbPKNS0_6vectorIN11json_spirit10Value_implINS8_10Config_mapIS6_EEEENS4_ISC_EEEERT_i
+// MATCH 0x66bca8 _ZN19JSON_PropertyReader7TryReadINSt6__ndk16vectorINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEENS6_IS8_EEEEEEbRT_RKS8_
+// MATCH 0x66c05c _ZN19JSON_PropertyReader7TryReadINSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEEEbRT_RKS7_
+// MATCH 0x66c410 _ZN19JSON_PropertyReader7TryReadINSt6__ndk16vectorIiNS1_9allocatorIiEEEEEEbRT_RKNS1_12basic_stringIcNS1_11char_traitsIcEENS3_IcEEEE
+// MATCH 0x66c7c4 _ZN19JSON_PropertyReader7TryReadINSt6__ndk16vectorINS1_3mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS1_4lessIS9_EENS7_INS1_4pairIKS9_SE_EEEEEENS7_ISL_EEEEEEbRT_RSI_
+// MATCH 0x66d610 _ZN19JSON_PropertyReader4ReadINSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEEEvRNS1_6vectorIT_NS5_IS9_EEEES7_
+// MATCH 0x66db40 _ZN19JSON_PropertyReader4ReadImEEvRT_NSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x66de94 _ZN19JSON_PropertyReader7TryReadINSt6__ndk13mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEN11json_spirit10Value_implINS9_10Config_mapIS8_EEEENS1_4lessIS8_EENS6_INS1_4pairIKS8_SD_EEEEEEEEbRT_RSH_
+// MATCH 0x66e248 _ZN19JSON_PropertyReader7TryReadIiEEbRT_RKNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x66e8bc _ZN19JSON_PropertyReader7TryReadIfEEbRT_RKNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x66fb70 _ZN19JSON_PropertyReader4ReadIiEEvRNSt6__ndk16vectorIT_NS1_9allocatorIS3_EEEENS1_12basic_stringIcNS1_11char_traitsIcEENS4_IcEEEE
+// MATCH 0x67406c _ZN19JSON_PropertyReader4ReadINSt6__ndk13mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEN11json_spirit10Value_implINS9_10Config_mapIS8_EEEENS1_4lessIS8_EENS6_INS1_4pairIKS8_SD_EEEEEEEEvRNS1_6vectorIT_NS6_ISM_EEEES8_
+// MATCH 0x67439c _ZNSt6__ndk16vectorINS_3mapINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS_4lessIS7_EENS5_INS_4pairIKS7_SC_EEEEEENS5_ISJ_EEE21__push_back_slow_pathISJ_EEvOT_
+// MATCH 0x674a08 _ZN19JSON_PropertyReader9ReadValueIlEEvRT_NSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x674c88 _Z18GetValueFromObjectImEbPKNSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEERT_S7_
+// MATCH 0x6a2f0c _ZN19JSON_PropertyReader7TryReadIjEEbRT_RKNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x6a96b0 _ZN19JSON_PropertyReader16ReadElementValueIiEEvRT_i
+// MATCH 0x6a9924 _Z17GetValueFromArrayIiEbPKNSt6__ndk16vectorIN11json_spirit10Value_implINS2_10Config_mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEEEEENS8_ISC_EEEERT_i
+// MATCH 0x6b7818 _ZN19JSON_PropertyReader7TryReadImEEbRT_RKNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x6c2ea4 _ZN19JSON_PropertyReader4ReadERmNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEERK20CFlagStringConvertorj
+// MATCH 0x6d1c6c _ZN19JSON_PropertyReader4ReadIdEEvRNSt6__ndk16vectorIT_NS1_9allocatorIS3_EEEENS1_12basic_stringIcNS1_11char_traitsIcEENS4_IcEEEE
+// MATCH 0x6e6540 _ZN19JSON_PropertyReader7TryReadINSt6__ndk16vectorIbNS1_9allocatorIbEEEEEEbRT_RKNS1_12basic_stringIcNS1_11char_traitsIcEENS3_IcEEEE
+// MATCH 0x6eb638 _ZN19JSON_PropertyReader7TryReadINSt6__ndk16vectorIdNS1_9allocatorIdEEEEEEbRT_RKNS1_12basic_stringIcNS1_11char_traitsIcEENS3_IcEEEE
+// MATCH 0x6eb9ec _ZN19JSON_PropertyReader7TryReadINSt6__ndk16vectorImNS1_9allocatorImEEEEEEbRT_RKNS1_12basic_stringIcNS1_11char_traitsIcEENS3_IcEEEE
+// MATCH 0x6f1378 _ZN19JSON_PropertyReader4ReadIbEEvRNSt6__ndk16vectorIT_NS1_9allocatorIS3_EEEENS1_12basic_stringIcNS1_11char_traitsIcEENS4_IcEEEE
+// MATCH 0x6f2714 _ZN19JSON_PropertyReader4ReadImEEvRNSt6__ndk16vectorIT_NS1_9allocatorIS3_EEEENS1_12basic_stringIcNS1_11char_traitsIcEENS4_IcEEEE
+// MATCH 0x6f2b48 _ZN19JSON_PropertyReader16ReadElementValueIbEEvRT_i
+// MATCH 0x6f2dbc _Z17GetValueFromArrayIbEbPKNSt6__ndk16vectorIN11json_spirit10Value_implINS2_10Config_mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEEEEENS8_ISC_EEEERT_i
+// MATCH 0x7f9ea0 _ZN19JSON_PropertyReader7TryReadIdEEbRT_RKNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
 // MATCH 0x67d500 _ZN19JSON_PropertyReader16ReadElementValueINSt6__ndk13mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEN11json_spirit10Value_implINS9_10Config_mapIS8_EEEENS1_4lessIS8_EENS6_INS1_4pairIKS8_SD_EEEEEEEEvRT_i
 // MATCH 0x67d79c _Z17GetValueFromArrayINSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEEEbPKNS0_6vectorISC_NS5_ISC_EEEERT_i
 // MATCH 0x673338 _ZN19JSON_PropertyReader9ReadValueIiEEvRT_NSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
 // MATCH 0x6745d0 _ZN19JSON_PropertyReader9ReadValueIbEEvRT_NSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
 // MATCH 0x672374 _ZN19JSON_PropertyReader9ReadValueINSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEEEvRT_S7_
 // MATCH 0x672db8 _ZN19JSON_PropertyReader9ReadValueINSt6__ndk13mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEN11json_spirit10Value_implINS9_10Config_mapIS8_EEEENS1_4lessIS8_EENS6_INS1_4pairIKS8_SD_EEEEEEEEvRT_S8_
-// MATCH 0x6b60d4 _ZN19JSON_PropertyReader9ReadValueIdEEvRT_NSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
 // MATCH 0x66ba70 _ZN19JSON_PropertyReader4ReadIiEEvRT_NSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
 // MATCH 0x66d120 _ZN19JSON_PropertyReader4ReadIbEEvRT_NSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
 // MATCH 0x66bb8c _ZN19JSON_PropertyReader4ReadINSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEEEvRT_S7_
 // MATCH 0x66b954 _ZN19JSON_PropertyReader4ReadINSt6__ndk13mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEN11json_spirit10Value_implINS9_10Config_mapIS8_EEEENS1_4lessIS8_EENS6_INS1_4pairIKS8_SD_EEEEEEEEvRT_S8_
 // MATCH 0x6b5668 _ZN19JSON_PropertyReader4ReadIdEEvRT_NSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
 // MATCH 0x66f7bc _ZN19JSON_PropertyReader7TryReadIbEEbRT_RKNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
-// MATCH 0xbd40ec _ZN19JSON_PropertyReader9ReadFloatERfRKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE
-// MATCH 0xbd3b50 _ZN19JSON_PropertyReaderC1Ev
-// MATCH 0xbd3b68 _ZN19JSON_PropertyReader5ResetEv
 // MATCH 0x67263c _Z18GetValueFromObjectINSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEEbPKNS0_3mapIS6_N11json_spirit10Value_implINS8_10Config_mapIS6_EEEENS0_4lessIS6_EENS4_INS0_4pairIKS6_SC_EEEEEERT_S6_
 // MATCH 0x673068 _Z18GetValueFromObjectINSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEEEbPKSJ_RT_S7_
 // MATCH 0x674850 _Z18GetValueFromObjectIbEbPKNSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEERT_S7_
@@ -29,82 +62,32 @@
 // MATCH 0x67493c _ZNK11json_spirit10Value_implINS_10Config_mapINSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEEEE8get_boolEv
 // MATCH 0x6b6460 _ZNK11json_spirit10Value_implINS_10Config_mapINSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEEEE8get_realEv
 // MATCH 0x6736b0 _ZNK11json_spirit10Value_implINS_10Config_mapINSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEEEE9get_int64Ev
-#include <sstream>
-#include "json_reader.h"
-
-#include "logger.h"
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
+#include "json_read.h"
 
-JSON_PropertyReader::JSON_PropertyReader()
-    : object(0), adjustments(0), array(0), arrayAdjustments(0), optional(false), adjustmentScale(1), propertyScale(1) {}
-
-void JSON_PropertyReader::Reset() {
-  object = 0;
-  adjustments = 0;
-  array = 0;
-  arrayAdjustments = 0;
-}
-
-template <class T> bool GetValueFromObject(const json_spirit::mObject *const object, T &out, std::string name) {
-  try {
-    if (!object) return false;
-    json_spirit::mObject::const_iterator it = object->find(name);
-    if (it == object->end()) return false;
-    out = it->second.get_value<T>();
-    return true;
-  } catch (std::runtime_error &) {
-    throw JSON_IncompatibleTypeException(name.c_str(), "");
+void JSON_PropertyReader::Read(unsigned long &out, std::string name, const CFlagStringConvertor &names,
+                               unsigned category) {
+  bool old = optional;
+  if (old && !Has(name)) return;
+  std::vector<std::string> all;
+  optional = false;
+  JSON_PropertyException error("", "");
+  if (GetType(name) == json_spirit::str_type) {
+    std::string one;
+    Read(one, name);
+    all.push_back(one);
+  } else {
+    Read(all, name);
   }
+  if (!adjustments) out = 0;
+  for (std::vector<std::string>::const_iterator i = all.begin(); i != all.end(); ++i) out |= names.Find(category, *i);
+  optional = old;
 }
 
-template <class T> void JSON_PropertyReader::ReadValue(T &out, std::string name) {
-  T by;
-  bool found = GetValueFromObject(object, out, name);
-  if (GetValueFromObject(adjustments, by, name))
-    Adjust(out, by);
-  else if (!found && !optional)
-    throw JSON_PropertyException(name.c_str(), "No property or adjustment could be found by this name");
-}
-
-template <class T> bool GetValueFromArray(const json_spirit::mArray *const array, T &out, int index) {
-  try {
-    if (!array || index < 0 || index >= (int)array->size()) return false;
-    out = (*array)[index].get_value<T>();
-    return true;
-  } catch (std::runtime_error &e) {
-    Logger::Get().Log(FILE_NAME, __PRETTY_FUNCTION__, 0xec, e.what());
-    throw JSON_IncompatibleTypeException("", "");
-  }
-}
-
-template <class T> void JSON_PropertyReader::ReadElementValue(T &out, int index) {
-  T by;
-  bool found = GetValueFromArray(array, out, index);
-  if (GetValueFromArray(arrayAdjustments, by, index)) {
-    Adjust(out, by);
-  } else if (!found && !optional) {
-    std::stringstream at;
-    at << index;
-    throw JSON_PropertyException(at.str().c_str(), "No property or adjustment could be found at this index");
-  }
-}
-
-template <> void JSON_PropertyReader::ReadValue(double &out, std::string name) {
-  double by;
-  bool found = GetValueFromObject(object, out, name);
-  bool adjusted = GetValueFromObject(adjustments, by, name);
-  if (found) out *= propertyScale;
-  if (adjusted)
-    out += by * adjustmentScale;
-  else if (!found && !optional)
-    throw JSON_PropertyException(name.c_str(), "No property or adjustment could be found by this name");
-}
-
-void JSON_PropertyReader::ReadFloat(float &out, const std::string &name) {
-  double value = out;
-  Read(value, name);
-  out = (float)value;
-}
+// Has the compiler write the short one out.
+void (JSON_PropertyReader::*const kReadShort[])(unsigned &, std::string, const CFlagStringConvertor &, unsigned) = {
+    &JSON_PropertyReader::Read};
+const void *GetReadShort() { return kReadShort; }
 
 template void JSON_PropertyReader::Read(int &, std::string);
 template void JSON_PropertyReader::Read(bool &, std::string);
@@ -126,3 +109,10 @@ template void JSON_PropertyReader::ReadElementValue(double &, int);
 template void JSON_PropertyReader::ReadElementValue(std::string &, int);
 template void JSON_PropertyReader::ReadElementValue(json_spirit::mObject &, int);
 template void JSON_PropertyReader::ReadElementValue(json_spirit::mArray &, int);
+template bool JSON_PropertyReader::TryRead(float &, const std::string &);
+template bool JSON_PropertyReader::TryRead(std::vector<std::string> &, const std::string &);
+template bool JSON_PropertyReader::TryRead(std::vector<int> &, const std::string &);
+template bool JSON_PropertyReader::TryRead(std::vector<bool> &, const std::string &);
+template bool JSON_PropertyReader::TryRead(std::vector<double> &, const std::string &);
+template bool JSON_PropertyReader::TryRead(std::vector<unsigned long> &, const std::string &);
+template bool JSON_PropertyReader::TryRead(std::vector<json_spirit::mObject> &, const std::string &);

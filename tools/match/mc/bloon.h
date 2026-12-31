@@ -3,6 +3,7 @@
 #include "game_rules.h"
 #include "path.h"
 #include "mc_min.h"
+#include "flag_string_convertor.h"
 #include "sprite.h"
 #include <boost/intrusive/list_hook.hpp>
 #include <map>
@@ -42,13 +43,6 @@ class CWeaponTaskManager;
 class CWeaponFactory;
 
 class CBloon;
-class CFlagStringConvertor {
-public:
-  virtual ~CFlagStringConvertor();
-  std::string Name(int category, unsigned long flag) const;  // 0x69d620, 0 = bloons
-private:
-  char pad8[0x18];
-};
 // What the four boss abilities read from their JSON files.
 struct SBloonAbilityInfo {
   int count;                           // how many times it is used over the life of the boss

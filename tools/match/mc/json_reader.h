@@ -5,6 +5,7 @@
 #include <string>
 #define JSON_SPIRIT_MVALUE_ENABLED
 #include <json_spirit_value.h>
+#include "flag_string_convertor.h"
 
 class JSON_PropertyException : public std::runtime_error {
 public:
@@ -32,9 +33,45 @@ public:
   void SetObject(json_spirit::mObject &o) { Reset(); object = &o; }
   void SetArray(json_spirit::mArray &a) { Reset(); array = &a; }
   void ReadElement(json_spirit::mObject &out, int index);  // 0x67d500
-  void ReadFloat(float &out, const std::string &name);  // 0xbd40ec
 
   template <class T> void Read(T &out, std::string name) { ReadValue(out, name); }
+  void Read(json_spirit::mArray &out, std::string name) { ReadValue(out, name); }
+  void Read(float &out, std::string name);             // 0xbd40ec
+  void Read(unsigned &out, std::string name);          // 0xbd4250
+  template <class T> void Read(std::vector<T> &out, std::string name) {
+    json_spirit::mArray all;
+    ReadValue(all, name);
+    out.clear();
+    try {
+      for (unsigned i = 0; i < all.size(); ++i) out.push_back(all[i].get_value<T>());
+    } catch (std::runtime_error &) {
+      throw JSON_IncompatibleTypeException(name.c_str(), "");
+    }
+  }
+  void ReadElement(float &out, int index);             // 0xbd420c
+  void ReadElement(unsigned &out, int index);          // 0xbd4368
+
+  // Names from a table in place of the numbers: one, or a list whose flags are combined. With adjustments, what is in `out` stays.
+  void Read(unsigned long &out, std::string name, const CFlagStringConvertor &names, unsigned category);  // 0x6c2ea4
+  void Read(unsigned &out, std::string name, const CFlagStringConvertor &names, unsigned category) {      // 0x6c1854
+    unsigned long value = out;
+    Read(value, name, names, category);
+    out = value;
+  }
+  bool TryRead(unsigned &out, const std::string &name, const CFlagStringConvertor &names, unsigned category);       // 0xbd3b74
+  bool TryRead(unsigned long &out, const std::string &name, const CFlagStringConvertor &names, unsigned category);  // 0xbd3e30
+  static json_spirit::Value_type TypeIn(const json_spirit::mObject *in, const std::string &name) {
+    if (in) {
+      json_spirit::mObject::const_iterator i = in->find(name);
+      if (i != in->end()) return i->second.type();
+    }
+    return json_spirit::null_type;
+  }
+  json_spirit::Value_type GetType(const std::string &name) const {
+    json_spirit::Value_type type = TypeIn(object, name);
+    if (type == json_spirit::null_type) type = TypeIn(adjustments, name);
+    return type;
+  }
   bool Has(const std::string &name) const {
     return (object && object->find(name) != object->end()) ||
            (adjustments && adjustments->find(name) != adjustments->end());
@@ -65,7 +102,7 @@ public:
   float adjustmentScale, propertyScale;  // +0x24
 
 private:
-  // Defined in JsonReader.cpp.
+  // Defined in json_read.h.
   template <class T> void ReadValue(T &out, std::string name);
 public:
   template <class T> void ReadElementValue(T &out, int index);
