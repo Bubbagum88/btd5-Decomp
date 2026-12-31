@@ -5517,3 +5517,7 @@ addr,name,level
 0xacb318,SetTreeAlpha,decompiled
 0xac8e84,CTileBuildingOverlay::SnapFence,decompiled
 0xac5020,CTileBuildingOverlay::UpdateCanPlace,decompiled
+0xac8668,CTileBuildingOverlay::Accept,decompiled
+0xac8870,CTileBuildingOverlay::NextStored,decompiled
+0x73dacc,BuildingStorage::Find,named
+0x73d9e8,BuildingStorage::Take,named
