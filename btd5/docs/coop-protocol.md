@@ -236,6 +236,23 @@ Only V2 has a handshake. A KIWI or V1 connection sends as soon as something wait
 * Close reasons that the manager counts (`CConnectionStats` 0x77bf70): 0 closed, 1 connecting failed, 2 accepted on a port nobody listens
   to any more, 3 no delegate, 4 read error, 7 no answer.
 
+## Connection manager (`CConnectionManager` 0x764ff0-0x769c90)
+
+A thread of its own ("Network Transport", thread id 5) does everything. Three timers run on it:
+
+| Timer | Every | What |
+|---|---|---|
+| Garbage (0x767778) | 1 s | closes lost transports and listeners, deletes closed connections, counts the close reasons |
+| Delegates (0x767a80) | 12.5 ms | sends what waits (0x767d68), then hands received messages to the game (0x766ec8) |
+| Async (0x767b08) | 12.5 ms | opens the pending connections and listeners, runs timed tasks |
+
+* A connection sends only while no write is under way. If the number of sends without an answer passes a limit from the settings
+  (0x81c668), it is closed with reason 7.
+* A client that lost its V2 connection and comes back gets a new connection on the host. The host moves the queues of the old one over
+  (0x769068, state 4) and closes the old one. Without an old one it is closed with reason 3.
+* The host accepts V2 with numbers on a port that it doesn't know, then closes it at once with reason 2.
+* When tracking a connection to read, only the last entry of the list is compared (0x765d38), so entries can occur twice. Harmless.
+
 ## Transport (`Transport::Context` 0x862ef0)
 
 One context for TCP and one for UDP, both through Boost.Asio and on one `io_service`. V2 packets go through UDP.
@@ -244,5 +261,5 @@ One context for TCP and one for UDP, both through Boost.Asio and on one `io_serv
 
 * Type 41 (type only; the ally slider drops a pending entry) and the remaining field meanings.
 * `SSendingPlayerInfo` +0x50 and +0x54 (0 in the sender read here) and the names of the user fields behind +0x40..+0x48.
-* The manager of the newer connections (`CConnectionManager`). Which of the two runs is a flag (0xbe87a1).
+* Which of the two managers runs is a flag (0xbe87a1). Who sets it is not known.
 * What happens on the receiving side for a build the host rejects (+0x18 false).

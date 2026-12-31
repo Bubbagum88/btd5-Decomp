@@ -28,7 +28,7 @@
 #include "../ability/string_helper.h"
 
 #define SOURCE "Networking/Core/Message/MessageQueue.cpp"
-#define FAIL(message, line) AssertFailed(0, message, SOURCE, __PRETTY_FUNCTION__, line)
+#define FAIL(message, line) _NKAssert(0, message, SOURCE, __PRETTY_FUNCTION__, line)
 
 CMessageQueue::CMessageQueue() : maxSendLength(0x14000), maxReceiveLength(0x14000) {}
 CMessageQueue::~CMessageQueue() {}

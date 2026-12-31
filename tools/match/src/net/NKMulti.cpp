@@ -25,7 +25,7 @@
 
 #define SOURCE "Networking/Protocols/Realtime/NKMulti/NKMulti.cpp"
 #define LOG(line, ...) Logger::Get().Log(SOURCE, __PRETTY_FUNCTION__, line, __VA_ARGS__)
-#define CHECK(condition, message, line) ((condition) || AssertFailed(0, message, SOURCE, __PRETTY_FUNCTION__, line))
+#define CHECK(condition, message, line) ((condition) || _NKAssert(0, message, SOURCE, __PRETTY_FUNCTION__, line))
 
 namespace NKMulti {
 extern const unsigned char kStart[5] = {'N', 'K', 'M', 'l', 't'};

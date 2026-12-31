@@ -112,7 +112,7 @@ public:
 std::string GetMatchmakingHost();                   // 0x7cada0
 unsigned short GetMatchmakingPort();                // 0x7cae50
 double GetTime();                                   // 0x77c5a0
-bool AssertFailed(int a, const char *message, const char *file, const char *function, int line);  // 0x752920
+bool _NKAssert(bool condition, const char *message, const char *file, const char *function, int line);  // 0x752920
 
 // Tries again after a delay, a few times.
 struct SRetry {
@@ -386,7 +386,7 @@ void CLegacyMatchmakingClient_BTD5::ConnectionAccepted(tConnectionHandle handle)
 }
 
 void CLegacyMatchmakingClient_BTD5::ConnectionReconnected(tConnectionHandle handle, const std::string &session) {
-  AssertFailed(0, "BTD5 doesn't support reconnects", "Networking/Legacy/Multiplayer/BTD5/LegacyMatchmakingClient_BTD5.cpp", __PRETTY_FUNCTION__, 0x196);
+  _NKAssert(0, "BTD5 doesn't support reconnects", "Networking/Legacy/Multiplayer/BTD5/LegacyMatchmakingClient_BTD5.cpp", __PRETTY_FUNCTION__, 0x196);
 }
 
 void CLegacyMatchmakingClient_BTD5::ConnectionFailed(tConnectionHandle handle) {

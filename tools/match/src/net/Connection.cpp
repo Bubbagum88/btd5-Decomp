@@ -34,7 +34,7 @@
 
 #define SOURCE "Networking/Core/ConnectionManager/Connection/Connection.cpp"
 #define LOG(line, ...) Logger::Get().Log(SOURCE, __PRETTY_FUNCTION__, line, __VA_ARGS__)
-#define FAIL(message, line) AssertFailed(0, message, SOURCE, __PRETTY_FUNCTION__, line)
+#define FAIL(message, line) _NKAssert(0, message, SOURCE, __PRETTY_FUNCTION__, line)
 
 static std::string GetStateName(CConnection::eState state);
 

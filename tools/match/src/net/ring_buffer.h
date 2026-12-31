@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <boost/thread/recursive_mutex.hpp>
 
-bool AssertFailed(int a, const char *message, const char *file, const char *function, int line);  // 0x752920
+bool _NKAssert(bool condition, const char *message, const char *file, const char *function, int line);  // 0x752920
 
 enum eReadState { kReadNothing = 0, kReadEmpty = 1, kReadPartial = 2, kWriteFull = 2, kReadAll = 3, kWriteDone = 3 };
 enum eTake { kEmpty = 0, kKeep = 1 };
@@ -136,7 +136,7 @@ public:
       Seek(at);
       for (size_t i = 0; i < count; ++i) {
         T value = T();
-        if (!Read(value)) AssertFailed(0, "offset < GetLength() but Read() failed - this shouldn't be possible", "./Networking/Core/Buffering/RingBuffer.h", __PRETTY_FUNCTION__, 0x139);
+        if (!Read(value)) _NKAssert(0, "offset < GetLength() but Read() failed - this shouldn't be possible", "./Networking/Core/Buffering/RingBuffer.h", __PRETTY_FUNCTION__, 0x139);
         if (value != pattern[i]) break;
         if (i == count - 1) found = true;
       }
@@ -157,7 +157,10 @@ private:
       result.state = kReadEmpty;
     } else {
       value = data[index];
-      if (take == kEmpty) data[index] = T();
+      if (take == kEmpty) {
+        T empty = T();
+        data[index] = empty;
+      }
       index = Next(index);
       result.state = kReadAll;
     }

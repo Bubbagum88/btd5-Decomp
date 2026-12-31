@@ -11,7 +11,7 @@
 
 #define SOURCE "Networking/Protocols/Realtime/KIWI/KIWI.cpp"
 #define LOG(line, ...) Logger::Get().Log(SOURCE, __PRETTY_FUNCTION__, line, __VA_ARGS__)
-#define CHECK(condition, message, line) ((condition) || AssertFailed(0, message, SOURCE, __PRETTY_FUNCTION__, line))
+#define CHECK(condition, message, line) ((condition) || _NKAssert(0, message, SOURCE, __PRETTY_FUNCTION__, line))
 
 namespace KIWI {
 extern const unsigned char kStart[4] = {'K', 'I', 'W', 'I'};

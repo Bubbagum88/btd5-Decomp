@@ -15,6 +15,9 @@ struct Error {
   std::string message;                              // +0x8
 };
 struct Timer {
+  Timer() : handle(0), data(NULL) {}
+  Timer(tConnectionHandle h, void *d) : handle(h), data(d) {}
+
   tConnectionHandle handle;
   void *data;
 };

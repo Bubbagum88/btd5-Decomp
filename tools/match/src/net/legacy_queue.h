@@ -10,8 +10,8 @@
 enum eReachability { kUnknown, kWiFi, kCellular };
 
 typedef unsigned short tPortNumber;
-bool AssertFailed(int a, const char *message, const char *file, const char *function, int line);  // 0x752920
-#define CHECK(condition, message, line) ((condition) || AssertFailed(0, message, SOURCE, __PRETTY_FUNCTION__, line))
+bool _NKAssert(bool condition, const char *message, const char *file, const char *function, int line);  // 0x752920
+#define CHECK(condition, message, line) ((condition) || _NKAssert(0, message, SOURCE, __PRETTY_FUNCTION__, line))
 
 class CLegacyNetworkQueueImpl : public CLegacyNetConnectionManager::IConnectionDelegate {
 public:
