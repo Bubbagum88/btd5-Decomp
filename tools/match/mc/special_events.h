@@ -1,13 +1,18 @@
 // Timed server events. The class names are in the binary, member names are ours.
 #pragma once
 #include <string>
+#include <map>
+#include <vector>
+#include "json_spirit_value.h"
 #include "mc_min.h"
 
 namespace CSpecialEvents {
 class SpecialEvent {
 public:
   virtual ~SpecialEvent() {}
-  char pad8[0x60];
+  char pad8[0x18];
+  std::string name;         // +0x20, a guess
+  char pad38[0x30];
   int seed;                 // +0x68
 };
 }
@@ -20,6 +25,24 @@ public:
   int minLevel;             // +0xf4, city level
   char padf8[0x90];
   float multiplier;         // +0x188
+};
+using CSpecialEvents::SpecialEvent;
+
+// One prize per city level band.
+class MiniPrefabEvent : public CSpecialEvents::SpecialEvent {
+public:
+  virtual ~MiniPrefabEvent() {}
+  char pad6c[0xd4];
+  std::vector<int> levels;  // +0x140, city levels, each set is for the levels below
+  std::vector<std::map<std::string, json_spirit::mValue> > rewards;   // +0x158
+};
+class MonkeyTeamsPrefabEvent : public CSpecialEvents::SpecialEvent {
+public:
+  virtual ~MonkeyTeamsPrefabEvent() {}
+  char pad6c[0x88];
+  int minLevel;             // +0xf4, city level
+  char padf8[0x90];
+  std::vector<std::string> towers;   // +0x188
 };
 }
 
@@ -44,3 +67,23 @@ public:
 extern const char *const kBountifulHarvest __attribute__((visibility("default")));  // "bmc_bountifulharvest"
 extern const char *const kBossEvent __attribute__((visibility("default")));         // "bmc_boss"
 extern const char *const kMeltdown __attribute__((visibility("default")));          // "bmc_meltdown"
+extern const char *const kMonkeyTeams __attribute__((visibility("default")));       // "bmc_monkeyteams"
+
+enum PrizeType {
+  kNoPrize, kPrizeCash, kPrizeBloonstones, kPrizePack, kPrizeDecoration, kPrizeRedHotSpikes, kPrizeTowerBoost, kPrizeCrates,
+  kPrizeBonusSpin, kPrizeMonkeyKnowledge
+};
+// The struct name is in the binary, the members are ours; what the two extra parts hold isn't traced.
+struct SRegularPrize {
+  // Leaves kindB without a value.
+  SRegularPrize(PrizeType t = kNoPrize, int a = 0, int ka = 0, std::string na = std::string(), std::string nb = std::string())
+      : type(t), amount(a), kindA(ka), nameA(std::move(na)), nameB(std::move(nb)) {}
+  SRegularPrize(PrizeType t, int a, int ka, std::string na, int kb, std::string nb)
+      : type(t), amount(a), kindA(ka), nameA(std::move(na)), kindB(kb), nameB(std::move(nb)) {}
+  PrizeType type;
+  int amount;
+  int kindA;                // +0x8
+  std::string nameA;        // +0x10
+  int kindB;                // +0x28
+  std::string nameB;        // +0x30
+};

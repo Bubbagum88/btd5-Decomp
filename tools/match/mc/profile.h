@@ -127,7 +127,12 @@ struct Profile {
   int currentCity;                // +0x210
   char pad214[0x34];
   ObfuscatedU64 bloonstones;      // +0x248
-  char pad268[0x318];
+  ObfuscatedUInt bonusSpins;      // +0x268
+  ObfuscatedUInt redHotSpikes;    // +0x278
+  ObfuscatedUInt towerBoosts;     // +0x288
+  char pad298[0x178];
+  ObfuscatedU64 crates;           // +0x410
+  char pad430[0x150];
   long bloonstonesEarned;         // +0x580
   unsigned long bloontoniumEarned;  // +0x588
   unsigned long honorEarned;      // +0x590

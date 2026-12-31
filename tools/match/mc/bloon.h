@@ -115,7 +115,7 @@ struct BattleSystems {
   CTextureManager *textures;   // +0x8
   char pad10[8];
   class CTouchInput *touch;    // +0x18
-  char pad20[8];
+  class OnlineStatus *online;  // +0x20
   class CFontManager *fonts;   // +0x28
   void *files;                 // +0x30
   class CScreenManager *screens;  // +0x38

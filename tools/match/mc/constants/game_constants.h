@@ -4,7 +4,7 @@
 #include <vector>
 #include "../mc_min.h"
 
-static const std::vector<std::string> kNoStrings;
+static std::vector<std::string> s_strings;   // only BloonsMonkeyCityFixedFormulae.cpp uses its copy
 static const ObfuscatedUInt kRule0(2);
 static const ObfuscatedUInt kRule1(5);
 static const ObfuscatedUInt kRule2(5);
