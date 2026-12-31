@@ -12,6 +12,7 @@
 // MATCH 0x605f60 _ZThn392_N18CBloonvasionScreenD0Ev
 // MATCH 0x605f7c _ZThn1024_N18CBloonvasionScreenD0Ev
 // MATCH 0x605f98 _ZThn1040_N18CBloonvasionScreenD0Ev
+// NEAR  0x606d08 _ZN18CBloonvasionScreen7FillDayEP23CBasePositionableObject
 // MATCH 0x60805c _ZN18CBloonvasionScreen11UpdateTimesEv
 // MATCH 0x608678 _ZN18CBloonvasionScreen6UninitEv
 // MATCH 0x60867c _ZN18CBloonvasionScreen3vf5Ev
@@ -74,8 +75,8 @@ struct SBloonvasionProgress {
 };
 
 // Names of the fonts the screen loads.
-extern const std::string kBloonvasionFont1, kBloonvasionFont2, kBloonvasionFont3;  // 0xbc2360, 0xbc2378, 0xbc2390
-extern const std::string kBloonvasionFont4, kBloonvasionFont5, kBloonvasionFont6;  // 0xbc23b0, 0xbc23d0, 0xbc23f0
+extern __attribute__((visibility("hidden"))) const std::string kBloonvasionFont1, kBloonvasionFont2, kBloonvasionFont3;  // 0xbc2360, 0xbc2378, 0xbc2390
+extern __attribute__((visibility("hidden"))) const std::string kBloonvasionFont4, kBloonvasionFont5, kBloonvasionFont6;  // 0xbc23b0, 0xbc23d0, 0xbc23f0
 
 CBloonvasionScreen::CBloonvasionScreen(CGameSystemPointers *s)
     : CPopupScreenBase("CBloonvasionScreen", s), manager(s->bloonvasion), profile(s->profile), day(NULL), rewards(NULL),
@@ -218,4 +219,38 @@ void CBloonvasionScreen::Play() {
     screens->Add(GetScreenForParadigm("AlertScreen", CScreen::Instance()->device, systems), &data, -2, 0);
     ClosePopup();
   }
+}
+
+void CBloonvasionScreen::FillDay(CBasePositionableObject *on) {
+  on->DeleteChildren();
+  icons.clear();
+  boost::shared_ptr<CFont> font = fonts->Get(kBloonvasionFont3);
+  std::vector<CGameRewardData> prizes = manager->GetRewardDataForCurrentEvent(-1);
+  CBasePositionableObject *row = new CBasePositionableObject;
+  row->SetY(-75);
+  row->SetParent(on);
+  for (unsigned i = 0; i < 7; ++i) {
+    unsigned last = i / 4 * 4 == 4 ? 2 : 3;        // of its row
+    Vec2 at((float(i % 4) - 0.5f * last) * 70, float(i / 4) * 70);
+    CBasePositionableObject *cell = new CBasePositionableObject;
+    cell->SetPosition(Vec2(RoundHalfUp(at.x), RoundHalfUp(at.y)));
+    cell->SetParent(row);
+    CSprite *circle = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("prize_sheet", "reward_circle"), false);
+    circle->SetParent(cell);
+    CSprite *button = new CSprite(Vec2(0, 35), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
+    button->SetScale(0.45f, 0.5f);
+    button->SetParent(cell);
+    static const int kDays[] = {5, 10, 15, 20, 25, 30, 35};
+    CTextObject *text = new CTextObject(button->GetPosition(), font,
+                                        StringHelper::Format(loc->GetText(242, 0), kDays[i]));
+    text->SetScale(0.8f, 0.8f);
+    text->SetParent(cell);
+    text->FitWidth(button->GetScaledWidth() - 10, 0);
+    AddRewardIcons(prizes[std::min<size_t>(i, prizes.size() - 1)], cell);
+    CSprite *tick = new CSprite(Vec2(20, 10), textures->GetSpriteInfoPtr("shared_sheet", "daily_challenge_complete"), false);
+    tick->SetParent(cell);
+    tick->visible = false;
+    icons.push_back(tick);
+  }
+  unknown484 = manager->dayIndex;
 }
