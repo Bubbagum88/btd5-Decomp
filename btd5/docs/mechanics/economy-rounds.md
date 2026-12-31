@@ -117,13 +117,13 @@ from `info+0x148..+0x164`. They are overwritten by 0x5c13d8 from two special-eve
 
 | rules | source |
 |---|---|
-| `+0x158`, `+0x160`, `+0x164` | event at `profile+0x180` (getter 0x4719e8): its tower names, `+0x70`, `+0x74` |
-| `+0x168`, `+0x170`, `+0x174` | event at `profile+0x190` (getter 0x471a48): its tower names, `+0x54`, `+0x58` |
+| `+0x158`, `+0x160`, `+0x164` | Preferred Monkey event at `profile+0x180` (getter 0x4719e8): its tower names, `+0x70`, `+0x74` |
+| `+0x168`, `+0x170`, `+0x174` | Monkey Team event at `profile+0x190` (getter 0x471a48): its tower names, `+0x54`, `+0x58` |
 
 The rates are the events' percent keys × 0.01: `CBTD5SpecialEvents::MonkeyTeamEvent`
 (`monkey_discount_percent`, `monkey_upgrades_discount_percent`) and `PreferredMonkeyEvent`
-(`Preferred_Monkey_Discount_Percent`, `Preferred_Monkey_Upgrades_Discount_Percent`). Which slot is
-which event is not pinned. With no event, nothing is written.
+(`Preferred_Monkey_Discount_Percent`, `Preferred_Monkey_Upgrades_Discount_Percent`). The save file's keys
+tell which slot is which event (`Save` 0x465c08). With no event, nothing is written.
 
 ## 2. Round start
 

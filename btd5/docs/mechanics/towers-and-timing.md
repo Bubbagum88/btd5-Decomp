@@ -300,6 +300,8 @@ Manual (ability) weapons use the AbilityCooldown modifier (vtable +0x48) instead
   does the wind-up in `Update`. So with one tower that has the ability and one that has the same weapon in an
   inactive slot, the button can fire the inactive one, or be missing, depending on which weapon's address is
   lower. The weapon fires from its next `Update` (wind-up against `FireDelayTime`).
+  The wide-phone bar (0x716e04) ignores the press unless a round is running and the button's idle count is not 0.
+  `TryEngage` uses the target the weapon already has: with none, a weapon that needs one stays idle.
 * `CWeapon::ActivateAbility` (0x5f0d24), reached through `CBossAbilitiesContainer::OnButton` (0x4c93f8) and
   0x725c60, is only for the four **boss battle** weapons (chill, bane, blast, weaken; +0x220..+0x238). It
   returns 0 unless state == 2, the weapon has a target (+0xc0) or `RequiresTargetToFire` (+0xee) is off, and the

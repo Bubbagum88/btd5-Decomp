@@ -79,7 +79,9 @@ public:
   char pad10[4];
   float speedBonusScale;       // +0x14
   float speedMultiplier;       // +0x18
-  char pad1c[0x1e];
+  char pad1c[0x18];
+  int startRoundOffset;        // +0x34
+  char pad38[2];
   bool unknown3a;              // +0x3a
   char pad3b[0x1d];
   float moabHealth, moabHealthBonus;  // +0x58, multipliers for MOAB-class bloons, not for bosses

@@ -2,7 +2,7 @@
 #pragma once
 #include "game_systems.h"
 
-class CTowerInventory {
+class CGameProfile {
 public:
   void Add(unsigned long tower);  // 0x45faa0
 };
@@ -20,7 +20,7 @@ class CInventoryTowerRoundBonus : public CRoundBonus {
 public:
   CInventoryTowerRoundBonus(CGameSystemPointers *s, unsigned long t, unsigned n) : CRoundBonus(s), tower(t), count(n) {}
   virtual void Give() {
-    for (unsigned i = 0; i < count; ++i) systems->inventory->Add(tower);
+    for (unsigned i = 0; i < count; ++i) systems->gameProfile->Add(tower);
   }
   unsigned long tower;  // +0x10
   unsigned count;       // +0x18

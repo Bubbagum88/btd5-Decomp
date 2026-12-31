@@ -114,6 +114,7 @@ public:
   bool announced;                     // +0xf1, as a manual weapon
   int mostAmmo;                       // +0xf4, below 0 = no limit
   int ammo;                           // +0xf8
+  bool IsOutOfAmmo() const { return mostAmmo > 0 && ammo == 0; }
   CCompoundSprite *sprite;            // +0x100
   bool animatesParts;                 // +0x108
   bool playing;                       // +0x109
@@ -151,8 +152,8 @@ public:
 
 class CWeaponSlot {
 public:
-  CWeaponSlot(CWeapon *w);            // 0x4beea8
-  CWeaponSlot(CWeapon *w, bool on);   // 0x4beec4
+  CWeaponSlot(int i);                 // 0x4beea8
+  CWeaponSlot(CWeapon *w, int i);     // 0x4beec4
   virtual ~CWeaponSlot();             // 0x4beee8
   void Remove();                      // 0x4bef08, its weapon
   CWeapon *GetWeapon() const;         // 0x4befc4
@@ -162,6 +163,7 @@ public:
 
   CWeapon *weapon;                    // +0x8
   bool enabled;                       // +0x10
+  int index;                          // +0x14
 };
 
 struct CColour {

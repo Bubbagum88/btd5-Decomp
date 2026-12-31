@@ -62,7 +62,17 @@ d1, d2 are two discounts for tower types (rules +0x158 and +0x168); who sets the
 - `AnnounceUnlocks` 0x3e2820 sends the pop-ups for towers and upgrades that a new rank, pops or tower XP unlock.
 - Skins (`SetSkin` 0x3e2f24, `RemoveSkins` 0x3e38c0) swap the sprites of the loaded towers per player and keep the old ones.
 - NEAR: `LoadSprites` 0x3d8880 and `UpgradeTower` 0x3e08c0 (clean-up code only), `GetActiveTiers` 0x3dbbd0 (one load reads a
-  signed instead of an unsigned byte), `CacheWeapons` 0x3ddd68 (one extra null check).
+  signed instead of an unsigned byte), `CacheWeapons` 0x3ddd68 (one extra null check), `MakeAircraft` 0x3db138 (two registers swapped),
+  `AddWeapon` 0x3dac44 (order of blocks; not marked in the source).
+- `UpdateSpriteGraphic` 0x3db2d8: with a `DefaultSprite` the tower always shows that sprite (a skin can replace it; the part up
+  to the last `/` is the folder, `Assets/JSON/TowerSprites/` without one). Else it copies the sprite for its two upgrade
+  counts.
+- Texts: `LOC_<tower>_TOWER`, `..._TOWER_CAPS`, `LOC_TOWER_DESC_<tower>` (`LOC_TOWER_DESC_OSX_` with a mouse),
+  `LOC_UPGRADE_<A or B><n>_<tower>`, `LOC_<tower>_UPGRADE_DESC_<A or B><n>`.
+- XP bar of an upgrade path (0x3e07d8): from the XP of the other path's level just before it (left 1, right 1, left 2, ...) to
+  the XP of the next level, for the tower's own XP.
+- Weapon caching (0x3dd9a4, a thread of its own) goes through tower types 0x2 to 0x200000000000 and makes each tower with every
+  upgrade pair in which one path is below 3, so that its weapon files are read before the battle needs them.
 
 ## Lists and skins: `CBaseDataList` 0x39a9a4-0x39c2cc and 0x38d7d4, `CProjectileSkinDataList` 0x3c8014-0x3ca69c (all exact)
 - A list is a JSON array. Each entry is made by `Create` and kept under the value of its name key (`ID` for skins) and in
@@ -128,3 +138,29 @@ Rules are in `mechanics/placement.md` and `mechanics/terrain.md`; the matched so
   crucible users in `CrucibleRangeCheck` and is refused at `CrucibleLimit`. Partly on water is refused.
 - `LoadDefinition` 0x457020 catches a wrong path name and falls back to the first path.
 - NEAR: `IsOutside` 0x4569b4 and a circle test of `CCircleMapMaskModifier` (0x555b3c), registers only.
+
+## Saved battle (`CGameProfile`, 0x45e948-0x472fb4)
+
+`CGameProfile` holds the state of the battle outside the map: cash, lives, round, free towers, event battles. `Save` (0x465c08)
+writes it with the towers as JSON to `Game.save`, `Odyssey.save` (type 4) or `Bloonvasion.save` (type 6). Source:
+`tools/match/src/loaders/GameProfile.cpp`. Keys come from the code; fields without a key have made-up names.
+
+| Offset | Key | Offset | Key |
+|---|---|---|---|
+| +0x30, +0x48 | MissionId, MissionLocId | +0xf1, +0xf2 | FastTrackEnabled, ReverseEnabled |
+| +0x60 | Level | +0xf3, +0xf4, +0xf8 | ClassicEnabled, Mastery, MasteryLevel |
+| +0x78 | GameType | +0x100, +0x118, +0x11c | CollectibleEventID, Reward, StartDay |
+| +0x80 | Mode (4 = none) | +0x120 to +0x160 | BloonHunt event: ID, Type, Round, Index, MMAward, MMRange, AgentAward, RespawnTime, Rules |
+| +0x84 | Difficulty (4 = none) | +0x178 | UsedBloonScrambler |
+| +0x88 | AllowedTowers | +0x180, +0x188 | Preferred Monkey event, its reward conditions met |
+| +0x90, +0x98 | Health, Money | +0x190 | Monkey Team event |
+| +0xa0 | CurrentRound | +0x198, +0x1a0 | The Crucible event, MixNMatch event |
+
+- Game types: 0 Standard, 1 Random, 2 Special, 3 Challenge, 4 Odyssey, 5 Boss, 6 Bloonvasion, 7 The Crucible, 8 MixNMatch.
+- +0x7c is the map's difficulty from `tracklist.json` (5 = not known).
+- Tower fields: +0x135 CanBeSold, +0x137 CanUpgradeInMenu, +0x18c Age, +0x2ee IsInCrucible.
+- `BirdCount` is the number of weapons with a limit on ammo and none left. Banked money, bushes and creepers are saved from the
+  first weapon of types 0x6b, 0xa2/0xa3 and 0xa4.
+- `GetUsableTower`: a multiplier (+0x70 of the round's rules) above 0.5 turns towers into their Pro version. Otherwise a Pro
+  tower falls back to the normal one while its XP is below the first upgrade level.
+- A save that takes longer than 5 s sends a "slowSave" analytics event.
