@@ -6159,3 +6159,9 @@ addr,name,level
 0x6dc050,CTrackCard::~CTrackCard,documented
 0x6dc090,CTrackCard::~CTrackCard,documented
 0x6dc0d8,CTrackCard::Update,documented
+0x87a2c0,SVersion::SVersion,ported
+0x87a2d4,SVersion::GetNumber,ported
+0x87a2f4,SVersion::GetText,ported
+0x87a43c,SVersion::SVersion(int),ported
+0x87a4fc,SVersion::Set,ported
+0x87a598,SVersion::ToString,ported
