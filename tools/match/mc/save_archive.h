@@ -13,16 +13,23 @@
 
 template <class T> struct NamedValue {
   NamedValue(const std::string &n, const T &v) : name(n), value(const_cast<T *>(&v)), found(true) {}
+  NamedValue(std::string &n, const T &v, int) : name(std::move(n)), value(const_cast<T *>(&v)), found(true) {}
   std::string name;
   T *value;                   // +0x18
   mutable bool found;         // +0x20, set by Field
 };
+
+// The same, moving the name.
+template <class T> inline NamedValue<T> Named(std::string n, const T &v) { return NamedValue<T>(n, v, 0); }
 
 // The containers that are open, for reading and for writing.
 class JSONArchive {
 public:
   typedef boost::variant<json_spirit::Object, json_spirit::Array> Container;
 
+  JSONArchive() : unknownd0(0) {}
+  template <class Obj> bool Deserialize(Obj &object, const std::string &text, bool versioned);
+  template <class Obj> bool Serialize(const Obj &object, const float &version, std::string &text);
   void Clear();                           // 0xbcd2a4
   std::string Text() const;               // 0xbcd3ac, of the outer object
   json_spirit::Object LeaveObject() {
@@ -42,12 +49,13 @@ public:
   static int Kind(const std::stack<Container> &c) { return c.top().which(); }
 
 protected:
-  void *unknown0;
+  float version;                          // read first when a file has one
   std::stack<Container> containers;       // +0x8, from the outside in
   std::stack<unsigned> indexes;           // +0x38, the value read last in each
   std::stack<std::string> names;          // +0x68, for the next values written
   bool named;                             // +0x98, the next value written takes a name
   std::stack<char> elements;              // +0xa0
+  int unknownd0;
 };
 
 // Takes the values of one container after the other: by name (Field) or in their order (Load of an element).
