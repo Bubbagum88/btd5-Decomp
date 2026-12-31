@@ -1,6 +1,7 @@
 // The Bloonvasion event's screen (CBloonvasionScreen, its name is in the binary; member names are ours).
 // NEAR 0x605fb4 _ZN18CBloonvasionScreen3vf2Ev
 // NEAR 0x608478 _ZN18CBloonvasionScreen13UpdateButtonsEv
+// NEAR 0x6093d4 _ZN18CBloonvasionScreen4PlayEv
 // Init (0x6061ac), AddRewardIcons (0x608680) and the functions that fill the screen aren't written yet.
 // NEAR  0x605cd0 _ZN18CBloonvasionScreenC2EP19CGameSystemPointers
 // MATCH 0x605e6c _ZN18CBloonvasionScreenD2Ev
@@ -14,11 +15,13 @@
 // MATCH 0x60805c _ZN18CBloonvasionScreen11UpdateTimesEv
 // MATCH 0x608678 _ZN18CBloonvasionScreen6UninitEv
 // MATCH 0x60867c _ZN18CBloonvasionScreen3vf5Ev
+// MATCH 0x609018 _ZN5boost15optional_detail13optional_baseINSt6__ndk16vectorINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEENS7_IS9_EEEEED2Ev
 // MATCH 0x609324 _ZN18CBloonvasionScreen4vf10Ev
 // MATCH 0x609338 _ZN18CBloonvasionScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x60995c _ZThn392_N18CBloonvasionScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x609964 _ZN18CBloonvasionScreen4vf18ERK9STimeStep
 // MATCH 0x609968 _ZN18CBloonvasionScreen15UpdateFixedStepERKf
+// MATCH 0x609a50 _ZN16SAlertScreenDataD2Ev
 // MATCH 0x609f50 _ZN18CBloonvasionScreen2OnEP29CBloonvasionEventChangedEventPb
 // MATCH 0x609f80 _ZThn1024_N18CBloonvasionScreen2OnEP29CBloonvasionEventChangedEventPb
 // MATCH 0x609fc0 _ZN18CBloonvasionScreen2OnEP27CBloonvasionDayChangedEventPb
@@ -29,6 +32,7 @@
 // MATCH 0x60a07c _ZN9CObserverI27CBloonvasionDayChangedEventE7ReceiveEP6IEventPb
 // MATCH 0x60a0bc _ZN9CObserverI27CBloonvasionDayChangedEventE11ManagerGoneEv
 // MATCH 0x60a0c4 _ZN9CObserverI27CBloonvasionDayChangedEventE2OnEPS0_
+// MATCH 0x60a0c8 _ZN16SAlertScreenDataD0Ev
 // MATCH 0x60a134 _ZN9CObserverI29CBloonvasionEventChangedEventED2Ev
 // MATCH 0x60a170 _ZN9CObserverI29CBloonvasionEventChangedEventED0Ev
 // MATCH 0x60a1ac _ZN9CObserverI29CBloonvasionEventChangedEventE2OnEPS0_Pb
@@ -36,6 +40,7 @@
 // MATCH 0x60a1f4 _ZN9CObserverI27CBloonvasionDayChangedEventED0Ev
 // MATCH 0x60a230 _ZN9CObserverI27CBloonvasionDayChangedEventE2OnEPS0_Pb
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
+#include "analytics.h"
 #include "track_selection.h"
 
 class GameTime;
@@ -181,4 +186,36 @@ void CBloonvasionScreen::UpdateButtons() {
   }
   helper->Start(unknown488, 1, false);
   progress->shownPrize = prize;
+}
+
+void CBloonvasionScreen::Play() {
+  boost::optional<std::vector<std::string> > allowed = manager->GetAllowedTowersForCurrentEvent(-1);
+  bool found = false;
+  if (allowed) {
+    for (std::string name : *allowed) {
+      unsigned long type = systems->towerFactory->names.Find(0, name);
+      if (profile->HasSeenTower(type)) {
+        found = true;
+        break;
+      }
+    }
+  }
+  if (found) {
+    CTracking::Get()->Send(CTrackingEvent("BloonvasionStart")
+                               .Add("EventID", manager->GetRunningId())
+                               .Add("DayIndex", manager->dayIndex),
+                           true, 0, 2);
+    STransitionScreenData data;
+    data.screen = GetScreenForParadigm("GameScreen", CScreen::Instance()->device, systems);
+    data.data = BuildPacket();
+    data.unknown20 = dynamic_cast<ITransitionLoader *>(data.screen);
+    screens->Add(new CTransitionScreen(systems), &data, -1, 0);
+    AfterTransition();
+  } else {
+    SAlertScreenData data;
+    data.title = systems->loc->GetText(2999, NULL);
+    data.text = systems->loc->GetText(3000, NULL);
+    screens->Add(GetScreenForParadigm("AlertScreen", CScreen::Instance()->device, systems), &data, -2, 0);
+    ClosePopup();
+  }
 }

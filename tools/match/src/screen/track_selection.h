@@ -343,6 +343,7 @@ public:
   void UpdateTimes();                              // 0x60805c
   void UpdateButtons();                            // 0x608478
   void Play();                                     // 0x6093d4
+  SGameScreenPacket *BuildPacket();                // 0x609ab0, name is a guess
 
   CTransitionHelper *helper;                       // +0x420
   class CBloonvasionManager *manager;              // +0x428

@@ -363,3 +363,4 @@ addr,name,level
 0x502634,COdysseyInfoPanel::DrawOverlay,documented
 0x502648,COdysseyInfoPanel::SetLocked,documented
 0x5026e0,COdysseyInfoPanel::PlaceSigns,documented
+0x6093d4,CBloonvasionScreen::Play,named
