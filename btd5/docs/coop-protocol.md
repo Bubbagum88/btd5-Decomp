@@ -49,7 +49,7 @@ bloon-wave sending and the boosts are leftovers). Handled: 1 (lobby screens), 8,
 
 | Type | Struct | Payload after the type (offset: size) | Meaning (where known) |
 |---|---|---|---|
-| 1 | `SSendingPlayerInfo` | +0x40:4, +0x44:1, +0x45:1, +0x48:8, +0x50:4, +0x54:4, +0x58:8, +0x60:1, +0xE0:8, +0x100:4, +0x120:4, plus strings | player profile exchanged when joining (not decoded field by field) |
+| 1 | `SSendingPlayerInfo` | see "Player info" below | the sender's profile, exchanged when joining |
 | 2 | — | — | |
 | 3 | `SOpponentSelectedTower` | +0x0C:4 tower id, +0x10:8 | partner selected a tower (UI highlight) |
 | 4 | `SOpponentDeselectedTower` | +0x0C:4 tower id | |
@@ -91,9 +91,44 @@ bloon-wave sending and the boosts are leftovers). Handled: 1 (lobby screens), 8,
 "Tower id" is `tower+0x100`, assigned by the tower manager; both phones assign ids in the same order, so
 the same id names the same tower on both sides.
 
+## Player info (type 1)
+
+Fields are written and read in this order. The source of each field is from the sender 0x626a4c
+("user" = the signed-in user object at screen +0x410, "profile" = `CGameProfile`).
+
+| Order | Offset | Kind | Filled from |
+|---|---|---|---|
+| 1 | +0x10 | string | text returned by 0x5c4e30 (meaning not traced) |
+| 2 | +0x28 | string | user +0x88 |
+| 3 | +0x40 | int32 | user +8 |
+| 4, 5 | +0x44, +0x45 | bool | user +0xa2, +0xa3 |
+| 6 | +0x48 | 8 bytes | user +0x20 if user +0x18 is set, else -1 |
+| 7, 8 | +0x50, +0x54 | int32 | not set by this sender |
+| 9 | +0x58 | 8 bytes | bit mask: bit n (n from 1) set when 0x48a834(profile, 1 << n) is true, a flag in the map at profile +0x140 |
+| 10 | +0x60 | bool | always 1 |
+| 11 | +0x68 | string list | `CGameProfile::GetSpecialtyList` |
+| 12 | +0x80 | int32 list | `GetSpecialtyLevel` of each, same order |
+| 13 | +0x98 | string list | `GetPremiumUpgrades` |
+| 14 | +0xb0 | string list | lab names, profile +0x300 |
+| 15 | +0xc8 | int32 list | `GetLabValue` of each, truncated to unsigned |
+| 16 | +0xe0 | 8 bytes | profile +0x298 |
+| 17 | +0xe8 | string | user +0x108 |
+| 18 | +0x100 | int32 | user +0x120 |
+| 19 | +0x108 | string | user +0x168 |
+| 20 | +0x120 | int32 | user +0x180 |
+
+How the receiver uses the lists is not traced yet.
+
+## Framing and JSON
+
+* A message is the tag string `GE`, then the payload string; each string is a 4-byte length and its bytes.
+* Some events can also be read from JSON (`ReadFromJSON`): keys `TowerID`, `TowerType`, `Position.x`, `Position.y`, `RandSeed`,
+  `BuildTime`, `Levels[0]`, `Levels[1]`, `BloonSetType`, `WaveID`, `IsCamo`, `IsRegen`.
+* The exact source is `tools/match/src/net/`.
+
 ## Open
 
 * Type 41 (type only; the ally slider drops a pending entry) and the remaining field meanings.
-* `SSendingPlayerInfo` field by field.
+* `SSendingPlayerInfo` +0x50 and +0x54 (0 in the sender read here) and the names of the user fields behind +0x40..+0x48.
 * The transport under `CLegacyNetworkQueue` (matchmaking, relay, connection setup).
 * What happens on the receiving side for a build the host rejects (+0x18 false).
