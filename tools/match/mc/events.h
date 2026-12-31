@@ -175,7 +175,9 @@ public:
 };
 class CAchievementCompleteEvent : public IEvent {
 public:
-  void *unknown8;
+  CAchievementCompleteEvent() {}
+  CAchievementCompleteEvent(const std::string &id_) : kind(4), id(id_) {}
+  int kind;                   // +0x8, as CCityPopupEvent has it
   std::string id;             // +0x10
 };
 class CBlockAutoStartRound : public IEvent {};

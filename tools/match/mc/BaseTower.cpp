@@ -54,6 +54,8 @@
 // MATCH 0x87ce78 _ZNSt6__ndk17__sort5IRN12_GLOBAL__N_16CloserEPP10CBaseTowerEEjT0_S7_S7_S7_S7_T_
 // MATCH 0x87d0a8 _ZNSt6__ndk127__insertion_sort_incompleteIRN12_GLOBAL__N_16CloserEPP10CBaseTowerEEbT0_S7_T_
 // MATCH 0x6f3c1c _ZNSt6__ndk16vectorIP10CBaseTowerNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
+// MATCH 0x8792e8 _ZThn200_N10CBaseTowerD1Ev
+// MATCH 0x879314 _ZThn200_N10CBaseTowerD0Ev
 #include <algorithm>
 #include <string.h>
 #include "game_profile.h"

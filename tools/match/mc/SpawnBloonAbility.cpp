@@ -4,6 +4,7 @@
 // MATCH 0x8ff6ec _ZN18CSpawnBloonAbilityD0Ev
 // MATCH 0x8ff754 _ZN18CSpawnBloonAbility6UpdateERKf
 // MATCH 0x8ff7d4 _ZN18CSpawnBloonAbility5SpawnEv
+// MATCH 0x8ff98c _ZN18CSpawnBloonAbility10DrawTowersEv
 #include "bloon_ability.h"
 #include "bloon_manager.h"
 #include "profile.h"

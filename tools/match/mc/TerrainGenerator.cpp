@@ -170,6 +170,7 @@
 // MATCH 0x86c3dc _ZNSt6__ndk16vectorIP14SpecialRequestNS_9allocatorIS2_EEE21__push_back_slow_pathIS2_EEvOT_
 // MATCH 0x86d10c _ZNSt6__ndk16vectorINS0_I5PointNS_9allocatorIS1_EEEENS2_IS4_EEE8__appendEm
 // MATCH 0x2f6af0 _GLOBAL__sub_I_TerrainGenerator.cpp
+// MATCH 0x86ac08 _ZN15ITerrainGenStepD2Ev
 #include <boost/system/error_code.hpp>
 #include "constants/log_channels.h"
 #include "constants/terrain_names.h"

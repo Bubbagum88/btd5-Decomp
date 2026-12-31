@@ -10,6 +10,8 @@
 // MATCH 0x6dcaa4 _ZNSt6__ndk16vectorI10SRoundInfoNS_9allocatorIS1_EEE8__appendEm
 // MATCH 0x6dcd74 _ZNSt6__ndk16vectorI10SRoundInfoNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 // MATCH 0x6dd004 _ZN10SRoundInfoC2ERKS_
+// MATCH 0x6dc4a0 _ZThn160_N13CRoundFactoryD1Ev
+// MATCH 0x6dc4d8 _ZThn160_N13CRoundFactoryD0Ev
 #include <time.h>
 #include "bloon.h"
 #include "json_wrapper.h"

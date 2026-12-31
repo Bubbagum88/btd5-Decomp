@@ -2,6 +2,7 @@
 #pragma once
 #include "base_screen.h"
 #include "colour.h"
+#include "positionable.h"
 
 class IButtonDelegate;
 
@@ -10,19 +11,22 @@ struct SInfoBoxPopUpData : public IScreenData {
   virtual ~SInfoBoxPopUpData() {}                  // 0x59a354
   int title;                                       // +0x8, number of a text
   CColour colour;
-  std::string unknown10, unknown28;
+  std::string unknown10, closeButton;              // +0x28, the name of the button that closes it
   int text;                                        // +0x40, number of a text
-  CColour unknown44;
-  bool unknown48;
-  std::string unknown50;
-  IButtonDelegate *delegate;                       // +0x68
-  std::string unknown70;
-  void *unknown88;
-  void *unknown90;
-  std::vector<int> unknown98;
-  void *unknownb0[3];
-  std::string unknownc8, unknowne0;
-  std::vector<std::string> unknownf8;
+  CColour textColour;
+  bool hasButton;                                  // +0x48
+  std::string buttonText;                          // +0x50
+  IButtonDelegate *delegate;                       // +0x68, of the button
+  std::string buttonName;                          // +0x70
+  Vec2 buttonAt;                                   // +0x88
+  CBasePositionableObject *icon;                   // +0x90, either this one or `icons`
+  std::vector<CBasePositionableObject *> icons;    // +0x98
+  unsigned textWidth;                              // +0xb0, 0 = the usual one, this and the next three are guesses
+  float textScale;
+  Vec2 textOffset;                                 // +0xb8
+  int textAlign;                                   // +0xc0
+  std::string titleText, bodyText;                 // +0xc8, instead of the numbers if not empty
+  std::vector<std::string> textures;               // +0xf8, that it needs
 };
 // The pop-up that sells for real money. The class name is in the binary.
 struct SShopPopUpData : public SInfoBoxPopUpData {

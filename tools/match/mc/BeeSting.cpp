@@ -9,6 +9,7 @@
 // MATCH 0x900d14 _ZThn56_N9CBeeStingD1Ev
 // MATCH 0x900d68 _ZThn56_N9CBeeStingD0Ev
 // MATCH 0x900f20 _ZThn56_N9CBeeSting6UpdateERKf
+// MATCH 0x900cec _ZN9CBeeStingD2Ev
 #include "status_effect.h"
 
 CBeeSting::CBeeSting(CTextureManager *t, float d, float i)

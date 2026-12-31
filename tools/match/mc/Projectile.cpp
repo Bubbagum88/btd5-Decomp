@@ -30,6 +30,7 @@
 // MATCH 0xa3be8c _Z9NextHitIdv
 // MATCH 0x4ff87c _GLOBAL__sub_I_Projectile.cpp
 // MATCH 0x6c3798 _ZNSt6__ndk16__treeINS_12__value_typeIifEENS_19__map_value_compareIiS2_NS_4lessIiEELb1EEENS_9allocatorIS2_EEE14__assign_multiINS_21__tree_const_iteratorIS2_PNS_11__tree_nodeIS2_PvEElEEEEvT_SH_
+// MATCH 0xa3e02c _ZN16CBloonSparkEventD0Ev
 #include <boost/system/error_code.hpp>
 #include "game_profile.h"
 #include "constants/log_channels.h"

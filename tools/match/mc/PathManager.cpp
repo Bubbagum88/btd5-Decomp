@@ -17,6 +17,12 @@
 // MATCH 0x90cd20 _ZN9CObserverI14CRoundSetEventED2Ev
 // MATCH 0x90ccd4 _ZNSt6__ndk16__treeINS_12__value_typeIiP5CPathEENS_19__map_value_compareIiS4_NS_4lessIiEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
 // MATCH 0x90ce68 _ZNSt6__ndk16vectorIP13IPathModifierNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
+// MATCH 0x90c050 _ZThn16_N12CPathManagerD1Ev
+// MATCH 0x90c058 _ZThn32_N12CPathManagerD1Ev
+// MATCH 0x90c084 _ZThn16_N12CPathManagerD0Ev
+// MATCH 0x90c0ac _ZThn32_N12CPathManagerD0Ev
+// MATCH 0x90c514 _ZThn32_N12CPathManager11HandleEventEP18CBloonSpawnedEventRb
+// MATCH 0x90c65c _ZThn16_N12CPathManager11HandleEventEP14CRoundSetEventRb
 #include "path_manager.h"
 #include "bloon.h"
 #include "bloon_manager.h"

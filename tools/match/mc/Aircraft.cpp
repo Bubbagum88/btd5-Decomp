@@ -35,6 +35,9 @@
 // MATCH 0x877e4c _ZNSt6__ndk16vectorI12CBezierCurveNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
 // MATCH 0x65e0c4 _ZNSt6__ndk16vectorIiNS_9allocatorIiEEE21__push_back_slow_pathIiEEvOT_
 // MATCH 0x6b6568 _ZNSt6__ndk16vectorIN7AimList3AimENS_9allocatorIS2_EEE21__push_back_slow_pathIS2_EEvOT_
+// MATCH 0x699c00 _ZN16CTargetingFilterD0Ev
+// MATCH 0x69d28c _ZN6IEvent7CanWaitEv
+// MATCH 0x877e48 _ZN16CTowerMovedEventD0Ev
 #include "map.h"
 #include "math_helper.h"
 #include "path.h"

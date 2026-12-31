@@ -2,6 +2,7 @@
 // other names are ours.
 // MATCH 0x77d248 _Z21CompleteTowerResearchR11GameSystemsP13CBuildingData
 // MATCH 0x77e3c4 _ZN15MonkeyCityWorld11RemoveTimerEPK13CBuildingData
+// MATCH 0x7814b4 _ZN21CTowerUpgradeCompleteD0Ev
 #include "buildings.h"
 #include "profile.h"
 

@@ -2,6 +2,8 @@
 // MATCH 0xa42144 _ZN14CTrapBloonTaskC2Ev
 // MATCH 0xa42178 _ZN14CTrapBloonTask4FireEP6CBloon5CVec2S2_
 // MATCH 0x517dc0 _GLOBAL__sub_I_TrapBloonTask.cpp
+// MATCH 0xa42210 _ZN14CTrapBloonTaskD0Ev
+// MATCH 0xa42234 _ZNK14CTrapBloonTask5CloneEv
 #include <boost/system/error_code.hpp>
 #include "constants/log_channels.h"
 #include "constants/empty_string.h"

@@ -277,7 +277,7 @@ public:
     CBasePositionableObject *t = timer;
     timer = 0;
     if (t) {
-      t->vf9();
+      t->DeleteChildren();
       delete t;
     }
   }
