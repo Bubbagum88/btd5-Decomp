@@ -22,7 +22,7 @@ public:
   virtual void SetY(float y);
   virtual void vf15();
   virtual void vf16();
-  virtual void vf17();
+  virtual void MoveBy(Vec2 by);
   virtual void vf18();
   virtual void vf19();
   virtual void vf20();

@@ -44,6 +44,7 @@ struct AimList {
   };
   char pad0[0x18];
   std::vector<Aim> aims;              // +0x18
+  std::vector<Aim> homes;             // +0x30, where aircraft stay
 };
 
 class CTowerManager : public ObjectManager<CBaseTower *> {
@@ -105,6 +106,7 @@ public:
 class CAircraftManager : public CTowerManager {
 public:
   void AddMade();                                  // 0x7042a8
+  CPath *MakePath();                               // 0x704454
 };
 struct UpgradeChoice {
   UpgradeChoice(unsigned p, unsigned l) : path(p), level(l) {}

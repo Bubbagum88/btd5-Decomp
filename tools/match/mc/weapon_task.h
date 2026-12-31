@@ -1,6 +1,7 @@
 // What weapons do: a weapon has a tree of tasks, and firing makes copies of them. Class names are
 // in the binary, member names are ours.
 #pragma once
+#include "path.h"
 #include "map.h"
 #include "status_effect.h"
 #include <boost/random/linear_congruential.hpp>
@@ -344,11 +345,8 @@ public:
   bool unknown1d8;
 };
 
-struct FlightPath {
-  FlightPath() : unknown30(0) {}
-  std::vector<Vec2> points;
-  std::vector<float> lengths;         // +0x18
-  int unknown30;
+struct FlightPath : public SGraphNode {
+  FlightPath() { flags = 0; }
 };
 class CLaunchAircraftTask : public CWeaponTask {
 public:
