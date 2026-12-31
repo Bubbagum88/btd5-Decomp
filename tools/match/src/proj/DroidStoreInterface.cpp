@@ -30,15 +30,21 @@
 // MATCH 0x79020c _ZN15DroidStoreOrderD2Ev
 // MATCH 0x792c38 _ZN15DroidStoreOrderC2ERKS_
 // MATCH 0x78fa44 _Z23DroidStore_itemCallbackP7_JNIEnvP8_jobjectP13_jobjectArray
+// NEAR 0x7911c4 _ZN19DroidStoreInterface15ValidatePayloadERK15DroidStoreOrderRNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// SYM 0x7b3a60 _ZN19JSON_PropertyReaderC1Ev
+// SYM 0x7b3a78 _ZN19JSON_PropertyReader5ResetEv
 // MATCH 0x7935cc _ZN7_JNIEnv9NewObjectEP7_jclassP10_jmethodIDz
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
+#include "json_reader.h"
+#include <json_spirit_reader.h>
 #include "string_helper.h"
 #include "assert_reporter.h"
 #include <algorithm>
 #include <cctype>
 #include <map>
+#include <cstdlib>
 #include "analytics.h"
 #include "app.h"
 #include "droid_store_interface.h"
@@ -480,4 +486,59 @@ void DroidStore_updateSubscriptionCallback(JNIEnv *env, jobject thiz, jobjectArr
     list.push_back(order);
   }
   gInterface->UpdateSubscriptionCallback(list);
+}
+
+// The order's data has to agree with the order, and each order id is only paid out once: the app remembers it under its
+// own name's preferences.
+// NEAR: the same size, 46 words differ in registers and the order of two stores.
+bool DroidStoreInterface::ValidatePayload(const DroidStoreOrder &order, std::string &payload) {
+  if (store != kGoogle) return true;
+  json_spirit::mValue value;
+  if (!json_spirit::read(order.payload, value)) {
+    NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x18c, "Data Invalid 0x63");
+    return false;
+  }
+  const json_spirit::mObject object = value.get_obj();
+  JSON_PropertyReader reader;
+  reader.SetObject(object);
+  std::string productId = "";
+  reader.TryRead(productId, "productId");
+  if (productId != order.product) {
+    NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x19b, "Data Invalid 0xC1");
+    return false;
+  }
+  int state = 2;
+  reader.TryRead(state, "purchaseState");
+  if (state != 0 || !((unsigned)order.state < 2)) {
+    NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x1a5, "Data Invalid 0xD0");
+    return false;
+  }
+  if (order.state == 1) return true;
+  std::string orderId("");
+  if (!reader.TryRead(orderId, "orderId")) {
+    DGAnalytics::Get()->Send(CTrackingEvent("missingGoogleOrderId").Add("productId", productId), true, 0, 2);
+    return true;
+  } else {
+    payload = orderId;
+    CJavaClass activity(GetActivity());
+    std::string prefs = "com.ninjakiwi";
+    if (!activity.Call("getBundleName", "()Ljava/lang/String;", &prefs)) {
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x1c3, "Invalid bundle");
+    }
+    prefs = prefs + ".prefs";
+    JNIEnv *env = GetJNIEnv();
+    ScopedLocalRef<jstring> key(env->NewStringUTF(orderId.c_str()));
+    ScopedLocalRef<jstring> file(env->NewStringUTF(prefs.c_str()));
+    int used;
+    activity.Call("getValueFromKey", "(Ljava/lang/String;Ljava/lang/String;I)I", &used, file.object, key.object, -1);
+    bool fresh = used == -1;
+    if (fresh) {
+      used = rand() % 200 + 1;
+      activity.Call("storeKeyValuePair", "(Ljava/lang/String;Ljava/lang/String;I)V", (void *)0, file.object, key.object,
+                    used);
+    } else {
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x1d5, "Data Invalid 0xE8");
+    }
+    return fresh;
+  }
 }
