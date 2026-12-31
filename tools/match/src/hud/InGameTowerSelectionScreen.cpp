@@ -22,6 +22,11 @@
 // MATCH 0x5df82c _ZThn408_N27CInGameTowerSelectionScreenD0Ev
 // MATCH 0x5df848 _ZThn424_N27CInGameTowerSelectionScreenD1Ev
 // MATCH 0x5df850 _ZThn424_N27CInGameTowerSelectionScreenD0Ev
+// MATCH 0x5a1d18 _ZN9CObserverI14CLostGameEventE7ReceiveEP6IEventPb
+// MATCH 0x5a1d58 _ZN9CObserverI14CLostGameEventE11ManagerGoneEv
+// MATCH 0x5a1d60 _ZN9CObserverI14CLostGameEventE2OnEPS0_
+// MATCH 0x5a1dc4 _ZN9CObserverI14CLostGameEventED0Ev
+// MATCH 0x5a1e00 _ZN9CObserverI14CLostGameEventE2OnEPS0_Pb
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

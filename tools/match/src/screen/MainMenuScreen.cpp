@@ -106,6 +106,16 @@
 // MATCH 0x687c00 _ZN9CObserverI23CCheckAchievementsEventED0Ev
 // MATCH 0x687c3c _ZN9CObserverI23CCheckAchievementsEventE2OnEPS0_Pb
 // MATCH 0x687c48 _ZNSt6__ndk16__treeIP13STextureSheetNS_4lessIS2_EENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
+// MATCH 0x4fd224 _ZN14CMoreGamesDataD0Ev
+// MATCH 0x5b7428 _ZN16CTrackSelectDataD2Ev
+// MATCH 0x5b7468 _ZN16CTrackSelectDataD0Ev
+// MATCH 0x633eb0 _ZN25SCurrencyRewardScreenDataD0Ev
+// MATCH 0x63d6e0 _ZN9CObserverI19CMonkeyMoneyUpdatedE7ReceiveEP6IEventPb
+// MATCH 0x63d720 _ZN9CObserverI19CMonkeyMoneyUpdatedE11ManagerGoneEv
+// MATCH 0x63d728 _ZN9CObserverI19CMonkeyMoneyUpdatedE2OnEPS0_
+// MATCH 0x63d72c _ZN9CObserverI19CMonkeyMoneyUpdatedED2Ev
+// MATCH 0x63d768 _ZN9CObserverI19CMonkeyMoneyUpdatedED0Ev
+// MATCH 0x63d7a4 _ZN9CObserverI19CMonkeyMoneyUpdatedE2OnEPS0_Pb
 #include "../constants/log_channels.h"
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"

@@ -14,6 +14,9 @@
 // MATCH 0x582fd0 _ZN15CTextEffectTask7SetIconERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
 // MATCH 0x58309c _ZN15CTextEffectTask7SetTextERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x583120 _ZN15CTextEffectTask7SetFadeEbfbf
+// MATCH 0x4d835c _ZN12StringHelper6FormatIfEENSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES7_T_
+// MATCH 0x4d8f88 _ZN5boost2io6detail13call_put_headIcNSt6__ndk111char_traitsIcEEfEEvRNS3_13basic_ostreamIT_T0_EEPKv
+// MATCH 0x4d8f8c _ZN5boost2io6detail13call_put_lastIcNSt6__ndk111char_traitsIcEEfEEvRNS3_13basic_ostreamIT_T0_EEPKv
 #include "../constants/pixel_formats.h"
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"

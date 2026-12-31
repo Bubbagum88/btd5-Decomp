@@ -57,6 +57,16 @@
 // MATCH 0x4d8f7c _ZN5boost2io6detail13call_put_headIcNSt6__ndk111char_traitsIcEEdEEvRNS3_13basic_ostreamIT_T0_EEPKv
 // MATCH 0x4d8f80 _ZN5boost2io6detail13call_put_lastIcNSt6__ndk111char_traitsIcEEdEEvRNS3_13basic_ostreamIT_T0_EEPKv
 // MATCH 0x514588 _ZN9CObserverI18CRoundStartedEventED2Ev
+// MATCH 0x4d8d20 _ZN9CObserverI20CDisconnectGameEventE7ReceiveEP6IEventPb
+// MATCH 0x4d8d60 _ZN9CObserverI20CDisconnectGameEventE11ManagerGoneEv
+// MATCH 0x4d8d68 _ZN9CObserverI20CDisconnectGameEventE2OnEPS0_
+// MATCH 0x4d8f34 _ZN9CObserverI20CDisconnectGameEventED0Ev
+// MATCH 0x4d8f70 _ZN9CObserverI20CDisconnectGameEventE2OnEPS0_Pb
+// MATCH 0x5144f4 _ZN9CObserverI18CRoundStartedEventE7ReceiveEP6IEventPb
+// MATCH 0x514534 _ZN9CObserverI18CRoundStartedEventE11ManagerGoneEv
+// MATCH 0x51453c _ZN9CObserverI18CRoundStartedEventE2OnEPS0_
+// MATCH 0x5145c4 _ZN9CObserverI18CRoundStartedEventED0Ev
+// MATCH 0x514600 _ZN9CObserverI18CRoundStartedEventE2OnEPS0_Pb
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
