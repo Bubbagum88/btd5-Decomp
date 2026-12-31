@@ -13,6 +13,7 @@ class CappedCounter {
 public:
   CappedCounter();                // 0x7f4fd8
   double Add(const double &amount);
+  template <class A> void Serialize(A &a, A &);
   ObfuscatedDouble value;
   ObfuscatedDouble floor;         // +0x20, the limit before this one
   ObfuscatedDouble limit;         // +0x40
@@ -21,6 +22,8 @@ public:
 // A quest that is going on, with a number per goal.
 class QuestProgress {
 public:
+  template <class A> void Serialize(A &a, A &);
+  QuestProgress() : id("Invalid") {}
   QuestProgress(std::string id_) : id(id_) {}
   std::string Id() const { return id; }
   float Get(std::string goal) const { return goals.find(goal) == goals.end() ? 0 : goals.at(goal); }
@@ -31,9 +34,23 @@ private:
   std::map<std::string, float> goals;     // +0x18
 };
 
-// A battle that this city has left open. The members are not known.
+// A battle against a player that this city has left open.
+struct BattleMatch {
+  template <class A> void Serialize(A &a, A &);
+  std::string matchId, gameId;
+};
 struct OpenBattle {
-  std::string unknown0, unknown18;
+  template <class A> void Serialize(A &a, A &);
+  BattleMatch match;
+  bool pacifist;                  // +0x30
+};
+
+// How far the player came in an attack on this city.
+struct DefenseProgress {
+  template <class A> void Serialize(A &a, A &);
+  DefenseProgress() : tile(0, 0) {}
+  GridPoint tile;
+  unsigned roundReached, totalRounds;
 };
 
 class CCity {
@@ -47,21 +64,21 @@ public:
   bool HasQuest(const std::string &id) const;                   // 0x7e81a4
   float GetQuestProgress(const std::string &id, const std::string &goal) const;   // 0x7e83a0
   bool IsQuestCompleted(const std::string &id) const;           // 0x7e86f4
-  bool IsQuestRewarded(const std::string &id) const;            // 0x7e87e0
+  bool IsQuestViewed(const std::string &id) const;            // 0x7e87e0
   void AddQuest(const std::string &id);                         // 0x7e88cc
   void SetQuestProgress(const std::string &id, const std::string &goal, float value);  // 0x7e8b34
   void CompleteQuest(const std::string &id);                    // 0x7e8ec0
-  void SetQuestRewarded(const std::string &id);                 // 0x7e9368
+  void SetQuestViewed(const std::string &id);                 // 0x7e9368
   unsigned long LevelCash(unsigned long level) const;           // 0x7e9464
   unsigned long LevelBloonstones(unsigned long level) const;    // 0x7e9490
   void SetTowerUpgrade(const unsigned long &tower, unsigned path, int level);   // 0x7e96d0
-  bool HasUnknown188(int id) const;                             // 0x7e99d0
-  void AddUnknown188(int id);                                   // 0x7e9a00
-  void AddUnknown1a0(const std::string &id);                    // 0x7e9a74
-  bool HasUnknown1a0(std::string id) const;                     // 0x7e9c2c
+  bool IsBuildingUnlocked(int id) const;                             // 0x7e99d0
+  void UnlockBuilding(int id);                                   // 0x7e9a00
+  void SetItemSeen(const std::string &id);                    // 0x7e9a74
+  bool IsItemSeen(std::string id) const;                     // 0x7e9c2c
   bool SpendBloontonium(unsigned amount);                       // 0x7ea004
   void SetWallType(const std::string &type);                    // 0x7ea18c
-  void AddTile(int x, int y);                                   // 0x7ea21c
+  void AddTerrainChange(unsigned tile, unsigned change);                           // 0x7ea21c
   void StartMVMBattle(GridPoint tile, int round, int rounds);   // 0x7ea1fc
   bool AddXP(const float &amount, const std::string &reason);
   float XPForLevel(unsigned l) const { return l < levelXP.size() ? levelXP[l].Get() : 1e37f; }
@@ -76,22 +93,22 @@ public:
   int HighestUpgrade(const unsigned long &tower) const;         // 0x7e9574, 1 = the first
   GameSystems *systems;
   CPlayerProfile *profile;
-  int unknown10, unknown14;
-  std::vector<GridPoint> tiles;   // +0x18
+  unsigned terrainSeed, terrainVersion;  // +0x10
+  std::vector<std::pair<unsigned, unsigned> > terrainChanges;  // +0x18
   ObfuscatedUInt level;           // +0x30
   CappedCounter xp;               // +0x40, limit = XP for the next level
   ObfuscatedInt xpDebt;           // +0xa0, paid off before XP counts
   std::map<unsigned long, float> towerXP;        // +0xb0
   std::vector<std::string> completedQuests;      // +0xc8
-  std::vector<std::string> rewardedQuests;       // +0xe0
+  std::vector<std::string> viewedQuests;       // +0xe0
   std::vector<QuestProgress> quests;             // +0xf8, the ones going on
   std::vector<ObfuscatedU64> levelXP;           // +0x110, by level
   std::vector<ObfuscatedU64> levelCash;         // +0x128, level-up rewards
   std::vector<ObfuscatedU64> levelBloonstones;  // +0x140
   std::map<unsigned long, std::vector<int> > ownedUpgrades;  // +0x158, tower -> level per path
-  std::map<unsigned long, std::vector<int> > unknown170;
-  std::vector<int> unknown188;
-  std::vector<std::string> unknown1a0, unknown1b8;
+  std::map<unsigned long, std::vector<int> > seenUpgrades;
+  std::vector<int> unlockedBuildings;
+  std::vector<std::string> seenItems, completedMissions;
   ObfuscatedU64 cash;             // +0x1d0
   ObfuscatedU64 bloontonium;      // +0x1f0
   ObfuscatedU64 honor;            // +0x210
@@ -99,23 +116,18 @@ public:
   unsigned items;                 // +0x240, one bit per special item
   std::string wallType;           // +0x248
   bool mvmStarted;                // +0x260
-  GridPoint mvmTile;              // +0x264
-  int mvmRound, mvmRounds;        // +0x26c
+  DefenseProgress defense;        // +0x264
   OpenBattle openBattle;          // +0x278
-  bool unknown2a8;                // the constructor leaves these three alone, Reset clears them
-  struct Pair {
-    Pair() {}
-    Pair(const Pair &o) : v(o.v) {}
-    struct { long a, b; } v;
-  } unknown2b0;
-  std::string unknown2c0;
-  long unknown2d8;
-  int unknown2e0;
+  long pacifistPrompt, territoryReminder;  // +0x2b0
+  std::pair<std::string, unsigned long> territoryMilestone;  // +0x2c0, contested territory: id, reached
+  int territoryReward;            // +0x2e0, the last one collected
 };
 
 // One time that Bloonstones were spent.
 struct Spending {
-  long time;
+  Spending() : time(0), amount(0) {}
+  template <class A> void Serialize(A &a, A &);
+  unsigned long time;
   std::string on;
   unsigned amount;
 };

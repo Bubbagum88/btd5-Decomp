@@ -59,7 +59,7 @@
 // MATCH 0x8203c8 _ZNSt6__ndk16vectorI10ObfuscatedImENS_9allocatorIS2_EEEC2ERKS5_
 // MATCH 0x820808 _ZNSt6__ndk16__treeINS_12__value_typeImNS_6vectorIiNS_9allocatorIiEEEEEENS_19__map_value_compareImS6_NS_4lessImEELb1EEENS3_IS6_EEE12__find_equalImEERPNS_16__tree_node_baseIPvEENS_21__tree_const_iteratorIS6_PNS_11__tree_nodeIS6_SF_EElEESI_RKT_
 // MATCH 0x8209e0 _ZNSt6__ndk16__treeINS_12__value_typeImNS_6vectorIiNS_9allocatorIiEEEEEENS_19__map_value_compareImS6_NS_4lessImEELb1EEENS3_IS6_EEE16__construct_nodeIJRKNS_4pairIKmS5_EEEEENS_10unique_ptrINS_11__tree_nodeIS6_PvEENS_22__tree_node_destructorINS3_ISM_EEEEEEDpOT_
-// MATCH 0x820b2c _ZN10OpenBattleC2ERKS_
+// MATCH 0x820b2c _ZN11BattleMatchC2ERKS_
 // MATCH 0x82e2f4 _ZN5boost6detail18sp_counted_impl_pdIPN14CPlayerProfile18SPlayerProfileLockENS0_13sp_ms_deleterIS3_EEE7disposeEv
 // MATCH 0x82e580 _ZNK5boost9unordered6detail10table_implINS1_3setINSt6__ndk19allocatorINS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEEESA_NS_4hashISA_EENS4_8equal_toISA_EEEEE14find_node_implISA_SF_EEPNS1_8ptr_nodeISA_EEmRKT_RKT0_
 // MATCH 0x82e338 _ZN5boost9unordered6detail10table_implINS1_3setINSt6__ndk19allocatorINS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEEESA_NS_4hashISA_EENS4_8equal_toISA_EEEEE12emplace_implIJRKSA_EEENS4_4pairINS0_15iterator_detail10c_iteratorINS1_8ptr_nodeISA_EEEEbEESK_DpOT_
@@ -122,7 +122,7 @@ void CPlayerProfile::AddCity() {
   cities.push_back(CCity());
   cities.back().systems = systems;
   cities.back().SetProfile(systems->files, this);
-  cities.back().unknown14 = 1;
+  cities.back().terrainVersion = 1;
 }
 
 bool CPlayerProfile::Load(CFile *file, bool now) {

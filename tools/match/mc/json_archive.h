@@ -1,6 +1,9 @@
 // The archive behind the saved profile and other JSON files: named values that are read from and written to a json_spirit
 // object. All names are ours.
 #pragma once
+#include <vector>
+#include <boost/unordered_set.hpp>
+#include <map>
 #include <stack>
 #include <string>
 #define JSON_SPIRIT_VALUE_ENABLED
@@ -48,6 +51,16 @@ public:
   bool Get(std::string &v);               // 0xbcf1e0
   template <class T> JSONInArchive &Read(const NamedValue<T> &v);
   template <class T> void Load(T &v);
+  template <class A, class B> JSONInArchive &Load(std::pair<A, B> &v);
+  template <class T> JSONInArchive &Load(Obfuscated<T> &v) {
+    T x;
+    Load(x);
+    v.Set(x);
+    return *this;
+  }
+  template <class T> JSONInArchive &Load(std::vector<T> &v);
+  template <class T> JSONInArchive &Load(boost::unordered_set<T> &v);
+  template <class K, class V> JSONInArchive &Load(std::map<K, V> &v);
   JSONInArchive &Load(bool &v);           // 0xbce310
   JSONInArchive &Load(unsigned char &v);  // 0xbce5cc
   JSONInArchive &Load(long &v);           // 0xbcebb8
@@ -84,6 +97,66 @@ template <class T> void JSONInArchive::Load(T &v) {
       }
     }
   }
+}
+
+// Lists; a map is a list of lists of two.
+template <class A, class B> JSONInArchive &JSONInArchive::Load(std::pair<A, B> &v) {
+  bool element = IsElement();
+  if (!element || Enter()) {
+    if (Size() >= 2) {
+      Load(v.first);
+      Load(v.second);
+      if (element) LeaveArray();
+    }
+  }
+  return *this;
+}
+
+template <class T> JSONInArchive &JSONInArchive::Load(std::vector<T> &v) {
+  v.clear();
+  bool element = IsElement();
+  if (!element || Enter()) {
+    for (unsigned i = 0; i < Size(); ++i) {
+      T x;
+      Load(x);
+      v.push_back(x);
+    }
+    if (element) LeaveArray();
+  }
+  return *this;
+}
+
+template <class T> JSONInArchive &JSONInArchive::Load(boost::unordered_set<T> &v) {
+  v.clear();
+  bool element = IsElement();
+  if (!element || Enter()) {
+    for (unsigned i = 0; i < Size(); ++i) {
+      T x;
+      Load(x);
+      v.insert(x);
+    }
+    if (element) LeaveArray();
+  }
+  return *this;
+}
+
+template <class K, class V> JSONInArchive &JSONInArchive::Load(std::map<K, V> &v) {
+  v.clear();
+  bool element = IsElement();
+  if (!element || Enter()) {
+    for (unsigned i = 0; i < Size(); ++i) {
+      if (Enter()) {
+        K key;
+        V x;
+        Load(key);
+        Load(x);
+        v[key] = x;
+        LeaveArray();
+      }
+    }
+    if (element) LeaveArray();
+  }
+  return *this;
 }
 
 template <class T> JSONInArchive &JSONInArchive::Read(const NamedValue<T> &v) {
