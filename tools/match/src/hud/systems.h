@@ -570,4 +570,6 @@ public:
   class C_AdManager *ads;      // +0x1a8
   char pad1b0[0x28];
   CBossManager *bosses;        // +0x1d8
+  char pad1e0[0x28];
+  class CFakeSubscriptions *subscriptions;  // +0x208
 };

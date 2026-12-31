@@ -6182,3 +6182,17 @@ addr,name,level
 0x5f6adc,CTowerUnlockScreen::OnButton,documented
 0x5f6b08,CTowerUnlockScreen::OnBack,documented
 0x5f6b54,CTowerUnlockScreen::~CTowerUnlockScreen,documented
+0x6484bc,CFakeSubscriptionAwardScreen::CFakeSubscriptionAwardScreen,documented
+0x648574,CFakeSubscriptionAwardScreen::~CFakeSubscriptionAwardScreen,documented
+0x648580,CFakeSubscriptionAwardScreen::~CFakeSubscriptionAwardScreen,documented
+0x6485b4,CFakeSubscriptionAwardScreen::Draw,documented
+0x6485b8,CFakeSubscriptionAwardScreen::LoadAssets,documented
+0x6485bc,CFakeSubscriptionAwardScreen::Init,documented
+0x648df4,CFakeSubscriptionAwardScreen::Uninit,documented
+0x648df8,CFakeSubscriptionAwardScreen::UpdateInput,documented
+0x648e44,CFakeSubscriptionAwardScreen::Update,documented
+0x648e48,CFakeSubscriptionAwardScreen::Show,documented
+0x648e4c,CFakeSubscriptionAwardScreen::OnBack,documented
+0x648ea4,CFakeSubscriptionAwardScreen::OnButton,documented
+0x648f90,CFakeSubscriptionAwardScreen::OnChildScreen,documented
+0x6488b4,CFakeSubscriptionAwardScreen::AddRewards,documented

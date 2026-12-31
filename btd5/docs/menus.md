@@ -77,3 +77,8 @@ All derive from `CPopupScreenBase` (`src/coop/popup.h`) and pass every button on
   * it unlocks the tower (profile 0x4a5f68) or its fourth tier (0x4a6064), saves the profile and clears the input.
   SetState(1) 0x5f6a64 plays sound 10, shows the sign and runs the sparkles 0.4 s ahead. Uninit 0x5f6974 resumes the
   game screen.
+* `CFakeSubscriptionAwardScreen` 0x6484bc: hands out a subscription's rewards. AddRewards 0x6488b4 (not exact yet) shows
+  the title 0x54a, the `monkey_money_saver_icon` of `premium_store_building` at 0.7 scale, the icons of
+  `CFakeSubscriptions` GetRewards (0x413ec0, name read from the symbol) and a button with text 0xb98. The button, the
+  "Close" button and Back all confirm the rewards (0x4141b8), close the pop-up and clear the input. Back does nothing
+  while a child screen is open.
