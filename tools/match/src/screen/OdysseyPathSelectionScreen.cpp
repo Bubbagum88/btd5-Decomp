@@ -153,8 +153,10 @@ void COdysseyPathSelectionScreen::UpdateFixedStep(const float &dt) {
     data.title = systems->loc->GetText(321, 0);
     data.text = systems->loc->GetText(322, 0);
     data.unknown40 = 1;
-    data.unknown44 = Vec2(0, 70);
-    data.unknown4c = Vec2(0, -40);
+    data.x44 = 0;
+    data.y44 = 70;
+    data.x4c = 0;
+    data.y4c = -40;
     Add(GetScreenForParadigm("ConfirmationScreen", CScreen::Instance()->device, systems), &data, -7, 0);
   }
   if (!shownUnderWay && !screens->Find("LoadingScreen")) {
