@@ -78,6 +78,7 @@ public:
       }
     }
   }
+  void PlayUpgradeSound();                                                            // 0x76fc28
   void ClearPassive();                                                                // 0x76ddd8
   void RemovePassive(CBaseTower *t);                                                  // 0x76de00
   void DeleteRemoved();                                                               // 0x76dfd4

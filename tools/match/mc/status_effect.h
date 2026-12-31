@@ -207,7 +207,7 @@ public:
   virtual void DrawTower();           // 0x87b66c
   virtual void OnRemoved();           // 0x87c180
   virtual int GetPops() const;        // 0x87c1c8
-  virtual void vf51();
+  virtual void SetPops(int pops);
   virtual void AddPops(int pops);     // 0x8795e8
   virtual void On(CTowerRemovedEvent *event, bool *stop);  // 0x879b44, its source is gone
   virtual void SendAim(struct AimList &out);           // 0x87bfd0
@@ -401,6 +401,11 @@ public:
   void SetHome(CVec2 at);              // 0x877bc8
   CVec2 GetHome() const { return home; }
   void SetMode(int m);                // 0x8770ec
+  void SetPatrol(CVec2 a, CVec2 b, int to) {
+    patrolA = a;
+    patrolB = b;
+    patrolTo = to;
+  }
   float GetPathLength() const;        // 0x876d7c
   float GetAlong() const { return along; }
   CBloon *FindPrey() const;           // 0x875e3c
