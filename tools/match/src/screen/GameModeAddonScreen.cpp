@@ -45,15 +45,6 @@ public:
   static CMultipliers *Get();  // 0x435530
   float Find(int kind);        // 0x43594c, 101 = Monkey Money
 };
-struct SConfirmationScreenData : public IScreenData {
-  SConfirmationScreenData(IButtonDelegate *d, const std::string &a, const std::string &b)
-      : delegate(d), text(b), title(a), unknown40(0), unknown48(0), unknown50(0) {}
-  virtual ~SConfirmationScreenData() {}
-  IButtonDelegate *delegate;
-  std::string text, title;                         // +0x10, which is which is a guess
-  void *unknown40, *unknown48;
-  int unknown50;
-};
 struct SCoopHostPrivateGameScreenData : public IScreenData {
   SCoopHostPrivateGameScreenData(SGameScreenPacket *p) : packet(p) {}
   SGameScreenPacket *packet;

@@ -12,7 +12,7 @@
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
-#include "file_io.h"
+#include "droid_file_io.h"
 #include "assert_reporter.h"
 #include "java_class.h"
 #include <cerrno>
@@ -21,15 +21,6 @@
 
 double GetTime();                  // 0x77c5a0, in seconds
 std::string ErrorText(int error);  // 0x76ef00
-
-class DroidFileIO : public CBaseFileIO {
-public:
-  DroidFileIO();
-  virtual ~DroidFileIO() {}
-  virtual uint64_t GetFreeDiskSpace(const std::string &path) const;
-  virtual SFileIOResult CreateEmptyFile(const std::string &path, const CFilePolicy &policy, uint64_t size);
-  virtual bool MakeFolder(const std::string &path);
-};
 
 DroidFileIO::DroidFileIO() {
   JNIEnv *env = GetJNIEnv();

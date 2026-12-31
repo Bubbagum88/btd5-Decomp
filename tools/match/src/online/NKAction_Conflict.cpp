@@ -42,7 +42,7 @@ void BA_ConflictedFileCallback::Begin(IBlackboard *b) {
     m_Callback(blackboard->folder, blackboard->file + kMine, blackboard->file + blackboard->appendix,
                boost::bind(&BA_ConflictedFileCallback::OnResolved, this, _1));
   } else {
-    blackboard->error = NKError(7, "BA_ConflictedFileCallback::m_Callback should not be null");
+    blackboard->error = NKError(kNKError_NoCallback, "BA_ConflictedFileCallback::m_Callback should not be null");
     status = kFailure;
   }
   blackboard->client->Run(blackboard->tree.lock(), blackboard);
@@ -85,7 +85,7 @@ void BA_ResolveConflict::Begin(IBlackboard *b) {
     status = kSuccess;
     break;
   default:
-    blackboard->error = NKError(6, "File conflict has not been resolved");
+    blackboard->error = NKError(kNKError_Conflict, "File conflict has not been resolved");
     status = kFailure;
   }
   blackboard->client->Run(blackboard->tree.lock(), blackboard);

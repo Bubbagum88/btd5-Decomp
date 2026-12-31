@@ -4,11 +4,13 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/make_shared.hpp>
 #include <list>
+#include <map>
 #include <memory>
 #include <sstream>
 #include <string>
 #include <vector>
 #include "ads.h"
+#include "asset_bag.h"
 
 class CTextureManager;
 class CScreenManager;
@@ -18,39 +20,35 @@ class CBaseScreen;
 class CScreenSystems {
 public:
   CScreenSystems();                                // 0x75b8f4
-  CScreenSystems &operator=(const CScreenSystems &o);  // 0x75b91c
+  void operator=(const CScreenSystems &o);         // 0x75b91c, returns nothing
+  void SetLegacyConnections(class CLegacyNetConnectionManager *c) { legacyConnections = c; }
+  void SetConnections(std::shared_ptr<class CConnectionManager> c) { connections = c; }
 
   CTextureManager *textures;                       // +0x8 of a screen
-  void *unknown10;
+  class CTextureLoader *textureLoader;
   class CInput *input;                             // +0x18
-  void *unknown20;
+  class CApp *app;                                 // +0x20
   class CFontManager *fonts;                       // +0x28
-  class CFileSystem *files;                        // +0x30
+  class CBaseFileIO *files;                        // +0x30
   CScreenManager *screens;                         // +0x38
-  void *unknown40, *unknown48;
+  class CSoundManager *sounds;                     // +0x40
+  class CMusicManager *music;
   class CTransitions *transitions;                    // +0x50
   class CStoreInterface *store;                    // +0x58
-  void *unknown60, *unknown68, *unknown70;
-  class CConnection *connection;                   // +0x78
-  void *unknown80;
-  std::shared_ptr<void> unknown88;
-  void *unknown98, *unknowna0, *unknowna8;
-  void *unknownb0;                                 // the only one that isn't copied
+  class CAchievementScoreInterface *achievements;  // +0x60
+  class CDebugXml *debugXml;
+  class ILicensing *licensing;                     // +0x70
+  class CLegacyNetworkQueue *connection;
+  class CLegacyNetConnectionManager *legacyConnections;  // +0x80
+  std::shared_ptr<class CConnectionManager> connections;
+  class IPlatformServices *platform;               // +0x98, never set
+  class IHttpRequestManager *http;
+  std::map<std::string, void *> *unknowna8;
+  class CDebugStream *stream;                      // +0xb0, the only one that isn't copied
   class CLoc *loc;                                 // +0xb8
-  void *unknownc0, *unknownc8, *unknownd0, *unknownd8;
-};
-
-// The files that a screen uses.
-class CAssetBag {
-public:
-  enum eAssetType { TEXTURE, FONT };                     // the values aren't traced
-  CAssetBag(CScreenSystems *systems, const std::string &screen);
-  ~CAssetBag();
-  void StartUsing(const eAssetType &type, const std::string &name);
-  void StopUsingAll();                             // 0x753d8c
-  bool IsLoaded();                                 // 0x754600
-
-  void *unknown0[0x18];
+  void *unknownc0;
+  class CEventManager *events;                     // +0xc8
+  void *unknownd0, *unknownd8;
 };
 
 class IScreenData {

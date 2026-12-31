@@ -23,7 +23,7 @@
 // MATCH 0x4e4850 _ZN5CDeck9AddArrowsEP15IButtonDelegate
 // MATCH 0x4e4c84 _ZN5CDeck7RefreshEv
 // MATCH 0x4e4db8 _ZN5CDeck15SetCountsClicksEb
-// NEAR  0x4e3a60 _ZN5CDeck8OnButtonEP11CBaseButtonRK12SButtonEvent
+// NEAR  0x4e3a60 _ZN5CDeck7OnArrowEP11CBaseButtonRK12SButtonEvent
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
@@ -105,17 +105,17 @@ void CDeck::UpdateInput(const float &dt, CInput *input) {
   SButtonEvent event;
   if (previous && input->IsSpecialKey(261, 8)) {
     event.type = SButtonEvent::MOVED;
-    OnButton(previous, event);
+    OnArrow(previous, event);
   } else if (previous && input->IsSpecialKey(261, 4)) {
     event.type = SButtonEvent::RELEASED;
-    OnButton(previous, event);
+    OnArrow(previous, event);
   }
   if (next && input->IsSpecialKey(262, 8)) {
     event.type = SButtonEvent::MOVED;
-    OnButton(next, event);
+    OnArrow(next, event);
   } else if (next && input->IsSpecialKey(262, 4)) {
     event.type = SButtonEvent::RELEASED;
-    OnButton(next, event);
+    OnArrow(next, event);
   }
   if (input->IsSpecialKey(265, 8) || input->IsSpecialKey(267, 8)) {
     if (!isMoving) {
@@ -124,7 +124,7 @@ void CDeck::UpdateInput(const float &dt, CInput *input) {
   }
 }
 
-void CDeck::OnButton(CBaseButton *button, const SButtonEvent &event) {
+void CDeck::OnArrow(CBaseButton *button, const SButtonEvent &event) {
   if (countsClicks && event.type == SButtonEvent::RELEASED) {
     step = 0;
     return;

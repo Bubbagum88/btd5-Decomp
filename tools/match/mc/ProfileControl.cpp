@@ -52,7 +52,7 @@ void CProfileControl::SaveNow(CBaseFileIO *files, CEventManager *bus) {
   if (profile->synced) {
     profile->lastSave = g_clock.now;
     CPlayerProfile *copy = new CPlayerProfile(*profile);
-    boost::shared_ptr<CityState> city = copy->systems->cityManager->state.lock();
+    boost::shared_ptr<MonkeyCityWorld> city = copy->systems->cityManager->state.lock();
     std::vector<CProfile_CityState> cities;
     if (city) {
       cities.resize(copy->cities.size());

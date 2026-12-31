@@ -287,3 +287,7 @@ through `CConnectionManager`.
 * `SSendingPlayerInfo` +0x50 (0 in the senders read so far) and the names of the user fields behind +0x40..+0x48.
 * Which of the two managers runs is a flag (0xbe87a1). Who sets it is not known.
 * What happens on the receiving side for a build the host rejects (+0x18 false).
+
+## Connection settings
+The server can send the co-op connection's settings (0x81b768 to 0x81c66c). Defaults: factor 0.75, 15 s, 30 tries, 10 flushes, 24 s, 20 s, latency
+steps at 200, 500 and 1000 ms. What each one is for is a guess from its name in the file.

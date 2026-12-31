@@ -1,7 +1,7 @@
 # City map generation (Monkey City Android 1.13)
 
 A city's whole map is generated from one number, `TerrainSeed`, stored in the city save
-(`Assets/JSON/City/Default_City.save` shows the format: `{"TerrainSeed": …, "CityState": {…}}`).
+(`Assets/JSON/City/Default_City.save` shows the format: `{"TerrainSeed": …, "MonkeyCityWorld": {…}}`).
 Given the seed and the generator below, the bot can rebuild every tile of any city.
 
 ## Grid

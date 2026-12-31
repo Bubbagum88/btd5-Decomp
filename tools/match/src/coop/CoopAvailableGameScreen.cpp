@@ -15,7 +15,7 @@
 // MATCH 0x61d598 _ZN18CAvailableGameCardD0Ev
 // MATCH 0x61d5b0 _ZThn296_N18CAvailableGameCardD1Ev
 // MATCH 0x61d5b8 _ZThn296_N18CAvailableGameCardD0Ev
-// MATCH 0x61d5d4 _ZNSt6__ndk16vectorI14SAvailableGameNS_9allocatorIS1_EEE6assignIPS1_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsIS8_E9referenceEEE5valueEvE4typeES8_S8_
+// MATCH 0x61d5d4 _ZNSt6__ndk16vectorI19SPrivateGameReqDataNS_9allocatorIS1_EEE6assignIPS1_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsIS8_E9referenceEEE5valueEvE4typeES8_S8_
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
@@ -49,7 +49,7 @@ public:
 
 private:
   CDeck *deck;                                     // +0x400
-  std::vector<SAvailableGame> games;               // +0x408
+  std::vector<SPrivateGameReqData> games;               // +0x408
 };
 
 CCoopAvailableGameScreen::CCoopAvailableGameScreen(CGameSystemPointers *systems)
@@ -102,7 +102,7 @@ void CCoopAvailableGameScreen::UpdateInput(const float &dt) {
 
 void CCoopAvailableGameScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
   if (!button) return;
-  if (deck) deck->OnButton(button, event);
+  if (deck) deck->OnArrow(button, event);
   if (closeButton != button) {
     if (button->name != "CardButton") return;
     CBasePositionableObject *object = dynamic_cast<CBasePositionableObject *>(button)->GetParent();

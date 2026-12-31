@@ -1,5 +1,5 @@
 // The city's tile grid. Names are ours.
-// MATCH 0x8f324c _ZNK9CTileGrid7GetTileERK9GridPoint
+// MATCH 0x8f324c _ZNK9CTileGrid7GetTileERK6CVec2i
 // MATCH 0x8f3638 _ZNK9CTileGrid17HasOwnedNeighbourERK5CTile
 // MATCH 0x8f3294 _ZNK9CTileGrid7GetTileEii
 // MATCH 0x8f32d4 _ZNK9CTileGrid7GetTileEi
@@ -7,12 +7,12 @@
 #include "tile_grid.h"
 
 // The eight neighbour offsets. In .bss: filled by a static constructor.
-extern const GridPoint g_neighbours[8];
+extern const CVec2i g_neighbours[8];
 
-CTile *CTileGrid::GetTile(const GridPoint &p) const { return At(p); }
+CTile *CTileGrid::GetTile(const CVec2i &p) const { return At(p); }
 
 CTile *CTileGrid::GetTile(int x, int y) const {
-  return At(GridPoint(x, y));
+  return At(CVec2i(x, y));
 }
 
 CTile *CTileGrid::GetTile(int index) const {

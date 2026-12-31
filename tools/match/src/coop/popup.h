@@ -142,7 +142,7 @@ public:
   char pad2f8[0x340 - 0x2f8];
   CMainButton *closeButton;                        // +0x340
   CColour titleColour;                             // +0x348, name is a guess
-  char pad34c[8];
+  Vec2 unknown34c;
   float textWidth, textScale;                      // +0x354, of AddText, these three are guesses
   int textAlign;                                   // +0x35c
   char pad360[4];

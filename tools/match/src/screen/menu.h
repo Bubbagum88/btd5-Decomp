@@ -70,11 +70,13 @@ public:
   };
   CMainButton(CTouchInput *input, IButtonDelegate *delegate, const std::string &name, std::string text, SSpriteInfo *info,
               SSpriteInfo *icon, SStyle style);    // 0x4ea304
+  virtual void Draw(int layer);                    // slot 20
   CSprite *AddSprite(SSpriteInfo *info, int unknown2, int unknown3, Vec2 at);  // 0x4eabe0
   CTextObject *AddText(boost::shared_ptr<CFont> font, std::string text, Vec2 at, CColour colour);  // 0x4eac78
   void SetLocked(int unknown, bool locked);        // 0x4eadb4
   void SetLockSprite(int kind, SSpriteInfo *info, Vec2 at);  // 0x4eaaf4, name is a guess, shown while that kind is locked
-  char pad240[0x2e0 - 0x240];
+  CSprite *icon;                                   // +0x240
+  char pad248[0x2e0 - 0x248];
 };
 
 class CPopupScreenBase : public CBloonsBaseScreen, public IButtonDelegate {
@@ -190,4 +192,13 @@ struct SGameModeScreenPacket : public IScreenData {
   bool extreme, coop, mastery;                     // +0x20
   int masteryLevel;                                // +0x24
   SMapEvent preferredMonkey, monkeyTeam;           // +0x28
+};
+struct SConfirmationScreenData : public IScreenData {
+  SConfirmationScreenData(IButtonDelegate *d, std::string a, std::string b)
+      : delegate(d), text(b), title(a), unknown40(0), unknown48(0), unknown50(0) {}
+  virtual ~SConfirmationScreenData() {}
+  IButtonDelegate *delegate;
+  std::string text, title;                         // +0x10, which is which is a guess
+  void *unknown40, *unknown48;
+  int unknown50;
 };

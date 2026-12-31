@@ -56,7 +56,7 @@ bool CBuildingDefinition::HasTerrain(const CTile *tile, CTileGrid *const &grid) 
       for (int x = -1; x < 2; ++x)
         for (int y = -1; y < 2; ++y) {
           if (x == 0 && y == 0) continue;
-          GridPoint at = GridPoint(tile->Position()) + GridPoint(x, y);
+          CVec2i at = CVec2i(tile->Position()) + CVec2i(x, y);
           CTile *other = grid->GetTile(at);
           if (other->Terrain() == kRiver || other->Terrain() == kOcean) return true;
         }

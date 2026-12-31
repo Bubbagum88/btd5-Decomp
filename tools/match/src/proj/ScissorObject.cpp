@@ -17,7 +17,7 @@ void CScissorObject::Draw(bool) {
       UpdateMatrix(false);
       corner = GetMatrix() * Vec2(0, 0) + corner;
     }
-    PushScissor(corner, size);
+    PushScissor(corner.x, corner.y, size.x, size.y);
   }
   CBasePositionableObject::Draw(true);
   if (cuts) PopScissor();

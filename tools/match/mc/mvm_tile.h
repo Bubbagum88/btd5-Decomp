@@ -33,5 +33,5 @@ public:
 class CMVMManager {
 public:
   // Copies the match tile at that position; false when there is none.
-  bool FindTile(const GridPoint &position, CAttackData *out) const;  // 0x7456f8
+  bool FindTile(const CVec2i &position, CAttackData *out) const;  // 0x7456f8
 };

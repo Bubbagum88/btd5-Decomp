@@ -1,7 +1,5 @@
 // BTD5
 // MATCH 0x761da8 __cxx_global_array_dtor
-// NEAR  0x36f10c _ZN13CColouredQuadD1Ev
-// NEAR  0x36f178 _ZN13CColouredQuadD0Ev
 // MATCH 0x36f1ec _ZN25CRenderableColouredObject7HitTestE4Vec2f
 // MATCH 0x36f1f4 _ZN25CRenderableColouredObject7SetSizeE4Vec2
 // MATCH 0x36f228 _ZN25CRenderableColouredObject8SetWidthEf
@@ -16,8 +14,6 @@
 // MATCH 0x36f464 _ZNK25CRenderableColouredObject10GetTopLeftEv
 // MATCH 0x36f4c8 _ZNK25CRenderableColouredObject14GetBottomRightEv
 // MATCH 0x36f52c _ZN13CColouredQuad14UpdateVerticesEv
-// NEAR  0x36f530 _ZTv0_n24_N13CColouredQuadD1Ev
-// NEAR  0x36f5a4 _ZTv0_n24_N13CColouredQuadD0Ev
 // MATCH 0x36f620 _ZTv0_n56_N25CRenderableColouredObject7HitTestE4Vec2f
 // MATCH 0x36f634 _ZTv0_n224_N25CRenderableColouredObject7SetSizeE4Vec2
 // MATCH 0x36f66c _ZTv0_n232_N25CRenderableColouredObject8SetWidthEf

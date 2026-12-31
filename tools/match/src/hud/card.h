@@ -95,7 +95,7 @@ public:
   bool IsBusy();                                   // 0x4e3684, the names from here on are ours
   virtual void UpdateInput(const float &dt);       // 0x4e3834
   void UpdateInput(const float &dt, CInput *input);  // 0x4e3840
-  void OnButton(CBaseButton *button, const SButtonEvent &event);  // 0x4e3a60
+  void OnArrow(CBaseButton *button, const SButtonEvent &event);  // 0x4e3a60
   using CDynamicScroller::MoveTo;
   virtual void MoveTo(Vec2 to);                    // 0x4e3b74
   void RaiseOut();                                 // 0x4e3b88

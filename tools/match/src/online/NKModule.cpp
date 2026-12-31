@@ -98,7 +98,7 @@ void NKModule::ProcessResponse(const SHttpRequest &request) {
           CTracking::Get()->Send(CTrackingEvent("NKNetworkingError").Add("type", kHttpError).Add("info", request.GetErrorText()).Add("url", request.url), true, 5, 2);
     }
     if (reason.empty()) reason = StringHelper::Format("HTTP Error: %s", request.GetErrorText().c_str());
-    error = new NKError(2, reason, response.error.type, "", request.status);
+    error = new NKError(kNKError_NoAnswer, reason, response.error.type, "", request.status);
   } else {
     if (request.status != 200) {
       if (reason.empty()) {
@@ -109,12 +109,12 @@ void NKModule::ProcessResponse(const SHttpRequest &request) {
       } else {
         CTracking::Get()->Send(CTrackingEvent("NKNetworkingError").Add("type", kHttpLink).Add("info", StringHelper::Format("%d", request.status)).Add("url", request.url), true, 5, 2);
       }
-      error = new NKError(3, reason, response.error.type);
+      error = new NKError(kNKError_Refused, reason, response.error.type);
     } else {
       if (!NKManager::Get()->IsSigned(response.data, response.sig)) {
         if (reason.empty()) reason = "Invalid Payload";
         CTracking::Get()->Send(CTrackingEvent("NKNetworkingError").Add("type", kHttpSecurity).Add("info", reason).Add("url", request.url), true, 5, 2);
-        error = new NKError(8, reason, response.error.type);
+        error = new NKError(kNKError_BadSignature, reason, response.error.type);
       }
     }
   }

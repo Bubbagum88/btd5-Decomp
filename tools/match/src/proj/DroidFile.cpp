@@ -28,6 +28,8 @@
 // MATCH 0x77f64c _ZN5boost6detail18sp_counted_impl_pdIP17CFilePlatformDataNS0_13sp_ms_deleterIS2_EEE7disposeEv
 // MATCH 0x77f65c _ZN5boost6detail18sp_counted_impl_pdIP17CFilePlatformDataNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
 // MATCH 0x77f678 _ZN5boost6detail18sp_counted_impl_pdIP17CFilePlatformDataNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
+// MATCH 0x77d7a0 _ZN5boost11make_sharedI17CFilePlatformDataJEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x77f3d4 _ZN12StringHelper6FormatIPKcmmJEEENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_T_T0_T1_DpT2_
 // A file on Android: of the APK (its path starts with "Asset") or of the disk.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
@@ -46,14 +48,9 @@ bool LogProblem(int level, const char *text, const char *file, const char *funct
 std::string ErrorText(int error);    // 0x76ef00
 AAssetManager *GetAssetManager();    // 0x781af0
 
-struct StringHelper {
-  template <class A> static std::string Format(std::string format, A a);
-  template <class A, class B> static std::string Format(std::string format, A a, B b);
-  template <class A, class B, class C> static std::string Format(std::string format, A a, B b, C c);
-};
+#include "string_helper.h"
 
 struct CFilePlatformData {
-  CFilePlatformData() : handle(0), isAsset(false) {}
   union {
     void *handle;
     FILE *file;

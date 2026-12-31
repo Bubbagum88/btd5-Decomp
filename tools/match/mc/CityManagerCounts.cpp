@@ -23,7 +23,7 @@
 
 // All buildings, without the decorations. One kind of decoration counts too.
 int CCityManager::CountRealBuildings() const {
-  const CityState *city = State();
+  const MonkeyCityWorld *city = State();
   int n = 0;
   for (size_t i = 0; i < city->buildings.size(); ++i) {
     if (city->buildings[i]->def->category != kBuildingDecorations || city->buildings[i]->def->decorationCategory == 3) ++n;
@@ -35,7 +35,7 @@ int CCityManager::CountRealBuildings() const {
 }
 
 int CCityManager::CountCategory(eBuildingCategory category) const {
-  const CityState *city = State();
+  const MonkeyCityWorld *city = State();
   int n = 0;
   for (size_t i = 0; i < city->buildings.size(); ++i)
     if (city->buildings[i]->def->category == category) ++n;
@@ -63,7 +63,7 @@ typedef boost::unordered_map<BuildingId, CBuildingDefinition> Definitions;
 
 // How many towers the buildings give. A farm gives one if the city also has Micro Agriculture.
 int CCityManager::CountTowerBuildings() const {
-  const CityState *city = State();
+  const MonkeyCityWorld *city = State();
   int n = 0;
   for (size_t i = 0; i < city->buildings.size(); ++i) {
     Definitions::const_iterator it = definitions->infos.find(city->buildings[i]->id);
@@ -85,7 +85,7 @@ int CCityManager::CountTowerBuildings() const {
 const unsigned long kNoTower = 1, kFarmTower = 0x4000;
 
 std::map<unsigned long, int> CCityManager::CountByTower() const {
-  const CityState *city = State();
+  const MonkeyCityWorld *city = State();
   std::map<unsigned long, int> out;
   for (size_t i = 0; i < city->buildings.size(); ++i) {
     Definitions::const_iterator it = definitions->infos.find(city->buildings[i]->id);
@@ -153,17 +153,17 @@ std::map<BuildingId, unsigned long> CCityManager::TowerOfBuilding() const {
 }
 
 unsigned CCityManager::CountOwnedTiles() const {
-  boost::shared_ptr<CityState> city = state.lock();
+  boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (!city) return 0;
   return OwnedTiles().size();
 }
 
 int CCityManager::CountOwnedSpecials() const {
-  boost::shared_ptr<CityState> city = state.lock();
+  boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (!city) return 0;
   int n = 0;
   for (std::vector<int>::const_iterator it = OwnedTiles().begin(); it != OwnedTiles().end(); ++it) {
-    CTile *tile = city->GetTile(GridPoint(*it % city->Width(), *it / city->Width()));
+    CTile *tile = city->GetTile(CVec2i(*it % city->Width(), *it / city->Width()));
     if (tile && tile->HasSpecial()) ++n;
   }
   return n;

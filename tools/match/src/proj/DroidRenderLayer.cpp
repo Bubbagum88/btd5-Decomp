@@ -25,6 +25,7 @@
 // MATCH 0x78b908 _ZN13GLRenderLayer8Command5EPv
 // MATCH 0x78b90c _ZN13GLRenderLayer8Command6Eb
 // MATCH 0x78b910 _ZNSt6__ndk16vectorINS_4pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEiEENS5_IS8_EEE21__push_back_slow_pathIS8_EEvOT_
+// MATCH 0x787f54 _ZN16DroidRenderLayerD2Ev
 
 #include <utility>
 #include <vector>
@@ -52,6 +53,8 @@ SGraphicsContext *DroidRenderLayer::context;
 int DroidRenderLayer::failures;
 
 CRenderLayer *CreateRenderLayer() { return new DroidRenderLayer; }
+
+DroidRenderLayer::~DroidRenderLayer() {}
 
 void DroidRenderLayer::Unknown2() {}
 

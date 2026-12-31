@@ -1,5 +1,6 @@
 // A line of text on the screen. CTextObject is in the binary, member names are ours.
 #pragma once
+#include <map>
 #include <boost/shared_ptr.hpp>
 #include <string>
 #include <vector>
@@ -18,10 +19,15 @@ class CLoc {
 public:
   SText *Find(const std::string &key, const SLanguage *language) const;  // 0x7d532c, or 0
   SText *Find(unsigned short id, const SLanguage *language) const;       // 0x7d5a1c
-  std::string GetText(const std::string &key, const SLanguage *language) const;  // 0x7d56e8
+  std::string GetText(const std::string &key, const SLanguage *language);  // 0x7d56e8
   std::string GetText(unsigned id, const SLanguage *language);  // 0x7d5b10, 0 = the one chosen
   const SLanguage *GetLanguage(std::string code, bool unknown);  // 0x7d3b1c, name is a guess
-
+  bool LoadLanguage(const std::string &code, bool unknown);    // 0x7d2b70, these three are in the binary
+  bool SetLanguage(const std::string &code, bool unknown);     // 0x7d39e0
+  bool UnloadLanguage(const std::string &code, bool unknown);  // 0x7d5200
+  std::map<std::string, std::string> GetLanguages() const;     // 0x7d5970, by code, name is a guess
+  // The fonts of a language, of the chosen one for 0. Name is a guess.
+  const std::vector<struct SLocalisedFontInfo> &GetFonts(const SLanguage *language);  // 0x7d5e2c
   char pad0[0x28];
   const SLanguage *language;                       // +0x28, the one chosen
 };

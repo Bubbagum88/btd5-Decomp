@@ -7,7 +7,7 @@
 #include "buildings.h"
 #include "mvm_tile.h"
 
-struct CityState;
+struct MonkeyCityWorld;
 
 struct SavedBuilding {
   unsigned number;
@@ -24,7 +24,7 @@ struct SavedResearch {
 
 class CProfile_CityState {
 public:
-  void Fill(const CityState &city);       // 0x7ec724
+  void Fill(const MonkeyCityWorld &city);       // 0x7ec724
   std::vector<int> tiles;                 // ids of the captured tiles
   std::vector<SavedBuilding> buildings;   // +0x18
   std::vector<SavedCollection> collections;  // +0x30

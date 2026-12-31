@@ -59,7 +59,7 @@ public:
       : mission(0), source(0), position(-1, -1), track(""), trackDifficulty(0), captureTier(0), battlePick(3), unknown104(false),
         unknown108(0), beaconTheme(0), unknown110(true), endless(false), battleMode(1), played(true) { unknown148 = 0; }
   virtual ~CAttackContext() {}                         // 0x714af4
-  void SetPosition(GridPoint p) {
+  void SetPosition(CVec2i p) {
     position.x = p.x;
     position.y = p.y;
   }
@@ -70,7 +70,7 @@ public:
   const SSpecialMissionDefinition *mission;            // +0xb0, used once
   std::map<unsigned, int> unknownb8;
   int source;                                          // +0xd0, BattleSource
-  GridPoint position;                                  // +0xd4
+  CVec2i position;                                  // +0xd4
   std::string track;                                   // +0xe0
   float trackDifficulty;                               // +0xf8
   int captureTier;                                     // +0xfc

@@ -42,7 +42,7 @@ CAttackContext *PrepareTileBattle(CityScreen &screen, const CTile *tile, bool co
   m->attack.played = true;
   m->attack.endless2 = contested;
   CAttackData mvm;
-  if (screen.systems->mvm->FindTile(GridPoint(tile->Position()), &mvm)) {
+  if (screen.systems->mvm->FindTile(CVec2i(tile->Position()), &mvm)) {
     m->attack.source = 1;
   } else {
     m->attack.endless = screen.systems->beacons->GetBeaconTile() == tile;

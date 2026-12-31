@@ -9,13 +9,16 @@
 
 class C_GameController : public IGameController {
 public:
-  C_GameController() : unknown8(false), unknownc(0), unknown10(0), unknown14(0) { memset(buttons, 0, sizeof buttons); }
+  C_GameController() {
+    unknown8 = false;
+    unknownc = 0;
+    events = 0;
+    memset(buttons, 0, sizeof buttons);
+  }
   virtual float GetValue(unsigned button) { return buttons[button].value; }
   virtual int GetState(unsigned button) { return buttons[button].state; }
   virtual void Update() {}
 private:
-  bool unknown8;
-  int unknownc, unknown10, unknown14;
   struct SButton {
     float value;
     int state;

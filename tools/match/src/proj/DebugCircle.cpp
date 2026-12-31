@@ -6,6 +6,7 @@
 // MATCH 0x7779cc _ZN12CDebugCircle4MakeEv
 // MATCH 0x777abc _ZN12CDebugCircle4MakeEf
 // MATCH 0x777bb8 _ZN12CDebugCircle4DrawEb
+// MATCH 0x7778c4 _ZN12CDebugCircleC2ERK4Vec2RKfRKjS4_
 // A filled circle, or a slice of one.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
@@ -16,11 +17,11 @@
 CDebugCircle::CDebugCircle(const Vec2 &at, const float &r, const unsigned &c, const float &d)
     : degrees(d), changed(true) {
   MoveTo(at);
-  kind = 5;
-  count = 72;
   radius = r;
   colour = c;
   centreColour = c;
+  kind = 5;
+  count = 72;
   changed = true;
 }
 
