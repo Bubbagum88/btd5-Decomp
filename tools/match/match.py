@@ -271,13 +271,19 @@ def check_startup(cc, flags, img, sizes, path, srcdir, td, verbose):
     """Files with no source here yet: only the start-up code that their headers give them."""
     from concurrent.futures import ThreadPoolExecutor
     groups = read_startup(path)
+    done = set()                     # files that have a source by now
+    for d, _, fs in os.walk(srcdir):
+        for f in fs:
+            if f.endswith('.cpp'):
+                done |= {a for a, s in targets_of(os.path.join(d, f)) if s.startswith('_GLOBAL__sub_I_')}
 
     def build(k):
         src = os.path.join(td, 'startup%d.cpp' % k)
         with open(src, 'w') as f:
-            f.write('#include <boost/system/error_code.hpp>\n')
-            for h in groups[k][0]:
-                f.write('#include "constants/%s.h"\n' % h)
+            names = groups[k][0]
+            for h in names if 'error_code' in names else ['error_code'] + names:
+                f.write('#include %s\n' % ('<boost/system/error_code.hpp>' if h == 'error_code' else
+                                           '"constants/%s.h"' % h))
         compile_src(cc, flags + ['-iquote', srcdir], src, src + '.o')
         return Elf(src + '.o')
 
@@ -286,7 +292,7 @@ def check_startup(cc, flags, img, sizes, path, srcdir, td, verbose):
     with ThreadPoolExecutor(os.cpu_count()) as ex:
         for k, obj in enumerate(ex.map(build, range(len(groups)))):
             sym = '_GLOBAL__sub_I_startup%d.cpp' % k
-            for addr in groups[k][1]:
+            for addr in [x for x in groups[k][1] if x not in done]:
                 places = {}
                 for at, name in startup_parts(obj, addr, sym) + [(addr, sym)]:
                     n += 1
