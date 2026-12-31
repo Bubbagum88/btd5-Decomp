@@ -30,9 +30,12 @@ public:
 };
 class CMonkeyTeamManager;
 class CSocial;
+class CBaseScreen;
 struct SPlatformInfo {
   char pad0[0x2c];
   bool hasShop;                       // +0x2c, false also doubles what a bloon hunt pays; name is a guess
+  char pad2d[0x78 - 0x2d];
+  std::vector<struct SProductDefinition> waiting;  // +0x78, bought and not shown yet; name is a guess
 };
 struct CFilePolicy { char pad0[8]; };  // size not known
 class CFileSystem {
@@ -507,7 +510,7 @@ public:
 };
 
 // Names not known.
-class CSkuSettings {
+class CSystem98 {
 public:
   virtual void vf0();
   virtual void vf1();
@@ -519,7 +522,9 @@ public:
   virtual void vf7();
   virtual bool IsOn();                // slot 8, name is a guess
 #define V(n) virtual void vf##n();
-  V(9) V(10) V(11) V(12) V(13) V(14)
+  V(9)
+  virtual void SetOn(bool on);        // slot 10, name is a guess
+  V(11) V(12) V(13) V(14)
   virtual void Flush();               // slot 15
   V(16) V(17) V(18) V(19) V(20) V(21) V(22) V(23)
   virtual void SetState(int state);   // slot 24, name is a guess
@@ -531,8 +536,9 @@ class CEffectList {
 public:
   void SetKind(int kind);             // 0x410a44, not traced
   void Clear();                       // 0x410a9c
-  char pad0[0x59];
-  bool unknown59;                     // +0x59
+  bool IsAnyBought();                // 0x410eac, name is a guess
+  char pad0[0x58];
+  bool unknown58, unknown59;          // +0x58
 };
 
 class CSparkList {
@@ -559,16 +565,19 @@ public:
   void SetRules(CGameRules *r) { rules = r; }
   char pad0[8];
   CTextureManager *textures;          // +0x8
-  char pad10[0x20];
+  char pad10[0x10];
+  struct SVersion *version;           // +0x20, name is ours
+  char pad28[8];
   CFileSystem *files;                 // +0x30
-  char pad38[0x58 - 0x38];
+  CBaseScreen *screens;               // +0x38
+  char pad40[0x58 - 0x40];
   struct SPlatformInfo *platform;     // +0x58, name is ours
   CSocial *social;                    // +0x60
   class CDebugXml *debug;             // +0x68
   char pad70[0x78 - 0x70];
   CConnection *connection;            // +0x78
   char pad80[0x98 - 0x80];
-  class CSkuSettings *unknown98;      // +0x98, name not known
+  class CSystem98 *unknown98;         // +0x98, name not known
   char pada0[0xb8 - 0xa0];
   class CLoc *loc;                    // +0xb8
   char padc0[0xc8 - 0xc0];
@@ -791,7 +800,7 @@ public:
   void Load(int mode, bool unknown);         // 0x45fcd8
   // What the menus handed over. Most of it isn't traced.
   void Setup(const std::string &map, const std::string &unknown28, const std::string &unknown58, int mode, int unknown8, int kind,
-             SGameSetup *setup, void *specialties, bool unknowna2, bool unknowna3, bool unknowna4, int unknowna8,
+             SGameSetup *setup, const std::vector<std::string> &specialties, bool unknowna2, bool unknowna3, bool unknowna4, int unknowna8,
              std::string unknown188, int unknown1a0, int unknown1a4, std::string unknownc8, int unknowne4, int unknowne8,
              int unknowne0, int unknownec, float unknownf0, float unknownf4, void *unknownf8, int unknown100,
              json_spirit::mObject extraRules, unsigned long allowedTowers);  // 0x470ee4
@@ -858,6 +867,11 @@ struct SAchievementProgress {
   float percent;          // +0x18
   int unknown1c;          // +0x1c, how far in numbers, -1 = none
 };
+// The way to the next rank.
+struct Progress {
+  float GetFraction() const;                     // 0x4730fc
+  double value, previous, required;
+};
 class CPlayerProfile {
 public:
   bool HasSeenTower(const unsigned long &type);  // 0x48a834, name is a guess
@@ -868,7 +882,7 @@ public:
   unsigned CountMedals(int medal);               // 0x4a6698
   int GetSpecialtyLevel(const std::string &file);  // 0x4a762c
   void GiveFreeTower(unsigned long type);        // 0x4778ac
-  void *GetSpecialtyList();                      // 0x4a7864
+  const std::vector<std::string> &GetSpecialtyList() const;  // 0x4a7864
   const std::vector<std::string> &GetPremiumUpgrades();  // 0x4a7934
   void Update(CFileSystem *files);               // 0x48ab20
   bool HasAchievement(const std::string &id);    // 0x475a38
@@ -894,7 +908,8 @@ public:
   bool HasBadge(const std::string &name);        // 0x4a6ef0
   char pad0[0x28];
   size_t rank;                                   // +0x28
-  char pad30[0x198 - 0x30];
+  Progress xp;                                   // +0x30
+  char pad48[0x198 - 0x48];
   unsigned tips;                                 // +0x198, the kinds of CTipPopupEvent that were shown; name is a guess
   bool sandbox, fastTrack;                       // +0x19c, bought
   bool fastTrackOn, reverseOn, classicOn;        // +0x19e, as they were chosen last
@@ -905,11 +920,14 @@ public:
   unsigned long unknown298;                      // +0x298, bits
   char pad2a0[0x2a4 - 0x2a0];
   bool hints;                                    // +0x2a4, name is a guess
-  char pad2a5[0x2a8 - 0x2a5];
+  char pad2a5[0x2a7 - 0x2a5];
+  bool unknown2a7;
   bool autoStart;                                // +0x2a8
   char pad2a9[0x300 - 0x2a9];
   std::vector<std::string> labs;                 // +0x300, what was bought in the lab
-  char pad318[0x348 - 0x318];
+  char pad318[0x324 - 0x318];
+  int unknown324;                                // +0x324, more than 0 = an achievement of the main menu
+  char pad328[0x348 - 0x328];
   unsigned long popped;                          // +0x348
   unsigned long unknown350, unknown358, unknown360, unknown368, unknown370, unknown378, unknown380;
   char pad388[0x408 - 0x388];
@@ -1105,6 +1123,18 @@ public:
   virtual void vf9();
   virtual void vf10();
   virtual std::string GetName();                 // slot 11
+  // What the friend sent. A deque of 56 bytes each.
+  struct SMessage {
+    std::string text, from;                      // names are guesses
+    int unknown30;
+    bool unknown34;
+  };
+  SMessage PopMessage() {
+    SMessage m = messages.front();
+    messages.pop();
+    return m;
+  }
+  std::queue<SMessage> messages;                 // +0x8
 };
 struct SLanguage;
 class CLoc {
@@ -1137,6 +1167,10 @@ public:
   V(23) V(24) V(25) V(26) V(27)
 #undef V
   virtual void SendScore(SScore score);          // slot 28
+#define V(n) virtual void vf##n();
+  V(29) V(30) V(31) V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39) V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47) V(48) V(49) V(50)
+#undef V
+  virtual void SendMedals(const std::vector<int> &counts);  // slot 51, name is a guess
 };
 
 struct IScreenData {
@@ -1193,7 +1227,8 @@ public:
   CBaseScreen *screens;             // +0x38, the one this is on
   char pad40[0x50 - 0x40];
   class CTransitions *sequencer;      // +0x50
-  char pad58[0x78 - 0x58];
+  SPlatformInfo *platform;          // +0x58
+  char pad60[0x78 - 0x60];
   CConnection *connection;          // +0x78
   char pad80[0xa8 - 0x80];
   std::map<int, class CFriend *> *friends;  // +0xa8
@@ -1406,6 +1441,8 @@ struct SAchievementPopupData : public IScreenData {
   SAchievementProgress progress;
 };
 struct SGenericConfirmationScreenData : public IScreenData {
+  SGenericConfirmationScreenData(IButtonDelegate *delegate, const std::string &title, const std::string &text, const std::string &yes,
+                                 const std::string &no);  // 0x5e60fc
   SGenericConfirmationScreenData() : delegate(0), noButton("GenericConfirmNo"), yesButton("GenericConfirmYes") {}
   IButtonDelegate *delegate;
   std::string text;                            // +0x10

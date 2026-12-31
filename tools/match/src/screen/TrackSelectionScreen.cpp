@@ -609,7 +609,7 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
   nextButton->unknowned = true;
   nextButton->SetPosition(RoundHalfUp(Vec2(CScreen::Instance()->fullWidth * 0.5 - 50, 0)));
   nextButton->AddAction(SButtonAction(15, 4, this));
-  nextButton->SetDepth(-1);
+  nextButton->SetScaleX(-1);
   if (!coop) {
     int packs = profile->masteryPacks;
     Vec2 size = Vec2(items[0]->animation->GetScaledWidth(), items[0]->animation->GetScaledHeight()) * 0.5f;

@@ -53,7 +53,7 @@ public:
   virtual void DrawParts(int layer);             // slot 16, name is a guess
   V(17) V(18) V(19) V(20) V(21)
   virtual void SetScale(float x, float y);       // slot 22
-  virtual void SetDepth(float z);                // slot 23
+  virtual void SetScaleX(float x);               // slot 23
   V(24)
   virtual void SetAngle(float a);                // slot 25
   virtual void SetSize(Vec2 size);               // slot 26
@@ -78,7 +78,8 @@ public:
   char pad8[0x18 - 0x8];
   void SetVisible(bool on) { visible = on; }
   bool visible;                                  // +0x18
-  char pad19[0x44 - 0x19];
+  bool unknown19;                                // +0x19
+  char pad1a[0x44 - 0x1a];
   float halfWidth, halfHeight;                   // +0x44
   char pad4c[0xc0 - 0x4c];
   Vec2 scale;                                    // +0xc0
@@ -132,6 +133,7 @@ class CCompoundSprite : public CSprite {
 public:
   CCompoundSprite(const Vec2 &at, SCompoundSpriteDef *def, void *unknown);  // 0x762c0c
   virtual ~CCompoundSprite();
+  void SetTime(const float &time);               // 0x763ea0, name is a guess
   void SetDefinition(SCompoundSpriteDef *def, const bool &a, const bool &b);  // 0x762d28
   void *pad138[2];
   std::vector<CSprite *> sprites;                // +0x148

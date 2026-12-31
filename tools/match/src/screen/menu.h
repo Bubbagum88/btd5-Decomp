@@ -24,6 +24,8 @@ public:
   double GetTime(int finger, int when) const;       // 0x7af30c, name is a guess
   char pad0[0x54];
   int touches;                                     // +0x54, how many fingers; name is a guess
+  char pad58[0xad0 - 0x58];
+  float wheel;                                     // +0xad0, name is a guess
 };
 struct CServerClock {
   char pad0[0x28];

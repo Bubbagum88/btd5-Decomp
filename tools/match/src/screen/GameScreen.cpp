@@ -810,7 +810,7 @@ void CGameScreen::LoadMap(std::string track, int, bool unknown3, bool unknown4, 
       sprite->SetPosition(-240, -sprite->halfHeight);
       sprite->SetAnchor(1, 3);
       sprite->SetParent(border);
-      sprite->SetDepth(-1);
+      sprite->SetScaleX(-1);
     }
   } else if (width > 480) {
     std::string folder = "Assets/JSON/UILayout/";
