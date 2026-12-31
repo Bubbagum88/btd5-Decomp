@@ -1,12 +1,12 @@
 // Fires its subtasks after a delay, once or several times: bombs, mines.
 // MATCH 0x583610 _GLOBAL__sub_I_TimerFireTask.cpp
 // MATCH 0x583b54 _ZN14CTimerFireTaskC2EP14CWeaponFactory
-// NEAR  0x583c1c _ZN14CTimerFireTaskC2ERKS_
+// MATCH 0x583c1c _ZN14CTimerFireTaskC2ERKS_
 // MATCH 0x583db4 _ZN14CTimerFireTaskD2Ev
 // MATCH 0x583dfc _ZN14CTimerFireTaskD0Ev
 // MATCH 0x583e4c _ZN14CTimerFireTask4FireEP6CBloon4Vec2S2_
 // MATCH 0x583e88 _ZN14CTimerFireTask9SetSpriteEP18SCompoundSpriteDef
-// NEAR  0x583f10 _ZN14CTimerFireTask6UpdateERKf
+// MATCH 0x583f10 _ZN14CTimerFireTask6UpdateERKf
 // MATCH 0x5840a0 _ZN14CTimerFireTask4DrawEv
 // MATCH 0x584194 _ZNK14CTimerFireTask5CloneEv
 // MATCH 0x5841ec _ZN14CTimerFireTask9GetTargetEv
@@ -37,8 +37,8 @@ CTimerFireTask::CTimerFireTask(const CTimerFireTask &o) : CWeaponTask(o), target
       CCompoundSprite *from = static_cast<CCompoundSprite *>(o.sprite);
       CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), 0, 0);
       s->SetSprite(from->def, false, true);
-      s->topLeft = from->GetTopLeft();
-      s->bottomRight = from->GetBottomRight();
+      s->SetTopLeft(from->GetTopLeft());
+      s->SetBottomRight(from->GetBottomRight());
       sprite = s;
       break;
     }
@@ -84,7 +84,8 @@ void CTimerFireTask::Update(const float &dt) {
     time = 0;
     std::vector<CWeaponTask *> children;
     factory->GetChildren(this, children, 0);
-    for (std::vector<CWeaponTask *>::iterator i = children.begin(), end = children.end(); i != end; ++i) {
+    std::vector<CWeaponTask *>::iterator i = children.begin(), end = children.end();
+    for (; i != end; ++i) {
       CWeaponTask *t = *i;
       SetUp(t);
       systems->tasks->Add(t);

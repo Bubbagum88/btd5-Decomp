@@ -244,7 +244,7 @@ public:
   CBloon *FindTarget(CWeapon *weapon, const Vec2 &at, const float &range) const;  // 0x4b881c
   float GetWeaponRange() const;       // 0x4b8b58, the longest
   void DrawRange();                   // 0x4b8c78
-  void DrawSprite();                  // 0x4b8f20
+  void Draw();                  // 0x4b8f20
   PlaceRect GetPlace() const;         // 0x4b9190
   void AddMade(CBaseTower *t);        // 0x4b9238
   void RemoveMade(CBaseTower *t);     // 0x4b934c
@@ -264,6 +264,7 @@ public:
   Vec2 GetTrackPlace() const { return trackPlace; }
   bool CanTargetCamo() const { return modifiers.CanTargetCamo(canTargetCamo); }
   void AddTargetMode(unsigned m) { targetModes.push_back(m); }
+  float GetPlacementRadius() const { return radius; }  // without modifiers
   float GetRadius() const { return modifiers.GetPlacementWidth(radius); }
   float GetWidth() const { return modifiers.GetPlacementWidth(width); }
   // The original asks for the width here too, so nothing ever calls GetPlacementHeight.
@@ -276,6 +277,14 @@ public:
     for (unsigned i = 0; i < n; ++i) made[i]->changed = true;
   }
   const int &GetUpgrades(int path) const { return upgrades[path]; }
+  void RemoveTimer() {
+    CBasePositionableObject *t = timer;
+    timer = 0;
+    if (t) {
+      t->vf9();
+      delete t;
+    }
+  }
 
   unsigned seed;                      // +0xe8
   BattleSystems *systems;             // +0xf0

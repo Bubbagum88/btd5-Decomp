@@ -98,9 +98,9 @@ struct Opponent {
   std::vector<unsigned> unknown50;
 };
 struct BattleMode {
-  char pad0[0x10];
-  double time;                 // +0x10
-  char pad18[0x5c];
+  char pad0[0x18];
+  double time;                 // +0x18
+  char pad20[0x54];
   int kind;                    // +0x74
   int event;                   // +0x78, 7 = The Crucible
   char pad7c[0x74];
@@ -144,6 +144,8 @@ struct BattleSystems {        // CGameSystemPointers
   class CMap *map;             // +0x198
   char pad1a0[0x10];
   class CGameScreen *screen;   // +0x1b0
+  char pad1b8[0x20];
+  struct BossBattle *boss;     // +0x1d8, name guessed
 };
 
 class CStatusEffect;

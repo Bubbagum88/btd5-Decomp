@@ -34,7 +34,7 @@
 // MATCH 0x53215c _ZN7CWeapon14DisableSubtaskEj
 // MATCH 0x532194 _ZNK7CWeapon9GetMuzzleEv
 // MATCH 0x532240 _ZN7CWeapon11AddModifierEiRK18CTowerStatModifier
-// NEAR  0x53228c _ZN7CWeapon4FireEv
+// MATCH 0x53228c _ZN7CWeapon4FireEv
 // MATCH 0x5328a8 _ZN7CWeapon15RollMonkeyMoneyEv
 // MATCH 0x532970 _ZN7CWeapon9AddToBankEi
 // MATCH 0x53298c _ZN7CWeapon7PayBankEv
@@ -323,7 +323,10 @@ void CWeapon::Fire() {
       t->SetWeapon(this);
       t->SetTower(tower);
       if (camo.set) t->canTargetCamo = camo.value;
-      else t->canTargetCamo = tower->CanTargetCamo();
+      else {
+        bool any = tower->CanTargetCamo();
+        t->canTargetCamo = any;
+      }
       t->modifiers = modifiers;
       t->modifiers.Prepare();
       t->canTargetCamo = t->modifiers.CanTargetCamo(t->canTargetCamo);

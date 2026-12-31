@@ -97,7 +97,8 @@ void CRandomFireTask::Shoot() {
   }
   std::vector<CWeaponTask *> tasks;
   factory->GetChildren(this, tasks, 0);
-  for (std::vector<CWeaponTask *>::iterator i = tasks.begin(), end = tasks.end(); i != end; ++i) {
+  std::vector<CWeaponTask *>::iterator i = tasks.begin(), end = tasks.end();
+  for (; i != end; ++i) {
     CWeaponTask *t = *i;
     SetUp(t);
     systems->tasks->Add(t);

@@ -176,3 +176,10 @@ public:
   unsigned long type;         // +0x8, WeaponType
 };
 class CRoundStartedEvent : public IEvent {};
+class CTowerLeveledUpEvent : public IEvent {
+public:
+  CTowerLeveledUpEvent(int l, unsigned long t, unsigned long u) : level(l), tower(t), unknown18(u) {}
+  int level;                  // +0x8
+  unsigned long tower;        // +0x10
+  unsigned long unknown18;
+};

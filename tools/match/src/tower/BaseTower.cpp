@@ -45,7 +45,7 @@
 // MATCH 0x4b881c _ZNK10CBaseTower10FindTargetEP7CWeaponRK4Vec2RKf
 // MATCH 0x4b8b58 _ZNK10CBaseTower14GetWeaponRangeEv
 // MATCH 0x4b8c78 _ZN10CBaseTower9DrawRangeEv
-// MATCH 0x4b8f20 _ZN10CBaseTower10DrawSpriteEv
+// MATCH 0x4b8f20 _ZN10CBaseTower4DrawEv
 // MATCH 0x4b9190 _ZNK10CBaseTower8GetPlaceEv
 // MATCH 0x4b9238 _ZN10CBaseTower7AddMadeEPS_
 // MATCH 0x4b934c _ZN10CBaseTower10RemoveMadeEPS_
@@ -604,7 +604,7 @@ void CBaseTower::DrawRange() {
     circle->Draw(1);
   }
 }
-void CBaseTower::DrawSprite() {
+void CBaseTower::Draw() {
   if (!active) return;
   UpdateMatrix(0);
   if (!weaponsOnTop) {

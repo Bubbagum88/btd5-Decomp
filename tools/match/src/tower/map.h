@@ -38,7 +38,7 @@ public:
   bool FitsWater(CBaseTower *t, CMapMaskModifier **on) const;  // 0x4569f8
   bool Fits(const Vec2 &at, float radius, bool land, bool water, bool track, CMapMaskModifier **on) const;  // 0x7b9f78
   bool Fits(const FloatRect &place, bool land, bool water, bool track, CMapMaskModifier **on) const;        // 0x7ba130
-  bool IsOutside(const Vec2 &at, float radius) const;  // 0x7ba304
+  bool IsOutside(const Vec2 &at, float radius) const;  // 0x4569b4
   void DrawLayer8();                               // 0x7ba358
   void DrawLayer4();                               // 0x7ba384
   void DrawLayer2();                               // 0x7ba390

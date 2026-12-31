@@ -156,14 +156,16 @@ def resolve(relocs, orig, addr, img):
         if t in (275, 276, 311):
             w = word(i)
             imm = sext((w >> 5 & 0x7FFFF) << 2 | w >> 29 & 3, 21)
-            pages.setdefault((sym, add), set()).add(((addr + i) & ~0xFFF) + (imm << 12))
+            pages.setdefault((sym, add), []).append((i, w & 31, ((addr + i) & ~0xFFF) + (imm << 12)))
     for i, (t, sym, add) in sorted(relocs.items()):
         w = word(i)
         if t in (282, 283):
             tgt = addr + i + 4 * sext(w & 0x3FFFFFF, 26)
             yield i, t, sym, add, img.plt.get(tgt, tgt)
         elif t in (277, 278, 284, 285, 286, 299, GOT_LO12):
-            page = pages.get((sym, add), ())
+            page = {p for _, _, p in pages.get((sym, add), ())}
+            if len(page) > 1:    # a GOT load that LLD relaxed next to one it kept: take the adrp before this use
+                page = {p for _, p in [(j, p) for j, rd, p in pages[sym, add] if j < i and rd == w >> 5 & 31][-1:]}
             if len(page) != 1:
                 yield i, t, sym, add, None
                 continue

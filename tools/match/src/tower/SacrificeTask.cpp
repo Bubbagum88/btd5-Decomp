@@ -5,7 +5,7 @@
 // MATCH 0x5814f0 _ZN14CSacrificeTaskD0Ev
 // MATCH 0x581530 _ZNK14CSacrificeTask5CloneEv
 // MATCH 0x5815d8 _ZN14CSacrificeTask4DrawEv
-// NEAR  0x581634 _ZN14CSacrificeTask4FireEP6CBloon4Vec2S2_
+// MATCH 0x581634 _ZN14CSacrificeTask4FireEP6CBloon4Vec2S2_
 // MATCH 0x581960 _ZN14CSacrificeTask13RestartSpriteEv
 // MATCH 0x581df8 _ZN14CSacrificeTask6UpdateERKf
 #include "../constants/pixel_formats.h"
@@ -68,6 +68,8 @@ void CSacrificeTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
     unsigned value = t->worth;
     switch (t->type) {
       case 0x1000000000000:
+        worth[4] += value;
+        break;
       case 0x1000:
         worth[4] += value;
         break;
