@@ -126,7 +126,8 @@ public:
   virtual void vf31();
   virtual void vf32();
   virtual const Vec2 &GetPosition();  // slot 33
-  Vec2 GetScreenPosition();           // 0x361010, name is a guess
+  struct Vec3 GetTotalPosition();     // 0x361010, with the positions of its parents; name is a guess
+  Vec2 GetScreenPosition();           // 0x4c96b0, the same without the depth; name is a guess
 };
 
 class CBloon : public CBasePositionable {

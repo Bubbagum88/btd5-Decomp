@@ -2,11 +2,6 @@
 #pragma once
 #include "menu.h"
 
-struct Vec3 {
-  Vec3() {}
-  Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
-  float x, y, z;
-};
 class CDynamicScroller;
 float Sqrtf(const float &v);                       // 0x821d80, Math::Sqrtf
 float Lerp(const float &from, const float &to, const float &t);  // 0x821f4c

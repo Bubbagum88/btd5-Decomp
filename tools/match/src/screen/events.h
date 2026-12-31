@@ -22,6 +22,13 @@ struct Vec2 {
 };
 typedef Vec2 CVec2;  // the name in the game's own messages
 
+struct Vec3 {
+  Vec3() {}
+  Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+  Vec2 xy() const { return Vec2(x, y); }
+  float x, y, z;
+};
+
 class IEvent {
 public:
   virtual ~IEvent() {}

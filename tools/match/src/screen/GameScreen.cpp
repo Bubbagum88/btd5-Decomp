@@ -2927,7 +2927,7 @@ void CGameScreen::SellTower(CBaseTower *tower) {
 // Sparks around a new tower.
 void CGameScreen::ShowPlaced(CBaseTower *tower) {
   if (!tower) return;
-  CParticleEmitter *burst = new CParticleEmitter(tower->GetScreenPosition(), spark, 0);
+  CParticleEmitter *burst = new CParticleEmitter(tower->GetTotalPosition().xy(), spark, 0);
   burst->SetCount(50);
   burst->SetAngle(0, 180);
   burst->SetLife(0.25f, 0.05f);
