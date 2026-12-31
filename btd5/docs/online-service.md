@@ -34,3 +34,12 @@ registration, server time. Source: `tools/match/src/online/`. The keys and the s
 `NKMessages.cpp` (0x7f7178 to 0x7fe8c4) has one struct for each request and answer, each with `Write` or `TryParse`:
 server time, saving and loading storage, uploads, Google Play link, purchase check, errors, file lists, push.
 `TryParse` returns false on a missing key and reports it with file and line; it never stops the game.
+
+## Cross promotion
+`NKCrossPromo` (0x7ddd20 to 0x7e0fe0) advertises the publisher's other games:
+1. A file with `promotions` lists the games by app number: `[{startTime, appid}, ..]`. It is read from the end; at most three games whose
+   start time has passed are taken, never the running game.
+2. For each game, one after the other, `/appdocs/<app>/appdocs/cross_promotion` gives `links` (by platform, else `default`) and `assets`
+   (`url`, `tags`, `name`). A picture is wanted if its tags name this platform and `appid-<running game>`.
+3. `{{RES}}` in a picture's address is the texture size in capitals. If a download fails, the next smaller size is tried.
+The first game with pictures ends the search.

@@ -8,31 +8,9 @@
 #include <vector>
 #include <boost/function.hpp>
 #include <boost/shared_ptr.hpp>
+#include "nk_endpoints.h"
 #include "nk_messages.h"
 
-enum HTTP_METHOD { kHttpGet, kHttpPost };
-
-// One web request with its answer. Belongs to the request manager.
-struct SHttpRequest {
-  std::string GetBody() const;       // 0x7a5760
-  std::string GetErrorText() const;  // 0x7a6a18
-  int GetID() const { return id; }
-
-  char unknown0[0x30];
-  std::string url;         // +0x30
-  char unknown48[0x60];
-  int id;                  // +0xa8
-  char unknownac[0x14];
-  long status;             // +0xc0
-  int error;               // +0xc8, 0 = answered, 1 to 3 = no connection
-};
-
-class IHttpCallback {
-public:
-  virtual ~IHttpCallback() {}
-  virtual void OnSuccess(const SHttpRequest &request) = 0;
-  virtual void OnFailure(const SHttpRequest &request) = 0;
-};
 
 // Calls a function when the request is done and keeps itself alive until then.
 class HttpCallbackFunctor : public IHttpCallback {
@@ -66,21 +44,6 @@ struct NKError {
   std::string fix;      // +0x38
   int code;             // +0x50
 };
-
-namespace NKEndpoints {
-struct Endpoint {
-  Endpoint() {
-    url = "";
-    complete = false;
-  }
-  Endpoint(std::string path) {
-    url = path;
-    complete = false;
-  }
-  std::string url;
-  bool complete;  // +0x18, the whole address and not a path
-};
-}
 
 struct RequestContext {
   typedef boost::function3<void, const NKError *, NKMessageResponse, RequestContext> Callback;

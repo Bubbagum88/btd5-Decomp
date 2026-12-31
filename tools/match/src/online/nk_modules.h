@@ -4,24 +4,12 @@
 #include <boost/make_shared.hpp>
 #include "nk_module.h"
 
-namespace NKEndpoints {
-std::string StorageSave();              // 0x7e1c70
-std::string StorageSaveCloud();         // 0x7e1c98
-std::string StorageSaveBuffer();        // 0x7e1cc4
-std::string StorageLoadCloud();         // 0x7e1cf0
-std::string UserLinkGoogleplayIds();    // 0x7e1d1c
-std::string PushRegister();             // 0x7e1d60
-std::string PaymentVerifyAndroid();     // 0x7e1d88
-std::string UtilityTime();              // 0x7e1dcc
-Endpoint UtilityTimeServer();           // 0x7e1df4
-}
-
 namespace NKJSON {
 // 0x802a64, 0x8045d4, 0x804b34, 0x805cb0, 0x807044
 template <class T> std::string ToText(const T &message) {
   json_spirit::mObject object;
   Write(message, object);
-  return json_spirit::write_string(json_spirit::mValue(object));
+  return json_spirit::write_string(json_spirit::mValue(object), 0, 0);
 }
 }
 

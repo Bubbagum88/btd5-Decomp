@@ -1,7 +1,7 @@
 // The state of the online service. File name chosen, class names from the binary.
 // MATCH 0x7f62a0 _GLOBAL__sub_I_NKManager.cpp
 // MATCH 0x7f6700 _ZN9NKManagerC2Ev
-// MATCH 0x7f6788 _ZN9NKManager4InitERKiS1_RKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEiPvSB_SB_SB_RKN5boost8functionIFvbEEE
+// MATCH 0x7f6788 _ZN9NKManager4InitERKiS1_RKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEiP11CFileSystemP15CTextureManagerPvSA_RKN5boost8functionIFvbEEE
 // MATCH 0x7f69b4 _ZN9NKManager11GetSettingsEv
 // MATCH 0x7f6a10 _ZN9NKManager13GetCrossPromoEv
 // MATCH 0x7f6a18 _ZN9NKManager10GetModulesEv
@@ -38,8 +38,8 @@ NKManager::NKManager()
 }
 
 // 0x7f6788
-void NKManager::Init(const int &app, const int &sku, const std::string &s, int environment, void *f, void *unknown7, void *unknown8,
-                     void *unknown9, const NKSKUSettings::LoadCallback &callback) {
+void NKManager::Init(const int &app, const int &sku, const std::string &s, int environment, CFileSystem *f, CTextureManager *textures, void *unknown8,
+                     const std::string &platform, const NKSKUSettings::LoadCallback &callback) {
   appID = app;
   skuID = sku;
   secret = s;
@@ -48,7 +48,7 @@ void NKManager::Init(const int &app, const int &sku, const std::string &s, int e
   blackboard = new SNKManagerBlackboard();
   modules = new NKModules();
   ready = true;
-  crossPromo = new NKCrossPromo(this, &fileClient, f, unknown7, unknown9);
+  crossPromo = new NKCrossPromo(this, &fileClient, f, textures, platform);
   GetSettings()->Load(app, sku, s, unknown8, environment, callback);
 }
 

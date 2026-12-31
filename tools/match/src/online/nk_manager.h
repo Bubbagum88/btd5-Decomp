@@ -3,6 +3,8 @@
 #include <stdint.h>
 #include <time.h>
 #include <string>
+#include "nk_cross_promo.h"
+#include "nk_file_client.h"
 #include "nk_modules.h"
 
 class NKSignature {
@@ -14,6 +16,7 @@ public:
   typedef boost::function<void(bool)> LoadCallback;
   NKSKUSettings();              // 0x810310
   NKSignature *GetSignature();  // 0x8103a0
+  int GetEnvironment();         // 0x8103f0
   void Load(const int &appID, const int &skuID, const std::string &secret, void *unknown, int environment, LoadCallback callback);  // 0x8103fc
 private:
   class NKSKUSettingsImpl *impl;
@@ -43,15 +46,7 @@ struct SNKManagerBlackboard : SNKErrorBlackboard {
   std::string unknown98;
 };
 
-class NKManager;
-class NKFileClient;
 extern NKFileClient fileClient;  // 0xbf90e0
-class NKCrossPromo {
-public:
-  NKCrossPromo(NKManager *manager, NKFileClient *client, void *files, void *unknown7, void *unknown9);  // 0x7ddd20
-private:
-  char data[0x98];
-};
 
 class NKManager {
 public:
@@ -60,8 +55,8 @@ public:
     if (instance == NULL) instance = new NKManager();
     return instance;
   }
-  void Init(const int &appID, const int &skuID, const std::string &secret, int environment, void *files, void *unknown7, void *unknown8,
-            void *unknown9, const NKSKUSettings::LoadCallback &callback);  // 0x7f6788
+  void Init(const int &appID, const int &skuID, const std::string &secret, int environment, CFileSystem *files, CTextureManager *textures, void *unknown8,
+            const std::string &platform, const NKSKUSettings::LoadCallback &callback);  // 0x7f6788
   NKSKUSettings *GetSettings();      // 0x7f69b4
   NKCrossPromo *GetCrossPromo();     // 0x7f6a10
   NKModules *GetModules();           // 0x7f6a18
@@ -69,6 +64,7 @@ public:
   int GetAppID();                    // 0x7f6a28
   int GetSkuID();                    // 0x7f6a30
   void SyncTime(bool again);         // 0x7f6a38
+  int64_t GetLocalTime();            // 0x7f6bbc
   bool IsTimeSynced();               // 0x7f6ce8
   int64_t GetTime();                 // 0x7f6cf0
 
@@ -77,12 +73,11 @@ public:
 private:
   void RequestTime();                                                     // 0x7f6a54
   void OnServerTime(const NKError *error, NKResponseUtilityTime answer);  // 0x7f6b30
-  static int64_t GetLocalTime();                                          // 0x7f6bbc
 
   static NKManager *instance;        // 0xbf9e20
   static int unsyncedReads;          // 0xbf9e28
 
-  void *files;                       // +0x0
+  CFileSystem *files;                // +0x0
   int appID;                         // +0x8
   int skuID;                         // +0xc
   std::string secret;                // +0x10

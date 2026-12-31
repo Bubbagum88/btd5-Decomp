@@ -2273,3 +2273,34 @@ addr,name,level
 0x807044,std::basic_string<char; std::char_traits<char>; std::allocator<char> > NKJSON::ToText<NKRequestUtilityTime>,documented
 0x807140,NKModuleUtility::OnTime,documented
 0x8073f0,bool NKJSON::Parse<NKResponseUtilityTime>,documented
+0x7ddd20,NKCrossPromo::NKCrossPromo,documented
+0x7ddd5c,NKCrossPromo::Download,documented
+0x7dde38,NKCrossPromo::OnPromos,documented
+0x7de04c,NKCrossPromo::GetPromo,documented
+0x7de12c,NKCrossPromo::OnAppPromo,documented
+0x7def98,NKCrossPromo::DownloadNextApp,documented
+0x7df240,NKCrossPromo::OnPicture,documented
+0x7df974,SPromo::~SPromo,documented
+0x7dfa24,SetResolution,documented
+0x7dfc20,NKCrossPromo::ParsePromoDownload,documented
+0x7e02c0,SPromoDownload::~SPromoDownload,documented
+0x7e0654,SPromo::SPromo,documented
+0x7e0988,SPromoDownload::operator=,documented
+0x7e0e04,SPromoDownload::SPromoDownload,documented
+0x7e1564,NKEndpoints::SetHttpClient,documented
+0x7e1570,NKEndpoints::ApiServer,documented
+0x7e1684,NKEndpoints::CacheFolder,documented
+0x7e16b0,NKEndpoints::StorageLoad,documented
+0x7e16d8,NKEndpoints::StaticDocuments,documented
+0x7e17c4,NKEndpoints::StaticDocument,documented
+0x7e17dc,NKEndpoints::StaticDocument,documented
+0x7e1c70,NKEndpoints::StorageSave,documented
+0x7e1c98,NKEndpoints::StorageSaveCloud,documented
+0x7e1cc4,NKEndpoints::StorageSaveBuffer,documented
+0x7e1cf0,NKEndpoints::StorageLoadCloud,documented
+0x7e1d1c,NKEndpoints::UserLinkGoogleplayIds,documented
+0x7e1d60,NKEndpoints::PushRegister,documented
+0x7e1d88,NKEndpoints::PaymentVerifyAndroid,documented
+0x7e1dcc,NKEndpoints::UtilityTime,documented
+0x7e1df4,NKEndpoints::UtilityTimeServer,documented
+0x7e1eb0,NKEndpoints::Send,documented
