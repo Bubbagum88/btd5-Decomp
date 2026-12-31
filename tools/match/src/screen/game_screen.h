@@ -1441,8 +1441,7 @@ struct SAchievementPopupData : public IScreenData {
   SAchievementProgress progress;
 };
 struct SGenericConfirmationScreenData : public IScreenData {
-  SGenericConfirmationScreenData(IButtonDelegate *delegate, const std::string &title, const std::string &text, const std::string &yes,
-                                 const std::string &no);  // 0x5e60fc
+  SGenericConfirmationScreenData(IButtonDelegate *delegate, std::string title, std::string text, std::string yes, std::string no);  // 0x5e60fc
   SGenericConfirmationScreenData() : delegate(0), noButton("GenericConfirmNo"), yesButton("GenericConfirmYes") {}
   IButtonDelegate *delegate;
   std::string text;                            // +0x10

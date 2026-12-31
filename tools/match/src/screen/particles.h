@@ -33,7 +33,15 @@ public:
 class CSnowModifier : public CParticleModifier {
 public:
   CSnowModifier()
-      : unknown8(250), unknownc(500), unknown10(100), unknown14(-250), unknown18(15), unknown1c(15), unknown20(0), unknown24(0) {}
+      : unknown8(250), unknownc(500), unknown10(100), unknown14(-250), unknown18(15), unknown1c(15), wind(0, 0) {}
+  CSnowModifier(float a, int b, float c, int d) {
+    unknown18 = unknown1c = 15;
+    wind.x = wind.y = 0;
+    unknown8 = a;
+    unknownc = b;
+    unknown10 = c;
+    unknown14 = d;
+  }
   virtual ~CSnowModifier();
   virtual void vf2();
   virtual void vf3();
@@ -43,7 +51,9 @@ public:
   int unknownc;
   float unknown10;
   int unknown14;
-  float unknown18, unknown1c, unknown20, unknown24;
+  void SetWind(const Vec2 &w) { wind = w; }            // name is a guess
+  float unknown18, unknown1c;
+  Vec2 wind;                                           // +0x20
 };
 }
 

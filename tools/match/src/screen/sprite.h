@@ -64,7 +64,8 @@ public:
   virtual void SetAnchor(int h, int v);          // slot 31
   V(32)
   virtual const Vec2 &GetPosition() const;       // slot 33
-  V(34) V(35) V(36)
+  virtual Vec2 &GetOwnPosition();                // slot 34, the same; name is a guess
+  V(35) V(36)
   virtual Vec2 GetScaledSize() const;            // slot 37
   virtual float GetScaledWidth() const;          // slot 38
   virtual float GetScaledHeight() const;         // slot 39
@@ -78,6 +79,7 @@ public:
   char pad8[0x18 - 0x8];
   void SetVisible(bool on) { visible = on; }
   bool visible;                                  // +0x18
+  void SetUnknown19(bool on) { unknown19 = on; }
   bool unknown19;                                // +0x19
   char pad1a[0x44 - 0x1a];
   float halfWidth, halfHeight;                   // +0x44

@@ -60,8 +60,12 @@ struct SProductDefinition {
 
 class CCompoundSpriteButton : public CBaseButton, public CCompoundSprite {
 public:
-  CCompoundSpriteButton(CTouchInput *input, const std::string &name, SCompoundSpriteDef *def, bool unknown, Vec2 at);  // 0x764858
+  CCompoundSpriteButton(CTouchInput *input, const std::string &name, SCompoundSpriteDef *def, bool unknown, float x, float y);  // 0x764858
   virtual ~CCompoundSpriteButton();
+};
+class CColouredButton : public CBaseButton, public CColouredQuad {
+public:
+  virtual ~CColouredButton();
 };
 class CNewsBuilding : public CCompoundSpriteButton {
 public:
@@ -75,11 +79,12 @@ public:
 };
 class CChest : public CCompoundSpriteButton {
 public:
-  CChest(SCompoundSpriteDef *def, CGameSystemPointers *systems, CTextureManager **textures, Vec2 scale);  // 0x4d4a24, not traced
+  CChest(SCompoundSpriteDef *def, CGameSystemPointers *systems, CTextureManager **textures, float x, float y);  // 0x4d4a24, not traced
   char pad2b0[0x308 - 0x2b0];
 };
 class CFrontendDebug : public CBaseScreen {
 public:
+  virtual ~CFrontendDebug();
   void Scroll(int by);                             // 0x64f6c0, name is a guess
   char pad158[0x281 - 0x158];
   bool isOpen;                                     // +0x281, name is a guess
@@ -88,7 +93,6 @@ struct SMainMenuScreenData : public IScreenData {
   bool unknown8;
 };
 struct SCurrencyRewardScreenData : public IScreenData {
-  SCurrencyRewardScreenData(int a, int k, Vec2 f, Vec2 t, CSpriteButtonExtra *b) : amount(a), kind(k), from(f), to(t), bar(b) {}
   int amount, kind;                                // 0 = Monkey Money, 1 = tokens
   Vec2 from, to;
   CSpriteButtonExtra *bar;
@@ -101,9 +105,11 @@ public:
 // For the screen that shows other games and asks for an update.
 struct CMoreGamesData : public IScreenData {
   CMoreGamesData()
-      : unknown38(0), unknown58(-1), width(CScreen::Instance()->GetWidth() * 0.8333333f), unknown9c(true), unknown9d(true), unknown9e(false),
-        unknown100(0) {}
-  CMoreGamesData(const std::string &title, const std::string &text, const std::string &url, int unknown);  // 0x6844cc
+      : title(""), text(""), unknown38(0), url(""), unknown58(-1), at(0, 0), width(CScreen::Instance()->GetWidth() * 0.8333333f),
+        unknown9c(true), unknown9d(true), unknown9e(false), unknown100(0), unknown108(0) {}
+  CMoreGamesData(const std::string &t, const std::string &x, const std::string &u, int k)
+      : title(t), text(x), unknown38(0), url(u), unknown58(k), at(0, 0), width(CScreen::Instance()->GetWidth() * 0.8333333f),
+        unknown9c(true), unknown9d(true), unknown9e(false), unknown100(0), unknown108(0) {}
   virtual ~CMoreGamesData();                       // 0x4fd0f0
   std::string title, text;                         // +0x8
   void *unknown38;
@@ -114,7 +120,7 @@ struct CMoreGamesData : public IScreenData {
   float width;                                     // +0x98
   bool unknown9c, unknown9d, unknown9e;
   std::string unknowna0, unknownb8, unknownd0, unknowne8;
-  void *unknown100;
+  void *unknown100, *unknown108;
 };
 
 class CMenuTask;
@@ -165,6 +171,7 @@ public:
   std::string GetLayoutFolder2();                  // 0x68754c, the same
   bool HasPopUp();                                 // 0x67c428
   void GiveMenuAchievement();                      // 0x67ce10
+  bool IsReady() const { return menuState == 4; }
   void ShowBought();                               // 0x67d0e4
   bool CheckMinimumVersion();                      // 0x67db20, in the binary
   CCompoundSpriteButton *CreateBuilding(const std::string &file, const std::string &kind, const std::string &name);  // 0x680430
@@ -173,7 +180,9 @@ public:
   bool ShowPopUps();                               // 0x680a58
   void CreateOfferButton();                        // 0x6859a0
   bool IsBought(SMultiplier *offer);               // 0x686014
-  int GetPopUpCount() { return screenCount; }
+  int GetPopUpCount();                             // 0x686f08
+  bool unknown687544();                            // 0x687544, always false
+  void ShowReward(int amount, int kind, const Vec2 &from, CSpriteButtonExtra *&bar);  // inlined, name is a guess
   void RefreshHut();                               // 0x6875c4
 
   bool active;                                     // +0x268
@@ -182,12 +191,13 @@ public:
   CBasePositionableObject *unknown290, *unknown298;
   int menuState;                                   // +0x2a0, 4 = it can be used
   int transition2a4, transition2a8, transition2ac, transition2b0, transition2b4, transition2b8;
+  int unknown2bc;
   boost::shared_ptr<class CMenuTask> task;         // +0x2c0, name is a guess
   CBasePositionableObject *unknown2d0, *unknown2d8;
   CTextObject *rankText;                           // +0x2e0
   CSprite *rankBar, *rankFill;                     // +0x2e8
   CSpriteButtonExtra *moneyBar, *tokenBar;         // +0x2f8
-  CSpriteButton *debugButton, *debugDown, *debugUp;  // +0x308
+  CColouredButton *debugButton, *debugDown, *debugUp;  // +0x308
   CCompoundSprite *hutOpen, *hutClosed;            // +0x320
   bool unknown330, checkAchievements, offerShown;  // +0x330
   CBasePositionableObject *offerHolder;            // +0x338
@@ -205,6 +215,7 @@ public:
   CBasePositionableObject *buildings;              // +0x398
   CCompoundSpriteButton *unknown3a0[7];            // +0x3a0
   int unknown3d8;
+  void *unknown3e0;                                // not set by the constructor
   std::set<STextureSheet *> sheets;                // +0x3e8
   bool leaving, buying;                            // +0x400
   CCompoundSprite *pressed;                        // +0x408
@@ -215,6 +226,6 @@ public:
 class CMenuTask {
 public:
   virtual ~CMenuTask();
-  virtual void Start();                            // slot 2
+  virtual bool Start();                            // slot 2
   virtual void Update();                           // slot 3
 };

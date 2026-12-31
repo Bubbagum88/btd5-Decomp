@@ -1,6 +1,7 @@
 // The main menu: which pop-up comes next, the offer button, the buildings. The list of events is asked for here
 // every time a pop-up closes, so a debug build with its own list shows their pop-ups too.
-// NEAR  0x67ac18 _ZN15CMainMenuScreenD2Ev
+// MATCH 0x67a984 _ZN15CMainMenuScreenC2EP19CGameSystemPointers
+// MATCH 0x67ac18 _ZN15CMainMenuScreenD2Ev
 // MATCH 0x67aea0 _ZThn392_N15CMainMenuScreenD1Ev
 // MATCH 0x67aea8 _ZThn504_N15CMainMenuScreenD1Ev
 // MATCH 0x67aeb0 _ZThn520_N15CMainMenuScreenD1Ev
@@ -18,37 +19,47 @@
 // MATCH 0x67aef8 _ZThn568_N15CMainMenuScreenD0Ev
 // MATCH 0x67aefc _ZThn584_N15CMainMenuScreenD0Ev
 // MATCH 0x67af00 _ZThn600_N15CMainMenuScreenD0Ev
-// NEAR  0x67af04 _ZN15CMainMenuScreen13OnChildClosedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
+// MATCH 0x67af04 _ZN15CMainMenuScreen13OnChildClosedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
 // MATCH 0x67afa8 _ZN15CMainMenuScreen4vf19Ev
+// MATCH 0x67afac _ZN15CMainMenuScreen4InitEP11IScreenData
 // MATCH 0x67b700 _ZN15CMainMenuScreen12GetMenuSheetEv
 // MATCH 0x67b768 _ZN15CMainMenuScreen13GetIntroSheetEv
 // MATCH 0x67b7e0 _ZN15CMainMenuScreen4vf18ERK9STimeStep
+// MATCH 0x67b864 _ZN15CMainMenuScreen15UpdateFixedStepERKf
 // MATCH 0x67c2dc _ZN7CFriend10PopMessageEv
 // MATCH 0x67c428 _ZN15CMainMenuScreen8HasPopUpEv
+// MATCH 0x67ce10 _ZN15CMainMenuScreen19GiveMenuAchievementEv
+// MATCH 0x67d0e4 _ZN15CMainMenuScreen10ShowBoughtEv
 // MATCH 0x67dac8 _ZN15CMainMenuScreen3vf5Ev
+// MATCH 0x67db20 _ZN15CMainMenuScreen19CheckMinimumVersionEv
 // MATCH 0x67dfa4 _ZN15CMainMenuScreen12RefreshOfferEv
-// NEAR  0x67dfcc _ZN15CMainMenuScreen10SendScoresEv
+// MATCH 0x67dfcc _ZN15CMainMenuScreen10SendScoresEv
 // MATCH 0x67e484 _ZN15CMainMenuScreen6menu26Ev
 // MATCH 0x67e488 _ZN15CMainMenuScreen6menu27Ev
-// NEAR  0x67fd10 _ZN5boost2io6detail13call_put_lastIcNSt6__ndk111char_traitsIcEEmEEvRNS3_13basic_ostreamIT_T0_EEPKv
+// MATCH 0x67e48c _ZN15CMainMenuScreen6UninitEv
+// MATCH 0x67e938 _ZN15CMainMenuScreen11IsChristmasEv
+// MATCH 0x680430 _ZN15CMainMenuScreen14CreateBuildingERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_S8_
 // MATCH 0x6807ec _ZN15CMainMenuScreen15GetLayoutFolderEv
 // MATCH 0x680864 _ZN15CMainMenuScreen9LoopPartsEP7CSpriteb
-// NEAR  0x6809d4 _ZN15CMainMenuScreen10DrawBesideEP23CBasePositionableObjectf
-// NEAR  0x686f08 _ZN9CObserverI19CMonkeyMoneyUpdatedE11ManagerGoneEv
+// MATCH 0x6809d4 _ZN15CMainMenuScreen10DrawBesideEP23CBasePositionableObjectf
+// MATCH 0x686bec _ZN15CMainMenuScreen4vf10Ev
+// MATCH 0x686f08 _ZN15CMainMenuScreen13GetPopUpCountEv
 // MATCH 0x686f10 _ZN15CMainMenuScreen2OnEP19CMonkeyMoneyUpdatedPb
 // MATCH 0x687054 _ZThn504_N15CMainMenuScreen2OnEP19CMonkeyMoneyUpdatedPb
 // MATCH 0x68705c _ZN15CMainMenuScreen2OnEP14CTokensUpdatedPb
 // MATCH 0x687204 _ZThn520_N15CMainMenuScreen2OnEP14CTokensUpdatedPb
+// MATCH 0x68720c _ZN15CMainMenuScreen2OnEP12CRankUpdatedPb
 // MATCH 0x6873e0 _ZThn536_N15CMainMenuScreen2OnEP12CRankUpdatedPb
+// MATCH 0x6873e8 _ZN15CMainMenuScreen2OnEP18CMoveToTopBarEventPb
 // MATCH 0x687524 _ZThn552_N15CMainMenuScreen2OnEP18CMoveToTopBarEventPb
 // MATCH 0x68752c _ZN15CMainMenuScreen2OnEP23CCheckAchievementsEventPb
 // MATCH 0x687538 _ZThn568_N15CMainMenuScreen2OnEP23CCheckAchievementsEventPb
-// NEAR  0x687544 _ZN9CObserverI27NKSKUSettingsAvailableEventE11ManagerGoneEv
+// MATCH 0x687544 _ZN15CMainMenuScreen13unknown687544Ev
 // MATCH 0x68754c _ZN15CMainMenuScreen16GetLayoutFolder2Ev
-// NEAR  0x687680 _ZN15CMainMenuScreen2OnEP27NKSKUSettingsAvailableEventPb
-// NEAR  0x687684 _ZThn584_N15CMainMenuScreen2OnEP27NKSKUSettingsAvailableEventPb
-// NEAR  0x68768c _ZN15CMainMenuScreen2OnEP25NKSKUSettingsUpdatedEventPb
-// NEAR  0x687690 _ZThn600_N15CMainMenuScreen2OnEP25NKSKUSettingsUpdatedEventPb
+// MATCH 0x687680 _ZN15CMainMenuScreen2OnEP27NKSKUSettingsAvailableEventPb
+// MATCH 0x687684 _ZThn584_N15CMainMenuScreen2OnEP27NKSKUSettingsAvailableEventPb
+// MATCH 0x68768c _ZN15CMainMenuScreen2OnEP25NKSKUSettingsUpdatedEventPb
+// MATCH 0x687690 _ZThn600_N15CMainMenuScreen2OnEP25NKSKUSettingsUpdatedEventPb
 // MATCH 0x687698 _ZN9CObserverI14CTokensUpdatedE7ReceiveEP6IEventPb
 // MATCH 0x6876d8 _ZN9CObserverI14CTokensUpdatedE11ManagerGoneEv
 // MATCH 0x6876e0 _ZN9CObserverI14CTokensUpdatedE2OnEPS0_
@@ -62,9 +73,6 @@
 // MATCH 0x6877bc _ZN9CObserverI23CCheckAchievementsEventE11ManagerGoneEv
 // MATCH 0x6877c4 _ZN9CObserverI23CCheckAchievementsEventE2OnEPS0_
 // MATCH 0x6877c8 _ZN18SProductDefinitionC2ERKS_
-// MATCH 0x687998 _ZN21SAchievementPopupDataD2Ev
-// MATCH 0x6879b8 _ZN21SAchievementPopupDataD0Ev
-// MATCH 0x687a20 _ZN30SGenericConfirmationScreenDataD0Ev
 // MATCH 0x687a38 _ZN9CObserverI14CTokensUpdatedED2Ev
 // MATCH 0x687a74 _ZN9CObserverI14CTokensUpdatedED0Ev
 // MATCH 0x687ab0 _ZN9CObserverI14CTokensUpdatedE2OnEPS0_Pb
@@ -93,22 +101,26 @@
 #include "analytics.h"
 
 #define MENU_FILE "Game/Screens/Generic/Menu/MainMenuScreen.cpp"
-std::string GetStoreUrl();                         // 0x383fd4
+const std::string GetStoreUrl();                       // 0x383fd4
 template <class T> inline void Delete(T *&p) {
   if (p) {
     delete p;
     p = 0;
   }
 }
+void unknown77cadc();                              // 0x77cadc, does nothing in this build
 bool IsAnyPopUpOpen();                             // 0x6a5e3c, name is a guess
+
+static inline void SetScaleTo(CBasePositionableObject *object, float scale) { object->SetScale(scale, scale); }
 
 CMainMenuScreen::CMainMenuScreen(CGameSystemPointers *s)
     : CBloonsBaseScreen("MainMenuScreen", s), active(true), snow(0), unknown290(0), unknown298(0), menuState(4), transition2a4(-1),
-      transition2a8(-1), transition2ac(-1), transition2b0(-1), transition2b4(-1), transition2b8(-1), unknown2d0(0), unknown2d8(0),
+      transition2a8(-1), unknown2bc(0), unknown2d0(0), unknown2d8(0),
       rankText(0), rankBar(0), rankFill(0), moneyBar(0), tokenBar(0), debugButton(0), debugDown(0), debugUp(0), hutOpen(0), hutClosed(0),
       unknown330(false), checkAchievements(false), offerShown(false), offerHolder(0), offerButton(0), offerClock2(0), offerIcon(0),
       offerTexts(0), offerText(0), offerClock(0), offerEnd(0), offerGlow(0), offerTransition(-1), offerScale(1), offerKind(0),
       buildings(0), unknown3d8(0), leaving(false), buying(false), pressed(0), snowEmitter(0), snowModifier(0), versionOk(false) {
+  transition2ac = transition2b0 = transition2b4 = transition2b8 = -1;
   for (int i = 0; i < 7; i++) unknown3a0[i] = 0;
   systems->unknown98->SetOn(systems->profile->unknown2a7);
 }
@@ -117,7 +129,7 @@ CMainMenuScreen::~CMainMenuScreen() {}
 
 void CMainMenuScreen::OnChildClosed(const std::string &name, bool yes) {
   if (name == "BuyPopup" && !yes) {
-    if (buying && CMultipliers::Get()->Find(101) >= 2 && platform->hasShop) ShowNotEnoughMoney(this, this, 0, true);
+    if (buying && (int)CMultipliers::Get()->Find(101) >= 2 && platform->hasShop) ShowNotEnoughMoney(this, this, 0, true);
     buying = false;
   }
 }
@@ -126,7 +138,7 @@ void CMainMenuScreen::vf19() {}
 
 void CMainMenuScreen::Init(IScreenData *data) {
   CBloonsBaseScreen::Init(data);
-  snow = new PARTICLES::CSnowModifier;
+  snow = new PARTICLES::CSnowModifier(3000, 1000, 1200, -500);
   CObserver<CMonkeyMoneyUpdated>::Observe(systems->events);
   CObserver<CTokensUpdated>::Observe(systems->events);
   CObserver<CRankUpdated>::Observe(systems->events);
@@ -140,11 +152,9 @@ void CMainMenuScreen::Init(IScreenData *data) {
   StartUsingAsset(CAssetBag::TEXTURE, "daily_quests");
   StartUsingAsset(CAssetBag::TEXTURE, "boss_images");
   StartUsingAsset(CAssetBag::TEXTURE, "promo_sheet");
-  CSpecialEvents::SpecialEvent *found = CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kCollectible, CServerTime::Get()->Now());
-  if (found) {
-    CBTD5SpecialEvents::CollectibleEvent *event = dynamic_cast<CBTD5SpecialEvents::CollectibleEvent *>(found);
-    if (event) StartUsingAsset(CAssetBag::TEXTURE, event->texture);
-  }
+  CBTD5SpecialEvents::CollectibleEvent *event = dynamic_cast<CBTD5SpecialEvents::CollectibleEvent *>(
+      CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kCollectible, CServerTime::Get()->Now()));
+  if (event) StartUsingAsset(CAssetBag::TEXTURE, event->texture);
   bool shown = false;
   if (data) {
     SMainMenuScreenData *menuData = dynamic_cast<SMainMenuScreenData *>(data);
@@ -154,7 +164,7 @@ void CMainMenuScreen::Init(IScreenData *data) {
       NKAssertReporter::Instance()->Report(MENU_FILE, __PRETTY_FUNCTION__, 239, "Passing an invalid screen type to MainMenu");
     }
   }
-  if (!shown && systems->profile->rank >= 30) systems->screens->vf13();
+  if (!shown && systems->profile->rank >= 30) unknown77cadc();
   AfterTransition();
   systems->unknown128->SetKind(1);
 }
@@ -181,7 +191,7 @@ void CMainMenuScreen::UpdateFixedStep(const float &dt) {
   systems->profile->Update(files);
   if (snowEmitter) {
     snowEmitter->Update(fminf(dt, 1 / 30.f));
-    snowModifier->unknown20 = snowModifier->unknown24 = 0;
+    snowModifier->SetWind(Vec2(0, 0));
   }
   if (task) {
     task->Update();
@@ -195,9 +205,9 @@ void CMainMenuScreen::UpdateFixedStep(const float &dt) {
       if (emitter->ends || emitter->particles->count) {
         emitter->Update(fminf(dt, 1 / 30.f));
       } else {
-        delete emitters[--i];
-        emitters[--i] = 0;
-        --i;
+        i--;  // the original's mistake: takes the ones before out of the list
+        delete emitters[i--];
+        emitters[i--] = 0;
       }
     }
   }
@@ -221,8 +231,7 @@ void CMainMenuScreen::UpdateFixedStep(const float &dt) {
   }
   if (!unknown330 && menuState == 4 && CSkuSettings::Get()->IsLoading() && !CSkuSettings::Get()->IsLoaded()) unknown330 = true;
   if (offerHolder) {
-    float scale = offerScale * sequencer->Value(offerTransition);
-    offerHolder->SetScale(scale, scale);
+    SetScaleTo(offerHolder, offerScale * sequencer->Value(offerTransition));
     offerHolder->UpdateAll(dt);
   }
   for (std::map<int, CFriend *>::iterator i = friends->begin(); i != friends->end(); ++i) {
@@ -277,32 +286,36 @@ bool CMainMenuScreen::HasPopUp() {
 }
 
 void CMainMenuScreen::GiveMenuAchievement() {
-  bool loggedIn = systems->social->IsLoggedIn();
-  CPlayerProfile *profile = systems->profile;
   SAchievementProgress a;
-  a.unknown1c = profile->unknown324 > 0;
-  a.percent = profile->unknown324 > 0 ? 100 : 0;
+  SScore score;
+  CSocial *social = systems->social;
+  CPlayerProfile *profile = systems->profile;
+  bool loggedIn = social->IsLoggedIn();
+  std::vector<SAchievementProgress> list;
+  int count = profile->unknown324;
+  a.percent = count > 0 ? 100.f : 0.f;
+  a.unknown1c = count > 0;
   a.id = "CgkIg-LfnpgSEAIQWw";
-  if (profile->unknown324 >= 1) {
+  if (count >= 1) {
     if (!profile->HasAchievement("CgkIg-LfnpgSEAIQWw")) {
       SAchievementPopupData data;
       data.progress = a;
       Add(GetScreenForParadigm("AchievementPopupScreen", CScreen::Instance()->device, systems), &data, -1, 0);
     }
     profile->SetAchievementProgress(a);
-    if (loggedIn) systems->social->SendAchievement(a);
+    if (loggedIn) social->SendAchievement(a);
   }
   checkAchievements = false;
 }
 
 void CMainMenuScreen::ShowBought() {
-  if (!platform->waiting.empty() && menuState == 4) {
-    if (!(screens->Find("UpgradeShop") || screens->Find("CoopJoinGameScreen") ||
-         screens->Find("ShopPopUp") || screens->Find("BuyPopup") || screens->Find("InfoBoxPopUp") || screens->Find("BossFightPopUp") ||
-         screens->Find("GenericConfirmationScreen") || screens->Find("SpecialtiesScreen") || screens->Find("TowerInfoScreen") ||
-         screens->Find("SettingsScreen") || screens->Find("MonkeyLabScreen") || screens->Find("SpecialAgentScreen") ||
-         screens->Find("HallOfFameScreen") || screens->Find("GameSelectionScreen") || screens->Find("MoreGames") ||
-         screens->Find("FakeSubscriptionAwardScreen") || screens->Find("AlertScreen") || screens->Find("PromoScreen"))) {
+  if (!platform->waiting.empty() && IsReady()) {
+    if (!screens->Find("UpgradeShop") && !screens->Find("CoopJoinGameScreen") && !screens->Find("ShopPopUp") &&
+        !screens->Find("BuyPopup") && !screens->Find("InfoBoxPopUp") && !screens->Find("BossFightPopUp") &&
+        !screens->Find("GenericConfirmationScreen") && !screens->Find("SpecialtiesScreen") && !screens->Find("TowerInfoScreen") &&
+        !screens->Find("SettingsScreen") && !screens->Find("MonkeyLabScreen") && !screens->Find("SpecialAgentScreen") &&
+        !screens->Find("HallOfFameScreen") && !screens->Find("GameSelectionScreen") && !screens->Find("MoreGames") &&
+        !screens->Find("FakeSubscriptionAwardScreen") && !screens->Find("AlertScreen") && !screens->Find("PromoScreen")) {
       SProductDefinition product = platform->waiting[0];
       CCompoundSpriteButton *button = dynamic_cast<CCompoundSpriteButton *>(pressed);
       if (button) OnBuilding(button);
@@ -320,46 +333,6 @@ void CMainMenuScreen::vf5() {
   touch->Reset();
 }
 
-static bool checked;
-static int minimum;
-bool CMainMenuScreen::CheckMinimumVersion() {
-  int version = systems->version->number;
-  json_spirit::mValue versions = CSkuSettings::Get()->GetValue("versions", false);
-  try {
-    int least = 0;
-    JSON_PropertyReader reader;
-    reader.SetObject(versions.get_obj());
-    reader.Read(least, "minimum");
-    if (least > minimum) checked = false;
-    minimum = least;
-    if (!checked) {
-      versionOk = version >= least;
-      if (version >= least) {
-        checked = true;
-        return true;
-      }
-      if (!systems->screens->Find("MoreGames")) {
-        checked = true;
-        CMoreGamesData data;
-        data.title = systems->loc->GetText(34, 0);
-        data.text = systems->loc->GetText(35, 0);
-        data.url = GetStoreUrl();
-        data.unknown9c = true;
-        data.unknown9d = false;
-        data.unknown9e = true;
-        data.sheet = "update_required";
-        data.picture = "update_monkey";
-        data.at = Vec2(0, 20);
-        Add(GetScreenForParadigm("MoreGames", CScreen::Instance()->device, systems), &data, -1, 0);
-      }
-    }
-    return false;
-  } catch (const std::exception &e) {
-    NKAssertReporter::Instance()->Report(MENU_FILE, __PRETTY_FUNCTION__, 2648, "CheckMinimumVersion ERROR : %s", e.what());
-  }
-  return true;
-}
-
 void CMainMenuScreen::RefreshOffer() {
   offerShown = true;
   ShowOffer(0);
@@ -373,8 +346,9 @@ void CMainMenuScreen::SendScores() {
   reader.SetObject(list);
   json_spirit::mArray tracks;
   reader.Read(tracks, "Tracks");
+  int all = tracks.size();
   std::vector<int> counts;
-  counts.push_back(tracks.size());
+  counts.push_back(all);
   counts.push_back(systems->profile->CountMedals(1));
   counts.push_back(systems->profile->CountMedals(4));
   counts.push_back(systems->profile->CountMedals(8));
@@ -396,12 +370,18 @@ void CMainMenuScreen::Uninit() {
   Delete(tokenBar);
   Delete(unknown2d0);
   Delete(unknown2d8);
-  for (unsigned i = 0; i < emitters.size(); i++) Delete(emitters[i]);
+  for (unsigned i = 0; i < emitters.size(); i++) {
+    if (emitters[i]) {
+      delete emitters[i];
+      emitters[i] = 0;
+    }
+  }
   emitters.clear();
   Delete(snow);
   if (offerHolder) {
     offerHolder->DeleteChildren();
-    Delete(offerHolder);
+    delete offerHolder;
+    offerHolder = 0;
     offerGlow = 0;
     offerTexts = 0;
     offerButton = 0;
@@ -421,35 +401,82 @@ void CMainMenuScreen::Uninit() {
   std::string specialty = systems->profile->GetSpecialtyList().empty() ? "" : systems->profile->GetSpecialtyList()[0];
   if (specialty != "" && specialty != "SpecialtyLand.json") {
     SBuildingInfo *info = systems->buildings->GetInfo(specialty);
-    std::string suffix;
+    std::string suffix = "";
     if (IsChristmas()) suffix = "_christmas";
     if (info) STextureSheet::Unload(info->sheet + suffix);
   }
 }
 
 bool CMainMenuScreen::IsChristmas() {
-  static bool known;
-  static bool result;
-  if (known) return result;
-  time_t now = time(0);
-  tm from = *localtime(&now);
-  from.tm_mon = 11;
-  from.tm_mday = 2;
-  tm to = *localtime(&now);
-  to.tm_mon = 0;
-  to.tm_mday = 7;
-  time_t start = mktime(&from), end = mktime(&to);
-  result = now >= start || now <= end;
-  known = true;
+  static bool known, result;
+  if (!known) {
+    time_t now = time(0);
+    tm from = *localtime(&now);
+    from.tm_mon = 11;
+    from.tm_mday = 2;
+    tm to = *localtime(&now);
+    to.tm_mon = 0;
+    to.tm_mday = 7;
+    time_t start = mktime(&from), end = mktime(&to);
+    result = now >= start || now <= end;
+    known = true;
+  }
   return result;
+}
+
+static bool checked;
+static int minimum;
+// From the server's settings. The second value is never read.
+struct SVersions {
+  SVersions() : minimum(0) {}
+  int minimum, unknown4;
+};
+bool CMainMenuScreen::CheckMinimumVersion() {
+  int version = systems->version->number;
+  json_spirit::mValue versions = CSkuSettings::Get()->GetValue("versions", false);
+  int least;
+  try {
+    SVersions v;
+    JSON_PropertyReader reader;
+    reader.SetObject(versions.get_obj());
+    reader.TryRead(v.minimum, "minimum");
+    least = v.minimum;
+    if (least > minimum) checked = false;
+    minimum = least;
+  } catch (const std::exception &e) {
+    NKAssertReporter::Instance()->Report(MENU_FILE, __PRETTY_FUNCTION__, 2648, "CheckMinimumVersion ERROR : %s", e.what());
+    return true;
+  }
+  if (!checked) {
+    versionOk = version >= least;
+    if (version >= least) {
+      checked = true;
+      return true;
+    }
+    if (!systems->screens->Find("MoreGames")) {
+      checked = true;
+      CMoreGamesData data;
+      data.title = systems->loc->GetText(34, 0);
+      data.text = systems->loc->GetText(35, 0);
+      data.url = GetStoreUrl();
+      data.unknown9c = true;
+      data.unknown9d = false;
+      data.unknown9e = true;
+      data.sheet = "update_required";
+      data.picture = "update_monkey";
+      data.at = Vec2(0, 20);
+      Add(GetScreenForParadigm("MoreGames", CScreen::Instance()->device, systems), &data, -1, 0);
+    }
+  }
+  return false;
 }
 
 CCompoundSpriteButton *CMainMenuScreen::CreateBuilding(const std::string &file, const std::string &kind, const std::string &name) {
   std::string folder = GetLayoutFolder();
   std::string layout = file;
-  CCompoundSpriteButton *building;
+  CCompoundSpriteButton *building = 0;
   if (kind == "Compound") {
-    building = new CCompoundSpriteButton(touch, name, textures->GetCompoundSprite(folder, layout, true), false, Vec2(0, 0));
+    building = new CCompoundSpriteButton(touch, name, textures->GetCompoundSprite(folder, layout, true), false, 0, 0);
     if (building->timeline) building->timeline->Loop(false);
     LoopParts(building, true);
   } else if (kind == "Specialty") {
@@ -457,12 +484,11 @@ CCompoundSpriteButton *CMainMenuScreen::CreateBuilding(const std::string &file, 
     if (building->timeline) building->timeline->Loop(false);
     LoopParts(building, true);
   } else if (kind == "Chest") {
-    building = new CChest(textures->GetCompoundSprite(folder, layout, true), systems, &textures, Vec2(1, 0));
-  } else {
-    kind == "News";
+    building = new CChest(textures->GetCompoundSprite(folder, layout, true), systems, &textures, 1, 0);
+  } else if (kind == "News") {
     building = new CNewsBuilding(touch, name, true, textures->GetCompoundSprite(folder, layout, true), systems);
   }
-  building->unknown19 = true;
+  building->SetUnknown19(true);
   return building;
 }
 
@@ -490,8 +516,8 @@ void CMainMenuScreen::LoopParts(CSprite *sprite, bool loop) {
 
 void CMainMenuScreen::DrawBeside(CBasePositionableObject *object, float by) {
   if (!object) return;
-  float x = object->GetPosition().x;
-  object->SetX(object->GetPosition().x + by);
+  float x = object->GetOwnPosition().x;
+  object->SetX(object->GetOwnPosition().x + by);
   object->Draw(1);
   object->SetX(x);
 }
@@ -506,6 +532,7 @@ void CMainMenuScreen::vf10() {
   touch->Reset();
 }
 
+int CMainMenuScreen::GetPopUpCount() { return screenCount; }
 void CMainMenuScreen::On(CMonkeyMoneyUpdated *event, bool *stop) {
   if (moneyBar) moneyBar->SetText("$" + FormatNumber(systems->profile->monkeyMoney, loc->GetText(2, 0)));
 }
@@ -516,49 +543,55 @@ void CMainMenuScreen::On(CRankUpdated *event, bool *stop) {
   if (rankFill) {
     float part = systems->profile->xp.GetFraction();
     float width = rankBar->GetScaledWidth() - 2;
-    rankFill->SetScaleX(part * width / textures->GetSpriteInfoPtr("shared_sheet", "probar_fill")->width);
+    float full = textures->GetSpriteInfoPtr("shared_sheet", "probar_fill")->width;
+    rankFill->SetScaleX(part * width / full);
   }
   if (rankText) rankText->SetText(StringHelper::Format(loc->GetText(416, 0), systems->profile->rank));
   PlaceRank();
 }
-static inline Vec2 At(CSpriteButtonExtra *bar) {
+inline void CMainMenuScreen::ShowReward(int amount, int kind, const Vec2 &from, CSpriteButtonExtra *&bar) {
+  SCurrencyRewardScreenData data;
+  data.amount = amount;
+  data.from = from;
   Vec3 at = bar->GetTotalPosition();
-  return Vec2(at.x, at.y) + 0.f;
+  data.to = Vec2(at.x, at.y) + 0.f;
+  data.bar = bar;
+  data.kind = kind;
+  Add(new CCurrencyRewardScreen(systems), &data, -1, 0);
 }
 void CMainMenuScreen::On(CMoveToTopBarEvent *event, bool *stop) {
-  Vec2 from = event->from;
-  if (event->money) {
-    SCurrencyRewardScreenData data(event->money, 0, from, At(moneyBar), moneyBar);
-    Add(new CCurrencyRewardScreen(systems), &data, -1, 0);
-  }
-  if (event->tokens) {
-    SCurrencyRewardScreenData data(event->tokens, 1, from, At(tokenBar), tokenBar);
-    Add(new CCurrencyRewardScreen(systems), &data, -1, 0);
-  }
+  Vec2 from(event->from.x, event->from.y);
+  if (event->money) ShowReward(event->money, 0, from, moneyBar);
+  if (event->tokens) ShowReward(event->tokens, 1, from, tokenBar);
 }
 void CMainMenuScreen::On(CCheckAchievementsEvent *event, bool *stop) { checkAchievements = true; }
 
+bool CMainMenuScreen::unknown687544() { return false; }
 std::string CMainMenuScreen::GetLayoutFolder2() {
   if (IsChristmas()) return "Assets/JSON/UILayout/Holidays/";
   return "Assets/JSON/UILayout/";
 }
 
-void CMainMenuScreen::RefreshHut() {
-  bool bought = systems->unknown128->IsAnyBought();
-  if (hutOpen) {
-    hutOpen->visible = !bought && systems->unknown128->unknown58;
-    if (hutOpen->visible)
-      hutOpen->timeline->Loop(false);
+static inline void ShowMoving(CCompoundSprite *&sprite, bool on) {
+  sprite->visible = on;
+  if (on)
+    sprite->timeline->Loop(false);
+  else
+    sprite->timeline->state = 0;
+}
+static inline void Show(CCompoundSprite *&sprite, bool on) {
+  if (sprite) {
+    sprite->visible = on;
+    if (on)
+      sprite->timeline->Loop(false);
     else
-      hutOpen->timeline->state = 0;
-  }
-  if (hutClosed) {
-    hutClosed->visible = bought;
-    if (hutClosed->visible)
-      hutClosed->timeline->Loop(false);
-    else
-      hutClosed->timeline->state = 0;
+      sprite->timeline->state = 0;
   }
 }
-void CMainMenuScreen::On(NKSKUSettingsAvailableEvent *event, bool *stop) {}
-void CMainMenuScreen::On(NKSKUSettingsUpdatedEvent *event, bool *stop) {}
+void CMainMenuScreen::RefreshHut() {
+  bool bought = systems->unknown128->IsAnyBought();
+  Show(hutOpen, bought ? false : systems->unknown128->unknown58);
+  Show(hutClosed, bought);
+}
+void CMainMenuScreen::On(NKSKUSettingsAvailableEvent *event, bool *stop) { CheckMinimumVersion(); }
+void CMainMenuScreen::On(NKSKUSettingsUpdatedEvent *event, bool *stop) { CheckMinimumVersion(); }
