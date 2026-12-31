@@ -17,6 +17,7 @@ optional library.csv) is out of scope, shown grey.
 
 Usage: python3 -I tools/progress.py btd5/symbols/android-4.8 btd5/docs/progress
 """
+import glob
 import bisect, csv, json, os, re, sys
 from html import escape
 
@@ -70,11 +71,17 @@ def subsystem(cls):
             return n
 
 
+def manual_files(build_dir):
+    """The hand names: manual/<area>.csv, then manual.csv."""
+    files = sorted(glob.glob(os.path.join(build_dir, 'manual', '*.csv')))
+    single = os.path.join(build_dir, 'manual.csv')
+    return files + ([single] if os.path.exists(single) else [])
+
+
 def load(build_dir):
     rows = list(csv.DictReader(open(os.path.join(build_dir, 'functions.csv'))))
     manual = {}
-    mp = os.path.join(build_dir, 'manual.csv')
-    if os.path.exists(mp):
+    for mp in manual_files(build_dir):
         for r in csv.DictReader(open(mp)):
             manual[int(r['addr'], 16)] = r
     library = set()                  # tools/match/libfind.py: identified third-party functions

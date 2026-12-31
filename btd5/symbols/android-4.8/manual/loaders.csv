@@ -1,0 +1,291 @@
+addr,name,level
+0x4713a8,CGameProfile::AddCash,ported
+0x4713f0,CGameProfile::SpendCash,ported
+0x4b19cc,Game::RoundSpeedBonus,ported
+0x3ec284,CWeaponFactory::Create,documented
+0x3dbe94,CTowerStatModifier::FromJSON,ported
+0x4b1948,CGameRules::GetCashRoundModifier,ported
+0x4b198c,CGameRules::GetBloonTypeShift,named
+0x3e08c0,CTowerFactory::ApplyTowerUpgrade,ported
+0x3ef814,CWeaponFactory::CreateTask,ported
+0x4b1b84,CGameRules::GetUpgradePrice,ported
+0x4b1c30,CGameRules::GetTowerPrice,ported
+0x7b3110,ReadDGData,documented
+0x37c92c,CFlagStringConvertor::RegisterCategory,documented
+0x3b5040,JSON_PropertyReader::GetDouble,documented
+0x37b370,JSON_PropertyReader::TryReadFloat,ported
+0x3bf074,CGameRuleFactory::Instantiate,documented
+0x3bc1d4,CGameRuleFactory::Create,documented
+0x4b1174,CGameRules::CGameRules,documented
+0x7b3d7c,JSON_PropertyReader::ReadFloat,documented
+0x7b3e84,JSON_PropertyReader::ReadInt,documented
+0x381c50,JSON_PropertyReader::GetInt,documented
+0x3b51b4,JSON_PropertyReader::LookupDouble,named
+0x381d9c,JSON_PropertyReader::LookupInt,named
+0x3f8960,CWeaponFactory::ApplyUpgrade,ported
+0x45fcd8,CGameProfile::Load,documented
+0x465c08,CGameProfile::Save,documented
+0x3d2e30,CTowerFactory::CTowerFactory,documented
+0x465be8,CGameProfile::AdvanceClock,documented
+0x3d4a9c,CTowerFactory::CreateFromJSON,documented
+0x4b1cc8,CGameRules::GetSellPrice,ported
+0x470ee4,CGameProfile::Setup,ported
+0x3de144,CTowerFactory::ApplyUpgradeLevel,ported
+0x3e2234,CTowerFactory::ApplyWeaponUpgrade,ported
+0x3e5224,CUpgradeFactory::FindUpgrade,named
+0x3bf360,CGameRuleFactory::GetInfo,documented
+0x3bbf40,CGameRuleFactory::CGameRuleFactory,documented
+0x3df134,CTowerFactory::GetProVersion,documented
+0x3df518,CTowerFactory::GetNonProVersion,documented
+0x3d1fdc,CTowerFactory_InitTypeNames,named
+0x37723c,CJSONObject::ReadStringList,named
+0x4719e8,CGameProfile::GetSpecialEventA,named
+0x471a48,CGameProfile::GetSpecialEventB,named
+0x3ee7b0,CWeaponFactory::GetUpgradedTaskTree,ported
+0x3eed8c,CWeaponFactory::GetWeaponInfo,documented
+0x3ef190,CWeaponFactory::ApplyTaskUpgrade,ported
+0x3fba7c,CTaskTree::FindByType,ported
+0x3fb990,CTaskTree::At,ported
+0x3fbae0,CTaskTree::Clone,documented
+0x3ddd68,CTowerFactory::WarmUpgradeCaches,documented
+0x381968,JSON_PropertyReader::GetBool,ported
+0x376298,JSON_PropertyReader::TryReadBool,ported
+0x376450,JSON_PropertyReader::TryReadInt,ported
+0x3ee644,CWeaponFactory::GetWeaponTasks,ported
+0x3dd668,CTowerStatModifier::ReadPair,documented
+0x3dbbd0,CSpecialtyInfo::GetActiveEffects,ported
+0x3d99a8,CTowerFactory::ApplySpecialty,ported
+0x3da9dc,CTowerFactory::ApplyPremiumUpgrade,ported
+0x3daa98,CTowerFactory::ApplyLab,ported
+0x3d9b40,CTowerFactory::CreateTower,documented
+0x3c5b38,CLabFactory::Create,documented
+0x3ee02c,CTargetingFilter::AddRulesFromJSON,ported
+0x4b1a0c,CGameRules::GetLockedUpgradeCap,documented
+0x3eebdc,CWeaponFactory::GetSubtasks,ported
+0x3bc18c,CGameRuleFactory::ApplyAdjustment,ported
+0x3c1de4,CGameSetupFactory::ApplyAdjustment,ported
+0x4b1894,CGameRules::GetBloonHealthMultiplier,ported
+0x4b1a58,CGameRules::IsLabAllowed,ported
+0x45faa0,CGameProfile::Add,ported
+0x471444,CGameProfile::Take,ported
+0x3d1300,CInventoryTowerRoundBonus::Give,ported
+0x3cec7c,CSpecialtyFactory::Parse,ported
+0x7b3c34,JSONReader::ReadFlagsIfPresent,documented
+0x3e2730,CTowerFactory::CreateByName,documented
+0x36a808,JSON_PropertyException::JSON_PropertyException,documented
+0x36aaf8,JSON_IncompatibleTypeException::JSON_IncompatibleTypeException,documented
+0x36ac20,JSON_PropertyException::~JSON_PropertyException,documented
+0x36cf54,JSON_PropertyException::JSON_PropertyException,documented
+0x36cfa0,JSON_IncompatibleTypeException::JSON_IncompatibleTypeException,documented
+0x380708,unsigned long const* boost::detail::variant::forced_return<unsigned long const*>,documented
+0x380d8c,long const* boost::detail::variant::forced_return<long const*>,documented
+0x381c48,bool const* boost::detail::variant::forced_return<bool const*>,documented
+0x3b5390,double const* boost::detail::variant::forced_return<double const*>,documented
+0x361844,__clang_call_terminate,documented
+0x3c639c,CTargetingFilter::~CTargetingFilter,documented
+0x3d1344,CTargetingFilter::CTargetingFilter,documented
+0x3ee370,CWeaponFactory::FoldTowerFilter,ported
+0x3d8398,CTowerFactory::ReadIntListAt,named
+0x3db898,CTowerFactory::ApplySpecialtyWeaponModifiers,ported
+0x36d43c,JSON_PropertyReader::ReadElementValue<string >,documented
+0x36d5c4,GetValueFromArray<string >,documented
+0x375b44,JSON_PropertyReader::Read<int>,documented
+0x3760e0,JSON_PropertyReader::TryReadValue<string >,documented
+0x37739c,StringHelper::Format<unsigned int>,documented
+0x3780a8,JSON_PropertyReader::TryReadValue<unsigned long>,documented
+0x3799ac,JSON_PropertyReader::TryReadValue<unsigned int>,documented
+0x37f5b4,CFlagStringConvertor::GetCategoryPtr,documented
+0x37f730,CFlagStringConvertor::ValidateState,documented
+0x37f970,StringHelper::Format<int>,documented
+0x37fbe4,CFlagStringConvertor::tCategory::tCategory,documented
+0x37fd0c,CFlagStringConvertor::tCategory::~tCategory,documented
+0x37fd88,CFlagStringConvertor::tCategory::tCategory,documented
+0x38169c,JSON_PropertyReader::ReadValue<string >,documented
+0x381828,GetValueFromObject<string >,documented
+0x381ab4,GetValueFromObject<bool>,documented
+0x381f4c,JSON_PropertyReader::Read<string >,documented
+0x38253c,JSON_PropertyReader::ReadValue<unsigned long>,documented
+0x382688,GetValueFromObject<unsigned long>,documented
+0x3bc040,"CBaseFactory<SGameRulesInfo, CGameRules>::CBaseFactory",documented
+0x3be7d4,SGameRulesInfo::SGameRulesInfo,documented
+0x3bea34,SGameRulesInfo::SGameRulesInfo,documented
+0x3bee84,StringHelper::Format<unsigned long>,documented
+0x3bf120,CGameRuleFactory::GetMonkeyMoney,documented
+0x3bf4c8,CGameRuleFactory::~CGameRuleFactory,documented
+0x3bf550,"CBaseFactory<SGameRulesInfo, CGameRules>::GetInfo",documented
+0x3bf64c,"CBaseFactory<SGameRulesInfo, CGameRules>::ReadAll",documented
+0x3c03b4,"CBaseFactory<SGameRulesInfo, CGameRules>::~CBaseFactory",documented
+0x3c042c,"CBaseFactory<SGameRulesInfo, CGameRules>::~CBaseFactory",documented
+0x3c048c,SFactoryData<SGameRulesInfo>::~SFactoryData,documented
+0x3c057c,SGameRulesInfo::~SGameRulesInfo,documented
+0x3c3260,JSON_PropertyReader::Read<double>,documented
+0x3e6748,JSON_PropertyReader::Read<bool>,documented
+0x3e6e10,JSON_PropertyReader::ReadElementValue<bool>,documented
+0x3e6f44,GetValueFromArray<bool>,documented
+0x4b1740,CGameRules::~CGameRules,documented
+0x4b1b50,CGameRules::CanAddTower,documented
+0x7b3e4c,JSON_PropertyReader::ReadElement,documented
+0x7b3f6c,JSON_PropertyReader::ReadElement,documented
+0x7b3f9c,JSON_PropertyReader::Adjust,documented
+0x7b466c,JSON_PropertyReader::ReadElementValue<double>,documented
+0x7b47c0,GetValueFromArray<double>,documented
+0x3c1b98,CGameSetupFactory::CGameSetupFactory,documented
+0x3c1c98,"CBaseFactory<SGameSetup, SGameSetup>::CBaseFactory",documented
+0x3c1e2c,CGameSetupFactory::Create,documented
+0x3c2cfc,SGameSetup::SGameSetup,documented
+0x3c3594,PlacedTower::~PlacedTower,documented
+0x3c3968,CGameSetupFactory::Instantiate,documented
+0x3c39e8,CGameSetupFactory::~CGameSetupFactory,documented
+0x3c3a70,"CBaseFactory<SGameSetup, SGameSetup>::GetInfo",documented
+0x3c3b6c,"CBaseFactory<SGameSetup, SGameSetup>::GetInfo",documented
+0x3c3cd4,"CBaseFactory<SGameSetup, SGameSetup>::ReadAll",documented
+0x3c4060,PlacedTower::PlacedTower,documented
+0x3c41ac,"CBaseFactory<SGameSetup, SGameSetup>::~CBaseFactory",documented
+0x3c4224,"CBaseFactory<SGameSetup, SGameSetup>::~CBaseFactory",documented
+0x3c4284,SFactoryData<SGameSetup>::~SFactoryData,documented
+0x3c4374,SGameSetup::~SGameSetup,documented
+0x3c63dc,LabLevel::~LabLevel,documented
+0x3c640c,CLabFactory::Instantiate,documented
+0x3c6414,CLabFactory::~CLabFactory,documented
+0x3c668c,CTowerStatModifier::CTowerStatModifier,documented
+0x3e850c,CUpgradeFactory::Create,documented
+0x3e8c88,SUpgradeInfo::~SUpgradeInfo,documented
+0x3e8d04,CUpgradeFactory::Instantiate,documented
+0x3e8dd8,CUpgradeFactory::~CUpgradeFactory,documented
+0x3eabe4,SUpgradeInfo::SUpgradeInfo,documented
+0x3d0c90,CSpecialtyFactory::Instantiate,documented
+0x3d0cc4,CSpecialtyFactory::FindByTower,documented
+0x3d0d8c,CSpecialtyFactory::~CSpecialtyFactory,documented
+0x3d12fc,CInventoryTowerRoundBonus::~CInventoryTowerRoundBonus,documented
+0x3d1340,CRoundBonus::~CRoundBonus,documented
+0x3ed89c,CWeaponFactory::ReadTasks,documented
+0x3edaa0,CWeaponFactory::UseSkin,documented
+0x3ede6c,CWeaponFactory::UseSkin,documented
+0x3ee354,CWeaponFactory::Instantiate,documented
+0x3f6e70,CWeaponFactory::FindSprites,documented
+0x3f72b4,CSacrificeTask::SetSprite,documented
+0x3f96b0,CWeaponFactory::Prepare,documented
+0x3fa63c,CWeaponFactory::~CWeaponFactory,documented
+0x3fa6ec,CWeaponFactory::~CWeaponFactory,documented
+0x3f9704,CWeaponFactory::SetSkin,documented
+0x3f9a80,CWeaponFactory::RemoveSkin,documented
+0x3f9de8,"CBaseFactory<SWeaponInfo, CWeapon>::GetInfos",documented
+0x3f9f54,SWeaponInfo::Clone,documented
+0x3fa4d0,CWeaponFactory::Clone,documented
+0x3fb6ac,WeaponTaskNode::~WeaponTaskNode,documented
+0x3fb75c,WeaponTaskNode::SetPath,documented
+0x3d4490,"CBaseFactory<STowerInfo, CBaseTower>::CBaseFactory",documented
+0x3d4668,CTowerFactory::~CTowerFactory,documented
+0x3d48a0,CTowerFactory::~CTowerFactory,documented
+0x3d48d4,CTowerFactory::GetInfo,documented
+0x3d4934,"CBaseFactory<STowerInfo, CBaseTower>::GetInfo",documented
+0x3d7ddc,JSON_PropertyReader::ReadElement<double>,documented
+0x3d813c,JSON_PropertyReader::ReadElement<string >,documented
+0x3d8648,CTowerFactory::FindSprites,documented
+0x3d8880,CTowerFactory::LoadSprites,documented
+0x3dba90,Loadout::~Loadout,documented
+0x3dd7c8,CTowerFactory::StartCaching,documented
+0x3de0a0,CTowerFactory::KeepShared,documented
+0x3de0ac,CTowerFactory::ForgetShared,documented
+0x3de0b4,CTowerFactory::StopCaching,documented
+0x3e2618,CBaseTower::AddTargetMode,documented
+0x3e2820,CTowerFactory::AnnounceUnlocks,documented
+0x3e2f24,CTowerFactory::SetSkin,documented
+0x3e37d0,"CBaseFactory<STowerInfo, CBaseTower>::GetInfos",documented
+0x3e38c0,CTowerFactory::RemoveSkins,documented
+0x3e3b34,CTowerFactory::GetPopUnlocks,documented
+0x3e3ca8,"CBaseFactory<STowerInfo, CBaseTower>::GetInfo",documented
+0x3e3da4,"CBaseFactory<STowerInfo, CBaseTower>::ReadAll",documented
+0x3e4730,CTowerStatModifier::operator=,documented
+0x3e5334,CTowerUnlockedEvent::~CTowerUnlockedEvent,documented
+0x3e5338,CTipPopupEvent::~CTipPopupEvent,documented
+0x3e533c,CTowerLeveledUpEvent::~CTowerLeveledUpEvent,documented
+0x3e5660,"CBaseFactory<STowerInfo, CBaseTower>::~CBaseFactory",documented
+0x3e56d8,"CBaseFactory<STowerInfo, CBaseTower>::~CBaseFactory",documented
+0x3e5738,SFactoryData<STowerInfo>::~SFactoryData,documented
+0x38d7d4,CBaseDataList<SProjectileSkinInfo>::BuildFromFolderData,documented
+0x39a9a4,CBaseDataList<SProjectileSkinInfo>::~CBaseDataList,documented
+0x39aacc,CBaseDataList<SProjectileSkinInfo>::~CBaseDataList,documented
+0x39aad0,CBaseDataList<SProjectileSkinInfo>::GetInfo,documented
+0x39ad30,CBaseDataList<SProjectileSkinInfo>::HasInfo,documented
+0x39ae58,CBaseDataList<SProjectileSkinInfo>::GetInfo,documented
+0x39afc0,CBaseDataList<SProjectileSkinInfo>::Rebuild,documented
+0x39b0d8,CBaseDataList<SProjectileSkinInfo>::RebuildCache,documented
+0x39b824,CBaseDataList<SProjectileSkinInfo>::Clear,documented
+0x39baf0,"StringHelper::Format<char const*, char const*>",documented
+0x39c1a4,SProjectileSkinInfo::~SProjectileSkinInfo,documented
+0x3c8014,CProjectileSkinDataList::BuildCombinedSkinData,documented
+0x3c8828,SProjectileSkinInfo::SProjectileSkinInfo,documented
+0x3c8bf8,CProjectileSkinDataList::Create,documented
+0x3c99ec,SpriteName::~SpriteName,documented
+0x3c9a40,CProjectileSkinDataList::GetSkinForTower,documented
+0x3c9b30,CProjectileSkinDataList::~CProjectileSkinDataList,documented
+0x4ac070,CGameRewardData::CGameRewardData,documented
+0x4ac09c,CGameRewardData::ReadFromJSON,documented
+0x4aca20,CGameRewardData::Give,documented
+0x4acc40,CGameRewardData::GetProAgentIfUnlocked,documented
+0x4acde4,CGameRewardData::GetText,documented
+0x4ae1c0,"StringHelper::Format<unsigned int, char const*>",documented
+0x4ae3e8,CGameRewardData::GetAgentCount,documented
+0x4ae464,CGameRewardData::GetTowerCount,documented
+0x4ae4e0,CGameRewardData::Add,documented
+0x4ae984,CGameRewardData::CreateIcons,documented
+0x4b0128,CGameRewardData::CreateRewardIcon,documented
+0x3db138,CTowerFactory::MakeAircraft,documented
+0x3db2d8,CTowerFactory::UpdateSpriteGraphic,documented
+0x3dd9a4,CTowerFactory::CacheAll,documented
+0x3de6a4,CTowerFactory::GetName,documented
+0x3de878,CTowerFactory::GetNameKey,documented
+0x3dea3c,CTowerFactory::GetNameCaps,documented
+0x3dec08,CTowerFactory::GetDescription,documented
+0x3dee10,CTowerFactory::IsPro,documented
+0x3def70,CTowerFactory::HasPro,documented
+0x3df8fc,CTowerFactory::GetUpgradeDescription,documented
+0x3dfb4c,"StringHelper::Format<char const*, char, unsigned int>",documented
+0x3dfda0,CTowerFactory::GetUpgradeDescriptionKey,documented
+0x3dffe4,CTowerFactory::GetUpgradeTitle,documented
+0x3e0230,"StringHelper::Format<char, unsigned int, char const*>",documented
+0x3e0480,CTowerFactory::GetUpgradeTitleKey,documented
+0x3e06c0,CTowerFactory::GetUpgradeIcon,documented
+0x3e074c,CTowerFactory::GetUpgradeAvatar,documented
+0x3e07d8,CTowerFactory::GetUpgradeProgress,documented
+0x3e2d8c,CTowerFactory::HasNewTowers,documented
+0x3e2e34,CTowerFactory::CountNewTowers,documented
+0x3e2edc,CTowerFactory::IsLastAgentNew,documented
+0x3e2f00,CTowerFactory::IsLastAgentNew2,documented
+0x3e5828,STowerInfo::~STowerInfo,documented
+0x45e948,CGameProfile::GetDifficultyName,documented
+0x45e9ec,CGameProfile::ParseMode,documented
+0x45eb6c,CGameProfile::ParseDifficulty,documented
+0x45ecec,CGameProfile::ParseType,documented
+0x45f024,CGameProfile::CGameProfile,documented
+0x45f4a8,CGameProfile::~CGameProfile,documented
+0x45f804,CGameProfile::CountInInventory,documented
+0x45f84c,CGameProfile::HasPathTowerInInventory,documented
+0x45fc50,CGameProfile::GetFileName,documented
+0x4655b0,CGameProfile::GetUsableTower,documented
+0x465784,CGameProfile::ReadMapDifficulty,documented
+0x471378,CGameProfile::ClearBloonHunt,documented
+0x47149c,CGameProfile::GetMapName,documented
+0x471978,CGameProfile::SetPreferredMonkey,documented
+0x4719f0,CGameProfile::SetMonkeyTeam,documented
+0x471a50,CGameProfile::SetTheCrucible,documented
+0x471ac8,CGameProfile::GetTheCrucible,documented
+0x471ad0,CGameProfile::GetTheCrucibleID,documented
+0x471ae0,CGameProfile::GetTheCrucibleCycle,documented
+0x471aec,CGameProfile::SetMixNMatch,documented
+0x471b6c,CGameProfile::GetMixNMatch,documented
+0x471b74,CGameProfile::GetMixNMatchID,documented
+0x471b84,CGameProfile::GetMixNMatchCycle,documented
+0x471ce0,CMoneyUpdatedEvent::~CMoneyUpdatedEvent,documented
+0x3b5284,json_spirit::Value_impl<json_spirit::Config_map<std::basic_string<char; std::char_traits<char>; std::allocator<char> > > >::get_real,documented
+0x7b1bd0,CJSONWrapper::CJSONWrapper,documented
+0x7b1bdc,CJSONWrapper::~CJSONWrapper,documented
+0x7b27cc,CJSONWrapper::ReadObject,documented
+0x7b2974,CJSONWrapper::ReadValue,documented
+0x7b2bb0,CJSONWrapper::ReadObject,documented
+0x7b2d58,CJSONWrapper::ReadValue,documented
+0x7b2fa8,CJSONWrapper::ParseJSONData,documented
+0x7b3480,CJSONWrapper::ParseJSONData,documented
+0x7b1d7c,CJSONWrapper::WriteFile<json_spirit::Object>,documented
+0x7b23b8,CJSONWrapper::WriteFile<json_spirit::mValue>,documented

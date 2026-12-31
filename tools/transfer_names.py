@@ -17,6 +17,7 @@ ghidra_scripts/ImportSymbols.java (addresses are offsets from the image base, li
 
 Usage: python3 -I tools/transfer_names.py <Windows .exe> <Android libnative.so> <Android symbols dir> <out dir>
 """
+import glob
 import bisect, collections, csv, hashlib, os, re, struct, subprocess, sys
 
 
@@ -202,10 +203,13 @@ def main():
         for va, t in sorted(tds.items()):
             wr.writerow([rel(va), 'msvc', demangle_msvc_type(t) or t, ''])
     for extra in ('manual.csv', 'gameplay.csv'):
-        src = os.path.join(adir, extra)
-        if not os.path.exists(src):
+        sources = [os.path.join(adir, extra)]
+        if extra == 'manual.csv':
+            sources += sorted(glob.glob(os.path.join(adir, 'manual', '*.csv')))
+        sources = [s for s in sources if os.path.exists(s)]
+        if not sources:
             continue
-        rows = read_csv(src)
+        rows = [r for src in sources for r in read_csv(src)]
         with open(os.path.join(out, extra), 'w', newline='') as f:
             wr = csv.DictWriter(f, fieldnames=list(rows[0].keys()) if rows else ['addr', 'name', 'level'])
             wr.writeheader()

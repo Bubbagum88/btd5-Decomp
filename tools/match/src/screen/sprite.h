@@ -144,6 +144,7 @@ public:
 struct CSpriteTimeline {
   void SetTime(const float &time, bool children);  // 0x74bcf4
   void Play(bool children);                        // 0x74c854
+  void StopAll();                                  // 0x74c9ac
   void PlayToStart(float speed, bool children);    // 0x74ca0c
   void Loop(bool children);                        // 0x74c940
   void LoopChildren(bool children);                // 0x74c8dc, name is a guess

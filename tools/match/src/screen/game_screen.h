@@ -778,6 +778,13 @@ public:
   bool isRunning;                                           // +0x58, name is a guess
   void Update(const float &dt);                             // 0x405f54
   std::string GetRunningId() const;                         // 0x406cd8, name is a guess
+  long GetSecondsToNextTry() const;                         // 0x4088e4
+  unsigned long GetSecondsLeft() const;                     // 0x408794
+  long GetSecondsLeftToday() const;                         // 0x4088b4
+  std::string GetTimeLeftText() const;                      // 0x408aa0
+  std::string GetTimeLeftTodayText() const;                 // 0x408eb4
+  std::string GetTimeToNextTryText() const;                 // 0x4090cc
+  void CacheCurrentPrizes();                                // 0x4092f8
 };
 class CBossManager {
 public:

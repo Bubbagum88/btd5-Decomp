@@ -46,6 +46,14 @@ json_spirit 4.06 and utf8cpp 2.3 (`BTD5_UTF8`, a folder with `utf8.h`; PyPI's li
 - The start-up code shows which constant headers a file includes, and in which order. `tools/match/src/startup.txt`
   has that for 515 of 613 files; `tools/match/src/constants/` has the headers.
 
+## Hand names are split by area
+
+`btd5/symbols/android-4.8/manual/<area>.csv`, one file per folder of `tools/match/src` (`other.csv` for addresses no
+source lists), so that pull requests from different areas do not conflict. Add a line to the file of your folder. A
+script that writes `manual.csv` still works: run `python3 tools/split_manual.py` before committing. A branch that added
+lines to the old `manual.csv` runs the same after merging main (in the conflict too), then `git add -A btd5/symbols`.
+Duplicates: `cat btd5/symbols/android-4.8/manual/*.csv | grep -v '^addr' | cut -d, -f1 | sort | uniq -d` prints nothing.
+
 ## Bloons
 `tools/match/src/bloon/`: CBloon and 24 status effects, from Monkey City's sources. All but 2 functions are exact:
 TakeDamage 0x449754 (same code, other order) and

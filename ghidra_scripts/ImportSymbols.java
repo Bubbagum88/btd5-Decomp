@@ -104,8 +104,18 @@ public class ImportSymbols extends GhidraScript {
             }
         }
 
-        File manual = new File(folder, "manual.csv");
-        if (manual.exists()) {
+        // Hand names: manual/<area>.csv, then manual.csv.
+        List<File> manuals = new ArrayList<>();
+        File[] parts = new File(folder, "manual").listFiles((d, n) -> n.endsWith(".csv"));
+        if (parts != null) {
+            Arrays.sort(parts);
+            manuals.addAll(Arrays.asList(parts));
+        }
+        manuals.add(new File(folder, "manual.csv"));
+        for (File manual : manuals) {
+            if (!manual.exists()) {
+                continue;
+            }
             for (Map<String, String> r : readCsv(manual)) {
                 try {
                     name(addr(r.get("addr")), splitPlain(r.get("name")), "manual: " + r.getOrDefault("level", ""));
