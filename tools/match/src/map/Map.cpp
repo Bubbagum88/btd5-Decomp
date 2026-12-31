@@ -259,7 +259,7 @@ void CMap::LoadModifiers(JSON_PropertyReader &reader, const json_spirit::mObject
     for (size_t i = 0; i < modifiers.size(); ++i) {
       json_spirit::mValue &element = modifiers[i];
       if (element.type() == json_spirit::obj_type) {
-        const json_spirit::mObject &o = element.get_obj();
+        json_spirit::mObject &o = element.get_obj();
         IPathModifier *m = factory.Create(o, reversed);
         if (m) systems->paths->AddModifier(m);
       } else {

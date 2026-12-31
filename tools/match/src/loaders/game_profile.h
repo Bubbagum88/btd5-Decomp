@@ -75,6 +75,7 @@ struct Loadout {
 };
 
 struct SVersion {
+  SVersion() : major(0), minor(0), patch(0) {}
   SVersion(int v) {
     major = v / 10000;
     v -= major * 10000;
@@ -89,10 +90,6 @@ enum eGameMode { kModeStandard, kModeApopalypse, kModeDeflation, kModeSandbox, k
 enum eGameDifficulty { kEasy, kMedium, kHard, kImpoppable, kDifficultyNone };  // name in the binary
 enum eGameType { kStandard, kRandom, kSpecial, kChallenge, kOdyssey, kBoss, kBloonvasion, kTheCrucible, kMixNMatch };  // name in the binary
 
-class CProfileObject {
-public:
-  virtual ~CProfileObject();
-};
 
 class CGameProfile {
 public:
@@ -135,7 +132,7 @@ public:
   std::string GetMixNMatchID() const;                                            // 0x471b74
   long GetMixNMatchCycle() const;                                                // 0x471b84
 
-  CProfileObject *unknown0;
+  class CBaseTower *dummy;             // the tower GameDummy, only in The Crucible and MixNMatch
   CGameSystemPointers *systems;        // +0x8
   bool loaded;                         // +0x10
   double timePlayed;                   // +0x18

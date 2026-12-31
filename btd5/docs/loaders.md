@@ -164,3 +164,16 @@ writes it with the towers as JSON to `Game.save`, `Odyssey.save` (type 4) or `Bl
 - `GetUsableTower`: a multiplier (+0x70 of the round's rules) above 0.5 turns towers into their Pro version. Otherwise a Pro
   tower falls back to the normal one while its XP is below the first upgrade level.
 - A save that takes longer than 5 s sends a "slowSave" analytics event.
+
+`Load(type, full)` (0x45fcd8) reads the same file back; close, not yet exact. Any exception is logged and returns false.
+
+- Towers are only restored when `full` is set. A tower needs Type, Position (2 values), PopCount and Target.
+- Position is moved by the map's origin minus the saved MapOffset. Saves without MapOffset: device type 0 with version
+  major <= 3, minor <= 11 and origin x > 0 adds the origin; so does device type 1 with major <= 1.
+- A tower gets a **new random seed** (`rand()`), so a reloaded battle doesn't repeat the same random shots.
+- A saved target mode that the tower no longer allows becomes its first allowed mode.
+- Upgrades are replayed one by one through `CTowerManager::Upgrade`, not copied.
+- TempleBonusDamage is put back as a damage modifier on every shot of the tower.
+- Cooldowns: active time = cooldown - saved value, per weapon slot.
+- Banked money, bushes and creepers are put back in the first weapon of types 0x6b, 0xa2/0xa3 and 0xa4. Bird towers fire again.
+- IsInCrucible makes the event's dummy tower fire weapon 0xc4 (The Crucible) or 0xc5 (MixNMatch) at the tower.

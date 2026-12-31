@@ -7,7 +7,11 @@
 class CTouchInput;
 class CBaseButton;
 class IButtonDelegate;
-struct SButtonEvent;
+struct SButtonEvent {
+  SButtonEvent();                                  // 0x756be8
+  int unknown0, unknown4;
+  void *unknown8, *unknown10;
+};
 
 enum EButtonEvent { BUTTON_PRESSED = 1, BUTTON_RELEASED = 2, BUTTON_MOVED = 4, BUTTON_CLICKED = 8, BUTTON_LEFT = 0x10, BUTTON_OUTSIDE = 0x20 };
 // Which events of which touches go to a delegate.
@@ -54,7 +58,9 @@ public:
   virtual void SetVisibleAndEnabled();
   virtual void button19();
 
-  char pad8[0x100];
+  char pad8[0x78];
+  std::string name;                                // +0x80
+  char pad98[0x70];
 };
 class CSpriteButton : public CBaseButton, public CSprite {
 public:

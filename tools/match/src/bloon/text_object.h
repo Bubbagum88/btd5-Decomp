@@ -15,7 +15,7 @@ public:
   virtual ~CTextObject();
 #define V(n) virtual void text##n();
   V(48) V(49) V(50) V(51) V(52) V(53) V(54) V(55) V(56)
-  virtual void SetColour(const CColour &c, int unknown);
+  virtual void SetColour(const CRGBA &c, int unknown);
   V(58) V(59) V(60) V(61)
   virtual void SetText(const std::string &s);
   virtual float GetWidth();
@@ -24,6 +24,6 @@ public:
   char padc8[0x30];
   std::string text;                   // +0xf8
   char pad110[0x10];
-  CColour colour;                     // +0x120
+  CRGBA colour;                     // +0x120
   char pad128[0x80];
 };

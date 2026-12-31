@@ -53,3 +53,14 @@ bloon of the list is made: not the first, not after the last. If several are due
 - An attack that was started but not beaten in that time is skipped: `index` goes up too, without a reward.
 - The lists come from the server's settings: `bossData` with `mapSelectors`, `attackSelectors`, `rewardSelectors`
   (0x40cfe0). An event names its entry; if it is missing, the entry `default` is used.
+
+### Starting a boss fight (`CBossFightPopUp`, `tools/match/src/boss/BossFightPopUp.cpp`)
+- `BuildGamePacket` 0x60e4c4 is all that a menu needs to start one. It fills an `SGameScreenPacket`: +0x8 the attack's
+  difficulty, +0xc 0, +0x10 mode 5, +0x88 the map's name, +0xac the boss' type, +0x268 the attack's additional rules.
+- The game mode files at +0x70, in this order: `Default/Default.mode`, `Difficulty/<difficulty>.mode`, `Maps/<map>.mode`,
+  `Modes/Boss.mode`. Then `CTransitionScreen` loads the screen `GameScreen` with that packet.
+- The fight button works while the event waits for nothing (`IsWaiting` 0x40cd9c); it is checked once a minute.
+- The first time the pop-up opens, the first attack's clock starts (`Init` 0x60b2f0 writes profile +0x560 and +0x568).
+- Monkey Money shown as a reward is multiplied by the running multiplier 0x65 (0x43594c); tokens and agents are not.
+- The map's name in the pop-up is only its difficulty: text and colour from `Tracks` and `DifficultyColours` in
+  `tracklist.json` (0x60da88).

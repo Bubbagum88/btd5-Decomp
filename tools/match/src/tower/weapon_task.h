@@ -55,10 +55,13 @@ public:
   struct Source {
     struct Type {
       Type() : tower(0), weapon(0), slot(-1) {}
+      Type(unsigned long t, unsigned w) : tower(t), weapon(w), slot(-1) {}
       unsigned long tower;
       unsigned weapon;                // +0x8
       int slot;
     };
+    Source() {}
+    Source(unsigned long t, unsigned w) : type(t, w) {}
     UpgradeCounts upgrades;
     Type type;                        // +0x8
   } source;                           // +0x120

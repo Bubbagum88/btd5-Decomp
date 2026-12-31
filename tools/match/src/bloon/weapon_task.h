@@ -278,7 +278,7 @@ public:
   virtual void SetTime(float t);
   virtual void Draw();
   std::string FillIn(const std::string &s) const;  // 0xa411c8
-  void SetUpText(const boost::shared_ptr<CFont> &font, const std::string &s, const CColour &colour);  // 0xa413b4
+  void SetUpText(const boost::shared_ptr<CFont> &font, const std::string &s, const CRGBA &colour);  // 0xa413b4
   void SetIcon(const std::string &texture, const std::string &sprite);  // 0xa415a8
   void SetText(const std::string &s);              // 0xa4168c
 
@@ -659,7 +659,7 @@ public:
 // A line through points, each with a width.
 class CThickLines : public CBasePositionableObject {
 public:
-  CThickLines(const Vec2 &at, const CColour &colour);  // 0xc8e8b0
+  CThickLines(const Vec2 &at, const CRGBA &colour);  // 0xc8e8b0
   virtual ~CThickLines();                              // 0xc8eaac
   virtual void Draw(int pass);                         // 0xc8f844
   virtual void lines48();
@@ -674,7 +674,7 @@ public:
   void Clear();                                        // 0xc8ebf4
   void Build();                                        // 0xc8e97c
   void SetInfo(SSpriteInfo *i) { info = i; }
-  void SetColour(const CColour &colour);               // 0xc8ec1c, of the built line
+  void SetColour(const CRGBA &colour);               // 0xc8ec1c, of the built line
 
   struct Point {
     Vec2 at;
@@ -799,7 +799,7 @@ public:
   bool removesTower;                  // +0x1ba, that fired
   bool playerPlaces;                  // +0x1bb
   size_t leftUpgrades, rightUpgrades;  // +0x1c0
-  CColour colour;                     // +0x1d0
+  CRGBA colour;                     // +0x1d0
 };
 
 // Changes the numbers of the towers around as long as its own tower stands.
