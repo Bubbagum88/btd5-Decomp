@@ -90,12 +90,28 @@ enum BuildBlocker {
 BuildingId HashBuildingId(const std::string &name);   // 0x788180
 const std::string &BuildingNameFromId(const BuildingId &id);      // 0x788234
 
+// Points packed in a building. The compiler's code needs fields like these; the types are ours.
+struct ShortPoint { short x, y; };
+struct BytePoint { unsigned short x : 8, y : 8; };
+struct WidePoint {
+  bool operator==(const GridPoint &o) const { return x == o.x && y == o.y; }
+  long x : 32, y : 32;
+};
+inline WidePoint Unpack(const BytePoint &p) {
+  WidePoint v;
+  v.x = (signed char)p.x;
+  v.y = (signed char)p.y;
+  return v;
+}
+
 struct Building {
   CBuildingDefinition *def;
   unsigned long lastCollected;   // +0x8, seconds
   unsigned long start, end;       // +0x10, seconds
   BuildingId id;                 // +0x20
-  char pad24[7];
+  ShortPoint cell;               // +0x24
+  BytePoint turn;                // +0x28, one of g_turns
+  signed char configuration;     // +0x2a, how a path joins its neighbours
   signed char level;             // +0x2b
   struct { unsigned char path : 4, tier : 4; } research;  // +0x2c
   unsigned char built : 1, damaged : 1, improving : 1, researching : 1, upgrading : 1,
@@ -129,13 +145,38 @@ enum BuildingFilter {   // our names, for CityState::FindBuilding
   kNotBuilt, kDamaged, kWorking, kImproving, kWorking2, kBuilt
 };
 
-// Which object stands on each cell of the map. The name is ours.
+// Something that stands on a cell of the map. Name and members ours.
+enum CityObjectType { kObjectProp = 1, kObjectBuilding = 2, kObjectOther = 4 };
+struct CityObject {
+  Vec2 offset;
+  char pad8[8];
+  class CBaseSprite *sprite;     // +0x10
+  char pad18[8];
+  unsigned short flags;          // +0x20, 4 = solid
+  unsigned char type;            // +0x22
+  char pad23[5];
+  Building *building;            // +0x28
+  char pad30[0x24];
+  int state;                     // +0x54, for props: 3 = a decoration
+};
+
+// Which objects stand on each cell of the map, four cells to a tile. The name is ours.
 class CObjectCells {
 public:
-  class CBasePositionableObject *Find(const GridPoint &cell, const GridPoint &size, bool solid, bool unknown) const;   // 0x8f460c
-  std::vector<class CBasePositionableObject *> cells;
-  unsigned short width;                                // +0x18
+  // The first object in the area with one of the flags of any (0 = no test) and none of the flags of none.
+  CityObject *Find(const GridPoint &cell, const GridPoint &size, unsigned any, unsigned none) const;   // 0x8f460c
+  bool FindSolidBuilding(const GridPoint &cell, const GridPoint &size, Building **found) const;       // 0x8f4d74
+  bool HasFence(const GridPoint &cell, const GridPoint &size, const GridPoint &turn) const;           // 0x8f4e44
+  bool HasFenceInside(const GridPoint &cell, const GridPoint &size) const;                            // 0x8f4f80
+  std::vector<std::vector<CityObject *> > cells;
+  unsigned short width, height;                        // +0x18, cells
+  unsigned short cellSize;                             // +0x1c, pixels
 };
+CityObject *FindObjectOf(const std::vector<CityObject *> &objects, const Building *b);   // 0x8f488c
+std::vector<Building *> BuildingsOf(const std::vector<CityObject *> &objects);           // 0x8f4c3c
+unsigned short PathConfiguration(const GridPoint &cell, const CObjectCells &cells);      // 0x8f5330
+int TurnToIndex(const GridPoint &turn);                                                  // 0x8f3e18
+const GridPoint TurnFromIndex(unsigned index);                                           // 0x8f3eb8
 
 struct CityState : CTileGrid {
   int CountFinishedTimers() const;                     // 0x713e14
