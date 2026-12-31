@@ -10,6 +10,7 @@
 // MATCH 0x746164 _ZN21CBoundingGeometryBaseD2Ev
 // MATCH 0x746168 _ZN15AABoundingBox2DD0Ev
 // MATCH 0x74616c _ZNK15AABoundingBox2D7GetKindEv
+// MATCH 0x745b18 _ZN15AABoundingBox2D3SetEffff
 // The rectangle that others can hit.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
@@ -79,6 +80,13 @@ bool AABoundingBox2D::MeetsRay(const SRay &ray, float &along, Vec2 &normal) cons
 bool AABoundingBox2D::Contains(const Vec2 &p) const { return p.x > left && p.x < right && p.y > top && p.y < bottom; }
 
 // The original does the four products one by one, here they are one vector operation.
+void AABoundingBox2D::Set(float l, float r, float t, float b) {
+  left = l;
+  right = r;
+  top = t;
+  bottom = b;
+}
+
 CBoundingGeometryBase *AABoundingBox2D::GetScaled(CVec2 scale, CBoundingGeometryBase *into) {
   if (!into) return new AABoundingBox2D(scale.x * left, scale.x * right, scale.y * top, scale.y * bottom);
   AABoundingBox2D *shape = dynamic_cast<AABoundingBox2D *>(into);
