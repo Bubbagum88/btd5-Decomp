@@ -187,6 +187,25 @@ game wait for the socket itself, for `network.custom_connect_timeout` seconds (d
   `BuildTime`, `Levels[0]`, `Levels[1]`, `BloonSetType`, `WaveID`, `IsCamo`, `IsRegen`.
 * The exact source is `tools/match/src/net/`.
 
+## Packets of the newer network code
+
+All three read from one ring buffer of 65,535 bytes per connection (`CRingBuffer`: last, first and next index, 0x10000 bytes, a
+recursive mutex). A packet that isn't complete yet puts the read position back and waits. Sources: `net/KIWI.cpp`, `net/NKMulti.cpp`.
+
+* `KIWI` (0x7b6350, 0x7b697c): `KIWI`, the data, `FN`. As in the old code the data isn't escaped.
+* `NKMulti::V1` (0x808320, 0x808c48): `NKMlt`, version byte 1, u16 length, the data, `Fn`. A wrong version, a length of 0 or above
+  0x8000, or a missing `Fn` drops everything in the buffer.
+* `NKMulti::V2` (0x8090e4): `NKMlt`, a flags byte, then by its low two bits:
+
+| Kind | Bits | After the flags byte | Packed by |
+|---|---|---|---|
+| Handshake | 0 | version byte 2, u16 length, session (at most 0x200 bytes), then sequence and acknowledged unless bit 0x10 is set (a new session) | 0x809980 |
+| Reconnect | 1 | u32 sequence, u32 acknowledged | 0x809c2c |
+| Message | 2 | sequence and acknowledged unless bit 0x10 is set (unreliable), u16 length (1 to 0x8000), the data | 0x809e64, 0x809fbc |
+| Acknowledge | 3 | u32 acknowledged | 0x809d4c |
+
+Numbers are little endian. There is no end mark and no checksum in V2.
+
 ## Open
 
 * Type 41 (type only; the ally slider drops a pending entry) and the remaining field meanings.

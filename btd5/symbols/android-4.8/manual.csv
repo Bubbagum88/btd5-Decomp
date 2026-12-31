@@ -1939,3 +1939,19 @@ addr,name,level
 0x7c670c,nkstd::thread_interrupted::~thread_interrupted,documented
 0x7c6724,nkstd::thread_interrupted::what,documented
 0x7c8d58,boost_asio_detail_posix_thread_function,documented
+0x7b6350,KIWI::DecodeNextMessage,documented
+0x7b66f4,CRingBuffer<unsigned char; 65535ul>::Search,documented
+0x7b697c,KIWI::Encode,documented
+0x807d58,NKMulti::V1::DecodeNextMessage,documented
+0x808140,NKMulti::V1::Dump,documented
+0x808320,NKMulti::V1::DecodeNextMessage,documented
+0x8088c4,CRingBuffer<unsigned char; 65535ul>::Seek,documented
+0x80892c,NKMulti::V1::Dump,documented
+0x808b90,CRingBuffer<unsigned char; 65535ul>::Discard,documented
+0x808c48,NKMulti::V1::Encode,documented
+0x808f24,NKMulti::V2::Read,documented
+0x809980,NKMulti::V2::EncodeHandshake,documented
+0x809c2c,NKMulti::V2::EncodeReconnect,documented
+0x809d4c,NKMulti::V2::EncodeAcknowledge,documented
+0x809e64,NKMulti::V2::EncodeMessage,documented
+0x809fbc,NKMulti::V2::EncodeUnreliable,documented
