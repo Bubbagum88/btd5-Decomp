@@ -14,14 +14,32 @@ size_t HashString(const char *s, size_t basis, size_t prime);  // 0x83d424
 struct SPlainVec2 {
   float x, y;
 };
+// A picture in a texture.
 struct SSpriteInfo {
-  void *unknown0;
+  struct SPlace {
+    float x, y;
+  };
+
+  SSpriteInfo()
+      : next(0), texture(0), textureWidth(0), textureHeight(0), x(0), y(0), frameWidth(0), frameHeight(0), width(0),
+        height(0), partWidth(0), partHeight(0), quad(), triangles(), anchorX(0), anchorY(0), uses(0) {}
+  SSpriteInfo(const SSpriteInfo &o);   // 0x838510, without the name, the anchor and the uses
+  void Rotate(unsigned quarters);         // 0x8386dc
+
+  SSpriteInfo *next;                   // another one to use in place of this one
   CTexture *texture;
-  char pad10[0x18];
+  unsigned textureWidth, textureHeight;  // +0x10
+  float x, y;                          // +0x18
+  float frameWidth, frameHeight;       // +0x20
   float width, height;                 // +0x28
-  char pad30[0x58];
-  std::vector<SPlainVec2> corners;     // +0x88, places of the vertices
-  std::vector<SPlainVec2> inTexture;   // +0xa0
+  float partWidth, partHeight;         // +0x30, of the texture
+  SPlace quad[4];                        // +0x38, places in the texture: top left, bottom left, top right, bottom right
+  SPlace triangles[6];                   // +0x58, the same as two triangles
+  std::vector<Vec2> corners;     // +0x88, places of the vertices
+  std::vector<Vec2> inTexture;   // +0xa0
+  std::string name;                    // +0xb8
+  float anchorX, anchorY;              // +0xd0
+  int uses;                            // +0xd8
 };
 
 class CRenderableTextureObject : public CBasePositionableObject {

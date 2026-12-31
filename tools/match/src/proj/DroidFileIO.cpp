@@ -1,6 +1,5 @@
 // BTD5
 // MATCH 0x7457f0 _ZN7_JNIEnv16CallObjectMethodEP8_jobjectP10_jmethodIDz
-// MATCH 0x75a714 _ZN11CBaseFileIO9CheckPathERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x77f7a4 _GLOBAL__sub_I_DroidFileIO.cpp
 // MATCH 0x77f904 _ZN11DroidFileIOC2Ev
 // MATCH 0x77fcd4 _ZN11DroidFileIO10MakeFolderERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE

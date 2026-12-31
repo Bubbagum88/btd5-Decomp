@@ -54,7 +54,7 @@
 
 class CEventManager {
 public:
-  void Post(IEvent *event);                // 0x799920
+  void Send(IEvent *event);                // 0x799920
 };
 
 extern bool g_checkParentsVisible;         // reached through 0xb5dba0
@@ -188,15 +188,15 @@ void CCompoundSprite::RecalculateExtents(bool onlyVisible) {
 }
 
 void CCompoundSprite::OnTimedEvent(const STimedEvent &event) {
-  if (events && event.type == "TimedEvent") events->Post(new CAnimationTimedEvent(this, event.name.c_str()));
+  if (events && event.type == "TimedEvent") events->Send(new CAnimationTimedEvent(this, event.name.c_str()));
 }
 
 void CCompoundSprite::OnEnded() {
-  if (events) events->Post(new CAnimationEndedEvent(this));
+  if (events) events->Send(new CAnimationEndedEvent(this));
 }
 
 void CCompoundSprite::OnLooped() {
-  if (events) events->Post(new CAnimationLoopedEvent(this));
+  if (events) events->Send(new CAnimationLoopedEvent(this));
 }
 
 void CCompoundSprite::LoopFrom(float time) {

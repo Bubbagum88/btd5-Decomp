@@ -263,6 +263,6 @@ bool CSprite::HasSprite() {
 }
 
 void CSprite::UpdateVertices() {
-  for (unsigned i = 0; i < count; ++i) (SPlainVec2 &)vertices[i] = info->corners[i];
+  for (unsigned i = 0; i < count; ++i) (SPlainVec2 &)vertices[i] = (const SPlainVec2 &)info->corners[i];
   SetVerts();
 }

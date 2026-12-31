@@ -24,7 +24,7 @@ private:
     vertices[n].y = at.y;
     vertices[n].colour.value = c;
     if (info) {
-      (SPlainVec2 &)vertices[n].u = info->inTexture[(n + 1) % 6];
+      (SPlainVec2 &)vertices[n].u = (const SPlainVec2 &)info->inTexture[(n + 1) % 6];
     } else {
       vertices[n].u = 0;
       vertices[n].v = 0;
