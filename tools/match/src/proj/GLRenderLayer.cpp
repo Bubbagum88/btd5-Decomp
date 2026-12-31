@@ -1,10 +1,5 @@
 // BTD5
-// MATCH 0x39c7f8 _ZN6IEventD2Ev
-// MATCH 0x39c800 _ZN6IEvent7CanWaitEv
 // MATCH 0x6f5728 _ZNSt6__ndk16vectorIjNS_9allocatorIjEEE8__appendEm
-// NEAR  0x78b8f8 _ZN13GLRenderLayer10CheckErrorEv
-// MATCH 0x78b908 _ZN13GLRenderLayer8Command5EPv
-// MATCH 0x78b90c _ZN13GLRenderLayer8Command6Eb
 // MATCH 0x7a095c __cxx_global_array_dtor
 // MATCH 0x7a0ba4 _GLOBAL__sub_I_GLRenderLayer.cpp
 // MATCH 0x7a140c _ZN13GLRenderLayerC2Ev
@@ -614,7 +609,7 @@ void GLRenderLayer::ReadLimits() {
   GLint size;
   glGetIntegerv(GL_MAX_TEXTURE_SIZE, &size);
   CScreen *screen = CScreen::Instance();
-  screen->unknown10 = size;
+  screen->largestTexture = size;
   GLint texture = 0;
   glGetIntegerv(GL_ACTIVE_TEXTURE, &texture);
   activeTexture = texture;

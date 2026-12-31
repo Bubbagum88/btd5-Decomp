@@ -176,7 +176,7 @@ void CTextureManager::PrepareTextures(const std::string &folder, ticpp::Element 
         else
           texture->wraps = 0;
         if (format == "RGB_565")
-          texture->format = 5;
+          texture->format = RGB_565;
         else if (format != "")
           REPORT(0xb3, "Unhandled target format: '%s'.", format.c_str());
       }
@@ -355,7 +355,7 @@ void CTextureManager::PrepareSpriteInfo(const std::string &folder, ticpp::Elemen
   CTexture *texture = AddTexture(folder, name, name, kind, premultiplies, files->assets);
   if (texture) {
     if (format == "RGB_565")
-      texture->format = 5;
+      texture->format = RGB_565;
     else if (format != "")
       REPORT(0x10d, "Unhandled target format: '%s'.", format.c_str());
   }
@@ -714,13 +714,13 @@ void CTextureManager::ParseSpriteXmlDoc(std::string &folder, ticpp::Document &do
           std::string format;
           e->GetAttribute("target_format", &format, false);
           if (format == "RGB_565") {
-            texture->format = 5;
+            texture->format = RGB_565;
           } else if (format == "") {
             if (compact) {
               if (texture->type == FORMAT_PNG || texture->type == FORMAT_JPNG)
                 texture->format = 2;
               else if (texture->type == FORMAT_JPG)
-                texture->format = 5;
+                texture->format = RGB_565;
             }
           } else {
             REPORT(0x6d4, "Unhandled target format: '%s'.", format.c_str());

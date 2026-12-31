@@ -12,7 +12,7 @@ public:
   static CScreen *Instance();   // 0x7a4e2c
 
   int unknown0, unknown4, unknown8, unknownc;
-  int unknown10;
+  int largestTexture;           // +0x10
   float unknown14, unknown18, unknown1c, unknown20;
   float unknown24;
   float unknown28;

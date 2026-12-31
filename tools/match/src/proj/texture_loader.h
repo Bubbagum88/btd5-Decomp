@@ -6,7 +6,7 @@
 #include "file_io.h"
 #include "texture.h"
 
-enum eTextureEvent {
+enum eTextureLoaderEvent {
   TEXTURE_READY = 0,
   TEXTURE_FAILED = 1,
   TEXTURE_UNLOADED = 2,
@@ -18,7 +18,7 @@ enum eTextureEvent {
 class ITextureListener {
 public:
   virtual ~ITextureListener() {}
-  virtual void OnTexture(eTextureEvent event, CTexture *texture) = 0;
+  virtual void TextureEvent(eTextureLoaderEvent event, CTexture *texture) = 0;
 };
 
 class CTextureLoader {
@@ -32,7 +32,7 @@ public:
   virtual void OnThreadStart();                              // 0x847cd0
   virtual void OnThreadEnd();                                // 0x847cd4
   void Process();                                            // 0x846ddc
-  void Tell(eTextureEvent event, CTexture *texture);         // 0x847074
+  void Tell(eTextureLoaderEvent event, CTexture *texture);         // 0x847074
   void Load(CTexture *texture);                              // 0x847120
   bool LoadTexture(CTexture *texture, CFilePolicy &policy);  // 0x84712c
   void LoadEmpty(CTexture *texture);                         // 0x847568

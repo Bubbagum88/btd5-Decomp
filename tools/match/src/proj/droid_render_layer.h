@@ -31,7 +31,7 @@ struct SUnknownSystems {
 struct SRenderSystems : public SUnknownSystems, public SShaderSystems {};
 
 extern bool usesWholeWindow;       // 0xbe87b0, draws under a cut-out of the screen too
-extern bool graphicsReady;         // 0xc00470
+extern bool supportsAnySize;         // 0xc00470
 
 class DroidRenderLayer : public GLRenderLayer {
 public:

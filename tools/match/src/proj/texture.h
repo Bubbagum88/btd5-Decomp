@@ -1,6 +1,7 @@
 // A picture for the graphics card. CTexture is in the binary, the rest of the names is ours.
 #pragma once
 #include <string>
+#include "pixel_conversion.h"
 
 enum eTextureSize { QUALITY_NONE, QUALITY_LOW, QUALITY_HIGH, QUALITY_TABLET, QUALITY_ULTRA };
 enum eTextureType { FORMAT_PNG, FORMAT_PVR, FORMAT_JPG, FORMAT_JPNG, FORMAT_EMPTY };
@@ -39,7 +40,7 @@ public:
   void SetId(int id);                 // 0x846098, a texture without an id of its own takes the one of `shared`
 
   int unknownc;
-  int width, height;                  // +0x10
+  uint32 width, height;               // +0x10
   std::string name;                   // +0x18
   std::string path;                   // +0x30
   int type;                           // +0x48, eTextureType
@@ -53,6 +54,7 @@ public:
   bool keepsPixels, unknown71;        // +0x70
   bool premultiply;                   // +0x72
   int wraps;                          // +0x74
-  int unknown78, format;              // +0x78
+  ePixelFormat pixelFormat;           // +0x78, of the pixels
+  ePixelFormat format;                // +0x7c, that the card gets
   CTexture *shared;                   // +0x80
 };

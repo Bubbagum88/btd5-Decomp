@@ -1,15 +1,5 @@
 // BTD5
 // MATCH 0x361010 _ZNK23CBasePositionableObject16GetTotalPositionEv
-// MATCH 0x36cbbc _ZN24CRenderableTextureObject9SetAnchorEi
-// MATCH 0x36cbcc _ZN24CRenderableTextureObject10SetAnchorYEi
-// MATCH 0x36cbdc _ZN24CRenderableTextureObject10SetAnchorsEii
-// MATCH 0x36cbec _ZNK24CRenderableTextureObject7GetMinXEv
-// MATCH 0x36cc34 _ZNK24CRenderableTextureObject7GetMinYEv
-// MATCH 0x36cc7c _ZNK24CRenderableTextureObject7GetMaxXEv
-// MATCH 0x36ccc4 _ZNK24CRenderableTextureObject7GetMaxYEv
-// MATCH 0x36cd0c _ZNK24CRenderableTextureObject10GetTopLeftEv
-// MATCH 0x36cd58 _ZNK24CRenderableTextureObject14GetBottomRightEv
-// MATCH 0x36cda4 _ZN24CRenderableTextureObject9SetShaderEm
 // MATCH 0x82b5dc _GLOBAL__sub_I_RenderableTextureObject.cpp
 // MATCH 0x82b73c _ZN24CRenderableTextureObjectC2Ev
 // MATCH 0x82b788 _ZN24CRenderableTextureObjectD2Ev

@@ -16,7 +16,7 @@
 
 CTexture::CTexture()
     : width(0), height(0), name(""), type(FORMAT_PNG), loading(0), unknown50(0), pixels(0), folder(3), id(0), size(0), keepsPixels(false),
-      premultiply(false), wraps(0), unknown78(1), format(1), shared(0) {}
+      premultiply(false), wraps(0), pixelFormat(RGBA_8888), format(RGBA_8888), shared(0) {}
 
 CTexture::~CTexture() {
   if (pixels) {

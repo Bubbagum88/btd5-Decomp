@@ -1,42 +1,4 @@
 // BTD5
-// NEAR  0x3612ec _ZN5boost16exception_detail27get_static_exception_objectINS0_10bad_alloc_EEENS_13exception_ptrEv
-// NEAR  0x361610 _ZN5boost16exception_detail27get_static_exception_objectINS0_14bad_exception_EEENS_13exception_ptrEv
-// MATCH 0x361a34 _ZN5boost16exception_detail10clone_implINS0_10bad_alloc_EED1Ev
-// MATCH 0x361a7c _ZN5boost16exception_detail10bad_alloc_D2Ev
-// MATCH 0x361ac4 _ZN5boost16exception_detail10bad_alloc_D0Ev
-// MATCH 0x361b08 _ZThn40_N5boost16exception_detail10bad_alloc_D1Ev
-// MATCH 0x361b4c _ZThn40_N5boost16exception_detail10bad_alloc_D0Ev
-// MATCH 0x361cb0 _ZN5boost16exception_detail10clone_implINS0_10bad_alloc_EED0Ev
-// MATCH 0x361cf4 _ZNK5boost16exception_detail10clone_implINS0_10bad_alloc_EE5cloneEv
-// MATCH 0x361db0 _ZNK5boost16exception_detail10clone_implINS0_10bad_alloc_EE7rethrowEv
-// MATCH 0x361dfc _ZThn40_N5boost16exception_detail10clone_implINS0_10bad_alloc_EED1Ev
-// MATCH 0x361e40 _ZThn40_N5boost16exception_detail10clone_implINS0_10bad_alloc_EED0Ev
-// MATCH 0x361e80 _ZTv0_n24_NK5boost16exception_detail10clone_implINS0_10bad_alloc_EE5cloneEv
-// MATCH 0x361f6c _ZTv0_n32_NK5boost16exception_detail10clone_implINS0_10bad_alloc_EE7rethrowEv
-// MATCH 0x361fc0 _ZTv0_n40_N5boost16exception_detail10clone_implINS0_10bad_alloc_EED1Ev
-// MATCH 0x362010 _ZTv0_n40_N5boost16exception_detail10clone_implINS0_10bad_alloc_EED0Ev
-// MATCH 0x3620c8 _ZN5boost6detail17sp_counted_impl_pINS_16exception_detail10clone_implINS2_10bad_alloc_EEEED0Ev
-// MATCH 0x3620cc _ZN5boost6detail17sp_counted_impl_pINS_16exception_detail10clone_implINS2_10bad_alloc_EEEE7disposeEv
-// MATCH 0x3620f0 _ZN5boost6detail17sp_counted_impl_pINS_16exception_detail10clone_implINS2_10bad_alloc_EEEE11get_deleterERKSt9type_info
-// MATCH 0x3620f8 _ZN5boost6detail17sp_counted_impl_pINS_16exception_detail10clone_implINS2_10bad_alloc_EEEE19get_untyped_deleterEv
-// MATCH 0x362214 _ZN5boost16exception_detail10clone_implINS0_14bad_exception_EED1Ev
-// MATCH 0x36225c _ZN5boost16exception_detail14bad_exception_D2Ev
-// MATCH 0x3622a4 _ZN5boost16exception_detail14bad_exception_D0Ev
-// MATCH 0x3622e8 _ZThn40_N5boost16exception_detail14bad_exception_D1Ev
-// MATCH 0x36232c _ZThn40_N5boost16exception_detail14bad_exception_D0Ev
-// MATCH 0x36236c _ZN5boost16exception_detail10clone_implINS0_14bad_exception_EED0Ev
-// MATCH 0x3623b0 _ZNK5boost16exception_detail10clone_implINS0_14bad_exception_EE5cloneEv
-// MATCH 0x36246c _ZNK5boost16exception_detail10clone_implINS0_14bad_exception_EE7rethrowEv
-// MATCH 0x3624b8 _ZThn40_N5boost16exception_detail10clone_implINS0_14bad_exception_EED1Ev
-// MATCH 0x3624fc _ZThn40_N5boost16exception_detail10clone_implINS0_14bad_exception_EED0Ev
-// MATCH 0x36253c _ZTv0_n24_NK5boost16exception_detail10clone_implINS0_14bad_exception_EE5cloneEv
-// MATCH 0x362628 _ZTv0_n32_NK5boost16exception_detail10clone_implINS0_14bad_exception_EE7rethrowEv
-// MATCH 0x36267c _ZTv0_n40_N5boost16exception_detail10clone_implINS0_14bad_exception_EED1Ev
-// MATCH 0x3626cc _ZTv0_n40_N5boost16exception_detail10clone_implINS0_14bad_exception_EED0Ev
-// MATCH 0x362718 _ZN5boost6detail17sp_counted_impl_pINS_16exception_detail10clone_implINS2_14bad_exception_EEEED0Ev
-// MATCH 0x36271c _ZN5boost6detail17sp_counted_impl_pINS_16exception_detail10clone_implINS2_14bad_exception_EEEE7disposeEv
-// MATCH 0x362734 _ZN5boost6detail17sp_counted_impl_pINS_16exception_detail10clone_implINS2_14bad_exception_EEEE11get_deleterERKSt9type_info
-// MATCH 0x36273c _ZN5boost6detail17sp_counted_impl_pINS_16exception_detail10clone_implINS2_14bad_exception_EEEE19get_untyped_deleterEv
 // MATCH 0x3a4b10 _ZN5boost11unique_lockINS_5mutexEED2Ev
 // MATCH 0x3a7fe4 _ZN5boost11unique_lockINS_5mutexEE4lockEv
 // MATCH 0x3d45c0 _ZN5boost5mutexD2Ev
@@ -55,7 +17,7 @@
 // MATCH 0x846bec _ZN14CTextureLoader11StartThreadEv
 // MATCH 0x846d34 _ZN14CTextureLoader3AddEP8CTexture
 // MATCH 0x846ddc _ZN14CTextureLoader7ProcessEv
-// MATCH 0x847074 _ZN14CTextureLoader4TellE13eTextureEventP8CTexture
+// MATCH 0x847074 _ZN14CTextureLoader4TellE19eTextureLoaderEventP8CTexture
 // MATCH 0x847120 _ZN14CTextureLoader4LoadEP8CTexture
 // MATCH 0x84712c _ZN14CTextureLoader11LoadTextureEP8CTextureR11CFilePolicy
 // MATCH 0x847568 _ZN14CTextureLoader9LoadEmptyEP8CTexture
@@ -155,9 +117,9 @@ CTexture *texture = *i;
       ++i; break;
     }
 }
-}void CTextureLoader::Tell(eTextureEvent event, CTexture *texture) {
+}void CTextureLoader::Tell(eTextureLoaderEvent event, CTexture *texture) {
   boost::unique_lock<boost::mutex> lock(listenerMutex);
-  for (std::list<ITextureListener *>::iterator i = listeners.begin(); i != listeners.end(); ++i) (*i)->OnTexture(event, texture);
+  for (std::list<ITextureListener *>::iterator i = listeners.begin(); i != listeners.end(); ++i) (*i)->TextureEvent(event, texture);
 }
 
 void CTextureLoader::Load(CTexture *texture) { LoadTexture(texture, files->assets); }
