@@ -152,3 +152,12 @@ and closes; "no" and the close button only close.
 - Two more buttons restore one side from nothing (texts `0x80`/`0x81` for the cloud, `0x82`/`0x83` for the device).
   Restoring the device writes an empty profile to `Profile.save`, resets the daily quests and loads it (`0x6b0bb8`).
 - `Init` (`0x6adcdc`) and the functions that fill the cards (`0x6ae848`, `0x6afcac`) are not matched yet.
+
+## Game choice after "Play" (`CGameSelectPopup`, `src/menu/GameSelectPopup.cpp`)
+- The bloons of the quick game (`CQuickPlayBloons`) sit over the pop-up. They take touches only while the pop-up is open
+  and they are neither held nor popping (`0x662314`), and the back button does nothing while they are (`0x663f40`).
+- Popping them starts the quick game. If `Game.save` exists, it first asks about the saved game (texts 96 and 97,
+  `0x660a58`); otherwise it starts a new game and closes (`0x6608fc`).
+- Other yes/no and OK boxes: texts 96/98 (`0x661714`), 336/337 (`0x6618fc`) and 319/320 (`0x66206c`, both OK only).
+- While the Odyssey is about to end, its button gets a "new" sash with "!" at (25, -25), at 0.65 scale (`0x6623ac`).
+- `Init` (`0x65db10`), the button handler (`0x662668`), `0x660450`, `0x660c40` and `0x661aec` are not matched yet.
