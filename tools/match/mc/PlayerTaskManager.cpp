@@ -8,6 +8,7 @@
 // MATCH 0x757988 _ZN18CPlayerTaskManager14CompleteQuestsEb
 // MATCH 0x759254 _ZN18CPlayerTaskManager3AddEP6CQuest
 // MATCH 0x758904 _ZN18CPlayerTaskManager17CheckAchievementsEv
+// NEAR  0x758e18 _ZNK18CPlayerTaskManager10IsPossibleEPK6CQuest
 // MATCH 0x757344 _ZN18CPlayerTaskManager11HandleEventEP16CCityLoadedEventRb
 // MATCH 0x757350 _ZN18CPlayerTaskManager11HandleEventEP24CCityPlacedBuildingEventRb
 // MATCH 0x7575e8 _ZN18CPlayerTaskManager11HandleEventEP22CBuildingBuildCompleteRb
@@ -90,7 +91,8 @@
 // MATCH 0x75789c _ZThn288_N18CPlayerTaskManager11HandleEventEP16CUsedTowersEventRb
 // MATCH 0x7578c0 _ZThn304_N18CPlayerTaskManager11HandleEventEP18CEventActorClickedRb
 // MATCH 0x7578e4 _ZThn320_N18CPlayerTaskManager11HandleEventEP17CFireworkLaunchedRb
-#include "bloon.h"
+#include "game_event.h"
+#include "buildings.h"
 #include "events.h"
 #include "profile.h"
 #include "report.h"
@@ -152,7 +154,10 @@ struct CQuest {
   std::string Id() const { return id; }
   bool IsComplete() const;      // 0x7a38a0
   void Start();                 // 0x7a385c
-  char pad28[0x98];
+  std::string requiredQuest;   // +0x28
+  char pad40[0x18];
+  std::string requirement;     // +0x58
+  char pad70[0x50];
   std::vector<QuestGoal *> goals;  // +0xc0
   QuestGoal *GetGoal(int i) const { return goals[i]; }
 };
@@ -216,10 +221,11 @@ public:
   void Clear();                                    // 0x754750
   void Add(CQuest *q);                             // 0x759254
   void CheckAchievements();                        // 0x758904
+  bool IsPossible(const CQuest *q) const;          // 0x758e18
   void CompleteQuests(bool changedAnyway);         // 0x757988
   void Count(int kind, IEvent *event);             // 0x7573a0
 
-  BattleSystems *systems;                          // +0x150
+  GameSystems *systems;                            // +0x150
   std::list<CQuest *> quests;                      // +0x158
   std::vector<CQuest *> all;                      // +0x170, owns them
   std::vector<CAchievement *> achievements;       // +0x188
@@ -289,7 +295,7 @@ void CPlayerTaskManager::CompleteQuests(bool changedAnyway) {
     p->cities[p->currentCity].CompleteQuest(q->Id());
     i = quests.erase(i);
     CQuestCompleteEvent *e = new CQuestCompleteEvent(q->Id());
-    systems->events->Send(e);
+    systems->bus->Send(e);
     Reporter::Get()->Send(ReportEvent("questComplete") << "quest_name" << q->Id() << "city_level" << systems->profile->CityLevel(),
                           1, 0, 2);
     completed = true;
@@ -299,8 +305,10 @@ void CPlayerTaskManager::CompleteQuests(bool changedAnyway) {
   }
   if (!completed && !changedAnyway) return;
   systems->profile->Save(0);
-  systems->events->Send(new CQuestsUpdatedEvent());
+  systems->bus->Send(new CQuestsUpdatedEvent());
 }
+
+static inline bool Built(CCityManager *city, const std::string &name) { return city->CountBuiltBuildings(HashBuildingId(name)) > 0; }
 
 void CPlayerTaskManager::Add(CQuest *q) {
   CPlayerProfile *p = systems->profile;
@@ -326,10 +334,25 @@ void CPlayerTaskManager::CheckAchievements() {
     achievements[i]->Update();
     if (achievements[i]->IsComplete() && !systems->profile->IsAchievementViewed(achievements[i]->Name())) {
       CAchievementCompleteEvent *e = new CAchievementCompleteEvent(achievements[i]->Name());
-      systems->events->Send(e);
+      systems->bus->Send(e);
       Reporter::Get()->Send(ReportEvent("unlockAchievement") << "achievement_name" << achievements[i]->Name(), 1, 0, 2);
     }
   }
+}
+
+bool CPlayerTaskManager::IsPossible(const CQuest *q) const {
+  std::string what = q->requirement;
+  CCityManager *city = systems->cityManager;
+  if (what == "MonkeyAcademy") return Built(city, "MonkeyAcademy");
+  if (what == "Sub2SpacesAway") return city->CanReachSpecial(11);
+  if (what == "FinishedDefending") return *(int *)((char *)city + 0xd8) == 1;
+  if (what == "TreasureChestVisible") return city->SeesChest();
+  if (what == "SpecialTerrainVisible") return city->SeesSpecial();
+  if (what == "Bloonchipper2SpacesAway") return city->CanReachSpecial(10);
+  if (what == "BoomerangInstitute") return Built(city, "BoomerangInstitute");
+  if (what == "Engineer2SpacesAway") return city->CanReachSpecial(12);
+  if (what == "Helipilot2SpacesAway") return city->CanReachSpecial(9);
+  return false;
 }
 
 void CPlayerTaskManager::Refresh() {

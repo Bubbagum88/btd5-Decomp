@@ -93,6 +93,7 @@ Same logic, not the same bytes yet (`NEAR`):
 
 | Function | Words that differ |
 |---|---|
+| `CPlayerTaskManager::IsPossible` 0x758e18 | 22 words, two stack slots are swapped |
 | `CAircraftManager::Steer` 0x7042f4 | 52 of 88, the loop and the rectangle test are laid out differently |
 | `CBasePositionableObject::Draw` 0xb7000c | 9 of 22, the compiler puts the tail call after the return |
 | `CBasePositionableObject::SetParent` 0xb70340 | the original tests the bool with a separate `and` |
