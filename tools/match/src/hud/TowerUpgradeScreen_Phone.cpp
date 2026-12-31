@@ -280,7 +280,7 @@ void CTowerUpgradeScreen_Phone::Init(IScreenData *d) {
   } else {
     nameText->FitWidth(nameBox->GetScaledWidth() - margin * 3, 0);
   }
-  SetupButtonCentered("Sell", &sellButton, &root, Vec2(-5, SCREEN->height - 37), "in_game_hud", "sell_box", 2, 4, true);
+  SetupButtonCentered("Sell", &sellButton, &root, Vec2(-5, SCREEN->height - 37), "in_game_hud", "sell_box", RIGHT_EDGE, BOTTOM_EDGE, true);
   SetupFontObject(&sellText, sellButton, blackFont, Vec2(0, 0), 0, 0, "", CColour(255, 255, 255, 255));
   sellButton->AddDelegate(SButtonDelegate(0xf, SButtonEvent::CLICKED, this));
   if (systems->rules->roundsToLive != -1) {

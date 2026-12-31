@@ -56,7 +56,7 @@ public:
   virtual float GetLineWidth(int line) const;      // 0x845568
   void Build() { RefreshVertices(); }
 
-  static std::string ErrorAndFixIfInvalidText(std::string s);  // 0x840a3c, name in the binary
+  std::string ErrorAndFixIfInvalidText(std::string s);  // 0x840a3c, name in the binary
   void SetFont(const boost::shared_ptr<CFont> &f);  // 0x8410a8, name in the binary
   void SetWrapWidth(float width, bool on);         // 0x844c88
   void FitWidth(float width, float smallest);      // 0x844d14, makes it smaller, then wraps it

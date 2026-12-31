@@ -1,4 +1,37 @@
 // Text on the screen: breaks it into lines, makes two triangles for each letter, colours parts of it.
+// MATCH 0x83dd58 _GLOBAL__sub_I_TextObject.cpp
+// MATCH 0x83e040 _Z12CountLettersRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPiS8_
+// MATCH 0x83e368 _Z11CountSpacesRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEjPi
+// MATCH 0x83e668 _Z11CountSpacesRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEjj
+// MATCH 0x83e970 _Z22generate_draw_verticesRKN5boost10shared_ptrI5CFontEERK4Vec2iRK9STextLineS7_ifP13TextureVertexPibRNSt6__ndk16vectorI7SLetterNSE_9allocatorISG_EEEE
+// MATCH 0x83efd0 _Z10SplitLinesRKN5boost10shared_ptrI5CFontEERKNSt6__ndk112basic_stringIcNS5_11char_traitsIcEENS5_9allocatorIcEEEE4Vec2ifjbSD_RNS5_6vectorI9STextLineNS9_ISG_EEEEb
+// MATCH 0x8408fc _ZN11CTextObjectC2Ev
+// MATCH 0x840a3c _ZN11CTextObject24ErrorAndFixIfInvalidTextENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x840e28 _ZN11CTextObjectC2ERK4Vec2RKN5boost10shared_ptrI5CFontEERKNSt6__ndk112basic_stringIcNS9_11char_traitsIcEENS9_9allocatorIcEEEE
+// MATCH 0x8410a8 _ZN11CTextObject7SetFontERKN5boost10shared_ptrI5CFontEE
+// MATCH 0x84119c _ZN11CTextObjectC2ERKN5boost10shared_ptrI5CFontEERKNSt6__ndk112basic_stringIcNS6_11char_traitsIcEENS6_9allocatorIcEEEE
+// MATCH 0x841404 _ZN11CTextObjectD2Ev
+// MATCH 0x8414d0 _ZN11CTextObjectD0Ev
+// MATCH 0x8414e8 _ZN11CTextObject9SetAnchorEi
+// MATCH 0x8414fc _ZN11CTextObject10SetAnchorYEi
+// MATCH 0x841510 _ZN11CTextObject10SetAnchorsEii
+// MATCH 0x841524 _ZN11CTextObject8SetAlphaEf
+// MATCH 0x841584 _ZN11CTextObject9SetColourERK7CColouri
+// MATCH 0x841704 _ZN11CTextObject11SetColourOfERK7CColourRKNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x841d1c _ZN11CTextObject16SetColourBetweenERK7CColourRNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEESA_
+// MATCH 0x842804 _ZN11CTextObject10SetColoursERK7CColourS2_i
+// MATCH 0x842a14 _ZN11CTextObject7SetTintERK12SFloatColour
+// NEAR  0x842b14 _Z20SplitLinesByPicturesP11CTextObjectRKN5boost10shared_ptrI5CFontEERKNSt6__ndk112basic_stringIcNS7_11char_traitsIcEENS7_9allocatorIcEEEE4Vec2ifjRNS7_6vectorI9STextLineNSB_ISI_EEEE
+// MATCH 0x844294 _ZN11CTextObject4DrawEb
+// MATCH 0x844b90 _Z7ToFloatRK7CColour
+// MATCH 0x844bcc _ZN11CTextObject7SetTextERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x844c88 _ZN11CTextObject12SetWrapWidthEfb
+// MATCH 0x844c9c _ZNSt6__ndk16vectorI9STextLineNS_9allocatorIS1_EEED2Ev
+// MATCH 0x844d14 _ZN11CTextObject8FitWidthEff
+// MATCH 0x844e20 _ZN11CTextObject15RefreshVerticesEv
+// MATCH 0x845568 _ZNK11CTextObject12GetLineWidthEi
+// MATCH 0x845590 _ZNSt6__ndk16__treeINS_12__value_typeIjfEENS_19__map_value_compareIjS2_NS_4lessIjEELb1EEENS_9allocatorIS2_EEE14__assign_multiINS_21__tree_const_iteratorIS2_PNS_11__tree_nodeIS2_PvEElEEEEvT_SH_
+// MATCH 0x845938 _ZNSt6__ndk16vectorI9STextLineNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
@@ -16,11 +49,7 @@ void SetUniform(size_t shader, const std::string &name, void *value, int size, i
 
 extern bool measuresPictures;                      // 0xbe87a9, lines are as wide as their letters look
 
-static const size_t kOutlineShader = HashString("sdf_font_outline", 0x811c9dc5, 0x1000193);
-static const size_t kDistanceShader = HashString("sdf_font", 0x811c9dc5, 0x1000193);
-static const size_t kDefaultShader = HashString("default", 0x811c9dc5, 0x1000193);
-
-static int timesRefreshed;                         // 0xc02650
+int timesRefreshed;                                // 0xc02650
 
 void CountLetters(const std::string &s, int *length, int *spaces) {
   *length = utf8::distance(s.begin(), s.end());
@@ -379,6 +408,10 @@ void CTextObject::SetTint(const SFloatColour &c) {
   isTinted = tint != none;
 }
 
+static const size_t kOutlineShader = HashString("sdf_font_outline", 0x811c9dc5, 0x1000193);
+static const size_t kDistanceShader = HashString("sdf_font", 0x811c9dc5, 0x1000193);
+static const size_t kDefaultShader = HashString("default", 0x811c9dc5, 0x1000193);
+
 void CTextObject::Draw(bool withChildren) {
   if (isHidden) return;
   UpdateMatrix(false);
@@ -465,13 +498,13 @@ void CTextObject::FitWidth(float width, float smallest) {
   RefreshVertices();
   while (GetScaledWidth() > width) {
     float part = width / GetScaledWidth();
-    SetScale(scale.x * part, scale.y * part);
+    SetScale(scale * part);
     if (!(scale.x < smallest)) break;
     if (text.find(' ') == std::string::npos) break;
-    SetScale(smallest, smallest);
+    SetScale(Vec2(smallest, smallest));
+    wrapWidth = 1.0f / smallest * width;
     mustRefresh = true;
     wraps = true;
-    wrapWidth = 1.0f / smallest * width;
     RefreshVertices();
     smallest = 0;
   }
@@ -596,7 +629,7 @@ void CTextObject::RefreshVertices() {
     SplitLines(font, text, spacing, tabWidth, pictureScale, wrapWidth, false, "", lines, canReplace);
   }
   float y = pictureScale * fontScale * (font->GetSheet()->height * lines.size() * 0.5f);
-  y += (lines.size() - 1) * spacing.y;
+  y += spacing.y * (lines.size() - 1);
   if (roundsHeight) y = floorf(y);
   switch (anchorY) {
     case 0:
@@ -631,8 +664,8 @@ void CTextObject::RefreshVertices() {
     SetColours(colour, colour2, 0);
   }
   if (vertices && count) {
-    float left = FLT_MAX, right = FLT_MIN, top = FLT_MAX, bottom = FLT_MIN;
-    for (unsigned i = 0; i < count; ++i) {
+    float top = FLT_MAX, left = FLT_MAX, bottom = FLT_MIN, right = FLT_MIN;
+    for (size_t i = 0; i < count; ++i) {
       if (vertices[i].x < left) {
         left = vertices[i].x;
       } else if (vertices[i].x > right) {
