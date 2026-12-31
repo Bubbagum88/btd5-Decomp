@@ -2056,3 +2056,11 @@ addr,name,level
 0x79084c,DroidStore_updateSubscriptionCallback,ported
 0x79020c,DroidStoreOrder::~DroidStoreOrder,ported
 0x792c38,DroidStoreOrder::DroidStoreOrder_copy,ported
+0x78fa44,DroidStore_itemCallback,ported
+0x7911c4,DroidStoreInterface::ValidatePayload,documented
+0x793b24,DroidStoreInterface::_BuyProduct,ported
+0x7943a4,IAPBeginPurchase::IAPBeginPurchase,ported
+0x794f98,IAPBeginPurchase::~IAPBeginPurchase,ported
+0x795010,IAPBeginPurchase::~IAPBeginPurchase_delete,ported
+0x795094,IAPFailPurchase::~IAPFailPurchase,ported
+0x7950f4,IAPFailPurchase::~IAPFailPurchase_delete,ported

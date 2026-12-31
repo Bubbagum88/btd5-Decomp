@@ -29,13 +29,29 @@
 // MATCH 0x79084c _Z37DroidStore_updateSubscriptionCallbackP7_JNIEnvP8_jobjectP13_jobjectArrayi
 // MATCH 0x79020c _ZN15DroidStoreOrderD2Ev
 // MATCH 0x792c38 _ZN15DroidStoreOrderC2ERKS_
+// MATCH 0x78fa44 _Z23DroidStore_itemCallbackP7_JNIEnvP8_jobjectP13_jobjectArray
+// NEAR 0x7911c4 _ZN19DroidStoreInterface15ValidatePayloadERK15DroidStoreOrderRNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// SYM 0x7b3a60 _ZN19JSON_PropertyReaderC1Ev
+// SYM 0x7b3a78 _ZN19JSON_PropertyReader5ResetEv
+// MATCH 0x793b24 _ZN19DroidStoreInterface11_BuyProductERK18SProductDefinitionRKNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x7943a4 _ZN16IAPBeginPurchaseC2ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEiS8_S8_S8_
+// MATCH 0x794f98 _ZN16IAPBeginPurchaseD2Ev
+// MATCH 0x795010 _ZN16IAPBeginPurchaseD0Ev
+// MATCH 0x795094 _ZN15IAPFailPurchaseD2Ev
+// MATCH 0x7950f4 _ZN15IAPFailPurchaseD0Ev
 // MATCH 0x7935cc _ZN7_JNIEnv9NewObjectEP7_jclassP10_jmethodIDz
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
+#include "json_reader.h"
+#include <json_spirit_reader.h>
 #include "string_helper.h"
 #include "assert_reporter.h"
+#include <algorithm>
+#include <cctype>
 #include <map>
+#include "../loaders/md5wrapper.h"
+#include <cstdlib>
 #include "analytics.h"
 #include "app.h"
 #include "droid_store_interface.h"
@@ -69,6 +85,26 @@ public:
   int kind;                              // +0x20
   std::string unknown28, price, id, payload;
 };
+
+// A purchase was asked for.
+class IAPBeginPurchase : public IEvent {
+public:
+  IAPBeginPurchase(const std::string &id, int kind, const std::string &fullPrice, const std::string &unknown60,
+                   const std::string &price)
+      : fullPrice(fullPrice), kind(kind), unknown28(unknown60), price(price), id(id) {}
+  std::string fullPrice;  // +8
+  int kind;               // +0x20
+  std::string unknown28, price, id;
+};
+
+class IAPFailPurchase : public IEvent {
+public:
+  IAPFailPurchase(const std::string &id, const std::string &extra, const std::string &reason)
+      : reason(reason), id(id), extra(extra) {}
+  std::string reason, id, extra;  // +8, +0x20, +0x38
+};
+
+std::string gPayloadSalt;  // 0xbe6950, its value is set by the file's start-up code, which is not matched yet
 
 static inline void Fail(CStoreInterface *store, std::string why) { store->Unknown40(why); }
 
@@ -403,6 +439,34 @@ void DroidStoreInterface::UpdateTransactionCallback(const std::vector<DroidStore
 
 const std::string GetStringField(JNIEnv *env, jobject object, jfieldID field);  // 0x781b60, const: it is copied
 
+
+void DroidStore_itemCallback(JNIEnv *env, jobject thiz, jobjectArray products) {
+  int count = env->GetArrayLength(products);
+  jclass type = env->FindClass("com/ninjakiwi/Store$Product");
+  jfieldID id = env->GetFieldID(type, "ID", "Ljava/lang/String;");
+  jfieldID name = env->GetFieldID(type, "Name", "Ljava/lang/String;");
+  jfieldID description = env->GetFieldID(type, "Description", "Ljava/lang/String;");
+  jfieldID price = env->GetFieldID(type, "Price", "Ljava/lang/String;");
+  jfieldID currency = env->GetFieldID(type, "CurrencyCode", "Ljava/lang/String;");
+  for (int i = 0; i < count; ++i) {
+    jobject object = env->GetObjectArrayElement(products, i);
+    const std::string productId = GetStringField(env, object, id);
+    SProductDefinition *product = gInterface->GetProduct(productId);
+    if (product) {
+      product->unknown18 = GetStringField(env, object, name);
+      product->unknown30 = GetStringField(env, object, description);
+      product->price = GetStringField(env, object, price);
+      product->unknown60 = GetStringField(env, object, currency);
+      product->unknown78 = product->price;
+      product->unknown78.erase(std::remove_if(product->unknown78.begin(), product->unknown78.end(), std::not1(std::ptr_fun(::isdigit))),
+                               product->unknown78.end());
+    } else {
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x5b, "Products on the store that are not in-game. We don't have a way to determine if they are consumable or not.");
+    }
+  }
+  gInterface->Unknown38();
+}
+
 void DroidStore_updateTransactionCallback(JNIEnv *env, jobject thiz, jobjectArray orders, jint result, bool restored) {
   int count = env->GetArrayLength(orders);
   jclass type = env->FindClass("com/ninjakiwi/Store$Order");
@@ -449,4 +513,108 @@ void DroidStore_updateSubscriptionCallback(JNIEnv *env, jobject thiz, jobjectArr
     list.push_back(order);
   }
   gInterface->UpdateSubscriptionCallback(list);
+}
+
+// The order's data has to agree with the order, and each order id is only paid out once: the app remembers it under its
+// own name's preferences.
+// NEAR: the same size, 46 words differ in registers and the order of two stores.
+bool DroidStoreInterface::ValidatePayload(const DroidStoreOrder &order, std::string &payload) {
+  if (store != kGoogle) return true;
+  json_spirit::mValue value;
+  if (!json_spirit::read(order.payload, value)) {
+    NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x18c, "Data Invalid 0x63");
+    return false;
+  }
+  const json_spirit::mObject object = value.get_obj();
+  JSON_PropertyReader reader;
+  reader.SetObject(object);
+  std::string productId = "";
+  reader.TryRead(productId, "productId");
+  if (productId != order.product) {
+    NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x19b, "Data Invalid 0xC1");
+    return false;
+  }
+  int state = 2;
+  reader.TryRead(state, "purchaseState");
+  if (state != 0 || !((unsigned)order.state < 2)) {
+    NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x1a5, "Data Invalid 0xD0");
+    return false;
+  }
+  if (order.state == 1) return true;
+  std::string orderId("");
+  if (!reader.TryRead(orderId, "orderId")) {
+    DGAnalytics::Get()->Send(CTrackingEvent("missingGoogleOrderId").Add("productId", productId), true, 0, 2);
+    return true;
+  } else {
+    payload = orderId;
+    CJavaClass activity(GetActivity());
+    std::string prefs = "com.ninjakiwi";
+    if (!activity.Call("getBundleName", "()Ljava/lang/String;", &prefs)) {
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x1c3, "Invalid bundle");
+    }
+    prefs = prefs + ".prefs";
+    JNIEnv *env = GetJNIEnv();
+    ScopedLocalRef<jstring> key(env->NewStringUTF(orderId.c_str()));
+    ScopedLocalRef<jstring> file(env->NewStringUTF(prefs.c_str()));
+    int used;
+    activity.Call("getValueFromKey", "(Ljava/lang/String;Ljava/lang/String;I)I", &used, file.object, key.object, -1);
+    bool fresh = used == -1;
+    if (fresh) {
+      used = rand() % 200 + 1;
+      activity.Call("storeKeyValuePair", "(Ljava/lang/String;Ljava/lang/String;I)V", (void *)0, file.object, key.object,
+                    used);
+    } else {
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x1d5, "Data Invalid 0xE8");
+    }
+    return fresh;
+  }
+}
+
+// The original's __PRETTY_FUNCTION__ calls the product type SProductInfo; here it is still SProductDefinition, the
+// name CStoreInterface uses.
+#define BUY_FUNCTION "virtual bool DroidStoreInterface::_BuyProduct(const SProductInfo &, const std::string &)"
+bool DroidStoreInterface::_BuyProduct(const SProductDefinition &product, const std::string &item) {
+  PurchaseStarted();
+  app->events->Post(new IAPBeginPurchase(product.id, product.kind, product.fullPrice, product.unknown60, product.price));
+  JNIEnv *env = GetJNIEnv();
+  if (!env || !gStore || !gRequestPurchase || restoring || !unknown111) {
+    SStoreError error;
+    error.unknown0 = product.id;
+    error.code = 1;
+    error.unknown20 = "";
+    error.unknown38 = "";
+    error.message = StringHelper::Format("BuyProduct cannot be called. env %d, store %d, product %d", env, gStore,
+                                         gRequestPurchase);
+    NKAssertReporter::Instance().Report(STORE_FILE, BUY_FUNCTION, 0x36e, error.message.c_str());
+    app->events->Post(new IAPFailPurchase(product.id, "", "SystemNotReady"));
+    Unknown20(&error);
+    return false;
+  }
+  jstring developerPayload;
+  if (store == kGoogle) {
+    std::string text = gPayloadSalt + product.platformId;
+    md5wrapper md5;
+    std::string hash = md5.getHashFromString(text);
+    developerPayload = env->NewStringUTF(hash.c_str());
+  } else {
+    developerPayload = env->NewStringUTF(item.c_str());
+  }
+  ScopedLocalRef<jstring> platformId(env->NewStringUTF(product.platformId.c_str()));
+  bool subscription = product.subscription, other = product.unknownca;
+  int result = env->CallIntMethod(gStore, gRequestPurchase, platformId.object, developerPayload, subscription,
+                                  other);
+  env->DeleteLocalRef(developerPayload);
+  bool success = result == 0;
+  if (!success) {
+    SStoreError error;
+    error.unknown0 = product.id;
+    error.code = result == 2 ? 12 : 2;
+    error.unknown20 = "";
+    error.unknown38 = "";
+    error.message = StringHelper::Format("BuyProduct returned error: %d", result);
+    NKAssertReporter::Instance().Report(STORE_FILE, BUY_FUNCTION, 0x395, error.message.c_str());
+    app->events->Post(new IAPFailPurchase(product.id, "", "SystemFailure"));
+    Unknown20(&error);
+  }
+  return success;
 }

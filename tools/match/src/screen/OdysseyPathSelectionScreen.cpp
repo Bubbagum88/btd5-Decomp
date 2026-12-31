@@ -26,6 +26,7 @@
 // MATCH 0x69e9f0 _ZN9CObserverI16CPressedMapEventED2Ev
 // MATCH 0x69ea2c _ZN9CObserverI16CPressedMapEventED0Ev
 // MATCH 0x69ea68 _ZN9CObserverI16CPressedMapEventE2OnEPS0_Pb
+// MATCH 0x6006e8 _ZN20COdysseyContinueDataD0Ev
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 #include "track_selection.h"
 #include "analytics.h"

@@ -55,3 +55,7 @@ game +0x2d and +0x2e, factors +0x48 (Preferred Monkey), +0x4c (a building) and +
 
 ## Not exact
 0x61c7ac, 0x624568, 0x628ac4, 0x62e18c, 0x62e3b4, 0x62f63c. Only the order of instructions or the clean-up code differs.
+
+## The ally panel in a game (CCoopAllyInfoSlider, `src/coop/CoopAllyInfoSlider.cpp`)
+- `SendCash` sends 500, or all of the cash if less; with 5,000 or more it sends 5,000. The same amount is then spent.
+  It goes as network event 38. `RequestCash` is event 41, the ally's cash arrives as event 39.
