@@ -8,6 +8,7 @@
 // MATCH 0x501034 _ZN17COdysseyInfoPanelD2Ev
 // MATCH 0x50116c _ZN17COdysseyInfoPanelD0Ev
 // MATCH 0x501f9c _ZNK17COdysseyInfoPanel6IsBusyEv
+// MATCH 0x501fb4 _ZN17COdysseyInfoPanel4ShowEv
 // MATCH 0x50236c _ZN17COdysseyInfoPanel6ReplayEv
 // MATCH 0x5025e4 _ZN17COdysseyInfoPanel8SetShownEb
 // MATCH 0x5025f8 _ZN17COdysseyInfoPanel8ParkListEv
@@ -25,6 +26,7 @@ public:
   COdysseyPathDisplay(CGameSystemPointers *systems, void *owner, int difficulty, boost::shared_ptr<CFont> font);  // 0x503d4c
   int GetWidth() const;                            // 0x504f88, name is a guess
   void Appear();                                   // 0x505098, name is a guess
+  void Enter();                                    // 0x505284, name is a guess
   char padc8[0x1b0 - 0xc8];
   bool IsStopped() const;                          // 0x505470, name is a guess
   void SetDimmed(bool on);                         // 0x504fac, name is a guess
@@ -48,6 +50,7 @@ public:
   void UpdateTime();                               // 0x501184, name is a guess
   void RebuildList();                              // 0x5005e4, name is a guess
   void Replay();                                   // 0x50236c, name is a guess
+  void Show();                                     // 0x501fb4, name is a guess
   bool IsBusy() const;                             // 0x501f9c
   void SetShown(bool on);                          // 0x5025e4
   void ParkList();                                 // 0x5025f8, name is a guess
@@ -266,4 +269,33 @@ void COdysseyInfoPanel::Replay() {
     systems->sequencer->SetDelay(move, delay, 1);
   }
   path->Appear();
+}
+
+extern const std::string kOdysseyEndLayouts[];      // one per difficulty, name is a guess
+
+void COdysseyInfoPanel::Show() {
+  state = 1;
+  for (size_t i = 0; i < itemMoves.size(); ++i) systems->sequencer->DeleteTransition(itemMoves[i]);
+  itemMoves.clear();
+  float delay = 0;
+  for (size_t i = 0; i < items.size(); ++i) {
+    items[i]->SetScale(0, 0);
+    int id = systems->sequencer->Create(0, 1, 0.15f, 6, 0, true);
+    systems->sequencer->SetDelay(id, delay, 1);
+    itemMoves.push_back(id);
+    delay += 0.1f;
+  }
+  if (pulse) {
+    delete pulse;
+    pulse = NULL;
+  }
+  int difficulty = odyssey->difficulty;
+  pulse = new CCompoundSprite(
+      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/UILayout/Odyssey Mode/", kOdysseyEndLayouts[difficulty], true), 0);
+  pulse->SetParent(overlay);
+  pulse->SetPosition(CScreen::Instance()->width / 2 - 100, CScreen::Instance()->height * 0.4);
+  pulse->SetScale(0, 0);
+  move = systems->sequencer->Create(0, 1, 0.15f, 6, 0, true);
+  systems->sequencer->SetDelay(move, delay, 1);
+  path->Enter();
 }
