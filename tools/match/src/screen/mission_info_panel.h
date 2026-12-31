@@ -59,3 +59,10 @@ struct CMissionSelectData : public IScreenData {
   int quest;                                       // +0x8
   bool won;                                        // +0xc
 };
+
+// What the game hands back to the special missions menu: the mission that was played and whether it was won.
+struct CSpecialMissionSelectData : public IScreenData {
+  CSpecialMissionSelectData() : won(false) {}
+  std::string name;                                // +0x8
+  bool won;                                        // +0x20
+};

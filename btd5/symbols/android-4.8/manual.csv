@@ -5805,3 +5805,16 @@ addr,name,level
 0x690758,CMissionSelectionScreen::OnTap,documented
 0x6908c8,CMissionSelectionScreen::OnOverlayPlayed,documented
 0x68cdb0,CMissionSelectionScreen::Init,named
+0x6c7828,CSpecialMissionSelectionScreen::CreateMapThumbnails,documented
+0x6c8208,CSpecialMissionSelectionScreen::Confirm,documented
+0x6c881c,CSpecialMissionSelectionScreen::ShowUnlocks,documented
+0x6c8b7c,CSpecialMissionSelectionScreen::ScrollToTarget,documented
+0x6c8c5c,CSpecialMissionSelectionScreen::Uninit,documented
+0x6c8d48,CSpecialMissionSelectionScreen::OnButton,documented
+0x6c92b4,CSpecialMissionSelectionScreen::Play,documented
+0x6c94c0,CSpecialMissionSelectionScreen::OnMiddle,documented
+0x6c9608,CSpecialMissionSelectionScreen::OnTap,documented
+0x6c979c,CSpecialMissionSelectionScreen::OnOverlayPlayed,documented
+0x6c6064,CSpecialMissionSelectionScreen::CSpecialMissionSelectionScreen,named
+0x6c6578,CSpecialMissionSelectionScreen::Init,named
+0x6c83e8,CSpecialMissionSelectionScreen::UpdateFixedStep,named
