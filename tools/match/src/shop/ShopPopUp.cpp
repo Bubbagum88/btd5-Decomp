@@ -19,7 +19,8 @@
 // MATCH 0x6be328 _ZN10CShopPopUp6UpdateERKf
 // MATCH 0x6be3e8 _ZN10CShopPopUp6UninitEv
 // MATCH 0x6be47c _ZN10CShopPopUp8OnButtonEP11CBaseButtonRK12SButtonEvent
-// NEAR  0x6bf7f8 _ZN10CShopPopUp2OnEP19CMonkeyMoneyUpdated
+// MATCH 0x6bf210 _ZN10CShopPopUp8SetStateEi
+// MATCH 0x6bf7f8 _ZN10CShopPopUp2OnEP19CMonkeyMoneyUpdated
 // MATCH 0x6bfa28 _ZThn1064_N10CShopPopUp2OnEP19CMonkeyMoneyUpdated
 // NEAR  0x6be910 _ZN10CShopPopUp12ShowBuyPopupEi
 // MATCH 0x6beca0 _ZN10CShopPopUp7BuyCashEv
@@ -351,5 +352,19 @@ void CShopPopUp::BuyLives() {
     PlaySound(15);
   } else {
     PlaySound(15);
+  }
+}
+
+void CShopPopUp::SetState(int state) {
+  CInfoBoxPopUp::SetState(state);
+  switch (popupState) {
+  case 3:
+  case 4:
+  case 5:
+    if (moneyButton) moneyButton->SetDisabled(true);
+    break;
+  case 1:
+    if (moneyButton) moneyButton->SetDisabled(false);
+    break;
   }
 }

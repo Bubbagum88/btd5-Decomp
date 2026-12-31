@@ -5,7 +5,7 @@
 #include "../hud/events.h"
 #include "../hud/store.h"
 #include "../coop/transition_screen.h"
-#include "../hud/sprite_button_extra.h"
+#include "../hud/currency_button.h"
 #include "info_box_pop_up_screen.h"
 
 class CShopPopUpButton : public CMainButton {
@@ -56,6 +56,7 @@ public:
   virtual void UpdateInput(const float &dt);       // 0x6be324
   virtual void Draw();                             // 0x6be21c
   virtual void OnButton(CBaseButton *button, const SButtonEvent &event);  // 0x6be47c
+  virtual void SetState(int state);                // 0x6bf210
   virtual void PurchaseStarted();                  // 0x6bf3ac
   virtual void PurchaseEnded();                    // 0x6bf484
   virtual void PurchaseFailed(const SProductInfo &product);  // 0x6bf49c
@@ -83,7 +84,7 @@ public:
   bool unknown449;
   CSpriteButton *unknown450;                      // +0x450
   CSprite *unknown458;                            // shows as the button does
-  CSpriteButtonExtra *moneyButton;                 // +0x460
+  CPlayerCurrencyButton *moneyButton;              // +0x460
   boost::shared_ptr<CFont> unknown468;
   boost::shared_ptr<CFont> unknown478;
   std::vector<std::string> unknown488;
