@@ -7,9 +7,12 @@
 // MATCH 0x8262c8 _GLOBAL__sub_I_RenderLayer.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
-#include "../constants/empty_string.h"
 #include "render_layer.h"
 #include "assert_reporter.h"
+
+size_t HashString(const char *s, size_t basis, size_t prime);   // 0x83d424
+
+static const volatile size_t overdrawShader = HashString("overdraw", 0x811c9dc5, 0x1000193);   // 0xbffea0. Never read, but the store is kept, so volatile is an assumption.
 
 CRenderLayer::CRenderLayer() : view(1), shaders(0), shader(0), unknown120(0), unknown128(0) {}
 

@@ -9,7 +9,7 @@
 #include "texture.h"
 
 // FNV-1a hash of a string.
-size_t HashString(const char *s, unsigned basis, unsigned prime);  // 0x83d424
+size_t HashString(const char *s, size_t basis, size_t prime);  // 0x83d424
 
 struct SPlainVec2 {
   float x, y;
