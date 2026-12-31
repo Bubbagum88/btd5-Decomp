@@ -6,24 +6,30 @@
 struct CGameSystemPointers;
 
 struct SWaveInfo {
-  int bloon;
+  SWaveInfo() {}
+  SWaveInfo(unsigned b, bool c, bool r, unsigned n, float s, float d) {
+    bloon = b;
+    count = n;
+    start = s;
+    camo = c;
+    regen = r;
+    duration = d;
+  }
+  unsigned bloon;
   bool camo, regen;
   unsigned count;
   float start, duration;
-  int unknown;                 // +0x14
 };
 
 class CBloonWave {
 public:
   CBloonWave(const SWaveInfo &info, CGameSystemPointers *const systems);
   ~CBloonWave();
-  void Reset();
   void Update(const float &dt);
   void SpawnBloon();
 
   CGameSystemPointers *systems;
-  SWaveInfo info;              // +0x8
-  unsigned left;               // +0x20
-  float interval;              // +0x24
-  float timer;                 // +0x28
+  SWaveInfo info;              // +0x8, count goes down
+  float interval;              // +0x1c
+  float timer;                 // +0x20
 };

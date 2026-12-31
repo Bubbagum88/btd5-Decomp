@@ -133,7 +133,12 @@ public:
   CLostGameEvent(int a, int b, int c, int d, int e) : unknown8(a), unknownc(b), unknown10(c), unknown14(d), unknown18(e) {}
   int unknown8, unknownc, unknown10, unknown14, unknown18;
 };
-class CRoundStartedEvent;     // game_event.h has the members
+class CRoundStartedEvent : public IEvent {
+public:
+  CRoundStartedEvent(int r, float d) : round(r), duration(d) {}
+  int round;                   // +0x8
+  float duration;
+};
 class CRoundEndedEvent : public IEvent {
 public:
   int round;                   // +0x8

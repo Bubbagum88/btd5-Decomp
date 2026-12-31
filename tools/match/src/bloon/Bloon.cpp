@@ -38,7 +38,6 @@
 // MATCH 0x449e28 _ZN15CCompoundSprite14GetBottomRightEv
 // MATCH 0x449e70 _ZN18CBloonDamagedEventD0Ev
 // MATCH 0x449e74 _ZNSt6__ndk16__treeINS_12__value_typeIjP13CStatusEffectEENS_19__map_value_compareIjS4_NS_4lessIjEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
-// NEAR  0x449754 _ZN6CBloon10TakeDamageEfjb
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
@@ -47,6 +46,7 @@
 #include "../constants/social_urls.h"
 #include "../constants/sound_names.h"
 #include "bloon.h"
+#include "round_manager.h"
 #include "status_effect.h"
 
 const unsigned kGolden = 0x1000, kMOAB = 0x2000;

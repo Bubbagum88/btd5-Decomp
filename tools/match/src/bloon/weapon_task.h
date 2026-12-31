@@ -36,7 +36,7 @@ public:
   void SetWeapon(CWeapon *w);                      // 0xa42860
   void SetTower(CBaseTower *t);                    // 0xa42868
   bool CanTargetCamo() const;                      // 0xa42c38
-  void SetSystems(BattleSystems *s) { systems = s; }
+  void SetSystems(CGameSystemPointers *s) { systems = s; }
 
   CWeapon *weapon;                    // +0xc8
   CBaseTower *tower;                  // +0xd0
@@ -56,7 +56,7 @@ public:
     Type type;                        // +0x8
   } source;                           // +0x120
   SubtaskPath path;                   // +0x138, where it sits in the weapon's file
-  BattleSystems *systems;             // +0x158
+  CGameSystemPointers *systems;             // +0x158
   CWeaponTaskMovement *movement;              // +0x160
   TowerModifiers modifiers;           // +0x168
   bool canTargetCamo;                 // +0x188
@@ -870,7 +870,7 @@ class CBloonStore : public CWeapon,
                     public CObserver<CBloonPoppedEvent>,
                     public CObserver<CBloonLeftStoreEvent> {
 public:
-  explicit CBloonStore(BattleSystems *s);          // 0x8e6828
+  explicit CBloonStore(CGameSystemPointers *s);          // 0x8e6828
   virtual ~CBloonStore();
   virtual CWeapon *Clone() const;                  // 0x8e7678
   virtual void SetTower(CBaseTower *t, bool observe);

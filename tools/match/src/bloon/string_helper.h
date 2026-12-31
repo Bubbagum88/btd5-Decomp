@@ -11,10 +11,9 @@ struct StringHelper {
     boost::format f;
     f.exceptions(boost::io::no_error_bits);
     f.parse(format);
-    Fill(f, value);
-    return f.str();
+    return Fill(f, value).str();
   }
 
 private:
-  template <class T> static void Fill(boost::format &f, T value) { f % value; }
+  template <class T> static boost::format &Fill(boost::format &f, T value) { return f % value; }
 };

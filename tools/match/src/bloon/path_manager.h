@@ -8,7 +8,7 @@
 #include <map>
 
 class CRoundSetEvent;
-struct BattleSystems;
+struct CGameSystemPointers;
 class CPathManager;
 
 // Changes where bloons enter.
@@ -38,7 +38,7 @@ public:
   bool Load(const std::string &name, const Vec2 &offset, bool reversed);  // 0x90c6c0
   void SetSpawnNode(const int &index);                       // 0x90cba0
 
-  BattleSystems *systems;                  // +0x30
+  CGameSystemPointers *systems;                  // +0x30
   CSparseGraph graph;                      // +0x38
   std::vector<int> spawnNodes;             // +0x80
   int spawnNode;                           // +0x98, index in spawnNodes

@@ -108,4 +108,4 @@ struct GameSettings {
   char pad0[0x40];
   int unknown40;
 };
-CBaseScreen *CreateScreen(const std::string &name, int unknown, BattleSystems *systems);  // 0xa4cb2c
+CBaseScreen *CreateScreen(const std::string &name, int unknown, CGameSystemPointers *systems);  // 0xa4cb2c
