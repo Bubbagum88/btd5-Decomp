@@ -29,8 +29,8 @@
 // MATCH 0x41e094 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_6vectorIS7_NS5_IS7_EEEEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE7destroyEPNS_11__tree_nodeISB_PvEE
 // MATCH 0x41e130 _ZNSt6__ndk16__treeINS_12__value_typeIi15CGameRewardDataEENS_19__map_value_compareIiS3_NS_4lessIiEELb1EEENS_9allocatorIS3_EEE7destroyEPNS_11__tree_nodeIS3_PvEE
 // MATCH 0x41e184 _ZNSt6__ndk16__treeINS_12__value_typeIiNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEEENS_19__map_value_compareIiS8_NS_4lessIiEELb1EEENS5_IS8_EEE7destroyEPNS_11__tree_nodeIS8_PvEE
-// MATCH 0x41e1d0 _ZN5boost6detail7variant15visitation_implIN4mpl_4int_ILi0EEENS1_20visitation_impl_stepINS_3mpl6l_iterINS7_6l_itemINS3_5long_ILl8EEENS_17recursive_wrapperINSt6__ndk13mapINSD_12basic_stringIcNSD_11char_traitsIcEENSD_9allocatorIcEEEEN11json_spirit10Value_implINSL_10Config_mapISK_EEEENSD_4lessISK_EENSI_INSD_4pairIKSK_SP_EEEEEEEENS9_INSA_ILl7EEENSC_INSD_6vectorISP_NSI_ISP_EEEEEENS9_INSA_ILl6EEESK_NS9_INSA_ILl5EEEbNS9_INSA_ILl4EEElNS9_INSA_ILl3EEEdNS9_INSA_ILl2EEENSL_4NullENS9_INSA_ILl1EEEmNS7_5l_endEEEEEEEEEEEEEEEEEEENS8_IS1A_EEEENS1_14invoke_visitorINS1_11get_visitorIKS11_EEEEPKvNS_7variantISX_JS12_SK_bldS18_mEE18has_fallback_type_EEENT1_11result_typeEiiRS1W_T2_NS3_5bool_ILb0EEET3_PT_PT0_
-// MATCH 0x41e220 _ZN5boost6detail7variant13forced_returnIPKNSt6__ndk16vectorIN11json_spirit10Value_implINS5_10Config_mapINS3_12basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEEEEEENSB_ISF_EEEEEET_v
+// MATCH 0x41e1d0 _ZN5boost6detail7variant15visitation_implIN4mpl_4int_ILi0EEENS1_20visitation_impl_stepINS_3mpl6l_iterINS7_6l_itemINS3_5long_ILl8EEENS_17recursive_wrapperINSt6__ndk13mapINSD_12basic_stringIcNSD_11char_traitsIcEENSD_9allocatorIcEEEEN11json_spirit10Value_implINSL_10Config_mapISK_EEEENSD_4lessISK_EENSI_INSD_4pairIKSK_SP_EEEEEEEENS9_INSA_ILl7EEENSC_INSD_6vectorISP_NSI_ISP_EEEEEENS9_INSA_ILl6EEESK_NS9_INSA_ILl5EEEbNS9_INSA_ILl4EEElNS9_INSA_ILl3EEEdNS9_INSA_ILl2EEENSL_4NullENS9_INSA_ILl1EEEmNS7_5l_endEEEEEEEEEEEEEEEEEEENS8_IS1A_EEEENS1_14invoke_visitorINS1_11get_visitorIS11_EEEEPvNS_7variantISX_JS12_SK_bldS18_mEE18has_fallback_type_EEENT1_11result_typeEiiRS1U_T2_NS3_5bool_ILb0EEET3_PT_PT0_
+// MATCH 0x41e220 _ZN5boost6detail7variant13forced_returnIPNSt6__ndk16vectorIN11json_spirit10Value_implINS5_10Config_mapINS3_12basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEEEEEENSB_ISF_EEEEEET_v
 // MATCH 0x41e228 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_6vectorIS7_NS5_IS7_EEEEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE25__emplace_unique_key_argsIS7_JRKNS_21piecewise_construct_tENS_5tupleIJRKS7_EEENSM_IJEEEEEENS_4pairINS_15__tree_iteratorISB_PNS_11__tree_nodeISB_PvEElEEbEERKT_DpOT0_
 // MATCH 0x41e2f8 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_6vectorIS7_NS5_IS7_EEEEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE12__find_equalIS7_EERPNS_16__tree_node_baseIPvEERPNS_15__tree_end_nodeISM_EERKT_
 // MATCH 0x41e40c _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_6vectorIS7_NS5_IS7_EEEEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE4findIS7_EENS_15__tree_iteratorISB_PNS_11__tree_nodeISB_PvEElEERKT_
@@ -97,7 +97,7 @@ void CMixNMatchManager::SetupSKUData() {
     if (reader.TryRead(data, "bossData")) {
       reader.SetObject(data);
       if (reader.TryRead(mapSelectors, "mapSelectors")) {
-        for (json_spirit::mObject::const_iterator i = mapSelectors.begin(); i != mapSelectors.end(); ++i) {
+        for (json_spirit::mObject::iterator i = mapSelectors.begin(); i != mapSelectors.end(); ++i) {
           std::string name = i->first;
           json_spirit::mArray list = i->second.get_array();
           reader.SetArray(list);
@@ -229,18 +229,17 @@ void CMixNMatchManager::SetDataFromEvent(const CBTD5SpecialEvents::MixNMatchEven
     std::string name = event->mapPool[i];
     std::map<std::string, std::vector<std::string>>::iterator list = trackLists.find(name);
     if (list != trackLists.end()) {
-      Append(maps, list->second);
-      RemoveDuplicates(maps);
+      Append(maps, list->second, true);
     }
   }
   if (maps.empty()) {
     std::map<std::string, std::vector<std::string>>::iterator all = trackLists.find("*all_maps");
-    Append(maps, all->second);
+    Append(maps, all->second, false);
   }
   Remove(maps, event->mapBlacklist, true);
   if (maps.size() == 0 && !PROBLEM(0x1d8, "No maps in map pool!")) {
     std::map<std::string, std::vector<std::string>>::iterator all = trackLists.find("*all_maps");
-    Append(maps, all->second);
+    Append(maps, all->second, false);
     if (maps.size() == 0 && !PROBLEM(0x1dd, "*all_maps is not loaded/empty!")) maps.push_back(kDefaultTrack);
   }
   for (uint32 i = 0; i < cycles; ++i) {

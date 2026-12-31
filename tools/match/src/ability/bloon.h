@@ -131,7 +131,8 @@ struct CGameSystemPointers {        // CGameSystemPointers
   class CScreenManager *screens;  // +0x38
   char pad40[0x10];
   class CTransitions *transitions;  // +0x50
-  char pad58[0x20];
+  struct RewardSettings { char pad[0x2c]; bool normalRewards; } *settings;  // +0x58
+  char pad60[0x18];
   void *net;                   // +0x78, sends messages to the other player
   char pad80[0x38];
   class CLoc *loc;             // +0xb8
@@ -148,7 +149,9 @@ struct CGameSystemPointers {        // CGameSystemPointers
   class CTowerFactory *towerTypes;  // +0x138
   class CWeaponFactory *weapons[2];  // +0x140, by player
   CBloonFactory *bloonTypes;   // +0x150
-  char pad158[0x28];
+  char pad158[0x10];
+  class CSpecialtyFactory *specialties;  // +0x168
+  char pad170[0x10];
   class CPlayerProfile *profile;  // +0x180
   union { struct BattleMode *mode; class CGameData *game; };  // +0x188, the numbers of the running game
   const CGameRules *rules;     // +0x190

@@ -33,3 +33,27 @@ missing there uses the entry `default`.
 - Prizes: `rewardAmount` names for each cycle, drawn by `PopulateCycleRewardsHelper` 0x70aa1c (not matched yet). Without
   one: `monkeyMoney_100`. An event shorter than `refreshHours` loads nothing.
 - To test a map of this event, only the packet above is needed; `GetInfo` 0x41b504 gives the map and prizes of any cycle.
+
+## Monkey Team (`btd5_monkeyteam`, `CMonkeyTeamManager`)
+- `GetMonkeyTeamInfo` 0x420a54 works out everything from the event and a time. Map number `n` = time since the start /
+  `mapRefreshHours`, rounded down. The game screen gets map, team, `discount`, `upgradeDiscount` and `rewardMultiplier`.
+- Maps: every name in `mapSelectors` is a track list (settings `bossData.mapSelectors`, or built in: `*all_maps`,
+  `*all_beginner`, `*all_intermediate`, `*all_advanced`, `*all_expert`, `*all_extreme` by the difficulty in `tracklist.json`,
+  0x41fef4). Doubles go, the first stays. Empty: `*all_maps`. Then `mapBlacklist` goes; nothing left: `*all_maps` again,
+  this time with the blacklisted maps.
+- The seed is `hash(event id) + n + start` (Mix 'n' Match has `(n + 1) * 100`). The map is entry `number % size`.
+- A team with a tower that only stands in water (it can stand in water, not on land) needs a map with water (value 5 of a
+  track in `tracklist.json`): a map without water is taken out of the list and the next number picks again. If no map is
+  left it is `monkey_lane`.
+
+## Preferred Monkey (`btd5_preferredmonkeyskin`, else `btd5_preferredmonkey`, `CPreferredMonkeyManager`)
+- `GetPreferredMonkeyInfo` 0x42e600. Same maps, seed and water rule as Monkey Team (`refreshHours`), but the numbers are drawn in
+  this order from one generator: how many towers, each tower and its number, the map, the special building.
+- How many towers: one of `counts` (`count[number % size]`, 1 when empty), at most the size of `towers`.
+- Each tower: `towers[number % size]`, and it is taken out of the list. How many of it have to be placed: with `k` towers still
+  to come after it and `used` placed so far, `high = max(1, min(maxTotalRequired - used - k * minRequired, maxRequired))`,
+  `low = min(high, minRequired)`, and the result is `low + number % (high - low)`: `high` itself only comes up when it equals
+  `low`. No number is drawn when they are equal.
+- Special building: `addBuilding` 1 always, 2 when the top bit of the next number is set. One of the towers is picked at
+  random until one with a special building is found; towers without one are taken out.
+- In the skin event, `skin` only stays on while the settings' normal rewards are on (`settings +0x2c`).

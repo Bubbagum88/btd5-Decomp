@@ -1380,3 +1380,25 @@ addr,name,level
 0x41dba4,SGameScreenPacket::SGameScreenPacket,documented
 0x41dec4,SGameScreenPacket::~SGameScreenPacket,documented
 0x41e07c,SGameScreenPacket::~SGameScreenPacket,documented
+0x41f5f0,CMonkeyTeamManager::CMonkeyTeamManager,documented
+0x41f61c,CMonkeyTeamManager::~CMonkeyTeamManager,documented
+0x41f650,CMonkeyTeamManager::~CMonkeyTeamManager,documented
+0x41f68c,CMonkeyTeamManager::Update,documented
+0x41f690,CMonkeyTeamManager::SetupSKUData,documented
+0x41fd4c,CMonkeyTeamManager::GetEvent,documented
+0x41fef4,CMonkeyTeamManager::SetupBuiltInTrackLists,documented
+0x4208c8,CMonkeyTeamManager::GetInfo,documented
+0x420a54,CMonkeyTeamManager::GetMonkeyTeamInfo,documented
+0x42187c,std::basic_string<char; std::char_traits<char>; std::allocator<char> > StringHelper::Format<char const*; unsigned long>,documented
+0x421aa0,int Remove<std::basic_string<char; std::char_traits<char>; std::allocator<char> > >,documented
+0x421c24,CMonkeyTeamInfo::~CMonkeyTeamInfo,documented
+0x42d09c,CPreferredMonkeyManager::CPreferredMonkeyManager,documented
+0x42d0c8,CPreferredMonkeyManager::~CPreferredMonkeyManager,documented
+0x42d0fc,CPreferredMonkeyManager::~CPreferredMonkeyManager,documented
+0x42d138,CPreferredMonkeyManager::Update,documented
+0x42d13c,CPreferredMonkeyManager::SetupSKUData,documented
+0x42d7f8,CPreferredMonkeyManager::GetEvent,documented
+0x42da4c,CPreferredMonkeyManager::SetupBuiltInTrackLists,documented
+0x42e420,CPreferredMonkeyManager::GetInfo,documented
+0x42e600,CPreferredMonkeyManager::GetPreferredMonkeyInfo,documented
+0x42f978,CPreferredMonkeyInfo::~CPreferredMonkeyInfo,documented

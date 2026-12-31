@@ -1,6 +1,8 @@
 // What the seasonal events with short cycles (a new map or prize every few hours) share. SpecialTimedEventHelper and the names of the
 // methods marked so are in the binary.
 #pragma once
+#include <boost/random/mersenne_twister.hpp>
+#include <boost/random/uniform_int_distribution.hpp>
 #include "../ability/positionable.h"
 #include "../boss/systems.h"
 
@@ -35,6 +37,19 @@ template <class T> int Remove(std::vector<T> &from, const std::vector<T> &values
   }
   return removed;
 }
+template <class T> int Remove(std::vector<T> &from, T value, bool all) {
+  int removed = 0;
+  for (typename std::vector<T>::iterator i = from.begin(); i != from.end();) {
+    if (*i == value) {
+      i = from.erase(i);
+      ++removed;
+      if (!all) break;
+    } else {
+      ++i;
+    }
+  }
+  return removed;
+}
 template <class T> std::vector<T> &RemoveDuplicates(std::vector<T> &from) {
   for (typename std::vector<T>::iterator i = from.begin(); i != from.end(); ++i) {
     for (typename std::vector<T>::iterator j = i + 1; j != from.end();) {
@@ -46,17 +61,27 @@ template <class T> std::vector<T> &RemoveDuplicates(std::vector<T> &from) {
   }
   return from;
 }
-template <class T> void Append(std::vector<T> &to, const std::vector<T> &from) {
+template <class T> std::vector<T> &Append(std::vector<T> &to, const std::vector<T> &from, bool unique) {
   for (size_t i = 0, n = from.size(); i < n; ++i) to.push_back(from[i]);
+  if (unique) RemoveDuplicates(to);
+  return to;
 }
 
 unsigned Hash(const char *text);                                                                  // 0x83d450
-class CRandomNumberGenerator {                                                                    // in the binary, mt11213b
+class CRandomNumberGenerator {                                                                    // in the binary
 public:
   CRandomNumberGenerator(unsigned seed);                                                          // 0x8259ec
   virtual ~CRandomNumberGenerator();                                                              // 0x825b28
   unsigned Next();                                                                                // 0x825b30
-  unsigned state[0x160];
-  size_t index;                                                                                   // +0x588
-  unsigned seed, count;
+  unsigned Next(unsigned below) { return below ? Next() % below : 0; }
+  bool NextBool() { return boost::random::uniform_int_distribution<int>(0, 1)(engine) != 0; }
+  boost::random::mt11213b engine;                                                                 // +0x8
+  unsigned seed, count;                                                                           // +0x590
 };
+// One of a list or set at random, end() when it is empty.
+template <class T> typename T::const_iterator Pick(const T &from, CRandomNumberGenerator &random) {
+  if (from.empty()) return from.end();
+  typename T::const_iterator i = from.begin();
+  std::advance(i, random.Next() % from.size());
+  return i;
+}
