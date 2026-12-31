@@ -1,5 +1,4 @@
 // BTD5
-// MATCH 0x3620e4 _ZN5boost6detail15sp_counted_base7destroyEv
 // MATCH 0x4302a4 _ZNSt6__ndk113__tree_removeIPNS_16__tree_node_baseIPvEEEEvT_S5_
 // MATCH 0x79d4f4 _ZN12CFontManagerC2EP15CTextureManagerP11CBaseFileIO
 // MATCH 0x79d81c _ZN5boost11make_sharedI16CXmlFontImporterJRP15CTextureManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
