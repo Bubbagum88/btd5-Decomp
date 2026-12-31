@@ -4810,7 +4810,7 @@ addr,name,level
 0x7ccb74,LegacyNet::CLatencyReportMessage::~CLatencyReportMessage,documented
 0x7ccbc0,LegacyNet::CLatencyReportMessage::~CLatencyReportMessage,documented
 0x7ccc0c,LegacyNet::CLatencyReportMessage::Decode,documented
-0x7bda14,GetPlatform,documented
+0x7bda14,GetMatchPlatform,documented
 0x7bda3c,GetGameVersion,documented
 0x7cada0,GetMatchmakingHost,documented
 0x7cae50,GetMatchmakingPort,documented
