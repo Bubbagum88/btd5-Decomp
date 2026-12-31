@@ -152,6 +152,10 @@ struct PlayedMatches {
 
 class CPlayerProfile {
 public:
+  // Purchases the store reported that haven't been granted yet. Names are ours.
+  bool HasPendingPurchase();                // 0x8feb28
+  const std::string &NextPendingPurchase();  // 0x8feb38
+  void PopPendingPurchase();                 // 0x8feb40
   // While one of these is alive, the profile isn't written.
   struct SPlayerProfileLock {
     SPlayerProfileLock(CPlayerProfile *p) : profile(p) { ++profile->locks; }
