@@ -65,7 +65,7 @@ public:
   virtual void OnResize();                         // 0x74eea8
   virtual void ApplicationDidBecomeActive();       // 0x74eeb8
   virtual void Unknown11();
-  virtual void Unknown12();
+  virtual void Unknown12(bool transient);
   virtual void Unknown13();
   virtual void Unknown14() {}                      // 0x392728
   virtual void SetReachability(int reachability);  // 0x74f088

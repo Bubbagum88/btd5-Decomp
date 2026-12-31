@@ -14,10 +14,60 @@
 // MATCH 0x783cc4 _ZN10CJavaClassD2Ev
 // NEAR  0x783d94 _ZN10CJavaClass4InitENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEz
 // MATCH 0x7840e8 _ZN14ScopedLocalRefIP8_jobjectED2Ev
+// MATCH 0x781c5c _Z25MainActivity_nativeUnloadP7_JNIEnvP8_jobject
+// MATCH 0x7824fc _Z35MainActivity_nativeSurfaceDestroyedP7_JNIEnvP8_jobject
+// MATCH 0x7825e0 _Z37MainActivity_nativeOrientationChangedP7_JNIEnvP8_jobjecti
+// MATCH 0x782cc4 _Z24MainActivity_nativePauseP7_JNIEnvP8_jobject
+// MATCH 0x782d08 _Z25MainActivity_nativeResumeP7_JNIEnvP8_jobject
+// MATCH 0x782d50 _Z28MainActivity_nativeLowMemoryP7_JNIEnvP8_jobjecti
+// MATCH 0x782d6c _Z30MainActivity_nativeBackPressedP7_JNIEnvP8_jobject
+// MATCH 0x782e74 _Z31MainActivity_nativeTouchStartedP7_JNIEnvP8_jobjectffi
+// MATCH 0x782f6c _Z28MainActivity_nativeTouchHeldP7_JNIEnvP8_jobjectffih
+// MATCH 0x7830c8 _Z29MainActivity_nativeTouchEndedP7_JNIEnvP8_jobjectffi
+// MATCH 0x7831c4 _Z33MainActivity_nativeTouchCancelledP7_JNIEnvP8_jobjectffi
+// MATCH 0x7832c0 _Z35MainActivity_nativeGainedAudioFocusP7_JNIEnvP8_jobject
+// MATCH 0x7832dc _Z33MainActivity_nativeLostAudioFocusP7_JNIEnvP8_jobjecth
+// MATCH 0x781c84 _Z13IsLargeScreenv
+// NEAR  0x781e38 _Z12GetGameScaleii
+// (the game keeps the two tests of the tablet layout apart, here they are joined)
+// MATCH 0x78241c _Z33MainActivity_nativeSurfaceCreatedP7_JNIEnvP8_jobjectS2_ii
+// MATCH 0x7825b8 _Z25MainActivity_nativeResizeP7_JNIEnvP8_jobjectii
+// MATCH 0x782e00 _Z29MainActivity_useImmersiveModeP7_JNIEnvP8_jobjectff
+// MATCH 0x782d88 _Z14GetSideMarginsff
 // Platform/Droid/DroidJNI.cpp: the calls into Java, loading and registration. MainActivity's other native methods are
 // only declared.
 #include <android/asset_manager_jni.h>
 #include "app.h"
+#include <EGL/egl.h>
+#include <android/native_window_jni.h>
+#include <boost/thread/locks.hpp>
+#include <boost/thread/mutex.hpp>
+#include <deque>
+#include "analytics.h"
+#include "droid_render_layer.h"
+#include "render_system.h"
+#include "screen.h"
+#include <math.h>
+#include "vec2.h"
+
+void TestEGLError(const char *call);  // 0x787f74
+CApp *CreateApp(SGraphicsContext *graphics);  // 0x745360
+bool UseImmersiveMode(float margin);          // 0x74585c
+void CheckForHighDataUsage(CEventManager *events);  // 0x781f38
+
+__attribute__((visibility("default"))) extern bool largeScreenLayout;  // 0xbe87ae
+__attribute__((visibility("default"))) extern bool tabletLayout;       // 0xbe87af
+
+// One change of a finger, kept until the next frame.
+struct STouch {
+  enum eType { kStarted, kHeld, kEnded, kCancelled };
+  STouch(const Vec2 &position, int id, bool held, int type) : position(position), id(id), held(held), type(type) {}
+  Vec2 position;
+  int id;
+  bool held;
+  int type;
+};
+
 #include "assert_reporter.h"
 #include "java_class.h"
 
@@ -50,6 +100,11 @@ AAssetManager *assetManager;
 JavaVM *javaVM;
 jobject activity;
 jclass activityClass;
+CApp *app;
+SGraphicsContext graphics;
+boost::mutex touchMutex;
+std::deque<STouch> touches;
+bool active;
 
 #define REPORT(line, ...) \
   NKAssertReporter::Instance().Report("Platform/Droid/DroidJNI.cpp", __PRETTY_FUNCTION__, line, __VA_ARGS__)
@@ -208,4 +263,159 @@ void JNI_OnUnload(JavaVM *, void *) {
     DetachThread();
     activity = 0;
   }
+}
+
+void MainActivity_nativeUnload(JNIEnv *, jobject) {
+  delete app;
+  app = 0;
+}
+
+void MainActivity_nativeSurfaceDestroyed(JNIEnv *, jobject) {
+  boost::unique_lock<boost::mutex> lock(graphics.mutex);
+  if (graphics.surface) {
+    eglMakeCurrent(graphics.display, 0, 0, 0);
+    TestEGLError("eglMakeCurrent");
+    TestEGLError("eglDestroyContext");
+    TestEGLError("eglTerminate");
+    graphics.surface = 0;
+    ANativeWindow_release(graphics.window);
+    graphics.window = 0;
+  }
+}
+
+void MainActivity_nativeOrientationChanged(JNIEnv *, jobject, jint) {}
+
+void MainActivity_nativePause(JNIEnv *, jobject) {
+  if (!active || !app) return;
+  active = false;
+  app->OnPause();
+  DGAnalytics::Get()->Unknown770824();
+}
+
+void MainActivity_nativeResume(JNIEnv *, jobject) {
+  if (active || !app) return;
+  active = true;
+  app->ApplicationDidBecomeActive();
+  DGAnalytics::Get()->Unknown7707e0();
+}
+
+void MainActivity_nativeLowMemory(JNIEnv *, jobject, jint) {
+  if (app) app->Unknown18();
+}
+
+void MainActivity_nativeBackPressed(JNIEnv *, jobject) {
+  if (app) app->OnBack();
+}
+
+static Vec2 ToGamePosition(float x, float y) {
+  return (Vec2(x, y) - Vec2(graphics.originX, graphics.originY)) / graphics.scale;
+}
+
+void MainActivity_nativeTouchStarted(JNIEnv *, jobject, jfloat x, jfloat y, jint id) {
+  touches.push_back(STouch(ToGamePosition(x, y), id, false, STouch::kStarted));
+}
+
+void MainActivity_nativeTouchHeld(JNIEnv *, jobject, jfloat x, jfloat y, jint id, jboolean held) {
+  boost::unique_lock<boost::mutex> lock(touchMutex);
+  if (touches.size() < 200) touches.push_back(STouch(ToGamePosition(x, y), id, held, STouch::kHeld));
+}
+
+void MainActivity_nativeTouchEnded(JNIEnv *, jobject, jfloat x, jfloat y, jint id) {
+  touches.push_back(STouch(ToGamePosition(x, y), id, false, STouch::kEnded));
+}
+
+void MainActivity_nativeTouchCancelled(JNIEnv *, jobject, jfloat x, jfloat y, jint id) {
+  touches.push_back(STouch(ToGamePosition(x, y), id, false, STouch::kCancelled));
+}
+
+void MainActivity_nativeGainedAudioFocus(JNIEnv *, jobject) {
+  if (app) app->Unknown11();
+}
+
+void MainActivity_nativeLostAudioFocus(JNIEnv *, jobject, jboolean transient) {
+  if (app) app->Unknown12(transient);
+}
+
+bool IsLargeScreen() {
+  double inches = 0;
+  CJavaClass java(activity);
+  java.Call("getScreenSizeInches", "()D", &inches);
+  return inches >= CScreen::Instance()->unknown24;
+}
+
+float GetGameScale(int width, int height) {
+  int shorter = width < height ? width : height;
+  int longer = width > height ? width : height;
+  float side = shorter;
+  float ratio = (float)longer / side;
+  float base = 320;
+  if (largeScreenLayout) {
+    float limit = CScreen::Instance()->unknown1c;
+    if (IsLargeScreen() && ratio < limit) {
+      CScreen::Instance()->unknown38 = 0.8333333f;
+      base = 384;
+    }
+  }
+  if (tabletLayout && ratio < 1.34) {
+    CScreen::Instance()->unknown38 = 0.8333333f;
+    base = 384;
+  }
+  float scale = side / base;
+  float widest = CScreen::Instance()->unknown18;
+  if (ratio < widest) {
+    float fits = (float)longer / widest;
+    float spare = side - fits;
+    scale *= fits / side;
+    CScreen *screen = CScreen::Instance();
+    screen->unknown28 = ceilf(spare * 0.5f);
+  }
+  return scale;
+}
+
+void MainActivity_nativeSurfaceCreated(JNIEnv *env, jobject, jobject surface, jint width, jint height) {
+  CApp *existing = app;
+  graphics.window = ANativeWindow_fromSurface(env, surface);
+  if (existing) {
+    RenderCommand4();
+    app->Unknown13();
+    return;
+  }
+  graphics.width = width;
+  graphics.height = height;
+  graphics.scale = GetGameScale(width, height);
+  CScreen *screen = CScreen::Instance();
+  screen->scale = graphics.scale;
+  app = CreateApp(&graphics);
+  graphics.scale = GetGameScale(width, height);
+  screen = CScreen::Instance();
+  screen->scale = graphics.scale;
+  graphics.unknown40 = app->textures;
+  app->StartRenderThread(&graphics);
+  app->Init();
+  CheckForHighDataUsage(app->events);
+}
+
+void MainActivity_nativeResize(JNIEnv *, jobject, jint width, jint height) {
+  graphics.width = width;
+  graphics.height = height;
+  graphics.scale = GetGameScale(width, height);
+}
+
+// The parts at the sides of a wide screen that the game leaves empty, so that 618 of its pixels are left across.
+struct SMargins {
+  SMargins(float left, float right, float top, float bottom) : left(left), right(right), top(top), bottom(bottom) {}
+  float left, right, top, bottom;
+};
+
+SMargins GetSideMargins(float width, float height) {
+  float margin = 0;
+  if (width > 0 && height > 0) {
+    width /= GetGameScale(width, height);
+    if (width > 618) margin = (width - 618) * 0.5f;
+  }
+  return SMargins(margin, margin, 0, 0);
+}
+
+jboolean MainActivity_useImmersiveMode(JNIEnv *, jobject, jfloat width, jfloat height) {
+  return UseImmersiveMode(GetSideMargins(width, height).left);
 }
