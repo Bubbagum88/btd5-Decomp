@@ -41,3 +41,4 @@ addr,name,level
 0x5be108,CGameScreen::GetSkinData,documented
 0x5af2ac,CBloonsBaseScreen::DoubleTapAbility,documented
 0x40d3a0,CBossManager::GetTimeText,documented
+0x6a21d8,CPopupScreenBase::MakeSection,named

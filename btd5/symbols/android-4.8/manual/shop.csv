@@ -192,3 +192,6 @@ addr,name,level
 0x6bf39c,CShopPopUp::NotEnoughMoney,documented
 0x6bf210,CShopPopUp::SetState,documented
 0x6bf7f8,CShopPopUp::On,documented
+0x6b73b0,CShopPopUp::CreateCashDisplay,documented
+0x6b8ccc,CShopPopUp::CreateMonkeyMoneyDisplay,documented
+0x6bc02c,CShopPopUp::CreateTokenDisplay,documented
