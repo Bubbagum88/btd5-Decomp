@@ -368,3 +368,4 @@ addr,name,level
 0x608680,CBloonvasionScreen::AddRewardIcons,named
 0x60908c,CBloonvasionScreen::MakeItem,named
 0x607458,CBloonvasionScreen::FillRewards,named
+0x501d68,COdysseyInfoPanel::UpdateTouches,named
