@@ -6212,3 +6212,12 @@ addr,name,level
 0x6a9ad4,CPresentPopUp::OnBack,documented
 0x6a9b20,CPresentPopUp::OnButton,documented
 0x6a9b7c,CPresentPopUp::SetState,documented
+0x696fe4,CMoreGamesScreen::CMoreGamesScreen,documented
+0x6970c0,CMoreGamesScreen::~CMoreGamesScreen,documented
+0x69714c,CMoreGamesScreen::~CMoreGamesScreen,documented
+0x698284,CMoreGamesScreen::vf18,documented
+0x6982e8,CMoreGamesScreen::UpdateFixedStep,documented
+0x69832c,CMoreGamesScreen::vf5,documented
+0x6983b0,CMoreGamesScreen::vf6,documented
+0x698438,CMoreGamesScreen::vf10,documented
+0x698490,CMoreGamesScreen::OnButton,documented

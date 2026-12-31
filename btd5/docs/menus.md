@@ -99,3 +99,13 @@ The pop-up for the tower that is earned by pops (type flag 0x800000). `tools/mat
 - At 1.2 s (`>= 1.199999`) of the parcel's animation: a white flash of 0.3 s, then two upgrade thumbs grow in, then the
   tower. The tower is unlocked at that moment (`UnlockTower`), `CTowerUnlockedEvent` is sent, the profile is saved and
   the event "OpenParcel" is reported with the tower's name.
+
+## "More games" pop-up (`CMoreGamesScreen`, 0x696fe4-0x698640)
+
+`tools/match/src/menu/MoreGamesScreen.cpp` (`Init` 0x6971e8 isn't written yet).
+
+- Data (`CMoreGamesData`): title, text, the link to open, a cross-promotion number (-1 = none), the picture, and two
+  flags: close when the close button is pressed, and close after the link is opened.
+- The picture is a button. It opens the link and, with a promotion number, reports a "clicked" cross-promotion event
+  ("more_games_screen", app, SKU, number).
+- While it is shown the main menu is paused (slots 26 and 27 of the main menu; what they do isn't traced).
