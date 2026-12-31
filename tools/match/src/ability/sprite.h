@@ -102,6 +102,7 @@ public:
   virtual ~CCompoundSprite();
   virtual void Draw(bool pass);
   virtual void Update(const float &dt);
+  void RecalculateExtents(bool children);                                       // 0x763460
   void SetTime(const float &time);                                              // 0xb75e24
   CSprite *GetPart(const int &id) const;                                        // 0xb75e38
   void GoTo(float time);                                                        // 0x7638e0

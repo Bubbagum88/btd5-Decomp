@@ -209,13 +209,13 @@ CBossAbilitiesContainer::~CBossAbilitiesContainer() {
   systems->transitions->DeleteTransition(movePanel);
 }
 void CBossAbilitiesContainer::UpdateAllButtons(const float &dt) {
-  mainButton->Update(dt);
+  mainButton->UpdateTouches(dt);
   if (abilities->state == POP_SHOWN) {
-    chill->Update(dt);
-    blast->Update(dt);
-    bane->Update(dt);
-    weaken->Update(dt);
-    infoButton->Update(dt);
+    chill->UpdateTouches(dt);
+    blast->UpdateTouches(dt);
+    bane->UpdateTouches(dt);
+    weaken->UpdateTouches(dt);
+    infoButton->UpdateTouches(dt);
   }
 }
 void CBossAbilitiesContainer::Update(const float &dt) {

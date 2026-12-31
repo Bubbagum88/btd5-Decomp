@@ -61,10 +61,10 @@ CRegenStatusEffect::Update 0x54cbfc (operands of one addition). Differences from
 
 ## Bloon manager, factories, rounds, paths, bosses
 Same folder, plus `src/ability/` for the boss abilities, their effects and the health bar, and `src/transition/` for animated
-values (`CTransitions`, 18 easing curves). 1,120 functions (382 KB) are exact in the whole of `src/`.
+values (`CTransitions`, 18 easing curves) and `src/spawner/` for the bloon spawner. 1,183 functions (410 KB) are exact in the whole of `src/`.
 Not exact yet: those two, 0x400bf4 GetBloonsInRange, 0x5575e0, 0x5578e0 and 0x558044 of CPath,
 0x53c104 CStunTowersAbility::Shoot. TakeDamage 0x449754 and 0x5578e0 are further off, so match.py doesn't list them.
-What the code does: `mechanics/bosses.md`, `mechanics/generated-rounds.md`.
+What the code does: `mechanics/bosses.md`, `mechanics/generated-rounds.md`, `mechanics/bloon-spawner.md`.
 
 What the original source looks like, from what made functions exact:
 - One landing pad per scope that holds a variable or temporary. `T *p; Call(); p = ...` and `Call(); T *p = ...` differ.
