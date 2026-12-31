@@ -58,6 +58,10 @@
 // MATCH 0x784208 _ZNSt6__ndk16__treeINS_12__value_typeIi11STouchEventEENS_19__map_value_compareIiS3_NS_4lessIiEELb1EEENS_9allocatorIS3_EEE7destroyEPNS_11__tree_nodeIS3_PvEE
 // MATCH 0x784244 _ZNSt6__ndk15dequeI11STouchEventNS_9allocatorIS1_EEE13shrink_to_fitEv
 // MATCH 0x784310 _ZNSt6__ndk114__split_bufferIP11STouchEventNS_9allocatorIS2_EEE13shrink_to_fitEv
+// MATCH 0x782294 _ZN14CTrackingEventC2ERKS_
+// MATCH 0x7805bc __cxx_global_array_dtor
+// MATCH 0x7806e0 __cxx_global_array_dtor.54
+// MATCH 0x780804 __cxx_global_array_dtor.76
 // (same calls and logic; the cancelled-touch block and some registers sit differently)
 // Platform/Droid/DroidJNI.cpp: the calls into Java, loading and registration. MainActivity's other native methods are
 // only declared.
