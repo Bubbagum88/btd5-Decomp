@@ -67,7 +67,7 @@ unsigned NextHitId() { return ++lastHitId; }
 CProjectile::CProjectile(Vec2 at, SSpriteInfo *info, CWeaponFactory *w) : CWeaponTask(w), PROJECTILE_FIELDS {
   SetPosition(at.x, at.y);
   sprite = new CSprite(0, 0, info, 0);
-  sprite->UseMatrixOf(this);
+  sprite->SetParent(this);
   hitId = NextHitId();
 }
 
@@ -76,7 +76,7 @@ CProjectile::CProjectile(Vec2 at, SCompoundSpriteDef *def, CWeaponFactory *w) : 
   CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), 0, 0);
   sprite = s;
   s->SetSprite(def, true, true);
-  s->UseMatrixOf(this);
+  s->SetParent(this);
   hitId = NextHitId();
 }
 
@@ -88,7 +88,7 @@ CProjectile::CProjectile(Vec2 at, SCompoundSpriteDef *def, const Vec2 &topLeft, 
   s->SetSprite(def, false, true);
   s->SetTopLeft(topLeft);
   s->SetBottomRight(bottomRight);
-  s->UseMatrixOf(this);
+  s->SetParent(this);
   hitId = NextHitId();
 }
 
@@ -102,7 +102,7 @@ CProjectile::~CProjectile() {
 
 CWeaponTask *CProjectile::Clone() const {
   CProjectile *p;
-  if (sprite->kind == 2) {
+  if (sprite->spriteKind == 2) {
     CCompoundSprite *s = static_cast<CCompoundSprite *>(sprite);
     p = new CProjectile(GetPosition(), s->def, s->GetTopLeft(), s->GetBottomRight(), weapons);
   } else {
@@ -190,7 +190,7 @@ void CProjectile::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
   }
   if (sprite) {
     if (!fixedAngle) SetAngle(ToDegrees(direction.Angle()) + 90);
-    if (sprite->kind == 2) {
+    if (sprite->spriteKind == 2) {
       CCompoundSprite *s = static_cast<CCompoundSprite *>(sprite);
       if (s->timeline) {
         if (loops)
@@ -200,7 +200,7 @@ void CProjectile::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
       }
       s = static_cast<CCompoundSprite *>(sprite);
       for (unsigned i = 0; i < s->parts.size(); ++i) {
-        if (s->parts[i]->kind == 2) {
+        if (s->parts[i]->spriteKind == 2) {
           CSpriteTimeline *t = static_cast<CCompoundSprite *>(s->parts[i])->timeline;
           if (t) t->Loop(false);
         }
@@ -225,23 +225,23 @@ void CProjectile::GetSubtasks(const std::vector<int> &ids, std::vector<CWeaponTa
 }
 
 void CProjectile::SetSprite(SSpriteInfo *info) {
-  if (sprite->kind == 1) {
+  if (sprite->spriteKind == 1) {
     sprite->SetSprite(info, true);
     return;
   }
   float a = sprite->angle;
   delete sprite;
   sprite = new CSprite(0, 0, info, 0);
-  sprite->UseMatrixOf(this);
+  sprite->SetParent(this);
   if (!fixedAngle) sprite->SetAngle(a);
 }
 
 void CProjectile::SetSprite(SCompoundSpriteDef *def) {
-  if (sprite->kind != 2) {
+  if (sprite->spriteKind != 2) {
     float a = sprite->angle;
     delete sprite;
     CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), def, 0);
-    s->UseMatrixOf(this);
+    s->SetParent(this);
     if (!fixedAngle) s->SetAngle(a);
     sprite = s;
   } else {
@@ -272,7 +272,7 @@ void CProjectile::Update(const float &dt) {
     }
     if (timesByPierce.empty()) {
       sprite->Update(dt);
-    } else if (sprite->kind == 2) {
+    } else if (sprite->spriteKind == 2) {
       static_cast<CCompoundSprite *>(sprite)->SetTime(float(Below(timesByPierce, pierce)->second));
     }
   }
@@ -284,9 +284,9 @@ void CProjectile::Update(const float &dt) {
 }
 
 void CProjectile::Draw() {
-  UpdateMatrix(0);
+  UpdateMatrix(false);
   if (!sprite) return;
-  if (sprite->kind == 2) {
+  if (sprite->spriteKind == 2) {
     if (static_cast<CCompoundSprite *>(sprite)->def) sprite->Draw(1);
   } else {
     if (sprite->GetSprite()) sprite->Draw(0);

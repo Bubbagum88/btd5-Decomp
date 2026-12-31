@@ -28,7 +28,7 @@ CRBELimitedProjectile::~CRBELimitedProjectile() {}
 
 CWeaponTask *CRBELimitedProjectile::Clone() const {
   CRBELimitedProjectile *p;
-  if (sprite->kind == 2) {
+  if (sprite->spriteKind == 2) {
     CCompoundSprite *s = static_cast<CCompoundSprite *>(sprite);
     p = new CRBELimitedProjectile(GetPosition(), s->def, weapons);
   } else {

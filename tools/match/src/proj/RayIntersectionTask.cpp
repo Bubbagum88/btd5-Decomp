@@ -1,11 +1,11 @@
 // BTD5
+// MATCH 0x57d0b0 _GLOBAL__sub_I_RayIntersectionTask.cpp
 // MATCH 0x57d5f4 _ZN20CRayIntersectionTaskC2EP14CWeaponFactory
 // MATCH 0x57d614 _ZN20CRayIntersectionTask4FireEP6CBloon4Vec2S2_
 // MATCH 0x57db28 _ZN20CRayIntersectionTask6UpdateERKf
 // MATCH 0x57db2c _ZN20CRayIntersectionTask4DrawEv
 // MATCH 0x57db30 _ZN20CRayIntersectionTaskD0Ev
 // MATCH 0x57db48 _ZNK20CRayIntersectionTask5CloneEv
-// MATCH 0x57d0b0 _GLOBAL__sub_I_RayIntersectionTask.cpp
 // Hits what is on a line from the tower.
 #include "../constants/pixel_formats.h"
 #include <boost/system/error_code.hpp>

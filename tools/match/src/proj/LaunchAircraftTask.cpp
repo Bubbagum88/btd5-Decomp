@@ -5,6 +5,7 @@
 // MATCH 0x5600e0 _ZN11CWeaponTask6FinishEv
 // MATCH 0x5600ec _ZN11CWeaponTask6ArriveEv
 // MATCH 0x5600f0 _ZN11CWeaponTask9GetTargetEv
+// MATCH 0x560794 _ZN23CBasePositionableObject6UpdateERKf
 // MATCH 0x560824 _ZN11CWeaponTask4DrawEv
 // MATCH 0x573b70 _GLOBAL__sub_I_LaunchAircraftTask.cpp
 // MATCH 0x5740b4 _ZN19CLaunchAircraftTaskC2EP14CWeaponFactory

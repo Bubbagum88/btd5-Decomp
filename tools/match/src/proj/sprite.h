@@ -4,13 +4,8 @@
 #include <vector>
 #include "positionable.h"
 
-struct CTexture;
-struct SSpriteInfo {
-  void *unknown0;
-  CTexture *texture;
-  char pad10[0x18];
-  float width, height;                 // +0x28
-};
+#include "renderable.h"
+
 struct SCompoundSpriteDef;
 
 class CTextureManager {
@@ -52,52 +47,55 @@ struct CSpriteTimeline {
   int state;                 // +0x70, 0 = finished
 };
 
-class CSprite : public CBasePositionableObject {
+// Corners of a sprite, for its colours.
+enum ECorner { TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT, ALL_CORNERS };  // which is which is a guess
+
+class CSprite : public CRenderableTextureObject {
 public:
-  CSprite(float x, float y, SSpriteInfo *info, bool centre);   // 0x83626c
-  CSprite(Vec2 at, SSpriteInfo *info, bool centre);  // the same function, its parameters aren't known
-  virtual ~CSprite();
-  virtual void Draw(int pass);
-  virtual void sprite48();
-  virtual void sprite49();
-  virtual void sprite50();
-  virtual void sprite51();
-  virtual Vec2 GetTopLeft();
-  virtual Vec2 GetBottomRight();
-  virtual void SetShader(struct CShader *shader);
-  virtual void sprite55();
-  virtual void sprite56();
-  virtual void sprite57();
-  virtual void sprite58();
-  virtual void sprite59();
-  virtual void sprite60();
-  virtual void sprite61();
-  virtual void sprite62();
-  virtual void SetAlpha(float alpha, int channel);
-  virtual void sprite64();
-  virtual void sprite65();
-  virtual void sprite66();
-  virtual SSpriteInfo *GetSprite();
-  virtual void sprite68();
-  virtual void sprite69();
-  virtual void sprite70();
+  CSprite(float x, float y, SSpriteInfo *info, bool isStatic);  // 0x83626c
+  CSprite(Vec2 at, SSpriteInfo *info, bool isStatic);  // the same function, its parameters aren't known
+  virtual ~CSprite();                                          // 0x836544
+  virtual void Draw(bool withChildren);                        // 0x836c4c
+  virtual void UpdateVertices();                               // 0x836efc
+  virtual void SetColour(const CColour &c, int corner);        // 0x836654
+  virtual void SetColour(float r, float g, float b, float a, int corner);  // 0x8365ac
+  virtual void SetColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a, int corner);  // 0x8365e4
+  virtual void SetAllColours(const CColour &c, int corner);    // 0x836718, with the children
+  virtual void SetRGB(float r, float g, float b, int corner);  // 0x8367b0
+  virtual void SetRGB(unsigned char r, unsigned char g, unsigned char b, int corner);  // 0x8367e0
+  virtual void SetAllAlphas(float alpha, int corner);          // 0x8369a8, with the children
+  virtual void SetAlpha(float alpha, int corner);              // 0x836a40
+  virtual void SetAlpha(unsigned char alpha, int corner);                // 0x836a60
+  virtual CColour GetColour(int corner) const;                 // 0x836b00
+  virtual float GetAlpha(int corner) const;                    // 0x836bbc
+  virtual SSpriteInfo *GetSprite() { return info; }
+  virtual bool HasSprite();                                    // 0x836ed4
+  virtual void SetTint(const SFloatColour &c) {
+    tint.r = c.r;
+    tint.g = c.g;
+    tint.b = c.b;
+    tint.a = c.a;
+    UpdateTint();
+  }
+  virtual void SetAllTints(const SFloatColour &c);             // 0x836920, with the children
 
   void SetSprite(SSpriteInfo *info, bool force);   // 0x83637c
+  // Moves the vertices to the parent's space for good.
+  void MakeStatic();                               // 0x8364c0
+  void UpdateTint();                               // 0x83690c
 
-  SSpriteInfo *info;         // +0xc8
-  char padd0[0x18];
-  CTexture *texture;         // +0xe8
-  char padf0[0x10];
-  int kind;                  // +0x100, 2 = compound
-  int unknown104;
-  void *unknown108, *unknown110, *unknown118, *unknown120, *unknown128, *unknown130;
+  SSpriteInfo *info;         // +0xf8
+  int spriteKind;            // +0x100, 2 = compound
+private:
+  SFloatColour colour, tint, product;  // +0x104
+  bool isStatic;             // +0x134
 };
 
 class CCompoundSprite : public CSprite {
 public:
   CCompoundSprite(const Vec2 &at, SCompoundSpriteDef *def, void *unknown);  // 0x762c0c
   virtual ~CCompoundSprite();
-  virtual void Draw(int pass);
+  virtual void Draw(bool withChildren);
   virtual void Update(const float &dt);
   void SetTime(const float &time);                                              // 0x763ea0
   CSprite *GetPart(const int &id) const;

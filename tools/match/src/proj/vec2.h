@@ -13,6 +13,7 @@ struct Vec2 {
   Vec2 operator+(const Vec2 &o) const { return Vec2(x + o.x, y + o.y); }
   Vec2 operator-(const Vec2 &o) const { return Vec2(x - o.x, y - o.y); }
   Vec2 operator*(const float &k) const { return Vec2(x * k, y * k); }
+  Vec2 operator*(const Vec2 &o) const { return Vec2(x * o.x, y * o.y); }
   Vec2 operator/(float k) const { return Vec2(x / k, y / k); }
   Vec2 &operator+=(const Vec2 &o) {
     x += o.x;
@@ -60,3 +61,4 @@ Vec2 ClosestOnLine(const Vec2 &a, const Vec2 &b, const Vec2 &p, bool clamp);
 float ToAngle(Vec2 v);                        // 0x879dfc, degrees
 Vec2 FromAngle(float degrees, float length);  // 0x879e34
 float AngleBetween(Vec2 a, Vec2 b);           // 0x879e88, degrees
+Vec2 Lerp(const Vec2 &from, const Vec2 &to, float part);  // 0x879b80
