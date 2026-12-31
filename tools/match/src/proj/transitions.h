@@ -32,10 +32,16 @@ public:
   bool Exists(const TRANS_ID &id, bool unused);    // 0x862238
   bool IsDelayed(TRANS_ID id);                     // 0x862260
   f32 GetValue(TRANS_ID id);                       // 0x8622d8
+  void Pause(TRANS_ID id);                         // 0x862300
+  void Resume(TRANS_ID id);                        // 0x862348
+  void Reset(TRANS_ID id);                         // 0x86239c
   void SetDelay(TRANS_ID id, f32 delay, int mode);  // 0x8623f0
+  TRANS_ID Reserve(int group, bool keep);          // 0x862444, one without steps
+  void AddStep(TRANS_ID id, f32 from, f32 to, f32 seconds, int kind, TRANSITION_TYPE curve);  // 0x862b14
   TRANS_ID Create(f32 from, f32 to, f32 seconds, TRANSITION_TYPE curve, int group, bool keep);  // 0x8625ac
   void DeleteTransition(TRANS_ID id);              // 0x862b68
 
+  bool IsPaused(TRANS_ID id) { return Exists(id, false) && transitions[id]->GetState() == TRANSITION_PAUSED; }
   bool IsRunning(TRANS_ID id) { return Exists(id, false) && transitions[id]->GetState() == TRANSITION_RUNNING; }
   bool IsDone(TRANS_ID id) { return Exists(id, false) && transitions[id]->GetState() == TRANSITION_DONE; }
   bool IsOver(TRANS_ID id) {

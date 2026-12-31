@@ -66,11 +66,17 @@ private:
 
   std::string text;                  // +0xf8
   boost::shared_ptr<CFont> font;     // +0x110
+public:
   CColour top, bottom;               // +0x120
+private:
   float gradientTop, gradientBottom;  // +0x128
+public:
   bool outlined;                     // +0x130
+private:
   float outlineWidth;                // +0x134
+public:
   CColour outlineColour;             // +0x138
+private:
   bool shadowed;                     // +0x13c
   Vec2 shadowOffset;                 // +0x140
   CColour shadowColour;              // +0x148

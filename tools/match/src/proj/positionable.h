@@ -153,6 +153,11 @@ public:
     }
     return p;
   }
+  // The same without z.
+  Vec2 GetTotalPosition2() const {
+    if (parent) return parent->GetTotalPosition2() + GetPosition();
+    return GetPosition();
+  }
   bool IsSeen() const {
     if (parent && !parent->IsSeen()) return false;
     return visible;
