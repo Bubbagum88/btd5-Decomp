@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-31: 2,350 game functions (872.4 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-31: 2,816 game functions (1,141.7 KB) match byte for byte, and 5,671
 library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
 apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
@@ -66,6 +66,8 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `WeaponFactory.cpp`, `WeaponTaskNode.cpp`, `UpgradeFactory.cpp` | weapons, their tasks and movements, and upgrades from their files ([weapon-files.md](weapon-files.md)); `ReadTask` 0x6f8854 (30.5 KB) is the largest match so far |
 | `BuildingDefinitionFactory.cpp`, `BuildingDefinition.cpp`, `ResourceBuildingUpgradeFactory.cpp`, `TowerBuildingUpgradeFactory.cpp`, `BloonResearch.cpp`, `BloonResearchFactory.cpp`, `SpecialMissionFactory.cpp`, `KnowledgeBountyFactory.cpp` | files of the city: buildings and where they stand, upgrades, research, special missions, Knowledge bounties. `CBuildingDefinitionFactory::Load` 0x6c4ebc is 16.3 KB |
 | `SpecialItemLoader.cpp`, `TerrainDefinitions.cpp`, `TerrainDefinitionManager.cpp`, `TerrainNames.cpp` | special items, terrains, special terrains and the difficulty of the tracks from their files, and the name lookups |
+| `PlayerProfile.cpp`, `SavedProfile.cpp`, `SavedCity.cpp`, `SavedParts.cpp`, `JSONArchive*.cpp` | the player's profile, reading it and its cities from JSON |
+| `GameProfile.cpp`, `TowerPlacementScreen.cpp` | a battle's state, placing towers |
 | `CityState.cpp`, `ObjectCells.cpp`, `CityCamera.cpp`, `CityView.cpp`, `PlaceOnMap.cpp` | a city's state and cells, path pictures, tiles in view, fog, taking a building off the map |
 | `CityManagerMain.cpp`, `CityManagerTiles.cpp`, `CityManagerBuildings.cpp`, `CityManagerLoad.cpp`, `CityManagerPlace.cpp`, `CityManagerCounts.cpp`, `CityManagerTileCounts.cpp`, `CityManagerItems.cpp` | `CCityManager`: loading of a city, attacks on it, placing, removing and upgrading of buildings, the counts behind quests, limits and research |
 | `BattleRewards.cpp`, `CityBuilder.cpp` | what a battle pays ([rewards.md](rewards.md)); the buildings of a new city and of a saved one ([city-economy.md](city-economy.md)) |
@@ -370,6 +372,17 @@ What usually decided the last differing words:
 - **`mul` or `add` with swapped operands:** the values are unsigned, or pass through a small inline function (`UnsignedProduct`).
 - **`return std::move(x);`** copies where `return x;` builds in place.
 - **Default arguments** (`std::string a = std::string()`) moved into a member zero the string with overlapping stores.
+- **A small struct returned by value** from an inline getter (`GetFlags().offline`) is loaded whole as one integer.
+- **`case` order** decides the order of compares in the search tree and the block layout.
+- **`if (a) { ...; return X(); } ... return X();`** keeps two branches where `if`/`else` gives a `csel`.
+- **A condition through a small static helper** keeps its own address computation.
+- **Templates and the small functions they call** have to be in different files, or they are inlined.
+- **`x.Set(expr)`** keeps the temporary in the caller's frame, `x = expr` doesn't.
+- **A default argument that is a temporary** has no destructor code when the called member is inline in the same file.
+- **A member of type `std::pair`** isn't merged into the `memcpy` of its neighbours in an implicit copy.
+- **Names moved into a value** (`std::string n` + `std::move`) zero the source once more than a copy.
+- **`if (!element || Enter())` with one body** and an `if`/`else` with two bodies: both occur in the archive templates.
+- **Two copies of one template at two addresses** are usually its const and non-const version.
 
 ## Start-up code
 Nearly every file of the game has a function that fills the constants of the headers it includes (`_GLOBAL__sub_I_<file>`), at
@@ -382,6 +395,11 @@ texture formats, easing curves, terrains, special items, building kinds, sounds,
   list shows where each file begins, how many files there are between two known ones, and what they include. 35 of them in a row
   are the weapon tasks, in alphabetical order.
 - A source that has its start-up function also gets the right addresses for its statics.
+
+## Finding templates
+`tools/match/propagate.py --game mc [files]` follows the calls of functions that match and adds the templates and small functions they
+call, when the object has them with the same code. The address comes from the call, so same-sized copies can't be mixed up.
+The first run over all sources added 311 functions. Run it after every new source, then the full `match.py`.
 
 ## Library code
 `tools/match/libfind.py` compiles nothing itself: it takes object files, masks the
