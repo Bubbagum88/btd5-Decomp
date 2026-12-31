@@ -16,6 +16,7 @@
 // MATCH 0x760ab8 _ZN16CCloudSaveSystem8DownloadEv
 // MATCH 0x760ac0 _ZN16CCloudSaveSystem7ResolveEv
 // MATCH 0x760ac4 _ZN16CCloudSaveSystem10GetVersionEv
+// MATCH 0x4c34c8 _ZN12StringHelper6FormatIjjEENSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES7_T_T0_
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"

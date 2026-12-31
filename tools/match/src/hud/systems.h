@@ -547,6 +547,7 @@ public:
   CGameRules *rules;           // +0x190
   CMap *map;                   // +0x198
   class CCloudSaveSystem *cloudSave;  // +0x1a0
-  char pad1a8[0x30];
+  class C_AdManager *ads;      // +0x1a8
+  char pad1b0[0x28];
   CBossManager *bosses;        // +0x1d8
 };
