@@ -106,7 +106,7 @@ void UpdateDoubleTouch(CGameSystemPointers *systems);          // 0x5af2ac, not 
 std::string FormatNumber(int number, const std::string &separator);  // 0x83d148, with one between the thousands
 void ShowMessageBox(std::string title, std::string text);  // 0x77cea0
 void PlayGameSound(int sound);                                 // 0x433794
-extern const CColour kColourWarning;                           // 0xb85238
+extern const CColour kColourGrey;                              // 0xb85238, 128 in each
 
 class CFillBar : public CBasePositionableObject {
 public:
@@ -1292,11 +1292,11 @@ void CTowerUpgradeScreen_Phone::ShowUpgrade(int state, STowerInfo *i, unsigned p
     titles[path]->SetAnchors(1, 3);
     titles[path]->SetWrapWidth(buttons_[path]->GetScaledWidth() * 0.75f, true);
     titles[path]->MoveTo(buttons_[path]->GetPosition() + Vec2(-(buttons_[path]->GetScaledWidth() + -21), buttons_[path]->GetScaledHeight() * -0.925f));
-    titles[path]->SetColour(kColourWarning, 0);
+    titles[path]->SetColour(kColourGrey, 0);
     std::string price = "$" + FormatNumber(GetPrice(tower, i, path), separator);
     prices[path]->SetText(price);
     prices[path]->visible = true;
-    prices[path]->SetColour(kColourWarning, 0);
+    prices[path]->SetColour(kColourGrey, 0);
     icons[path]->visible = true;
     bars[path]->visible = false;
     break;
