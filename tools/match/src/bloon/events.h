@@ -65,8 +65,7 @@ public:
 };
 class CBloonEscapedEvent : public CBaseBloonEvent {
 public:
-  CBloonEscapedEvent(CBloon *b, bool l) : CBaseBloonEvent(b), leaked(l) {}
-  bool leaked;                // +0x10, else taken away
+  CBloonEscapedEvent(CBloon *b) : CBaseBloonEvent(b) {}
 };
 class CBloonUpgradedEvent : public CBaseBloonEvent {
 public:

@@ -14,7 +14,7 @@
 #include "logger.h"
 
 const bool CSparseGraphHelper::Load(CJSONWrapper &json, const std::string &name, CSparseGraph &graph,
-                                    const Vec2 &offset, bool reversed) {
+                                    const CVec2 &offset, bool reversed) {
   graph.Clear();
   try {
     json_spirit::mObject file = json.ReadObject(name);
@@ -45,7 +45,7 @@ const bool CSparseGraphHelper::Load(CJSONWrapper &json, const std::string &name,
     }
     if (reversed) graph.Reverse();
   } catch (std::exception &e) {
-    Logger::Get().Log("Game/Objects/Maps/Paths/Graph/SparseGraphHelper.cpp", __PRETTY_FUNCTION__, 0x49, "%s", e.what());
+    Logger::Get().Log("Game/Objects/Maps/Paths/Graph/SparseGraphHelper.cpp", __PRETTY_FUNCTION__, 0x49, "Failed to load graph. %s", e.what());
     return false;
   }
   return true;

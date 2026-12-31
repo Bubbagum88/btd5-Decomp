@@ -39,26 +39,29 @@ public:
 
 class CBloonEffects {
 public:
-  CBloonEffects(CTextureManager *textures, unsigned most);  // 0x75b804
-  ~CBloonEffects();                                // 0x75bb6c
-  void Update(const float &dt);                    // 0x75bc90
-  void Draw();                                     // 0x75bd28
-  void AddPop(const Vec2 &at);                     // 0x75bdc0
-  void AddSpark(const Vec2 &at, float angle);      // 0x75be7c
-  void Clear();                                    // 0x75bf38
+  CBloonEffects(CTextureManager *textures, unsigned most);  // 0x42b9fc
+  ~CBloonEffects();                                // 0x42bd5c
+  void Update(const float &dt);                    // 0x42be9c
+  void Draw();                                     // 0x42bf3c
+  void AddPop(const Vec2 &at);                     // 0x42c048
+  void AddSpark(const Vec2 &at, float angle);      // 0x42c0f0
+  void AddOtherSpark(const Vec2 &at, float angle);  // 0x42c198, with the same picture
+  void Clear();                                    // 0x42c240
+
 private:
   struct Effect {
     CSprite *sprite;
     float left;                                    // +0x8, seconds
+    bool shown;                                    // +0xc
   };
-  std::vector<Effect> pops, sparks;
-  unsigned popCount, sparkCount;                   // +0x30, shown now
+  unsigned most;                                   // of each kind at a time
+  Effect *pops, *sparks, *otherSparks;             // +0x8
 };
 
 class C_GameSFXManager {
 public:
   static C_GameSFXManager *Get();                  // 0x768ab8
-  int Find(const std::string &name);               // 0x76991c
+  int Find(std::string name);               // 0x76991c
   void Play(int sound);                            // 0x768c74
 };
 struct ScreenSize {
@@ -78,15 +81,13 @@ ScreenSize &GetScreenSize();                       // 0xbbfe2c
 class CSpatialHashing {
 public:
   CSpatialHashing(int unknown);                    // 0xb1cf48
-  virtual ~CSpatialHashing();
+  ~CSpatialHashing();                              // 0x70ce78
 private:
-  char pad8[8];
+  char pad0[16];
 };
 
 class CProjectile;
-struct GridCells {
-  int x0, y0, x1, y1;
-};
+enum { kColumns = 24, kRows = 16 };
 
 class CBloonManager : public ObjectManager<CBloon *> {
 public:
@@ -98,6 +99,7 @@ public:
   CBloonManager();                                 // 0x706cdc
   virtual ~CBloonManager();                        // 0x707074
   virtual void Add(CBloon *bloon);                 // 0x708a68
+  void AddReversed(CBloon *bloon);                 // 0x40154c, on the path the other way
   virtual void Clear();                            // 0x708b88
   virtual void Update(const float &dt);            // 0x7097cc
 
@@ -111,7 +113,6 @@ public:
   CBloon *FindFirstOnScreen();                         // 0x707df0
   CBloon *FindStrongestOnScreen();                     // 0x708848
   void GetBloonsInRange(const Vec2 at, std::vector<CBloon *> &out, float range);  // 0x400bf4
-  void RemoveAll();                                // 0x708c74
   void Draw(unsigned layers);                  // 0x708d48
   void DrawEffects();                              // 0x708da0
   void Collide(CProjectile *shot);                 // 0x70a474
@@ -120,8 +121,8 @@ public:
   float time;                         // +0x28, of the last update
   const CTargetingFilter *filter;     // +0x30, for the searches
   CBloonTargetingFilter noFilter;     // +0x38
-  ByDistance byDistance[24][16];      // +0x70
-  ByStrength byStrength[24][16];      // +0x1870
+  ByDistance byDistance[kColumns][kRows];      // +0x70
+  ByStrength byStrength[kColumns][kRows];      // +0x1870
   ByDistance bigByDistance;           // +0x3070, bloons that are larger than a cell
   ByStrength bigByStrength;           // +0x3080
   Vec2 cell;                          // +0x3090
@@ -129,10 +130,11 @@ public:
   int frozenHitSound, ceramicHitSound, metalHitSound, moabHitSound;
   int moabPopSound;                   // +0x30ac
   CPath *path;                        // +0x30b0
-  CPath *reversedPath;                // +0x30b8, with tracks loaded both ways
-  CSpatialHashing *hashing;           // +0x30c0, not used
-  CBloonEffects *effects;             // +0x30c8
-  std::vector<CBloon *> gone;         // +0x30d0, deleted at the next update
+  CPath *reversedPath;                // +0x30b8, the other way, with tracks loaded both ways
+  CPath *bossPath;                    // +0x30c0
+  CSpatialHashing *hashing;           // +0x30c8, not used
+  CBloonEffects *effects;             // +0x30d0
+  std::vector<CBloon *> gone;         // +0x30d8, deleted at the next update
 
   void PopWholes();                                // 0x70b7b8, every bloon with all that is in it
 
