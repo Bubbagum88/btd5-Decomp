@@ -15,6 +15,10 @@
 // MATCH 0x76891c _ZNK12RoundManager8HasBloonEi
 // MATCH 0x768930 _ZNK12RoundManager8HasRegenEv
 // MATCH 0x768944 _ZNK12RoundManager7HasCamoEv
+// MATCH 0x7689a4 _ZN14CRoundSetEventD0Ev
+// MATCH 0x7689a8 _ZN11CRoundBonusD2Ev
+// MATCH 0x7689ac _ZN11CRoundBonusD0Ev
+// MATCH 0x7689b0 _ZN18CRoundStartedEventD0Ev
 #include <stdlib.h>
 #include "round_manager.h"
 

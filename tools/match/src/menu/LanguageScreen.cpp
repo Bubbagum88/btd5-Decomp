@@ -47,10 +47,6 @@
 #include "menu_systems.h"
 #include "transition_screen.h"
 
-// Only its first member is needed here.
-struct SLanguage {
-  std::string code;
-};
 
 // The sprite of a language's flag in the sheet "languages_selection".
 std::string GetFlagName(const std::string &code) {

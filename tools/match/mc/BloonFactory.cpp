@@ -8,6 +8,10 @@
 // MATCH 0x6c2bb0 _ZN13CBloonFactory4MakeENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x6c2cdc _ZN20CBloonAbilityFactory9GetByTypeEj
 // MATCH 0x6c3a24 _ZNSt6__ndk16vectorIP6CBloonNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
+// MATCH 0x6c2dac _ZN13CBloonFactoryD2Ev
+// MATCH 0x6c2de8 _ZN13CBloonFactoryD0Ev
+// MATCH 0x6c2e2c _ZThn160_N13CBloonFactoryD1Ev
+// MATCH 0x6c2e64 _ZThn160_N13CBloonFactoryD0Ev
 #include "bloon.h"
 #include "status_effect.h"
 #include "logger.h"

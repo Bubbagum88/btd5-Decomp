@@ -110,7 +110,7 @@
 #include "transitions.h"
 #include "../net/legacy_connection.h"
 #include "../net/legacy_queue.h"
-#include "../net/connection_manager.h"
+#include "app_connections.h"
 
 #define APP_FILE "BaseApplication/AppClass/AppClass.cpp"
 

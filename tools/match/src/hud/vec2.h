@@ -4,6 +4,7 @@
 struct Vec2 {
   Vec2() : x(0), y(0) {}
   Vec2(const float &x_, const float &y_) : x(x_), y(y_) {}
+  explicit Vec2(const float &v) : x(v), y(v) {}
   Vec2(const Vec2 &o) = default;
   Vec2 &operator=(const Vec2 &o) {
     x = o.x;

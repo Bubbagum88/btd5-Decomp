@@ -12,9 +12,14 @@ bool _NKAssert(bool condition, const char *message, const char *file, const char
 
 struct SVersion {
   SVersion();                                      // 0x87a2c0
+  explicit SVersion(int number);                   // 0x87a43c
+  int GetNumber() const;                           // 0x87a2d4, 10000 * major + 100 * minor + patch
+  std::string GetText() const;                     // 0x87a2f4, "1.2" or "1.2.3"
+  void Set(int number);                            // 0x87a4fc
+  std::string ToString() const;                    // 0x87a598, "%d.%d"
 
   unsigned char major, minor, patch;
-  int build;                                       // +0x4, not set by the constructor
+  int build;                                       // +0x4, the whole number; not set by the default constructor
   std::string text;                                // +0x8
 };
 

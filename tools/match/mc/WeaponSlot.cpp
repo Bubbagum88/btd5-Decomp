@@ -5,6 +5,7 @@
 // MATCH 0x881c90 _ZN11CWeaponSlot6RemoveEv
 // MATCH 0x881dc4 _ZN11CWeaponSlot3SetEP7CWeapon
 // MATCH 0x881dbc _ZNK11CWeaponSlot9GetWeaponEv
+// MATCH 0x881e6c _ZN30CTowerRemovedManualWeaponEventD0Ev
 #include "status_effect.h"
 #include "weapon_task.h"
 
