@@ -144,6 +144,10 @@ public:
   CRoundStartedEvent(int r, const float &d) : CRoundEvent(r, d) {}
   virtual ~CRoundStartedEvent() {}
 };
+class CActiveWallTypeUpdated : public GameEvent {
+public:
+  virtual ~CActiveWallTypeUpdated() {}
+};
 class CPowerUpdated : public GameEvent {
 public:
   CPowerUpdated() {}

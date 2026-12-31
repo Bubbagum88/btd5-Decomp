@@ -23,7 +23,7 @@ void ReportTamper(const std::string &what);  // 0xb7de28
 // not keep the reference.
 template <class T> struct MaskedCopy {
   // The first value of each type fills its key table: 0x40 to 0xff, seeded with the time.
-  MaskedCopy() {
+  void Prepare() {
     if (!ready) {
       boost::random::minstd_rand random(time(0));
       for (unsigned i = 0; i < 16; ++i)
@@ -31,6 +31,9 @@ template <class T> struct MaskedCopy {
       key = rand() % 16;
       ready = true;
     }
+  }
+  MaskedCopy() {
+    Prepare();
     Set(T());
   }
   void Set(const T &v) {
@@ -53,6 +56,7 @@ template <class T> class Obfuscated {
 public:
   Obfuscated() { Set(T()); }
   Obfuscated(const T &v) { Set(v); }
+  Obfuscated(const T &v, const char *) { Set(v); }  // with a name, which isn't kept
   Obfuscated(const Obfuscated &o) { Set(o.Get()); }
   Obfuscated &operator=(const Obfuscated &o) {
     Set(o.Get());
