@@ -603,7 +603,8 @@ public:
   CPathManager *paths;         // +0x100
   CAircraftManager *aircraft;  // +0x108
   CManualWeaponManager *manualWeapons;  // +0x110
-  char pad118[0x10];
+  class COdysseyManager *odyssey;  // +0x118
+  char pad120[8];
   class CDailyQuestManager *quests;  // +0x128
   char pad130[8];
   CTowerFactory *towerFactory; // +0x138
