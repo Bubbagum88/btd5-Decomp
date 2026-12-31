@@ -94,8 +94,8 @@
 // MATCH 0x84e3b8 _ZN15CTextureManager7GetUsesERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x84e3e4 _ZN15CTextureManager11LoadTextureERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE18eTextureLoadMethod
 // MATCH 0x84e534 _ZN15CTextureManager6UnloadERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x84e708 _ZN15CTextureManager6RetainERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x84e75c _ZN15CTextureManager7ReleaseERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x84e708 _ZN15CTextureManager6RetainERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
+// MATCH 0x84e75c _ZN15CTextureManager7ReleaseERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
 // MATCH 0x84e7bc _ZN15CTextureManager12LoadIfNeededERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x84e838 _ZN15CTextureManager10HasTextureERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x84ec78 _ZN15CTextureManager14GetSpriteScaleE12eTextureSize
@@ -491,7 +491,7 @@ bool CTextureManager::Unload(const std::string &name) {
   return true;
 }
 
-int CTextureManager::Retain(const std::string &name) {
+int CTextureManager::Retain(const std::string &name, const std::string &) {
   CTexture *texture = GetTexture(name);
   if (texture) {
     int uses = texture->Retain();
@@ -501,7 +501,7 @@ int CTextureManager::Retain(const std::string &name) {
   return -1;
 }
 
-int CTextureManager::Release(const std::string &name) {
+int CTextureManager::Release(const std::string &name, const std::string &) {
   CTexture *texture = GetTexture(name);
   if (texture) {
     int uses = texture->Release();

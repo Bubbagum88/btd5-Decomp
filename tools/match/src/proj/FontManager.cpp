@@ -24,9 +24,9 @@
 // MATCH 0x79db38 _ZN12CFontManager8SetFontsERKNSt6__ndk16vectorI18SLocalisedFontInfoNS0_9allocatorIS2_EEEE
 // MATCH 0x79dcc4 _ZN12CFontManager7AddFontERK18SLocalisedFontInfo
 // MATCH 0x79deb8 _ZN12CFontManager10UpdateFontERK18SLocalisedFontInfo
-// MATCH 0x79e2d4 _ZN12CFontManager7ReleaseERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x79e2d4 _ZN12CFontManager7ReleaseERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
 // NEAR  0x79e41c _ZN12CFontManager12UnloadUnusedEv
-// MATCH 0x79e78c _ZN12CFontManager6RetainERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x79e78c _ZN12CFontManager6RetainERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
 // MATCH 0x79e978 _ZNK12CFontManager14GetTextureNameEN5boost10shared_ptrI5CFontEE
 // MATCH 0x79ea3c _ZN12CFontManager12LoadIfNeededERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x79ec3c _ZNK12CFontManager14GetTextureNameERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
@@ -120,7 +120,7 @@ const boost::shared_ptr<CFont> CFontManager::UpdateFont(const SLocalisedFontInfo
   return font;
 }
 
-int CFontManager::Release(const std::string &name) {
+int CFontManager::Release(const std::string &name, const std::string &) {
   boost::shared_ptr<CFont> font = GetFont(name);
   if (!font) return -1;
   int uses = font->Release();
@@ -142,7 +142,7 @@ void CFontManager::UnloadUnused() {
   }
 }
 
-int CFontManager::Retain(const std::string &name) {
+int CFontManager::Retain(const std::string &name, const std::string &) {
   boost::shared_ptr<CFont> font = GetFont(name);
   if (!font) return -1;
   int uses = font->Retain();

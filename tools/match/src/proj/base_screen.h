@@ -9,6 +9,7 @@
 #include <string>
 #include <vector>
 #include "ads.h"
+#include "asset_bag.h"
 
 class CTextureManager;
 class CScreenManager;
@@ -21,7 +22,7 @@ public:
   CScreenSystems &operator=(const CScreenSystems &o);  // 0x75b91c
 
   CTextureManager *textures;                       // +0x8 of a screen
-  void *unknown10;
+  class CTextureLoader *textureLoader;
   class CInput *input;                             // +0x18
   void *unknown20;
   class CFontManager *fonts;                       // +0x28
@@ -38,19 +39,6 @@ public:
   void *unknownb0;                                 // the only one that isn't copied
   class CLoc *loc;                                 // +0xb8
   void *unknownc0, *unknownc8, *unknownd0, *unknownd8;
-};
-
-// The files that a screen uses.
-class CAssetBag {
-public:
-  enum eAssetType { TEXTURE, FONT };                     // the values aren't traced
-  CAssetBag(CScreenSystems *systems, const std::string &screen);
-  ~CAssetBag();
-  void StartUsing(const eAssetType &type, const std::string &name);
-  void StopUsingAll();                             // 0x753d8c
-  bool IsLoaded();                                 // 0x754600
-
-  void *unknown0[0x18];
 };
 
 class IScreenData {

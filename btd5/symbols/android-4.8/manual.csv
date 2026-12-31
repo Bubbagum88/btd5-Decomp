@@ -563,6 +563,15 @@ addr,name,level
 0x5923ac,CReturnToSenderMovement::CReturnToSenderMovement,documented
 0x592534,CReturnToSenderMovement::Clone,named
 0x5925d0,CReturnToSenderMovement::OnBloonPopped,documented
+0x753b0c,CAssetBag::CAssetBag,documented
+0x753ca0,CAssetBag::~CAssetBag,documented
+0x753d8c,CAssetBag::StopUsingAll,documented
+0x753f1c,CAssetBag::~CAssetBag,documented
+0x753f34,CAssetBag::StartUsing,documented
+0x7541ec,CAssetBag::StopUsing,documented
+0x754420,CAssetBag::Reload,documented
+0x754600,CAssetBag::IsLoaded,documented
+0x7546f8,CAssetBag::TextureEvent,documented
 0x36cb30,CBaseButton::OnTouchCancelled,documented
 0x36cb34,CBaseButton::OnKeyDown,documented
 0x36cb38,CBaseButton::OnKeyUp,documented
