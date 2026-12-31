@@ -1,4 +1,5 @@
 // Single buildings: ids, timers, power, repair. Names are ours.
+// MATCH 0x77ee44 _ZN9CityState21RemoveCollectionTimerEPK8Building
 // MATCH 0x77f074 _ZNK9CityState19FindCollectionTimerEPK8Building
 // MATCH 0x788180 _Z14HashBuildingIdRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
 // MATCH 0x7881b4 _Z20GetSpecialBuildingIdRKi
@@ -95,4 +96,10 @@ boost::shared_ptr<CCollectionTimer> CityState::FindCollectionTimer(const Buildin
   for (unsigned i = 0; i < collections.size(); ++i)
     if (collections[i]->building == b) return collections[i];
   return boost::shared_ptr<CCollectionTimer>();
+}
+
+void CityState::RemoveCollectionTimer(const Building *b) {
+  boost::shared_ptr<CCollectionTimer> timer = FindCollectionTimer(b);
+  std::vector<boost::shared_ptr<CCollectionTimer> >::iterator it = std::find(collections.begin(), collections.end(), timer);
+  if (it != collections.end()) collections.erase(it);
 }

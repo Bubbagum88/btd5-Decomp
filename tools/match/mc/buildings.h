@@ -93,12 +93,21 @@ const std::string &BuildingNameFromId(const BuildingId &id);      // 0x788234
 // Points packed in a building. The compiler's code needs fields like these; the types are ours.
 struct ShortPoint { short x, y; };
 struct BytePoint { unsigned short x : 8, y : 8; };
+struct BitPoint { unsigned x : 16, y : 16; };
 struct WidePoint {
   WidePoint() {}
   WidePoint(int x_, int y_) : x(x_), y(y_) {}
   bool operator==(const GridPoint &o) const { return x == o.x && y == o.y; }
+  operator const GridPoint &() const { return reinterpret_cast<const GridPoint &>(*this); }
   long x : 32, y : 32;
 };
+inline WidePoint Unpack(const ShortPoint &p) {
+  const BitPoint &bits = reinterpret_cast<const BitPoint &>(p);
+  WidePoint v;
+  v.x = (short)bits.x;
+  v.y = (short)bits.y;
+  return v;
+}
 inline WidePoint Unpack(const BytePoint &p) {
   WidePoint v;
   v.x = (signed char)p.x;
@@ -179,11 +188,16 @@ public:
 CityObject *FindObjectOf(const std::vector<CityObject *> &objects, const Building *b);   // 0x8f488c
 std::vector<Building *> BuildingsOf(const std::vector<CityObject *> &objects);           // 0x8f4c3c
 unsigned short PathConfiguration(const GridPoint &cell, const CObjectCells &cells);      // 0x8f5330
+void RejoinPaths(const GridPoint &cell, class CCityManager *manager, struct CityState *city);   // 0x8f511c
 int TurnToIndex(const GridPoint &turn);                                                  // 0x8f3e18
 const GridPoint TurnFromIndex(unsigned index);                                           // 0x8f3eb8
 
 struct Vec2FromPoint : Vec2 {
   Vec2FromPoint(const WidePoint &p);   // 0xca6230
+};
+
+struct PointFromVec2 : GridPoint {
+  PointFromVec2(const Vec2 &v);        // 0xca6214, cuts the fractions off
 };
 
 struct ViewBounds { float left, right, top, bottom; };
@@ -212,6 +226,7 @@ struct CityState : CTileGrid {
   boost::shared_ptr<class CCollectionTimer> FindCollectionTimer(const Building *b) const;   // 0x77f074
   void UpdateGraphic(class CCityManager *manager, Building *b);                             // 0x8f5458
   void RemoveBuilding(const Building *b);              // 0x71b6d8
+  void RemoveCollectionTimer(const Building *b);       // 0x77ee44
   // Both show the tiles up to four away: the ones next to it and those with a chest or a special terrain fully (2),
   // the others dimmed (1).
   void RevealAround(const std::vector<int> &ids);      // 0x8f3974
@@ -224,7 +239,10 @@ struct CityState : CTileGrid {
   void FadeBuildings(float alpha);                     // 0x8f36cc
   void FadeResources(float alpha);                     // 0x8f3820
   CObjectCells objects;                                // +0x90
-  char padb0[0x60];
+  char padb0[0x18];
+  std::vector<boost::shared_ptr<struct ActorObject> > actors;   // +0xc8, what the Monkeys and aircraft of the buildings do
+  std::vector<Building *> particles;                   // +0xe0, buildings with an effect
+  std::vector<Building *> priorityParticles;           // +0xf8
   std::vector<boost::shared_ptr<Building> > buildings; // +0x110
   std::vector<boost::shared_ptr<Building> > resources; // +0x128
   std::vector<boost::shared_ptr<class CCollectionTimer> > collections;  // +0x140
