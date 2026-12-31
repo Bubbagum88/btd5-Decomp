@@ -87,6 +87,9 @@ public:
   void AddOnTop(CBasePositionableObject *object, void *unknown2, bool unknown3, bool unknown4);  // 0x6a2c28, name is a guess
   void AddCorner(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
                  unsigned flips);                  // 0x6a2d84, name is a guess
+  void AddCornerBehind(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
+                       unsigned flips);            // 0x6a3084, name is a guess, the difference to AddCorner isn't traced
+  CSpriteButton *AddHelpButton(IButtonDelegate *delegate, const std::string &name);  // 0x6a37c8, name is a guess
   void AddRow(CBasePositionableObject *object, void *unknown);  // 0x6a1528, name is a guess
   void SetRow(int row, int unknown2, int unknown3, float unknown4);  // 0x6a3f20, name is a guess
   void Layout();                                   // 0x6a43ac, name is a guess
@@ -95,7 +98,9 @@ public:
 
   int unknown1f8;
   bool unknown1fc, unknown1fd;
-  char pad1fe[0x210 - 0x1fe];
+  bool unknown1fe;
+  bool waitsForHelp;                               // +0x1ff, a guess
+  char pad200[0x210 - 0x200];
   CBasePositionableObject *content;                // +0x210, name is a guess
   char pad218[0x228 - 0x218];
   CBasePositionableObject *unknown228;
@@ -111,7 +116,8 @@ public:
   std::vector<void *> unknown288;
   void *unknown2a0;
   int popupState;                                  // +0x2a8, 2 = open
-  char pad2ac[0x2be - 0x2ac];
+  char pad2ac[0x2bd - 0x2ac];
+  bool isDirty;                                    // +0x2bd, name is a guess, something was added
   bool closing;                                    // +0x2be, name is a guess
   char pad2bf[0x2c8 - 0x2bf];
   boost::shared_ptr<CFont> smallFont;              // +0x2c8, name is a guess

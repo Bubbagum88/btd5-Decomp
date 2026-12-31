@@ -92,12 +92,41 @@ class CDeck : public CDynamicScroller {
 public:
   CDeck(CScreenSystems *systems, Vec2 at, Vec2 size);  // 0x4e32c4
   virtual ~CDeck();                                // 0x4e35e8
-  virtual void Draw(bool withChildren);            // 0x4e4030
-  virtual void Update(const float &dt);            // 0x4e3e0c
+  bool IsBusy();                                   // 0x4e3684, the names from here on are ours
   virtual void UpdateInput(const float &dt);       // 0x4e3834
-  void AddArrows(IButtonDelegate *delegate);       // 0x4e4850, names are ours
-  void OnButton(CBaseButton *button, const SButtonEvent &event);  // 0x4e3a60
-  void Refresh();                                  // 0x4e4c84
-  bool IsBusy();                                   // 0x4e3684, name is a guess
-  char pad200[0x2d8 - 0x200];
+  void UpdateInput(const float &dt, CInput *input);  // 0x4e3840
+  void OnArrow(CBaseButton *button, const SButtonEvent &event);  // 0x4e3a60
+  using CDynamicScroller::MoveTo;
+  virtual void MoveTo(Vec2 to);                    // 0x4e3b74
+  void RaiseOut();                                 // 0x4e3b88
+  void Gather();                                   // 0x4e3bdc
+  void WaitThenDrop();                             // 0x4e3c30
+  void WaitThenSpread();                           // 0x4e3c84
+  void MoveToTarget(const float &dt);              // 0x4e3cd8
+  virtual void Update(const float &dt);            // 0x4e3e0c
+  virtual void Draw(bool withChildren);            // 0x4e4030
+  void DisableButtons(bool on);                    // 0x4e4668
+  void Reset();                                    // 0x4e46d0
+  void UpdateCards();                              // 0x4e47a8
+  using CDynamicScroller::SetScale;
+  virtual void SetScale(float s, bool canMirror);  // 0x4e4808
+  void GoTo(int item);                             // 0x4e4838
+  void AddArrows(IButtonDelegate *delegate);       // 0x4e4850
+  void Refresh();                                  // 0x4e4c84, after the screen changed its size
+  void SetCountsClicks(bool on);                   // 0x4e4db8
+
+  bool animates;                                   // +0x1f9, else the arrows do nothing
+  bool isMoving;                                   // +0x1fa
+  int target;                                      // +0x1fc
+  int before;                                      // +0x200, the card in the middle when the touch began
+  int step;                                        // +0x204, cards for a click
+  bool countsClicks;                               // +0x208, quick clicks go further
+  SNoTime clicked, clickedBefore, now;             // +0x210
+  int cardWidth;                                   // +0x2a0
+  bool scalesCards;                                // +0x2a4
+  TRANS_ID dropIn, raiseOut;                       // +0x2a8, the part of the screen's height
+  TRANS_ID spread, close;                          // +0x2b0, the part of the distance between the cards
+  TRANS_ID spreadWait, dropWait;                   // +0x2b8
+  Vec2 home;                                       // +0x2c0
+  CSpriteButton *previous, *next;                  // +0x2c8
 };

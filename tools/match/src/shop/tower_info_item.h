@@ -27,7 +27,11 @@ public:
   CSprite *skinIcon;                               // +0x1b0
   STowerInfo *info;                                // +0x1b8
   CBasePositionableObject *glow;                   // +0x1c0, of a new tower
-  void *unknown1c8;
+  struct SUnusedTexture {
+    char pad0[0x18];
+    std::string name;
+  };
+  SUnusedTexture *unknown1c8;                      // always 0
   CTextObject *name;                               // +0x1d0
   CCompoundSprite *bars[2];                        // +0x1d8, of the two paths
   CSprite *leftPips[4], *rightPips[4];             // +0x1e8, an upgrade that the player has

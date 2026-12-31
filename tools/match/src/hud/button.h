@@ -104,6 +104,7 @@ public:
   void DrawOutline(CBasePositionableObject *object);  // 0x756fc0, nothing in this build
 
   void SetTouchScale(const Vec2 &v) { scale = v; }
+  bool IsDisabled() const { return flags.disabled; }
 
   CBoundingGeometryBase *area;                     // +0x8, instead of the default one
   CBoundingGeometryBase *defaultArea;              // +0x10

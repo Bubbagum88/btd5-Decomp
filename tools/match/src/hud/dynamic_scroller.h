@@ -70,6 +70,8 @@ public:
     holdForce = force;
     holdTime = time;
   }
+  bool IsDragged() const { return dragging; }
+  int GetMiddle() const { return middle; }
   void SetEnabled(bool on);                        // 0x797a90
   void SetCanScroll(bool on);                      // 0x797a98
   void StopAnimation();                            // 0x798830

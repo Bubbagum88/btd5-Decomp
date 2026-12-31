@@ -270,6 +270,7 @@ class CTowerFactory : public CTowerFactoryBase, public CFlagStringConvertor {
 public:
   STowerInfo *GetInfoByType(unsigned long type);   // 0x390d24
   std::string GetFile(unsigned long type);         // 0x3de6a4
+  std::string GetName(unsigned long type) const;   // 0x3de878, the name of the type in the files, "INVALID" if there is none
   CBaseTower *Make(std::string file, int player);  // 0x3e2730
   std::string GetUpgradeDescriptionKey(unsigned long type, const UpgradeChoice &u) const;  // 0x3dfda0, of the language file
   std::string GetUpgradeDescription(unsigned long type, const UpgradeChoice &u) const;     // 0x3df8fc, in the player's language
@@ -404,6 +405,10 @@ public:
   void SetLevelSeen(const unsigned long &type, unsigned path, int level);  // 0x489d38
   bool HasAllUpgrades(const unsigned long &type) const;      // 0x4a5ed8, bought
   void Save(class CFileSystem *files, bool unknown1, bool unknown2);  // 0x48ab5c
+  bool HasSeenHelp(const std::string &screen) const;  // 0x475d20, these four are guesses
+  void SetSeenHelp(const std::string &screen, bool seen);  // 0x476f9c
+  bool HasSeenUnlock(const std::string &tower) const;  // 0x475c28
+  void SetSeenUnlock(const std::string &tower, bool seen);  // 0x476d8c
   struct STrackProgress *GetTrack(std::string track);  // 0x4a6598, or 0, name is a guess
   std::vector<std::string> &GetSpecialtyList();    // 0x4a7864
   int GetSpecialtyLevel(const std::string &name);  // 0x4a762c
