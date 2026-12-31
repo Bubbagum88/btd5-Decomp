@@ -48,7 +48,7 @@ void BreakBuilding(GameSystems &systems, Building *b) {
   b->start = g_clock.Seconds();
   b->end = b->start + seconds;
   AddTimer(systems, b, b->start, b->end, true);
-  systems.bus->Post(new CUpdateBuildingGraphic(b));
+  systems.bus->Send(new CUpdateBuildingGraphic(b));
 }
 
 void CompleteTimer(GameSystems &systems, Building *b) {
@@ -84,7 +84,7 @@ void StartTowerResearch(GameSystems &systems, Building *b, int path, int tier, u
   b->upgrading = 0;
   if (remaining && (long)(end - nowMs / 1000) > remaining) return;
   AddTimer(systems, b, start, end, false);
-  systems.bus->Post(new CUpdateBuildingGraphic(b));
+  systems.bus->Send(new CUpdateBuildingGraphic(b));
 }
 
 unsigned CPlayerProfile::GetStoredBuildingCount(unsigned id) const {

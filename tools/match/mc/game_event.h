@@ -1,19 +1,9 @@
-// Event bus (0xbaf478 = post, takes ownership) and the systems block behind most
-// managers. Class names of the events come from their typeinfo, the rest is ours.
+// The systems block behind most managers, and events. Class names of the events come from their
+// typeinfo, the rest is ours.
 #pragma once
 #include <string>
 #include "mc_min.h"
-
-class GameEvent {
-public:
-  virtual ~GameEvent() {}
-};
-
-class EventBus {
-public:
-  void Post(GameEvent *e);   // 0xbaf478, sent at once
-  void Later(GameEvent *e);  // 0xbaf75c, sent by the next update
-};
+#include "event_base.h"
 
 class CCityManager;
 class CBloonBeaconManager;
@@ -63,7 +53,7 @@ struct GameSystems : SystemsHead, AssetSystems {
   char pad58[0x60];
   class CLoc *texts;        // +0xb8
   char padc0[8];
-  EventBus *bus;            // +0xc8
+  CEventManager *bus;            // +0xc8
   char padd0[0x28];
   RoundManager *rounds;         // +0xf8
   char pad100[0x18];
@@ -97,13 +87,13 @@ struct GameSystems : SystemsHead, AssetSystems {
   class CBloonBeacon *beacon;   // +0x230
 };
 
-class CCityCashUpdated : public GameEvent {
+class CCityCashUpdated : public IEvent {
 public:
   CCityCashUpdated(bool full = false) : bankFull(full), b(false) {}
   virtual ~CCityCashUpdated() {}
   bool bankFull, b;
 };
-class CCityPopupEvent : public GameEvent {
+class CCityPopupEvent : public IEvent {
 public:
   CCityPopupEvent(int k) : kind(k) {}
   virtual ~CCityPopupEvent() {}
@@ -115,50 +105,50 @@ public:
   virtual ~CCityLeveledUp() {}
   unsigned long level;
 };
-class CRankUpdated : public GameEvent {
+class CRankUpdated : public IEvent {
 public:
   CRankUpdated(bool p = false) : player(p) {}
   virtual ~CRankUpdated() {}
   bool player;
 };
-class CBloontoniumUpdated : public GameEvent {
+class CBloontoniumUpdated : public IEvent {
 public:
   CBloontoniumUpdated(float v, float c) : value(v), capacity(c) {}
   virtual ~CBloontoniumUpdated() {}
   float value, capacity;
 };
-class CBloonstonesUpdated : public GameEvent {
+class CBloonstonesUpdated : public IEvent {
 public:
   virtual ~CBloonstonesUpdated() {}
 };
-class CEventCurrencyUpdated : public GameEvent {
+class CEventCurrencyUpdated : public IEvent {
 public:
   virtual ~CEventCurrencyUpdated() {}
 };
-class CShowBloonstoneEventRewardPanel : public GameEvent {
+class CShowBloonstoneEventRewardPanel : public IEvent {
 public:
   virtual ~CShowBloonstoneEventRewardPanel() {}
 };
-class CMoneyUpdatedEvent : public GameEvent {
+class CMoneyUpdatedEvent : public IEvent {
 public:
   CMoneyUpdatedEvent(double m) : money(m) {}
   virtual ~CMoneyUpdatedEvent() {}
   double money;
 };
-class CFreezeHUDBarsEvent : public GameEvent {
+class CFreezeHUDBarsEvent : public IEvent {
 public:
   CFreezeHUDBarsEvent(bool f) : freeze(f) {}
   virtual ~CFreezeHUDBarsEvent() {}
   bool freeze;
 };
-class CRoundSetEvent : public GameEvent {
+class CRoundSetEvent : public IEvent {
 public:
   CRoundSetEvent(int r) : round(r), b(0) {}
   virtual ~CRoundSetEvent() {}
   int round, b;
 };
 // Both values are stored before the vtable pointer, so they belong to a base class (name ours).
-class CRoundEvent : public GameEvent {
+class CRoundEvent : public IEvent {
 public:
   CRoundEvent(int r, const float &d) : round(r), duration(d) {}
   virtual ~CRoundEvent() {}
@@ -170,22 +160,22 @@ public:
   CRoundStartedEvent(int r, const float &d) : CRoundEvent(r, d) {}
   virtual ~CRoundStartedEvent() {}
 };
-class CActiveWallTypeUpdated : public GameEvent {
+class CActiveWallTypeUpdated : public IEvent {
 public:
   virtual ~CActiveWallTypeUpdated() {}
 };
-class CPowerUpdated : public GameEvent {
+class CPowerUpdated : public IEvent {
 public:
   CPowerUpdated() {}
   virtual ~CPowerUpdated() {}
 };
 struct Building;
-class CHonorUpdated : public GameEvent {
+class CHonorUpdated : public IEvent {
 public:
   CHonorUpdated() {}
   virtual ~CHonorUpdated() {}
 };
-class CUpdateBuildingGraphic : public GameEvent {
+class CUpdateBuildingGraphic : public IEvent {
 public:
   CUpdateBuildingGraphic(Building *b) : building(b) {}
   virtual ~CUpdateBuildingGraphic() {}

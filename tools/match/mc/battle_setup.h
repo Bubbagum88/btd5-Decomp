@@ -16,7 +16,7 @@ struct CityScreen {
   GridPoint TappedTile() const { return GridPoint(tapX / (float)grid->tileSize, tapY / (float)grid->tileSize); }
 
   char pad0[0xc8];
-  EventBus *bus;                    // +0xc8
+  CEventManager *bus;                    // +0xc8
   char padd0[0x88];
   GameSystems *systems;             // +0x158
   char pad160[0xd0];

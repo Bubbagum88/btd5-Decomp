@@ -6,14 +6,13 @@
 #include "game_profile.h"
 #include "game_setup.h"
 #include "battle_setup.h"
+#include "screen.h"
 #include "button_delegate.h"
 #include "binary_heap.h"
+#include <boost/shared_ptr.hpp>
 #include <memory>
 #include <string>
 
-struct IScreenData {
-  virtual ~IScreenData() {}
-};
 struct SInGameTowerSelectionData : public IScreenData {
   SInGameTowerSelectionData(CBaseTower *const &t, CWeapon *const &w) : tower(t), weapon(w) {}
   CBaseTower *tower;                  // +0x8
@@ -26,42 +25,6 @@ struct STowerTargetScreenData : public IScreenData {
   COverclockTowerTask *task;          // +0x10
 };
 
-// How the screens change.
-struct ScreenChange {
-  ScreenChange(int k) : kind(k) {}
-  int kind;
-  float unknown4;
-};
-class CBaseScreen {
-public:
-  virtual ~CBaseScreen();
-  CBaseScreen *Find(const std::string &name);  // 0xb70f98
-  void Close(CBaseScreen *screen);    // 0xb710b4
-  void Open(CBaseScreen *screen, const IScreenData &data, const ScreenChange &change, float time);  // 0xb71388
-
-  CTextureManager *textures;          // +0x8
-  char pad10[0x28];
-  class CScreenManager *screens;      // +0x38
-  char pad40[0x10];
-  class CTransitions *transitions;       // +0x50
-  char pad58[8];
-  class CUserService *user;           // +0x60
-  char pad68[0x50];
-  class CLoc *texts;                  // +0xb8
-  char padc0[8];
-  CEventManager *events;              // +0xc8
-  char padd0[0x40];
-  unsigned flags;                     // +0x110
-  char pad114[0x44];
-};
-class CBloonsBaseScreen : public CBaseScreen {
-public:
-  virtual void Uninit();
-  double GetPing() const;             // 0xa4c460, the mean of the last ones, to the other player and back
-  BattleSystems *systems;             // +0x158
-  std::vector<double> pings;          // +0x160
-  char pad178[0x10];
-};
 class CFastForwardUpdated : public IEvent {
 public:
   CFastForwardUpdated(bool a, bool b, bool c) : on(a), wanted(b), allowed(c) {}
@@ -83,9 +46,10 @@ class ITransitionLoader {
 public:
   virtual ~ITransitionLoader() {}
   virtual bool IsLoaded() = 0;
-  virtual bool IsWaiting() = 0;
+  virtual bool IsWaiting() { return true; }        // 0xa7cf94
   virtual void OnChanged() = 0;
   virtual bool Unknown5() = 0;
+  virtual void Unknown6() {}                       // 0xa7a930
 };
 // What another player's game sends.
 struct __attribute__((visibility("default"))) SNetworkEventData {
@@ -183,6 +147,13 @@ class CGameScreen : public CBloonsBaseScreen,
                     public CObserver<CNetTick> {
 public:
   virtual ~CGameScreen();
+  virtual void Init(IScreenData *data);  // 0xad4d5c
+  virtual void OnOpened();            // 0xada368
+  virtual void vf7();                 // 0xadcadc
+  virtual void vf10();                // 0xadc0cc
+  virtual void Update(const float &dt);  // 0xae1b80
+  virtual void Input(const float &dt);   // 0xadd3b8, empty
+  virtual void Draw();                // 0xadd05c
   virtual void HandleEvent(CBloonPoppedEvent *event, bool &stop);                       // 0xae3968
   virtual void HandleEvent(CBloonEscapedEvent *event, bool &stop);                      // 0xae4340
   virtual void HandleEvent(CRoundStartedEvent *event, bool &stop);                      // 0xae34a4
@@ -272,7 +243,7 @@ public:
   bool bossBattle;                    // +0x658
   bool bossDead;                      // +0x659
   bool roundRuns;                     // +0x65a
-  std::shared_ptr<void> unknown660;
+  boost::shared_ptr<void> unknown660;
   char pad670[8];
   CVec2 mapOffset;                    // +0x678
   CBasePositionableObject *frame;     // +0x680, holds the picture beside the map on wide screens
@@ -306,29 +277,6 @@ public:
 };
 class CGameHudScreen : public CBaseScreen {
 public:
-  virtual void vf2() = 0;
-  virtual void vf3() = 0;
-  virtual void vf4() = 0;
-  virtual void vf5() = 0;
-  virtual void vf6() = 0;
-  virtual void vf7() = 0;
-  virtual void vf8() = 0;
-  virtual void vf9() = 0;
-  virtual void vf10() = 0;
-  virtual void vf11() = 0;
-  virtual void vf12() = 0;
-  virtual void vf13() = 0;
-  virtual void vf14() = 0;
-  virtual void vf15() = 0;
-  virtual void vf16() = 0;
-  virtual void vf17() = 0;
-  virtual void vf18() = 0;
-  virtual void vf19() = 0;
-  virtual void vf20() = 0;
-  virtual void vf21() = 0;
-  virtual void vf22() = 0;
-  virtual void vf23() = 0;
-  virtual void vf24() = 0;
   virtual void vf25() = 0;
   virtual void vf26() = 0;
   virtual void vf27() = 0;
@@ -337,35 +285,11 @@ public:
 class CTowerSelectionScreen : public CBaseScreen {
 public:
   virtual ~CTowerSelectionScreen();
-  virtual void vf2();
-  virtual void vf3();
-  virtual void vf4();
-  virtual void vf5();
-  virtual void vf6();
-  virtual void vf7();
-  virtual void vf8();
-  virtual void vf9();
-  virtual void vf10();
-  virtual void vf11();
-  virtual void vf12();
-  virtual void vf13();
-  virtual void vf14();
-  virtual void vf15();
-  virtual void vf16();
-  virtual void vf17();
-  virtual void vf18();
-  virtual void vf19();
-  virtual void vf20();
-  virtual void vf21();
-  virtual void vf22();
-  virtual void vf23();
-  virtual void vf24();
   virtual void vf25();
   virtual void vf26();
   virtual void vf27();
   virtual void Place(int type, CVec2 at, const std::string &icon);  // slot 28
 };
-class CScreenManager : public CBaseScreen {};
 struct GameSettings {
   static GameSettings *Get();                      // 0xbbfe2c
   int width, height;
@@ -376,4 +300,3 @@ struct GameSettings {
   char pad44[8];
   int wideWidth;                                   // +0x4c
 };
-CBaseScreen *CreateScreen(const std::string &name, int unknown, BattleSystems *systems);  // 0xa4cb2c

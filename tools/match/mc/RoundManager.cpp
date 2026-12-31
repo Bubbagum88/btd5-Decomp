@@ -50,7 +50,7 @@ bool RoundManager::IsDone() const { return spawner ? spawner->IsDone() : true; }
 void RoundManager::SetRound(int r) {
   round.Set(r);
   CRoundSetEvent *e = new CRoundSetEvent(r);
-  systems->bus->Post(e);
+  systems->bus->Send(e);
   spawnCount = spawner ? spawner->spawnCount : 0;
   duration = spawner ? spawner->GetDuration() : 0;
 }
@@ -103,7 +103,7 @@ void RoundManager::StartRound(const int &r) {
   spawnCount = spawner ? spawner->spawnCount : 0;
   running = true;
   CRoundStartedEvent *e = new CRoundStartedEvent(round.Get(), duration);
-  systems->bus->Post(e);
+  systems->bus->Send(e);
 }
 
 CRound *CRoundLoaderFactory::Create(json_spirit::mObject rounds, std::string file) {

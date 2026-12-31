@@ -10,11 +10,11 @@
 
 UploadCallback::UploadCallback(GameSystems *s) : systems(s) {}
 void UploadCallback::operator()(bool ok, const NKFile &, const std::string &id, const NKError *error) {
-  systems->bus->Post(new ProfileUploadCompleted(id, ok, error));
+  systems->bus->Send(new ProfileUploadCompleted(id, ok, error));
 }
 UploadConflictCallback::UploadConflictCallback(GameSystems *s) : systems(s) {}
 void UploadConflictCallback::operator()(const std::string &a, const NKFile &, const std::string &b, ResolveConflict resolve) {
-  systems->bus->Later(new ProfileUploadConflicted(a, b, resolve));
+  systems->bus->Post(new ProfileUploadConflicted(a, b, resolve));
 }
 
 ProfileUploadCompleted::ProfileUploadCompleted(const std::string &i, bool o, const NKError *e)

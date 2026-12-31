@@ -9,7 +9,7 @@
 
 class CPlayerProfile;
 class CProfile_CityState;
-typedef EventBus CEventManager;
+typedef CEventManager CEventManager;
 
 class CProfileControl {
 public:
@@ -37,11 +37,11 @@ public:
   bool intervalRead;                // +0x4c
 };
 
-class CSaveStarted : public GameEvent {
+class CSaveStarted : public IEvent {
 public:
   virtual ~CSaveStarted() {}
 };
-class CSaveEnded : public GameEvent {
+class CSaveEnded : public IEvent {
 public:
   virtual ~CSaveEnded() {}
 };

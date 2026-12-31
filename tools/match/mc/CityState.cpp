@@ -214,13 +214,13 @@ bool CCityProfile::IsItemSeen(std::string id) const {
 bool CCityProfile::SpendBloontonium(unsigned amount) {
   if (bloontonium.Get() < amount) return false;
   bloontonium.Set(bloontonium.Get() - amount);
-  systems->bus->Post(new CBloontoniumUpdated(bloontonium.Get(), systems->cityManager->bloontoniumCapacity.Get()));
+  systems->bus->Send(new CBloontoniumUpdated(bloontonium.Get(), systems->cityManager->bloontoniumCapacity.Get()));
   return true;
 }
 
 void CCityProfile::SetWallType(const std::string &type) {
   wallType = type;
-  systems->bus->Post(new CActiveWallTypeUpdated());
+  systems->bus->Send(new CActiveWallTypeUpdated());
 }
 
 void CCityProfile::AddTerrainChange(unsigned tile, unsigned change) { terrainChanges.push_back(std::pair<unsigned, unsigned>(tile, change)); }

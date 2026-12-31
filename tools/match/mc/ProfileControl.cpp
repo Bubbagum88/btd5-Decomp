@@ -1,7 +1,7 @@
 // Saving the profile: a zip file with Profile.data and one file per city, first under another name. The zip has a password;
 // it stays out of this source.
-// MATCH 0x7f5b30 _ZN15CProfileControl7SaveNowEP11CBaseFileIOP8EventBus
-// MATCH 0x7f89dc _ZN15CProfileControl10SaveThreadEP11CBaseFileIOP8EventBusRKNSt6__ndk112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEEP14CPlayerProfileRKNS4_6vectorI18CProfile_CityStateNS8_ISG_EEEE
+// MATCH 0x7f5b30 _ZN15CProfileControl7SaveNowEP11CBaseFileIOP13CEventManager
+// MATCH 0x7f89dc _ZN15CProfileControl10SaveThreadEP11CBaseFileIOP13CEventManagerRKNSt6__ndk112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEEP14CPlayerProfileRKNS4_6vectorI18CProfile_CityStateNS8_ISG_EEEE
 // MATCH 0x7f98f0 _ZN15CProfileControl17GetUploadIntervalEv
 // MATCH 0x822184 _Z15ReportSaveErrorPKc
 // MATCH 0x6a11f0 _ZN14CPlayerProfileD2Ev
@@ -69,7 +69,7 @@ void CProfileControl::SaveNow(CBaseFileIO *files, CEventManager *bus) {
 
 void CProfileControl::SaveThread(CBaseFileIO *files, CEventManager *bus, const std::string &path, CPlayerProfile *copy,
                                  const std::vector<CProfile_CityState> &cities) {
-  bus->Later(new CSaveStarted);
+  bus->Post(new CSaveStarted);
   Reporter::Get()->SetFlag("In Save", "YES");
   std::string newPath = path + ".new";
   std::string fullPath = files->FullPath(copy->userKind, path);
@@ -173,7 +173,7 @@ void CProfileControl::SaveThread(CBaseFileIO *files, CEventManager *bus, const s
     boost::unique_lock<boost::mutex> lock(mutex);
     saving = false;
   }
-  bus->Later(new CSaveEnded);
+  bus->Post(new CSaveEnded);
   bool due = lastUpload == 0 || SecondsSinceStart() - lastUpload > GetUploadInterval();
   bool sent = false;
   switch (urgency) {

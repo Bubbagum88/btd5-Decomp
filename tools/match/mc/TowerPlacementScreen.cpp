@@ -38,7 +38,7 @@
 // MATCH 0xb04850 _ZThn552_N21CTowerPlacementScreenD0Ev
 // MATCH 0xb04878 _ZN9CObserverI14CBeatBossEventE7ReceiveEP6IEventRb
 // MATCH 0xb048b4 _ZN9CObserverI14CBeatBossEventE11ManagerGoneEv
-// MATCH 0xb048bc _ZN9CObserverI14CBeatBossEventE3vf5Ev
+// MATCH 0xb048bc _ZN9CObserverI14CBeatBossEventE11HandleEventEPS0_
 // MATCH 0xb048c4 _ZN19CTowerPlacementDoneD0Ev
 // MATCH 0xb048cc _ZN17SManualTargetDataD0Ev
 // MATCH 0xb048d0 _ZN9CObserverI14CBeatBossEventED2Ev
@@ -84,7 +84,7 @@ void CTowerPlacementScreen::OnOpened() {
 }
 
 bool CTowerPlacementScreen::Take(CBaseTower *t) {
-  if (game->mode == 3) {
+  if (game->packet.gameMode == 3) {
     t->worth = game->rules->GetTowerPrice(*(const Tower *)t, *systems->towerTypes->GetDefinition(t->type));
     return true;
   }
@@ -255,7 +255,7 @@ void CTowerPlacementScreen::TryPlaceTower(bool fits, CMapMaskModifier *const on)
   bool another = false;
   if (t->canStack || (input == 2 && touch->IsKey(0x100, 8) && tower->made.empty())) {
     CTowerFactory *types = systems->towerTypes;
-    if (game->mode == 3 || CanPay(t)) {
+    if (game->packet.gameMode == 3 || CanPay(t)) {
       types->side = systems->mode->side;
       tower = types->Make(type);
       towers->AddPassive(tower);

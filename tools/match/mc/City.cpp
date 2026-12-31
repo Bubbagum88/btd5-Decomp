@@ -13,7 +13,7 @@
 // MATCH 0x7e9ed0 _ZN12CCityProfile8AddHonorEj
 // SYM 0x1cc040 _Znwm
 // SYM 0x1ccf00 _ZdlPv
-// SYM 0xbaf478 _ZN8EventBus4PostEP9GameEvent
+// SYM 0xbaf478 _ZN13CEventManager4SendEP6IEvent
 #include "buildings.h"
 #include "profile.h"
 #include "report.h"
@@ -45,22 +45,22 @@ bool CCityProfile::AddXP(const float &amount, const std::string &) {
   }
   if (level.Get() > before) {
     Reporter::Get()->Send(ReportEvent("cityLevelUp") << "new_city_level" << level.Get() << "city_index" << systems->profile->currentCity, 1, 0, 2);
-    systems->bus->Post(new CCityLeveledUp(level.Get()));
+    systems->bus->Send(new CCityLeveledUp(level.Get()));
   }
-  systems->bus->Post(new CRankUpdated());
+  systems->bus->Send(new CRankUpdated());
   return level.Get() > before;
 }
 
 void CCityProfile::AddCash(unsigned long amount) {
   cash.Set(cash.Get() + amount);
-  systems->bus->Post(new CCityCashUpdated());
+  systems->bus->Send(new CCityCashUpdated());
 }
 
 bool CCityProfile::SpendCash(unsigned amount, const std::string &) {
   if (amount) {
     if (cash.Get() < amount) return false;
     cash.Set(cash.Get() - amount);
-    systems->bus->Post(new CCityCashUpdated());
+    systems->bus->Send(new CCityCashUpdated());
   }
   return true;
 }
@@ -69,13 +69,13 @@ void CCityProfile::AddBloontonium(unsigned amount) {
   profile->bloontoniumEarned += amount;
   bloontonium.Set(bloontonium.Get() + amount);
   bloontonium.Set(bloontonium.Get() < g_maxBloontonium.Get() ? bloontonium.Get() : g_maxBloontonium.Get());
-  systems->bus->Post(new CBloontoniumUpdated(bloontonium.Get(), systems->cityManager->bloontoniumCapacity.Get()));
+  systems->bus->Send(new CBloontoniumUpdated(bloontonium.Get(), systems->cityManager->bloontoniumCapacity.Get()));
 }
 
 bool CCityProfile::SpendHonor(unsigned amount) {
   if (honor.Get() >= amount) {
     honor.Set(honor.Get() - amount);
-    systems->bus->Post(new CHonorUpdated());
+    systems->bus->Send(new CHonorUpdated());
   } else {
     honor.Set(0);
   }
@@ -85,7 +85,7 @@ bool CCityProfile::SpendHonor(unsigned amount) {
 void CCityProfile::AddHonor(unsigned amount) {
   profile->honorEarned += amount;
   honor.Set(honor.Get() + amount);
-  systems->bus->Post(new CHonorUpdated());
+  systems->bus->Send(new CHonorUpdated());
 }
 
 bool CCityProfile::IsTowerUpgradeOwned(const unsigned long &tower, unsigned path, int level) const {

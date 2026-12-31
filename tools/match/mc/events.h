@@ -7,15 +7,6 @@
 
 #include "event_base.h"
 
-#ifndef MC_EVENT_MANAGER  // event_manager.h has the members
-class CEventManager {
-public:
-  void Subscribe(IObserver *observer, const std::type_info &type);    // 0xbaec6c
-  void Unsubscribe(IObserver *observer, const std::type_info &type);  // 0xbaf03c
-  void Send(IEvent *event);                                           // 0xbaf478
-};
-#endif
-
 void LogProblem(int level, const char *text, const char *file, const char *function, int line);  // 0xb66724
 
 template <class T> class CObserver : public IObserver {
@@ -26,8 +17,8 @@ public:
     if (typeid(*event) == typeid(T)) HandleEvent(static_cast<T *>(event), stop);
   }
   virtual void ManagerGone() { manager = 0; }
-  virtual void HandleEvent(T *event, bool &stop) = 0;
-  virtual void vf5() {}
+  virtual void HandleEvent(T *event, bool &stop) { HandleEvent(event); }
+  virtual void HandleEvent(T *event) {}
   void Observe(CEventManager *m) {
     if (manager) {
       manager->Unsubscribe(this, typeid(T));

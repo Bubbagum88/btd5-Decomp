@@ -13,6 +13,6 @@ bool CPlayerProfile::Upload(bool now) {
   if (!file) return false;
   bool ok = g_cloudFiles.Upload(id, file.get(), 0, boost::bind(UploadCallback(systems), _1, _2, _3, _4),
                                 boost::bind(UploadConflictCallback(systems), _1, _2, _3, _4), 0, !now);
-  if (ok) systems->bus->Post(new ProfileUploadStarted(id));
+  if (ok) systems->bus->Send(new ProfileUploadStarted(id));
   return ok && !now;
 }
