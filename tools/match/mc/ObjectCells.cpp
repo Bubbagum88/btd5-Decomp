@@ -1,4 +1,5 @@
 // What stands on the cells of the city map, and how paths and fences join. CBasePositionableObject and CBuildingData
+// MATCH 0x8f511c _Z11RejoinPathsRK9GridPointP12CCityManagerP9CityState
 // MATCH 0x8f3eb8 _Z13TurnFromIndexj
 // MATCH 0x8f460c _ZNK12CObjectCells4FindERK9GridPointS2_jj
 // MATCH 0x8f488c _Z12FindObjectOfRKNSt6__ndk16vectorIP10CityObjectNS_9allocatorIS2_EEEEPK8Building
@@ -141,4 +142,25 @@ void SetPathFrame(CCompoundSprite *sprite, unsigned short joined) {
   if (!sprite) return;
   DropLooseCorners(joined);
   sprite->SetTime(joined * 0.1f);
+}
+
+// After a path is placed or removed: the paths in the nine cells around get the picture that joins them.
+void RejoinPaths(const GridPoint &cell, CCityManager *manager, CityState *city) {
+  for (int y = cell.y - 1; y <= cell.y + 1; ++y) {
+    if (y < 0 || y >= city->objects.height) continue;
+    for (int x = cell.x - 1; x <= cell.x + 1; ++x) {
+      if (x < 0 || x >= city->objects.width) continue;
+      const std::vector<CityObject *> &here = city->objects.cells[city->objects.width * y + x];
+      for (std::vector<CityObject *>::const_iterator it = here.begin(); it != here.end(); ++it)
+        if (*it && (*it)->type == kObjectBuilding && ((*it)->flags & 4)) {
+          Building *b = (*it)->building;
+          if (b && b->def && b->def->isPath) {
+            unsigned joined = PathConfiguration(GridPoint(x, y), city->objects);
+            b->configuration = manager->Graphics()->IndexOf(joined);
+            city->UpdateGraphic(manager, b);
+            break;
+          }
+        }
+    }
+  }
 }

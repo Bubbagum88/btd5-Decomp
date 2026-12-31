@@ -331,6 +331,19 @@ struct CSpecialItemManager {
 };
 
 
+// The pictures of the buildings. The class name is in the binary.
+class CBuildingGraphicStore {
+public:
+  typedef boost::shared_ptr<CBuildingDefinitionFactory> Buildings;
+  typedef boost::shared_ptr<class CResourceBuildingUpgradeDefinitionFactory> Resources;
+  typedef boost::shared_ptr<class CTowerBuildingUpgradeDefinitionFactory> Towers;
+  CBuildingGraphicStore(GameSystems *systems, Buildings buildings, Resources resources, Towers towers);
+  virtual ~CBuildingGraphicStore();
+  void Reload(Buildings buildings, Resources resources, Towers towers);  // 0x78a6d4
+  static int IndexOf(unsigned joined);                 // 0x78e5f4, -1 for a combination without a picture
+  char pad8[0x108];
+};
+
 class CCityManager {
 public:
   CCityManager();                                       // 0x7141ec
@@ -412,6 +425,7 @@ public:
   void CreateBuildingGraphics();                       // 0x7178a4
   void ReloadBuildingGraphics();                       // 0x717dcc
 
+  boost::shared_ptr<CBuildingGraphicStore> Graphics() const { return graphics; }
   GameSystems *systems;
   CAttackContext attack;                               // +0x8
   boost::weak_ptr<CityState> state;                    // +0x160
