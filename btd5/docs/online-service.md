@@ -54,3 +54,31 @@ for the same file is refused, except that an upload during an upload waits in a 
 - `cache.files` holds an etag and a checksum for each file, as JSON `{path: {"Etag", "Data"}}`. It is read at start (0x7e5914); an entry counts only
   if the file is there and has that checksum. If the JSON cannot be read, the whole cache is dropped.
 - With the option for it, a file is stored encrypted with the `DGDATA` header and checksum, like the game's own JSON files.
+
+## Checksums and packing
+- Every request carries a nonce `count:start time:boot time` (0x81999c) and a signature: MD5 of session + secret + data + nonce (0x819c54).
+  Answers are checked with HMAC-SHA1 of the text, key = the secret, blocks of 64 bytes (0x819dc4, 0x81aaa8).
+- File checksum (0x81a874): MD5("LOC_GENERIC_YES" + MD5(data) + "LOC_GENERIC_NO"), all as hexadecimal text.
+- Files are packed with zlib and base 64. The packing buffer starts at 8 KB; when the result does not fit, the second try (0x81a038) uses the
+  size that zlib reports, which is the same 8 KB, so data that packs to more than 8 KB is refused.
+
+## Server settings (SKU settings)
+- The build map `/appdocs/<app>/appdocs/skuBranch` picks the branch of settings for a game version (0x80f354).
+- The settings file's name is the MD5 of a text made of the app, SKU and branch, plus `.json`. Up to three tries, then the copy on the device.
+
+## Sign-in page (LiNK)
+The page is a web view (`CLinkLogin`, 0x814e8c to 0x8167dc). Its links tell the game what happened:
+
+| Link | Effect |
+|---|---|
+| `/loaded` | the page gets the app and SKU number, language, sign-in ways and session, then is shown |
+| `/restored` | nothing |
+| `/close` | closed |
+| `/login?`, `/onlylogin?` | `provider=` starts a sign-in with that service, or `data=` and `new=` hold the account |
+| `/linking?provider=` | links the account to that service |
+| `/linked?data=` | the account changed |
+| `/user/update?data=` | the account changed, and the page closes |
+| `/logout` | signed out, and the page closes (the failure event is sent too) |
+
+Services: cache, email, gamecenter, facebook, googleplay, steam, apple (0x811eb0). No class in this build makes the page: the pointer 0xbfcec0 is never set
+by the matched code.
