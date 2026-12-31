@@ -2066,3 +2066,5 @@ addr,name,level
 0x7950f4,IAPFailPurchase::~IAPFailPurchase_delete,ported
 0x792a18,DroidStoreInterface::OnPurchaseVerified,ported
 0x792f0c,DroidStoreInterface::CompleteOrder,ported
+0x781f38,CheckForHighDataUsage,ported
+0x784204,CFrameworkAnalyticsEvent::~CFrameworkAnalyticsEvent_delete,ported
