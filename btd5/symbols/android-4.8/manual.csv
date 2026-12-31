@@ -2352,3 +2352,14 @@ addr,name,level
 0x3b5284,json_spirit::Value_impl<json_spirit::Config_map<std::basic_string<char; std::char_traits<char>; std::allocator<char> > > >::get_real,documented
 0x36397c,StringHelper::Format<char const*>,documented
 0x41488c,Obfuscated<unsigned long>::Set,documented
+0x413c24,CFakeSubscriptions::CFakeSubscriptions,documented
+0x413c2c,CFakeSubscriptions::Start,documented
+0x413da4,FakeSubscription::FakeSubscription,documented
+0x413ec0,CFakeSubscriptions::GetRewards,documented
+0x4140bc,CFakeSubscriptions::IsReady,documented
+0x414188,CFakeSubscriptions::IsAnyReady,documented
+0x4141b8,CFakeSubscriptions::CollectAll,documented
+0x414218,CFakeSubscriptions::Collect,documented
+0x41450c,CFakeSubscriptions::GetAwardsLeft,documented
+0x414534,Obfuscated<unsigned long>::Obfuscated,documented
+0x414a08,MaskedCopy<unsigned long>::FillKeys,documented

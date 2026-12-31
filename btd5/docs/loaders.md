@@ -230,3 +230,10 @@ The object is 0x708 bytes. `player_profile.h` has the whole layout, member names
   Finishing one (0x4a8c38) starts a wait of `GetRefreshTime(difficulty)` seconds without daily maps, `StartCollectibleTimer` 0x4a8f20 sets
   when the current map ends (`expiryTimer`).
 - **Bloon hunt** ("btd5_bloonhunt") gives rewards from rank `rankUnlock` on (0x4a9194).
+
+## Fake subscriptions (`src/profile/FakeSubscription.cpp`, 0x4133f0-0x414f58)
+A reward that a player can collect once a day. The profile keeps them by type (`fakeSubscriptions`).
+- Type 1 is the only one that does something: 30 awards of 200 Monkey Money each (0x413c2c, 0x413ec0). Type 0 is never ready.
+- It is ready when awards are left and more than 86,399,999 ms of server time have passed since the last one (0x4140bc).
+- Collecting (0x414218) takes one award off, stores the server time, gives the reward and removes the subscription at 0 awards.
+- The key table of an obfuscated value is filled by a function of its own (`MaskedCopy<T>::FillKeys`, 0x414a08 for 64 bits).
