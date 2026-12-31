@@ -79,4 +79,4 @@ public:
   CVec2 origin;                                     // +0x14
   std::vector<CMapMaskModifier *> modifiers;       // +0x20
 };
-bool LoadMapMask(const std::string &name, CMapMask &mask, CFileSystem *files);  // 0x90a3ec
+bool LoadMapMask(const std::string &name, CMapMask &mask, CBaseFileIO *files);  // 0x90a3ec

@@ -109,7 +109,7 @@ addr,name,level
 0xb07394,CTowerPlacementScreen::GetTowerButtonState,documented
 0xb07558,CTowerPlacementScreen::CanPlaceTower,ported
 0xb032c4,CTowerPlacementScreen::TryPlaceTower,documented
-0x7136c4,CCity::FindBuildingById,decompiled
+0x7136c4,CCityProfile::FindBuildingById,decompiled
 0x7881b4,GetSpecialBuildingId,decompiled
 0x77c6a8,Building::FinishConstruction,decompiled
 0x77e580,Building::Break,decompiled
@@ -133,10 +133,10 @@ addr,name,level
 0xa5b3d0,CCityBattle::PrepareTileBattle,documented
 0xa6a738,CCityBattle::OnBattleEnd,documented
 0xa6c158,CCityBattle::ApplyReward,decompiled
-0x7e7f18,CCity::AddCash,decompiled
-0x7e781c,CCity::AddXP,decompiled
+0x7e7f18,CCityProfile::AddCash,decompiled
+0x7e781c,CCityProfile::AddXP,decompiled
 0x7ffd8c,CCityProfile::AddBloonstones,decompiled
-0x7e9dbc,CCity::AddBloontonium,decompiled
+0x7e9dbc,CCityProfile::AddBloontonium,decompiled
 0x85b420,CTerrainDefinitionBase::CTerrainDefinitionBase,decompiled
 0x85c2ac,CTerrainDefinition::CTerrainDefinition,decompiled
 0x85c130,CSpecialTerrainDefinition::CSpecialTerrainDefinition,decompiled
@@ -148,8 +148,8 @@ addr,name,level
 0x681300,ObfuscatedUInt64::Get,decompiled
 0xc4c530,Clamp<int>,decompiled
 0xc4c398,Clamp<float>,decompiled
-0x7e7104,CCity::LoadRankGateway,decompiled
-0x7f5040,CCity::FillXP,decompiled
+0x7e7104,CCityProfile::LoadRankGateway,decompiled
+0x7f5040,CCityProfile::FillXP,decompiled
 0x7ea3f0,ObfuscatedDouble::Get,decompiled
 0x7ea268,ObfuscatedDouble::Set,decompiled
 0xb7de28,HackDetect::Report,documented
@@ -204,10 +204,10 @@ addr,name,level
 0x8e29cc,CanResearchTowerUpgrade,decompiled
 0x8e4e08,OnTowerResearchButton,documented
 0x8e3a6c,CUpgradeResearchButton::Refresh,named
-0x7e9630,CCity::IsTowerUpgradeOwned,decompiled
+0x7e9630,CCityProfile::IsTowerUpgradeOwned,decompiled
 0x715648,CCityManager::CountBuiltBuildings,decompiled
 0x721e70,CCityManager::GetCashCapacity,decompiled
-0x7e9f5c,CCity::SpendCash,decompiled
+0x7e9f5c,CCityProfile::SpendCash,decompiled
 0x7ffe1c,CPlayerProfile::SpendBloonstones,decompiled
 0x6815d8,GetBloonstoneSkipCost,decompiled
 0x77fffc,CCityManager::StartTowerResearch,decompiled
@@ -538,9 +538,9 @@ addr,name,level
 0x7155d8,CCityManager::FindDefinition,decompiled
 0x71df88,CCityManager::BuildingsByTower,decompiled
 0x787410,BuildingDefinition::GetTowerName,decompiled
-0x7e94bc,CCity::CountUpgradesFrom,decompiled
-0x735078,ContestedManager::SetRounds,decompiled
-0x734ca8,ContestedManager::GetRounds,decompiled
+0x7e94bc,CCityProfile::CountUpgradesFrom,decompiled
+0x735078,CContestedTerritoriesManager::SetRounds,decompiled
+0x734ca8,CContestedTerritoriesManager::GetRounds,decompiled
 0x8f3294,CTileGrid::GetTile,decompiled
 0x8f32d4,CTileGrid::GetTile,decompiled
 0x672770,MaskedCopy<unsigned int>::MaskedCopy,decompiled
@@ -551,7 +551,7 @@ addr,name,level
 0x7f4bb0,std::unique_ptr<...>,decompiled
 0x77e3c4,CityState::RemoveTimer,decompiled
 0x71cac0,CCityManager::FindMission,decompiled
-0x7ea1fc,CCity::StartMVMBattle,decompiled
+0x7ea1fc,CCityProfile::StartMVMBattle,decompiled
 0x857f04,CRulesWriter::CRulesWriter,decompiled
 0x857f14,CRulesWriter::~CRulesWriter,decompiled
 0x857f28,CRulesWriter::Begin,decompiled
@@ -570,8 +570,8 @@ addr,name,level
 0x843d60,CRoundGeneratorV2::~CRoundGeneratorV2,decompiled
 0x77cbf8,FinishBloonResearch,decompiled
 0x861de8,SpecialItemName,decompiled
-0x7ea0e0,CCity::SpendHonor,decompiled
-0x7e9ed0,CCity::AddHonor,decompiled
+0x7ea0e0,CCityProfile::SpendHonor,decompiled
+0x7e9ed0,CCityProfile::AddHonor,decompiled
 0xa6a0dc,SGameScreenPacket::~SGameScreenPacket,decompiled
 0xa7db88,SGameScreenPacket::~SGameScreenPacket,decompiled
 0xa5ba3c,boost::make_shared<SAttackResults>,decompiled
@@ -614,7 +614,7 @@ addr,name,level
 0x786f60,BuildingDefinition::TerrainRequired,decompiled
 0x8f460c,FindObjectInCells,decompiled
 0x7b7ba0,PlaceStartingBuildings,decompiled
-0x7e6ac8,CCity::Reset,decompiled
+0x7e6ac8,CCityProfile::Reset,decompiled
 0xad80e4,CGameScreen::ResetGame,documented
 0xae1c4c,CGameScreen::OnRoundEnded,ported
 0xae3968,CGameScreen::HandleEvent(CBloonPoppedEvent),ported
@@ -2276,7 +2276,7 @@ addr,name,level
 0x72203c,CResourceEvent::~CResourceEvent,decompiled
 0x722090,CResourceEvent::~CResourceEvent,decompiled
 0x7220e0,CBuildingDemolishComplete::~CBuildingDemolishComplete,decompiled
-0x7e9574,CCity::HighestUpgrade,decompiled
+0x7e9574,CCityProfile::HighestUpgrade,decompiled
 0x71b03c,CCityManager::BreakRandomBuildings,decompiled
 0x85de34,CTerrainDefinitionManager::CTerrainDefinitionManager,decompiled
 0x85de54,CTerrainDefinitionManager::~CTerrainDefinitionManager,decompiled
@@ -2429,29 +2429,29 @@ addr,name,level
 0x8f63ac,SetPathFrame,decompiled
 0x7eaa7c,CBloontoniumUpdated::~CBloontoniumUpdated,decompiled
 0x7eaa84,CActiveWallTypeUpdated::~CActiveWallTypeUpdated,decompiled
-0x7e6218,CCity::CCity,decompiled
-0x7e7088,CCity::SetProfile,decompiled
-0x7e7f98,CCity::AddTowerXP,decompiled
-0x7e88cc,CCity::AddQuest,decompiled
-0x7e8ec0,CCity::CompleteQuest,decompiled
-0x7e9464,CCity::LevelCash,decompiled
-0x7e9490,CCity::LevelBloonstones,decompiled
-0x7e96d0,CCity::SetTowerUpgrade,decompiled
-0x7e9c2c,CCity::HasUnknown1a0,decompiled
-0x7ea004,CCity::SpendBloontonium,decompiled
+0x7e6218,CCityProfile::CCityProfile,decompiled
+0x7e7088,CCityProfile::SetProfile,decompiled
+0x7e7f98,CCityProfile::AddTowerXP,decompiled
+0x7e88cc,CCityProfile::AddQuest,decompiled
+0x7e8ec0,CCityProfile::CompleteQuest,decompiled
+0x7e9464,CCityProfile::LevelCash,decompiled
+0x7e9490,CCityProfile::LevelBloonstones,decompiled
+0x7e96d0,CCityProfile::SetTowerUpgrade,decompiled
+0x7e9c2c,CCityProfile::HasUnknown1a0,decompiled
+0x7ea004,CCityProfile::SpendBloontonium,decompiled
 0x7e6934,Obfuscated<unsigned long>::Obfuscated,decompiled
-0x7e77b4,CCity::TowerXP,decompiled
-0x7e81a4,CCity::HasQuest,decompiled
-0x7e83a0,CCity::GetQuestProgress,decompiled
-0x7e86f4,CCity::IsQuestCompleted,decompiled
-0x7e87e0,CCity::IsQuestRewarded,decompiled
-0x7e8b34,CCity::SetQuestProgress,decompiled
-0x7e9368,CCity::SetQuestRewarded,decompiled
-0x7e99d0,CCity::HasUnknown188,decompiled
-0x7e9a00,CCity::AddUnknown188,decompiled
-0x7e9a74,CCity::AddUnknown1a0,decompiled
-0x7ea18c,CCity::SetWallType,decompiled
-0x7ea21c,CCity::AddTile,decompiled
+0x7e77b4,CCityProfile::TowerXP,decompiled
+0x7e81a4,CCityProfile::HasQuest,decompiled
+0x7e83a0,CCityProfile::GetQuestProgress,decompiled
+0x7e86f4,CCityProfile::IsQuestCompleted,decompiled
+0x7e87e0,CCityProfile::IsQuestRewarded,decompiled
+0x7e8b34,CCityProfile::SetQuestProgress,decompiled
+0x7e9368,CCityProfile::SetQuestRewarded,decompiled
+0x7e99d0,CCityProfile::HasUnknown188,decompiled
+0x7e9a00,CCityProfile::AddUnknown188,decompiled
+0x7e9a74,CCityProfile::AddUnknown1a0,decompiled
+0x7ea18c,CCityProfile::SetWallType,decompiled
+0x7ea21c,CCityProfile::AddTile,decompiled
 0x7ea5c8,std::map<std::string; float>::find,decompiled
 0x7ea710,std::map<std::string; float>::__find_equal_key,decompiled
 0x7ea834,std::map<std::string; float>::__find_equal,decompiled
@@ -2918,26 +2918,26 @@ addr,name,level
 0x82e760,boost::unordered::detail::table<boost::unordered::detail::set<std::allocator<std::string>; std::string>>::reserve_for_insert,decompiled
 0x82e8f8,std::unique_ptr<...>,decompiled
 0x82eba8,std::reverse_iterator<std::__wrap_iter<Spending*>> std::__rotate_forward<std::reverse_iterator<std::__wrap_iter<Spending*>>>,decompiled
-0x82d6a8,std::vector<CCity>::__push_back_slow_path<CCity>,decompiled
+0x82d6a8,std::vector<CCityProfile>::__push_back_slow_path<CCityProfile>,decompiled
 0x82e314,boost::detail::sp_counted_impl_pd<CPlayerProfile::SPlayerProfileLock*; boost::detail::sp_ms_deleter<CPlayerProfile::SPlayerProfileLock>>::get_deleter,decompiled
 0x82e330,boost::detail::sp_counted_impl_pd<CPlayerProfile::SPlayerProfileLock*; boost::detail::sp_ms_deleter<CPlayerProfile::SPlayerProfileLock>>::get_untyped_deleter,decompiled
 0x82e2c8,boost::detail::sp_counted_impl_pd<CPlayerProfile::SPlayerProfileLock*; boost::detail::sp_ms_deleter<CPlayerProfile::SPlayerProfileLock>>::~sp_counted_impl_pd,decompiled
 0x82e298,boost::detail::sp_counted_impl_pd<CPlayerProfile::SPlayerProfileLock*; boost::detail::sp_ms_deleter<CPlayerProfile::SPlayerProfileLock>>::~sp_counted_impl_pd,decompiled
-0x6a1f54,CCity::~CCity,decompiled
-0x82d8f8,CCity::CCity,decompiled
+0x6a1f54,CCityProfile::~CCityProfile,decompiled
+0x82d8f8,CCityProfile::CCityProfile,decompiled
 0x7fe8a0,boost::make_shared<CPlayerProfile::SPlayerProfileLock>,decompiled
 0x66b3d0,std::__vector_base<std::string>::~__vector_base,decompiled
 0x683660,boost::io::detail::call_put_head<char; std::char_traits<char>; unsigned int>,decompiled
 0x683664,boost::io::detail::call_put_last<char; std::char_traits<char>; unsigned int>,decompiled
 0x878090,std::vector<CBezierCurve>::__push_back_slow_path<CBezierCurve const&>,decompiled
-0x81407c,JSONInArchive::Read<std::vector<CCity>>,decompiled
-0x83a9e8,JSONInArchive::Load<CCity>,decompiled
-0x824bd8,JSONInArchive::Load<CCity>,decompiled
-0x824d6c,CCity::Serialize<JSONInArchive>,decompiled
-0x81f5b0,CCity::CCity,decompiled
+0x81407c,JSONInArchive::Read<std::vector<CCityProfile>>,decompiled
+0x83a9e8,JSONInArchive::Load<CCityProfile>,decompiled
+0x824bd8,JSONInArchive::Load<CCityProfile>,decompiled
+0x824d6c,CCityProfile::Serialize<JSONInArchive>,decompiled
+0x81f5b0,CCityProfile::CCityProfile,decompiled
 0x8202b8,std::vector<QuestProgress>::vector,decompiled
 0x820498,Obfuscated<double>::Obfuscated,decompiled
-0x82d458,std::vector<CCity>::__push_back_slow_path<CCity const&>,decompiled
+0x82d458,std::vector<CCityProfile>::__push_back_slow_path<CCityProfile const&>,decompiled
 0x8589d8,boost::io::detail::call_put_head<char; std::char_traits<char>; float>,decompiled
 0x8589dc,boost::io::detail::call_put_last<char; std::char_traits<char>; float>,decompiled
 0x66b26c,std::vector<CVec2>::__push_back_slow_path<CVec2>,decompiled
@@ -2948,7 +2948,7 @@ addr,name,level
 0x8e7ed8,std::unique_ptr<...>,decompiled
 0x8ec150,std::pair<...>,decompiled
 0x83072c,JSONOutArchive::Save<Spending>,decompiled
-0x830d98,JSONOutArchive::Save<CCity>,decompiled
+0x830d98,JSONOutArchive::Save<CCityProfile>,decompiled
 0x834ddc,JSONOutArchive::Save<TerritoryData>,decompiled
 0x83619c,JSONOutArchive::Save<FriendPresent>,decompiled
 0x836a78,JSONOutArchive::Save<Gift>,decompiled
@@ -2970,7 +2970,7 @@ addr,name,level
 0x837d18,NoteData::Serialize<JSONOutArchive>,decompiled
 0x7657b0,Reward::Serialize<JSONOutArchive>,decompiled
 0x835bac,TerritoryPlayer::Serialize<JSONOutArchive>,decompiled
-0x831064,CCity::Serialize<JSONOutArchive>,decompiled
+0x831064,CCityProfile::Serialize<JSONOutArchive>,decompiled
 0x766700,JSONOutArchive::Save<unsigned int; unsigned int>,decompiled
 0x8321b4,JSONOutArchive::Save<std::pair<unsigned int; unsigned int>>,decompiled
 0x8322f8,JSONOutArchive::Save<CappedCounter>,decompiled
@@ -3043,7 +3043,7 @@ addr,name,level
 0x8304a4,JSONOutArchive::Save<std::basic_string<char; std::char_traits<char>>>,decompiled
 0x8305e8,JSONOutArchive::Save<Spending>,decompiled
 0x8309f8,JSONOutArchive::Save<std::basic_string<char; std::char_traits<char>>; unsigned int>,decompiled
-0x830c54,JSONOutArchive::Save<CCity>,decompiled
+0x830c54,JSONOutArchive::Save<CCityProfile>,decompiled
 0x8331d4,JSONOutArchive::Save<int>,decompiled
 0x8342f4,JSONOutArchive::Save<unsigned int>,decompiled
 0x834438,JSONOutArchive::Save<std::basic_string<char; std::char_traits<char>>; float>,decompiled
@@ -3072,7 +3072,7 @@ addr,name,level
 0x747c40,PlayedMatches::PlayedMatches,decompiled
 0x7487d8,std::__tree_node_base<void*>*& std::__tree<std::__value_type<std::string; bool>>::__find_equal<std::string>,decompiled
 0x81e898,std::vector<Spending>::vector,decompiled
-0x81ea58,std::vector<CCity>::vector,decompiled
+0x81ea58,std::vector<CCityProfile>::vector,decompiled
 0x81eb58,DayNames::DayNames,decompiled
 0x81ec34,std::vector<FriendPresent>::vector,decompiled
 0x81ed50,std::vector<Obfuscated<int>>::vector,decompiled
@@ -3100,3 +3100,47 @@ addr,name,level
 0xbd02ec,JSONOutArchive::Put<long>,decompiled
 0xbd0760,JSONOutArchive::Put<double>,decompiled
 0xbd0bd4,JSONOutArchive::Put<std::basic_string<char; std::char_traits<char>>>,decompiled
+0x7fd9e4,CPlayerProfile::Load,decompiled
+0x824630,decrypt_and_deserialize<JSONArchive; CCityProfile>,decompiled
+0x824798,decrypt_and_deserialize<JSONArchive; CCityProfile>,decompiled
+0x6b35a4,UploadCallback::UploadCallback,decompiled
+0x6b35ac,UploadCallback::operator(),decompiled
+0x6b3748,UploadConflictCallback::UploadConflictCallback,decompiled
+0x6b3750,UploadConflictCallback::operator(),decompiled
+0x6b3620,ProfileUploadCompleted::ProfileUploadCompleted,decompiled
+0x6b389c,ProfileUploadConflicted::ProfileUploadConflicted,decompiled
+0x7f5b30,CProfileControl::SaveNow,decompiled
+0x7f89dc,CProfileControl::SaveThread,decompiled
+0x7f98f0,CProfileControl::GetUploadInterval,decompiled
+0x822184,ReportSaveError,decompiled
+0x6a11f0,CPlayerProfile::~CPlayerProfile,decompiled
+0x6b5bd8,std::vector<char>::__append,decompiled
+0x821f44,CProfile_CityState::~CProfile_CityState,decompiled
+0x822668,std::vector<CProfile_CityState>::__append,decompiled
+0x822918,std::vector<CProfile_CityState>::__swap_out_circular_buffer,decompiled
+0x822b0c,std::vector<std::vector<char>>::__push_back_slow_path<std::vector<char>>,decompiled
+0x7f9814,serialize_and_encrypt<JSONArchive; CPlayerProfile>,decompiled
+0x69e9f4,LocalSettings::Serialize<JSONInArchive>,decompiled
+0x738f5c,JSONOutArchive::Save<CContestedTerritoriesManager>,decompiled
+0x7398cc,JSONInArchive::Load<CContestedTerritoriesManager>,decompiled
+0x69e2b8,decrypt_and_deserialize<JSONArchive; LocalSettings>,decompiled
+0x7f9dc4,serialize_and_encrypt<JSONArchive; LocalSettings>,decompiled
+0x7a79ec,serialize_and_encrypt<JSONArchive; CMPSettings>,decompiled
+0x734dd0,CContestedTerritoriesManager::Load,decompiled
+0x7350b4,CContestedTerritoriesManager::Save,decompiled
+0x69e420,decrypt_and_deserialize<JSONArchive; LocalSettings>,decompiled
+0x69e860,JSONInArchive::Load<LocalSettings>,decompiled
+0x738abc,serialize_and_encrypt<JSONArchive; CContestedTerritoriesManager>,decompiled
+0x738b98,serialize_and_encrypt<JSONArchive; CContestedTerritoriesManager>,decompiled
+0x738de4,JSONArchive::Serialize<CContestedTerritoriesManager>,decompiled
+0x739324,decrypt_and_deserialize<JSONArchive; CContestedTerritoriesManager>,decompiled
+0x73948c,decrypt_and_deserialize<JSONArchive; CContestedTerritoriesManager>,decompiled
+0x7a7ac8,serialize_and_encrypt<JSONArchive; CMPSettings>,decompiled
+0x7a7d14,JSONArchive::Serialize<CMPSettings>,decompiled
+0x7a7e8c,JSONOutArchive::Save<CMPSettings>,decompiled
+0x8233a8,serialize_and_encrypt<JSONArchive; LocalSettings>,decompiled
+0x8235f4,JSONArchive::Serialize<LocalSettings>,decompiled
+0x82376c,JSONOutArchive::Save<LocalSettings>,decompiled
+0x823a38,LocalSettings::Serialize<JSONOutArchive>,decompiled
+0x739a60,CContestedTerritoriesManager::Serialize<JSONInArchive>,decompiled
+0x7f9aa0,CPlayerProfile::Upload,decompiled

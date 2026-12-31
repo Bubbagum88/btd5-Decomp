@@ -106,14 +106,15 @@ struct ContestedAttack {
   char pad3c[0x14];
 };
 // The tile of a contested territory.
-class ContestedManager {
+class CContestedTerritoriesManager {
 public:
   int GetRoundsToBeat() const;                        // 0x732bc0
   json_spirit::mObject GetRounds();                   // 0x734ca8
   void SetRounds(const json_spirit::mObject &rounds); // 0x735078
   const ContestedAttack *BestAttack() const { return bestAttack >= 0 ? &attacks[bestAttack] : 0; }
-  void Load();                                        // 0x734dd0
+  bool Load();                                        // 0x734dd0
   void Save();                                        // 0x7350b4
+  template <class A> void Serialize(A &a, A &);
   std::string GetTrack() const { return track; }
 
   GameSystems *systems;

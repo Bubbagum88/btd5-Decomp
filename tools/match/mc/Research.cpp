@@ -15,7 +15,7 @@ unsigned short CanResearchTowerUpgrade(const GameSystems &systems, const CTowerB
   unsigned short out = 0;
   if (!tower) return kNoTower;
   if (!building || !building->built) out |= kBuildingNotBuilt;
-  CCity &city = systems.profile->CurrentCity();
+  CCityProfile &city = systems.profile->CurrentCity();
   if (city.IsTowerUpgradeOwned(tower->TowerType(), path, level)) out |= kOwned;
   if (building && (building->researching || building->upgrading)) out |= kBuildingBusy;
   if (level > 0 && !city.IsTowerUpgradeOwned(tower->TowerType(), path, level - 1)) out |= kNeedsPreviousLevel;

@@ -1,4 +1,4 @@
-// The player's profile and the cities in it. CCity is in the binary, member names
+// The player's profile and the cities in it. CCityProfile is in the binary, member names
 // are ours.
 #pragma once
 #include <boost/unordered_set.hpp>
@@ -54,9 +54,9 @@ struct DefenseProgress {
   unsigned roundReached, totalRounds;
 };
 
-class CCity {
+class CCityProfile {
 public:
-  CCity();                                                      // 0x7e6218
+  CCityProfile();                                                      // 0x7e6218
   void Reset();                                                 // 0x7e6ac8
   template <class A> void Serialize(A &a, A &);
   void SetProfile(void *files, CPlayerProfile *profile);      // 0x7e7088
@@ -139,7 +139,7 @@ struct DayNames {
   std::vector<std::string> names;  // +0x18
 };
 
-class CFile;
+class IFile;
 class JSONInArchive;
 class JSONOutArchive;
 class CProfileControl;
@@ -158,17 +158,18 @@ public:
     ~SPlayerProfileLock() { --profile->locks; }
     CPlayerProfile *profile;
   };
-  CCity &CurrentCity() { return cities[currentCity]; }
+  CCityProfile &CurrentCity() { return cities[currentCity]; }
   int CityLevel() {
     if (cities.size() == 0) return 0;
     return CurrentCity().level.Get();
   }
   void WriteJSON(JSONOutArchive &a, JSONOutArchive &);  // 0x804aa0
   void ReadJSON(JSONInArchive &a, JSONInArchive &);  // 0x80b03c
+  bool Upload(bool now);                            // 0x7f9aa0
   void SetSystems(GameSystems *systems);            // 0x7fd90c
   void AddCity();                                   // 0x7fd930
-  bool Load(CFile *file, bool now);                 // 0x7fe3fc
-  bool Load(std::string text, bool now);            // 0x82405c
+  void Reset();                                     // 0x7fbf24
+  void Load(class CProfile_CityState *city, bool checkAccount);   // 0x7fd9e4
   void Save(int urgency);                           // 0x7fe564
   void SaveNow();                                   // 0x7fe5a0
   void SetUser(const std::string &user, int kind);  // 0x7fe5c0
@@ -242,7 +243,7 @@ public:
   std::vector<Spending> spendings;  // +0x1c0, the last ones, newest first
   std::map<std::string, unsigned> adViews;  // +0x1d8
   unsigned playsSinceAd;          // +0x1f0
-  std::vector<CCity> cities;      // +0x1f8
+  std::vector<CCityProfile> cities;      // +0x1f8
   int currentCity;                // +0x210
   boost::unordered_set<std::string> unlockedTracks;  // +0x218
   ObfuscatedU64 bloonstones;      // +0x248

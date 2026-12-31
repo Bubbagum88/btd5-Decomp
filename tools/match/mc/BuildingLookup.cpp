@@ -2,8 +2,8 @@
 // MATCH 0x7155d8 _ZNK12CCityManager14FindDefinitionEj
 // MATCH 0x71df88 _ZNK12CCityManager16BuildingsByTowerEv
 // MATCH 0x787410 _ZNK19CBuildingDefinition12GetTowerNameEi
-// MATCH 0x7e94bc _ZNK5CCity17CountUpgradesFromERKmi
-// MATCH 0x7e9574 _ZNK5CCity14HighestUpgradeERKm
+// MATCH 0x7e94bc _ZNK12CCityProfile17CountUpgradesFromERKmi
+// MATCH 0x7e9574 _ZNK12CCityProfile14HighestUpgradeERKm
 #include "buildings.h"
 #include "profile.h"
 
@@ -29,7 +29,7 @@ std::map<unsigned long, BuildingId> CCityManager::BuildingsByTower() const {
 }
 
 // On how many paths the city owns the upgrades up to this level.
-int CCity::CountUpgradesFrom(const unsigned long &tower, int level) const {
+int CCityProfile::CountUpgradesFrom(const unsigned long &tower, int level) const {
   std::map<unsigned long, std::vector<int> >::const_iterator it = ownedUpgrades.find(tower);
   int n = 0;
   if (it != ownedUpgrades.end())
@@ -38,7 +38,7 @@ int CCity::CountUpgradesFrom(const unsigned long &tower, int level) const {
   return n;
 }
 
-int CCity::HighestUpgrade(const unsigned long &tower) const {
+int CCityProfile::HighestUpgrade(const unsigned long &tower) const {
   std::map<unsigned long, std::vector<int> >::const_iterator it = ownedUpgrades.find(tower);
   int best = 0;
   if (it != ownedUpgrades.end())

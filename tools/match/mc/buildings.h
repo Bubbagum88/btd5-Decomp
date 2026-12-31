@@ -316,7 +316,7 @@ struct ItemEffect {
   ObfuscatedFloat amount;                              // +0x18
   std::string detail;                                  // +0x28, a building, or empty
 };
-// A special item. One bit per item in CCity::items.
+// A special item. One bit per item in CCityProfile::items.
 struct SpecialItem {
   SpecialItem() : textType(0), start(0) {}
   unsigned bit;

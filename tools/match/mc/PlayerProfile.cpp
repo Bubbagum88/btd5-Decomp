@@ -3,7 +3,6 @@
 // MATCH 0x6b44c4 _ZNK14CPlayerProfile8FilePathERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
 // MATCH 0x7fd90c _ZN14CPlayerProfile10SetSystemsEP11GameSystems
 // MATCH 0x7fd930 _ZN14CPlayerProfile7AddCityEv
-// MATCH 0x7fe3fc _ZN14CPlayerProfile4LoadEP5CFileb
 // NEAR  0x7fe564 _ZN14CPlayerProfile4SaveEi
 // MATCH 0x7fe5a0 _ZN14CPlayerProfile7SaveNowEv
 // MATCH 0x7fe5c0 _ZN14CPlayerProfile7SetUserERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
@@ -66,19 +65,22 @@
 // MATCH 0x82e760 _ZN5boost9unordered6detail5tableINS1_3setINSt6__ndk19allocatorINS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEEESA_NS_4hashISA_EENS4_8equal_toISA_EEEEE18reserve_for_insertEm
 // MATCH 0x82e8f8 _ZNSt6__ndk16__treeINS_12__value_typeIj10ObfuscatedIjEEENS_19__map_value_compareIjS4_NS_4lessIjEELb1EEENS_9allocatorIS4_EEE16__construct_nodeIJNS_4pairIjS3_EEEEENS_10unique_ptrINS_11__tree_nodeIS4_PvEENS_22__tree_node_destructorINS9_ISI_EEEEEEDpOT_
 // MATCH 0x82eba8 _ZNSt6__ndk116__rotate_forwardINS_16reverse_iteratorINS_11__wrap_iterIP8SpendingEEEEEET_S7_S7_S7_
-// MATCH 0x82d6a8 _ZNSt6__ndk16vectorI5CCityNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
+// MATCH 0x82d6a8 _ZNSt6__ndk16vectorI12CCityProfileNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
 // MATCH 0x82e314 _ZN5boost6detail18sp_counted_impl_pdIPN14CPlayerProfile18SPlayerProfileLockENS0_13sp_ms_deleterIS3_EEE11get_deleterERKSt9type_info
 // MATCH 0x82e330 _ZN5boost6detail18sp_counted_impl_pdIPN14CPlayerProfile18SPlayerProfileLockENS0_13sp_ms_deleterIS3_EEE19get_untyped_deleterEv
 // MATCH 0x82e2c8 _ZN5boost6detail18sp_counted_impl_pdIPN14CPlayerProfile18SPlayerProfileLockENS0_13sp_ms_deleterIS3_EEED0Ev
 // MATCH 0x82e298 _ZN5boost6detail18sp_counted_impl_pdIPN14CPlayerProfile18SPlayerProfileLockENS0_13sp_ms_deleterIS3_EEED2Ev
-// MATCH 0x6a1f54 _ZN5CCityD2Ev
-// MATCH 0x82d8f8 _ZN5CCityC2EOS_
+// MATCH 0x6a1f54 _ZN12CCityProfileD2Ev
+// MATCH 0x82d8f8 _ZN12CCityProfileC2EOS_
 // MATCH 0x7fe8a0 _ZN5boost11make_sharedIN14CPlayerProfile18SPlayerProfileLockEJPS1_EEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+#include <boost/thread/lock_types.hpp>
+#include <boost/thread/mutex.hpp>
 #include <algorithm>
 #include <boost/make_shared.hpp>
 #include "json_wrapper.h"
 #include "file_system.h"
 #include "profile.h"
+#include "profile_control.h"
 #include "report.h"
 #include "special_events.h"
 
@@ -95,19 +97,6 @@ struct AchievementValue {
   float value;                      // +0x18
 };
 
-class CProfileControl {
-public:
-  void SaveNow(CFileSystem *files, EventBus *bus);   // 0x7f5b30
-  void Request(int u) {
-    requested = true;
-    urgency = std::max(urgency, u);
-  }
-  char pad0[8];
-  bool requested;                   // +0x8
-  char pad9[0x3f];
-  int urgency;                      // +0x48
-};
-
 class CTouchInput {
 public:
   bool HasMouse() const;            // 0xbcb8c0, a guess
@@ -116,21 +105,14 @@ static CTouchInput *Input(const GameSystems *systems) { return *(CTouchInput *co
 
 void CPlayerProfile::SetSystems(GameSystems *s) {
   systems = s;
-  for (std::vector<CCity>::iterator it = cities.begin(); it != cities.end(); ++it) it->systems = s;
+  for (std::vector<CCityProfile>::iterator it = cities.begin(); it != cities.end(); ++it) it->systems = s;
 }
 
 void CPlayerProfile::AddCity() {
-  cities.push_back(CCity());
+  cities.push_back(CCityProfile());
   cities.back().systems = systems;
   cities.back().SetProfile(systems->files, this);
   cities.back().terrainVersion = 1;
-}
-
-bool CPlayerProfile::Load(CFile *file, bool now) {
-  if (!file) return false;
-  std::string text;
-  file->ReadAll(text);
-  return Load(text, now);
 }
 
 void CPlayerProfile::Save(int urgency) {
@@ -153,7 +135,7 @@ void CPlayerProfile::SetId(const std::string &i) {
 }
 
 bool CPlayerProfile::HasFile() const {
-  CFileSystem *files = systems->files;
+  CBaseFileIO *files = systems->files;
   return files->Exists(FilePath(), userKind == 1 ? systems->files->otherUserPolicy : systems->files->userPolicy);
 }
 

@@ -116,7 +116,7 @@ bool CCollectionTimer::Collect() {
     case kFarm:
       return CollectCash(amount);
     case kFactory: {
-      CCity &city = systems->profile->CurrentCity();
+      CCityProfile &city = systems->profile->CurrentCity();
       int free = systems->cityManager->bloontoniumCapacity.Get() - (int)city.bloontonium.Get();
       Building *b = building;
       b->lastCollected = g_clock.Seconds();
@@ -148,7 +148,7 @@ int CCollectionTimer::GetPending(const unsigned long &now) const {
 }
 
 bool CCollectionTimer::CollectCash(int amount) {
-  CCity &city = systems->profile->CurrentCity();
+  CCityProfile &city = systems->profile->CurrentCity();
   int room = systems->cityManager->GetCashCapacity() - (int)city.cash.Get();
   if (room < amount) {
     if (room > 0) {

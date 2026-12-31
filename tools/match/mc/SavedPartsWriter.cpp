@@ -1,6 +1,6 @@
 // The classes in the saved profile and the saved city, written as JSON.
 // MATCH 0x83072c _ZN14JSONOutArchive4SaveI8SpendingEEvRKT_
-// MATCH 0x830d98 _ZN14JSONOutArchive4SaveI5CCityEEvRKT_
+// MATCH 0x830d98 _ZN14JSONOutArchive4SaveI12CCityProfileEEvRKT_
 // MATCH 0x834ddc _ZN14JSONOutArchive4SaveI13TerritoryDataEEvRKT_
 // MATCH 0x83619c _ZN14JSONOutArchive4SaveI13FriendPresentEEvRKT_
 // MATCH 0x836a78 _ZN14JSONOutArchive4SaveI4GiftEEvRKT_
@@ -22,7 +22,7 @@
 // MATCH 0x837d18 _ZN8NoteData9SerializeI14JSONOutArchiveEEvRT_S3_
 // MATCH 0x7657b0 _ZN6Reward9SerializeI14JSONOutArchiveEEvRT_S3_
 // MATCH 0x835bac _ZN15TerritoryPlayer9SerializeI14JSONOutArchiveEEvRT_S3_
-// MATCH 0x831064 _ZN5CCity9SerializeI14JSONOutArchiveEEvRT_S3_
+// MATCH 0x831064 _ZN12CCityProfile9SerializeI14JSONOutArchiveEEvRT_S3_
 // MATCH 0x766700 _ZN14JSONOutArchive4SaveIjjEERS_RKNSt6__ndk14pairIT_T0_EE
 // MATCH 0x8321b4 _ZN14JSONOutArchive4SaveINSt6__ndk14pairIjjEEEERS_RKNS1_6vectorIT_NS1_9allocatorIS6_EEEE
 // MATCH 0x8322f8 _ZN14JSONOutArchive4SaveI13CappedCounterEEvRKT_
@@ -43,7 +43,7 @@
 #include "saved_city_io.h"
 
 template void JSONOutArchive::Save(const Spending &);
-template void JSONOutArchive::Save(const CCity &);
+template void JSONOutArchive::Save(const CCityProfile &);
 template void JSONOutArchive::Save(const TerritoryData &);
 template void JSONOutArchive::Save(const FriendPresent &);
 template void JSONOutArchive::Save(const Gift &);

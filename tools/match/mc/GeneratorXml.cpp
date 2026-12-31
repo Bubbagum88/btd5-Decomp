@@ -281,7 +281,7 @@ bool CRoundGeneratorV2::ParseGeneratorXML(ticpp::Document &document) {
 
 void CRoundGeneratorV2::LoadLocalGeneratorXML(std::string path, CFilePolicy policy) {
   std::string text;
-  CFile *file = systems->files->Open(path, policy, 1);
+  IFile *file = systems->files->OpenFile(path, policy, 1);
   if (!file) {
     Logger::Get().Log("Game/Objects/Rounds/RoundGeneratorV2.cpp", __PRETTY_FUNCTION__, 162,
                       "RoundGenerator: Couldn't load local XML file (%s)", path.c_str());

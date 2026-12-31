@@ -18,7 +18,7 @@ extern ObfuscatedUInt g_battleBloonstones;
 
 TileReward RewardForTile(const GameSystems &systems, const CTile *tile) {
   TileReward out;
-  CCity &city = systems.profile->CurrentCity();
+  CCityProfile &city = systems.profile->CurrentCity();
   float bonus = systems.modifiers->Get("ExtraCaptureReward", "");
   out.xp = tile->GetCaptureXP(city.level.Get());
   out.cash = tile->GetCaptureCash(bonus, 0);
@@ -37,7 +37,7 @@ TileReward RewardForBattle(const GameSystems &systems, const CAttackContext &att
                            const ContestedCity &other, int cashPerRound) {
   TileReward out;
   if (!attack.played) return out;
-  CCity &city = systems.profile->CurrentCity();
+  CCityProfile &city = systems.profile->CurrentCity();
   if (attack.source == kTileBattle) {
     out.bloontonium.Set(CITY_FORMULA::BloontoniumForDefence(results.won, results.rounds, results.allRounds));
     if (!results.won) {

@@ -10,16 +10,16 @@ int CaptureTierOne(const unsigned &level, const float &a, const unsigned &b, con
 int DifficultyForLevel(const unsigned long &level, const bool &extra);  // 0x6822dc
 }
 
-class CCity {
+class CCityProfile {
 public:
   char pad0[0x30];
   ObfuscatedUInt level;           // +0x30
   char pad40[0x2a8];
 };
 struct CPlayerProfile {
-  const CCity &CurrentCity() const { return cities[currentCity]; }
+  const CCityProfile &CurrentCity() const { return cities[currentCity]; }
   char pad0[0x1f8];
-  CCity *cities;                  // +0x1f8
+  CCityProfile *cities;                  // +0x1f8
   char pad200[0x10];
   int currentCity;                // +0x210
 };

@@ -11,13 +11,14 @@ public:
 
 class EventBus {
 public:
-  void Post(GameEvent *e);  // 0xbaf478
+  void Post(GameEvent *e);   // 0xbaf478, sent at once
+  void Later(GameEvent *e);  // 0xbaf75c, sent by the next update
 };
 
 class CCityManager;
 class CBloonBeaconManager;
 class CMVMManager;
-class ContestedManager;
+class CContestedTerritoriesManager;
 class CRoundGeneratorV2;
 class RoundManager;
 struct BattleTerrains;
@@ -38,7 +39,7 @@ public:
   int version;                  // +0x11c, of the game
 };
 
-class CFileSystem;
+class CBaseFileIO;
 
 // The start of every definition factory, for the callers that only load one.
 struct DefinitionFile {
@@ -51,11 +52,11 @@ struct SystemsHead { void *unknown0; };
 struct AssetSystems { class CTextureManager *textures; };  // +0x8
 struct GameSystems : SystemsHead, AssetSystems {
   CTextureManager *Textures() const { return textures; }
-  CFileSystem *Files() const { return files; }
+  CBaseFileIO *Files() const { return files; }
   char pad10[0x10];
   OnlineStatus *online;     // +0x20
   char pad28[8];
-  CFileSystem *files;       // +0x30
+  CBaseFileIO *files;       // +0x30
   class CScreenManager *screens;  // +0x38
   char pad40[0x10];
   SoundPlayer *sound;       // +0x50
@@ -76,7 +77,7 @@ struct GameSystems : SystemsHead, AssetSystems {
   } *online130;  // +0x130, what the flag means isn't traced
   BattleTerrains *terrains;     // +0x138
   CMVMManager *mvm;             // +0x140
-  ContestedManager *contested;  // +0x148
+  CContestedTerritoriesManager *contested;  // +0x148
   char pad150[0x30];
   DefinitionFile *knowledge;    // +0x180
   DefinitionFile *bounties;     // +0x188
@@ -186,8 +187,7 @@ public:
 // The game's clock object; the pointer comes from the GOT.
 struct GameClock {
   char pad0[0x18];
-  int seed;                 // +0x18, what srand gets
-  char pad1c[4];
+  long now;                 // +0x18, seconds; also what srand gets
   long offset;              // +0x20, kept in the profile; a guess
   unsigned long nowMs;      // +0x28
   unsigned long Seconds() const { return nowMs / 1000; }

@@ -1,7 +1,7 @@
 // The city state's file: a marker, a version, eight lists with their lengths, the attacks as encrypted JSON and
 // four times.
-// MATCH 0x7eb40c _ZN10city_state17BinaryDeserialiseEP5CFileR18CProfile_CityState
-// MATCH 0x7ec0c8 _ZN10city_state15BinarySerialiseEP5CFileRK18CProfile_CityState
+// MATCH 0x7eb40c _ZN10city_state17BinaryDeserialiseEP5IFileR18CProfile_CityState
+// MATCH 0x7ec0c8 _ZN10city_state15BinarySerialiseEP5IFileRK18CProfile_CityState
 // MATCH 0x7ece94 _ZN10city_state11ReportErrorEPKc
 // MATCH 0x69d164 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES7_EENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE12__find_equalIS7_EERPNS_16__tree_node_baseIPvEESK_RKT_
 // MATCH 0x7ed054 _ZN11ReportEvent4WithERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
@@ -137,14 +137,14 @@ struct Header {
 struct Constants { int unknown0, magic; };
 extern __attribute__((visibility("hidden"))) const Constants kConstants;   // 0x15b3350
 
-template <class T> static inline void ReadList(CFile *file, std::vector<T> &list) {
+template <class T> static inline void ReadList(IFile *file, std::vector<T> &list) {
   unsigned count = 0;
   file->Read(&count, sizeof count);
   list.resize(count);
   file->Read(list.data(), count * sizeof(T));
 }
 
-template <class T> static inline void WriteList(CFile *file, const std::vector<T> &list) {
+template <class T> static inline void WriteList(IFile *file, const std::vector<T> &list) {
   unsigned count = list.size();
   file->Write(&count, sizeof count, 0);
   file->Write(list.data(), count * sizeof(T), 0);
@@ -154,7 +154,7 @@ template <class T> static inline void WriteList(CFile *file, const std::vector<T
   Logger::Get().Log("Game/Objects/Profile/CityState.cpp",                                                        \
                     "void city_state::BinaryDeserialise(IFile *const, CProfile_CityState &)", line, text)
 
-void BinaryDeserialise(CFile *file, CProfile_CityState &state) {
+void BinaryDeserialise(IFile *file, CProfile_CityState &state) {
   unsigned size;
   Header header = {0, 0};
   file->Read(&header, sizeof header);
@@ -190,7 +190,7 @@ void BinaryDeserialise(CFile *file, CProfile_CityState &state) {
   file->Read(&state.timer2Start, 8);
 }
 
-void BinarySerialise(CFile *file, const CProfile_CityState &state) {
+void BinarySerialise(IFile *file, const CProfile_CityState &state) {
   unsigned size;
   Header header = {kConstants.magic, 1};
   file->Write(&header, sizeof header, 0);

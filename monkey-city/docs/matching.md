@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-31: 2,970 game functions (1,273.8 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-31: 3,014 game functions (1,303.8 KB) match byte for byte, and 5,671
 library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
 apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
@@ -68,6 +68,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `SpecialItemLoader.cpp`, `TerrainDefinitions.cpp`, `TerrainDefinitionManager.cpp`, `TerrainNames.cpp` | special items, terrains, special terrains and the difficulty of the tracks from their files, and the name lookups |
 | `PlayerProfile.cpp`, `SavedProfile.cpp`, `SavedCity.cpp`, `SavedParts.cpp`, `JSONArchive*.cpp` | the player's profile, reading it and its cities from JSON |
 | `SavedProfileWriter.cpp`, `SavedPartsWriter.cpp`, `SavedProfileFile.cpp`, `CityStateFile.cpp`, `ProfileCopy.cpp` | writing the profile, its encrypted text, the city's binary file |
+| `ProfileControl.cpp`, `ProfileLoad.cpp`, `ProfileUpload.cpp`, `CloudCallbacks.cpp`, `SettingsFiles.cpp` | the thread that saves the profile, loading it, its upload, the settings files |
 | `GameProfile.cpp`, `TowerPlacementScreen.cpp` | a battle's state, placing towers |
 | `CityState.cpp`, `ObjectCells.cpp`, `CityCamera.cpp`, `CityView.cpp`, `PlaceOnMap.cpp` | a city's state and cells, path pictures, tiles in view, fog, taking a building off the map |
 | `CityManagerMain.cpp`, `CityManagerTiles.cpp`, `CityManagerBuildings.cpp`, `CityManagerLoad.cpp`, `CityManagerPlace.cpp`, `CityManagerCounts.cpp`, `CityManagerTileCounts.cpp`, `CityManagerItems.cpp` | `CCityManager`: loading of a city, attacks on it, placing, removing and upgrading of buildings, the counts behind quests, limits and research |
@@ -92,7 +93,7 @@ Same logic, not the same bytes yet (`NEAR`):
 | `CRoundGeneratorV2::GenerateRound` 0x84b2f8 | 51 of 2,257, order of instructions and choice of registers in 4 places |
 | `CRoundGeneratorV2::ParseGeneratorXML` 0x8443fc | 2 of 2,710, one swapped pair before the call of `std::sort` |
 | `SetupTileBattle` 0xa67370 | same steps and frame; in the first half some values are in other registers or on the stack, the second half is identical |
-| `ContestedManager::GetRoundsToBeat` 0x732bc0 | the original loads one pointer again |
+| `CContestedTerritoriesManager::GetRoundsToBeat` 0x732bc0 | the original loads one pointer again |
 | `Perlin::Perlin` 0x85ad30 | 11 of 159, when the generator's log flag is loaded |
 | `CTerrainGenStep_Specials::Place` 0x868d34 | 178 of 325, shape of the loop that tests for free tiles of a large special |
 | `CContestedTerritoryStatusEffect::OnApply` 0x901264 | 7, two stack slots are swapped |
@@ -393,6 +394,14 @@ What usually decided the last differing words:
 - **Big implicit copy constructors** match at once when all member types and groupings are right (`CPlayerProfile`, 11 KB): an array is
   copied in a loop, a nested struct can have its own copy function, plain neighbours are one `memcpy`.
 - **Unknown globals** are read through the GOT when declared with default visibility and with `adrp`+`add` when hidden.
+- **A lock scope written out in each place** and a small inline helper differ: the helper's stack slots move to the top of the frame.
+- **Landing pads** tell which file pointers are `std::unique_ptr` and which are raw with a `delete`.
+- **`const char *a[3]; a[0] = ...;`** fills at run time, an initializer copies a constant.
+- **Order of declaration** of a loop's counter and its result decides their registers.
+- **`x.size() == 0` or `x.empty()`** changes compare operands and branch order.
+- **An explicit template specialization** drops unused parameters at its calls unless it is marked `inline`.
+- **boost::bind functors** need `typedef void result_type;` and a constructor in another source, or it gets inlined.
+- **Include order:** boost thread and chrono before `mc_min.h`, `json_reader.h` before anything that includes json_spirit.
 
 ## Start-up code
 Nearly every file of the game has a function that fills the constants of the headers it includes (`_GLOBAL__sub_I_<file>`), at

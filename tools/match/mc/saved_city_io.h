@@ -3,7 +3,7 @@
 #include "save_archive.h"
 #include "profile.h"
 
-template <class A> void CCity::Serialize(A &a, A &) {
+template <class A> void CCityProfile::Serialize(A &a, A &) {
   a.Field(NamedValue<unsigned>("TerrainSeed", terrainSeed));  // +0x10
   a.Field(NamedValue<unsigned>("TerrainVersion", terrainVersion));  // +0x14
   a.Field(NamedValue<std::vector<std::pair<unsigned, unsigned> > >("TerrainMods", terrainChanges));  // +0x18
