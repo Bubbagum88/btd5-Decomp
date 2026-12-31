@@ -9,6 +9,7 @@
 -DTIXML_USE_TICPP
 -DNDEBUG
 -O3
+-g                         # changes schedules and where the A53 workaround nops go (CInput::Update 0x7afb38)
 -fPIC
 -ffunction-sections
 -fdata-sections

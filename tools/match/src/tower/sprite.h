@@ -28,9 +28,9 @@ struct CSpriteTrack {
 // Clock of an animated sprite.
 struct CSpriteTimeline {
   void SetTime(const float &time, bool children);  // 0xb60598
-  void Play(bool children);                        // 0xb610b4
+  void Play(bool children);                        // 0x74c854
   void GoTo(float time);                           // 0xb6109c
-  void Loop(bool children);                        // 0xb611b0
+  void Loop(bool children);                        // 0x74c940
   CSpriteTrack *Find(const std::string &name);     // 0xb61344
   float length, time;
   char pad8[0x68];
