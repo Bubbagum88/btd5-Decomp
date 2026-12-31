@@ -1,5 +1,4 @@
 // BTD5
-// MATCH 0x362e30 _ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEC2IDnEEPKc
 // MATCH 0x4ce744 _ZNK11CTextObject7GetMinXEv
 // MATCH 0x4ce78c _ZNK11CTextObject7GetMinYEv
 // MATCH 0x4ce7d4 _ZNK11CTextObject7GetMaxXEv

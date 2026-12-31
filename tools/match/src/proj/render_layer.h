@@ -1,17 +1,7 @@
 // The part of the renderer that isn't of a graphics library. CRenderLayer and CShaderManager are in the binary, the rest of the names is ours.
 #pragma once
 #include "matrix.h"
-
-struct CShader {
-  char pad0[0x20];
-  size_t id;                                       // +0x20, hash of its name
-};
-class CShaderManager {
-public:
-  CShader *GetShader(size_t id);                   // 0x830298
-  bool UseShader(size_t id);                       // name in the binary
-  void Apply(CShader *shader);                     // 0x831794
-};
+#include "shader_manager.h"
 
 class CRenderLayer {
 public:
