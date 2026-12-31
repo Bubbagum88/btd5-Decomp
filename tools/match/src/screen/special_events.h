@@ -1,9 +1,12 @@
 // The seasonal events that the server switches on (Game/BTD5SpecialEvents.cpp and LiNK's CSpecialEvents).
 #pragma once
+#include <set>
 #include <string>
 #include <vector>
 #include "json_read.h"
 
+struct CFilePolicy;
+class CFiles;
 class CSpecialEvents {
 public:
   class SpecialEvent {
@@ -15,12 +18,32 @@ public:
     std::string id;                                // +0x20
     json_spirit::mObject metadata;                 // +0x38, what the classes below read
     json_spirit::mArray rewards;                   // +0x50
-    long start, end;                               // +0x68
+    unsigned long start, end;                      // +0x68, milliseconds
     std::string frequency, rewardType;             // +0x78
     std::string description, icon;                 // +0xa8
     std::string targetUrl;                         // +0xd8
     int priority;                                  // +0xf0
   };
+
+  CSpecialEvents();                                // 0x833348
+  virtual ~CSpecialEvents();                       // 0x833380
+  static CSpecialEvents *Get();                    // 0x833428
+  bool IsSaved(CFiles *files) const;               // 0x8346c4, the server's last list is on the device
+  void LoadSaved(CFiles *files);                   // 0x834744
+  void Save(CFiles *files, const json_spirit::mValue &list);  // 0x834858
+  std::set<std::string> LoadSpecialEventList(const json_spirit::mValue &list);  // 0x833448, in the binary; returns the types that changed
+  bool IsRunning(const std::string &type, unsigned long time) const;            // 0x834980
+  SpecialEvent *FindRunning(const std::string &type, unsigned long time) const;  // 0x834ab0
+  SpecialEvent *FindById(const std::string &id) const;                          // 0x834bbc
+  std::vector<SpecialEvent *> AllRunning(const std::string &type, unsigned long time) const;  // 0x834c84
+  std::vector<SpecialEvent *> AllOfType(const std::string &type) const;         // 0x834eb0
+  std::string RunningId(const std::string &type, unsigned long time) const;     // 0x8350a4
+
+protected:
+  virtual SpecialEvent *Create(const std::string &type, const json_spirit::mObject &json);  // 0x8351e8
+  std::vector<SpecialEvent *> events;              // +0x8, by start
+  std::string listHash;                            // +0x20, MD5 of the whole list
+  std::map<std::string, std::string> hashes;       // +0x38, by type
 };
 
 enum eGameDifficulty {};

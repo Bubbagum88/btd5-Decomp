@@ -47,6 +47,15 @@ A key without "required" keeps its default when it is missing. A missing require
 - **Monkey Team.** `rank_unlock` (25), `map_selectors`, `map_blacklist`, `monkey_team` (every tower when empty),
   `monkey_discount_percent`, `monkey_upgrades_discount_percent`, `map_refresh_hours` (24), `reward_multiplier` (4).
 
+## The list of events (`CSpecialEvents`, `LiNKHelpers/SpecialEvents.cpp`, 0x833348-0x83522c, all matched)
+- The list is a JSON array. Each entry has `type`, `start`, `end`, `id`, `rewards` and `metadata` (required), and `frequency`,
+  `rewardType`, `description`, `icon`, `priority`. `targeturl` is read from `metadata` (0x833fc4).
+- Loading (0x833448) keeps the MD5 of the whole list; the same list again changes nothing. Otherwise all events are made anew, one that
+  can't be read is logged and skipped, and they are sorted by start. It returns the types whose events changed.
+- An event runs when `start <= time <= end` (0x834ab0). When several of a type run, the one with the earliest start counts.
+- The last list is saved on the device as `events.data` with encryption type 1 (0x834858) and read back at start-up (0x834744). For a
+  test build this is the one place to put events: a list with a wide `start` and `end` switches them on without the server.
+
 ## Which map on which day
 - The day of a Collectible event (0x37687c) is `(int)(time - start) / 86400000`, so times are in milliseconds; -1 outside the event.
 - Its maps that day are entry `day % count` of `mapsOnDayIndex` (0x376750). Bloon Hunt's rotation works the same way (0x379b0c), and so

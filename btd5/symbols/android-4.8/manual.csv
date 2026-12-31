@@ -952,3 +952,17 @@ addr,name,level
 0x37d168,CBTD5SpecialEvents::MixNMatchEvent::MixNMatchEvent,documented
 0x37d9e0,CBTD5SpecialEvents::MonkeyTeamEvent::MonkeyTeamEvent,documented
 0x382380,CBTD5SpecialEvents::BloonvasionEvent::Day::Day,documented
+0x833348,CSpecialEvents::CSpecialEvents,documented
+0x833428,CSpecialEvents::Get,documented
+0x833448,CSpecialEvents::LoadSpecialEventList,documented
+0x833fc4,CSpecialEvents::SpecialEvent::SpecialEvent,documented
+0x8346c4,CSpecialEvents::IsSaved,documented
+0x834744,CSpecialEvents::LoadSaved,documented
+0x834858,CSpecialEvents::Save,documented
+0x834980,CSpecialEvents::IsRunning,documented
+0x834ab0,CSpecialEvents::FindRunning,documented
+0x834bbc,CSpecialEvents::FindById,documented
+0x834c84,CSpecialEvents::AllRunning,documented
+0x834eb0,CSpecialEvents::AllOfType,documented
+0x8350a4,CSpecialEvents::RunningId,documented
+0x8351e8,CSpecialEvents::Create,documented

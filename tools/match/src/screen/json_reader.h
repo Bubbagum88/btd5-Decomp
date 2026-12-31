@@ -32,7 +32,7 @@ public:
   JSON_PropertyReader();                               // 0x7b3a60
   void Reset();                                      
   void SetObject(const json_spirit::mObject &o) { Reset(); object = &o; }
-  void SetArray(json_spirit::mArray &a) { Reset(); array = &a; }
+  void SetArray(const json_spirit::mArray &a) { Reset(); array = &a; }
   template <class T> void ReadElement(T &out, int index) { ReadElementValue(out, index); }
 
   template <class T> void Read(T &out, std::string name) { ReadValue(out, name); }
@@ -122,7 +122,7 @@ public:
 
   const json_spirit::mObject *object;  // +0x0
   json_spirit::mObject *adjustments;  // +0x8, added to the values in object
-  json_spirit::mArray *array;      // +0x10
+  const json_spirit::mArray *array;      // +0x10
   json_spirit::mArray *arrayAdjustments;  // +0x18
   bool optional;                   // +0x20
   float adjustmentScale, propertyScale;  // +0x24
