@@ -24,3 +24,9 @@ Addresses are image offsets. Sources: `tools/match/src/screen/`. The event data 
 - It draws the maps, then their name and prize labels, then, when dimmed, a shade and the end island above it
   (`Draw` 0x504b4c). While the maps appear, each one's scale follows its own transition (`Update` 0x504bd8).
 - Tapping a map stops the list and sends CPressedMapEvent with the map's index (0x504e50).
+
+## The results panel (COdysseyResultsPanel, constructor 0x505fe4)
+- A prize is added at the middle and flies to x = at.x + (-120 * prizes / 2 + 60) + 120 * index,
+  y = at.y + screen height / 3 (0x5070b8).
+- Prizes pop up one after another: the next starts when the one before has counted up. A tap after that sends them all
+  away (0x5076a8).

@@ -6196,3 +6196,9 @@ addr,name,level
 0x504e48,COdysseyPathDisplay::OnMiddle,documented
 0x504e50,COdysseyPathDisplay::OnTap,documented
 0x504ee8,COdysseyPathDisplay::OnButton,documented
+0x505fe4,COdysseyResultsPanel::COdysseyResultsPanel,documented
+0x507448,COdysseyResultsPanel::Update,documented
+0x5076a8,COdysseyResultsPanel::Collect,documented
+0x50772c,COdysseyResultsPanel::Draw,documented
+0x509a50,COdysseyRewardItem::Appear,documented
+0x509a7c,COdysseyRewardItem::Hide,documented

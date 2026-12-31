@@ -1,6 +1,6 @@
 // One prize on the odyssey results: its picture pops up, a number counts up to the amount and both fly to where the
 // screen collects them (COdysseyRewardItem, its name is in the binary; method and member names are ours).
-// MATCH 0x508c38 _ZN18COdysseyRewardItemC2EP12CTransitionsP7CSpriteRKN5boost10shared_ptrI5CFontEEjRKNSt6__ndk112basic_stringIcNSA_11char_traitsIcEENSA_9allocatorIcEEEEP11SSpriteInfo12SFloatColour
+// MATCH 0x508c38 _ZN18COdysseyRewardItemC2EP12CTransitionsP7CSpriteN5boost10shared_ptrI5CFontEEjRKNSt6__ndk112basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEEP11SSpriteInfo12SFloatColour
 // MATCH 0x509194 _ZN18COdysseyRewardItemD2Ev
 // MATCH 0x509288 _ZN18COdysseyRewardItemD0Ev
 // MATCH 0x5092a0 _ZN18COdysseyRewardItem4vf46Ev
@@ -11,47 +11,18 @@
 // MATCH 0x5095f4 _ZN18COdysseyRewardItem9HasHiddenEv
 // MATCH 0x509680 _ZN18COdysseyRewardItem4DrawEi
 // MATCH 0x5096e4 _ZN18COdysseyRewardItem6UpdateERKf
+// MATCH 0x509a50 _ZN18COdysseyRewardItem6AppearEv
+// MATCH 0x509a7c _ZN18COdysseyRewardItem4HideEv
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
-#include "menu.h"
-#include "particles.h"
+#include "odyssey_reward_item.h"
 
 static inline Vec2 Flat(const Vec3 &v) { return Vec2(v.x, v.y); }
 
-class COdysseyRewardItem : public CBasePositionableObject {
-public:
-  COdysseyRewardItem(CTransitions *transitions, CSprite *icon, const boost::shared_ptr<CFont> &font, unsigned amount,
-                     const std::string &format, SSpriteInfo *sparkle, SFloatColour colour);  // 0x508c38
-  virtual ~COdysseyRewardItem();
-  virtual void Draw(int layer);
-  virtual void Update(const float &dt);
-  virtual void vf46();
 
-  void FlyTo(Vec2 to);                             // 0x5092ac
-  void UpdateText();                               // 0x509334
-  void Fly();                                      // 0x509420
-  bool HasCounted();                               // 0x50954c
-  bool HasHidden();                                // 0x5095f4
-
-  CTransitions *transitions;                       // +0xc8
-  CSprite *icon;                                   // +0xd0
-  CTextObject *text;                               // +0xd8
-  int popUp, popOut;                               // +0xe0
-  bool unknowne8, isHiding;                        // +0xe8
-  int flight, pulse, bounce;                       // +0xec
-  float scale, pulseScale;                         // +0xf8
-  CParticleEmitter *emitter;                       // +0x100
-  PARTICLES::CParticleModifier *fade;              // +0x108
-  int shown;                                       // +0x110
-  int amount;                                      // +0x114
-  std::string format;                              // +0x118
-  Vec2 destination, current;                       // +0x130
-  Vec2 from, out, in, to;                          // +0x140, the flight's Bezier curve
-};
-
-COdysseyRewardItem::COdysseyRewardItem(CTransitions *sequences, CSprite *icon, const boost::shared_ptr<CFont> &font,
+COdysseyRewardItem::COdysseyRewardItem(CTransitions *sequences, CSprite *icon, boost::shared_ptr<CFont> font,
                                        unsigned amount, const std::string &format, SSpriteInfo *sparkle,
                                        SFloatColour colour)
-    : transitions(sequences), icon(icon), text(NULL), popUp(-1), popOut(-1), unknowne8(false), isHiding(false),
+    : transitions(sequences), icon(icon), text(NULL), popUp(-1), popOut(-1), isShown(false), isHiding(false),
       scale(1.35f), pulseScale(1.45f), emitter(NULL), fade(NULL), shown(0), amount(amount), format(format),
       destination(0, 0), current(0, 0), from(0, 0), out(0, 0), in(0, 0), to(0, 0) {
   icon->SetParent(this);
@@ -211,4 +182,16 @@ void COdysseyRewardItem::Update(const float &dt) {
     transitions->Resume(pulse);
   }
   if (transitions->IsOver(popUp)) icon->ScaleTo(transitions->Value(pulse));
+}
+
+void COdysseyRewardItem::Appear() {
+  isShown = true;
+  transitions->Resume(popUp);
+  transitions->Resume(flight);
+}
+
+void COdysseyRewardItem::Hide() {
+  transitions->Pause(pulse);
+  isHiding = true;
+  transitions->Resume(popOut);
 }
