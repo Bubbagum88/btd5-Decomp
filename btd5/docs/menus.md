@@ -135,3 +135,10 @@ and closes; "no" and the close button only close.
 ## A friend's challenge (`CChallengeScoreReceivedScreen`, `CChallengeAchievementReceivedScreen`)
 - Both are a panel, two buttons and four texts. Pressing either button closes the pop-up (`0x617584`, `0x615aa4`).
 - Their `Init` functions (`0x616950`, `0x614ef4`) are not matched yet.
+
+## Daily quests pop-up (`CDailyQuestsPopup`, `src/menu/DailyQuestsPopup.cpp`)
+- Three panels, one for each active quest (`CDailyQuestManager::GetActiveQuest(0..2)`). The panels' times are updated once
+  in 60 s (`0x6434f4`).
+- Opening it clears the quest manager's flag at `+0x58`. Closing it saves the profile, clears the flag at `+0x59` and
+  redraws the monkey hut on the main menu (`0x643454`).
+- `Init` (`0x642968`) is not matched yet.
