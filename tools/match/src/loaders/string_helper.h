@@ -22,6 +22,7 @@ struct StringHelper {
     f.parse(format);
     return Fill(f, first, second).str();
   }
+  static std::string ToLower(const std::string &text);                          // 0x83c6a8
   static void Split(const std::string &text, const std::string &separators, std::vector<std::string> &parts);  // 0x83d480
 
 private:

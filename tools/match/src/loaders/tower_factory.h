@@ -68,6 +68,7 @@ public:
   void CacheWeapons(unsigned long type);                               // 0x3ddd68
   void StopCaching();                                                  // 0x3de0b4
   bool ApplyUpgrade(STowerInfo *info, CBaseTower *t, const UpgradeChoice &u, const unsigned &path);             // 0x3de144
+  bool HasPro(unsigned long type) const;                               // 0x3def70, it is an agent or a Pro agent
   unsigned long GetProVersion(unsigned long type);                     // 0x3df134
   unsigned long GetNonProVersion(unsigned long type);                  // 0x3df518
   void UpgradeTower(CBaseTower *t, STowerInfo *info, const std::string &name, SUpgradeInfo &u);                 // 0x3e08c0

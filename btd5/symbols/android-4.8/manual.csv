@@ -1625,3 +1625,14 @@ addr,name,level
 0x4bffc8,CAbilitySelectionButton::OnPressed,documented
 0x715e34,CAbilitiesSelectionScreen_Phone5::FillAbilities,documented
 0x5af2ac,CBloonsBaseScreen::DoubleTapAbility,documented
+0x4ac070,CGameRewardData::CGameRewardData,documented
+0x4ac09c,CGameRewardData::ReadFromJSON,documented
+0x4aca20,CGameRewardData::Give,documented
+0x4acc40,CGameRewardData::GetProAgentIfUnlocked,documented
+0x4acde4,CGameRewardData::GetText,documented
+0x4ae1c0,"StringHelper::Format<unsigned int, char const*>",documented
+0x4ae3e8,CGameRewardData::GetAgentCount,documented
+0x4ae464,CGameRewardData::GetTowerCount,documented
+0x4ae4e0,CGameRewardData::Add,documented
+0x4ae984,CGameRewardData::CreateIcons,documented
+0x4b0128,CGameRewardData::CreateRewardIcon,documented

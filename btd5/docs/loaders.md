@@ -78,6 +78,24 @@ d1, d2 are two discounts for tower types (rules +0x158 and +0x168); who sets the
   `Prefix` and `Location` stay those of the first.
 - Skins only change sprites. Nothing in them changes what a tower does.
 
+## Rewards: `CGameRewardData` 0x4ac070-0x4b075c (source `tools/match/src/loaders/GameRewards.cpp`, all exact)
+What a quest, special mission or chest gives. `ReadFromJSON` 0x4ac09c reads (missing = 0 unless said):
+
+| Key | Meaning |
+|---|---|
+| `MonkeyMoney` | whole number; doubled when the caller asks for it and the settings' normal-rewards flag is off |
+| `Tokens` | whole number |
+| `MultiplyMonkeyMoney_Hours`, `_Multiplier` | a monkey money boost; the multiplier (default 1) is read only when hours > 0 |
+| `SpecialItem` | `BloonScrambler` = 0, missing = -1 |
+| `Agents`, `Towers` | lists of tower names; a repeated name counts up. An unknown name is logged and skipped |
+
+* `Give` 0x4aca20 adds money, tokens, the special item, agents and towers, then starts the boost.
+* An agent is given as its Pro version when that tower's XP reached the XP of its first level (or multiplier 0x70,
+  a special event, is above 0.5) and a Pro version exists (0x4acc40). Entries of `Towers` are given as they are.
+* `Add` 0x4ae4e0 sums two rewards: hours add up, the higher multiplier wins.
+* The money shown on the icon (0x4ae984) includes the player's boost, times 1.5 with the
+  `btd5monkeymoneybooster_sub` subscription; the text (0x4acde4) shows the plain amount.
+
 ## Weapons: `CWeaponFactory` 0x3ec284-0x3fb0d4 (source `tools/match/src/loaders/WeaponFactory.cpp`)
 - `Create` 0x3ec284 reads the weapon, `ReadTasks` 0x3ed89c its task tree and `ReadTask` 0x3ef814 one task of any of the 35
   types (`Type`). All three are exact, so key names, defaults, units and order in the source are the game's.

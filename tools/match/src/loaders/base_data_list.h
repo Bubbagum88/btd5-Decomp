@@ -90,7 +90,7 @@ public:
           reader.TryRead(name, nameKey);
           InfoType *info = Create(object, index);
           if (info) {
-            if (name.length() || name != "") {
+            if (name != "") {
               if (infos[name])
                 Problem(false, StringHelper::Format("A entry already exists in list (%s) with that name (%s)!", listName.c_str(),
                                                     name.c_str()).c_str(), LIST_FILE, __PRETTY_FUNCTION__, 0x8e);

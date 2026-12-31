@@ -58,6 +58,7 @@ public:
   // Recomputes this object's matrix and its children's before the next use.
   void MarkMoved();                         // 0xb7010c
   void AddChild(CBasePositionableObject *child);     // 0xb70474
+  void SetParent(CBasePositionableObject *to);       // 0x75c390, and out of the children of the one before
   void UseMatrixOf(CBasePositionableObject *other);  // 0xb70508
   void SetPosition(float x_, float y_) {
     x = x_;
