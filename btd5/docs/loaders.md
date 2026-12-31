@@ -47,3 +47,17 @@ d1, d2 are two discounts for tower types (rules +0x158 and +0x168); who sets the
 ## Tower upgrades: `CUpgradeFactory::Create` 0x3e850c
 - Upgrades are kept by name as JSON (`TowerUpgrade`, `WeaponUpgrade`, `WeaponUpgrades`) and applied later. This loader
   has no `try`: a missing `Name` throws out of it.
+
+## Specialty buildings: `CSpecialtyFactory::Create` 0x3cec7c (NEAR: registers around `RelatedTower`)
+- Tiers I to IV and X, each with `TowerModifiers` and `InventoryBonuses` (`GameStart` or `EveryNthRound`).
+- A tower modifier may name one weapon slot (`WeaponSlotIndex`) and a `Period`. For a modifier of the whole tower
+  `ReadModifier` runs twice in a row on the same data.
+
+## Maps: `CMap` 0x456194-0x458aac, `CMapMask` 0x554c00-0x5563f0 (sources in `tools/match/src/map/`)
+Rules are in `mechanics/placement.md` and `mechanics/terrain.md`; the matched sources confirm them. More details:
+- Placement test order: track towers only look at the track. Towers for both land and water skip the bounds and water
+  tests. Every other tower: bounds, then water, and last the blocked cells.
+- With `WaterToCrucible` a tower that isn't a land tower can never be placed. A land tower fully on water counts the
+  crucible users in `CrucibleRangeCheck` and is refused at `CrucibleLimit`. Partly on water is refused.
+- `LoadDefinition` 0x457020 catches a wrong path name and falls back to the first path.
+- NEAR: `IsOutside` 0x4569b4 and two circle tests of `CCircleMapMaskModifier` (0x555ad0, 0x555b3c), registers only.
