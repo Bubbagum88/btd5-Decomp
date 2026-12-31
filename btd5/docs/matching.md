@@ -50,8 +50,8 @@ json_spirit 4.06.
   has that for 515 of 613 files; `tools/match/src/constants/` has the headers.
 
 ## Bloons
-`tools/match/src/bloon/`: CBloon and 24 status effects, from Monkey City's sources. All but 4 functions are exact:
-CBloon::Update 0x449144, MoveAlongPath 0x449408, TakeDamage 0x449754 (same code, other order) and
+`tools/match/src/bloon/`: CBloon and 24 status effects, from Monkey City's sources. All but 2 functions are exact:
+TakeDamage 0x449754 (same code, other order) and
 CRegenStatusEffect::Update 0x54cbfc (operands of one addition). Differences from Monkey City that change play:
 - Cripple MOAB: ZOMG (0x8000) at most 0.5 s, BFB (0x4000) at most 2 s, MOABs the full time.
 - Regrow: glue doesn't slow it. Losing the effect takes the regrow property away.
@@ -60,8 +60,8 @@ CRegenStatusEffect::Update 0x54cbfc (operands of one addition). Differences from
 - Foam and the signal flare share status bit 0x8000.
 
 ## Bloon manager, factories, rounds, paths, bosses
-Same folder, plus `src/ability/` for the boss abilities. 807 functions (272,600 bytes) are exact in the whole of `src/`.
-Not exact yet: those four, 0x400bf4 GetBloonsInRange, 0x5575e0, 0x5578e0 and 0x558044 of CPath, 0x58a01c JSONToNode,
+Same folder, plus `src/ability/` for the boss abilities. 809 functions are exact in the whole of `src/`.
+Not exact yet: those two, 0x400bf4 GetBloonsInRange, 0x5575e0, 0x5578e0 and 0x558044 of CPath,
 0x53c104 CStunTowersAbility::Shoot. TakeDamage 0x449754 and 0x5578e0 are further off, so match.py doesn't list them.
 What the code does: `mechanics/bosses.md`, `mechanics/generated-rounds.md`.
 
@@ -72,6 +72,8 @@ What the original source looks like, from what made functions exact:
 - The key table of the masked numbers must be defined in the header (`MaskedCopy::kKeys`, `mc_min.h`). Only then does
   the compiler know its size, and that it can't overlap an object member, and loads all bytes before it stores.
 - Texts from `__PRETTY_FUNCTION__` show the original's types: `int32`, `CVec2`, `const bool`.
+- The game was built with `-g`: debug values change some branches and nops (found by the projectile work at 0x7afb38;
+  `CBloon::Update` became exact with it).
 - Variables of inlined functions get their stack slots before the caller's own.
 
 ## How the compare works
