@@ -431,7 +431,8 @@ public:
   struct Info {
     char pad0[8];
     std::string icon;  // +0x8
-    char pad20[0x3c - 0x20];
+    std::string avatar;  // +0x20, name is a guess
+    char pad38[0x3c - 0x38];
     unsigned rank;     // +0x3c, the player needs for it
     char pad40[0x78 - 0x40];
     std::vector<unsigned> upgradeRanks[2];  // +0x78, by path
@@ -440,6 +441,7 @@ public:
     bool hidden;  // +0x391
   };
   Info *GetInfoByType(unsigned long type);               // 0x390d24
+  std::string GetName(unsigned long type);               // 0x3de6a4, in the player's language
   CBaseTower *CreateByName(std::string name, int id);  // 0x3e2730
   void Clear();                                          // 0x3e38c0
   void SetRank(size_t rank);                             // 0x3e2820, name is a guess
@@ -487,7 +489,8 @@ struct SHunt {
 struct SProjectileSkinInfo {
   ~SProjectileSkinInfo();             // 0x39c1a4
   std::string product;
-  char pad18[0x100 - 0x18];
+  std::string layout;                 // +0x18, in Assets/JSON/UILayout; name is a guess
+  char pad30[0x100 - 0x30];
 };
 class CPlayerProfile;
 class CProjectileSkinDataList {

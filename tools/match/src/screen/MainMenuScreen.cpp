@@ -38,10 +38,20 @@
 // MATCH 0x67e488 _ZN15CMainMenuScreen6menu27Ev
 // MATCH 0x67e48c _ZN15CMainMenuScreen6UninitEv
 // MATCH 0x67e938 _ZN15CMainMenuScreen11IsChristmasEv
+// MATCH 0x67ea24 _ZN15CMainMenuScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// MATCH 0x67fc48 _ZNSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEC2ERKS8_
+// MATCH 0x67fd10 _ZThn392_N15CMainMenuScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// MATCH 0x67fd18 _ZN15CMainMenuScreen10OnBuildingEP21CCompoundSpriteButton
+// MATCH 0x680400 _ZN21SDailyRewardPopupDataD2Ev
 // MATCH 0x680430 _ZN15CMainMenuScreen14CreateBuildingERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_S8_
 // MATCH 0x6807ec _ZN15CMainMenuScreen15GetLayoutFolderEv
 // MATCH 0x680864 _ZN15CMainMenuScreen9LoopPartsEP7CSpriteb
 // MATCH 0x6809d4 _ZN15CMainMenuScreen10DrawBesideEP23CBasePositionableObjectf
+// MATCH 0x684638 _Z12GetEventInfoP19CGameSystemPointersPN14CSpecialEvents12SpecialEventE
+// MATCH 0x6857e8 _ZN17SInfoBoxPopUpDataC2EOS_
+// MATCH 0x6859a0 _ZN15CMainMenuScreen17CreateOfferButtonEv
+// MATCH 0x686014 _ZN15CMainMenuScreen8IsBoughtEP11SMultiplier
+// MATCH 0x6863d4 _ZN15CMainMenuScreen9ShowOfferEP11SMultiplier
 // MATCH 0x686bec _ZN15CMainMenuScreen4vf10Ev
 // MATCH 0x686f08 _ZN15CMainMenuScreen13GetPopUpCountEv
 // MATCH 0x686f10 _ZN15CMainMenuScreen2OnEP19CMonkeyMoneyUpdatedPb
@@ -73,6 +83,10 @@
 // MATCH 0x6877bc _ZN9CObserverI23CCheckAchievementsEventE11ManagerGoneEv
 // MATCH 0x6877c4 _ZN9CObserverI23CCheckAchievementsEventE2OnEPS0_
 // MATCH 0x6877c8 _ZN18SProductDefinitionC2ERKS_
+// MATCH 0x687998 _ZN24SUpgradeShopScreenPacketD2Ev
+// MATCH 0x6879b8 _ZN24SUpgradeShopScreenPacketD0Ev
+// MATCH 0x6879e8 _ZN21SDailyRewardPopupDataD0Ev
+// MATCH 0x59b3b4 _ZN14SShopPopUpDataD0Ev
 // MATCH 0x687a38 _ZN9CObserverI14CTokensUpdatedED2Ev
 // MATCH 0x687a74 _ZN9CObserverI14CTokensUpdatedED0Ev
 // MATCH 0x687ab0 _ZN9CObserverI14CTokensUpdatedE2OnEPS0_Pb
@@ -526,10 +540,10 @@ void CMainMenuScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
           bool noShop = !systems->platform->HasShop();
           if (noShop) text = systems->loc->GetText(168, 0);
           if (times > 2) {
-            if (systems->platform->HasShop()) {
-              text = StringHelper::Format(systems->loc->GetText(171, 0), times);
-            } else {
+            if (!systems->platform->HasShop()) {
               text = StringHelper::Format(systems->loc->GetText(170, 0), times);
+            } else {
+              text = StringHelper::Format(systems->loc->GetText(171, 0), times);
             }
           }
           SBuyPopupData data(this, true, title, 2, "", 0, text.c_str(), noShop);
@@ -705,6 +719,81 @@ void CMainMenuScreen::DrawBeside(CBasePositionableObject *object, float by) {
   object->SetX(object->GetOwnPosition().x + by);
   object->Draw(1);
   object->SetX(x);
+}
+
+#define MIN(a, b) ((a) < (b) ? (a) : (b))
+#define MAX(a, b) ((a) > (b) ? (a) : (b))
+template <class T> int IndexOf(const std::vector<T> &list, const T value) {
+  typename std::vector<T>::const_iterator at = std::find(list.begin(), list.end(), value);
+  if (at == list.end()) return -1;
+  return at - list.begin();
+}
+SInfoBoxPopUpData GetEventInfo(CGameSystemPointers *systems, CSpecialEvents::SpecialEvent *event) {
+  CLoc *loc = systems->loc;
+  CBTD5SpecialEvents::PreferredMonkeyEvent *monkey = dynamic_cast<CBTD5SpecialEvents::PreferredMonkeyEvent *>(event);
+  CBTD5SpecialEvents::MonkeyTeamEvent *team = dynamic_cast<CBTD5SpecialEvents::MonkeyTeamEvent *>(event);
+  unsigned long now = MAX(MIN(CServerTime::Get()->Now(), event->end - 1), event->start + 1);
+  SInfoBoxPopUpData data;
+  data.textAt = Vec2(0, -35);
+  data.unknownc0 = 0;
+  std::vector<std::string> towers;
+  CSprite *picture = 0;
+  if (monkey) {
+    data.title = loc->GetText(3030, 0);
+    data.text = loc->GetText(3032, 0);
+    SPreferredMonkeyInfo info = systems->preferredMonkeys->GetPreferredMonkeyInfo(now, event->id);
+    for (std::map<std::string, int>::iterator i = info.towers.begin(); i != info.towers.end(); ++i) towers.push_back(i->first);
+    if (info.unknown6c && towers.size() > 0) {
+      std::string tower = towers[0];
+      unsigned long type = systems->towerFactory->names.Find(0, tower);
+      std::string name = systems->towerFactory->GetName(type);
+      data.text = StringHelper::Format(loc->GetText(3033, 0), name.c_str());
+      SProjectileSkinInfo *skin = systems->skins->GetSkinForTower(tower);
+      if (skin) {
+        CCompoundSprite *monkeySprite = new CCompoundSprite(Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/UILayout/", skin->layout, true), 0);
+        monkeySprite->LoopFrom(0);
+        picture = monkeySprite;
+      }
+    }
+  } else if (team) {
+    data.title = loc->GetText(3037, 0);
+    data.text = loc->GetText(3038, 0);
+    towers = team->team;
+  } else {
+    return SInfoBoxPopUpData();
+  }
+  if (picture) {
+    picture->SetPosition(Vec2(0, 128));
+    picture->SetAnchor(0, 4);
+    data.picture = picture;
+  } else {
+    float middle = (towers.size() - 1) * 0.5f;
+    unsigned n = 0;
+    for (std::vector<std::string>::iterator i = towers.begin(); i != towers.end(); ++i, ++n) {
+      SSpriteInfo *sprite = 0;
+      if (systems->textures->HasSprite("basic_avatars", *i + "_avatar")) {
+        sprite = systems->textures->GetSpriteInfoPtr("basic_avatars", *i + "_avatar");
+      } else {
+        unsigned long type = systems->towerFactory->names.Find(0, *i);
+        CTowerFactory::Info *info = systems->towerFactory->GetInfoByType(type);
+        if (info) {
+          std::string avatar = info->avatar;
+          if (avatar != "") sprite = systems->textures->GetSpriteInfoPtr("special_agent_hut_avatars_icons", avatar);
+        }
+      }
+      if (sprite && sprite->texture && IndexOf<std::string>(data.sheets, sprite->texture->name) == -1) data.sheets.push_back(sprite->texture->name);
+      CSprite *icon = new CSprite(Vec2((n - middle) * 100, 100), sprite, false);
+      data.icons.push_back(icon);
+    }
+  }
+  if (data.sheets.size() == 0) {
+    SSpriteInfo *sprite = picture ? picture->GetSpriteInfo() : 0;
+    if (sprite)
+      data.sheets.push_back(sprite->texture->name);
+    else
+      data.sheets.push_back("premium_store_building");
+  }
+  return data;
 }
 
 void CMainMenuScreen::CreateOfferButton() {

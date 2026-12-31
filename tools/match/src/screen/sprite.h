@@ -137,6 +137,7 @@ public:
   CCompoundSprite(const Vec2 &at, SCompoundSpriteDef *def, void *unknown);  // 0x762c0c
   virtual ~CCompoundSprite();
   void SetTime(const float &time);               // 0x763ea0, name is a guess
+  void LoopFrom(float time);                     // 0x763874, name is a guess
   void SetDefinition(SCompoundSpriteDef *def, const bool &a, const bool &b);  // 0x762d28
   void *pad138[2];
   std::vector<CSprite *> sprites;                // +0x148

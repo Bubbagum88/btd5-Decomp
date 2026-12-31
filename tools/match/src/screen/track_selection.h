@@ -266,22 +266,25 @@ struct SMapUnlockBundleData : public IScreenData {
 };
 struct SInfoBoxPopUpData : public IScreenData {
   SInfoBoxPopUpData();                             // 0x674788
-  virtual ~SInfoBoxPopUpData();                    // 0x59a354
   int titleId;                                     // +0x8, of texts
   CColour titleColour;                             // +0xc
   std::string titleFont, button;                   // +0x10, "oetztype_44" and "Close"
   int textId;                                      // +0x40
   CColour textColour;                              // +0x44, white
   bool unknown48;
-  void *pad50[(0x90 - 0x50) / 8];
+  std::string unknown50;
+  void *unknown68;
+  std::string unknown70;
+  void *unknown88;
   CSprite *picture;                                // +0x90
-  void *pad98[(0xb8 - 0x98) / 8];
+  std::vector<CSprite *> icons;                    // +0x98
+  void *unknownb0;
   Vec2 textAt;                                     // +0xb8, name is a guess
   float unknownc0;
   std::string title, text;                         // +0xc8
   std::vector<std::string> sheets;                 // +0xf8
 };
-SInfoBoxPopUpData GetEventInfo(CGameSystemPointers *systems, void *event);  // 0x684638, name is a guess
+SInfoBoxPopUpData GetEventInfo(CGameSystemPointers *systems, CSpecialEvents::SpecialEvent *event);  // 0x684638, name is a guess
 struct SBossFightPopUpData : public IScreenData {
   SBossFightPopUpData(std::string id, bool unknown);  // 0x60b0b4
   void *pad8[4];
