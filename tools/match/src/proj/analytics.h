@@ -98,6 +98,7 @@ public:
   static DGAnalytics *Get();                                                                                       // 0x770200
   void AddService(IAnalytics *service, const std::string &key, const SAnalyticsConfig &config, bool start);        // 0x770294
   IAnalytics *Find(const std::string &key);                                                                        // 0x770508
+  IAnalytics *FindService(std::string key) { return Find(key); }
   void Log(const std::string &format, ...);                                                                        // 0x770650
   void Unknown7707e0();                                                                                            // 0x7707e0
   void Unknown770824();                                                                                            // 0x770824

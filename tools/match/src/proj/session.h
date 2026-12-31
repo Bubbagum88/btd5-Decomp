@@ -15,6 +15,7 @@ class CUserManager {
 public:
   CUserManager();              // 0x7f6700
   CUserSession *GetSession();  // 0x7f69b4
+  int GetAppID();              // 0x7f6a28
   uint64_t GetServerTime();    // 0x7f6cf0, in milliseconds
   static CUserManager *Get() {
     if (!instance) instance = new CUserManager;
@@ -22,6 +23,9 @@ public:
   }
   static CUserManager *instance;
 
+  std::string GetDeviceID() const { return deviceID; }
+
 private:
-  char unknown0[0x90];
+  char unknown0[0x78];
+  std::string deviceID;        // +0x78, name is a guess
 };
