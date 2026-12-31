@@ -2,13 +2,16 @@
 // MATCH 0xada368 _ZN11CGameScreen8OnOpenedEv
 // MATCH 0xada400 _ZN11CGameScreen8ContinueEv
 // MATCH 0xadbfe0 _ZN11CGameScreen5PauseEb
+// MATCH 0xadc0cc _ZN11CGameScreen4vf10Ev
 // MATCH 0xadc4cc _ZN11CGameScreen8HasPopupEv
 // MATCH 0xadc944 _ZNK11CGameScreen7GetAreaERKi
 // MATCH 0xadc978 _ZN11CGameScreen7UnpauseEv
 // MATCH 0xadc99c _ZN11CGameScreen11ToggleSpeedEv
 // MATCH 0xadcadc _ZN11CGameScreen3vf7Ev
+// MATCH 0xadd05c _ZN11CGameScreen4DrawEv
 // MATCH 0xadd3b8 _ZN11CGameScreen5InputERKf
 // MATCH 0xadd3bc _ZN11CGameScreen4StepEv
+// MATCH 0xaddfd8 _ZN11CGameScreen9SpawnBossEv
 // MATCH 0xade53c _ZN11CGameScreen3WinEv
 // MATCH 0xade614 _ZN11CGameScreen10StartRoundEb
 // MATCH 0xade72c _ZN11CGameScreen8SendTickEv
@@ -123,6 +126,50 @@ void CGameScreen::Pause(bool menu) {
   }
 }
 
+struct TowerSelection : CBaseScreen {
+  char pad158[0x168];
+  void *tower;                                     // +0x2c0, that the player is dragging
+  bool unknown2c8;
+};
+class CTowerUpgradeScreen : public CBloonsBaseScreen {
+public:
+  virtual ~CTowerUpgradeScreen() {}
+  char pad188[0x30];
+  void *unknown1b8;
+};
+class CHudMenu {
+public:
+  void Open(bool open);                            // 0x894724, a guess
+  char pad0[0x211];
+  bool isOpen;                                     // +0x211
+};
+class CDeselectTower : public IEvent {};
+
+// The back button of the phone.
+void CGameScreen::vf10() {
+  CBaseScreen::vf10();
+  CGameHudScreen *hud = dynamic_cast<CGameHudScreen *>(screens->Find("GameHudScreen"));
+  CTowerUpgradeScreen *upgrades = dynamic_cast<CTowerUpgradeScreen *>(screens->Find("TowerUpgradeScreen"));
+  if (upgrades) {
+    if (!upgrades->unknown1b8) systems->events->Send(new CDeselectTower());
+    return;
+  }
+  if (hud->GetMenu() && hud->GetMenu()->isOpen) {
+    hud->GetMenu()->Open(false);
+    return;
+  }
+  if (!screens->Find("TowerPlacementScreen") && !hud->unknown1a8 && !HasPopup() && !screens->Find("MapTutorialPopup")) {
+    TowerSelection *s = static_cast<TowerSelection *>(screens->Find("TowerSelectionScreen"));
+    if (GameSettings::Get()->unknown40 != 1 &&
+        !(GameSettings::Get()->unknown40 == 0 &&
+          GameSettings::Get()->width / GameSettings::Get()->scale >= GameSettings::Get()->wideWidth)) {
+      if (s && !s->unknown2c8) return;
+      if (screens->Find("AbilitiesSelectionScreen")) return;
+    }
+    Pause(true);
+  }
+}
+
 bool CGameScreen::HasPopup() {
   CBaseScreen *hud = screens->Find("GameHudScreen");
   return hud->FindBelow("TowerUnlockScreen") || hud->FindBelow("TowerLevelUpScreen") ||
@@ -162,10 +209,6 @@ void CGameScreen::ToggleSpeed() {
   }
 }
 
-struct TowerSelection : CBaseScreen {
-  char pad158[0x168];
-  void *tower;                                     // +0x2c0, that the player is dragging
-};
 void CGameScreen::vf7() {
   CBaseScreen::vf7();
   TowerSelection *s = static_cast<TowerSelection *>(Find("TowerSelectionScreen"));
@@ -177,6 +220,53 @@ void CGameScreen::vf7() {
     city.defense.roundReached = profile->startRound.Get();
     Game()->profile->SaveNow();
   }
+}
+
+void SetClip(float x, float y, float width, float height);  // 0xc6d430
+void ResetClip();                                          // 0xc6d4d0
+void CGameScreen::Draw() {
+  textures->BeginDraw();
+  FloatRect area = map->GetRect();
+  float x = area.left;
+  if (frame) frame->Draw(1);
+  map->DrawLayer1();
+  if (bossTrail && !trailAbove) bossTrail->Draw(1);
+  float width = area.right - area.left;
+  SetClip(x, 0, width, GameSettings::Get()->height);
+  systems->bloons->Draw(8);
+  map->DrawLayer2();
+  systems->towers->Draw(1);
+  systems->bloons->Draw(1);
+  ResetClip();
+  map->DrawLayer4();
+  SetClip(x, 0, width, GameSettings::Get()->height);
+  systems->bloons->Draw(2);
+  systems->tasks->DrawLayers(1);
+  if (unknown768) unknown768->Draw(1);
+  systems->towers->Draw(2);
+  systems->tasks->DrawLayers(2);
+  ResetClip();
+  systems->tasks->DrawLayers(0x10);
+  map->DrawLayer8();
+  if (unknown6c0) unknown6c0->Draw(1);
+  SetClip(x, 0, width, GameSettings::Get()->height);
+  systems->bloons->Draw(4);
+  systems->bloons->DrawEffects();
+  systems->abilities->DrawBelow();
+  systems->aircraft->CTowerManager::Draw(-1);
+  systems->abilities->DrawAbove();
+  systems->tasks->DrawLayers(4);
+  systems->tasks->DrawLayers(8);
+  if (unknown670) unknown670->Draw(1);
+  for (unsigned i = 0; i < objects.size(); ++i) objects[i]->Draw(1);
+  for (unsigned i = 0; i < emitters.size(); ++i) emitters[i]->Draw();
+  ResetClip();
+  if (bossDeathSprite) bossDeathSprite->Draw(1);
+  if (bossDeath) bossDeath->Draw(1);
+  if (bossEffect) bossEffect->Draw(1);
+  if (bossTrail && trailAbove) bossTrail->Draw(1);
+  for (size_t i = 0; i < stunShots.size(); ++i) stunShots[i]->Draw(1);
+  textures->EndDraw();
 }
 
 void CGameScreen::Input(const float &dt) {}
@@ -255,7 +345,7 @@ void CGameScreen::Step() {
           PlaySound(0x2c);
           PlaySound(0x32);
         }
-        if (targetMark && bossTimer <= -6) targetMark->shown = false;
+        if (bossTrail && bossTimer <= -6) bossTrail->shown = false;
         break;
       case 0x80000:
         if (!bossAnnounced && bossTimer <= .3) {
@@ -336,7 +426,7 @@ void CGameScreen::Step() {
       if (unknown6c0->timeline->IsPlaying()) unknown6c0->visible = true;
       else unknown6c0->visible = false;
     }
-    if (targetMark) targetMark->Update(dt);
+    if (bossTrail) bossTrail->Update(dt);
     if (bossEffect) bossEffect->Update(dt);
     if (bossDead) {
       if (bossDeath->timeline->time >= 2.16) bossDeathSprite->visible = false;
@@ -358,6 +448,33 @@ void CGameScreen::Step() {
       tickTimer = .1f;
       SendTick();
     }
+  }
+}
+
+void CGameScreen::SpawnBoss() {
+  CBloonManager *bloons = systems->bloons;
+  CBloonFactory *types = systems->bloonTypes;
+  target = types->Make(types->Name(0, (unsigned)Game()->cityManager->attack.battleMode) + ".bloon");
+  if (!target) return;
+  bloons->Add(target);
+  bossSpawned = true;
+  CGameHudScreen *hud = dynamic_cast<CGameHudScreen *>(screens->Find("GameHudScreen"));
+  if (hud) hud->ShowBossHealth();
+  switch (target->GetTypeFlag()) {
+  case 0x40000:
+    bossTrail = new CBossTrailEmitter(systems, .05f, 0, 25, 3, 50, 1);
+    bossTrail->AddSprite(systems->textures->GetSpriteInfoPtr("vortex_sheet", "vortex_smoke"));
+    bossTrail->SetX(-70);
+    bossTrail->UseMatrixOf(target);
+    trailAbove = false;
+    break;
+  case 0x20000:
+    bossTrail = new CBossIntroEmitter(systems, 3, .05f, 20, 20, 3, 80, 2);
+    bossTrail->AddSprite(systems->textures->GetSpriteInfoPtr("blastapopoulos_sheet", "blastapopoulos_lava_particle_01"));
+    bossTrail->AddSprite(systems->textures->GetSpriteInfoPtr("blastapopoulos_sheet", "blastapopoulos_lava_particle_02"));
+    bossTrail->MoveTo(40, 0);
+    trailAbove = true;
+    break;
   }
 }
 

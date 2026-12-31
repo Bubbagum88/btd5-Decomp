@@ -88,6 +88,8 @@ public:
   void RemoveForBloon(CBloon *bloon);               // 0x705df0
   void Add(class CBloonAbility *a) { abilities.push_back(a); }
   virtual ~BloonAbilityList();
+  void DrawBelow();                                 // 0x705da0, below the aircraft
+  void DrawAbove();                                 // 0x705d50
   std::vector<class CBloonAbility *> abilities;     // +0x8
 };
 struct Opponent {

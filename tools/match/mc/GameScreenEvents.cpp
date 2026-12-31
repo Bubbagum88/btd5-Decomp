@@ -555,9 +555,9 @@ void CGameScreen::HandleEvent(CBloonEscapedEvent *event, bool &stop) {
     if (event->bloon == target) {
       profile->health = 0;
       target = 0;
-      if (targetMark) {
-        targetMark->UseMatrixOf(0);
-        targetMark->shown = false;
+      if (bossTrail) {
+        bossTrail->UseMatrixOf(0);
+        bossTrail->shown = false;
       }
     }
     if ((!packet.unknowna8 || packet.side == 0) && packet.gameMode != 3 && event->bloon) {

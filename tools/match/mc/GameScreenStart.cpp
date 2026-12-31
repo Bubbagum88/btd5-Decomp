@@ -364,9 +364,9 @@ void CGameScreen::HandleEvent(CBloonPoppedEvent *event, bool &stop) {
     if (event->bloon->GetTypeFlag() == 0x10000) PlaySound(0x24);
     PlaySound(0x1f);
     target = 0;
-    if (targetMark) {
-      targetMark->UseMatrixOf(0);
-      targetMark->shown = false;
+    if (bossTrail) {
+      bossTrail->UseMatrixOf(0);
+      bossTrail->shown = false;
     }
   }
   unsigned layers = event->whole ? event->bloon->GetRBE() : 1;
@@ -469,7 +469,7 @@ void CGameScreen::Uninit() {
   if (bossDeath) { delete bossDeath; bossDeath = 0; }
   if (unknown6c0) { delete unknown6c0; unknown6c0 = 0; }
   if (bossDeathSprite) { delete bossDeathSprite; bossDeathSprite = 0; }
-  if (targetMark) { delete targetMark; targetMark = 0; }
+  if (bossTrail) { delete bossTrail; bossTrail = 0; }
   StartCityMusic();
   if (stunShots.size() > 0) {
     for (size_t i = 0; i < stunShots.size(); ++i) {

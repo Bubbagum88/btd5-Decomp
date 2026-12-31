@@ -35,11 +35,21 @@ public:
 class CBloonPoppedEvent;
 class CRoundStartedEvent;
 class CRoundEndedEvent;
-// Shows which bloon the player chose. The name is ours.
-class CTargetMark : public CBasePositionableObject {
+// The particles of Blastapopoulos and Vortex. Class names are in the binary.
+class CBossTrailEmitter : public CBasePositionableObject {
 public:
-  void *unknownc8;
+  CBossTrailEmitter(BattleSystems *s, float interval, float width, float height, float life, float speed, float scale);  // 0x7bea30
+  void AddSprite(SSpriteInfo *sprite) { sprites.push_back(sprite); }
+  BattleSystems *systems;             // +0xc8
   bool shown;                         // +0xd0
+  char padd1[0x4f];
+  std::vector<SSpriteInfo *> sprites;  // +0x120
+  char pad138[0x18];
+};
+class CBossIntroEmitter : public CBossTrailEmitter {
+public:
+  CBossIntroEmitter(BattleSystems *s, int count, float interval, float width, float height, float life, float speed, float scale);  // 0x7bd3b4
+  char pad150[8];
 };
 // Something that has to load before a change of screens. The class name is in the binary.
 class ITransitionLoader {
@@ -257,7 +267,7 @@ public:
   bool bossDead;                      // +0x659
   bool roundRuns;                     // +0x65a
   boost::shared_ptr<void> unknown660;
-  char pad670[8];
+  CBasePositionableObject *unknown670;
   CVec2 mapOffset;                    // +0x678
   CBasePositionableObject *frame;     // +0x680, holds the picture beside the map on wide screens
   CMap *map;                          // +0x688
@@ -270,8 +280,8 @@ public:
   CCompoundSprite *unknown6c0;
   CCompoundSprite *bossDeathSprite;   // +0x6c8
   CCompoundSprite *bossEffect;        // +0x6d0
-  CTargetMark *targetMark;            // +0x6d8
-  bool unknown6e0;
+  CBossTrailEmitter *bossTrail;       // +0x6d8
+  bool trailAbove;                    // +0x6e0, drawn above the bloons
   bool bossAnnounced;                 // +0x6e1
   bool bossSpawned;                   // +0x6e2
   unsigned bossType;                  // +0x6e4
@@ -296,6 +306,10 @@ public:
   virtual void OpenPauseMenu() = 0;                // slot 26, a guess
   virtual void vf27() = 0;
   virtual void OpenTowerSelection() = 0;           // slot 28
+  virtual void ShowBossHealth() = 0;               // slot 29, a guess
+  virtual class CHudMenu *GetMenu() = 0;           // slot 30, a guess
+  char pad158[0x50];
+  void *unknown1a8;                                // +0x1a8
 };
 class CTowerSelectionScreen : public CBaseScreen {
 public:
