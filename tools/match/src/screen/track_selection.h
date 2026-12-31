@@ -307,10 +307,52 @@ public:
   ScriptedScreen(CGameSystemPointers *s);          // 0x59dbb8
   char pad190[0x468 - 0x188];
 };
-class CBloonvasionScreen : public CBloonsBaseScreen {
+class CTransitionHelper;
+class CBloonvasionEventChangedEvent : public IEvent {};
+class CBloonvasionDayChangedEvent : public IEvent {};
+// What the clock at the bottom is part of; only its animation is used.
+struct SBloonvasionClock {
+  char pad0[0x178];
+  CSpriteTimeline *animation;                      // +0x178
+};
+// The Bloonvasion event's screen (BloonvasionScreen.cpp).
+class CBloonvasionScreen : public CPopupScreenBase,
+                           public CObserver<CBloonvasionEventChangedEvent>,
+                           public CObserver<CBloonvasionDayChangedEvent> {
 public:
   CBloonvasionScreen(CGameSystemPointers *s);      // 0x605cd0
-  char pad190[0x490 - 0x188];
+  virtual ~CBloonvasionScreen();                   // 0x605e6c
+  virtual void vf2();                              // 0x605fb4
+  virtual void Init(IScreenData *data);            // 0x6061ac
+  virtual void Uninit() { CPopupScreenBase::Uninit(); }  // 0x608678
+  virtual void vf5() { CPopupScreenBase::vf5(); }   // 0x60867c
+  virtual void vf10();                             // 0x609324, the back key
+  virtual void UpdateFixedStep(const float &dt);   // 0x609968
+  virtual void vf18(const STimeStep &step) { CPopupScreenBase::vf18(step); }  // 0x609964
+  virtual void OnButton(CBaseButton *button, const SButtonEvent &event);  // 0x609338
+  virtual void On(CBloonvasionEventChangedEvent *event, bool *stop);  // 0x609f50
+  virtual void On(CBloonvasionDayChangedEvent *event, bool *stop);  // 0x609fc0
+  void Refresh() {
+    FillDay(day);
+    FillRewards(rewards);
+    UpdateTimes();
+    UpdateButtons();
+  }
+  void FillDay(CBasePositionableObject *on);       // 0x606d08, these names are guesses
+  void FillRewards(CBasePositionableObject *on);   // 0x607458
+  void UpdateTimes();                              // 0x60805c
+  void UpdateButtons();                            // 0x608478
+  void Play();                                     // 0x6093d4
+
+  CTransitionHelper *helper;                       // +0x420
+  class CBloonvasionManager *manager;              // +0x428
+  class CPlayerProfile *profile;                   // +0x430
+  CBasePositionableObject *day, *rewards;          // +0x438
+  SBloonvasionClock *clock;                        // +0x448
+  void *unknown450, *unknown458, *unknown460;
+  std::vector<void *> unknown468;                  // +0x468
+  float clockEnd;                                  // +0x480, name is a guess
+  int unknown484, unknown488;
 };
 struct NKAssertReporter {
   static NKAssertReporter *Instance();             // 0x7d90b8

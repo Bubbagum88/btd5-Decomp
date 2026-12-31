@@ -6543,3 +6543,6 @@ addr,name,level
 0x509a50,COdysseyRewardItem::Appear,documented
 0x509a7c,COdysseyRewardItem::Hide,documented
 0x69ce28,COdysseyPathSelectionScreen::Uninit,documented
+0x608678,CBloonvasionScreen::Uninit,documented
+0x609338,CBloonvasionScreen::OnButton,documented
+0x609968,CBloonvasionScreen::UpdateFixedStep,documented
