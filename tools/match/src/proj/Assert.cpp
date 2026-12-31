@@ -1,5 +1,5 @@
 // BTD5
-// MATCH 0x38eda0 _ZN14CTrackingEvent3AddERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEj
+// MATCH 0x38eda0 _ZN14CTrackingEvent3AddIiEERS_RKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEET_
 // MATCH 0x752e8c _ZN12StringHelper6FormatIPKcS2_S2_JiEEENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_T_T0_T1_DpT2_
 // MATCH 0x752920 _Z9_NKAssertbPKcS0_S0_i
 #include <boost/system/error_code.hpp>

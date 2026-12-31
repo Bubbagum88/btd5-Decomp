@@ -18,10 +18,7 @@ public:
   CTrackingEvent(std::string name);                     // 0x7711e0
   ~CTrackingEvent();                                    // 0x7712a8
   CTrackingEvent &Add(const std::string &key, const std::string &value);    // 0x38ec48
-  CTrackingEvent &Add(const std::string &key, unsigned value) {             // 0x38eda0
-    values.insert(std::make_pair(key, StringHelper::Format("%d", value)));
-    return *this;
-  }
+  template <class T> CTrackingEvent &Add(const std::string &key, T value);  // 0x38eda0 for int
   // First a name, then its value.
   CTrackingEvent &operator<<(const std::string &text);  // 0x38e1b8
 
@@ -35,6 +32,11 @@ public:
   SPrice price;                               // +0x40
   std::map<std::string, std::string> values;  // +0x60
 };
+
+template <class T> CTrackingEvent &CTrackingEvent::Add(const std::string &key, T value) {
+  values.insert(std::make_pair(key, StringHelper::Format("%d", value)));
+  return *this;
+}
 
 struct SAnalyticsConfig {
   int unknown0;
