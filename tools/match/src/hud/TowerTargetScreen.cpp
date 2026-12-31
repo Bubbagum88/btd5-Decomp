@@ -57,7 +57,7 @@ void CTowerTargetScreen::Init(IScreenData *data) {
   boost::shared_ptr<CFont> font = fonts->GetFont("oetztype_30_black_stroke");
   text = new CTextObject(Vec2(textX, CScreen::Instance()->height * 0.05), font, loc->GetText(id, 0));
   text->SetAnchors(0, 3);
-  text->SetColour(kWhite, 0);
+  text->SetColour(kColourRed, 0);
   text->Draw(true);
 }
 

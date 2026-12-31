@@ -29,7 +29,7 @@
 
 CSpriteButtonExtra::CSpriteButtonExtra(float x, float y, void *unknown, CInput *input, const std::string &name, SSpriteInfo *info,
                                        bool scales)
-    : CSpriteButton(x, y, input, name, info, false), icon(0), unknown258(unknown), text(0), narrow(false) {
+    : CSpriteButton(input, name, Vec2(x, y), info, false), icon(0), unknown258(unknown), text(0), narrow(false) {
   scalesPressed = scales;
 }
 

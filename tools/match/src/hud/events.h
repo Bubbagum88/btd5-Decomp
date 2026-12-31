@@ -128,3 +128,11 @@ public:
   CTipPopupEvent(unsigned t) : CPopupEvent(11), tip(t) {}
   unsigned tip;                // +0xc, a bit
 };
+class CFastForwardUpdated : public IEvent {
+public:
+  bool on;                     // +0x8
+};
+class CDisconnectGameEvent : public IEvent {};
+// What the other player of a battle did. src/screen/ has the numbers.
+enum eNetworkEventType { NETWORK_EVENT_14 = 14 };
+template <eNetworkEventType T> class CGameNetworkEvent : public IEvent {};

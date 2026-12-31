@@ -123,7 +123,7 @@ void CInGameTowerSelectionScreen::Draw() {
   shade.Draw(true);
   CTextObject *line = new CTextObject(Vec2(textX, CScreen::Instance()->height * 0.05), textFont, text);
   line->SetAnchors(0, 3);
-  line->SetColour(kWhite, 0);
+  line->SetColour(kColourRed, 0);
   line->Draw(true);
   delete line;
   switch (dragging) {

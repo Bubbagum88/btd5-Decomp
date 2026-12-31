@@ -5,7 +5,7 @@
 
 class CSpriteButton : public CBaseButton, public CSprite {
 public:
-  CSpriteButton(float x, float y, CInput *input, const std::string &name, SSpriteInfo *info, bool scales);  // 0x8371f8
+  CSpriteButton(CInput *input, const std::string &name, Vec2 at, SSpriteInfo *info, bool scales);  // 0x8371f8
   virtual ~CSpriteButton();                        // 0x83726c
   virtual void UpdateTouches(const float &dt);     // 0x837334
   virtual void OnOver();                           // 0x83741c

@@ -43,3 +43,12 @@ struct SOpponentUsedAbility : public SNetworkEventData {
   int slot;                                        // +0x10, of its weapons
   bool isAircraft;                                 // +0x14
 };
+struct SOpponentCollectedCollectable : public SNetworkEventData {
+  SOpponentCollectedCollectable() : SNetworkEventData(0x23) {}
+  virtual void Write(void *out);
+  virtual void Read(void *in);
+  virtual void vf4();
+  int towerId;                                     // +0xc, that made it
+  Vec2 offset;                                     // +0x10, from the tower
+  bool isAircraft;                                 // +0x18
+};

@@ -28,3 +28,8 @@ public:
   int unknown58, unknown5c;
   bool unknown60;
 };
+
+// Phones that are wide enough have the tower shop beside the map. A macro: with a function the code around it comes out different.
+#define HAS_SIDE_BAR() \
+  (CScreen::Instance()->device == 0 && \
+   CScreen::Instance()->width / CScreen::Instance()->unknown2c >= CScreen::Instance()->unknown4c)

@@ -176,6 +176,11 @@ public:
   virtual void vf6();
   virtual void vf7();
   virtual void AddPassive(CBaseTower *t);          // slot 8, only drawn
+  virtual void vf9();
+  virtual void UpdateInput(const float &dt, class CScreenSystems *systems);  // slot 10
+  virtual void vf11();
+  virtual void UpdateInput(const float &dt);       // slot 12
+  CBaseTower *Find(Vec2 at, bool unknown1, bool unknown2) const;  // 0x43ee94
   void GetInRange(Vec2 at, float radius, std::vector<CBaseTower *> &out) const;  // 0x440e48
   void HideRanges();                               // 0x43f558
   void Build(CBaseTower *t, float until);          // 0x43f7b4
@@ -225,10 +230,17 @@ public:
   bool Fits(CBaseTower *t, CMapMaskModifier **on) const;  // 0x4563b4
   bool IsOutside(const Vec2 &at, float radius) const;     // 0x4569b4
   const FloatRect &GetBounds() const { return bounds; }
+  Vec2 KeepInside(const Vec2 &at) const;           // 0x456b70
+  static float GetBorder();                        // 0x4574dc
 
+  // An arrow that shows where bloons come in.
+  struct SArrow {
+    Vec2 at;
+    float angle;
+  };
   char pad0[0x48];
   FloatRect bounds;                                // +0x48
-  char pad58[0x60];
+  std::vector<SArrow> arrows, arrowsReverse, arrowsCoop, arrowsReverseCoop;  // +0x58, which is which is a guess
   unsigned effects;                                // +0xb8, bits by kEffectNames
 };
 struct CPathPosition {
@@ -274,9 +286,11 @@ public:
   int map;                                         // +0x78
   int unknown7c;
   int unknown80;                                   // 3 = nothing is counted, see CTowerSelectionButtons::Update
-  char pad84[0x14];
+  char pad84[0xc];
+  int lives;                                       // +0x90
   double cash;                                     // +0x98
-  char pada0[0xe8];
+  int round;                                       // +0xa0
+  char pada4[0xe4];
   bool noPreferred;                                // +0x188, guessed from its use
   char pad189[0x1f];
   int side;                                        // +0x1a8, of a co-op game
@@ -289,11 +303,21 @@ public:
   const float &GetTowerXP(const unsigned long &type) const;  // 0x475828
   bool IsTowerUnlocked(const unsigned long &type) const;     // 0x48a834
 
-  char pad0[0x6f9];
+  char pad0[0x2a8];
+  bool showsTips;                                  // +0x2a8, a guess
+  char pad2a9[0x450];
   bool freeTowers;                                 // +0x6f9, everything costs nothing
 };
 class CGameRules {
 public:
+  float rewardScale;                               // the names are from the files, src/loaders/ has the whole class
+  bool canSave;
+  bool canEarnMoney;                               // +0x5
+  bool pauseBetweenRounds;
+  int targetRound;                                 // +0x8
+  char padc[0x38];
+  bool disableHints;                               // +0x44
+  bool disableEveryplay;
   int GetTowerPrice(const CBaseTower *tower, const STowerInfo *info) const;  // 0x4b1c30
 };
 // What fires while a tower picks another one, see src/tower/OverclockTowerTask.cpp.
@@ -304,6 +328,49 @@ public:
   char pad0[0x1a8];
   bool hasTarget;                                  // +0x1a8
   Vec2 target;                                     // +0x1ac
+};
+
+// Takes videos of battles. Names are ours.
+class IRecorder {
+public:
+#define V(n) virtual void vf##n();
+  V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7)
+  virtual bool IsAvailable();                      // slot 8
+  V(9) V(10) V(11) V(12) V(13)
+  virtual void Start(bool on);                     // slot 14
+  virtual void Stop();
+  virtual bool IsRecording();
+#undef V
+};
+class CBloon;
+class CBloonManager {
+public:
+  virtual ~CBloonManager();
+  std::vector<CBloon *> bloons;                    // +0x8
+};
+class CRoundManager {
+public:
+  bool IsOver() const;                             // 0x4312b4, all bloons of the round came
+};
+class CBossManager {
+public:
+  char pad0[0xa];
+  bool showsAbilities, showsHealth;                // +0xa
+};
+class CWeaponTask;
+class CWeaponTaskManager {
+public:
+  enum { COLLECTABLE = 13 };
+  void GetInRange(int kind, const Vec2 &at, std::vector<CWeaponTask *> &out, float radius) const;  // 0x446cb0
+};
+// Bananas and the like.
+class CCollectableTask {
+public:
+  bool CanCollect() const;                         // 0x56b948
+  bool IsOwn() const;                              // 0x56b968
+  void Collect();                                  // 0x56bdfc
+  char pad0[0xd0];
+  CBaseTower *tower;                               // +0xd0
 };
 
 class CGameSystemPointers {
@@ -318,13 +385,17 @@ public:
   class CTransitions *transitions;  // +0x50
   char pad58[0x20];
   CConnection *connection;     // +0x78
-  char pad80[0x38];
+  char pad80[0x18];
+  IRecorder *recorder;         // +0x98
+  char pada0[0x18];
   class CLoc *loc;             // +0xb8
   void *unknownc0;
   CEventManager *events;       // +0xc8
-  char padd0[0x20];
+  char padd0[0x10];
+  CBloonManager *bloons;       // +0xe0
+  CWeaponTaskManager *tasks;   // +0xe8
   CTowerManager *towers;       // +0xf0
-  void *unknownf8;
+  CRoundManager *rounds;       // +0xf8
   CPathManager *paths;         // +0x100
   CAircraftManager *aircraft;  // +0x108
   char pad110[0x28];
@@ -332,6 +403,8 @@ public:
   char pad140[0x40];
   CPlayerProfile *profile;     // +0x180
   CGameData *mode;             // +0x188
-  char pad190[8];
+  CGameRules *rules;           // +0x190
   CMap *map;                   // +0x198
+  char pad1a0[0x38];
+  CBossManager *bosses;        // +0x1d8
 };

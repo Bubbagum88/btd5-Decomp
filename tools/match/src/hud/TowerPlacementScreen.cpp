@@ -79,7 +79,7 @@ void CTowerPlacementScreen::Init(IScreenData *data) {
   }
   float left = std::max(bounds.left, 0.0f);
   SSpriteInfo *info = textures->GetSpriteInfoPtr("in_game_hud", "plain_button");
-  trash = new CSpriteButton(0, 0, input, "Trash", info, false);
+  trash = new CSpriteButton(input, "Trash", Vec2(0, 0), info, false);
   float halfWidth = info->width * 0.5f, halfHeight = info->height * 0.5f;
   trash->MoveTo(Vec2(left + halfWidth + info->width / 10, bounds.bottom - halfHeight - info->height / 10));
   trash->AddDelegate(SButtonDelegate(0xf, SButtonEvent::CLICKED, this));
@@ -87,7 +87,7 @@ void CTowerPlacementScreen::Init(IScreenData *data) {
   trash->AddChild(sprite);
 
   info = textures->GetSpriteInfoPtr("in_game_hud", "plain_button");
-  confirm = new CSpriteButton(0, 0, input, "Trash", info, true);
+  confirm = new CSpriteButton(input, "Trash", Vec2(0, 0), info, true);
   confirm->SetAnchors(1, 4);
   confirm->MoveTo(Vec2(left + info->width / 10, bounds.bottom - info->height / 10));
   confirm->AddDelegate(SButtonDelegate(0xf, SButtonEvent::CLICKED, this));
@@ -95,7 +95,7 @@ void CTowerPlacementScreen::Init(IScreenData *data) {
   confirm->AddChild(sprite);
 
   info = textures->GetSpriteInfoPtr("in_game_hud", "plain_button");
-  cancel = new CSpriteButton(0, 0, input, "Trash", info, true);
+  cancel = new CSpriteButton(input, "Trash", Vec2(0, 0), info, true);
   cancel->SetAnchors(1, 4);
   cancel->MoveTo(Vec2(left + info->width / 10 + confirm->GetScaledWidth(), bounds.bottom - info->height / 10));
   cancel->AddDelegate(SButtonDelegate(0xf, SButtonEvent::CLICKED, this));

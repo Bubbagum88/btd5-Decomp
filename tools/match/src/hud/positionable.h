@@ -158,6 +158,8 @@ public:
     return visible;
   }
   const Vec2 &GetScale() const { return scale; }
+  float GetScaledHalfWidth() const { return halfSize.x * scale.x; }
+  float GetScaledHalfHeight() const { return halfSize.y * scale.y; }
   void TurnBy(float degrees) {
     angle += degrees;
     MarkMoved();

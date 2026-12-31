@@ -1,6 +1,6 @@
 // A button that is a picture: grows under a mouse, shrinks under a finger.
 // MATCH 0x837098 _GLOBAL__sub_I_SpriteButton.cpp
-// MATCH 0x8371f8 _ZN13CSpriteButtonC2EffP6CInputRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEP11SSpriteInfob
+// MATCH 0x8371f8 _ZN13CSpriteButtonC2EP6CInputRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE4Vec2P11SSpriteInfob
 // MATCH 0x83726c _ZN13CSpriteButtonD2Ev
 // MATCH 0x83729c _ZThn264_N13CSpriteButtonD1Ev
 // MATCH 0x8372c8 _ZN13CSpriteButtonD0Ev
@@ -18,8 +18,8 @@
 #include "../constants/empty_string.h"
 #include "sprite_button.h"
 
-CSpriteButton::CSpriteButton(float x, float y, CInput *input, const std::string &name, SSpriteInfo *info, bool scales)
-    : CBaseButton(input, name, scales), CSprite(x, y, info, false) {}
+CSpriteButton::CSpriteButton(CInput *input, const std::string &name, Vec2 at, SSpriteInfo *info, bool scales)
+    : CBaseButton(input, name, scales), CSprite(at.x, at.y, info, false) {}
 
 CSpriteButton::~CSpriteButton() { ; }
 

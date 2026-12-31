@@ -65,6 +65,13 @@ enum EScreenFlags {
   NO_INPUT = 0x20, NO_UPDATE = 0x40, NO_DRAW = 0x80
 };
 
+// EScreenFlags. The object is 8 bytes, the second half is never set.
+struct SAddFlags {
+  SAddFlags(unsigned v) : value(v) {}
+  unsigned value;
+  unsigned unused;
+};
+
 class CBaseScreen : public CScreenSystems {
 public:
   enum EState { NEW, OPENING, ACTIVE, TO_CLOSE, CLOSED, CLOSING, REMOVED };
@@ -101,7 +108,7 @@ public:
   void CloseOthers(CBaseScreen *screen);           // 0x75d9ac
   void Sort();                                     // 0x75d9f8
   CBaseScreen *FindFromSelf(const std::string &name);  // 0x75db58
-  void Add(CBaseScreen *screen, IScreenData *data, float z, const unsigned &flags);  // 0x75dcf4
+  void Add(CBaseScreen *screen, IScreenData *data, float z, const SAddFlags &flags);  // 0x75dcf4
   void ForEach(void (CBaseScreen::*f)());          // 0x75deec
   void SendBack(void (CBaseScreen::*f)());         // 0x75df60
   bool Stops(unsigned flags);                      // 0x75e110

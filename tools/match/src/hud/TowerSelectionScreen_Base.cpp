@@ -4,7 +4,6 @@
 // MATCH 0x5f1898 _ZN26CTowerSelectionScreen_BaseC2ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEP19CGameSystemPointers
 // MATCH 0x5f18e0 _ZN26CTowerSelectionScreen_BaseD2Ev
 // MATCH 0x5f1970 _ZN26CTowerSelectionScreen_BaseD0Ev
-// NEAR  0x5f1974 _ZN26CTowerSelectionScreen_Base14LoadTowerOrderEP11CGameScreenP16CDynamicScrollerRKNSt6__ndk112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE
 // MATCH 0x5f2434 _ZN20SPreferredMonkeyInfoC2ERKS_
 // MATCH 0x5f25a0 _ZN26CTowerSelectionScreen_Base15UpdatePreferredEv
 #include <boost/system/error_code.hpp>

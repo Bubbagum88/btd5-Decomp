@@ -21,7 +21,7 @@
 // MATCH 0x75d9ac _ZN11CBaseScreen11CloseOthersEPS_
 // MATCH 0x75d9f8 _ZN11CBaseScreen4SortEv
 // MATCH 0x75db58 _ZN11CBaseScreen12FindFromSelfERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x75dcf4 _ZN11CBaseScreen3AddEPS_P11IScreenDatafRKj
+// MATCH 0x75dcf4 _ZN11CBaseScreen3AddEPS_P11IScreenDatafRK9SAddFlags
 // MATCH 0x75ded4 _ZN11CBaseScreen5AdoptEPS_
 // MATCH 0x75deec _ZN11CBaseScreen7ForEachEMS_FvvE
 // MATCH 0x75e110 _ZN11CBaseScreen5StopsEj
@@ -137,16 +137,16 @@ CBaseScreen *CBaseScreen::FindFromSelf(const std::string &n) {
   return 0;
 }
 
-void CBaseScreen::Add(CBaseScreen *screen, IScreenData *data, float z, const unsigned &how) {
-  if (how & CLOSES_OTHERS)
+void CBaseScreen::Add(CBaseScreen *screen, IScreenData *data, float z, const SAddFlags &how) {
+  if (how.value & CLOSES_OTHERS)
     for (std::list<CBaseScreen *>::iterator i = children.begin(); i != children.end(); ++i) Close(*i);
-  if (how & CLOSES_OTHERS_LATER) screen->flags |= CLOSES_OTHERS_LATER;
+  if (how.value & CLOSES_OTHERS_LATER) screen->flags |= CLOSES_OTHERS_LATER;
   Adopt(screen);
   screen->z = z;
   if (screen->state == NEW) screen->Init(data);
   children.push_back(screen);
-  if (!(how & WAITS)) screen->showsWhenLoaded = true;
-  if (!(how & OUT_OF_ORDER)) order.push_back(screen);
+  if (!(how.value & WAITS)) screen->showsWhenLoaded = true;
+  if (!(how.value & OUT_OF_ORDER)) order.push_back(screen);
 }
 
 void CBaseScreen::Adopt(CBaseScreen *child) {
