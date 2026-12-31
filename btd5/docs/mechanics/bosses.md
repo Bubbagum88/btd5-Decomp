@@ -40,3 +40,16 @@ bloon of the list is made: not the first, not after the last. If several are due
 - From boss level 11 on, it also gets `shares[level]` of the full shield back every 28 to 37 s (the first time after 25
   to 34 s).
 - Cracks show at 75, 50, 25 and 0%.
+
+## The boss event (`CBossManager`, `tools/match/src/boss/`)
+- `Update` 0x40b290 runs only when the profile's rank value (+0x28) is 25 or more. It looks for a running `btd5_boss` event.
+- Attack number `index` (+0xcc) picks the map, boss, health, level and reward. Past the end of a list: maps start again from
+  the first; attacks and rewards start again only if the event says so (`wrapAttackData`, `wrapRewardsData`), else the
+  last entry stays (0x40c848, 0x40ca9c). Without map data the map is `monkey_lane`.
+- Health 0 or missing means the boss' own (`SetupAttack` 0x40b910): Bloonarius 3000, Blastapopoulos 2500, Vortex 2500,
+  Dreadbloon 1800, anything else 1000. Boss level is 1 when missing.
+- An attack lasts `secondsAvailable`, or 4 hours without it. When it is beaten (0x40ccbc) the reward is given, `index` goes up
+  by one, and the next attack starts at the old start + that time, if that is still ahead.
+- An attack that was started but not beaten in that time is skipped: `index` goes up too, without a reward.
+- The lists come from the server's settings: `bossData` with `mapSelectors`, `attackSelectors`, `rewardSelectors`
+  (0x40cfe0). An event names its entry; if it is missing, the entry `default` is used.
