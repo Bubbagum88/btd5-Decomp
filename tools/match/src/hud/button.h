@@ -105,7 +105,6 @@ public:
 
   bool IsDisabled() const { return flags.disabled; }
   void SetTouchScale(const Vec2 &v) { scale = v; }
-  bool IsDisabled() const { return flags.disabled; }
 
   CBoundingGeometryBase *area;                     // +0x8, instead of the default one
   CBoundingGeometryBase *defaultArea;              // +0x10

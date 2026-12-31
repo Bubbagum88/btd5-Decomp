@@ -20,7 +20,6 @@ protected:
   float pixels;                                    // +0xcc, from the middle of the list
   float offset;                                    // +0xd0, the same in entries
 public:
-  float GetOffset() const { return offset; }
   int index;                                       // +0xd4
 protected:
   class CDynamicScroller *scroller;                // +0xd8

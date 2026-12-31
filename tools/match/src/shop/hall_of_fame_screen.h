@@ -3,7 +3,7 @@
 #include "../coop/popup.h"
 #include "../hud/achievement_scroller_item.h"
 #include "../hud/building_name.h"
-#include "social.h"
+#include "../menu/friend_selection_screen.h"
 
 struct SHallOfFameScreenData : public IScreenData {
   std::string achievement;                         // +0x8, to begin with

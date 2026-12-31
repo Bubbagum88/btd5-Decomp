@@ -27,18 +27,41 @@ struct SAchievementProgress {
   float value;                                     // +0x18
   int steps;
 };
+// Of a friend, to do better than they did.
+struct SChallenge {
+  std::string unknown0, unknown18, unknown30, unknown48, unknown60, unknown78;
+  long unknown90;
+  bool unknown98;
+};
+class CAchievementScoreDelegate;
 class CAchievementScoreInterface {
 public:
 #define V(n) virtual void vf##n();
-  V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17)
+  V(0) V(1) V(2) V(3) V(4) V(5) V(6)
+  virtual void AddDelegate(CAchievementScoreDelegate *d);     // slot 7
+  virtual void RemoveDelegate(CAchievementScoreDelegate *d);  // slot 8
+  V(9) V(10)
+  virtual void LogIn(bool unknown);                // slot 11, names from here to slot 17 are guesses
+  virtual bool IsLoggedIn();                       // slot 12
+  V(13) V(14) V(15)
+  virtual bool HasAchievements();                  // slot 16
+  virtual bool HasLeaderboards();                  // slot 17
   virtual SPlayer GetPlayer();                     // slot 18
-  V(19) V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32) V(33) V(34) V(35)
+  V(19) V(20) V(21) V(22)
+  virtual void ShareAchievement(SAchievementProgress a);  // slot 23, name is a guess
+  V(24)
+  virtual void ShowAchievements();                 // slot 25, those of Google Play
+  V(26) V(27) V(28) V(29) V(30) V(31)
+  virtual void LoadChallenges();                   // slot 32, names of these two are guesses
+  virtual std::vector<SChallenge> GetChallenges();  // slot 33
+  V(34) V(35)
   virtual void ChallengeWithScore(std::vector<std::string> friends, SScore score, std::string text);  // slot 36
-  V(37)
+  virtual void LoadFriends(SAchievementProgress a);  // slot 37, that can be challenged with it, name is a guess
   virtual void ChallengeWithAchievement(std::vector<std::string> friends, SAchievementProgress a, std::string text);  // slot 38
   V(39) V(40) V(41) V(42) V(43)
   virtual SPlayer GetFriend(std::string id);       // slot 44
-  V(45) V(46)
+  virtual void LoadPictures();                     // slot 45, names of these two are guesses
+  virtual bool HasPictures();                      // slot 46
   virtual CSprite *CreatePicture(std::string id, CTextureManager *textures, CFileSystem *files, unsigned size);  // slot 47
   virtual void UsePicture(std::string texture);    // slot 48
   V(49)
@@ -49,6 +72,13 @@ class CAchievementScoreDelegate {
 public:
   virtual ~CAchievementScoreDelegate() {}
 #define V(n) virtual void score##n() {}
-  V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13)
+  virtual void OnLoggedIn() {}                     // slot 2, the names are guesses
+  virtual void OnLoggedOut() {}                    // slot 3
+  V(4)
+  virtual void OnFriends(const std::vector<std::string> &friends, SAchievementProgress a) {}  // slot 5
+  virtual void OnNoFriends() {}                    // slot 6
+  V(7) V(8) V(9) V(10) V(11)
+  virtual void OnChallenges() {}                   // slot 12
+  V(13)
 #undef V
 };
