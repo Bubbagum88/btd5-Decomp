@@ -112,7 +112,7 @@ CTile *const CCityManager::GetTileForIncomingAttack(bool easiest) const {
   for (std::vector<CTile *>::const_iterator it = tiles.begin(); it != tiles.end(); ++it) {
     CTile *tile = *it;
     if (!tile) continue;
-    MVMTile match;
+    CAttackData match;
     if (systems->mvm->FindTile(GridPoint(tile->Position()), &match)) continue;
     if (tile->Chest() != 0 || tile->HasSpecial() || tile->Terrain() == 5) continue;
     if (!border && !city->HasOwnedNeighbour(*tile)) continue;

@@ -56,18 +56,18 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
   SRoundMods mods;
   int rounds = 0;
   if (m->attack.source == kTileBattle && !contested) {
-    MVMTile mvm;
+    CAttackData mvm;
     if (screen->systems->mvm->FindTile(GridPoint(tile->Position()), &mvm)) {
       out.modeFiles.push_back("Modes/Apopolypse.mode");
       out.gameMode = 1;
-      data.difficulty = CITY_FORMULA::DifficultyForLevel(screen->systems->profile->CurrentCity().level.Get(), mvm.used);
+      data.difficulty = CITY_FORMULA::DifficultyForLevel(screen->systems->profile->CurrentCity().level.Get(), mvm.extraStrong);
       rounds = screen->systems->generator->RoundCount(data.difficulty);
       data.seed = tile->RoundSeed();
       data.c = m->attack.battlePick;
-      data.maxBloon = mvm.kind;
-      data.theme = (RoundThemeId)mvm.slots;
-      if (mvm.rank <= 3) mods.camo = SRoundMods::kNever;
-      if (mvm.rank < 3) mods.regen = SRoundMods::kNever;
+      data.maxBloon = mvm.strongestBloon;
+      data.theme = (RoundThemeId)mvm.theme;
+      if (mvm.researchLevel <= 3) mods.camo = SRoundMods::kNever;
+      if (mvm.researchLevel < 3) mods.regen = SRoundMods::kNever;
       out.theme = data.theme;
       out.contested = data.contested;
       screen->systems->profile->CurrentCity().StartMVMBattle(m->attack.position, 0, rounds);

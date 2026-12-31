@@ -80,7 +80,7 @@ template <class Archive, class Obj> bool serialize_and_encrypt(const Obj &object
   Archive archive;
   float version = 1;
   if (archive.Serialize(object, version, text)) {
-    unsigned crc = Crc32(text.data(), unsigned(text.size()));
+    int crc = Crc32(text.data(), unsigned(text.size()));
     std::string header = "DGDATA";
     header += StringHelper::Format("%08x", crc);
     CStephenEncryption encryption;

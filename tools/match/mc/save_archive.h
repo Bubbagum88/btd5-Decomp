@@ -2,6 +2,7 @@
 // object. All names are ours.
 #pragma once
 #include <vector>
+#include <boost/unordered_map.hpp>
 #include <boost/unordered_set.hpp>
 #include <map>
 #include <stack>
@@ -85,6 +86,7 @@ public:
   template <class T> JSONInArchive &Load(std::vector<T> &v);
   template <class T> JSONInArchive &Load(boost::unordered_set<T> &v);
   template <class K, class V> JSONInArchive &Load(std::map<K, V> &v);
+  template <class K, class V> JSONInArchive &Load(boost::unordered_map<K, V> &v);
   JSONInArchive &Load(bool &v);           // 0xbce310
   JSONInArchive &Load(unsigned char &v);  // 0xbce5cc
   JSONInArchive &Load(long &v);           // 0xbcebb8
@@ -174,6 +176,25 @@ template <class K, class V> JSONInArchive &JSONInArchive::Load(std::map<K, V> &v
   return *this;
 }
 
+template <class K, class V> JSONInArchive &JSONInArchive::Load(boost::unordered_map<K, V> &v) {
+  v.clear();
+  bool element = IsElement();
+  if (!element || Enter()) {
+    for (unsigned i = 0; i < Size(); ++i) {
+      if (Enter()) {
+        K key;
+        V x;
+        Load(key);
+        Load(x);
+        v[key] = x;
+        LeaveArray();
+      }
+    }
+    if (element) LeaveArray();
+  }
+  return *this;
+}
+
 template <class T> JSONInArchive &JSONInArchive::Field(const NamedValue<T> &v) {
   v.found = false;
   switch (Kind(containers)) {
@@ -243,6 +264,7 @@ public:
   template <class T> JSONOutArchive &Save(const std::vector<T> &v);
   template <class T> JSONOutArchive &Save(const boost::unordered_set<T> &v);
   template <class K, class V> JSONOutArchive &Save(const std::map<K, V> &v);
+  template <class K, class V> JSONOutArchive &Save(const boost::unordered_map<K, V> &v);
   JSONOutArchive &Save(const bool &v);           // 0xbce148
   JSONOutArchive &Save(const int &v);            // 0xbce174
   JSONOutArchive &Save(const unsigned &v);       // 0xbce1b4
@@ -321,6 +343,19 @@ template <class K, class V> JSONOutArchive &JSONOutArchive::Save(const std::map<
   bool n = TakeNamed();
   BeginArray();
   for (typename std::map<K, V>::const_iterator i = v.begin(); i != v.end(); ++i) {
+    BeginArray();
+    Save(i->first);
+    Save(i->second);
+    Put(LeaveArray(), false);
+  }
+  Put(LeaveArray(), n);
+  return *this;
+}
+
+template <class K, class V> JSONOutArchive &JSONOutArchive::Save(const boost::unordered_map<K, V> &v) {
+  bool n = TakeNamed();
+  BeginArray();
+  for (typename boost::unordered_map<K, V>::const_iterator i = v.begin(); i != v.end(); ++i) {
     BeginArray();
     Save(i->first);
     Save(i->second);
