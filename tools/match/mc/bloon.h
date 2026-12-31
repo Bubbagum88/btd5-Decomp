@@ -186,7 +186,7 @@ struct BloonState {
 
 class CBloon : public CCompoundSprite, public ByDistanceHook, public ByStrengthHook {
 public:
-  CBloon(SCompoundSpriteDef *def, Vec2 at);        // 0x779654
+  CBloon(SCompoundSpriteDef *def, CVec2 at);        // 0x779654
   virtual ~CBloon();
   virtual void Update(const float &dt);
 

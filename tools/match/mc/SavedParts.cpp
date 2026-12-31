@@ -72,9 +72,10 @@
 // MATCH 0x83caf4 _ZN15TerritoryPlayer9SerializeI13JSONInArchiveEEvRT_S3_
 // MATCH 0x8409f4 _ZN13JSONInArchive4LoadI3UFOEEvRT_
 // MATCH 0x840b88 _ZN3UFO9SerializeI13JSONInArchiveEEvRT_S3_
-#include "json_archive.h"
+#include "save_archive.h"
 #include "profile.h"
 #include "profile_parts.h"
+#include "bloon_research.h"
 
 template <class A> void Spending::Serialize(A &a, A &) {
   a.Read(NamedValue<unsigned>("a", amount));

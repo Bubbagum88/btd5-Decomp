@@ -58,13 +58,13 @@ void CDamageMultiplierStatusEffect::Update(const float &dt) {
   }
   if (left > 0) {
     time += dt;
-    Vec2 at = bloon->GetPosition();
+    CVec2 at = bloon->GetPosition();
     while (time >= kSkullInterval) {
       time -= kSkullInterval;
-      if (playing == skulls.size()) skulls.push_back(new CCompoundSprite(Vec2(0, 0), def, 0));
+      if (playing == skulls.size()) skulls.push_back(new CCompoundSprite(CVec2(0, 0), def, 0));
       const float range = 50;
       CCompoundSprite *skull = skulls[playing];
-      skull->MoveTo(at + Vec2(Lerp(-range, range, RandomUnit()), Lerp(-range, range, RandomUnit())));
+      skull->MoveTo(at + CVec2(Lerp(-range, range, RandomUnit()), Lerp(-range, range, RandomUnit())));
       skull->timeline->SetTime(0, false);
       skull->timeline->Play(false);
       ++playing;

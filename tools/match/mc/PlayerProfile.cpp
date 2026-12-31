@@ -21,29 +21,29 @@
 // MATCH 0x7fec1c _ZNK14CPlayerProfile9HasUnlockERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x7fecdc _ZN14CPlayerProfile18AddStoredBuildingsEji
 // MATCH 0x7ff144 _ZN14CPlayerProfile21RemoveStoredBuildingsEjj
-// MATCH 0x7ff328 _ZN14CPlayerProfile6Set458EiRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7ff838 _ZNK14CPlayerProfile8Count458Ei
-// MATCH 0x7ff910 _ZNK14CPlayerProfile6Has458EiRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7ff4d8 _ZN14CPlayerProfile6Set488EiRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7ff880 _ZNK14CPlayerProfile8Count488Ei
-// MATCH 0x7ffa64 _ZNK14CPlayerProfile6Has488EiRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7ff688 _ZN14CPlayerProfile6Set4b8EiRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7ff8c8 _ZNK14CPlayerProfile8Count4b8Ei
-// MATCH 0x7ffbb8 _ZNK14CPlayerProfile6Has4b8EiRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7ffd0c _ZN14CPlayerProfile8Clear4b8Ev
+// MATCH 0x7ff328 _ZN14CPlayerProfile15SetCrateRequestEjRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7ff838 _ZNK14CPlayerProfile18CountCrateRequestsEj
+// MATCH 0x7ff910 _ZNK14CPlayerProfile15HasCrateRequestEjRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7ff4d8 _ZN14CPlayerProfile12SetCrateSentEjRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7ff880 _ZNK14CPlayerProfile15CountCratesSentEj
+// MATCH 0x7ffa64 _ZNK14CPlayerProfile12HasCrateSentEjRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7ff688 _ZN14CPlayerProfile11SetGiftSentEjRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7ff8c8 _ZNK14CPlayerProfile14CountGiftsSentEj
+// MATCH 0x7ffbb8 _ZNK14CPlayerProfile11HasGiftSentEjRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7ffd0c _ZN14CPlayerProfile14ClearGiftsSentEv
 // MATCH 0x7ffe1c _ZN14CPlayerProfile16SpendBloonstonesERKjRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEESA_SA_
 // MATCH 0x800264 _ZN14CPlayerProfile13CountSpendingEjRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEl
 // MATCH 0x8004f4 _ZN14CPlayerProfile17GiveFestivalPacksEv
-// MATCH 0x800c54 _ZN14CPlayerProfile9AddTokensEi
-// MATCH 0x800d8c _ZN14CPlayerProfile11SpendTokensEj
+// MATCH 0x800c54 _ZN14CPlayerProfile16AddEventCurrencyEi
+// MATCH 0x800d8c _ZN14CPlayerProfile18SpendEventCurrencyEj
 // MATCH 0x800eec _ZN14CPlayerProfile11SpendCratesERKj
-// MATCH 0x800f58 _ZNK14CPlayerProfile12HasQuestDoneERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x801048 _ZN14CPlayerProfile12SetQuestDoneERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
+// MATCH 0x800f58 _ZNK14CPlayerProfile19IsAchievementViewedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x801048 _ZN14CPlayerProfile20SetAchievementViewedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
 // MATCH 0x8012fc _ZN14CPlayerProfile8CountPopEPK6CBloon
 // MATCH 0x8013d4 _ZN14CPlayerProfile12CountMvMSentEb
 // MATCH 0x8013f4 _ZN14CPlayerProfile11CountMvMEndEbbbi
-// MATCH 0x801450 _ZN14CPlayerProfile11CountBattleEb
-// MATCH 0x801488 _ZN14CPlayerProfile13SetQuestValueERK10QuestValue
+// MATCH 0x801450 _ZN14CPlayerProfile12CountDefenseEb
+// MATCH 0x801488 _ZN14CPlayerProfile19SetAchievementValueERK16AchievementValue
 // MATCH 0x65d718 _ZN9GameEventD2Ev
 // MATCH 0x65e064 _ZNKSt6__ndk120__vector_base_commonILb1EE20__throw_length_errorEv
 // MATCH 0x65e8c0 _ZNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEE6assignEPKcm
@@ -89,7 +89,7 @@ public:
   unsigned char flags27d;
 };
 
-struct QuestValue {
+struct AchievementValue {
   std::string id;
   float value;                      // +0x18
 };
@@ -208,35 +208,35 @@ void CPlayerProfile::RemoveStoredBuildings(unsigned id, unsigned count) {
 
 // Sets the first entry that has another id, so there is never more than one other id in the list.
 #define ID_NAMES(list, SetName, CountName, HasName)                                    \
-  void CPlayerProfile::SetName(int id, const std::string &name) {                      \
-    for (unsigned i = 0; i < list.ids.size(); ++i) {                                   \
-      if (list.ids[i] != id) {                                                         \
-        list.ids[i] = id;                                                              \
+  void CPlayerProfile::SetName(unsigned day, const std::string &name) {                \
+    for (unsigned i = 0; i < list.days.size(); ++i) {                                  \
+      if (list.days[i] != day) {                                                       \
+        list.days[i] = day;                                                            \
         list.names[i] = name;                                                          \
         return;                                                                        \
       }                                                                                \
     }                                                                                  \
-    list.ids.push_back(id);                                                            \
+    list.days.push_back(day);                                                          \
     list.names.push_back(name);                                                        \
   }                                                                                    \
-  int CPlayerProfile::CountName(int id) const {                                        \
+  int CPlayerProfile::CountName(unsigned day) const {                                  \
     int n = 0;                                                                         \
-    for (unsigned i = 0; i < list.ids.size(); ++i)                                     \
-      if (list.ids[i] == id) ++n;                                                      \
+    for (unsigned i = 0; i < list.days.size(); ++i)                                    \
+      if (list.days[i] == day) ++n;                                                    \
     return n;                                                                          \
   }                                                                                    \
-  bool CPlayerProfile::HasName(int id, const std::string &name) const {                \
-    for (unsigned i = 0; i < list.ids.size(); ++i)                                     \
-      if (list.ids[i] == id && list.names[i] == name) return true;                     \
+  bool CPlayerProfile::HasName(unsigned day, const std::string &name) const {          \
+    for (unsigned i = 0; i < list.days.size(); ++i)                                    \
+      if (list.days[i] == day && list.names[i] == name) return true;                   \
     return false;                                                                      \
   }
-ID_NAMES(names458, Set458, Count458, Has458)
-ID_NAMES(names488, Set488, Count488, Has488)
-ID_NAMES(names4b8, Set4b8, Count4b8, Has4b8)
+ID_NAMES(crateRequests, SetCrateRequest, CountCrateRequests, HasCrateRequest)
+ID_NAMES(cratesSent, SetCrateSent, CountCratesSent, HasCrateSent)
+ID_NAMES(giftsSent, SetGiftSent, CountGiftsSent, HasGiftSent)
 
-void CPlayerProfile::Clear4b8() {
-  names4b8.ids.clear();
-  names4b8.names.clear();
+void CPlayerProfile::ClearGiftsSent() {
+  giftsSent.days.clear();
+  giftsSent.names.clear();
 }
 
 bool CPlayerProfile::SpendBloonstones(const unsigned &amount, const std::string &type, const std::string &on,
@@ -293,15 +293,15 @@ void CPlayerProfile::GiveFestivalPacks() {
   if (count + ancient > 0) systems->bus->Post(new CShowBloonstoneEventRewardPanel());
 }
 
-void CPlayerProfile::AddTokens(int amount) {
-  tokens += amount;
+void CPlayerProfile::AddEventCurrency(int amount) {
+  eventCurrency += amount;
   systems->bus->Post(new CEventCurrencyUpdated());
 }
 
-bool CPlayerProfile::SpendTokens(unsigned amount) {
+bool CPlayerProfile::SpendEventCurrency(unsigned amount) {
   if (amount == 0) return true;
-  if (tokens.Get() < amount) return false;
-  tokens -= amount;
+  if (eventCurrency.Get() < amount) return false;
+  eventCurrency -= amount;
   systems->bus->Post(new CEventCurrencyUpdated());
   return true;
 }
@@ -313,16 +313,16 @@ bool CPlayerProfile::SpendCrates(const unsigned &amount) {
   return true;
 }
 
-bool CPlayerProfile::HasQuestDone(const std::string &id) const {
-  return std::find(doneQuests.begin(), doneQuests.end(), id) != doneQuests.end();
+bool CPlayerProfile::IsAchievementViewed(const std::string &id) const {
+  return std::find(viewedAchievements.begin(), viewedAchievements.end(), id) != viewedAchievements.end();
 }
 
-void CPlayerProfile::SetQuestDone(const std::string &id, bool done) {
-  std::vector<std::string>::iterator it = std::find(doneQuests.begin(), doneQuests.end(), id);
+void CPlayerProfile::SetAchievementViewed(const std::string &id, bool done) {
+  std::vector<std::string>::iterator it = std::find(viewedAchievements.begin(), viewedAchievements.end(), id);
   if (done) {
-    if (it == doneQuests.end()) doneQuests.push_back(id);
-  } else if (it != doneQuests.end()) {
-    doneQuests.erase(it);
+    if (it == viewedAchievements.end()) viewedAchievements.push_back(id);
+  } else if (it != viewedAchievements.end()) {
+    viewedAchievements.erase(it);
   }
 }
 
@@ -335,37 +335,37 @@ void CPlayerProfile::CountPop(const CBloon *bloon) {
   case 0x800: ++popsCeramic; break;
   case 0x200: ++popsLead; break;
   }
-  if (bloon->flags27d & 4) ++popsFlagged;
+  if (bloon->flags27d & 4) ++popsCamo;
   ++pops;
 }
 
 void CPlayerProfile::CountMvMSent(bool ranked) {
-  ++mvmSent;
-  if (ranked) ++mvmSentRanked;
+  ++sentAttacks;
+  if (ranked) ++sentRevenge;
 }
 
 void CPlayerProfile::CountMvMEnd(bool ranked, bool won, bool streak, int honor) {
   if (won) {
-    ++mvmWon;
-    if (ranked) ++mvmWonRanked;
+    ++wonAttacks;
+    if (ranked) ++wonRevenge;
     if (streak) {
-      ++mvmStreak;
-      if (mvmStreak > bestMvMStreak) bestMvMStreak = mvmStreak;
+      ++attackStreak;
+      if (attackStreak > bestAttackStreak) bestAttackStreak = attackStreak;
     }
   } else if (streak) {
-    mvmStreak = 0;
+    attackStreak = 0;
   }
-  honorTotal += honor;
+  honorPillaged += honor;
 }
 
-void CPlayerProfile::CountBattle(bool won) {
+void CPlayerProfile::CountDefense(bool won) {
   if (won) {
-    ++battlesWon;
-    ++battleStreak;
-    if (battleStreak > bestBattleStreak) bestBattleStreak = battleStreak;
+    ++defensesWon;
+    ++defenseStreak;
+    if (defenseStreak > bestDefenseStreak) bestDefenseStreak = defenseStreak;
   } else {
-    battleStreak = 0;
+    defenseStreak = 0;
   }
 }
 
-void CPlayerProfile::SetQuestValue(const QuestValue &v) { questValues[v.id] = v.value; }
+void CPlayerProfile::SetAchievementValue(const AchievementValue &v) { achievements[v.id] = v.value; }

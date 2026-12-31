@@ -3,6 +3,7 @@
 #include <string>
 #include <map>
 #include <vector>
+#define JSON_SPIRIT_MVALUE_ENABLED
 #include "json_spirit_value.h"
 #include "mc_min.h"
 

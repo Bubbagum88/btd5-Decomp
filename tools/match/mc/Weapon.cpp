@@ -117,7 +117,7 @@ void CWeapon::Announce() {
   }
 }
 
-static inline float Degrees(const Vec2 &v) { return v.Angle() * 180.0f / 3.1415927f + 90.0f; }
+static inline float Degrees(const CVec2 &v) { return v.Angle() * 180.0f / 3.1415927f + 90.0f; }
 
 void CWeapon::AimAtTarget() {
   if (target) {
@@ -265,9 +265,9 @@ void CWeapon::EnableSubtask(unsigned id) { enabled.Remove(1, FilterRule(1, 1UL <
 
 void CWeapon::DisableSubtask(unsigned id) { enabled.Add(1, FilterRule(1, 1UL << id, 1)); }
 
-Vec2 CWeapon::GetMuzzle() const {
+CVec2 CWeapon::GetMuzzle() const {
   float a = muzzleAngle;
-  Vec2 v = muzzle;
+  CVec2 v = muzzle;
   if (sprite) a += sprite->angle * 3.1415927f / 180.0f;
   v.SetAngle(a);
   return v + tower->GetPosition();
@@ -295,10 +295,10 @@ void CWeapon::Fire() {
       t->modifiers.Prepare();
       t->canTargetCamo = t->modifiers.CanTargetCamo(t->canTargetCamo);
       manager->Add(t);
-      Vec2 at = tower->GetMuzzle();
-      Vec2 d;
+      CVec2 at = tower->GetMuzzle();
+      CVec2 d;
       if (alongTower) {
-        d = Vec2(1, 0);
+        d = CVec2(1, 0);
         d.SetAngle(ToRadians(tower->angle - 90));
       } else if (tower->targetMode & 0xc0) {
         if (tower->firesFromTarget || hasTarget) at = tower->GetAim();
@@ -353,11 +353,11 @@ void CWeapon::SetSprite(CCompoundSprite *s) {
     t->SetTime(0.0001f, false);
     CSpriteTrack *track = t->Find("FirePosition");
     if (track) {
-      Vec2 at = track->points->at;
+      CVec2 at = track->points->at;
       muzzle = at;
       muzzleAngle = at.Angle();
     } else {
-      muzzle = Vec2();
+      muzzle = CVec2();
       muzzleAngle = 0;
     }
     if (!animatesParts) {
@@ -380,7 +380,7 @@ CWeapon *CWeapon::Clone() const {
   CWeapon *w = new CWeapon(systems);
   if (sprite) {
     SCompoundSpriteDef *def = sprite->def;
-    CCompoundSprite *s = new CCompoundSprite(Vec2(), 0, 0);
+    CCompoundSprite *s = new CCompoundSprite(CVec2(), 0, 0);
     s->SetSprite(def, false, true);
     s->SetTopLeft(sprite->GetTopLeft());
     s->SetBottomRight(sprite->GetBottomRight());

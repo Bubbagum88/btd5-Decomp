@@ -1,6 +1,6 @@
 // Hits what is on a line from the tower.
 // MATCH 0xa3f1e8 _ZN20CRayIntersectionTaskC2Ev
-// MATCH 0xa3f218 _ZN20CRayIntersectionTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa3f218 _ZN20CRayIntersectionTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa3f6d4 _ZN20CRayIntersectionTask6UpdateERKf
 // MATCH 0xa3f6dc _ZN20CRayIntersectionTaskD0Ev
 // MATCH 0xa3f700 _ZNK20CRayIntersectionTask5CloneEv
@@ -16,9 +16,9 @@
 CRayIntersectionTask::CRayIntersectionTask() {}
 
 // Does the line from `from` to `to` cross the circle, or is it inside?
-static inline bool Crosses(const Vec2 &from, const Vec2 &to, const Vec2 &centre, float radius) {
-  Vec2 f = from - centre;
-  Vec2 d = to - from;
+static inline bool Crosses(const CVec2 &from, const CVec2 &to, const CVec2 &centre, float radius) {
+  CVec2 f = from - centre;
+  CVec2 d = to - from;
   float a = d.Dot(d);
   float b = 2 * d.Dot(f);
   float c = f.Dot(f) - radius * radius;
@@ -33,7 +33,7 @@ static inline bool Crosses(const Vec2 &from, const Vec2 &to, const Vec2 &centre,
   return false;
 }
 
-void CRayIntersectionTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CRayIntersectionTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   CBloonManager *manager = systems->bloons;
   std::vector<CBloon *> bloons;
   manager->GetBloonsInRange(at, weapon->GetTargetRange(), bloons);
@@ -47,7 +47,7 @@ void CRayIntersectionTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
       size = b->GetBottomRight().y - b->GetTopLeft().y - 3;
     if (!b->IsHidden() && !b->IsUnderBridge()) {
       float r = weapon->GetTargetRange();
-      Vec2 end(at.x + direction.x * r, at.y + direction.y * r);
+      CVec2 end(at.x + direction.x * r, at.y + direction.y * r);
       if (Crosses(at, end, b->GetPosition(), size)) hit.push_back(b);
     }
   }

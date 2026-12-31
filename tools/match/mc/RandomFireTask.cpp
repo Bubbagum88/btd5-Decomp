@@ -2,7 +2,7 @@
 // MATCH 0xa3e8fc _ZN15CRandomFireTaskC2Ev
 // MATCH 0xa3e958 _ZN15CRandomFireTask12RandomOffsetEf
 // NEAR  0xa3eb80 _ZN15CRandomFireTask5ShootEv
-// MATCH 0xa3ea8c _ZN15CRandomFireTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa3ea8c _ZN15CRandomFireTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa3f0c4 _ZN15CRandomFireTask6UpdateERKf
 // MATCH 0xa3f13c _ZN15CRandomFireTaskD0Ev
 // MATCH 0xa3f160 _ZNK15CRandomFireTask5CloneEv
@@ -34,18 +34,18 @@ CRandomFireTask::CRandomFireTask()
 
 CWeaponTask *CRandomFireTask::Clone() const { return new CRandomFireTask(*this); }
 
-Vec2 CRandomFireTask::RandomOffset(float most) {
+CVec2 CRandomFireTask::RandomOffset(float most) {
   float angle = Lerp(0, 359, random() / (float)RAND_MAX);
   if (!exact) {
     unsigned r = random();
     most = r % (int)most;
   }
-  Vec2 offset(most + least, 0);
+  CVec2 offset(most + least, 0);
   offset.SetAngle(angle * 3.1415927f / 180);
   return offset;
 }
 
-void CRandomFireTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CRandomFireTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   random.seed(tower->NextRandom());
   delay = Lerp(minDelay, maxDelay, random() / (float)RAND_MAX);
   target = bloon;
@@ -59,14 +59,14 @@ void CRandomFireTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
 // With `forTower` the tries after the first use the first place again, so they don't help: `to`
 // never gets the new offset.
 void CRandomFireTask::Shoot() {
-  Vec2 at = from;
+  CVec2 at = from;
   CPathManager *paths = systems->paths;
   float most = radius - 15;
-  Vec2 offset = RandomOffset(most);
+  CVec2 offset = RandomOffset(most);
   if (onTrack) {
     CPath *path = 0;
     float distance;
-    Vec2 to = at + offset;
+    CVec2 to = at + offset;
     bool found = paths->FindClosest(to, path, distance, 15, true);
     unsigned tries = 0;
     while (!found && tries <= 100) {
@@ -76,15 +76,15 @@ void CRandomFireTask::Shoot() {
       ++tries;
     }
     if (path) {
-      Vec2 p = path->GetPosition(distance).position;
+      CVec2 p = path->GetPosition(distance).position;
       offset = p - at;
       tower->SetTrackPlace(p);
     } else {
-      Vec2 last = tower->trackPlace;
+      CVec2 last = tower->trackPlace;
       if (last.x != -1) {
         float x = rand() % 10 - 5;
         float y = rand() % 10 - 5;
-        offset = Vec2(last.x + x, last.y + y);
+        offset = CVec2(last.x + x, last.y + y);
       }
     }
   } else if (forTower) {
@@ -93,18 +93,18 @@ void CRandomFireTask::Shoot() {
     CMap *map = systems->map;
     factory->side = tower->side;
     CBaseTower *t = factory->Make(factory->Name(0, towerType) + ".tower");
-    Vec2 to = at + offset;
+    CVec2 to = at + offset;
     to.x = Clamp(to.x, bounds.left, bounds.right);
     to.y = Clamp(to.y, bounds.top, bounds.bottom);
     float x = to.x, y = to.y;
-    t->MoveTo(Vec2(x, y));
+    t->MoveTo(CVec2(x, y));
     bool fits = map->Fits(t, 0);
     int tries = 30;
     while (!fits && tries--) {
       RandomOffset(most);
       x = Clamp(to.x, bounds.left, bounds.right);
       y = Clamp(to.y, bounds.top, bounds.bottom);
-      t->MoveTo(Vec2(x, y));
+      t->MoveTo(CVec2(x, y));
       fits = map->Fits(t, 0);
     }
     offset.y = y - at.y;
@@ -118,7 +118,7 @@ void CRandomFireTask::Shoot() {
     CWeaponTask *t = *i;
     SetUp(t);
     systems->tasks->Add(t);
-    if (startsThere) t->Fire(target, at + offset, Vec2(0, 0));
+    if (startsThere) t->Fire(target, at + offset, CVec2(0, 0));
     else t->Fire(target, at, offset);
   }
   Finish();

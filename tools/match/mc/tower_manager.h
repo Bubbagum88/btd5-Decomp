@@ -42,9 +42,9 @@ struct TowerToCome {
 // Where towers were aimed since it was last sent.
 struct AimList {
   struct Aim {
-    Aim(int i, Vec2 o) : id(i), offset(o) {}
+    Aim(int i, CVec2 o) : id(i), offset(o) {}
     int id;
-    Vec2 offset;
+    CVec2 offset;
   };
   char pad0[0x18];
   std::vector<Aim> aims;              // +0x18
@@ -63,9 +63,9 @@ public:
 
   void SetFilter(const CTowerTargetingFilter &f) { filter = f; }
   void ClearFilter() { filter.Clear(); }
-  CBaseTower *GetAt(Vec2 at, bool selected) const;                                    // 0x76d4f8
+  CBaseTower *GetAt(CVec2 at, bool selected) const;                                    // 0x76d4f8
   // `at` is at most `extra` pixels from the tower. The radius of a round one counts `scale` times. Gives the square of the distance.
-  bool IsAt(Vec2 at, CBaseTower *t, float scale, float extra, float &distance) const;  // 0x76d65c
+  bool IsAt(CVec2 at, CBaseTower *t, float scale, float extra, float &distance) const;  // 0x76d65c
   bool IsTaken(const CBaseTower *t) const;                                            // 0x76d900, its place overlaps another tower
   void HideRanges();                                                                  // 0x76db84
   void Build(CBaseTower *t, float until);                                             // 0x76dc50
@@ -88,8 +88,8 @@ public:
   void SortTowers();                                                                  // 0x76eee8
   CBaseTower *Find(int id) const;                                                     // 0x76ef10
   CBaseTower *FindToCome(int id) const;                                               // 0x76ef48
-  void GetInArea(Vec2 at, float width, float height, std::vector<CBaseTower *> &out) const;  // 0x76f180
-  void GetInRange(Vec2 at, float radius, std::vector<CBaseTower *> &out) const;       // 0x76f278
+  void GetInArea(CVec2 at, float width, float height, std::vector<CBaseTower *> &out) const;  // 0x76f180
+  void GetInRange(CVec2 at, float radius, std::vector<CBaseTower *> &out) const;       // 0x76f278
   void GetByCost(std::vector<CBaseTower *> &out) const;                               // 0x76f34c, most valuable first
   void Upgrade(CBaseTower *t, unsigned path, bool paid);                              // 0x76f394
 

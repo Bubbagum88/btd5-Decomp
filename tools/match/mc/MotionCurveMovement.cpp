@@ -4,7 +4,7 @@
 // MATCH 0xa483f8 _ZN20CMotionCurveMovement3AddERK12CBezierCurve
 // MATCH 0xa48548 _ZN20CMotionCurveMovement5ClearEv
 // MATCH 0xa485d8 _ZNK20CMotionCurveMovement5CloneEv
-// MATCH 0xa48660 _ZN20CMotionCurveMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
+// MATCH 0xa48660 _ZN20CMotionCurveMovement5StartEP11CWeaponTaskP6CBloonR5CVec2S5_
 // MATCH 0xa48798 _ZN20CMotionCurveMovement6UpdateERKf
 // MATCH 0xa4899c _ZNSt6__ndk16vectorI12CBezierCurveNS_9allocatorIS1_EEEC2ERKS4_
 // MATCH 0xa48a9c _ZNSt6__ndk16vectorI12CBezierCurveNS_9allocatorIS1_EEE18__construct_at_endIPS1_EENS_9enable_ifIXsr21__is_forward_iteratorIT_EE5valueEvE4typeES8_S8_m
@@ -20,7 +20,7 @@ CWeaponTaskMovement *CMotionCurveMovement::Clone() const { return new CMotionCur
 void CMotionCurveMovement::Add(const CBezierCurve &curve) { curves.push_back(curve); }
 void CMotionCurveMovement::Clear() { curves.clear(); }
 
-void CMotionCurveMovement::Start(CWeaponTask *t, CBloon *bloon, Vec2 &at, Vec2 &dir) {
+void CMotionCurveMovement::Start(CWeaponTask *t, CBloon *bloon, CVec2 &at, CVec2 &dir) {
   CWeaponTaskMovement::Start(t, bloon, at, dir);
   from = at;
   t->MoveTo(at);
@@ -44,7 +44,7 @@ void CMotionCurveMovement::Update(const float &dt) {
     float length = curves[current].GetLength();
     if (distance / length < 1) {
       float ahead = distance + s * dt;
-      Vec2 at = curves[current].GetPoint(distance / length);
+      CVec2 at = curves[current].GetPoint(distance / length);
       task->MoveTo(at + from);
       task->SetDirection((curves[current].GetPoint(ahead / length) - at).Normalised());
     } else {

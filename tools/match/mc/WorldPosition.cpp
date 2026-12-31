@@ -2,7 +2,7 @@
 #include "positionable.h"
 
 // Parents' positions add up, without their angle and scale.
-Vec2 CBasePositionableObject::GetWorldPosition() const {
+CVec2 CBasePositionableObject::GetWorldPosition() const {
   if (parent) return parent->GetWorldPosition() + GetPosition();
   return GetPosition();
 }

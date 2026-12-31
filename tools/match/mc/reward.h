@@ -3,7 +3,6 @@
 #pragma once
 #include <string>
 #include <utility>
-#include "buildings.h"
 #include "mc_min.h"
 
 int SpecialItemIdFromString(const std::string &name);  // 0x861cd4

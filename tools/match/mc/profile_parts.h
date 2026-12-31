@@ -4,6 +4,11 @@
 #include <vector>
 #include "reward.h"
 
+struct SavedVersion {
+  int major, minor, revision;
+  template <class A> void Serialize(A &a, A &);
+};
+
 // A present from a friend.
 struct FriendPresent {
   FriendPresent();                // 0x801eb8

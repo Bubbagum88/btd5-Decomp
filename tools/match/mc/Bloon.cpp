@@ -4,7 +4,7 @@
 // MATCH 0x779c90 _ZNK6CBloon8GetSpeedEv
 // MATCH 0x77ab10 _ZNK6CBloon8WasHitByERK10Projectile
 // MATCH 0x77ab94 _ZNK6CBloon13HasReachedEndEv
-// MATCH 0x779654 _ZN6CBloonC2EP18SCompoundSpriteDef4Vec2
+// MATCH 0x779654 _ZN6CBloonC2EP18SCompoundSpriteDef5CVec2
 // MATCH 0x77982c _ZN6CBloonD2Ev
 // MATCH 0x779c3c _ZN6CBloonD0Ev
 // MATCH 0x779944 _ZN6CBloon8PopLayerEb
@@ -52,7 +52,7 @@ bool CBloon::HasReachedEnd() const { return distance >= path->Length(); }
 
 static int bloonCount;  // 0x15a19a0
 
-CBloon::CBloon(SCompoundSpriteDef *d, Vec2 at)
+CBloon::CBloon(SCompoundSpriteDef *d, CVec2 at)
     : CCompoundSprite(at, d, 0), def(0), regrowType(0), statusFlags(0),
       statusImmunity(0), damageImmunity(0), abilities(0), layer(1), properties(0),
       offTrack(false), flag297(false), popped(false), givesCash(true), flag29a(true), health(1),

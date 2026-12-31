@@ -110,8 +110,8 @@ public:
 // A boss shoots at a tower to stun it.
 class CBloonStunProjectileEvent : public CBaseBloonEvent {
 public:
-  CBloonStunProjectileEvent(CBloon *b, Vec2 f, Vec2 t) : CBaseBloonEvent(b), from(f), to(t) {}
-  Vec2 from, to;              // +0x10
+  CBloonStunProjectileEvent(CBloon *b, CVec2 f, CVec2 t) : CBaseBloonEvent(b), from(f), to(t) {}
+  CVec2 from, to;              // +0x10
 };
 class CBloonLeftStoreEvent : public CBaseBloonEvent {
 public:
@@ -140,8 +140,8 @@ public:
 };
 class CBloonSparkEvent : public CBaseBloonEvent {
 public:
-  CBloonSparkEvent(CBloon *b, Vec2 p, float a) : CBaseBloonEvent(b), at(p), angle(a) {}
-  Vec2 at;                    // +0x10
+  CBloonSparkEvent(CBloon *b, CVec2 p, float a) : CBaseBloonEvent(b), at(p), angle(a) {}
+  CVec2 at;                    // +0x10
   float angle;                // +0x18
 };
 class CGiveMoneyEvent : public IEvent {

@@ -16,14 +16,14 @@
 // MATCH 0xa49ddc _ZNK15CTargetMovement5CloneEv
 // MATCH 0xa49e6c _ZN15CTargetMovement5OnHitEP6CBloon
 // MATCH 0xa49e80 _ZN15CTargetMovement10LoseTargetEv
-// MATCH 0xa49eac _ZN15CTargetMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
+// MATCH 0xa49eac _ZN15CTargetMovement5StartEP11CWeaponTaskP6CBloonR5CVec2S5_
 // MATCH 0xa4a110 _ZN15CTargetMovement6UpdateERKf
 // MATCH 0xa4a458 _ZN15CTargetMovement10FindTargetEv
 // MATCH 0xa4acc8 _ZN15CTargetMovement9GetTargetEv
 #include <math.h>
 #include "movement.h"
 
-float AngleBetween(Vec2 a, Vec2 b);                // 0xca657c, degrees
+float AngleBetween(CVec2 a, CVec2 b);                // 0xca657c, degrees
 
 CTargetMovement::CTargetMovement()
     : CWeaponTaskMovement(kTargetMovement), target(0), range(0), arc(0), turnSpeed(0), speed(0), mode(1),
@@ -51,7 +51,7 @@ void CTargetMovement::LoseTarget() {
   if (endsAlone) task->Finish();
 }
 
-void CTargetMovement::Start(CWeaponTask *t, CBloon *bloon, Vec2 &at, Vec2 &dir) {
+void CTargetMovement::Start(CWeaponTask *t, CBloon *bloon, CVec2 &at, CVec2 &dir) {
   CWeaponTaskMovement::Start(t, bloon, at, dir);
   direction = dir;
   direction.Normalise();
@@ -68,7 +68,7 @@ void CTargetMovement::Start(CWeaponTask *t, CBloon *bloon, Vec2 &at, Vec2 &dir) 
     CObserver<CBloonEscapedEvent>::Observe(task->systems->events);
     CObserver<CBloonUpgradedEvent>::Observe(task->systems->events);
     if (bloon && !findsOwnTarget) {
-      Vec2 d = bloon->GetPosition() - task->GetPosition();
+      CVec2 d = bloon->GetPosition() - task->GetPosition();
       float angle = AngleBetween(direction, d);
       if (Abs((double)angle) <= arc) target = bloon;
     }
@@ -89,7 +89,7 @@ void CTargetMovement::Update(const float &dt) {
   if (!bloon) bloon = FindTarget();
   if (bloon) {
     float most = ToRadians(turnSpeed * dt);
-    Vec2 d = bloon->GetPosition() - task->GetPosition();
+    CVec2 d = bloon->GetPosition() - task->GetPosition();
     float turn = WrapTurn(atan2f(d.y, d.x) - direction.Angle());
     float t = turn < -most ? -most : turn;
     turn = turn > most ? most : t;
@@ -101,7 +101,7 @@ void CTargetMovement::Update(const float &dt) {
     return;
   }
   float s = task->modifiers.ProjectileSpeed(speed) * dt;
-  Vec2 step = direction * s;
+  CVec2 step = direction * s;
   if (travelled >= 0) {
     travelled += s;
   } else if (leavesCarrier && (from - task->GetPosition()).LengthSquared() <= rangeSquared) {
@@ -126,7 +126,7 @@ CBloon *CTargetMovement::FindTarget() {
   manager->GetBloonsInRange(task->GetPosition(), range, bloons);
   manager->filter = &manager->noFilter;
   size_t n = bloons.size();
-  Vec2 at = task->GetPosition();
+  CVec2 at = task->GetPosition();
   CBloon *best = 0;
   switch (mode) {
     case 1: {
@@ -134,7 +134,7 @@ CBloon *CTargetMovement::FindTarget() {
       for (unsigned i = 0; i < n; ++i) {
         CBloon *b = bloons[i];
         if (b->IsInPlay() && !b->IsHidden() && !b->IsUnderBridge() && !b->WasHitBy(*(const Projectile *)shot)) {
-          Vec2 d = bloons[i]->GetPosition() - at;
+          CVec2 d = bloons[i]->GetPosition() - at;
           float distance = bloons[i]->distance;
           float angle = AngleBetween(direction, d);
           if (distance >= most && Abs((double)angle) <= arc) {
@@ -150,7 +150,7 @@ CBloon *CTargetMovement::FindTarget() {
       for (unsigned i = 0; i < n; ++i) {
         CBloon *b = bloons[i];
         if (b->IsInPlay() && !b->IsHidden() && !b->IsUnderBridge() && !b->WasHitBy(*(const Projectile *)shot)) {
-          Vec2 d = bloons[i]->GetPosition() - at;
+          CVec2 d = bloons[i]->GetPosition() - at;
           float distance = bloons[i]->distance;
           float angle = AngleBetween(direction, d);
           if (distance <= least && Abs((double)angle) <= arc) {
@@ -166,7 +166,7 @@ CBloon *CTargetMovement::FindTarget() {
       for (unsigned i = 0; i < n; ++i) {
         CBloon *b = bloons[i];
         if (b->IsInPlay() && !b->IsHidden() && !b->IsUnderBridge() && !b->WasHitBy(*(const Projectile *)shot)) {
-          Vec2 d = bloons[i]->GetPosition() - at;
+          CVec2 d = bloons[i]->GetPosition() - at;
           float angle = AngleBetween(direction, d);
           float distance = d.LengthSquared();
           if (distance <= least && Abs((double)angle) <= arc) {
@@ -183,7 +183,7 @@ CBloon *CTargetMovement::FindTarget() {
         CBloon *b = bloons[i];
         if (b->IsInPlay() && !b->IsHidden() && !b->IsUnderBridge() && !b->WasHitBy(*(const Projectile *)shot)) {
           unsigned rbe = bloons[i]->GetRBE();
-          Vec2 d = bloons[i]->GetPosition() - at;
+          CVec2 d = bloons[i]->GetPosition() - at;
           float angle = AngleBetween(direction, d);
           if (rbe >= most && Abs((double)angle) <= arc) {
             best = bloons[i];

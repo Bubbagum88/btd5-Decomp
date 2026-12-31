@@ -69,7 +69,7 @@ struct STowerInfo {
   std::vector<UpgradeLevel> levels[2];         // +0x80, UpgradeGateway
   std::vector<std::string> weapons;            // +0xb0, DefaultWeapons
   std::vector<bool> activeWeapons;             // +0xc8, ActiveWeaponSlots, all if there is no list
-  std::vector<Vec2> weaponOffsets;             // +0xe0, WeaponOffsets
+  std::vector<CVec2> weaponOffsets;             // +0xe0, WeaponOffsets
   std::vector<std::string> upgrades[2];        // +0xf8, Upgrades, names
   std::vector<std::string> aircraft;           // +0x128, AircraftList
   std::vector<unsigned> targetModes;           // +0x140, that the player can choose

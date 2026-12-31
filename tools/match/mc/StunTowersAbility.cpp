@@ -128,7 +128,7 @@ void CStunTowersAbility::Stun(CBaseTower *tower) {
   t.left = kStunTime;
   t.angle = tower->angle;
   t.effect = new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonAbilitySprites/", "stun_fx.json", true), 0);
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonAbilitySprites/", "stun_fx.json", true), 0);
   t.effect->timeline->Loop(true);
   t.effect->MoveTo(tower->GetPosition());
   stunned.push_back(t);

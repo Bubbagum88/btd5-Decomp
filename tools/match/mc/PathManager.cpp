@@ -4,13 +4,13 @@
 // MATCH 0x90bf2c _ZN12CPathManager5ClearEv
 // MATCH 0x90c060 _ZN12CPathManagerD0Ev
 // MATCH 0x90c0d4 _ZN12CPathManager11AddModifierEP13IPathModifier
-// MATCH 0x90c154 _ZNK12CPathManager11FindClosestERK4Vec2RP5CPathRffb
+// MATCH 0x90c154 _ZNK12CPathManager11FindClosestERK5CVec2RP5CPathRffb
 // MATCH 0x90c254 _ZN12CPathManager7GetPathEv
 // MATCH 0x90c294 _ZN12CPathManager7GetPathERKiS1_RKb
 // MATCH 0x90c494 _ZN12CPathManager2OnEP18CBloonSpawnedEventPb
 // MATCH 0x90c594 _ZN12CPathManager2OnEP16CRoundEndedEventPb
 // MATCH 0x90c5f8 _ZN12CPathManager2OnEP14CRoundSetEventPb
-// MATCH 0x90c6c0 _ZN12CPathManager4LoadERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERK4Vec2b
+// MATCH 0x90c6c0 _ZN12CPathManager4LoadERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERK5CVec2b
 // MATCH 0x90cba0 _ZN12CPathManager12SetSpawnNodeERKi
 // MATCH 0x90cc44 _ZN9CObserverI14CRoundSetEventE7ReceiveEP6IEventPb
 // MATCH 0x90cc80 _ZN9CObserverI14CRoundSetEventE11ManagerGoneEv
@@ -55,12 +55,12 @@ void CPathManager::AddModifier(IPathModifier *modifier) {
     modifiers.push_back(modifier);
 }
 
-bool CPathManager::FindClosest(const Vec2 &to, CPath *&path, float &distance, float most, bool notHidden) const {
+bool CPathManager::FindClosest(const CVec2 &to, CPath *&path, float &distance, float most, bool notHidden) const {
   path = 0;
   for (std::map<int, CPath *>::const_iterator i = paths.begin(); i != paths.end(); ++i) {
     float away = 1e8f;
     float at = 0;
-    Vec2 step(0, 0);
+    CVec2 step(0, 0);
     i->second->FindClosest(to, away, at, step, notHidden);
     if (away < most) {
       distance = at;
@@ -108,7 +108,7 @@ void CPathManager::On(CRoundSetEvent *event, bool *) {
 }
 
 // A reversed track is played from its exits to its entrances.
-bool CPathManager::Load(const std::string &name, const Vec2 &offset, bool reversed) {
+bool CPathManager::Load(const std::string &name, const CVec2 &offset, bool reversed) {
   CBloonManager *bloons = systems->bloons;
   CJSONWrapper files(systems->files);
   if (!CSparseGraphHelper::Load(files, name + ".path", graph, offset, reversed)) return false;

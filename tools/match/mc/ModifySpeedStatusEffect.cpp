@@ -92,20 +92,20 @@ void CBossModifySpeedStatusEffect::Update(const float &dt) {
   }
   if (time < duration) {
     spriteTime += dt;
-    Vec2 at = bloon->GetPosition();
+    CVec2 at = bloon->GetPosition();
     while (spriteTime >= kSpriteInterval) {
       spriteTime -= kSpriteInterval;
       for (size_t i = 0; i < 4; ++i) {
         if (playing == sprites.size()) {
-          sprites.push_back(new CCompoundSprite(Vec2(0, 0), defs[i], 0));
-          directions.push_back(Vec2(0, 0));
+          sprites.push_back(new CCompoundSprite(CVec2(0, 0), defs[i], 0));
+          directions.push_back(CVec2(0, 0));
         }
-        Vec2 &direction = directions[playing];
-        direction = Vec2(1, 0);
+        CVec2 &direction = directions[playing];
+        direction = CVec2(1, 0);
         direction.SetAngle(ToRadians(bloon->angle + 180));
         CCompoundSprite *s = sprites[playing];
         const float range = 50;
-        s->MoveTo(at + Vec2(Lerp(-range, range, RandomUnit()), Lerp(-range, range, RandomUnit())));
+        s->MoveTo(at + CVec2(Lerp(-range, range, RandomUnit()), Lerp(-range, range, RandomUnit())));
         s->timeline->SetTime(0, false);
         s->timeline->Play(false);
         ++playing;

@@ -21,8 +21,8 @@
 // MATCH 0x7e87e0 _ZNK5CCity13IsQuestViewedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x7e8b34 _ZN5CCity16SetQuestProgressERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_f
 // MATCH 0x7e9368 _ZN5CCity14SetQuestViewedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7e99d0 _ZNK5CCity18IsBuildingUnlockedEi
-// MATCH 0x7e9a00 _ZN5CCity14UnlockBuildingEi
+// MATCH 0x7e99d0 _ZNK5CCity18IsBuildingUnlockedEj
+// MATCH 0x7e9a00 _ZN5CCity14UnlockBuildingEj
 // MATCH 0x7e9a74 _ZN5CCity11SetItemSeenERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x7ea18c _ZN5CCity11SetWallTypeERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x7ea21c _ZN5CCity16AddTerrainChangeEjj
@@ -194,9 +194,9 @@ void CCity::SetTowerUpgrade(const unsigned long &tower, unsigned path, int level
   ownedUpgrades[tower][path] = std::max(ownedUpgrades[tower][path], level);
 }
 
-bool CCity::IsBuildingUnlocked(int id) const { return std::find(unlockedBuildings.begin(), unlockedBuildings.end(), id) != unlockedBuildings.end(); }
+bool CCity::IsBuildingUnlocked(unsigned id) const { return std::find(unlockedBuildings.begin(), unlockedBuildings.end(), id) != unlockedBuildings.end(); }
 
-void CCity::UnlockBuilding(int id) {
+void CCity::UnlockBuilding(unsigned id) {
   if (!IsBuildingUnlocked(id)) unlockedBuildings.push_back(id);
 }
 

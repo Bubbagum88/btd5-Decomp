@@ -15,7 +15,7 @@
 // MATCH 0x876d1c _ZN9CAircraft9DrawTowerEv
 // MATCH 0x876d7c _ZNK9CAircraft13GetPathLengthEv
 // MATCH 0x876d90 _ZN9CAircraft8FlyAlongERK10SGraphNode
-// MATCH 0x876edc _ZN9CAircraft9FlyAroundE4Vec2
+// MATCH 0x876edc _ZN9CAircraft9FlyAroundE5CVec2
 // MATCH 0x876fec _ZN9CAircraft7SetPathEib
 // MATCH 0x8770ec _ZN9CAircraft7SetModeEi
 // MATCH 0x87712c _ZN9CAircraft9FlyOnPathEf
@@ -23,7 +23,7 @@
 // MATCH 0x877768 _ZN9CAircraft9KeepApartEf
 // MATCH 0x8778e8 _ZN9CAircraft4TurnEf
 // MATCH 0x877b18 _ZN9CAircraft7SendAimER7AimList
-// MATCH 0x877bc8 _ZN9CAircraft7SetHomeE4Vec2
+// MATCH 0x877bc8 _ZN9CAircraft7SetHomeE5CVec2
 // MATCH 0x877bdc _ZNK9CAircraft7GetPopsEv
 // MATCH 0x877bf4 _ZN9CAircraft7AddPopsEi
 // MATCH 0x877c70 _ZN9CObserverI19CBloonUpgradedEventED2Ev
@@ -91,15 +91,15 @@ CBloon *CAircraft::FindPrey() const {
 // A loop from the muzzle of its base to the bloon and back.
 void CAircraft::MakeCurves() {
   curves.clear();
-  Vec2 start, from, to, end;
+  CVec2 start, from, to, end;
   start = base->GetMuzzle();
-  from = Vec2(base->GetMuzzle().x + 200, base->GetMuzzle().y - 50);
-  to = Vec2(prey->GetX() + 200, prey->GetY());
+  from = CVec2(base->GetMuzzle().x + 200, base->GetMuzzle().y - 50);
+  to = CVec2(prey->GetX() + 200, prey->GetY());
   end = prey->GetPosition();
   curves.push_back(CBezierCurve(start, from, to, end));
   start = prey->GetPosition();
-  from = Vec2(prey->GetX() - 200, prey->GetY());
-  to = Vec2(base->GetMuzzle().x - 200, base->GetMuzzle().y);
+  from = CVec2(prey->GetX() - 200, prey->GetY());
+  to = CVec2(base->GetMuzzle().x - 200, base->GetMuzzle().y);
   end = base->GetMuzzle();
   curves.push_back(CBezierCurve(start, from, to, end));
 }
@@ -115,13 +115,13 @@ void CAircraft::Update(const float &dt) {
   Fly(dt);
 }
 
-inline void CAircraft::MoveInside(Vec2 to) {
+inline void CAircraft::MoveInside(CVec2 to) {
   const CMap &map = *systems->map;
   MoveTo(map.KeepInside(to));
 }
 
 void CAircraft::Fly(float dt) {
-  Vec2 to(0, 0);
+  CVec2 to(0, 0);
   switch (mode) {
   case kPath:
     if (homing) {
@@ -130,8 +130,8 @@ void CAircraft::Fly(float dt) {
         float length = curves[leg].GetLength();
         float t = along / length;
         if (t < 1) {
-          Vec2 p = curves[leg].GetPoint(t);
-          Vec2 d = p - GetPosition();
+          CVec2 p = curves[leg].GetPoint(t);
+          CVec2 d = p - GetPosition();
           MoveTo(p);
           SetAngle(ToDegrees(d.Angle()) + 90);
         } else {
@@ -154,8 +154,8 @@ void CAircraft::Fly(float dt) {
     } else if (base) {
       MoveTo(base->GetPosition());
       SetAngle(90);
-      if (top) top->MoveTo(GetPosition() - Vec2(0, pathScale * 0.5f));
-      if (bottom) bottom->MoveTo(GetPosition() + Vec2(0, pathScale * 0.5f));
+      if (top) top->MoveTo(GetPosition() - CVec2(0, pathScale * 0.5f));
+      if (bottom) bottom->MoveTo(GetPosition() + CVec2(0, pathScale * 0.5f));
     }
     break;
   case kHunts: {
@@ -188,7 +188,7 @@ void CAircraft::Fly(float dt) {
           waiting = true;
           wait = 0.3f;
           if (t) {
-            if (!t->isRound) reserved = new CAreaMapMaskModifier(carriedTo, Vec2(t->GetWidth(), t->GetHeight()), 1);
+            if (!t->isRound) reserved = new CAreaMapMaskModifier(carriedTo, CVec2(t->GetWidth(), t->GetHeight()), 1);
             else reserved = new CCircleMapMaskModifier(carriedTo, t->GetRadius(), 1);
             systems->map->AddModifier(reserved);
             t->active = false;
@@ -242,8 +242,8 @@ void CAircraft::Fly(float dt) {
     float most = mode == kHunts ? modifiers.AircraftSpeed(speed) : speed;
     float v = to.LengthSquared();
     if (!(v < most)) v = most;
-    Vec2 way = to.Normalised();
-    const Vec2 &at = GetPosition();
+    CVec2 way = to.Normalised();
+    const CVec2 &at = GetPosition();
     MoveInside(v * (way * dt) + at);
     Turn(dt);
   }
@@ -276,7 +276,7 @@ void CAircraft::FlyAlong(const SGraphNode &line) {
   path->SetNodes(nodes);
 }
 
-void CAircraft::FlyAround(Vec2 at) {
+void CAircraft::FlyAround(CVec2 at) {
   if (graph) {
     delete graph;
     graph = 0;
@@ -343,20 +343,20 @@ void CAircraft::FlyOnPath(float dt) {
   SetAngle(a * 180 / 3.1415927f + 90);
 }
 
-static inline void FindOnPath(const CPath *path, Vec2 from, float degrees, Vec2 &at, Vec2 &way) {
+static inline void FindOnPath(const CPath *path, CVec2 from, float degrees, CVec2 &at, CVec2 &way) {
   path->FindClosest(from, degrees, 45, at, way);
 }
 
 // Turns back to the path until it is close and flies the same way.
 void CAircraft::FlyToPath(float dt) {
   float angle = direction.Angle();
-  Vec2 at, way;
+  CVec2 at, way;
   float degrees = ToDegrees(angle);
   FindOnPath(path, (GetPosition() - centre) / pathScale, degrees, at, way);
   at = at * pathScale + centre;
   way.Normalise();
   float along_ = WrapNear(way.Angle(), angle);
-  Vec2 d = at - GetPosition();
+  CVec2 d = at - GetPosition();
   float there = WrapNear(atan2f(d.y, d.x), angle);
   along_ = WrapNear(along_, there);
   float k = AtLeast(1 - AtMost(d.Length() / 75, 1), 0.6f);
@@ -375,7 +375,7 @@ void CAircraft::FlyToPath(float dt) {
   if (d.LengthSquared() < 1.5f && off < 0.05f) {
     onPath = true;
     float unused = 0;
-    Vec2 step;
+    CVec2 step;
     path->FindClosest((at - centre) / pathScale, unused, along, step, false);
   }
 }
@@ -383,12 +383,12 @@ void CAircraft::FlyToPath(float dt) {
 void CAircraft::KeepApart(float dt) {
   const std::vector<CBaseTower *> &all = systems->aircraft->objects;
   if (all.size() < 2) return;
-  Vec2 sum(0, 0);
+  CVec2 sum(0, 0);
   unsigned count = 0;
   for (std::vector<CBaseTower *>::const_iterator i = all.begin(), end = all.end(); i != end; ++i) {
     CBaseTower *t = *i;
     if (t == this) continue;
-    Vec2 d = GetPosition() - t->GetPosition();
+    CVec2 d = GetPosition() - t->GetPosition();
     if (d.LengthSquared() < 7000) {
       sum += d.Normalised() * 100 / d.Length();
       ++count;
@@ -404,10 +404,10 @@ void CAircraft::KeepApart(float dt) {
 void CAircraft::Turn(float dt) {
   if (!turns) return;
   float most = dt * 4.25f;
-  Vec2 to(0, 0);
+  CVec2 to(0, 0);
   switch (mode) {
   case kPatrol: {
-    Vec2 at = patrolTo == 0 ? patrolA : patrolB;
+    CVec2 at = patrolTo == 0 ? patrolA : patrolB;
     to = at - GetPosition();
     break;
   }
@@ -432,7 +432,7 @@ void CAircraft::SendAim(AimList &out) {
   }
 }
 
-void CAircraft::SetHome(Vec2 at) {
+void CAircraft::SetHome(CVec2 at) {
   home = at;
   homeChanged = true;
 }

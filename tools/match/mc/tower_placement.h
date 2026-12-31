@@ -219,13 +219,13 @@ public:
 
   CGameScreen *game;                               // +0x238
   CBaseTower *tower;                               // +0x240, that is being placed
-  Vec2 at;                                         // +0x248, where it goes at once, or -1
+  CVec2 at;                                         // +0x248, where it goes at once, or -1
   CMap *map;                                       // +0x250
   std::string type;                                // +0x258
   std::string unknown270;
   CSpriteButton *confirm, *cancel, *trash;         // +0x288
   bool dragging;                                   // +0x2a0, by its distance to the finger
-  Vec2 last;                                       // +0x2a4, the finger
+  CVec2 last;                                       // +0x2a4, the finger
   bool moved;                                      // +0x2ac
   bool placesAtOnce;                               // +0x2ad
   bool usesButtons;                                // +0x2ae

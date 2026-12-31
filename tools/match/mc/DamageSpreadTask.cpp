@@ -2,7 +2,7 @@
 // on to the layer below.
 // MATCH 0xa3607c _ZN17CDamageSpreadTaskC2Ev
 // MATCH 0xa360c4 _ZNK17CDamageSpreadTask5CloneEv
-// MATCH 0xa36134 _ZN17CDamageSpreadTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa36134 _ZN17CDamageSpreadTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa36574 _ZL13HasMoreLayersP6CBloonS0_
 // MATCH 0xa365e4 _ZN17CDamageSpreadTask6SpreadERNSt6__ndk16vectorIP6CBloonNS0_9allocatorIS3_EEEE
 // MATCH 0xa36944 _ZN17CDamageSpreadTask6UpdateERKf
@@ -34,7 +34,7 @@ static bool HasMoreLayers(CBloon *a, CBloon *b) {
   return (unsigned)a->GetRBE() > (unsigned)b->GetRBE();
 }
 
-void CDamageSpreadTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CDamageSpreadTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   MoveTo(at);
   CBloonManager *bloons = systems->bloons;
   CBloonTargetingFilter filter = systems->weapons->GetInfo(source.type.tower, source.type.weapon)->filter;

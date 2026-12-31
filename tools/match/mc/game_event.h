@@ -187,7 +187,8 @@ public:
 struct GameClock {
   char pad0[0x18];
   int seed;                 // +0x18, what srand gets
-  char pad1c[0xc];
+  char pad1c[4];
+  long offset;              // +0x20, kept in the profile; a guess
   unsigned long nowMs;      // +0x28
   unsigned long Seconds() const { return nowMs / 1000; }
 };

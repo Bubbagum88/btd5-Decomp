@@ -42,18 +42,18 @@ CShieldAbility::CShieldAbility(BattleSystems *s, CBloon *b, unsigned t, int c, s
   nextGrow = rand() % 10 + 25;
 
   armour = new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour.json", true), 0);
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour.json", true), 0);
   armour->timeline->state = 0;
   armour->UseMatrixOf(bloon);
   armour->visible = false;
   pieces.push_back(new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_01.json", true), 0));
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_01.json", true), 0));
   pieces.push_back(new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_02.json", true), 0));
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_02.json", true), 0));
   pieces.push_back(new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_03.json", true), 0));
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_03.json", true), 0));
   pieces.push_back(new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_04.json", true), 0));
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_04.json", true), 0));
   for (size_t i = 0; i < pieces.size(); ++i) {
     pieces[i]->timeline->state = 0;
     pieces.at(i)->UseMatrixOf(bloon);

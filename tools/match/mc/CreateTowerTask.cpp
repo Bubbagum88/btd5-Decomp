@@ -5,11 +5,11 @@
 // MATCH 0xa3549c _ZN16CCreateTowerTaskD0Ev
 // MATCH 0xa35514 _ZThn400_N16CCreateTowerTaskD0Ev
 // MATCH 0xa35590 _ZN16CCreateTowerTask4DrawEv
-// MATCH 0xa35594 _ZN16CCreateTowerTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa35594 _ZN16CCreateTowerTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa35d8c _ZN16CCreateTowerTask2OnEP18CTowerRemovedEventPb
 // MATCH 0xa35dac _ZThn400_N16CCreateTowerTask2OnEP18CTowerRemovedEventPb
 // MATCH 0xa35dd0 _ZN16CCreateTowerTask6UpdateERKf
-// MATCH 0xa35e68 _ZN16CCreateTowerTask6FireAtERK4Vec2
+// MATCH 0xa35e68 _ZN16CCreateTowerTask6FireAtERK5CVec2
 // MATCH 0xa35fa8 _ZNK16CCreateTowerTask5CloneEv
 // MATCH 0x4efb88 _GLOBAL__sub_I_CreateTowerTask.cpp
 #include "game_profile.h"
@@ -39,12 +39,12 @@ CCreateTowerTask::~CCreateTowerTask() {}
 
 void CCreateTowerTask::Draw() {}
 
-void CCreateTowerTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CCreateTowerTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   float x = at.x + direction.x, y = at.y + direction.y;
   BattleSystems *s = systems;
   if (playerPlaces) {
     CGameProfile *mode = s->mode;
-    Vec2 to(x, y);
+    CVec2 to(x, y);
     mode->placed.push_back(to);
     CTowerSelectionScreen *screen;
     if (GameSettings::Get()->unknown40 == 1) {
@@ -54,14 +54,14 @@ void CCreateTowerTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
       hud->OpenTowerSelection();
       screen = dynamic_cast<CTowerSelectionScreen *>(systems->screens->Find("TowerSelectionScreen"));
     }
-    screen->Place(0x200000, "engineer_icon", Vec2(x, y));
+    screen->Place(0x200000, "engineer_icon", CVec2(x, y));
   } else {
     CTowerFactory *factory = s->towerTypes;
     CTowerManager *towers = s->towers;
     factory->side = tower->side;
     made = factory->Make(factory->Name(0, towerType) + ".tower");
     made->SetColour(colour);
-    made->MoveTo(Vec2(x, y));
+    made->MoveTo(CVec2(x, y));
     made->SetShadow(CColour(0, 0, 0, 64));
     made->side = tower->side;
     if (!made->made.empty()) systems->aircraft->AddMade();
@@ -100,7 +100,7 @@ void CCreateTowerTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
       CWeaponTask *t = *i;
       SetUp(t);
       systems->tasks->Add(t);
-      t->Fire(bloon, Vec2(x, y), direction);
+      t->Fire(bloon, CVec2(x, y), direction);
     }
     if (!hasDuration) Finish();
   }
@@ -127,7 +127,7 @@ void CCreateTowerTask::Update(const float &dt) {
   }
 }
 
-void CCreateTowerTask::FireAt(const Vec2 &at) {
+void CCreateTowerTask::FireAt(const CVec2 &at) {
   CWeaponFactory *weapons = systems->weapons;
   std::vector<CWeaponTask *> tasks;
   weapons->GetChildren(this, tasks, 0);
@@ -135,7 +135,7 @@ void CCreateTowerTask::FireAt(const Vec2 &at) {
     CWeaponTask *t = *i;
     SetUp(t);
     systems->tasks->Add(t);
-    t->Fire(0, at, Vec2(1, 0));
+    t->Fire(0, at, CVec2(1, 0));
   }
 }
 

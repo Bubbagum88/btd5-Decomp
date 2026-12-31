@@ -1,7 +1,7 @@
 // The harpoon of the MOAB Takedown sub.
-// MATCH 0xa3851c _ZN8CHarpoonC2ERK4Vec2P11SSpriteInfo
-// MATCH 0xa385cc _ZN8CHarpoonC2ERK4Vec2P18SCompoundSpriteDef
-// MATCH 0xa3867c _ZN8CHarpoonC2ERK4Vec2P18SCompoundSpriteDefS2_S2_
+// MATCH 0xa3851c _ZN8CHarpoonC2ERK5CVec2P11SSpriteInfo
+// MATCH 0xa385cc _ZN8CHarpoonC2ERK5CVec2P18SCompoundSpriteDef
+// MATCH 0xa3867c _ZN8CHarpoonC2ERK5CVec2P18SCompoundSpriteDefS2_S2_
 // MATCH 0xa38734 _ZN8CHarpoonD2Ev
 // MATCH 0xa3877c _ZThn400_N8CHarpoonD1Ev
 // MATCH 0xa387c4 _ZThn416_N8CHarpoonD1Ev
@@ -10,7 +10,7 @@
 // MATCH 0xa388ac _ZThn416_N8CHarpoonD0Ev
 // MATCH 0xa388fc _ZNK8CHarpoon5CloneEv
 // MATCH 0xa38acc _ZN8CHarpoon4DrawEv
-// NEAR  0xa38af8 _ZN8CHarpoon4FireEP6CBloon4Vec2S2_
+// NEAR  0xa38af8 _ZN8CHarpoon4FireEP6CBloon5CVec2S2_
 // MATCH 0xa38cd4 _ZN8CHarpoon3HitEP6CBloon
 // MATCH 0xa38dac _ZN8CHarpoon6ArriveEv
 // MATCH 0xa38f20 _ZN8CHarpoon6UpdateERKf
@@ -25,22 +25,22 @@
 #include "math_helper.h"
 #include "movement.h"
 
-static inline float Angle(const Vec2 &v) {
+static inline float Angle(const CVec2 &v) {
   float a = Atan2(v.y, v.x);
   return a < 0 ? a + 6.28318531f : a;
 }
 
-CHarpoon::CHarpoon(const Vec2 &at, SSpriteInfo *info)
-    : CProjectile(at, info), start(0, 0), caught(0), line(Vec2(0, 0), CColour(0, 0, 0, 255)) {}
+CHarpoon::CHarpoon(const CVec2 &at, SSpriteInfo *info)
+    : CProjectile(at, info), start(0, 0), caught(0), line(CVec2(0, 0), CColour(0, 0, 0, 255)) {}
 
-CHarpoon::CHarpoon(const Vec2 &at, SCompoundSpriteDef *def)
-    : CProjectile(at, def), start(0, 0), caught(0), line(Vec2(0, 0), CColour(0, 0, 0, 255)) {}
+CHarpoon::CHarpoon(const CVec2 &at, SCompoundSpriteDef *def)
+    : CProjectile(at, def), start(0, 0), caught(0), line(CVec2(0, 0), CColour(0, 0, 0, 255)) {}
 
-CHarpoon::CHarpoon(const Vec2 &at, SCompoundSpriteDef *def, const Vec2 &topLeft, const Vec2 &bottomRight)
+CHarpoon::CHarpoon(const CVec2 &at, SCompoundSpriteDef *def, const CVec2 &topLeft, const CVec2 &bottomRight)
     : CProjectile(at, def, topLeft, bottomRight),
       start(0, 0),
       caught(0),
-      line(Vec2(0, 0), CColour(0, 0, 0, 255)) {}
+      line(CVec2(0, 0), CColour(0, 0, 0, 255)) {}
 
 CHarpoon::~CHarpoon() {}
 
@@ -79,7 +79,7 @@ void CHarpoon::Draw() {
   CProjectile::Draw();
 }
 
-void CHarpoon::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
+void CHarpoon::Fire(CBloon *bloon, CVec2 at, CVec2 dir) {
   CProjectile::Fire(bloon, at, dir);
   start = GetPosition();
   caught = bloon;

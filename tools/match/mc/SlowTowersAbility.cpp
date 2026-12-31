@@ -46,9 +46,9 @@ CSlowTowersAbility::CSlowTowersAbility(BattleSystems *s, CBloon *b, unsigned t, 
   for (size_t i = 0; i < scales.size(); ++i) scales[i] += round / 100.f;
   LoadShader("default_cutout", "", "");
   sprite.reset(new CCompoundSprite(
-      Vec2(0, 0), s->textures->GetCompoundSprite("Assets/JSON/WeaponSprites/", "SupplyDropAbility.json", true), 0));
+      CVec2(0, 0), s->textures->GetCompoundSprite("Assets/JSON/WeaponSprites/", "SupplyDropAbility.json", true), 0));
   sprite->visible = false;
-  sprite->SetScale(Vec2(2, 2));
+  sprite->SetScale(CVec2(2, 2));
   sprite->SetShader(shaders.cutout);
 }
 
@@ -134,7 +134,7 @@ void CSlowTowersAbility::Slow(CBaseTower *tower) {
   t.modifier = tower->modifiers.Add(m, 1);
   t.left = kSlowTime;
   t.effect = new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonAbilitySprites/", "slow_fx.json", true), 0);
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonAbilitySprites/", "slow_fx.json", true), 0);
   t.effect->timeline->Loop(false);
   t.effect->MoveTo(tower->GetPosition());
   slowed.push_back(t);

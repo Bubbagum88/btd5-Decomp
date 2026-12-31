@@ -24,13 +24,13 @@ void CMoveOnCurveStatusEffect::OnApply() {
     const CPath *path = bloon->path;
     float distance = bloon->distance;
     bloon->RemoveStatus(kBloonChipperSuck);
-    Vec2 end = path->GetPosition(distance).position;
-    Vec2 far(Lerp(60, 100, tower->NextRandomUnit()), 5);
+    CVec2 end = path->GetPosition(distance).position;
+    CVec2 far(Lerp(60, 100, tower->NextRandomUnit()), 5);
     float spread = Lerp(-40, 40, tower->NextRandomUnit());
     float degrees = spread + (tower->angle + 180 - 90);
     float radians = ToRadians(degrees);
     far.SetAngle(radians);
-    Vec2 mouth(30, 0);
+    CVec2 mouth(30, 0);
     float mouthDegrees = tower->angle + 180 - 90;
     float mouthRadians = ToRadians(mouthDegrees);
     mouth.SetAngle(mouthRadians);

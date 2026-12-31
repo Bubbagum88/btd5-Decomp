@@ -16,7 +16,7 @@
 // MATCH 0xa49298 _ZThn40_N23CReturnToSenderMovement2OnEP18CBloonEscapedEventPb
 // MATCH 0xa492bc _ZN23CReturnToSenderMovement5OnHitEP6CBloon
 // MATCH 0xa492c0 _ZN23CReturnToSenderMovement10LoseTargetEv
-// MATCH 0xa492e0 _ZN23CReturnToSenderMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
+// MATCH 0xa492e0 _ZN23CReturnToSenderMovement5StartEP11CWeaponTaskP6CBloonR5CVec2S5_
 // MATCH 0xa49500 _ZN23CReturnToSenderMovement6ReturnEv
 // NEAR  0xa49618 _ZN23CReturnToSenderMovement6UpdateERKf
 // MATCH 0xa498d8 _ZN23CReturnToSenderMovement9GetTargetEv
@@ -49,7 +49,7 @@ void CReturnToSenderMovement::LoseTarget() {
   if (task) task->Finish();
 }
 
-void CReturnToSenderMovement::Start(CWeaponTask *t, CBloon *bloon, Vec2 &at, Vec2 &dir) {
+void CReturnToSenderMovement::Start(CWeaponTask *t, CBloon *bloon, CVec2 &at, CVec2 &dir) {
   CWeaponTaskMovement::Start(t, bloon, at, dir);
   CObserver<CBloonPoppedEvent>::Observe(task->systems->events);
   CObserver<CBloonEscapedEvent>::Observe(task->systems->events);
@@ -83,18 +83,18 @@ void CReturnToSenderMovement::Update(const float &dt) {
       direction = target->GetPosition() - task->GetPosition();
       direction.Normalise();
     }
-    Vec2 step = direction * (returning ? returnSpeed : speed) * dt;
+    CVec2 step = direction * (returning ? returnSpeed : speed) * dt;
     task->MoveTo(step + task->GetPosition());
     if (returning) {
       target->MoveTo(step + target->GetPosition());
       if (!(step.Dot(home - task->GetPosition()) > 0)) target->MoveTo(home);
-      Vec2 d = home - task->GetPosition();
+      CVec2 d = home - task->GetPosition();
       if (endsNear ? d.LengthSquared() <= homeRadius * homeRadius : !(d.Dot(direction) > 1)) {
         if (!startsAtTarget) task->Arrive();
         task->Finish();
       }
     } else if (target) {
-      Vec2 d = target->GetPosition() - task->GetPosition();
+      CVec2 d = target->GetPosition() - task->GetPosition();
       if (d.LengthSquared() <= hitRadius * hitRadius || !(d.Dot(direction) > 0)) Return();
     }
   } else {

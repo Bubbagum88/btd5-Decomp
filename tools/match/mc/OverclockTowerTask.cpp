@@ -1,6 +1,6 @@
 // Overclock: the player picks a tower, then the subtasks are fired there.
 // MATCH 0xa3bad0 _ZN19COverclockTowerTaskC2Ev
-// MATCH 0xa3bb10 _ZN19COverclockTowerTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa3bb10 _ZN19COverclockTowerTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa3bc7c _ZN19COverclockTowerTask6UpdateERKf
 // MATCH 0xa3bdfc _ZN19COverclockTowerTaskD0Ev
 // MATCH 0xa3be20 _ZNK19COverclockTowerTask5CloneEv
@@ -24,7 +24,7 @@
 
 COverclockTowerTask::COverclockTowerTask() : screen(0), picked(false), at(0, 0) {}
 
-void COverclockTowerTask::Fire(CBloon *bloon, Vec2 from, Vec2 direction) {
+void COverclockTowerTask::Fire(CBloon *bloon, CVec2 from, CVec2 direction) {
   screen = dynamic_cast<CGameScreen *>(systems->screens->Find("GameScreen"));
   CBaseScreen *target = CreateScreen("TowerTargetScreen", GameSettings::Get()->unknown40, systems);
   if (!picked) {
@@ -44,7 +44,7 @@ void COverclockTowerTask::Update(const float &dt) {
       CWeaponTask *child = *i;
       SetUp(child);
       systems->tasks->Add(child);
-      child->Fire(0, at, Vec2(0, 0));
+      child->Fire(0, at, CVec2(0, 0));
     }
     Finish();
   }

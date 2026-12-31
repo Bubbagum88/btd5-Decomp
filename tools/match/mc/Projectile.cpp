@@ -1,7 +1,7 @@
 // What a weapon shoots.
-// MATCH 0xa3bea0 _ZN11CProjectileC2E4Vec2P11SSpriteInfo
-// MATCH 0xa3c134 _ZN11CProjectileC2E4Vec2P18SCompoundSpriteDef
-// MATCH 0xa3c3f0 _ZN11CProjectileC2E4Vec2P18SCompoundSpriteDefRKS0_S4_
+// MATCH 0xa3bea0 _ZN11CProjectileC2E5CVec2P11SSpriteInfo
+// MATCH 0xa3c134 _ZN11CProjectileC2E5CVec2P18SCompoundSpriteDef
+// MATCH 0xa3c3f0 _ZN11CProjectileC2E5CVec2P18SCompoundSpriteDefRKS0_S4_
 // MATCH 0xa3c6d4 _ZN11CProjectileD2Ev
 // MATCH 0xa3c89c _ZThn400_N11CProjectileD1Ev
 // MATCH 0xa3c8a4 _ZThn416_N11CProjectileD1Ev
@@ -13,7 +13,7 @@
 // MATCH 0xa3cbe0 _ZThn416_N11CProjectile2OnEP18CTowerRemovedEventPb
 // MATCH 0xa3cc0c _ZN11CProjectile2OnEP16CRoundEndedEventPb
 // MATCH 0xa3cc80 _ZThn400_N11CProjectile2OnEP16CRoundEndedEventPb
-// MATCH 0xa3ccf8 _ZN11CProjectile4FireEP6CBloon4Vec2S2_
+// MATCH 0xa3ccf8 _ZN11CProjectile4FireEP6CBloon5CVec2S2_
 // MATCH 0xa3d124 _ZN11CProjectile11GetSubtasksERKNSt6__ndk16vectorIiNS0_9allocatorIiEEEERNS1_IP11CWeaponTaskNS2_IS8_EEEE
 // MATCH 0xa3d4dc _ZN11CProjectile9SetSpriteEP11SSpriteInfo
 // MATCH 0xa3d5bc _ZN11CProjectile9SetSpriteEP18SCompoundSpriteDef
@@ -25,11 +25,12 @@
 // MATCH 0xa3dd68 _ZN11CProjectile6ArriveEv
 // MATCH 0xa3debc _ZN11CProjectile6FinishEv
 // MATCH 0xa3e024 _ZN11CProjectile9GetTargetEv
-// MATCH 0xa39018 _ZN11CProjectile12SetDirectionE4Vec2
+// MATCH 0xa39018 _ZN11CProjectile12SetDirectionE5CVec2
 // MATCH 0xa3907c _ZNK11CProjectile12GetDirectionEv
 // MATCH 0xa3be8c _Z9NextHitIdv
 // MATCH 0x4ff87c _GLOBAL__sub_I_Projectile.cpp
 #include <boost/system/error_code.hpp>
+#include "game_profile.h"
 #include "constants/log_channels.h"
 #include "constants/empty_string.h"
 #include "constants/pixel_formats.h"
@@ -47,8 +48,8 @@
 #include "movement.h"
 
 void PlaySound(int id);                       // 0x768c0c
-float ToAngle(Vec2 v);                        // 0xca64ec, degrees
-Vec2 FromAngle(float degrees, float length);  // 0xca6524
+float ToAngle(CVec2 v);                        // 0xca64ec, degrees
+CVec2 FromAngle(float degrees, float length);  // 0xca6524
 
 unsigned lastHitId;
 unsigned NextHitId() { return ++lastHitId; }
@@ -59,26 +60,26 @@ unsigned NextHitId() { return ++lastHitId; }
       hasLifetime(false), randomAngle(false), lifetime(0), time(0), fixedAngle(false), target(0), fixedPierce(false), \
       onlyTarget(false), hitsAfterArrival(false), arrived(false), loops(true)
 
-CProjectile::CProjectile(Vec2 at, SSpriteInfo *info) : PROJECTILE_FIELDS {
+CProjectile::CProjectile(CVec2 at, SSpriteInfo *info) : PROJECTILE_FIELDS {
   SetPosition(at.x, at.y);
   sprite = new CSprite(0, 0, info, 0);
   sprite->UseMatrixOf(this);
   hitId = NextHitId();
 }
 
-CProjectile::CProjectile(Vec2 at, SCompoundSpriteDef *def) : PROJECTILE_FIELDS {
+CProjectile::CProjectile(CVec2 at, SCompoundSpriteDef *def) : PROJECTILE_FIELDS {
   SetPosition(at.x, at.y);
-  CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), 0, 0);
+  CCompoundSprite *s = new CCompoundSprite(CVec2(0, 0), 0, 0);
   sprite = s;
   s->SetSprite(def, true, true);
   s->UseMatrixOf(this);
   hitId = NextHitId();
 }
 
-CProjectile::CProjectile(Vec2 at, SCompoundSpriteDef *def, const Vec2 &topLeft, const Vec2 &bottomRight)
+CProjectile::CProjectile(CVec2 at, SCompoundSpriteDef *def, const CVec2 &topLeft, const CVec2 &bottomRight)
     : PROJECTILE_FIELDS {
   SetPosition(at.x, at.y);
-  CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), 0, 0);
+  CCompoundSprite *s = new CCompoundSprite(CVec2(0, 0), 0, 0);
   sprite = s;
   s->SetSprite(def, false, true);
   s->SetTopLeft(topLeft);
@@ -159,7 +160,7 @@ void CProjectile::On(CRoundEndedEvent *event, bool *stop) {
   }
 }
 
-void CProjectile::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
+void CProjectile::Fire(CBloon *bloon, CVec2 at, CVec2 dir) {
   target = bloon;
   radius = modifiers.ProjectileRadius(radius);
   if (pierce != -1 && !fixedPierce) {
@@ -246,7 +247,7 @@ void CProjectile::SetSprite(SCompoundSpriteDef *def) {
   if (sprite->kind != 2) {
     float a = sprite->angle;
     delete sprite;
-    CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), def, 0);
+    CCompoundSprite *s = new CCompoundSprite(CVec2(0, 0), def, 0);
     s->UseMatrixOf(this);
     if (!fixedAngle) s->SetAngle(a);
     sprite = s;
@@ -382,8 +383,8 @@ void CProjectile::Finish() {
 
 CBloon **CProjectile::GetTarget() { return &target; }
 
-void CProjectile::SetDirection(Vec2 d) {
+void CProjectile::SetDirection(CVec2 d) {
   d.Normalise();
   direction = d;
 }
-Vec2 CProjectile::GetDirection() const { return direction; }
+CVec2 CProjectile::GetDirection() const { return direction; }

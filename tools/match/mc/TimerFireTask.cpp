@@ -3,7 +3,7 @@
 // MATCH 0xa41838 _ZN14CTimerFireTaskC2ERKS_
 // MATCH 0xa419f0 _ZN14CTimerFireTaskD2Ev
 // MATCH 0xa41a68 _ZN14CTimerFireTaskD0Ev
-// MATCH 0xa41ae8 _ZN14CTimerFireTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa41ae8 _ZN14CTimerFireTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa41b54 _ZN14CTimerFireTask9SetSpriteEP18SCompoundSpriteDef
 // MATCH 0xa41be8 _ZN14CTimerFireTask6UpdateERKf
 // MATCH 0xa41db4 _ZN14CTimerFireTask4DrawEv
@@ -33,7 +33,7 @@ CTimerFireTask::CTimerFireTask(const CTimerFireTask &o) : CWeaponTask(o), target
     sprite = new CSprite(0, 0, o.sprite->GetSprite(), 0);
   } else if (spriteKind == 1) {
     CCompoundSprite *from = static_cast<CCompoundSprite *>(o.sprite);
-    CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), 0, 0);
+    CCompoundSprite *s = new CCompoundSprite(CVec2(0, 0), 0, 0);
     s->SetSprite(from->def, false, true);
     s->topLeft = from->GetTopLeft();
     s->bottomRight = from->GetBottomRight();
@@ -57,7 +57,7 @@ CWeaponTask *CTimerFireTask::Clone() const {
   return t;
 }
 
-void CTimerFireTask::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
+void CTimerFireTask::Fire(CBloon *bloon, CVec2 at, CVec2 dir) {
   MoveTo(at);
   time = modifiers.TimerFireTime(delay);
   timesLeft = modifiers.NumLoops(timesLeft);
@@ -66,7 +66,7 @@ void CTimerFireTask::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
 
 void CTimerFireTask::SetSprite(SCompoundSpriteDef *def) {
   spriteKind = 1;
-  CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), def, 0);
+  CCompoundSprite *s = new CCompoundSprite(CVec2(0, 0), def, 0);
   if (sprite) {
     delete sprite;
     sprite = 0;

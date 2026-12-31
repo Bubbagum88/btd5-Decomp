@@ -145,7 +145,7 @@ void CBuildingDefinitionFactory::Load(const std::string &file) {
         reader.Read(footprint, "mob_footprint");
         std::vector<std::string> size;
         SplitText(footprint, "x", size);
-        def.footprint = Vec2(atoi(size[0].c_str()), atoi(size[1].c_str()));
+        def.footprint = CVec2(atoi(size[0].c_str()), atoi(size[1].c_str()));
         std::string display;
         reader.Read(display, "buildingDisplayCategory");
         def.displayCategory = BuildingCategoryFromString(display);

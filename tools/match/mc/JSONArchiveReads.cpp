@@ -11,16 +11,15 @@
 // MATCH 0x839574 _ZN12SavedVersion9SerializeI13JSONInArchiveEEvRT_S3_
 // MATCH 0x677558 _ZN13JSONInArchive11LeaveObjectEv
 // MATCH 0x67772c _ZN13JSONInArchive10LeaveArrayEv
-#include "json_archive.h"
+#include "save_archive.h"
+#include "profile_parts.h"
 
-struct SavedVersion {
-  int major, minor, revision;
-  template <class A> void Serialize(A &a, A &) {
-    a.Read(NamedValue<int>("Major", major));
-    a.Read(NamedValue<int>("Minor", minor));
-    a.Read(NamedValue<int>("Revision", revision));
-  }
-};
+
+template <class A> void SavedVersion::Serialize(A &a, A &) {
+  a.Read(NamedValue<int>("Major", major));
+  a.Read(NamedValue<int>("Minor", minor));
+  a.Read(NamedValue<int>("Revision", revision));
+}
 
 template JSONInArchive &JSONInArchive::Read(const NamedValue<std::string> &);
 template JSONInArchive &JSONInArchive::Read(const NamedValue<int> &);

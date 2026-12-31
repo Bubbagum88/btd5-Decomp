@@ -6,6 +6,7 @@
 #include <map>
 #include <vector>
 #include "game_event.h"
+#include "profile_parts.h"
 #include "tile.h"
 
 // A value with an upper limit; Add returns what did not fit.
@@ -57,6 +58,7 @@ class CCity {
 public:
   CCity();                                                      // 0x7e6218
   void Reset();                                                 // 0x7e6ac8
+  template <class A> void Serialize(A &a, A &);
   void SetProfile(void *files, CPlayerProfile *profile);      // 0x7e7088
   void LoadRankGateway(void *files);                                     // 0x7e7104
   float TowerXP(const unsigned long &tower) const;              // 0x7e77b4
@@ -72,8 +74,8 @@ public:
   unsigned long LevelCash(unsigned long level) const;           // 0x7e9464
   unsigned long LevelBloonstones(unsigned long level) const;    // 0x7e9490
   void SetTowerUpgrade(const unsigned long &tower, unsigned path, int level);   // 0x7e96d0
-  bool IsBuildingUnlocked(int id) const;                             // 0x7e99d0
-  void UnlockBuilding(int id);                                   // 0x7e9a00
+  bool IsBuildingUnlocked(unsigned id) const;                             // 0x7e99d0
+  void UnlockBuilding(unsigned id);                                   // 0x7e9a00
   void SetItemSeen(const std::string &id);                    // 0x7e9a74
   bool IsItemSeen(std::string id) const;                     // 0x7e9c2c
   bool SpendBloontonium(unsigned amount);                       // 0x7ea004
@@ -107,7 +109,7 @@ public:
   std::vector<ObfuscatedU64> levelBloonstones;  // +0x140
   std::map<unsigned long, std::vector<int> > ownedUpgrades;  // +0x158, tower -> level per path
   std::map<unsigned long, std::vector<int> > seenUpgrades;
-  std::vector<int> unlockedBuildings;
+  std::vector<unsigned> unlockedBuildings;
   std::vector<std::string> seenItems, completedMissions;
   ObfuscatedU64 cash;             // +0x1d0
   ObfuscatedU64 bloontonium;      // +0x1f0
@@ -131,13 +133,14 @@ struct Spending {
   std::string on;
   unsigned amount;
 };
-// Ids and names in two lists of the same length.
-struct IdNames {
-  std::vector<int> ids;
+// Friends and the days of a crate or gift, in two lists of the same length.
+struct DayNames {
+  std::vector<unsigned> days;
   std::vector<std::string> names;  // +0x18
 };
 
 class CFile;
+class JSONInArchive;
 class CProfileControl;
 class CPlayerProfile {
 public:
@@ -152,6 +155,7 @@ public:
     if (cities.size() == 0) return 0;
     return CurrentCity().level.Get();
   }
+  void ReadJSON(JSONInArchive &a, JSONInArchive &);  // 0x80b03c
   void SetSystems(GameSystems *systems);            // 0x7fd90c
   void AddCity();                                   // 0x7fd930
   bool Load(CFile *file, bool now);                 // 0x7fe3fc
@@ -177,34 +181,37 @@ public:
   void AddStoredBuildings(unsigned id, int count);  // 0x7fecdc
   void RemoveStoredBuildings(unsigned id, unsigned count);  // 0x7ff144
   unsigned GetStoredBuildingCount(unsigned id) const;       // 0x7ff0d8
-  void Set458(int id, const std::string &name);     // 0x7ff328
-  void Set488(int id, const std::string &name);     // 0x7ff4d8
-  void Set4b8(int id, const std::string &name);     // 0x7ff688
-  int Count458(int id) const;                       // 0x7ff838
-  int Count488(int id) const;                       // 0x7ff880
-  int Count4b8(int id) const;                       // 0x7ff8c8
-  bool Has458(int id, const std::string &name) const;  // 0x7ff910
-  bool Has488(int id, const std::string &name) const;  // 0x7ffa64
-  bool Has4b8(int id, const std::string &name) const;  // 0x7ffbb8
-  void Clear4b8();                                  // 0x7ffd0c
+  void SetCrateRequest(unsigned day, const std::string &name);     // 0x7ff328
+  void SetCrateSent(unsigned day, const std::string &name);     // 0x7ff4d8
+  void SetGiftSent(unsigned day, const std::string &name);     // 0x7ff688
+  int CountCrateRequests(unsigned day) const;                       // 0x7ff838
+  int CountCratesSent(unsigned day) const;                       // 0x7ff880
+  int CountGiftsSent(unsigned day) const;                       // 0x7ff8c8
+  bool HasCrateRequest(unsigned day, const std::string &name) const;  // 0x7ff910
+  bool HasCrateSent(unsigned day, const std::string &name) const;  // 0x7ffa64
+  bool HasGiftSent(unsigned day, const std::string &name) const;  // 0x7ffbb8
+  void ClearGiftsSent();                                  // 0x7ffd0c
   void AddBloonstones(const long &n);               // 0x7ffd8c
   bool SpendBloonstones(const unsigned &amount, const std::string &type, const std::string &on, const std::string &from);  // 0x7ffe1c
   void CountSpending(unsigned amount, const std::string &on, long time);   // 0x800264
   void GiveFestivalPacks();                         // 0x8004f4
-  void AddTokens(int amount);                       // 0x800c54
-  bool SpendTokens(unsigned amount);                // 0x800d8c
+  void AddEventCurrency(int amount);                       // 0x800c54
+  bool SpendEventCurrency(unsigned amount);                // 0x800d8c
   bool SpendCrates(const unsigned &amount);         // 0x800eec
-  bool HasQuestDone(const std::string &id) const;   // 0x800f58
-  void SetQuestDone(const std::string &id, bool done);  // 0x801048
+  bool IsAchievementViewed(const std::string &id) const;   // 0x800f58
+  void SetAchievementViewed(const std::string &id, bool done);  // 0x801048
   void CountPop(const class CBloon *bloon);         // 0x8012fc
   void CountMvMSent(bool ranked);                   // 0x8013d4
   void CountMvMEnd(bool ranked, bool won, bool streak, int honor);   // 0x8013f4
-  void CountBattle(bool won);                       // 0x801450
-  void SetQuestValue(const struct QuestValue &v);   // 0x801488
+  void CountDefense(bool won);                       // 0x801450
+  void SetAchievementValue(const struct AchievementValue &v);   // 0x801488
   int GetKnowledgeRank(unsigned kind) const;
   int RankForPoints(int points) const;
 
-  char pad0[0x70];
+  long syncClock;
+  bool seenAgeGate, acceptedTerms;  // +0x8
+  AlienEvent alienEvent;          // +0x10
+  char pad68[8];
   CProfileControl *control;       // +0x70
   char pad78[8];
   GameSystems *systems;           // +0x80
@@ -213,66 +220,118 @@ public:
   std::string user;               // +0xa8
   int userKind;                   // +0xc0, 1 = another folder for the file
   int locks;                      // +0xc4
-  char padc8[0x30];
+  long lastSave, createdTime;     // +0xc8
+  bool hasAccountId, preventAutoSignIn;  // +0xd8
+  std::string accountId;          // +0xe0
   int inputKind;                  // +0xf8
-  char padfc[0x1c];
+  bool music, sounds, autoRoundStart, everyplay;  // +0xfc
+  std::string language;           // +0x100
   std::vector<std::string> purchases;  // +0x118, paid for, not given yet
   boost::unordered_set<std::string> unlocks;  // +0x130
-  char pad160[0x18];
+  std::map<std::string, long> offerTimers;    // +0x160
   std::map<unsigned, ObfuscatedUInt> storedBuildings;  // +0x178
-  char pad190[0x30];
+  std::vector<std::string> activePremiums, ownedPremiums;  // +0x190
   std::vector<Spending> spendings;  // +0x1c0, the last ones, newest first
-  char pad1d8[0x20];
+  std::map<std::string, unsigned> adViews;  // +0x1d8
+  unsigned playsSinceAd;          // +0x1f0
   std::vector<CCity> cities;      // +0x1f8
   int currentCity;                // +0x210
-  char pad214[0x34];
+  boost::unordered_set<std::string> unlockedTracks;  // +0x218
   ObfuscatedU64 bloonstones;      // +0x248
   ObfuscatedUInt bonusSpins;      // +0x268
   ObfuscatedUInt redHotSpikes;    // +0x278
   ObfuscatedUInt towerBoosts;     // +0x288
-  char pad298[0x40];
-  ObfuscatedUInt tokens;          // +0x2d8, what they are isn't traced
-  char pad2e8[0x40];
+  ObfuscatedUInt bossBanes, bossChills, bossBlasts, bossWeakens;  // +0x298
+  ObfuscatedUInt eventCurrency;   // +0x2d8
+  unsigned easterIndex;           // +0x2e8
+  ObfuscatedUInt beaconRecharges;  // +0x2ec
+  unsigned long lastFirework;     // +0x300
+  std::string fireworkEvent;      // +0x308
+  bool seenFireworkTutorial1, seenFireworkTutorial2;  // +0x320
+  bool seenKnowledgeTutorial1, seenKnowledgeTutorial2;
   ObfuscatedU64 festivalSpent;    // +0x328, Bloonstones since the last pack
   ObfuscatedU64 festivalSpentAncient;  // +0x348
   std::string festivalEvent;      // +0x368
-  char pad380[0x90];
+  ObfuscatedU64 landGrab;         // +0x380
+  std::string landGrabEvent;      // +0x3a0
+  std::string actorEvent;         // +0x3b8
+  unsigned long lastActor;        // +0x3d0
+  int actors;                     // +0x3d8
+  std::string collectibleEvent, bossEvent;  // +0x3e0
   ObfuscatedU64 crates;           // +0x410
-  char pad430[0x28];
-  IdNames names458, names488, names4b8;  // three lists of CRewardsManager
-  char pad4e8[0x18];
-  std::vector<std::string> doneQuests;   // +0x500
-  char pad518[0x28];
+  ObfuscatedU64 cratesWaiting;    // +0x430
+  int friendsDone;                // +0x450
+  DayNames crateRequests, cratesSent, giftsSent;  // +0x458, by day
+  std::vector<std::string> viewedHelp;           // +0x4e8
+  std::vector<std::string> viewedAchievements;   // +0x500
+  std::vector<std::string> viewedTowers;         // +0x518
+  unsigned long completedTutorials;  // +0x530
+  unsigned seenTips;              // +0x538
   unsigned long pops;             // +0x540
   unsigned long popsMOAB, popsBFB, popsZOMG, popsDDT, popsLead, popsCeramic;  // +0x548; kinds: see CountPop
-  unsigned long popsFlagged;      // +0x578
+  unsigned long popsCamo;         // +0x578
   long bloonstonesEarned;         // +0x580
   unsigned long bloontoniumEarned;  // +0x588
   unsigned long honorEarned;      // +0x590
-  char pad598[8];
-  unsigned long mvmSent, mvmWon, mvmSentRanked, mvmWonRanked;   // +0x5a0
-  char pad5c0[8];
-  unsigned long battlesWon;       // +0x5c8
-  unsigned long mvmStreak, bestMvMStreak;  // +0x5d0
-  unsigned long battleStreak, bestBattleStreak;  // +0x5e0
-  long honorTotal;                // +0x5f0
-  char pad5f8[0x28];
+  unsigned long chests;           // +0x598
+  unsigned long sentAttacks, wonAttacks, sentRevenge, wonRevenge;   // +0x5a0
+  unsigned long defenses, defensesWon;  // +0x5c0
+  unsigned long attackStreak, bestAttackStreak;  // +0x5d0
+  unsigned long defenseStreak, bestDefenseStreak;  // +0x5e0
+  unsigned long honorPillaged;    // +0x5f0
+  unsigned long spies;            // +0x5f8
+  unsigned long territoryPlays, territoryWins;  // +0x600
+  unsigned long battles, battlesWon;  // +0x610
   bool seenMOAB, seenBFB, seenZOMG, seenDDT;  // +0x620, already met in a tile's rounds
-  std::map<std::string, float> questValues;   // +0x628
-  char pad640[0x318];
-  union {
-    ObfuscatedInt knowledgePoints[1];  // +0x958, one per kind, length not known
-    struct {
-      char pad958[0x238];
-      ObfuscatedInt packs;        // +0xb90, Monkey Knowledge packs
-      ObfuscatedInt ancientPacks; // +0xba0
-      char padbb0[0x28];
-      ObfuscatedFloat bossHealth; // +0xbd8, 0 = the normal health of that round
-      ObfuscatedInt bossRound;    // +0xbe8, where the next boss battle starts
-      char padbf8[0x38];
-    };
-  };
+  std::map<std::string, float> achievements;   // +0x628
+  std::map<std::string, unsigned long> messageTimes;  // +0x640
+  boost::unordered_set<unsigned> linkAttempts;  // +0x658
+  long lastAttack;                // +0x688
+  std::vector<std::string> matchIds, playerIds, playerNames;  // +0x690
+  std::vector<long> matchTimes;   // +0x6d8
+  std::map<std::string, bool> extraStrong;  // +0x6f0
+  TerritoryData territory;        // +0x708
+  std::string lastMission;        // +0x7b8
+  AdTracking ads;                 // +0x7d0
+  std::vector<FriendPresent> presents;  // +0x830
+  std::vector<std::string> friendsVisited, friendBunnies;  // +0x848
+  std::vector<unsigned> friendBunnyCounts;  // +0x878
+  std::vector<Gift> gifts;        // +0x890
+  long lastReset;                 // +0x8a8
+  SavedVersion version;           // +0x8b0
+  std::vector<NoteData> notes;    // +0x8c0
+  // The chance of a Monkey Knowledge pack; bloon beacons have their own.
+  struct PackChance {
+    char pad0[0xc];
+    float growthRate, curve;
+    int charges;
+    char pad18[0x10];
+    float bonusProbability;       // +0x28
+    int generationsSinceHit;
+    char pad30[0x10];
+  } packChance, beaconPackChance;  // +0x8d8
+  ObfuscatedInt knowledgePoints[26];  // +0x958, one per kind, from 1
+  std::vector<int> seenKnowledge;  // +0xaf8
+  std::vector<ObfuscatedInt> wildCards;  // +0xb10
+  bool knowledgeCards[26][4];     // +0xb28
+  ObfuscatedInt packs;            // +0xb90, Monkey Knowledge packs
+  ObfuscatedInt ancientPacks;     // +0xba0
+  ObfuscatedInt wildCardPacks;    // +0xbb0
+  unsigned packQualitySeed, ancientPackQualitySeed;  // +0xbc0
+  unsigned packTypeSeed, ancientPackTypeSeed, wildCardPackSeed, bountySeed;
+  ObfuscatedFloat bossHealth;     // +0xbd8, 0 = the normal health of that round
+  ObfuscatedInt bossRound;        // +0xbe8, where the next boss battle starts
+  ObfuscatedInt bossAttempt;      // +0xbf8
+  int hackCheck;                  // +0xc08
+  unsigned long newsPrompt;       // +0xc10
+  unsigned newsHash;              // +0xc18
+  bool seenServerTime, unknownc1d;
+  unsigned long firstServerTime, offlineTimer;  // +0xc20
   bool xpEnabled;                 // +0xc30, nothing earns XP while it is false
+  long clockOffset;               // +0xc38
+  char padc40[8];
+  bool beaconValid;               // +0xc48
+  int beaconX, beaconY;
 };
 
 // The layout as the code uses it.
@@ -280,3 +339,5 @@ typedef char CheckProfileCities[__builtin_offsetof(CPlayerProfile, cities) == 0x
 typedef char CheckProfileCrates[__builtin_offsetof(CPlayerProfile, crates) == 0x410 ? 1 : -1];
 typedef char CheckProfileSeen[__builtin_offsetof(CPlayerProfile, seenMOAB) == 0x620 ? 1 : -1];
 typedef char CheckProfileBuildings[__builtin_offsetof(CPlayerProfile, storedBuildings) == 0x178 ? 1 : -1];
+typedef char CheckProfileBeacon[__builtin_offsetof(CPlayerProfile, beaconValid) == 0xc48 ? 1 : -1];
+typedef char CheckProfileCards[__builtin_offsetof(CPlayerProfile, knowledgeCards) == 0xb28 ? 1 : -1];

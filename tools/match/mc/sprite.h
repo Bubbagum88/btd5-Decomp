@@ -23,7 +23,7 @@ public:
 struct CSpriteTrack {
   std::string name;
   char pad18[8];
-  struct Point { Vec2 at; } *points;               // +0x20
+  struct Point { CVec2 at; } *points;               // +0x20
 };
 // Clock of an animated sprite.
 struct CSpriteTimeline {
@@ -55,15 +55,15 @@ struct CSpriteTimeline {
 class CSprite : public CBasePositionableObject {
 public:
   CSprite(float x, float y, SSpriteInfo *info, bool centre);
-  CSprite(Vec2 at, SSpriteInfo *info, bool centre);  // the same function, its parameters aren't known
+  CSprite(CVec2 at, SSpriteInfo *info, bool centre);  // the same function, its parameters aren't known
   virtual ~CSprite();
   virtual void Draw(int pass);
   virtual void sprite48();
   virtual void sprite49();
   virtual void sprite50();
   virtual void sprite51();
-  virtual Vec2 GetTopLeft();
-  virtual Vec2 GetBottomRight();
+  virtual CVec2 GetTopLeft();
+  virtual CVec2 GetBottomRight();
   virtual void SetShader(struct CShader *shader);
   virtual void sprite55();
   virtual void sprite56();
@@ -95,7 +95,7 @@ public:
 
 class CCompoundSprite : public CSprite {
 public:
-  CCompoundSprite(const Vec2 &at, SCompoundSpriteDef *def, void *unknown);
+  CCompoundSprite(const CVec2 &at, SCompoundSpriteDef *def, void *unknown);
   virtual ~CCompoundSprite();
   virtual void Draw(int pass);
   virtual void Update(const float &dt);
@@ -103,8 +103,8 @@ public:
   CSprite *GetPart(const int &id) const;                                        // 0xb75e38
   void SetSprite(SCompoundSpriteDef *def, const bool &play, const bool &loop);  // 0xb748e0
 
-  void SetTopLeft(Vec2 v) { topLeft = v; }
-  void SetBottomRight(Vec2 v) { bottomRight = v; }
+  void SetTopLeft(CVec2 v) { topLeft = v; }
+  void SetBottomRight(CVec2 v) { bottomRight = v; }
 
   char pad138[0x10];
   std::vector<CSprite *> parts;   // +0x148
@@ -113,7 +113,7 @@ public:
   // Pointers or something else of 8 bytes: seen in how the thunks of CBeeSting address their fields.
   SCompoundSpriteDef *def;        // +0x180
   int unknown188;
-  Vec2 topLeft, bottomRight;      // +0x18c
+  CVec2 topLeft, bottomRight;      // +0x18c
   int unknown19c;
   void *unknown1a0;
 };

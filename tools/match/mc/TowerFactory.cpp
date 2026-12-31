@@ -26,6 +26,7 @@
 // MATCH 0x22a658 _GLOBAL__sub_I_TowerFactory.cpp
 #include <sstream>
 #include <boost/system/error_code.hpp>
+#include "game_profile.h"
 #include "constants/log_channels.h"
 #include "constants/pixel_formats.h"
 #include "constants/empty_string.h"
@@ -101,7 +102,7 @@ STowerInfo *CTowerFactory::Create(const json_spirit::mObject &object) {
       for (unsigned i = 0; i < offsets.size(); ++i) {
         std::vector<double> at;
         reader.ReadElement(at, i);
-        info->weaponOffsets.push_back(Vec2((float)at[0], (float)at[1]));
+        info->weaponOffsets.push_back(CVec2((float)at[0], (float)at[1]));
       }
       reader.SetObject(object);
     }
@@ -434,7 +435,7 @@ void CTowerFactory::SetSprite(CBaseTower *t, STowerInfo *d) {
   CCompoundSprite *s;
   if (!d->sprite.empty()) {
     static const std::string kFolder("Assets/JSON/TowerSprites/");
-    s = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite(kFolder, d->sprite, true), 0);
+    s = new CCompoundSprite(CVec2(0, 0), textures->GetCompoundSprite(kFolder, d->sprite, true), 0);
   } else {
     unsigned left = t->upgrades[0], right = t->upgrades[1];
     if (left > 4 || right > 4) return;
@@ -444,7 +445,7 @@ void CTowerFactory::SetSprite(CBaseTower *t, STowerInfo *d) {
       return;
     }
     SCompoundSpriteDef *def = from->def;
-    s = new CCompoundSprite(Vec2(0, 0), 0, 0);
+    s = new CCompoundSprite(CVec2(0, 0), 0, 0);
     s->SetSprite(def, false, true);
     s->SetTopLeft(from->GetTopLeft());
     s->SetBottomRight(from->GetBottomRight());
@@ -482,7 +483,7 @@ void CTowerFactory::LoadSprites(const json_spirit::mObject &object, STowerInfo *
           info->sprites[left][right] = 0;
         }
         SCompoundSpriteDef *d = textures->GetCompoundSprite(kFolder, files[n] + ".json", true);
-        info->sprites[left][right] = new CCompoundSprite(Vec2(0, 0), d, 0);
+        info->sprites[left][right] = new CCompoundSprite(CVec2(0, 0), d, 0);
       }
     }
   }

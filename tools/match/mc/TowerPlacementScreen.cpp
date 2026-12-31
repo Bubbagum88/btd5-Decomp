@@ -58,13 +58,13 @@ CTowerPlacementScreen::CTowerPlacementScreen(BattleSystems *s)
 void CTowerPlacementScreen::AddForbidden(const FloatRect &area) { forbidden.push_back(area); }
 
 void CTowerPlacementScreen::Follow(bool fits) {
-  Vec2 p = touch->GetPosition(0, 2);
+  CVec2 p = touch->GetPosition(0, 2);
   tower->MoveTo(p);
   tower->MoveMade(tower->GetPosition());
   tower->TurnMade(90);
   switch (tower->targetMode) {
-    case 0x80: tower->SetAim(tower->GetPosition() + Vec2(1, 0)); break;
-    case 0x40: tower->SetAim(tower->GetPosition() - Vec2(0, 1));
+    case 0x80: tower->SetAim(tower->GetPosition() + CVec2(1, 0)); break;
+    case 0x40: tower->SetAim(tower->GetPosition() - CVec2(0, 1));
   }
   if (!fits)
     tower->SetShadow(CColour(0xff, 0, 0, 0x40));
@@ -143,7 +143,7 @@ void CTowerPlacementScreen::Input(const float &dt) {
   bool fits = Fits(&on);
   if (input == 2 && touch->IsState(0, 4)) {
     Follow(fits);
-    Vec2 p = tower->GetPosition();
+    CVec2 p = tower->GetPosition();
     bool outside = map->IsOutside(p, 1);
     if (wasInside && outside) Cancel();
     if (!outside) wasInside = true;
@@ -153,7 +153,7 @@ void CTowerPlacementScreen::Input(const float &dt) {
       if (IsInCircle(touch->GetPosition(0, 1), most, tower->GetPosition())) dragging = false;
     }
     Drag(fits);
-    Vec2 p = tower->GetPosition();
+    CVec2 p = tower->GetPosition();
     bool outside = map->IsOutside(p, 1);
     if (!outside && tower->type == kRedHotSpikes) outside = IsBetween(p.x, trashArea.left, trashArea.right) && IsBetween(p.y, trashArea.top, trashArea.bottom);
     if (wasInside && outside) Cancel();
@@ -162,7 +162,7 @@ void CTowerPlacementScreen::Input(const float &dt) {
   } else if (usesButtons) {
     dragging = true;
   } else {
-    Vec2 p = tower->GetPosition();
+    CVec2 p = tower->GetPosition();
     bool outside = map->IsOutside(p, 1);
     if (!outside && tower->type == kRedHotSpikes) outside = IsBetween(p.x, trashArea.left, trashArea.right) && IsBetween(p.y, trashArea.top, trashArea.bottom);
     if (outside && !wasInside)
@@ -209,8 +209,8 @@ void CTowerPlacementScreen::Drag(bool fits) {
     tower->MoveMade(tower->GetPosition());
     tower->TurnMade(90);
     switch (tower->targetMode) {
-      case 0x80: tower->SetAim(tower->GetPosition() + Vec2(1, 0)); break;
-      case 0x40: tower->SetAim(tower->GetPosition() - Vec2(0, 1));
+      case 0x80: tower->SetAim(tower->GetPosition() + CVec2(1, 0)); break;
+      case 0x40: tower->SetAim(tower->GetPosition() - CVec2(0, 1));
     }
   }
   if (!fits)
@@ -235,7 +235,7 @@ void CTowerPlacementScreen::TryPlaceTower(bool fits, CMapMaskModifier *const on)
     case kTrackTower56:
     case kTrackTower57:
       if (!fits) {
-        Vec2 p = tower->GetPosition();
+        CVec2 p = tower->GetPosition();
         CPath *path = 0;
         float distance;
         if (systems->paths->FindClosest(p, path, distance, FLT_MAX, true))
@@ -250,7 +250,7 @@ void CTowerPlacementScreen::TryPlaceTower(bool fits, CMapMaskModifier *const on)
   CTowerManager *towers = systems->towers;
   CBaseTower *t = tower;
   if (on) on->towers.push_back(t);
-  Vec2 p = t->GetPosition();
+  CVec2 p = t->GetPosition();
   int input = systems->profile->GetInputKind();
   bool another = false;
   if (t->canStack || (input == 2 && touch->IsKey(0x100, 8) && tower->made.empty())) {
@@ -278,15 +278,15 @@ void CTowerPlacementScreen::TryPlaceTower(bool fits, CMapMaskModifier *const on)
       if (tower) {
         systems->towers->AddPassive(tower);
         tower->ShowRange(true);
-        if (tower->type == kRoadSpikes || tower->type == kRedHotSpikes || tower->type == kExplodingPineapple) tower->MoveTo(Vec2(-1000, -1000));
+        if (tower->type == kRoadSpikes || tower->type == kRedHotSpikes || tower->type == kExplodingPineapple) tower->MoveTo(CVec2(-1000, -1000));
       }
       if (!IsLeft(t)) {
-        tower->MoveTo(Vec2(-1000, -1000));
+        tower->MoveTo(CVec2(-1000, -1000));
         Close(this);
       }
     }
   } else {
-    tower->MoveTo(Vec2(-1000, -1000));
+    tower->MoveTo(CVec2(-1000, -1000));
     Close(this);
   }
   if (t->targetMode == 0x40) {

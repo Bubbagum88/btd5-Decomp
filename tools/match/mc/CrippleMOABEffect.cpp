@@ -36,7 +36,7 @@ void CCrippleMOABEffect::OnApply() {
     stopsBloon = false;
     SSpriteInfo *flake = tower->systems->textures->GetSpriteInfoPtr("boss_death", "chill_fx_snowflake");
     gravity = new PARTICLES::CFadeWithGrav;
-    gravity->gravity = Vec2(0, 10);
+    gravity->gravity = CVec2(0, 10);
     snow = new CParticleEmitter(bloon->GetPosition(), flake, 0);
     snow->Add(gravity);
     snow->SetUnknown78(10, 0);

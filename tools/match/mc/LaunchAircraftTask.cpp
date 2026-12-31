@@ -4,9 +4,9 @@
 // MATCH 0xa3916c _ZN19CLaunchAircraftTaskD0Ev
 // MATCH 0xa391e4 _ZNK19CLaunchAircraftTask5CloneEv
 // MATCH 0xa3922c _ZN19CLaunchAircraftTaskC2ERKS_
-// MATCH 0xa3940c _ZN19CLaunchAircraftTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa3940c _ZN19CLaunchAircraftTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa39610 _ZN19CLaunchAircraftTask6LaunchEP9CAircraft
-// MATCH 0xa399f0 _ZN19CLaunchAircraftTask12FireChildrenEP6CBloon4Vec2S2_
+// MATCH 0xa399f0 _ZN19CLaunchAircraftTask12FireChildrenEP6CBloon5CVec2S2_
 // MATCH 0xa39b48 _ZN19CLaunchAircraftTask8MakePathER10FlightPath
 // MATCH 0x4f9e40 _GLOBAL__sub_I_LaunchAircraftTask.cpp
 #include <boost/system/error_code.hpp>
@@ -30,7 +30,7 @@ inline void CLaunchAircraftTask::End() {
   Finish();
 }
 
-void CLaunchAircraftTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CLaunchAircraftTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   if (atPlace) MoveTo(place);
   else MoveTo(at);
   if (most == -1 || (int)tower->made.size() < most) {
@@ -87,7 +87,7 @@ void CLaunchAircraftTask::Launch(CAircraft *a) {
   }
 }
 
-void CLaunchAircraftTask::FireChildren(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CLaunchAircraftTask::FireChildren(CBloon *bloon, CVec2 at, CVec2 direction) {
   CWeaponFactory *factory = systems->weapons;
   std::vector<CWeaponTask *> children;
   factory->GetChildren(this, children, 0);
@@ -102,7 +102,7 @@ void CLaunchAircraftTask::FireChildren(CBloon *bloon, Vec2 at, Vec2 direction) {
 void CLaunchAircraftTask::MakePath(FlightPath &p) {
   CBaseTower *t = tower;
   for (unsigned i = 0; i < points.size(); ++i) {
-    Vec2 v;
+    CVec2 v;
     v.x = Lerp(points[i].x.x, points[i].x.y, t->NextRandomUnit());
     v.y = Lerp(points[i].y.x, points[i].y.y, t->NextRandomUnit());
     p.points.push_back(v);

@@ -179,7 +179,7 @@ void CCityManager::RemoveBuilding(Building *b, bool onlyFromMap, bool unknown) {
   boost::shared_ptr<CityState> city = state.lock();
   if (!city) return;
   CCityScreenBase *screen = dynamic_cast<CCityScreenBase *>(systems->screens->FindAny("CityScreen"));
-  if (systems->online130->offline) {
+  if (systems->online130->GetFlags().offline) {
     RemoveFromMap(this, city.get(), b, unknown, screen ? screen->world : 0);
     return;
   }
