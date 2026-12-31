@@ -210,6 +210,13 @@ So each player's specialties, premiums and labs reach only the towers that playe
 sets are active in one game, each on its owner's towers. The shop prototype (`vf5` 0x3d4a9c) uses
 the local profile only, so shop prices show the local specialties.
 
+That holds for tiers II..IV only. Tiers I and X come with the prototype, which is always built from the local
+profile, so the partner's towers copy the **local** player's I and X on this device.
+
+Everything made by name goes the same way: 0x3e2730 fetches the prototype and calls `CreateTower` (0x3d9b40). Its
+callers include pad aircraft (0x3db138), sentries and Shadow Doubles (`CCreateTowerTask::Fire` 0x56d214) and
+called-in planes (`CLaunchAircraftTask::Fire` 0x574310), so those get specialties, premiums and labs too.
+
 ### Partner leaves: continue alone (0x5d3d98)
 
 When the local player confirms the disconnect popup (`GenericConfirmYes` in `CGameScreen::vf46`
