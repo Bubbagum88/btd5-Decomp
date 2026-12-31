@@ -217,6 +217,10 @@ public:
   void AddFollower(CBasePositionableObject *o);
   void SetRegrowType(unsigned type) { regrowType = type; }
   void SetDamageTaken(float v) { damageTaken = v; }
+  void SetUnknown(void *a, int b) {
+    unknown2e8 = a;
+    unknown2f0 = b;
+  }
   void SetLayer(int s) { layer = s; }
   bool Has(unsigned flag) const { return statusFlags & flag; }
   bool IsImmune(unsigned flags) const { return statusImmunity & flags; }
