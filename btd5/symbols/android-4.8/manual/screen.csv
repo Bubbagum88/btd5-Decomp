@@ -372,3 +372,4 @@ addr,name,level
 0x501184,COdysseyInfoPanel::UpdateTime,named
 0x50236c,COdysseyInfoPanel::Replay,documented
 0x5005e4,COdysseyInfoPanel::RebuildList,named
+0x501fb4,COdysseyInfoPanel::Show,documented

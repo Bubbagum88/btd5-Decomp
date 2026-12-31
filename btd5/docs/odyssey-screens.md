@@ -46,3 +46,4 @@ Addresses are image offsets. Sources: `tools/match/src/screen/`. The event data 
 - Dragging (0x501d68): once the list may slide and nothing else is moving, a drag of 10 or more moves it sideways,
   kept between (0 or 150) minus its height at +0x210 and (0 or -150); past -300 counts as scrolled.
 - The time left (0x501184) is text 302 with the manager's time string (0x429fd4); a flag at +0x21f also writes text 310 across the panel.
+- Show (0x501fb4) grows the maps in one after another (0.15 s each, 0.1 s apart), then the end island from UILayout/Odyssey Mode (one layout per difficulty) at (W/2 - 100, 0.4 H). Replay (0x50236c) shrinks them away.
