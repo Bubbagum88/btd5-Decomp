@@ -463,7 +463,7 @@ void CTextureManager::LoadTexture(const std::string &name, eTextureLoadMethod me
     return;
   }
   if (entry->isLoaded) {
-    loader->Tell(4, entry->texture);
+    loader->Tell(TEXTURE_WAS_LOADED, entry->texture);
     return;
   }
   if (entry->texture->type == FORMAT_EMPTY) {

@@ -38,16 +38,17 @@ public:
   void SetPath(std::string p) { path = p; }
   void SetState(int state);           // 0x846098, a texture without a state of its own takes the one of `shared`
 
-  void *unknown10;
+  int unknownc;
+  int width, height;                  // +0x10
   std::string name;                   // +0x18
   std::string path;                   // +0x30
-  eTextureType type;                  // +0x48
+  int type;                           // +0x48, eTextureType
   int loading;                        // +0x4c, 1: waits, 2: loaded, 3: at the card, 4: failed, 5: removed
   size_t unknown50;
   void *pixels;                       // +0x58
-  int unknown60;
+  int folder;                         // +0x60, eFileFolder
   int state;                          // +0x64
-  int unknown68;
+  unsigned size;                      // +0x68, bytes of the pixels
   eTextureSize quality;            // +0x6c
   bool keepsPixels, unknown71;        // +0x70
   bool premultiply;                   // +0x72

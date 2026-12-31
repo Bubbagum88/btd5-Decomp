@@ -15,7 +15,7 @@
 #include <cstdlib>
 
 CTexture::CTexture()
-    : unknown10(0), name(""), type(FORMAT_PNG), loading(0), unknown50(0), pixels(0), unknown60(3), state(0), unknown68(0), keepsPixels(false),
+    : width(0), height(0), name(""), type(FORMAT_PNG), loading(0), unknown50(0), pixels(0), folder(3), state(0), size(0), keepsPixels(false),
       premultiply(false), wraps(0), unknown78(1), format(1), shared(0) {}
 
 CTexture::~CTexture() {
