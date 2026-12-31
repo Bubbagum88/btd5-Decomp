@@ -5546,3 +5546,12 @@ addr,name,level
 0x754750,CPlayerTaskManager::Clear,named
 0x7573a0,CPlayerTaskManager::Count,named
 0x7578f8,CPlayerTaskManager::Refresh,named
+0x757988,CPlayerTaskManager::CompleteQuests,named
+0x757fd8,CPlayerTaskManager::StartQuests,named
+0x758904,CPlayerTaskManager::CheckAchievements,named
+0x758e18,CPlayerTaskManager::IsPossible,named
+0x759254,CPlayerTaskManager::Add,named
+0x7597b4,CPlayerTaskManager::FindQuest,named
+0x7599bc,CPlayerTaskManager::GiveReward,named
+0x759ba0,CPlayerTaskManager::Find,named
+0x759da8,CPlayerTaskManager::SetShown,named

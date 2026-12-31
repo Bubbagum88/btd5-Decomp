@@ -12,6 +12,8 @@
 // MATCH 0x7599bc _ZN18CPlayerTaskManager10GiveRewardEPK6CQuest
 // MATCH 0x759ba0 _ZN18CPlayerTaskManager4FindENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x759da8 _ZN18CPlayerTaskManager8SetShownEP12CAchievement
+// MATCH 0x7597b4 _ZN18CPlayerTaskManager9FindQuestENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// NEAR  0x757fd8 _ZN18CPlayerTaskManager11StartQuestsEv
 // MATCH 0x757344 _ZN18CPlayerTaskManager11HandleEventEP16CCityLoadedEventRb
 // MATCH 0x757350 _ZN18CPlayerTaskManager11HandleEventEP24CCityPlacedBuildingEventRb
 // MATCH 0x7575e8 _ZN18CPlayerTaskManager11HandleEventEP22CBuildingBuildCompleteRb
@@ -94,11 +96,20 @@
 // MATCH 0x75789c _ZThn288_N18CPlayerTaskManager11HandleEventEP16CUsedTowersEventRb
 // MATCH 0x7578c0 _ZThn304_N18CPlayerTaskManager11HandleEventEP18CEventActorClickedRb
 // MATCH 0x7578e4 _ZThn320_N18CPlayerTaskManager11HandleEventEP17CFireworkLaunchedRb
+// MATCH 0x6aa448 _ZN19SQuestInfoPanelDataD2Ev
+// MATCH 0x75a6b0 _ZN19CQuestCompleteEventD2Ev
+// MATCH 0x75a6d4 _ZN19CQuestCompleteEventD0Ev
+// MATCH 0x75a714 _ZN19CQuestsUpdatedEventD0Ev
+// MATCH 0x75a718 _ZN25CAchievementCompleteEventD2Ev
+// MATCH 0x75a73c _ZN25CAchievementCompleteEventD0Ev
+// MATCH 0x75b800 _ZN19SQuestInfoPanelDataD0Ev
 #include "game_event.h"
 #include "buildings.h"
 #include "events.h"
 #include "profile.h"
 #include "report.h"
+#include "special_events.h"
+#include <boost/make_shared.hpp>
 #include <list>
 
 #define EVENT(name) class name : public IEvent {}
@@ -134,6 +145,21 @@ public:
 };
 class CQuestsUpdatedEvent : public IEvent {};
 
+struct SQuestInfoPanelData {
+  SQuestInfoPanelData() : unknown8(true), unknown18(false) {}
+  virtual ~SQuestInfoPanelData() {}
+  bool unknown8;
+  struct CQuest *quest;        // +0x10
+  bool unknown18;
+  bool flag19, flag1a;
+};
+class CPanelInitEvent : public CPopupEvent {
+public:
+  CPanelInitEvent(boost::shared_ptr<SQuestInfoPanelData> d) : CPopupEvent(0x1a), data(d), unknown20(false), unknown21(false) {}
+  boost::shared_ptr<SQuestInfoPanelData> data;  // +0x10
+  bool unknown20, unknown21;
+};
+
 class CPlayerTask {
 public:
   virtual ~CPlayerTask();
@@ -155,15 +181,20 @@ struct CQuest {
   char pad0[0x10];
   std::string id;              // +0x10
   std::string Id() const { return id; }
+  std::string RequiredQuest() const { return requiredQuest; }
+  std::string RequiredEvent() const { return requiredEvent; }
+  std::string Requirement() const { return requirement; }
   bool IsComplete() const;      // 0x7a38a0
   void Start();                 // 0x7a385c
   std::string requiredQuest;   // +0x28
-  char pad40[0x18];
+  std::string requiredEvent;   // +0x40
   std::string requirement;     // +0x58
   char pad70[0x18];
   ObfuscatedInt cash;          // +0x88
   ObfuscatedInt experience;    // +0x98
-  char pada8[0x18];
+  ObfuscatedInt minLevel;      // +0xa8
+  char padb8[4];
+  bool showsPopup;             // +0xbc
   std::vector<QuestGoal *> goals;  // +0xc0
   QuestGoal *GetGoal(int i) const { return goals[i]; }
 };
@@ -237,8 +268,10 @@ public:
   bool IsPossible(const CQuest *q) const;          // 0x758e18
   void GiveReward(const CQuest *q);                // 0x7599bc
   CAchievement *Find(std::string name);            // 0x759ba0
+  CQuest *FindQuest(std::string id);               // 0x7597b4
   void SetShown(CAchievement *a);                  // 0x759da8
   void CompleteQuests(bool changedAnyway);         // 0x757988
+  void StartQuests();                              // 0x757fd8
   void Count(int kind, IEvent *event);             // 0x7573a0
 
   GameSystems *systems;                            // +0x150
@@ -389,6 +422,50 @@ void CPlayerTaskManager::SetShown(CAchievement *a) {
   systems->profile->SetAchievementViewed(a->Name(), true);
   systems->profile->SetAchievementValue(a->Progress());
   systems->profile->Save(0);
+}
+
+CQuest *CPlayerTaskManager::FindQuest(std::string id) {
+  for (size_t i = 0; i < all.size(); ++i) {
+    if (all[i]->Id() == id) return all[i];
+  }
+  return 0;
+}
+
+void CPlayerTaskManager::StartQuests() {
+  SpecialEventManager *events = SpecialEventManager::Get();
+  CPlayerProfile *p = systems->profile;
+  CCityProfile &city = p->cities[p->currentCity];
+  int level = city.level.Get();
+  bool popped = false;
+  for (size_t i = 0; i < all.size(); ++i) {
+    if (all[i]->minLevel.Get() > level) continue;
+    bool possible = true;
+    if (!all[i]->RequiredQuest().empty()) possible = city.IsQuestCompleted(all[i]->RequiredQuest());
+    if (!all[i]->requiredEvent.empty())
+      possible = possible && events->FindActive(all[i]->requiredEvent, ServerClock::Get()->Now());
+    if (!possible) continue;
+    if (!all[i]->Requirement().empty()) {
+      if (!IsPossible(all[i])) continue;
+    }
+    Add(all[i]);
+    if (!popped) {
+      CPlayerProfile *pp = systems->profile;
+      bool show = !pp->cities[pp->currentCity].IsQuestViewed(all[i]->Id()) && all[i]->showsPopup;
+      if (show) {
+        boost::shared_ptr<SQuestInfoPanelData> data = boost::make_shared<SQuestInfoPanelData>();
+        data->quest = systems->questManager->FindQuest(all[i]->Id());
+        data->flag19 = true;
+        data->flag1a = false;
+        systems->bus->Send(new CPanelInitEvent(data));
+        CPlayerProfile *viewer = systems->profile;
+        viewer->cities[viewer->currentCity].SetQuestViewed(all[i]->Id());
+        popped = true;
+      }
+    } else {
+      popped = true;
+    }
+    systems->profile->Save(0);
+  }
 }
 
 void CPlayerTaskManager::Refresh() {
