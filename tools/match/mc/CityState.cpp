@@ -1,31 +1,31 @@
-// CCity: a new city, its quests, tower XP and the table of the levels. CCity is in the binary, member names are ours.
+// CCityProfile: a new city, its quests, tower XP and the table of the levels. CCityProfile is in the binary, member names are ours.
 // MATCH 0x7eaa7c _ZN19CBloontoniumUpdatedD0Ev
 // MATCH 0x7eaa84 _ZN22CActiveWallTypeUpdatedD0Ev
-// MATCH 0x7e6218 _ZN5CCityC1Ev
-// MATCH 0x7e6ac8 _ZN5CCity5ResetEv
-// MATCH 0x7e7088 _ZN5CCity10SetProfileEPvP14CPlayerProfile
-// MATCH 0x7e7104 _ZN5CCity15LoadRankGatewayEPv
-// MATCH 0x7e7f98 _ZN5CCity10AddTowerXPEmf
-// MATCH 0x7e88cc _ZN5CCity8AddQuestERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7e8ec0 _ZN5CCity13CompleteQuestERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7e9464 _ZNK5CCity9LevelCashEm
-// MATCH 0x7e9490 _ZNK5CCity16LevelBloonstonesEm
-// MATCH 0x7e96d0 _ZN5CCity15SetTowerUpgradeERKmji
-// MATCH 0x7e9c2c _ZNK5CCity10IsItemSeenENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7ea004 _ZN5CCity16SpendBloontoniumEj
+// MATCH 0x7e6218 _ZN12CCityProfileC1Ev
+// MATCH 0x7e6ac8 _ZN12CCityProfile5ResetEv
+// MATCH 0x7e7088 _ZN12CCityProfile10SetProfileEPvP14CPlayerProfile
+// MATCH 0x7e7104 _ZN12CCityProfile15LoadRankGatewayEPv
+// MATCH 0x7e7f98 _ZN12CCityProfile10AddTowerXPEmf
+// MATCH 0x7e88cc _ZN12CCityProfile8AddQuestERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7e8ec0 _ZN12CCityProfile13CompleteQuestERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7e9464 _ZNK12CCityProfile9LevelCashEm
+// MATCH 0x7e9490 _ZNK12CCityProfile16LevelBloonstonesEm
+// MATCH 0x7e96d0 _ZN12CCityProfile15SetTowerUpgradeERKmji
+// MATCH 0x7e9c2c _ZNK12CCityProfile10IsItemSeenENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7ea004 _ZN12CCityProfile16SpendBloontoniumEj
 // MATCH 0x7e6934 _ZN10ObfuscatedImEC2ERKmPKc
-// MATCH 0x7e77b4 _ZNK5CCity7TowerXPERKm
-// MATCH 0x7e81a4 _ZNK5CCity8HasQuestERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7e83a0 _ZNK5CCity16GetQuestProgressERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
-// MATCH 0x7e86f4 _ZNK5CCity16IsQuestCompletedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7e87e0 _ZNK5CCity13IsQuestViewedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7e8b34 _ZN5CCity16SetQuestProgressERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_f
-// MATCH 0x7e9368 _ZN5CCity14SetQuestViewedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7e99d0 _ZNK5CCity18IsBuildingUnlockedEj
-// MATCH 0x7e9a00 _ZN5CCity14UnlockBuildingEj
-// MATCH 0x7e9a74 _ZN5CCity11SetItemSeenERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7ea18c _ZN5CCity11SetWallTypeERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x7ea21c _ZN5CCity16AddTerrainChangeEjj
+// MATCH 0x7e77b4 _ZNK12CCityProfile7TowerXPERKm
+// MATCH 0x7e81a4 _ZNK12CCityProfile8HasQuestERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7e83a0 _ZNK12CCityProfile16GetQuestProgressERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
+// MATCH 0x7e86f4 _ZNK12CCityProfile16IsQuestCompletedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7e87e0 _ZNK12CCityProfile13IsQuestViewedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7e8b34 _ZN12CCityProfile16SetQuestProgressERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_f
+// MATCH 0x7e9368 _ZN12CCityProfile14SetQuestViewedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7e99d0 _ZNK12CCityProfile18IsBuildingUnlockedEj
+// MATCH 0x7e9a00 _ZN12CCityProfile14UnlockBuildingEj
+// MATCH 0x7e9a74 _ZN12CCityProfile11SetItemSeenERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7ea18c _ZN12CCityProfile11SetWallTypeERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7ea21c _ZN12CCityProfile16AddTerrainChangeEjj
 // MATCH 0x7ea5c8 _ZNKSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEfEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE4findIS7_EENS_21__tree_const_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEERKT_
 // MATCH 0x7ea710 _ZNKSt6__ndk13mapINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEfNS_4lessIS6_EENS4_INS_4pairIKS6_fEEEEE16__find_equal_keyERPNS_16__tree_node_baseIPvEERSA_
 // MATCH 0x7ea834 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEfEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE12__find_equalIS7_EERPNS_16__tree_node_baseIPvEESK_RKT_
@@ -41,13 +41,13 @@
 #include "buildings.h"
 #include "profile.h"
 
-CCity::CCity()
+CCityProfile::CCityProfile()
     : systems(0), profile(0), terrainSeed(0), terrainVersion(0), level(1), xpDebt(0), cash(1000, "City Cash"), bloontonium(0, "Bloontonium"),
       honor(0, "Honour"), bloonResearch(-1), items(0), territoryReward(-1) {
   Reset();
 }
 
-void CCity::Reset() {
+void CCityProfile::Reset() {
   terrainSeed = 0;
   terrainVersion = 0;
   terrainChanges.clear();
@@ -75,7 +75,7 @@ void CCity::Reset() {
   territoryReminder = 0;
 }
 
-void CCity::SetProfile(void *files, CPlayerProfile *owner) {
+void CCityProfile::SetProfile(void *files, CPlayerProfile *owner) {
   if (files) {
     profile = owner;
     LoadRankGateway(files);
@@ -84,7 +84,7 @@ void CCity::SetProfile(void *files, CPlayerProfile *owner) {
   }
 }
 
-void CCity::LoadRankGateway(void *files) {
+void CCityProfile::LoadRankGateway(void *files) {
   CJSONWrapper json(files);
   json_spirit::mObject all = json.ReadObject("Assets/JSON/ProfileDefinitions/RankGateway.json");
   JSON_PropertyReader reader;
@@ -119,12 +119,12 @@ void CCity::LoadRankGateway(void *files) {
   }
 }
 
-float CCity::TowerXP(const unsigned long &tower) const {
+float CCityProfile::TowerXP(const unsigned long &tower) const {
   std::map<unsigned long, float>::const_iterator it = towerXP.find(tower);
   return it != towerXP.end() ? it->second : 0;
 }
 
-void CCity::AddTowerXP(unsigned long tower, float amount) {
+void CCityProfile::AddTowerXP(unsigned long tower, float amount) {
   if (!profile->xpEnabled) return;
   float have = 0;
   if (towerXP.count(tower)) have = towerXP[tower];
@@ -133,31 +133,31 @@ void CCity::AddTowerXP(unsigned long tower, float amount) {
   towerXP[tower] = now;
 }
 
-bool CCity::HasQuest(const std::string &id) const {
+bool CCityProfile::HasQuest(const std::string &id) const {
   for (std::vector<QuestProgress>::const_iterator it = quests.begin(); it != quests.end(); ++it)
     if (it->Id() == id) return true;
   return false;
 }
 
-float CCity::GetQuestProgress(const std::string &id, const std::string &goal) const {
+float CCityProfile::GetQuestProgress(const std::string &id, const std::string &goal) const {
   for (std::vector<QuestProgress>::const_iterator it = quests.begin(); it != quests.end(); ++it)
     if (it->Id() == id) return it->Get(goal);
   return 0;
 }
 
-bool CCity::IsQuestCompleted(const std::string &id) const {
+bool CCityProfile::IsQuestCompleted(const std::string &id) const {
   return std::find(completedQuests.begin(), completedQuests.end(), id) != completedQuests.end();
 }
 
-bool CCity::IsQuestViewed(const std::string &id) const {
+bool CCityProfile::IsQuestViewed(const std::string &id) const {
   return std::find(viewedQuests.begin(), viewedQuests.end(), id) != viewedQuests.end();
 }
 
-void CCity::AddQuest(const std::string &id) {
+void CCityProfile::AddQuest(const std::string &id) {
   if (!HasQuest(id)) quests.push_back(QuestProgress(id));
 }
 
-void CCity::SetQuestProgress(const std::string &id, const std::string &goal, float value) {
+void CCityProfile::SetQuestProgress(const std::string &id, const std::string &goal, float value) {
   for (size_t i = 0; i < quests.size(); ++i)
     if (quests[i].Id() == id) {
       quests[i].Set(goal, value);
@@ -165,7 +165,7 @@ void CCity::SetQuestProgress(const std::string &id, const std::string &goal, flo
     }
 }
 
-void CCity::CompleteQuest(const std::string &id) {
+void CCityProfile::CompleteQuest(const std::string &id) {
   for (size_t i = 0; i < quests.size(); ++i)
     if (quests[i].Id() == id) {
       quests.erase(quests.begin() + i);
@@ -174,53 +174,53 @@ void CCity::CompleteQuest(const std::string &id) {
   if (std::find(completedQuests.begin(), completedQuests.end(), id) == completedQuests.end()) completedQuests.push_back(id);
 }
 
-void CCity::SetQuestViewed(const std::string &id) {
+void CCityProfile::SetQuestViewed(const std::string &id) {
   if (!IsQuestViewed(id)) viewedQuests.push_back(id);
 }
 
 // What reaching the next level pays. Level 0 pays nothing.
-unsigned long CCity::LevelCash(unsigned long level) const {
+unsigned long CCityProfile::LevelCash(unsigned long level) const {
   if (level && __builtin_expect(level <= levelCash.size(), 1)) return levelCash[level - 1].Get();
   return 0;
 }
 
-unsigned long CCity::LevelBloonstones(unsigned long level) const {
+unsigned long CCityProfile::LevelBloonstones(unsigned long level) const {
   if (level && __builtin_expect(level <= levelBloonstones.size(), 1)) return levelBloonstones[level - 1].Get();
   return 0;
 }
 
 // Never lowers a level.
-void CCity::SetTowerUpgrade(const unsigned long &tower, unsigned path, int level) {
+void CCityProfile::SetTowerUpgrade(const unsigned long &tower, unsigned path, int level) {
   while (ownedUpgrades[tower].size() <= path) ownedUpgrades[tower].push_back(-1);
   ownedUpgrades[tower][path] = std::max(ownedUpgrades[tower][path], level);
 }
 
-bool CCity::IsBuildingUnlocked(unsigned id) const { return std::find(unlockedBuildings.begin(), unlockedBuildings.end(), id) != unlockedBuildings.end(); }
+bool CCityProfile::IsBuildingUnlocked(unsigned id) const { return std::find(unlockedBuildings.begin(), unlockedBuildings.end(), id) != unlockedBuildings.end(); }
 
-void CCity::UnlockBuilding(unsigned id) {
+void CCityProfile::UnlockBuilding(unsigned id) {
   if (!IsBuildingUnlocked(id)) unlockedBuildings.push_back(id);
 }
 
-void CCity::SetItemSeen(const std::string &id) {
+void CCityProfile::SetItemSeen(const std::string &id) {
   if (!IsItemSeen(id)) seenItems.push_back(id);
 }
 
-bool CCity::IsItemSeen(std::string id) const {
+bool CCityProfile::IsItemSeen(std::string id) const {
   for (size_t i = 0; i < seenItems.size(); ++i)
     if (id == seenItems[i]) return true;
   return false;
 }
 
-bool CCity::SpendBloontonium(unsigned amount) {
+bool CCityProfile::SpendBloontonium(unsigned amount) {
   if (bloontonium.Get() < amount) return false;
   bloontonium.Set(bloontonium.Get() - amount);
   systems->bus->Post(new CBloontoniumUpdated(bloontonium.Get(), systems->cityManager->bloontoniumCapacity.Get()));
   return true;
 }
 
-void CCity::SetWallType(const std::string &type) {
+void CCityProfile::SetWallType(const std::string &type) {
   wallType = type;
   systems->bus->Post(new CActiveWallTypeUpdated());
 }
 
-void CCity::AddTerrainChange(unsigned tile, unsigned change) { terrainChanges.push_back(std::pair<unsigned, unsigned>(tile, change)); }
+void CCityProfile::AddTerrainChange(unsigned tile, unsigned change) { terrainChanges.push_back(std::pair<unsigned, unsigned>(tile, change)); }

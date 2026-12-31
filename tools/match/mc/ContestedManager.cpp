@@ -1,7 +1,7 @@
 // The contested territory's side of a battle. Names are ours.
-// NEAR  0x732bc0 _ZNK16ContestedManager15GetRoundsToBeatEv
-// MATCH 0x735078 _ZN16ContestedManager9SetRoundsERKNSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEE
-// MATCH 0x734ca8 _ZN16ContestedManager9GetRoundsEv
+// NEAR  0x732bc0 _ZNK28CContestedTerritoriesManager15GetRoundsToBeatEv
+// MATCH 0x735078 _ZN28CContestedTerritoriesManager9SetRoundsERKNSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEE
+// MATCH 0x734ca8 _ZN28CContestedTerritoriesManager9GetRoundsEv
 // MATCH 0x683ab8 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEEEENS_19__map_value_compareIS7_SD_NS_4lessIS7_EELb1EEENS5_ISD_EEE14__assign_multiINS_21__tree_const_iteratorISD_PNS_11__tree_nodeISD_PvEElEEEEvT_SR_
 // MATCH 0x683d90 _ZN11json_spirit10Value_implINS_10Config_mapINSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEEEEaSERKSA_
 // MATCH 0x683f98 _ZN5boost6detail7variant15visitation_implIN4mpl_4int_ILi0EEENS1_20visitation_impl_stepINS_3mpl6l_iterINS7_6l_itemINS3_5long_ILl8EEENS_17recursive_wrapperINSt6__ndk13mapINSD_12basic_stringIcNSD_11char_traitsIcEENSD_9allocatorIcEEEEN11json_spirit10Value_implINSL_10Config_mapISK_EEEENSD_4lessISK_EENSI_INSD_4pairIKSK_SP_EEEEEEEENS9_INSA_ILl7EEENSC_INSD_6vectorISP_NSI_ISP_EEEEEENS9_INSA_ILl6EEESK_NS9_INSA_ILl5EEEbNS9_INSA_ILl4EEElNS9_INSA_ILl3EEEdNS9_INSA_ILl2EEENSL_4NullENS9_INSA_ILl1EEEmNS7_5l_endEEEEEEEEEEEEEEEEEEENS8_IS1A_EEEENS1_9move_intoEPvNS_7variantISX_JS12_SK_bldS18_mEE18has_fallback_type_EEENT1_11result_typeEiiRS1R_T2_NS3_5bool_ILb0EEET3_PT_PT0_
@@ -13,19 +13,19 @@
 #include "battle_setup.h"
 
 // One more than the best attack so far, and at least 8 under the rounds of the level.
-int ContestedManager::GetRoundsToBeat() const {
+int CContestedTerritoriesManager::GetRoundsToBeat() const {
   const CRoundGeneratorV2 *generator = systems->generator;
   int rounds = generator->RoundCount(generator->ContestedDifficulty(level)) - 8;
   if (BestAttack()) rounds = MAX(BestAttack()->rounds, rounds);
   return (BestAttack() ? 1 : 0) + rounds;
 }
 
-json_spirit::mObject ContestedManager::GetRounds() {
+json_spirit::mObject CContestedTerritoriesManager::GetRounds() {
   if (rounds.empty()) Load();
   return rounds;
 }
 
-void ContestedManager::SetRounds(const json_spirit::mObject &r) {
+void CContestedTerritoriesManager::SetRounds(const json_spirit::mObject &r) {
   rounds = r;
   Save();
 }

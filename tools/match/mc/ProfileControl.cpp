@@ -1,7 +1,7 @@
 // Saving the profile: a zip file with Profile.data and one file per city, first under another name. The zip has a password;
 // it stays out of this source.
-// MATCH 0x7f5b30 _ZN15CProfileControl7SaveNowEP11CFileSystemP8EventBus
-// MATCH 0x7f89dc _ZN15CProfileControl10SaveThreadEP11CFileSystemP8EventBusRKNSt6__ndk112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEEP14CPlayerProfileRKNS4_6vectorI18CProfile_CityStateNS8_ISG_EEEE
+// MATCH 0x7f5b30 _ZN15CProfileControl7SaveNowEP11CBaseFileIOP8EventBus
+// MATCH 0x7f89dc _ZN15CProfileControl10SaveThreadEP11CBaseFileIOP8EventBusRKNSt6__ndk112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEEP14CPlayerProfileRKNS4_6vectorI18CProfile_CityStateNS8_ISG_EEEE
 // MATCH 0x7f98f0 _ZN15CProfileControl17GetUploadIntervalEv
 // MATCH 0x822184 _Z15ReportSaveErrorPKc
 // MATCH 0x6a11f0 _ZN14CPlayerProfileD2Ev
@@ -12,6 +12,7 @@
 // MATCH 0x822668 _ZNSt6__ndk16vectorI18CProfile_CityStateNS_9allocatorIS1_EEE8__appendEm
 // MATCH 0x822918 _ZNSt6__ndk16vectorI18CProfile_CityStateNS_9allocatorIS1_EEE26__swap_out_circular_bufferERNS_14__split_bufferIS1_RS3_EE
 // MATCH 0x822b0c _ZNSt6__ndk16vectorINS0_IcNS_9allocatorIcEEEENS1_IS3_EEE21__push_back_slow_pathIS3_EEvOT_
+// MATCH 0x7f9814 _Z21serialize_and_encryptI11JSONArchive14CPlayerProfileEbRKT0_P5IFile
 #include <memory>
 #include <boost/thread/lock_types.hpp>
 #include <boost/thread/mutex.hpp>
@@ -23,6 +24,8 @@
 #include "profile_control.h"
 #include "report.h"
 
+template <> void JSONOutArchive::Save(const CPlayerProfile &v);
+template <> void JSONOutArchive::Save(const LocalSettings &v);
 double SecondsSinceStart();                 // 0xb880d8, a guess
 void ReportSaveError(const char *type);     // 0x822184
 extern int analyticsThrottle;               // 0x15b65f8
@@ -75,7 +78,7 @@ void CProfileControl::SaveThread(CBaseFileIO *files, CEventManager *bus, const s
   if (cities.empty()) {
     if (C_ZipArchive *archive = files->OpenArchive(fullPath, 0, 1)) {
       for (int i = 0; i < (int)copy->cities.size(); ++i) {
-        std::unique_ptr<CFile> file(archive->OpenFile(Format("City_%d.data", i), 1, kProfilePassword));
+        std::unique_ptr<IFile> file(archive->OpenFile(Format("City_%d.data", i), 1, kProfilePassword));
         if (file) {
           old.push_back(std::vector<char>());
           old.back().resize(file->Size());
@@ -103,7 +106,7 @@ void CProfileControl::SaveThread(CBaseFileIO *files, CEventManager *bus, const s
     }
     return;
   }
-  CFile *file = archive->OpenFile("Profile.data", 2, kProfilePassword);
+  IFile *file = archive->OpenFile("Profile.data", 2, kProfilePassword);
   if (!file) {
     Logger::Get().Log("Game/Objects/Profile/PlayerProfile.cpp", __PRETTY_FUNCTION__, 0x125,
                       "Failed to open profile file for saving");
@@ -114,12 +117,12 @@ void CProfileControl::SaveThread(CBaseFileIO *files, CEventManager *bus, const s
     }
     return;
   }
-  if (!copy->Save(file))
+  if (!serialize_and_encrypt<JSONArchive>(*copy, file))
     Logger::Get().Log("Game/Objects/Profile/PlayerProfile.cpp", __PRETTY_FUNCTION__, 0x12e, "Failed to serialise profile");
   delete file;
   if (!cities.empty()) {
     std::string name = Format("City_%d.data", copy->currentCity);
-    CFile *file = archive->OpenFile(name, 2, kProfilePassword);
+    IFile *file = archive->OpenFile(name, 2, kProfilePassword);
     if (!file) {
       Logger::Get().Log("Game/Objects/Profile/PlayerProfile.cpp", __PRETTY_FUNCTION__, 0x13a,
                         "Failed to open city state file for saving (1)");
@@ -138,7 +141,7 @@ void CProfileControl::SaveThread(CBaseFileIO *files, CEventManager *bus, const s
     // Every city goes under the current one's name.
     for (unsigned i = 0; i < old.size(); ++i) {
       std::string name = Format("City_%d.data", copy->currentCity);
-      std::unique_ptr<CFile> file(archive->OpenFile(name, 2, kProfilePassword));
+      std::unique_ptr<IFile> file(archive->OpenFile(name, 2, kProfilePassword));
       if (file) {
         file->Write(old[i].data(), old[i].size(), 0);
         written = true;
@@ -185,7 +188,7 @@ void CProfileControl::SaveThread(CBaseFileIO *files, CEventManager *bus, const s
       break;
   }
   if (sent) lastUpload = SecondsSinceStart();
-  std::unique_ptr<CFile> settingsFile(files->Open("sound.settings", files->userPolicy, 2));
+  std::unique_ptr<IFile> settingsFile(files->OpenFile("sound.settings", files->userPolicy, 2));
   if (settingsFile) {
     LocalSettings settings;
     settings.music = copy->music;
@@ -196,7 +199,7 @@ void CProfileControl::SaveThread(CBaseFileIO *files, CEventManager *bus, const s
     settings.savedCacheTestFile = savedCacheTestFile;
     settings.edgeScroll = copy->flags68[0];
     settings.cameraKeys = copy->flags68[1];
-    settings.Save(settingsFile.get());
+    serialize_and_encrypt<JSONArchive>(settings, settingsFile.get());
     settingsFile.reset();
   }
   delete copy;

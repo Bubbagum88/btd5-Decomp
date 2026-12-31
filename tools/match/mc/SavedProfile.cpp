@@ -45,7 +45,7 @@ void CPlayerProfile::ReadJSON(JSONInArchive &a, JSONInArchive &) {
   a.Field(NamedValue<bool>("SeenAgeGate", seenAgeGate));
   a.Field(NamedValue<long>("SyncClock", syncClock));
   a.Field(NamedValue<bool>("AcceptedTOS", acceptedTerms));
-  a.Field(NamedValue<std::vector<CCity> >("Cities", cities));
+  a.Field(NamedValue<std::vector<CCityProfile> >("Cities", cities));
   a.Field(NamedValue<int>("CurrentCity", currentCity));
   a.Field(NamedValue<boost::unordered_set<std::string> >("UnlockedTracks", unlockedTracks));
   a.Field(NamedValue<ObfuscatedU64>("Bloonstones", bloonstones));

@@ -39,6 +39,6 @@ public:
 
 namespace city_state {
 void ReportError(const char *type);                               // 0x7ece94
-void BinaryDeserialise(CFile *file, CProfile_CityState &state);   // 0x7eb40c
-void BinarySerialise(CFile *file, const CProfile_CityState &state);  // 0x7ec0c8
+void BinaryDeserialise(IFile *file, CProfile_CityState &state);   // 0x7eb40c
+void BinarySerialise(IFile *file, const CProfile_CityState &state);  // 0x7ec0c8
 }

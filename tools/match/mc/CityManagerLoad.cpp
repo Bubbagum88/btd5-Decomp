@@ -5,7 +5,7 @@
 // MATCH 0x722e14 _ZN10NKUserInfoD2Ev
 // MATCH 0x7163e8 _ZN12CCityManager8LoadDataEv
 // MATCH 0x7166bc _ZN5boost11make_sharedI9CAssetBagJRP11GameSystemsRA12_KcEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
-// MATCH 0x7168e4 _ZN5boost11make_sharedI14CAvatarLibraryJP15CTextureManagerP11CFileSystemEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x7168e4 _ZN5boost11make_sharedI14CAvatarLibraryJP15CTextureManagerP11CBaseFileIOEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
 // MATCH 0x716a44 _ZN12CCityManager23LoadBuildingDefinitionsEv
 // MATCH 0x716e48 _ZN12CCityManager20LoadResourceUpgradesEv
 // MATCH 0x717050 _ZN12CCityManager17LoadTowerUpgradesEv
@@ -77,7 +77,7 @@ public:
 };
 class CAvatarLibrary {
 public:
-  CAvatarLibrary(CTextureManager *textures, CFileSystem *files);
+  CAvatarLibrary(CTextureManager *textures, CBaseFileIO *files);
   virtual ~CAvatarLibrary();
   char pad8[0xa0];
 };

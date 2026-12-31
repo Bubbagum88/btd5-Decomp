@@ -64,6 +64,7 @@ class ServerClock {
 public:
   ServerClock();            // 0xc0aed4
   long Now() const;         // 0xc0b61c
+  class Account &GetAccount() const;   // 0xc0b1d8
   static ServerClock *Get() {
     if (!s_instance) s_instance = new ServerClock;
     return s_instance;

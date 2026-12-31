@@ -1,6 +1,7 @@
 // Objects in files: "DGDATA", eight hexadecimal digits of the CRC32, then the text, each byte moved. The function
 // name is in the binary.
 #pragma once
+#include "file_system.h"
 #include <cstdio>
 #include <stdexcept>
 #include "logger.h"
@@ -89,4 +90,44 @@ template <class Archive, class Obj> bool serialize_and_encrypt(const Obj &object
     return true;
   }
   return false;
+}
+
+// From a file; `decrypt_and_deserialize` above does the work.
+template <class Archive, class Obj> bool decrypt_and_deserialize(Obj &object, IFile *file, bool versioned) {
+  if (!file) return false;
+  std::string text;
+  file->ReadAll(text);
+  return decrypt_and_deserialize<Archive>(object, text, versioned);
+}
+
+template <class Archive, class Obj>
+bool decrypt_and_deserialize(Obj &object, class CBaseFileIO *const files, const std::string &path, CFilePolicy &policy, bool versioned) {
+  if (!files) {
+    Logger::Get().Log(kArchiveUtilitiesPath, __PRETTY_FUNCTION__, 201,
+                      "Couldn't load file %s: No file manager has been set in CJSONWrapper instance.", path.c_str());
+    return false;
+  }
+  IFile *file = files->OpenFile(path, policy, 1);
+  if (!file) return false;
+  bool ok = decrypt_and_deserialize<Archive>(object, file, versioned);
+  delete file;
+  return ok;
+}
+
+template <class Archive, class Obj> bool serialize_and_encrypt(const Obj &object, IFile *file) {
+  if (!file) return false;
+  Archive archive;  // not used
+  std::string text;
+  if (serialize_and_encrypt<Archive>(object, text)) return file->WriteAll(text, 0);
+  return false;
+}
+
+template <class Archive, class Obj>
+void serialize_and_encrypt(const Obj &object, CBaseFileIO *files, const std::string &path, const CFilePolicy &policy) {
+  if (files->Exists(path, policy)) files->FileDelete(path, policy);
+  IFile *file = files->OpenFile(path, policy, 2);
+  if (file) {
+    serialize_and_encrypt<Archive>(object, file);
+    delete file;
+  }
 }

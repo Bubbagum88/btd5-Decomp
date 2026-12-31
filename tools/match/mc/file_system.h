@@ -8,9 +8,9 @@ public:
   ~CFilePolicy();
 };
 
-class CFile {
+class IFile {
 public:
-  virtual ~CFile();
+  virtual ~IFile();
   virtual void Close(int unknown);          // +0x10
   virtual void v18();
   virtual unsigned long Size();             // +0x20
@@ -27,13 +27,13 @@ public:
 
 class C_ZipArchive {
 public:
-  CFile *OpenFile(const std::string &name, int mode, const char *password);   // 0xcb14dc
+  IFile *OpenFile(const std::string &name, int mode, const char *password);   // 0xcb14dc
   void Close();                             // 0xcb147c, the object isn't deleted
 };
 
-class CFileSystem {
+class CBaseFileIO {
 public:
-  CFile *Open(const std::string &path, const CFilePolicy &policy, int mode);  // 0xb6ce90
+  IFile *OpenFile(const std::string &path, const CFilePolicy &policy, int mode);  // 0xb6ce90
   C_ZipArchive *OpenArchive(const std::string &path, int unknown, int mode);  // 0xb6cd00
   bool Exists(const std::string &path, const CFilePolicy &policy) const;      // 0xb6d5fc
   bool FileDelete(const std::string &path, const CFilePolicy &policy);        // 0xb6d8c8

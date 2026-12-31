@@ -9,7 +9,6 @@
 
 class CPlayerProfile;
 class CProfile_CityState;
-typedef CFileSystem CBaseFileIO;
 typedef EventBus CEventManager;
 
 class CProfileControl {
@@ -52,7 +51,7 @@ struct LocalSettings {
   LocalSettings()
       : music(false), sounds(false), analyticsThrottle(0), lastDlcTime(0), savedCacheTestFile(false), edgeScroll(false),
         cameraKeys(true) {}
-  bool Save(CFile *file) const;     // 0x7f9dc4
+  template <class A> void Serialize(A &a, A &);
   bool music, sounds;
   std::string language;             // +0x8
   int analyticsThrottle;            // +0x20

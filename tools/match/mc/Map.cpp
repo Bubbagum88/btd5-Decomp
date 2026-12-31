@@ -130,7 +130,7 @@ bool CMap::Load(const std::string &n, int resumed, const CVec2 &offset, bool rev
   CJSONWrapper json(systems->files);
   std::string folder = "Assets/JSON/LevelDefinitions/";
   bool ok = systems->paths->Load(folder + n, offset, reversed);
-  if (!LoadMapMask(folder + n + ".mask", *mask, (CFileSystem *)systems->files)) ok = false;
+  if (!LoadMapMask(folder + n + ".mask", *mask, (CBaseFileIO *)systems->files)) ok = false;
   else mask->origin = offset;
   ok &= props->Load(n, offset);
   bounds = GetBounds();

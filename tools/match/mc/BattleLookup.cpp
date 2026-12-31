@@ -1,6 +1,6 @@
 // Small lookups of the battle setup. Names are ours.
 // MATCH 0x71cac0 _ZNK12CCityManager11FindMissionEi
-// MATCH 0x7ea1fc _ZN5CCity14StartMVMBattleE9GridPointii
+// MATCH 0x7ea1fc _ZN12CCityProfile14StartMVMBattleE9GridPointii
 // MATCH 0x8618ac _Z21TerrainTypeFromStringRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
 // SYM 0x15bc120 g_terrainStatics
 // MATCH 0x2f5454 _GLOBAL__sub_I_BattleLookup.cpp
@@ -23,7 +23,7 @@ const SSpecialMissionDefinition *CCityManager::FindMission(int special) const {
   return &it->second;
 }
 
-void CCity::StartMVMBattle(GridPoint tile, int round, int rounds) {
+void CCityProfile::StartMVMBattle(GridPoint tile, int round, int rounds) {
   mvmStarted = true;
   defense.tile.x = tile.x;
   defense.tile.y = tile.y;

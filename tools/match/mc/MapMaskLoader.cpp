@@ -1,12 +1,12 @@
 // Reads the .mask file of a track.
-// MATCH 0x90a3ec _Z11LoadMapMaskRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEER8CMapMaskP11CFileSystem
+// MATCH 0x90a3ec _Z11LoadMapMaskRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEER8CMapMaskP11CBaseFileIO
 #include "map_mask.h"
 #include <string.h>
 
 // Two numbers for the size, then runs: a count and the two points they repeat.
-bool LoadMapMask(const std::string &name, CMapMask &mask, CFileSystem *files) {
+bool LoadMapMask(const std::string &name, CMapMask &mask, CBaseFileIO *files) {
   mask.Clear();
-  CFile *file = files->Open(name, files->policy, 1);
+  IFile *file = files->OpenFile(name, files->policy, 1);
   if (!file) return false;
   unsigned width = 0, height = 0;
   file->Read(&width, 4);

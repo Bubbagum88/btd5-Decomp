@@ -20,15 +20,15 @@ class CDebugXml {
 public:
   bool GetValue(const std::string &name) const;  // 0xb86ac4
 };
-class CCity {
+class CCityProfile {
 public:
   bool IsTowerUpgradeOwned(const unsigned long &tower, unsigned path, int level) const;
   char size[0x2e8];
 };
 struct CPlayerProfile {
-  const CCity &CurrentCity() const { return cities[currentCity]; }
+  const CCityProfile &CurrentCity() const { return cities[currentCity]; }
   char pad0[0x1f8];
-  CCity *cities;                  // +0x1f8
+  CCityProfile *cities;                  // +0x1f8
   char pad200[0x10];
   int currentCity;                // +0x210
 };

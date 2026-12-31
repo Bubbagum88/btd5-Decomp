@@ -21,7 +21,7 @@
 // MATCH 0x8304a4 _ZN14JSONOutArchive4SaveINSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEEERS_RKNS1_6vectorIT_NS5_ISA_EEEE
 // MATCH 0x8305e8 _ZN14JSONOutArchive4SaveI8SpendingEERS_RKNSt6__ndk16vectorIT_NS3_9allocatorIS5_EEEE
 // MATCH 0x8309f8 _ZN14JSONOutArchive4SaveINSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEjEERS_RKNS1_3mapIT_T0_NS1_4lessISA_EENS5_INS1_4pairIKSA_SB_EEEEEE
-// MATCH 0x830c54 _ZN14JSONOutArchive4SaveI5CCityEERS_RKNSt6__ndk16vectorIT_NS3_9allocatorIS5_EEEE
+// MATCH 0x830c54 _ZN14JSONOutArchive4SaveI12CCityProfileEERS_RKNSt6__ndk16vectorIT_NS3_9allocatorIS5_EEEE
 // MATCH 0x8331d4 _ZN14JSONOutArchive4SaveIiEERS_RKNSt6__ndk16vectorIT_NS2_9allocatorIS4_EEEE
 // MATCH 0x8342f4 _ZN14JSONOutArchive4SaveIjEERS_RKNSt6__ndk16vectorIT_NS2_9allocatorIS4_EEEE
 // MATCH 0x834438 _ZN14JSONOutArchive4SaveINSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEfEERS_RKNS1_3mapIT_T0_NS1_4lessISA_EENS5_INS1_4pairIKSA_SB_EEEEEE
@@ -35,6 +35,7 @@
 // MATCH 0x838018 _ZN14JSONOutArchive4SaveI10ObfuscatedIiEEERS_RKNSt6__ndk16vectorIT_NS4_9allocatorIS6_EEEE
 #include "save_archive.h"
 #include "game_event.h"
+#include "account.h"
 #include "profile.h"
 #include "string_helper.h"
 
@@ -51,18 +52,11 @@ public:
   GridPoint tile;                       // +0x38
 };
 
-// The account at Ninja Kiwi.
-class Account {
-public:
-  static Account &Get();                // 0xc3cea8
-  const std::string &Id() const;        // 0xc3d080
-};
-
 void CPlayerProfile::WriteJSON(JSONOutArchive &a, JSONOutArchive &) {
   a.Field(NamedValue<long>("LastSave", lastSave));
   a.Field(NamedValue<long>("CreatedTime", createdTime));
   a.Field(NamedValue<bool>("PreventAutoSignIn", preventAutoSignIn));
-  std::string account = Account::Get().Id();
+  std::string account = Account::Get().User().id;
   if (account.size() != 0) a.Field(NamedValue<std::string>("NKAPIId", account));
   a.Field(NamedValue<int>("ControlScheme", int(inputKind)));
   a.Field(NamedValue<bool>("Music", music));
@@ -82,7 +76,7 @@ void CPlayerProfile::WriteJSON(JSONOutArchive &a, JSONOutArchive &) {
   a.Field(NamedValue<bool>("SeenAgeGate", seenAgeGate));
   a.Field(NamedValue<long>("SyncClock", syncClock));
   a.Field(NamedValue<bool>("AcceptedTOS", acceptedTerms));
-  a.Field(NamedValue<std::vector<CCity> >("Cities", cities));
+  a.Field(NamedValue<std::vector<CCityProfile> >("Cities", cities));
   a.Field(NamedValue<int>("CurrentCity", currentCity));
   a.Field(NamedValue<boost::unordered_set<std::string> >("UnlockedTracks", unlockedTracks));
   a.Field(NamedValue<ObfuscatedU64>("Bloonstones", bloonstones));

@@ -65,7 +65,7 @@ int CCityManager::GetCashCapacity() const {
 
 unsigned CCityManager::GetBuildBlockers(const BuildingId &id) const {
   unsigned char out = 0;
-  CCity &city = systems->profile->CurrentCity();
+  CCityProfile &city = systems->profile->CurrentCity();
   const CBuildingDefinition *def = definitions->Find(id);
   int level = city.level.Get();
   if (def->cash.Get() > city.cash.Get()) out |= kNeedsCash;
