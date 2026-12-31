@@ -1162,6 +1162,7 @@ public:
   float Value(int id);                           // 0x8622d8
   void Set(int id, int curve, int unknown3, int unknown4, float from, float to, float seconds, bool unknown5);  // 0x862a00
   void Restart(int id);                          // 0x86239c
+  void SetDelay(int id, float delay, int mode);  // 0x8623f0
   void Pause(int id);                            // 0x862300
   void SetRepeat(int id, bool on);               // 0x8623c8, name is a guess
   void Resume(int id);                           // 0x862348
