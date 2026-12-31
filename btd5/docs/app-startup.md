@@ -26,3 +26,9 @@ array at that point. `CBTD5SpecialEvents::Create` (0x39c42c) turns each entry's 
 
 The keys of the game's own accounts (analytics, login, advertising, store licence) are not in the source. `BINARY_TEXT(address)` stands
 for them, and `match.py` reads them from the binary.
+
+## The tasks the main menu waits for
+
+The main menu asks for a task list (0x3a1810) and runs it one task at a time (`CompoundTask`, 0x3a1690): retrieve the
+device number (0x3a2f88, waits for the answer), send the link attribution event (0x3a32e8), and the Apple attribution
+task, which does nothing on Android. A finished task is dropped and the next one is started in the same call.
