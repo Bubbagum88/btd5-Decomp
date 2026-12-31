@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-31: 5,385 game functions (1,452.8 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-31: 5,411 game functions (1,457.3 KB) match byte for byte, and 5,671
 library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
 apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
@@ -93,6 +93,8 @@ Same logic, not the same bytes yet (`NEAR`):
 
 | Function | Words that differ |
 |---|---|
+| `CBasePositionableObject::Draw` 0xb7000c | 9 of 22, the compiler puts the tail call after the return |
+| `CBasePositionableObject::SetParent` 0xb70340 | the original tests the bool with a separate `and` |
 | `CRoundGeneratorV2::GenerateRound` 0x84b2f8 | 51 of 2,257, order of instructions and choice of registers in 4 places |
 | `CRoundGeneratorV2::ParseGeneratorXML` 0x8443fc | 2 of 2,710, one swapped pair before the call of `std::sort` |
 | `SetupTileBattle` 0xa67370 | same steps and frame; in the first half some values are in other registers or on the stack, the second half is identical |

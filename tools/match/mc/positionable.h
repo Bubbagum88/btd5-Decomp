@@ -1,20 +1,36 @@
 // Base of everything placed on a map. CBasePositionableObject is in the binary, member names are ours.
 #pragma once
+#include <boost/intrusive/list.hpp>
 #include "mc_min.h"
 #include "vec2.h"
 
-class CBasePositionableObject {
+class CBasePositionableObject;
+typedef boost::intrusive::list_base_hook<boost::intrusive::link_mode<boost::intrusive::auto_unlink> > PositionableHook;
+
+// A transform. The name is ours.
+struct PositionMatrix {
+  explicit PositionMatrix(bool identity);                  // 0xbed28c
+  void Set(const CVec2 &at, float degrees);                // 0xbed3e8
+  void Scale(const CVec2 &s);                              // 0xbedc08
+  PositionMatrix operator*(const PositionMatrix &o) const;  // 0xbed894
+  PositionMatrix &operator=(const PositionMatrix &o);      // 0xbed870
+  float m[16];
+};
+
+class CBasePositionableObject : public PositionableHook {
 public:
+  typedef boost::intrusive::list<CBasePositionableObject, boost::intrusive::base_hook<PositionableHook>,
+                                 boost::intrusive::constant_time_size<false> > Children;
   CBasePositionableObject();                // 0xb6fdbc
   virtual ~CBasePositionableObject();       // 0xb6fe94
   virtual void Draw(int pass);
   virtual void Update(const float &dt);
-  virtual void vf4();
+  virtual void UpdateAll(const float &dt);
   virtual bool Contains(CVec2 at, float scale);  // slot 5
-  virtual void vf6();
-  virtual void vf7();
-  virtual void vf8();
-  virtual void vf9();
+  virtual void AddChildFront(CBasePositionableObject *child);
+  virtual void AddChildBefore(CBasePositionableObject *child, CBasePositionableObject *other);
+  virtual void AddChildAfter(CBasePositionableObject *child, CBasePositionableObject *other);
+  virtual void DeleteChildren();
   virtual void vf10();
   virtual void MoveTo(CVec2 to);             // 0x65c688
   virtual void MoveTo(float x, float y);
@@ -45,44 +61,43 @@ public:
   virtual void vf37();
   virtual void vf38();
   virtual void vf39();
-  virtual void vf40();
-  virtual void UpdateMatrix(int pass);
-  virtual void vf42();
+  virtual void UpdateOwnMatrix();
+  virtual void UpdateMatrix(bool force);
+  virtual void UpdateMatrices();
   virtual void vf43();
   virtual void vf44();
-  virtual void vf45();
-  virtual void vf46();
-  virtual void vf47();
+  virtual void SetStaysChanged(bool on);
+  virtual void OnDeleteChildren();
+  virtual void DrawChildren();
 
   CVec2 GetWorldPosition() const;            // 0x888134
   // Recomputes this object's matrix and its children's before the next use.
   void MarkMoved();                         // 0xb7010c
   void AddChild(CBasePositionableObject *child);     // 0xb70474
   void UseMatrixOf(CBasePositionableObject *other);  // 0xb70508
+  void SetParent(CBasePositionableObject *p, bool add);  // 0xb70340
   void SetPosition(float x_, float y_) {
     x = x_;
     y = y_;
     MarkMoved();
   }
 
-private:
-  char pad8[0x10];
 public:
   bool visible;              // +0x18
-private:
-  char pad19[7];
+  bool unknown19;
   CBasePositionableObject *parent;          // +0x20
-  char pad28[0x14];
-public:
+  Children children;         // +0x28
+  bool unknown38;
   CVec2 size;                 // +0x3c
   CVec2 halfSize;             // +0x44
-private:
-  char pad4c[0x54];
-public:
+  int unknown4c, unknown50;
+  PositionMatrix matrix;     // +0x54
+  bool changed;              // +0x94
+  bool staysChanged;         // +0x95
+  int unknown98, unknown9c;
   int id;                    // +0xa0
-private:
-  char pada4[0xc];
-public:
+  int unknowna4;
+  void (*onDelete)();  // +0xa8
   float x, y;                // +0xb0
   float padb8;
   float angle;               // +0xbc, degrees

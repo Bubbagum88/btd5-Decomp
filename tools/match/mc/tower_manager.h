@@ -1,5 +1,6 @@
 // The towers of a battle. Method names are ours.
 #pragma once
+#include "path.h"
 #include <boost/shared_ptr.hpp>
 #pragma GCC visibility push(default)
 #include <boost/thread/mutex.hpp>
@@ -114,8 +115,13 @@ public:
 // Flying things. `passive` has the ones that a tower still has to be placed for.
 class CAircraftManager : public CTowerManager {
 public:
+  virtual ~CAircraftManager();                     // 0x70449c, not defined here: it keeps the table out
+  virtual void Add(CBaseTower *t);                 // 0x704228
+  virtual void AddPassive(CBaseTower *t);          // 0x704268
   void AddMade();                                  // 0x7042a8
   CPath *MakePath();                               // 0x704454
+
+  CSparseGraph graph;                              // +0xe8
 };
 // What a player who has Monkey Knowledge gets, by the kind of tower.
 struct Knowledge {
