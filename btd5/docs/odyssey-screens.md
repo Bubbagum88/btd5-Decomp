@@ -45,3 +45,4 @@ Addresses are image offsets. Sources: `tools/match/src/screen/`. The event data 
 - The "locked" text fades in over 0.5 s, 1 s late when asked to (0x502648).
 - Dragging (0x501d68): once the list may slide and nothing else is moving, a drag of 10 or more moves it sideways,
   kept between (0 or 150) minus its height at +0x210 and (0 or -150); past -300 counts as scrolled.
+- The time left (0x501184) is text 302 with the manager's time string (0x429fd4); a flag at +0x21f also writes text 310 across the panel.

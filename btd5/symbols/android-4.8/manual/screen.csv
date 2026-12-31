@@ -369,3 +369,4 @@ addr,name,level
 0x60908c,CBloonvasionScreen::MakeItem,named
 0x607458,CBloonvasionScreen::FillRewards,named
 0x501d68,COdysseyInfoPanel::UpdateTouches,named
+0x501184,COdysseyInfoPanel::UpdateTime,named

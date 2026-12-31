@@ -1,6 +1,7 @@
 // The panel beside the odyssey's path (COdysseyInfoPanel, its name is in the binary; member names are ours).
 // NEAR 0x501a64 _ZN17COdysseyInfoPanel6UpdateERKf
 // NEAR 0x501d68 _ZN17COdysseyInfoPanel13UpdateTouchesERKf
+// NEAR 0x501184 _ZN17COdysseyInfoPanel10UpdateTimeEv
 // Only the small methods are written; the constructor (0x4ff294), Build (0x4ffe6c), Fill (0x500730) and others aren't.
 // MATCH 0x4ffd7c _ZN17COdysseyInfoPanel5ClearEv
 // MATCH 0x501034 _ZN17COdysseyInfoPanelD2Ev
@@ -25,12 +26,18 @@ public:
   void UpdateTouches(const float &dt);             // 0x504e38, name is a guess
 };
 
+// The odyssey's manager, only what the panel calls.
+class COdysseyManager {
+public:
+  std::string GetTimeLeftText() const;             // 0x429fd4, name is a guess
+};
+
 class COdysseyInfoPanel : public CBasePositionableObject {
 public:
   virtual ~COdysseyInfoPanel();                    // 0x501034
   virtual void Update(const float &dt);            // 0x501a64
   void Clear();                                    // 0x4ffd7c
-  void UpdateItems();                              // 0x501184, name is a guess
+  void UpdateTime();                               // 0x501184, name is a guess
   bool IsBusy() const;                             // 0x501f9c
   void SetShown(bool on);                          // 0x5025e4
   void ParkList();                                 // 0x5025f8, name is a guess
@@ -41,7 +48,8 @@ public:
   void PlaceSigns();                               // 0x5026e0, name is a guess
 
   CGameSystemPointers *systems;                    // +0xc8
-  char padd0[0xe8 - 0xd0];
+  COdysseyManager *odyssey;                        // +0xd0
+  char padd8[0xe8 - 0xd8];
   boost::shared_ptr<CFont> font, smallFont;        // +0xe8
   CBasePositionableObject *back, *list;            // +0x108
   CBasePositionableObject *overlay, *unknown120;   // +0x118
@@ -50,7 +58,7 @@ public:
   CBasePositionableObject *unknown140, *glow, *unknown150;  // +0x140
   CBasePositionableObject *pulse;                  // +0x158
   CBasePositionableObject *ribbon, *stamp, *shade;  // +0x160
-  CBasePositionableObject *bottomSign;             // +0x178
+  CTextObject *bottomSign;                         // +0x178
   char pad180[0x198 - 0x180];
   COdysseyPathDisplay *path;                       // +0x198
   char pad1a0[0x1b8 - 0x1a0];
@@ -61,6 +69,7 @@ public:
   int listHeight;                                  // +0x210, name is a guess
   char pad214[0x21c - 0x214];
   bool held, sliding;                              // +0x21c
+  bool unknown21e, ends;                           // +0x21f, set when the odyssey has an end time (a guess)
   Vec2 lastTouch;                                  // +0x220
   int state;                                       // +0x228
   char pad22c[0x230 - 0x22c];
@@ -135,7 +144,7 @@ void COdysseyInfoPanel::Update(const float &dt) {
   if (glow) glow->UpdateAll(dt);
   if (overlay) overlay->UpdateAll(dt);
   path->Update(dt);
-  UpdateItems();
+  UpdateTime();
 }
 
 bool COdysseyInfoPanel::IsBusy() const { return state != 0 || path->IsStopped(); }
@@ -198,5 +207,16 @@ void COdysseyInfoPanel::UpdateTouches(const float &dt) {
       held = true;
       systems->touch->Reset();
     }
+  }
+}
+
+void COdysseyInfoPanel::UpdateTime() {
+  std::string left = odyssey->GetTimeLeftText().c_str();
+  bottomSign->SetText(StringHelper::Format(systems->loc->GetText(302, NULL), left.c_str()));
+  if (ends) {
+    std::string format = systems->loc->GetText(310, NULL).c_str();
+    std::string text = StringHelper::Format(format, left.c_str());
+    locked->SetWrap(CScreen::Instance()->width - 20, true);
+    locked->SetText(text);
   }
 }
