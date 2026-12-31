@@ -20,7 +20,7 @@
 // MATCH 0x407f40 _ZNSt6__ndk16vectorI15CGameRewardDataNS_9allocatorIS1_EEEC2ERKS4_
 // MATCH 0x408098 _ZN19CBloonvasionManager27GetRewardDataJSONFromStringENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x408220 _ZN19CBloonvasionManager12SetupSKUDataEv
-// MATCH 0x4085dc _ZN19JSON_PropertyReader12TryReadValueImEEbRT_RKNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x4085dc _ZN19JSON_PropertyReader12TryReadValueIlEEbRT_RKNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
 // MATCH 0x408794 _ZNK19CBloonvasionManager14GetSecondsLeftEv
 // MATCH 0x4088b4 _ZNK19CBloonvasionManager19GetSecondsLeftTodayEv
 // MATCH 0x4088e4 _ZNK19CBloonvasionManager19GetSecondsToNextTryEv
@@ -43,8 +43,8 @@
 // MATCH 0x409e34 _ZNSt6__ndk114__split_bufferINS_6vectorI15CGameRewardDataNS_9allocatorIS2_EEEERNS3_IS5_EEED2Ev
 // MATCH 0x409ef4 _ZNSt6__ndk16vectorI15CGameRewardDataNS_9allocatorIS1_EEE8__appendEm
 // MATCH 0x40a1cc _ZN5boost15optional_detail13optional_baseINSt6__ndk16vectorINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEENS7_IS9_EEEEE9constructERKSB_
-// MATCH 0x40a2e8 _ZN19JSON_PropertyReader9ReadValueImEEvRT_NSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
-// MATCH 0x40a434 _Z18GetValueFromObjectImEbPKNSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEERT_S7_
+// MATCH 0x40a2e8 _ZN19JSON_PropertyReader9ReadValueIlEEvRT_NSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEE
+// MATCH 0x40a434 _Z18GetValueFromObjectIlEbPKNSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEERT_S7_
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
@@ -256,7 +256,7 @@ json_spirit::mObject CBloonvasionManager::GetRewardDataJSONFromString(std::strin
   return out;
 }
 void CBloonvasionManager::SetupSKUData() {
-  json_spirit::mValue settings = CSkuSettings::Get()->GetValue("settings", true);
+  const json_spirit::mValue settings = CSkuSettings::Get()->GetValue("settings", true);
   if (settings.type() == json_spirit::obj_type) try {
     JSON_PropertyReader reader;
     reader.SetObject(settings.get_obj());
