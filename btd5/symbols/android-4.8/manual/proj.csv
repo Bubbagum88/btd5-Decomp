@@ -2089,3 +2089,12 @@ addr,name,level
 0x82decc,ScriptingSystem_array_dtor_2,named
 0x82dff0,ScriptingSystem_array_dtor_3,named
 0x745360,CreateApp,ported
+0x432adc,_GLOBAL__sub_I_SFXManager.cpp,ported
+0x433664,C_GameSFXManager::Instance,ported
+0x4336a0,C_GameSFXManager::Setup,ported
+0x4336c4,C_GameSFXManager::SetOn,ported
+0x433794,C_GameSFXManager::PlayEffect,ported
+0x4337fc,C_GameSFXManager::Play,ported
+0x4339fc,C_GameSFXManager::SetGroup,ported
+0x434104,C_GameSFXManager::MapEffects,ported
+0x4342a4,C_GameSFXManager::Find,ported
