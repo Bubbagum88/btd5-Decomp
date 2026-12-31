@@ -56,6 +56,7 @@ public:
   void SetLockSprite(int kind, SSpriteInfo *info, Vec2 at);  // 0x4eaaf4, name is a guess, shown while that kind is locked
   void SetIcon(SSpriteInfo *info);                 // 0x4eae9c, name is a guess
   void SetLooksEnabled(bool on);                   // 0x4ead30, name is a guess
+  virtual void vf21() {}                           // 0x4eae94, not traced
   char pad23d[0x2d8 - 0x23d];
   bool looksEnabled;                               // +0x2d8, name is a guess
   char pad2d9[7];

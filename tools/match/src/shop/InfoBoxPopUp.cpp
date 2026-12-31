@@ -2,6 +2,7 @@
 // MATCH 0x67423c _GLOBAL__sub_I_InfoBoxPopUp.cpp
 // MATCH 0x674788 _ZN17SInfoBoxPopUpDataC2Ev
 // MATCH 0x6748ac _ZN13CInfoBoxPopUpC2EP19CGameSystemPointers
+// MATCH 0x67494c _ZN13CInfoBoxPopUpD2Ev
 // MATCH 0x674950 _ZThn392_N13CInfoBoxPopUpD1Ev
 // MATCH 0x674958 _ZN13CInfoBoxPopUpD0Ev
 // MATCH 0x674970 _ZThn392_N13CInfoBoxPopUpD0Ev
@@ -33,6 +34,8 @@ extern const CColour kColourTitle;                 // 0xb851f8, name is a guess
 SInfoBoxPopUpData::SInfoBoxPopUpData()
     : title(0), colour(kColourTitle), unknown10("oetztype_44"), closeButton("Close"), text(0), textColour(255, 255, 255, 255),
       hasButton(false), delegate(0), icon(0), textWidth(0), textScale(0), textAlign(0), titleText(""), bodyText("") {}
+
+CInfoBoxPopUp::~CInfoBoxPopUp() {}
 
 CInfoBoxPopUp::CInfoBoxPopUp(CGameSystemPointers *systems)
     : CPopupScreenBase("InfoBoxPopUp", systems), button(0), unknown408(0) {

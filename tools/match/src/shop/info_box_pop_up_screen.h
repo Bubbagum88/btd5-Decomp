@@ -7,7 +7,7 @@
 class CInfoBoxPopUp : public CPopupScreenBase {
 public:
   CInfoBoxPopUp(CGameSystemPointers *systems);
-  virtual ~CInfoBoxPopUp() {}
+  virtual ~CInfoBoxPopUp();                         // 0x67494c
   void CloseAndReset();                            // name is a guess
   virtual void Draw();
   virtual void LoadAssets();
@@ -23,4 +23,5 @@ public:
 protected:
   CSpriteButton *button;                           // +0x400
   void *unknown408;
+  void *unknown410;
 };
