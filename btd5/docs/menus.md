@@ -58,3 +58,14 @@ All derive from `CPopupScreenBase` (`src/coop/popup.h`) and pass every button on
   for y as well (0x4fe6b0).
 * `CMasteryUnlockPopup` 0x68b060: one page for each mastery level from `before + 1` to `level`, with the texts
   `LOC_MASTERY_LEVEL_%d` and `LOC_MASTERY_LEVEL_%d_UNLOCKED`. Arrows only when more than one level was reached.
+* `CMapUnlockPopup` 0x6886a4: one page for each unlocked map of the bundle (`SMapUnlock`: kind, name). Init 0x688778 loads
+  `random_mission_map_thumbs` for kind 0 and `special_mission_map_thumbs` for kind 1 (it stops looking once it has both)
+  and adds the arrows for two or more maps. AddMaps 0x688a34 builds a page:
+  * kind 0 (track): picture `random_<map>_thumb`, title text 0xa4 with the track's name, then the difficulty text in the
+    difficulty's colour and the pack name `LOC_PACK_<Beginner|Intermediate|Advanced|Expert|Extreme>_CAPS` in white.
+  * kind 1 (special mission): picture `special_<map>_thumb`, title and description from the mission file.
+  * kind 2: picture `random_icon_shared`, texts 0x94 and 0x96, red title, no scroll picture.
+  Kinds 0 and 1 get `map_unlock_scroll_layout.json` behind; every page spins `spinning_flare.json`.
+* GetTrackTexts 0x689b38 reads `Assets/JSON/tracklist.json`: in `Tracks`, entry `[1]` is the id, `[2]` the name key and
+  `[0]` the pack; `DifficultyDescriptions` and `DifficultyColours` are indexed by the pack. GetMissionTexts 0x68a318 reads
+  `nk_title` and `nk_description` of `special_missions/<map>.mode`.

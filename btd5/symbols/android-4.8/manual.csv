@@ -6159,3 +6159,14 @@ addr,name,level
 0x6dc050,CTrackCard::~CTrackCard,documented
 0x6dc090,CTrackCard::~CTrackCard,documented
 0x6dc0d8,CTrackCard::Update,documented
+0x6886a4,CMapUnlockPopup::CMapUnlockPopup,documented
+0x688734,CMapUnlockPopup::~CMapUnlockPopup,documented
+0x688740,CMapUnlockPopup::~CMapUnlockPopup,documented
+0x688774,CMapUnlockPopup::Draw,documented
+0x688778,CMapUnlockPopup::Init,documented
+0x688a34,CMapUnlockPopup::AddMaps,documented
+0x689b30,CMapUnlockPopup::UpdateInput,documented
+0x689b34,CMapUnlockPopup::Update,documented
+0x689b38,CMapUnlockPopup::GetTrackTexts,documented
+0x68a318,CMapUnlockPopup::GetMissionTexts,documented
+0x68a63c,CMapUnlockPopup::Uninit,documented
