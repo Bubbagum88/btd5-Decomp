@@ -140,10 +140,6 @@ struct STowerUpgradeData : public IScreenData {
 struct SBloonSpawningData : public IScreenData {
   CBasePositionableObject *button;
 };
-struct SShopPopUpData : public SInfoBoxPopUpData {
-  int unknown110;
-  bool unknown114;
-};
 class CTowerUpgradeMenu : public CBloonsBaseScreen {
 public:
   char pad188[0x418];
@@ -578,7 +574,7 @@ void CGameHudScreen_Phone::UpdateInput(const float &dt) {
     livesRoot.SetScale(buyButton->GetScale());
     cashRoot.SetScale(buyButton->GetScale());
   }
-  if (slider) UpdateSlider(slider, dt);
+  if (slider) UpdateButtonTree(slider, dt);
   if (!hidden && !onRight) {
     if (towersButton->visible) {
       towersButton->Update(dt);
@@ -786,7 +782,7 @@ void CGameHudScreen_Phone::OnButton(CBaseButton *button, const SButtonEvent &eve
     SShopPopUpData data;
     data.colour = kColourGreen;
     data.unknown114 = true;
-    data.unknown110 = 2;
+    data.kind = 2;
     Add(CreateScreen("ShopPopUp", CScreen::Instance()->device, systems), &data, -1, 0);
     input->Reset();
   } else if (button->name == "Record") {

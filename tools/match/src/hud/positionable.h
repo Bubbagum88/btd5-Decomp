@@ -152,6 +152,7 @@ public:
     }
     return p;
   }
+  Children &GetChildren() { return children; }
   CBasePositionableObject *GetParent() const { return parent; }
   bool IsSeen() const {
     if (parent && !parent->IsSeen()) return false;

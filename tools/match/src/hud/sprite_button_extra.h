@@ -13,13 +13,13 @@ public:
   virtual void Update(const float &dt);            // 0x51aa98
 
   void SetIcon(Vec2 offset, SSpriteInfo *info, Vec2 scale);  // 0x51a8ac
-  void AddText(Vec2 at, const boost::shared_ptr<CFont> &font, const std::string &s, const CColour &colour, int anchorX,
-               int anchorY);                       // 0x51a958
+  void AddText(boost::shared_ptr<CFont> font, std::string s, Vec2 at, CColour colour, int anchorX, int anchorY);                       // 0x51a958
   void SetText(const std::string &s);              // 0x51aa80
   void SetAllScale(Vec2 s, bool withIcon);         // 0x51abd4
   void SetIconScale(Vec2 s);                       // 0x51ac20
   void SetVisible(bool on);                        // 0x51ac38
   void PlaceInCorner(int corner, bool narrow);     // 0x51ac50, 0 = top left, else top right
+  CTextObject *GetText() { return text; }
   void PlaceInCorner();                            // 0x51ac5c
 
 private:

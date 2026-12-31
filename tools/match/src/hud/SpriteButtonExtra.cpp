@@ -6,7 +6,7 @@
 // MATCH 0x51a878 _ZN18CSpriteButtonExtraD0Ev
 // MATCH 0x51a890 _ZThn264_N18CSpriteButtonExtraD0Ev
 // MATCH 0x51a8ac _ZN18CSpriteButtonExtra7SetIconE4Vec2P11SSpriteInfoS0_
-// MATCH 0x51a958 _ZN18CSpriteButtonExtra7AddTextE4Vec2RKN5boost10shared_ptrI5CFontEERKNSt6__ndk112basic_stringIcNS7_11char_traitsIcEENS7_9allocatorIcEEEERK7CColourii
+// MATCH 0x51a958 _ZN18CSpriteButtonExtra7AddTextEN5boost10shared_ptrI5CFontEENSt6__ndk112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE4Vec27CColourii
 // MATCH 0x51aa80 _ZN18CSpriteButtonExtra7SetTextERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x51aa98 _ZN18CSpriteButtonExtra6UpdateERKf
 // MATCH 0x51aab0 _ZThn264_N18CSpriteButtonExtra6UpdateERKf
@@ -48,7 +48,7 @@ void CSpriteButtonExtra::SetIcon(Vec2 offset, SSpriteInfo *info, Vec2 scale) {
   icon->SetScale(scale);
 }
 
-void CSpriteButtonExtra::AddText(Vec2 at, const boost::shared_ptr<CFont> &f, const std::string &s, const CColour &colour, int anchorX,
+void CSpriteButtonExtra::AddText(boost::shared_ptr<CFont> f, std::string s, Vec2 at, CColour colour, int anchorX,
                                  int anchorY) {
   font = f;
   text = new CTextObject(at, font, s);

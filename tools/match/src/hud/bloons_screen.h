@@ -8,9 +8,11 @@
 
 class CFont;
 class CBasePositionableObject;
-class CCoopAllyInfoSlider;
+class IButtonDelegate;
 class CGameSystemPointers;
 class CTextObject;
+// The enum's name is in the binary.
+enum SPRITE_ALIGNMENT { CENTRED, LEFT_EDGE, RIGHT_EDGE, TOP_EDGE, BOTTOM_EDGE };
 class CBloonsBaseScreen : public CBaseScreen {
 public:
   CBloonsBaseScreen(const std::string &name, CGameSystemPointers *s) : CBaseScreen(name), systems(s) {}
@@ -19,13 +21,22 @@ public:
   virtual void Uninit();                           // 0x598a94
   virtual void Draw();                             // 0x59b320
 
-  void UpdateSlider(CCoopAllyInfoSlider *slider, const float &dt);  // 0x598a98
+  // Names of the ones without a signature are guesses.
+  void UpdateButtonTree(CBasePositionableObject *object, const float &dt);  // 0x598a98, the buttons and decks below it too
+  class CSpriteButton *AddBackButton(IButtonDelegate *delegate, const std::string &name, bool back);  // 0x598b74, else a cross
+  CSpriteButton *AddHelpButton(IButtonDelegate *delegate, const std::string &name);  // 0x598d0c
+  class CPlayerCurrencyButton *AddTokensButton(IButtonDelegate *delegate, bool canBuy, int corner);  // 0x598f28
+  CPlayerCurrencyButton *AddMoneyButton(IButtonDelegate *delegate, bool canBuy, const std::string &name, bool narrow);  // 0x599980
+  void ShowNotEnoughMoney(CBaseScreen *on, IButtonDelegate *delegate, bool unknown);  // 0x59a094
+  void ShowNotEnoughTokens(CBaseScreen *on, IButtonDelegate *delegate);  // 0x59a488
+  int CountNewTracks(const std::string &file, const std::string &suffix);  // 0x59a8e8, new, open and never played
   // The signature is in the binary, except that the place is before the parent there.
   void SetupFontObject(CTextObject **text, CBasePositionableObject *parent, boost::shared_ptr<CFont> font, Vec2 at,
                        int anchorX, int anchorY, const std::string &s, CColour colour);  // 0x5a0050
-  // In the binary, with the numbers as SPRITE_ALIGNMENT.
+  // In the binary.
   void SetupButtonCentered(const std::string &name, class CSpriteButton **button, CBasePositionableObject *parent, Vec2 at,
-                           const std::string &texture, const std::string &sprite, int alignX, int alignY, bool scales);  // 0x59b0b0
+                           const std::string &texture, const std::string &sprite, SPRITE_ALIGNMENT alignX,
+                           SPRITE_ALIGNMENT alignY, bool scales);  // 0x59b0b0
   void SetupSprite(class CSprite **sprite, CBasePositionableObject *parent, Vec2 at, const std::string &texture,
                    const std::string &name, int alignX, int alignY);
   void SetupButton(const std::string &name, CSpriteButton **button, CBasePositionableObject *parent, Vec2 at,

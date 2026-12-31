@@ -355,6 +355,10 @@ public:
   float shopOffset;                                // +0x274, how far the tower shop is scrolled
   float agentsOffset, abilitiesOffset;             // +0x278, and the two lists of the ability bar
 };
+struct STrackProgress {
+  char pad0[0x20];
+  int plays;                                       // +0x20, a guess, 0 = the map counts as new
+};
 class CPlayerProfile {
 public:
   int GetInputMode() const;                        // 0x4a7d88, 1 = two buttons confirm, 2 = mouse
@@ -365,13 +369,16 @@ public:
   bool IsUpgradeUnlocked(const unsigned long &type, unsigned path, unsigned tier) const;  // 0x48a8c4
   bool HasAllUpgrades(const unsigned long &type) const;      // 0x4a5ed8, bought
   void Save(class CFileSystem *files, bool unknown1, bool unknown2);  // 0x48ab5c
+  struct STrackProgress *GetTrack(std::string track);  // 0x4a6598, or 0, name is a guess
   void SetUnlocking(unsigned long v) { unlocking = v; }
 
   char pad0[0x28];
   unsigned long level;                             // +0x28
   char pad30[0x178];
   unsigned long unlocking;                         // +0x1a8, the tower whose upgrades the player is buying
-  char pad1b0[0xf8];
+  char pad1b0[0x78];
+  unsigned long money, tokens;                     // +0x228
+  char pad238[0x70];
   bool showsTips;                                  // +0x2a8, a guess
   char pad2a9[0x44f];
   bool usesLevels;                                 // +0x6f8, the shop and the upgrades need levels and cash, a guess
