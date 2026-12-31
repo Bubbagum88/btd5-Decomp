@@ -62,10 +62,12 @@ public:
   CParticleEmitter(const Vec2 &position, SSpriteInfo *sprite, void *unknown);  // 0x81fc08
   ~CParticleEmitter();                             // 0x81fda4
   void Draw();                                     // 0x82074c
+  void Reload();                                   // 0x8207a8, name is a guess
+  void SetOwner(CBasePositionableObject *s) { owner = s; }
   void Update(const double &dt);                   // 0x81ff28
   void SetInterval(const float &seconds, bool randomStart);  // 0x820708
   bool Has(PARTICLES::CParticleModifier *m) const;  // 0x81fee8
-  void Add(PARTICLES::CParticleModifier *m) { modifiers.push_back(m); }
+  inline void Add(PARTICLES::CParticleModifier *m) { modifiers.push_back(m); }
   void SetPosition(const Vec2 &p) { position = p; }
   // Each value has a spread.
   void SetSpeed(const float &v, const float &s) { speed = v; speedSpread = s; }
@@ -81,6 +83,10 @@ public:
     unknownd0 = true;
   }
 
+  void SetEnds(bool on, float seconds) {
+    ends = on;
+    duration = seconds;
+  }
   void SetDuration(const float &seconds) {
     ends = true;
     duration = seconds;
@@ -114,7 +120,8 @@ public:
     char pad0[0x10];
     size_t count;
   } *particles;               // +0xe0
-  char pade8[0x10];
+  CBasePositionableObject *owner;  // +0xe8, not traced
+  char padf0[8];
 };
 
 class CGameSystemPointers;

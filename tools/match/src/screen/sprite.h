@@ -130,6 +130,7 @@ struct CSpriteTimeline {
   void Loop(bool children);                        // 0x74c940
   void LoopChildren(bool children);                // 0x74c8dc, name is a guess
   void SetStart(float time);                       // 0x74c83c, name is a guess
+  void Restart(bool children);                     // 0x74c800, name is a guess
   void Rewind() { SetTime(0, false); }
   bool IsPlaying() const { return state >= 1 && state <= 5; }
   float length, time;

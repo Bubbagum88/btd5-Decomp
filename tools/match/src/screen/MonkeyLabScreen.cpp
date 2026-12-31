@@ -2,11 +2,11 @@
 // Its cards come from Assets/JSON/ScreenDefinitions/MainMenu/LabShop.json, their levels from Assets/JSON/LabDefinitions.
 // MATCH 0x6924f8 _ZN16CMonkeyLabScreenC2EP19CGameSystemPointers
 // MATCH 0x6925dc _ZN16CMonkeyLabScreenD2Ev
-// NEAR  0x69261c _ZThn392_N16CMonkeyLabScreenD1Ev
-// NEAR  0x692660 _ZThn1032_N16CMonkeyLabScreenD1Ev
+// MATCH 0x69261c _ZThn392_N16CMonkeyLabScreenD1Ev
+// MATCH 0x692660 _ZThn1032_N16CMonkeyLabScreenD1Ev
 // MATCH 0x6926a0 _ZN16CMonkeyLabScreenD0Ev
-// NEAR  0x6926e8 _ZThn392_N16CMonkeyLabScreenD0Ev
-// NEAR  0x692734 _ZThn1032_N16CMonkeyLabScreenD0Ev
+// MATCH 0x6926e8 _ZThn392_N16CMonkeyLabScreenD0Ev
+// MATCH 0x692734 _ZThn1032_N16CMonkeyLabScreenD0Ev
 // MATCH 0x69277c _ZN16CMonkeyLabScreen4vf19Ev
 // MATCH 0x6927d8 _ZN16CMonkeyLabScreen3vf2Ev
 // MATCH 0x6929f0 _ZN16CMonkeyLabScreen4InitEP11IScreenData

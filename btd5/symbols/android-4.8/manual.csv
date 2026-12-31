@@ -2788,3 +2788,9 @@ addr,name,level
 0x695c44,CMonkeyLabScreen::OnTouch,documented
 0x695c6c,CMonkeyLabScreen::OnMiddle,documented
 0x696088,CMonkeyLabScreen::OnChildClosed,documented
+0x4f82ac,CMonkeyLabItem::CMonkeyLabItem,documented
+0x4f92a4,CMonkeyLabItem::SetLevel,documented
+0x4f9664,CMonkeyLabItem::SetPrice,documented
+0x4f97ec,CMonkeyLabItem::Draw,documented
+0x4f9814,CMonkeyLabItem::Update,documented
+0x4f986c,CMonkeyLabItem::PlayUnlock,documented

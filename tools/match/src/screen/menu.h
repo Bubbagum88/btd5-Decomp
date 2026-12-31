@@ -141,7 +141,7 @@ public:
   char pad2ac[0x2bd - 0x2ac];
   bool unknown2bd;
   bool closing;                                    // +0x2be, name is a guess
-  char pad2bf[0x340 - 0x2bf];
+  void *unknown2c0, *unknown2c8, *unknown2d0, *unknown2d8, *unknown2e0, *unknown2e8, *unknown2f0, *unknown2f8, *unknown300, *unknown308, *unknown310, *unknown318, *unknown320, *unknown328, *unknown330, *unknown338;
   CMainButton *closeButton;                        // +0x340
   char pad348[0x364 - 0x348];
   SLayout layout;                                  // +0x364

@@ -247,6 +247,7 @@ public:
 class CMasteryManager {
 public:
   bool Update();                                   // 0x418e00, a new level was reached; name is a guess
+  SSpriteInfo *GetMedal(int level, bool small);    // 0x41930c, name is a guess
 };
 struct SMasteryUnlockData : public IScreenData {
   SMasteryUnlockData(int level, int before) : level(level), before(before) {}

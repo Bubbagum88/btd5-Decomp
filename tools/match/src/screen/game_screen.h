@@ -1284,7 +1284,7 @@ public:
   char pad40[0x50 - 0x40];
   class CTransitions *sequencer;      // +0x50
   SPlatformInfo *platform;          // +0x58
-  char pad60[0x78 - 0x60];
+  void *unknown60, *unknown68, *unknown70;  // single members on purpose: an array here changes the thunks of the classes on top
   CConnection *connection;          // +0x78
   char pad80[0xa8 - 0x80];
   std::map<int, class CFriend *> *friends;  // +0xa8
@@ -1409,7 +1409,7 @@ public:
   virtual void button5();                          // 0x758658
   virtual void button6();                          // 0x75817c
   virtual void button7();                          // 0x75828c
-  char pad8[0x70 - 0x8];
+  void *delegate8, *delegate10, *delegate18, *delegate20, *delegate28, *delegate30, *delegate38, *delegate40, *delegate48, *delegate50, *delegate58, *delegate60, *delegate68;  // the same as in CBaseScreen: no arrays
 };
 class ITransitionLoader {
 public:
