@@ -474,6 +474,8 @@ struct RoundSeed {
 
 // The game a Bloon hunt starts with.
 struct SHunt {
+  bool HasMoved();                   // 0x42a12c, name is a guess
+  std::string GetMovedText();        // 0x42a224, name is a guess
   char pad0[4];
   int index;                         // +0x4, name is a guess
   char pad8[0x20 - 0x8];
@@ -615,7 +617,8 @@ public:
   char pad1a0[0x1b0 - 0x1a0];
   SCoopState *coop;                   // +0x1b0
   class CLateList *unknown1b8;        // +0x1b8, name not known
-  char pad1c0[0x1d0 - 0x1c0];
+  class CNews *news;                  // +0x1c0
+  char pad1c8[0x1d0 - 0x1c8];
   CBloonAbilityList *abilities;       // +0x1d0
   class CBossManager *bosses;         // +0x1d8, name not known
   class CBloonvasionManager *bloonvasion;  // +0x1e0
@@ -623,7 +626,8 @@ public:
   CMixNMatchManager *mixNMatch;       // +0x1f0
   CPreferredMonkeyManager *preferredMonkeys;  // +0x1f8
   CMonkeyTeamManager *monkeyTeams;    // +0x200
-  char pad208[0x218 - 0x208];
+  class CSubscriptions *subscriptions;  // +0x208, name is ours
+  char pad210[0x218 - 0x210];
   CProjectileSkinDataList *skins;     // +0x218
   class CTrackList *tracks, *coopTracks;  // +0x220
 };
@@ -677,6 +681,8 @@ struct SPartnerInfo {
 
 // What two of the seasonal events give in this game. Names from their managers, the fields' are ours.
 struct SPreferredMonkeyInfo {
+  SPreferredMonkeyInfo(std::string id = "")
+      : end(0), id(id), index(-1), unknown6c(false), towerDiscount(0), upgradeDiscount(0), unknown78(1), unknown7c(0) {}
   bool IsActive() const {
     return !id.empty() && index >= 0 && !towers.empty() && towers.begin()->second != 0 && !track.empty() && end != 0;
   }
@@ -701,6 +707,16 @@ struct SMonkeyTeamInfo {
   float towerDiscount, upgradeDiscount;  // +0x54
   float unknown5c;
 };
+// GameScreen.cpp doesn't know the classes of the events, the menus do.
+#ifdef KNOWS_EVENTS
+typedef CBTD5SpecialEvents::TheCrucibleEvent *TheCrucibleEventPtr;
+typedef CBTD5SpecialEvents::MixNMatchEvent *MixNMatchEventPtr;
+typedef CBTD5SpecialEvents::BossEvent *BossEventPtr;
+typedef CBTD5SpecialEvents::PreferredMonkeyEvent *PreferredMonkeyEventPtr;
+typedef CBTD5SpecialEvents::MonkeyTeamEvent *MonkeyTeamEventPtr;
+#else
+typedef void *TheCrucibleEventPtr, *MixNMatchEventPtr, *BossEventPtr, *PreferredMonkeyEventPtr, *MonkeyTeamEventPtr;
+#endif
 class CPlayerProfile;
 // What two events pay: Monkey Money, tokens and more, and two tables.
 struct SEventRewards {
@@ -733,7 +749,7 @@ public:
   char pad0[0x41];
   bool isRunning;                                           // +0x41, name is a guess
   SCrucibleInfo GetRunning(uint64_t time, std::string id);  // 0x43b3a4, name is a guess
-  void *FindRunning(std::string id);                        // 0x43ae80, name is a guess
+  TheCrucibleEventPtr FindRunning(std::string id);  // 0x43ae80, name is a guess
   SGameScreenPacket *BuildGamePacket(int cycle);            // 0x43cb2c
   void Update(const float &dt);                             // 0x43a744
   SEventRewards OnWon();                                     // 0x43c8a4
@@ -746,7 +762,7 @@ public:
   bool isRunning;                                           // +0x41, name is a guess
   SMixNMatchInfo GetRunning(uint64_t time, std::string id);  // 0x41b6bc, name is a guess
   void Update(const float &dt);                             // 0x41a628
-  void *FindRunning(std::string id);                        // 0x41b19c, name is a guess
+  MixNMatchEventPtr FindRunning(std::string id);  // 0x41b19c, name is a guess
   SGameScreenPacket *BuildGamePacket(int cycle, std::string track);  // 0x41d784
   SEventRewards OnWon();                                     // 0x41d4fc
 };
@@ -764,8 +780,10 @@ public:
   bool IsWaiting() const;                                   // 0x40cd9c, the next attack hasn't started
   CColour GetTextColour(int type);                          // 0x40cee8, name is a guess
   void Update(const float &dt);                             // 0x40b290
-  void *GetEvent() const;                                   // 0x40bbf4, a CBTD5SpecialEvents::BossEvent; name is a guess
-  char pad0[0x40];
+  BossEventPtr GetEvent() const;          // 0x40bbf4, name is a guess
+  char pad0[9];
+  bool hasOneBoss;                                          // +0x9, name is a guess
+  char pada[0x40 - 0xa];
   std::string name;                                         // +0x40
   char pad58[8];
   int level;                                                // +0x60, name is a guess
@@ -786,14 +804,14 @@ public:
   SPreferredMonkeyInfo GetInfo(int index, std::string id);  // 0x42e420
   SPreferredMonkeyInfo GetPreferredMonkeyInfo(uint64_t time, std::string id);  // 0x42e600, this name is in the binary, 0 = now
   void Update(const float &dt);                             // 0x42d138
-  void *FindRunning(std::string id);                  // 0x42d7f8, name is a guess
+  PreferredMonkeyEventPtr FindRunning(std::string id);  // 0x42d7f8, name is a guess
 };
 class CMonkeyTeamManager {
 public:
   SMonkeyTeamInfo GetInfo(int index, std::string id);       // 0x4208c8
   SMonkeyTeamInfo GetMonkeyTeamInfo(uint64_t time, std::string id);  // 0x420a54, this name is in the binary
   void Update(const float &dt);                             // 0x41f68c
-  void *FindRunning(std::string id);                  // 0x41fd4c, name is a guess
+  MonkeyTeamEventPtr FindRunning(std::string id);  // 0x41fd4c, name is a guess
 };
 
 // The numbers of the running game.
@@ -911,7 +929,16 @@ public:
   void OnRandomWon(int seed);                    // 0x4a6b7c
   Medals *GetTrack(std::string track);           // 0x4a6598
   bool HasBadge(const std::string &name);        // 0x4a6ef0
-  char pad0[0x28];
+  void SetVersion(int v) {
+    major = v / 10000;
+    v -= 10000 * major;
+    minor = v / 100;
+    v -= 100 * minor;
+    patch = v;
+  }
+  int GetVersion() const { return patch + minor * 100 + major * 10000; }  // name is a guess
+  char pad0[0x18];
+  int major, minor, patch;                       // +0x18, of the game that was started last
   size_t rank;                                   // +0x28
   Progress xp;                                   // +0x30
   char pad48[0x198 - 0x48];
@@ -932,10 +959,13 @@ public:
   std::vector<std::string> labs;                 // +0x300, what was bought in the lab
   char pad318[0x324 - 0x318];
   int unknown324;                                // +0x324, more than 0 = an achievement of the main menu
-  char pad328[0x348 - 0x328];
+  char pad328[0x340 - 0x328];
+  unsigned long savePrompted;                    // +0x340, seconds, when it last asked to save online; name is a guess
   unsigned long popped;                          // +0x348
   unsigned long unknown350, unknown358, unknown360, unknown368, unknown370, unknown378, unknown380;
-  char pad388[0x408 - 0x388];
+  char pad388[0x400 - 0x388];
+  unsigned gamesSinceAdvert;                     // +0x400, name is a guess
+  bool unknown404;
   int beginnerPlayed, intermediatePlayed;        // +0x408, maps with a medal; not traced
   int challengesWon;                             // +0x410
   // By CGameData::difficulty; names are guesses.
@@ -955,7 +985,9 @@ public:
   char pad451[0xb];
   int wonWeeklyThisWeek;          // +0x45c
   char pad460[4];
-  char pad464[0x4f0 - 0x464];
+  char pad464;
+  bool huntMovedShown;                           // +0x465, name is a guess
+  char pad466[0x4f0 - 0x466];
   int masteryPacks;                              // +0x4f0, how many packs of maps have their mastery mode
   bool masteryOn;                                // +0x4f4, as it was chosen last
   bool HasCollected(const std::vector<int> &levels) const {
@@ -967,7 +999,9 @@ public:
   long nextCollectDay;                           // +0x508, seconds
   long collectEventEnd;                 // +0x510, seconds
   std::string collectEvent;                      // +0x518
-  char pad530[0x560 - 0x530];
+  char pad530[0x548 - 0x530];
+  std::string bossEvent;                         // +0x548, the last one that was shown, as the next ones; names are guesses
+  void SetBossEvent(std::string id) { bossEvent = id; }
   unsigned long bossStart;                       // +0x560, server time of the attack that waits; name is a guess
   char pad568[0x570 - 0x568];
   int bossAttempt;                               // +0x570
@@ -994,12 +1028,12 @@ public:
   int huntCount;                                 // +0x648
   char pad64c[4];
   long nextHunt;                        // +0x650, seconds
-  char pad658[0x670 - 0x658];
+  std::string preferredMonkeyEvent;              // +0x658
   void SetPreferredMonkeyDone(int index) { preferredMonkeyDoneIndex = index; }
   void SetMonkeyTeamDone(int index) { monkeyTeamDoneIndex = index; }
   std::string preferredMonkeyDone;               // +0x670
   int preferredMonkeyDoneIndex;                  // +0x688
-  char pad68c[0x6a8 - 0x68c];
+  std::string monkeyTeamEvent;                   // +0x690
   std::string monkeyTeamDone;                    // +0x6a8
   int monkeyTeamDoneIndex;                       // +0x6c0
   char pad6c4[0x6f9 - 0x6c4];
@@ -1027,6 +1061,13 @@ public:
   bool SaveTo(CFileSystem *files, bool unknown2, bool unknown3);  // 0x48ab5c
   void SetViewedScreenHelp(const std::string &id, bool on);       // 0x476f9c
   bool HasSeen(const std::string &popup);        // 0x475d20
+  bool HasViewedEventInfo(const std::string &id) const;     // 0x475f10
+  void SetViewedEventInfo(const std::string &id, bool on);  // 0x4773bc
+  bool ShouldAskToSave(unsigned long minRank, unsigned short days, std::string help);  // 0x4a5698
+  bool HasPurchase(std::string product);         // 0x4a641c, name is a guess
+  void SetHuntMovedShown(bool on);               // 0x4a817c, name is a guess
+  int GetAdvertCount(const std::string &id);     // 0x4a7f9c, name is a guess
+  void CountAdvert(const std::string &id, int n);  // 0x4a7fd0, name is a guess
   bool HasAgents();                              // 0x4a5c78
   void SetCollectEventEnd();                     // 0x4a8f20, name is a guess
   void ResetHunt();                              // 0x4a916c, name is a guess
@@ -1227,7 +1268,7 @@ public:
   class CTextureManager *textures;  // +0x8
   char pad10[0x18 - 0x10];
   class CTouchInput *touch;         // +0x18
-  void *app;                        // +0x20, name is a guess
+  struct SVersion *app;                        // +0x20, name is a guess
   class CFontManager *fonts;        // +0x28
   CFileSystem *files;               // +0x30
   CBaseScreen *screens;             // +0x38, the one this is on

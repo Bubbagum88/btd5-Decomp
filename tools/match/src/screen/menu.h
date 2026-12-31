@@ -1,7 +1,7 @@
 // The menus: pop-ups with buttons on them. The class names are in the binary, the other names are ours.
 #pragma once
-#include "game_screen.h"
 #include "special_events.h"
+#include "game_screen.h"
 #include "logger.h"
 #include "string_helper.h"
 #include <boost/function.hpp>
@@ -35,10 +35,11 @@ extern CServerClock serverClock;                   // 0xbd88a0
 class CServerTime {
 public:
   CServerTime();                                   // 0x7f6700
-  static CServerTime *Get() {
+  static CServerTime *Get() {                      // 0x5e6084
     if (!instance) instance = new CServerTime;
     return instance;
   }
+  class NKCrossPromo *GetCrossPromo();             // 0x7f6a10
   unsigned long Now();                             // 0x7f6cf0
   static CServerTime *instance;                    // 0xbf9e20
   char pad0[0x90];

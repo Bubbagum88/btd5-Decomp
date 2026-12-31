@@ -111,6 +111,7 @@
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 #include "main_menu.h"
 #include "../profile/store_items.h"
+#include "../loaders/md5wrapper.h"
 #include "json_wrapper.h"
 #include "track_list.h"
 #include "analytics.h"
@@ -719,6 +720,321 @@ void CMainMenuScreen::DrawBeside(CBasePositionableObject *object, float by) {
   object->SetX(object->GetOwnPosition().x + by);
   object->Draw(1);
   object->SetX(x);
+}
+
+#define ADD_SCREEN(name, data) Add(GetScreenForParadigm(name, CScreen::Instance()->device, systems), data, -1, 0)
+#define FIND_EVENT(T, kind) dynamic_cast<CBTD5SpecialEvents::T *>(events->FindRunning(CBTD5SpecialEvents::kind, now))
+// What shows when the menu opens: the first of these that applies.
+void CMainMenuScreen::ShowPopUps(bool noAdverts) {
+  CheckMinimumVersion();
+  if (systems->subscriptions->HasAward()) {
+    ADD_SCREEN("FakeSubscriptionAwardScreen", 0);
+    return;
+  }
+  if (systems->profile->HasSeen("WelcomePopup4.8")) {
+    CSpecialEvents *events = CSpecialEvents::Get();
+    unsigned long now = CServerTime::Get()->Now();
+    CBTD5SpecialEvents::CollectibleEvent *collectible = FIND_EVENT(CollectibleEvent, kCollectible);
+    CBTD5SpecialEvents::BossEvent *boss = FIND_EVENT(BossEvent, kBoss);
+    CBTD5SpecialEvents::BloonHuntEvent *hunt = FIND_EVENT(BloonHuntEvent, kBloonHunt);
+    CBTD5SpecialEvents::BloonvasionEvent *bloonvasion = FIND_EVENT(BloonvasionEvent, kBloonvasion);
+    CBTD5SpecialEvents::PreferredMonkeyEvent *preferred = systems->preferredMonkeys->FindRunning("");
+    CBTD5SpecialEvents::TheCrucibleEvent *crucible = systems->crucible->FindRunning("");
+    CBTD5SpecialEvents::MixNMatchEvent *mixNMatch = systems->mixNMatch->FindRunning("");
+    CBTD5SpecialEvents::MonkeyTeamEvent *team = systems->monkeyTeams->FindRunning("");
+    std::string endedId = systems->profile->preferredMonkeyEvent;
+    CBTD5SpecialEvents::PreferredMonkeyEvent *ended = systems->preferredMonkeys->FindRunning(endedId);
+    SPreferredMonkeyInfo info;
+    if (ended) info = systems->preferredMonkeys->GetPreferredMonkeyInfo(ended->start, ended->id);
+
+    if (systems->profile->GetVersion() > app->number) {
+      CMoreGamesData data(systems->loc->GetText(94, 0), systems->loc->GetText(95, 0), GetStoreUrl(), 9);
+      ADD_SCREEN("MoreGames", &data);
+      systems->profile->SetVersion(systems->version->number);
+    } else if (systems->hunt->HasMoved() && !(systems->profile->huntMovedShown || systems->hunt->index > 1)) {
+      systems->profile->SetHuntMovedShown(true);
+      systems->profile->SaveTo(files, true, true);
+      SAlertScreenData data;
+      data.title = systems->loc->GetText(327, 0);
+      data.text = systems->hunt->GetMovedText();
+      ADD_SCREEN("AlertScreen", &data);
+    } else if (ended && info.unknown6c && (!preferred || preferred->id != ended->id) && !systems->profile->HasViewedEventInfo(ended->id + "_ended")) {
+      systems->profile->SetViewedEventInfo(ended->id + "_ended", true);
+      systems->profile->SaveTo(files, true, true);
+      std::string tower = ended->towers[0];
+      SProjectileSkinInfo *skin = systems->skins->GetSkinForTower(tower);
+      const SProduct *product = skin ? SProduct::Find(skin->product) : 0;
+      if (product && !systems->profile->HasPurchase(product->name)) {
+        CCompoundSprite *picture = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/UILayout/", skin->layout, true), 0);
+        picture->LoopFrom(0);
+        picture->SetPosition(Vec2(0, 85));
+        picture->SetAnchor(0, 4);
+        SInfoBoxPopUpData data;
+        data.title = loc->GetText(3030, 0);
+        data.text = loc->GetText(3034, 0);
+        data.textAt = Vec2(0, -35);
+        data.unknownc0 = 0;
+        data.picture = picture;
+        data.sheets.push_back("premium_store_building");
+        data.unknown48 = true;
+        data.unknown50 = loc->GetText(3040, 0);
+        data.unknown68 = static_cast<IButtonDelegate *>(this);
+        data.unknown70 = "go_to_skin_for_" + tower;
+        data.unknown88 = Vec2(0, 120);
+        ADD_SCREEN("InfoBoxPopUp", &data);
+      } else {
+        ShowPopUps(noAdverts);
+      }
+    } else {
+    if (collectible && collectible->id != systems->profile->GetCollectEvent()) {
+      systems->profile->ResetCollected();
+      systems->profile->collectEvent = collectible->id;
+      systems->profile->SaveTo(files, true, true);
+      SInfoBoxPopUpData data;
+      data.title = loc->GetText(collectible->title, 0);
+      data.text = loc->GetText(collectible->intro, 0);
+      data.textAt = Vec2(0, -35);
+      data.unknownc0 = 0;
+      CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr(collectible->introSheet, collectible->introTexture), false);
+      picture->SetPosition(Vec2(0, 128));
+      picture->SetAnchor(0, 4);
+      data.picture = picture;
+      data.sheets.push_back(collectible->introSheet);
+      ADD_SCREEN("InfoBoxPopUp", &data);
+      return;
+    }
+    if (crucible && !systems->profile->HasViewedEventInfo(crucible->id)) {
+      systems->profile->SetViewedEventInfo(crucible->id, true);
+      systems->profile->SaveTo(files, true, true);
+      SInfoBoxPopUpData data;
+      data.title = loc->GetText(3228, 0);
+      data.text = loc->GetText(3226, 0);
+      data.textAt = Vec2(0, -35);
+      data.unknownc0 = 0;
+      CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "crucible_image"), false);
+      picture->SetPosition(Vec2(0, 128));
+      picture->SetAnchor(0, 4);
+      data.picture = picture;
+      data.sheets.push_back(picture->GetSpriteInfo()->texture->name);
+      ADD_SCREEN("InfoBoxPopUp", &data);
+      return;
+    }
+    if (mixNMatch && !systems->profile->HasViewedEventInfo(mixNMatch->id)) {
+      if (!crucible) {
+        systems->profile->SetViewedEventInfo(mixNMatch->id, true);
+        systems->profile->SaveTo(files, true, true);
+        SInfoBoxPopUpData data;
+        data.title = loc->GetText(3238, 0);
+        data.text = loc->GetText(3236, 0);
+        std::string image = "mix_n_match_image";
+        if (mixNMatch->halloween) {
+          image = "trick_or_treat_image";
+          data.title = loc->GetText(3244, 0);
+          data.text = loc->GetText(3242, 0);
+        } else if (mixNMatch->christmas) {
+          image = "stocking_fillers_image";
+          data.title = loc->GetText(3250, 0);
+          data.text = loc->GetText(3248, 0);
+        }
+        data.textAt = Vec2(0, -35);
+        data.unknownc0 = 0;
+        CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", image), false);
+        picture->SetPosition(Vec2(0, 128));
+        picture->SetAnchor(0, 4);
+        data.picture = picture;
+        data.sheets.push_back(picture->GetSpriteInfo()->texture->name);
+        ADD_SCREEN("InfoBoxPopUp", &data);
+        return;
+      }
+    } else if (bloonvasion && !systems->profile->HasViewedEventInfo(bloonvasion->id)) {
+      if (!crucible && !mixNMatch) {
+        systems->profile->SetViewedEventInfo(bloonvasion->id, true);
+        systems->profile->SaveTo(files, true, true);
+        SInfoBoxPopUpData data;
+        data.title = loc->GetText(2992, 0);
+        data.text = loc->GetText(3080, 0);
+        data.textAt = Vec2(0, -35);
+        data.unknownc0 = 0;
+        CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("bloonvasion_icon", "bloonvasion_icon"), false);
+        picture->SetPosition(Vec2(0, 128));
+        picture->SetAnchor(0, 4);
+        data.picture = picture;
+        data.sheets.push_back(picture->GetSpriteInfo()->texture->name);
+        ADD_SCREEN("InfoBoxPopUp", &data);
+        return;
+      }
+    } else if (boss && !systems->profile->HasViewedEventInfo(boss->id) && systems->profile->rank > 24 && !systems->bosses->IsWaiting()) {
+      std::string id = boss->id;
+      systems->profile->SetViewedEventInfo(id, true);
+      systems->profile->SetBossEvent(id);
+      systems->profile->bossStart = now;
+      systems->profile->SaveTo(files, true, true);
+      std::string name = systems->bosses->name;
+      name = ToLower(name.c_str());
+      if (name != "") {
+        std::string key = StringHelper::Format("LOC_BOSS_INFO_%s", name.c_str());
+        std::string image = "multi_bosses";
+        std::string sheet = "boss_images";
+        if (systems->bosses->hasOneBoss) image = StringHelper::Format("%s_image", name.c_str());
+        SInfoBoxPopUpData data;
+        data.titleId = 3018;
+        data.textId = 3019;
+        data.textAt = Vec2(0, -35);
+        data.unknownc0 = 0;
+        CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr(sheet, image), false);
+        picture->SetPosition(Vec2(0, 123));
+        picture->SetAnchor(0, 4);
+        data.picture = picture;
+        ADD_SCREEN("InfoBoxPopUp", &data);
+      }
+      return;
+    } else if (hunt && systems->profile->rank >= hunt->rankUnlock && !systems->profile->HasViewedEventInfo(hunt->id)) {
+      systems->profile->SetHuntId(hunt->id);
+      systems->profile->SetViewedEventInfo(hunt->id, true);
+      systems->profile->SaveTo(files, true, true);
+      std::string type = hunt->bloonType.c_str();
+      SInfoBoxPopUpData data;
+      data.title = loc->GetText(StringHelper::Format("LOC_BLOONHUNTEVENT_INFOTITLE_%s", type.c_str()), 0);
+      data.text = loc->GetText(StringHelper::Format("LOC_BLOONHUNTEVENT_INFODESC_%s", type.c_str()), 0);
+      data.textAt = Vec2(0, -35);
+      data.unknownc0 = 0;
+      std::string image = StringHelper::Format("collection_%s", type.c_str());
+      CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("bloonhunt_sheet", image.c_str()), false);
+      picture->SetPosition(Vec2(0, 128));
+      picture->SetAnchor(0, 4);
+      data.picture = picture;
+      data.sheets.push_back("bloonhunt_sheet");
+      ADD_SCREEN("InfoBoxPopUp", &data);
+      return;
+    } else if (preferred && !systems->profile->HasViewedEventInfo(preferred->id)) {
+      systems->profile->SetViewedEventInfo(preferred->id, true);
+      systems->profile->preferredMonkeyEvent = preferred->id;
+      systems->profile->SaveTo(files, true, true);
+      SInfoBoxPopUpData data = GetEventInfo(systems, preferred);
+      ADD_SCREEN("InfoBoxPopUp", &data);
+      return;
+    } else if (team && !systems->profile->HasViewedEventInfo(team->id)) {
+      systems->profile->SetViewedEventInfo(team->id, true);
+      systems->profile->monkeyTeamEvent = team->id;
+      systems->profile->SaveTo(files, true, true);
+      SInfoBoxPopUpData data = GetEventInfo(systems, team);
+      ADD_SCREEN("InfoBoxPopUp", &data);
+      return;
+    }
+
+    if (!noAdverts && systems->profile->ShouldAskToSave(10, 30, "CloudPrompt")) {
+      SInfoBoxPopUpData data;
+      data.unknownb0 = 400;
+      data.unknownb4 = 170;
+      data.titleId = 115;
+      data.textId = 117;
+      data.textAt = Vec2(0, -40);
+      data.unknownc0 = 0;
+      data.unknown48 = true;
+      data.unknown50 = loc->GetText(3040, 0);
+      data.unknown68 = static_cast<IButtonDelegate *>(this);
+      data.unknown70 = "GotoSaveDataScreen";
+      data.unknown88 = Vec2(0, 40);
+      ADD_SCREEN("InfoBoxPopUp", &data);
+      touch->Reset();
+      CTracking::Get()->Send(CTrackingEvent("ShownPopup")
+                                 .Add("Popup", 10)
+                                 .Add("FromScreen", "MainMenu")
+                                 .Add("Rank", StringHelper::Format("%d", systems->profile->rank)),
+                             true, 0, 2);
+      systems->profile->SetViewedScreenHelp("CloudPrompt", true);
+      systems->profile->SaveTo(files, true, true);
+      systems->profile->savePrompted = serverClock.time / 1000;
+    } else if (systems->profile->gamesSinceAdvert >= 4) {
+      std::string key;
+      SPromo *promo = CServerTime::Get()->GetCrossPromo()->Find("landscape");
+      if (promo) {
+        CPromoData data;
+        data.unknown8 = "";
+        data.picture = promo->picture;
+        data.url = promo->url;
+        data.id = promo->id;
+        data.yes = loc->GetText(72, 0);
+        data.no = loc->GetText(73, 0);
+        md5wrapper md5;
+        std::string hash = md5.getHashFromString(promo->picture);
+        key = StringHelper::Format("CrossPromo_%d_%s", promo->id, hash.c_str());
+        if (!key.empty() && systems->profile->GetAdvertCount(key) < 2) {
+          ADD_SCREEN("PromoScreen", &data);
+          systems->profile->CountAdvert(key, 1);
+          systems->profile->gamesSinceAdvert = 0;
+          systems->profile->SaveTo(files, true, true);
+        }
+      } else {
+        CMoreGamesData data;
+        key = "BTD6Ad1.0";
+        SNewsFeed *feed = systems->news->Find(-4);
+        if (feed) {
+          data.title = feed->title.find("LOC_LOCAL_FEED_") != std::string::npos ? loc->GetText(feed->title, 0) : feed->title;
+          data.text = feed->text.find("LOC_LOCAL_FEED_") != std::string::npos ? loc->GetText(feed->text, 0) : feed->text;
+          data.url = feed->url.find("LOC_LOCAL_FEED_") != std::string::npos ? loc->GetText(feed->url, 0) : feed->url;
+          data.sheet = feed->picture;
+          if (!key.empty() && systems->profile->GetAdvertCount(key) < 2) {
+            ADD_SCREEN("MoreGames", &data);
+            systems->profile->CountAdvert(key, 1);
+            systems->profile->gamesSinceAdvert = 0;
+            systems->profile->SaveTo(files, true, true);
+          }
+        }
+      }
+    }
+    }
+  } else {
+    std::string image;
+    SInfoBoxPopUpData data;
+    data.unknownb0 = 400;
+    data.unknownb4 = 170;
+    float y;
+    int text;
+    if (!systems->profile->unknown404) {
+      image = "welcome_graphic";
+      data.unknownc0 = 1;
+      data.textAt = Vec2(-200, -36);
+      if (!systems->profile->GetFlag("SnowyBackyardTokenFix")) {
+        CPlayerProfile::Medals *medals = systems->profile->GetTrack("snowy_backyard");
+        if (medals) {
+          int tokens = 0;
+          if (medals->easy) tokens += 1;
+          if (medals->medium) tokens += 2;
+          if (medals->hard) tokens += 3;
+          if (medals->impoppable) tokens += 5;
+          systems->profile->GiveTokens(tokens);
+          systems->events->Dispatch(new CTokensUpdated(systems->profile->tokens));
+        }
+      }
+      y = 120;
+      text = 3118;
+    } else {
+      image = "welcome_graphic_release";
+      text = 3138;
+      data.unknownc0 = 0;
+      y = 148;
+      data.textAt = Vec2(0, -40);
+    }
+    systems->profile->SetFlag("SnowyBackyardTokenFix", true);
+    systems->profile->gamesSinceAdvert = 0;
+    systems->profile->SetViewedScreenHelp("WelcomePopup4.8", true);
+    systems->profile->SetVersion(systems->version->number);
+    systems->profile->SaveTo(files, true, true);
+    CSprite *picture = 0;
+    const char *name = image.c_str();
+    if (name[0]) {
+      picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("welcome_sheet", name), false);
+      picture->SetPosition(Vec2(0, y));
+      picture->SetScale(1, 1);
+      picture->SetAnchor(0, 4);
+    }
+    data.titleId = 74;
+    data.textId = text;
+    data.picture = picture;
+    ADD_SCREEN("InfoBoxPopUp", &data);
+    touch->Reset();
+  }
 }
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))

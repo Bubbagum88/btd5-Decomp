@@ -1306,7 +1306,7 @@ void CTrackSelectionScreen::UpdateTimers() {
     return;
   unsigned long now = CServerTime::Get()->Now();
   unsigned long clock = serverClock.time;
-  CBTD5SpecialEvents::BossEvent *boss = (CBTD5SpecialEvents::BossEvent *)bosses->GetEvent();
+  CBTD5SpecialEvents::BossEvent *boss = bosses->GetEvent();
   CBTD5SpecialEvents::CollectibleEvent *collectible = dynamic_cast<CBTD5SpecialEvents::CollectibleEvent *>(
       CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kCollectible, now));
   CBTD5SpecialEvents::BloonvasionEvent *invasion = dynamic_cast<CBTD5SpecialEvents::BloonvasionEvent *>(
@@ -2357,7 +2357,7 @@ void CTrackSelectionScreen::OnButton(CBaseButton *button, const SButtonEvent &ev
       }
     }
   } else if (name == "BossEvent") {
-    CBTD5SpecialEvents::BossEvent *boss = (CBTD5SpecialEvents::BossEvent *)bosses->GetEvent();
+    CBTD5SpecialEvents::BossEvent *boss = bosses->GetEvent();
     if (boss) {
       SBossFightPopUpData *data = new SBossFightPopUpData(boss->id, false);
       CBaseScreen *screen = GetScreenForParadigm("BossFightPopUp", CScreen::Instance()->device, systems);
@@ -2408,7 +2408,7 @@ void CTrackSelectionScreen::OnButton(CBaseButton *button, const SButtonEvent &ev
         }
       }
       if (showInfo) {
-        void *event = preferredMonkeys->FindRunning(info.id);
+        CBTD5SpecialEvents::PreferredMonkeyEvent *event = preferredMonkeys->FindRunning(info.id);
         SInfoBoxPopUpData data = GetEventInfo(systems, event);
         Add(GetScreenForParadigm("InfoBoxPopUp", CScreen::Instance()->device, systems), &data, -1, 0);
       }
@@ -2436,7 +2436,7 @@ void CTrackSelectionScreen::OnButton(CBaseButton *button, const SButtonEvent &ev
         }
       }
       if (showInfo) {
-        void *event = monkeyTeams->FindRunning(info.id);
+        CBTD5SpecialEvents::MonkeyTeamEvent *event = monkeyTeams->FindRunning(info.id);
         SInfoBoxPopUpData data = GetEventInfo(systems, event);
         Add(GetScreenForParadigm("InfoBoxPopUp", CScreen::Instance()->device, systems), &data, -1, 0);
       }

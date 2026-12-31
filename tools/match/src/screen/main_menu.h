@@ -4,7 +4,11 @@
 #include "track_selection.h"
 #include <set>
 
-class CTokensUpdated : public IEvent {};
+class CTokensUpdated : public IEvent {
+public:
+  CTokensUpdated(const unsigned long &t) : tokens(t) {}
+  unsigned long tokens;
+};
 class CRankUpdated : public IEvent {};
 class CCheckAchievementsEvent : public IEvent {};
 class NKSKUSettingsAvailableEvent : public IEvent {};
@@ -114,7 +118,7 @@ struct CMoreGamesData : public IScreenData {
   CMoreGamesData()
       : title(""), text(""), unknown38(0), url(""), unknown58(-1), at(0, 0), width(CScreen::Instance()->GetWidth() * 0.8333333f),
         unknown9c(true), unknown9d(true), unknown9e(false), unknown100(0), unknown108(0) {}
-  CMoreGamesData(const std::string &t, const std::string &x, const std::string &u, int k)
+  CMoreGamesData(std::string t, std::string x, std::string u, int k)
       : title(t), text(x), unknown38(0), url(u), unknown58(k), at(0, 0), width(CScreen::Instance()->GetWidth() * 0.8333333f),
         unknown9c(true), unknown9d(true), unknown9e(false), unknown100(0), unknown108(0) {}
   virtual ~CMoreGamesData();                       // 0x4fd0f0
@@ -178,6 +182,43 @@ template <class T> int Remove(std::vector<T> &from, T value, bool all) {  // 0x4
   return removed;
 }
 
+// Adverts for the other games.
+struct SPromo {                                    // names are guesses
+  int id;
+  char pad4[0x20 - 0x4];
+  std::string picture, url;                        // +0x20
+};
+class NKCrossPromo {
+public:
+  SPromo *Find(const std::string &kind);           // 0x7de04c, name is a guess
+};
+struct CPromoData : public IScreenData {
+  CPromoData() : unknown38(0), unknown90(0), unknown100(0) {}
+  std::string unknown8, unknown20;
+  void *unknown38;
+  std::string url;                                 // +0x40, the names are guesses
+  int id;                                          // +0x58
+  std::string picture;                             // +0x60
+  std::string unknown78;
+  void *unknown90, *unknown98;
+  std::string yes, no;                             // +0xa0, texts
+  std::string unknownd0, unknowne8;
+  void *unknown100;
+  struct SItem { std::string name; void *unknown18; };
+  std::vector<SItem> items;                        // +0x108
+};
+struct SNewsFeed {                                 // names are guesses
+  std::string title, text, picture, url;
+};
+class CNews {
+public:
+  SNewsFeed *Find(int id);                         // 0x3a6c0c, name is a guess
+};
+class CSubscriptions {
+public:
+  bool HasAward();                                 // 0x414188, name is a guess
+};
+
 class CMenuTask;
 boost::shared_ptr<CMenuTask> GetMenuTask(CGameSystemPointers *systems);  // 0x3a1810, name is a guess
 
@@ -232,7 +273,7 @@ public:
   CCompoundSpriteButton *CreateBuilding(const std::string &file, const std::string &kind, const std::string &name);  // 0x680430
   void LoopParts(CSprite *sprite, bool loop);      // 0x680864
   void DrawBeside(CBasePositionableObject *object, float by);  // 0x6809d4
-  bool ShowPopUps();                               // 0x680a58
+  void ShowPopUps(bool noAdverts);                 // 0x680a58
   void CreateOfferButton();                        // 0x6859a0
   bool IsBought(SMultiplier *offer);               // 0x686014
   int GetPopUpCount();                             // 0x686f08

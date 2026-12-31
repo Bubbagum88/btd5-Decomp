@@ -1,5 +1,6 @@
 // The seasonal events that the server switches on (Game/BTD5SpecialEvents.cpp and LiNK's CSpecialEvents).
 #pragma once
+#define KNOWS_EVENTS
 #include <set>
 #include <string>
 #include <vector>

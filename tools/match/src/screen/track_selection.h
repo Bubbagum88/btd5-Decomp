@@ -272,15 +272,16 @@ struct SInfoBoxPopUpData : public IScreenData {
   int textId;                                      // +0x40
   CColour textColour;                              // +0x44, white
   bool unknown48;
-  std::string unknown50;
-  void *unknown68;
-  std::string unknown70;
-  void *unknown88;
+  std::string unknown50;                           // text of a second button
+  void *unknown68;                                 // who gets it
+  std::string unknown70;                           // its name
+  Vec2 unknown88;                                  // and place
   CSprite *picture;                                // +0x90
   std::vector<CSprite *> icons;                    // +0x98
-  void *unknownb0;
+  int unknownb0;
+  float unknownb4;
   Vec2 textAt;                                     // +0xb8, name is a guess
-  float unknownc0;
+  int unknownc0;
   std::string title, text;                         // +0xc8
   std::vector<std::string> sheets;                 // +0xf8
 };
