@@ -159,6 +159,7 @@ struct SBuyPopupData : public IScreenData {
   std::string unknown88;
 };
 void ShowNotEnoughMoney(CBloonsBaseScreen *screen, CBaseScreen *on, IButtonDelegate *delegate, bool unknown);  // 0x59a094, name is a guess
+void ShowNotEnoughTokens(CBloonsBaseScreen *screen, CBaseScreen *on, IButtonDelegate *delegate);  // 0x59a488, name is a guess
 // For the panel with the add-ons, which starts the game.
 struct SGameModeAddonScreenPacket : public IScreenData {
   virtual ~SGameModeAddonScreenPacket() {}         // 0x65c7c8

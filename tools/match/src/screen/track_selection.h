@@ -203,7 +203,8 @@ public:
   STrackInfo info;                                 // +0x350
   std::string unlockText;                          // +0x428
   Vec3 colour;                                     // +0x440
-  char pad44c[2];
+  bool isLocked;                                   // +0x44c, name is a guess
+  bool unknown44d;
   bool unlocking;                                  // +0x44e, name is a guess
   bool touched;                                    // +0x44f
   bool isCollectible, isHunt;                      // +0x450
@@ -222,15 +223,57 @@ public:
 #undef V
   virtual SBuildingInfo *GetInfo(std::string file);  // slot 3
 };
+class CMasteryManager {
+public:
+  bool Update();                                   // 0x418e00, a new level was reached; name is a guess
+};
+struct SMasteryUnlockData : public IScreenData {
+  SMasteryUnlockData(int level, int before) : level(level), before(before) {}
+  int level, before;
+};
+struct SMapUnlock {
+  SMapUnlock() { kind = 0; }
+  int kind;
+  std::string map;                                 // +0x8
+};
+struct SMapUnlockBundleData : public IScreenData {
+  virtual ~SMapUnlockBundleData() {}               // 0x690484
+  std::vector<SMapUnlock> maps;
+};
 struct SInfoBoxPopUpData : public IScreenData {
   SInfoBoxPopUpData();                             // 0x674788
   virtual ~SInfoBoxPopUpData();                    // 0x59a354
-  void *pad8[(0x90 - 0x8) / 8];
+  int titleId;                                     // +0x8, of texts
+  void *pad10[(0x40 - 0x10) / 8];
+  int textId;                                      // +0x40
+  void *pad48[(0x90 - 0x48) / 8];
   CSprite *picture;                                // +0x90
   void *pad98[(0xb8 - 0x98) / 8];
-  Vec3 textAt;                                     // +0xb8, name is a guess
+  Vec2 textAt;                                     // +0xb8, name is a guess
+  float unknownc0;
   std::string title, text;                         // +0xc8
   std::vector<std::string> sheets;                 // +0xf8
+};
+SInfoBoxPopUpData GetEventInfo(CGameSystemPointers *systems, void *event);  // 0x684638, name is a guess
+struct SBossFightPopUpData : public IScreenData {
+  SBossFightPopUpData(std::string id, bool unknown);  // 0x60b0b4
+  void *pad8[4];
+};
+struct SAlertScreenData : public IScreenData {
+  SAlertScreenData() : delegate(0), unknown40(0), unknown48(0) {}
+  virtual ~SAlertScreenData() {}                   // 0x609a50
+  void *delegate;
+  std::string text, title;                         // +0x10
+  void *unknown40, *unknown48;
+  std::string unknown50;
+};
+struct ScriptedScreenData : public IScreenData {
+  std::string script;
+};
+class ScriptedScreen : public CBloonsBaseScreen {
+public:
+  ScriptedScreen(CGameSystemPointers *s);          // 0x59dbb8
+  char pad190[0x468 - 0x188];
 };
 class CBloonvasionScreen : public CBloonsBaseScreen {
 public:

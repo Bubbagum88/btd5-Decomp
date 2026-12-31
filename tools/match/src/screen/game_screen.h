@@ -582,7 +582,7 @@ public:
   CTowerManager *aircraft;            // +0x108
   class CSparkList *unknown110;       // +0x110, name not known
   SHunt *hunt;                        // +0x118
-  char pad120[0x128 - 0x120];
+  class CMasteryManager *mastery;     // +0x120
   class CEffectList *unknown128;      // +0x128, name not known
   char pad130[0x138 - 0x130];
   CTowerFactory *towerFactory;        // +0x138
@@ -710,11 +710,13 @@ struct SMixNMatchInfo {
   std::string id;                      // +0x70
   int index;                           // +0x88
 };
+class SGameScreenPacket;
 class CTheCrucibleManager {
 public:
   void ApplyPlinthBoost(CBaseTower *tower, CBaseTower *hero);  // 0x43cf48
   SCrucibleInfo GetInfo(int index, std::string id);         // 0x43b1f0
   SCrucibleInfo GetRunning(uint64_t time, std::string id);  // 0x43b3a4, name is a guess
+  SGameScreenPacket *BuildGamePacket(int cycle);            // 0x43cb2c
   void Update(const float &dt);                             // 0x43a744
   SEventRewards OnWon();                                     // 0x43c8a4
 };
@@ -724,6 +726,7 @@ public:
   SMixNMatchInfo GetRunning(uint64_t time, std::string id);  // 0x41b6bc, name is a guess
   void Update(const float &dt);                             // 0x41a628
   void *FindRunning(std::string id);                        // 0x41b19c, name is a guess
+  SGameScreenPacket *BuildGamePacket(int cycle, std::string track);  // 0x41d784
   SEventRewards OnWon();                                     // 0x41d4fc
 };
 class CBloonvasionManager {
@@ -737,12 +740,15 @@ public:
   bool IsWaiting() const;                                   // 0x40cd9c, the next attack hasn't started
   CColour GetTextColour(int type);                          // 0x40cee8, name is a guess
   void Update(const float &dt);                             // 0x40b290
+  void *GetEvent() const;                                   // 0x40bbf4, a CBTD5SpecialEvents::BossEvent; name is a guess
   char pad0[0x40];
   std::string name;                                         // +0x40
   char pad58[8];
   int level;                                                // +0x60, name is a guess
   char pad64[0xc8 - 0x64];
   int type;                                                 // +0xc8
+  char padcc[0xd8 - 0xcc];
+  unsigned long length;                                     // +0xd8, of an attack, milliseconds
   std::string GetId();                                      // 0x40bb84
   void OnWon();                                             // 0x40ccbc
 };
@@ -927,7 +933,9 @@ public:
   long nextCollectDay;                           // +0x508, seconds
   long collectEventEnd;                 // +0x510, seconds
   std::string collectEvent;                      // +0x518
-  char pad530[0x570 - 0x530];
+  char pad530[0x560 - 0x530];
+  unsigned long bossStart;                       // +0x560, server time of the attack that waits; name is a guess
+  char pad568[0x570 - 0x568];
   int bossAttempt;                               // +0x570
   int bossIndex;                                 // +0x574
   char pad578[0x590 - 0x578];
@@ -966,6 +974,10 @@ public:
   bool GivesCollectibles(const std::string &track);  // 0x4a8928, name is a guess
   bool HasHunt(const std::string &track);        // 0x4a9194, name is a guess
   void UpdateCollectDay();                       // 0x4a90e8, name is a guess
+  void ResetCollected();                         // 0x4a9104, name is a guess
+  bool HasViewedMapUnlock(const std::string &id) const;     // 0x475b30
+  void SetViewedMapUnlock(const std::string &id, bool on);  // 0x476b7c
+  std::string GetCollectEvent() const { return collectEvent; }
   bool IsPreferredMonkeyDone(const std::string &id, int index);  // 0x4a8598, name is a guess, and the next three
   bool IsCrucibleDone(const std::string &id, int index);         // 0x4a866c
   bool IsMixNMatchDone(const std::string &id, int index);        // 0x4a8740
@@ -1082,6 +1094,7 @@ public:
   std::string GetText(unsigned id, const SLanguage *language);  // 0x7d5b10
   std::string GetText(const std::string &key, const SLanguage *language) const;  // 0x7d56e8
   const std::string *Find(const std::string &key, const SLanguage *language) const;  // 0x7d532c, name is a guess
+  std::string GetClockText(long seconds) const;  // 0x7d5ecc, its two biggest units; name is a guess
   const SLanguage *GetLanguage(std::string code, bool unknown);  // 0x7d3b1c, name is a guess
 };
 Vec2 Lerp(const Vec2 &a, const Vec2 &b, float t);  // 0x879b80
@@ -1429,7 +1442,7 @@ public:
 struct STimeStep {
   STimeStep() : seconds(0), unknown8(0), unknown10(false), now(time(0)), unknown20(0), unknown28(0) {}
   float seconds;
-  long unknown8;
+  double unknown8;
   bool unknown10;
   time_t now;
   long unknown20, unknown28;

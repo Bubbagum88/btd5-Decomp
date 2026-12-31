@@ -2118,3 +2118,7 @@ addr,name,level
 0x6ed184,CTrackSelectionScreen::UpdateEventButtons,documented
 0x6efcf4,CTrackSelectionScreen::AnimateButtons,documented
 0x6edccc,CTrackSelectionScreen::UpdateFixedStep,documented
+0x6ea79c,CTrackSelectionScreen::UpdateTimers,documented
+0x6ef2b0,CTrackSelectionScreen::ShowPopups,documented
+0x6f0f48,CTrackSelectionScreen::OnButton,documented
+0x6f4f8c,CTrackSelectionScreen::ShowCollectibleInfo,documented

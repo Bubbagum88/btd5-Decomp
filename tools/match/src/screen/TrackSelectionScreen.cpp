@@ -17,6 +17,7 @@
 // MATCH 0x6de288 _ZN21CTrackSelectionScreen4vf19Ev
 // MATCH 0x6de45c _ZN21CTrackSelectionScreen11DrawButtonsEv
 // MATCH 0x6ea41c _ZN21CTrackSelectionScreen17PlaceEventButtonsEv
+// MATCH 0x6ea79c _ZN21CTrackSelectionScreen12UpdateTimersEv
 // NEAR  0x6ebc04 _ZN21CTrackSelectionScreen19RefreshCollectiblesEb
 // MATCH 0x6ebd10 _ZN21CTrackSelectionScreen17RefreshBossButtonEb
 // MATCH 0x6ec2fc _ZN21CTrackSelectionScreen11RefreshHuntEb
@@ -27,12 +28,16 @@
 // MATCH 0x6ed184 _ZN21CTrackSelectionScreen18UpdateEventButtonsERKf
 // MATCH 0x6ed868 _ZN21CTrackSelectionScreen4vf18ERK9STimeStep
 // NEAR  0x6edccc _ZN21CTrackSelectionScreen15UpdateFixedStepERKf
+// MATCH 0x6ef2b0 _ZN21CTrackSelectionScreen10ShowPopupsEv
 // MATCH 0x6efb5c _ZNSt6__ndk1eqINS_9allocatorIcEEEEbRKNS_12basic_stringIcNS_11char_traitsIcEET_EES9_
 // MATCH 0x6efc14 _ZN21CTrackSelectionScreen14ScrollToTargetERKf
 // MATCH 0x6efcf4 _ZN21CTrackSelectionScreen14AnimateButtonsERKf
 // MATCH 0x6f08b0 _ZN21CTrackSelectionScreen15OpenBloonvasionEv
 // MATCH 0x6f0b48 _ZN21CTrackSelectionScreen6UninitEv
+// MATCH 0x6f0f48 _ZN21CTrackSelectionScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x6f27c8 _ZN21CTrackSelectionScreen10SetMasteryEb
+// MATCH 0x6f2888 _ZN18ScriptedScreenDataD2Ev
+// MATCH 0x6f28a8 _ZThn400_N21CTrackSelectionScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x6f3008 _ZN21CTrackSelectionScreen10IsPlayableE10STrackInfob
 // MATCH 0x6f3518 _ZN21CTrackSelectionScreen4vf10Ev
 // MATCH 0x6f3800 _ZN21CTrackSelectionScreen8ShowPackERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi4Vec3
@@ -51,13 +56,14 @@
 // MATCH 0x6f4a58 _ZN21CTrackSelectionScreen3vf9Ev
 // MATCH 0x6f4a5c _ZN21CTrackSelectionScreen4vf11Ev
 // MATCH 0x6f4ba0 _ZN21CTrackSelectionScreen13OnChildClosedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
-// NEAR  0x6f4f8c _ZN21CTrackSelectionScreen19ShowCollectibleInfoEv
+// MATCH 0x6f4f8c _ZN21CTrackSelectionScreen19ShowCollectibleInfoEv
 // MATCH 0x6f53a0 _ZN9CObserverI17CBossUpdatedEventE7ReceiveEP6IEventPb
 // MATCH 0x6f53e0 _ZN9CObserverI17CBossUpdatedEventE11ManagerGoneEv
 // MATCH 0x6f53e8 _ZN9CObserverI17CBossUpdatedEventE2OnEPS0_
 // MATCH 0x6f53ec _ZN9CObserverI29CollectibleRewardIndexUpdatedE7ReceiveEP6IEventPb
 // MATCH 0x6f542c _ZN9CObserverI29CollectibleRewardIndexUpdatedE11ManagerGoneEv
-// MATCH 0x6f5468 _ZN5boost6detail18sp_counted_impl_pdIPNS_2io18basic_altstringbufIcNSt6__ndk111char_traitsIcEENS4_9allocatorIcEEEENS2_22basic_oaltstringstreamIcS6_S8_E5No_OpEED0Ev
+// MATCH 0x6f5438 _ZN18ScriptedScreenDataD0Ev
+// MATCH 0x6f5468 _ZN18SMasteryUnlockDataD0Ev
 // NEAR  0x6f546c _ZN23CCenterDistScrollSorter4SortERKNSt6__ndk16vectorIP17CBaseScrollerItemNS0_9allocatorIS3_EEEERNS1_IjNS4_IjEEEE
 // MATCH 0x6f5720 _ZN14IScrollerOrderD2Ev
 // MATCH 0x6f5724 _ZN23CCenterDistScrollSorterD0Ev
@@ -164,6 +170,7 @@ public:
   void ScrollToPack(int pack);                     // 0x6f43c8
   bool IsUnlocked(STrackInfo info) { return IsUnlocked(info.track, info.pack, info.index, info.requirement, info.towers, info.rank); }
   void ShowCollectibleInfo();                      // 0x6f4f8c
+  bool IsCoop() const { return coop; }
   CMapSelectItem *GetItem(int i) const { return dynamic_cast<CMapSelectItem *>(scroller->GetItem(i)); }
 
   CBossManager *bosses;                            // +0x240
@@ -384,6 +391,165 @@ void CTrackSelectionScreen::PlaceEventButtons() {
   }
   if (teamButton)
     teamButton->SetPosition(Vec2(GetEventButtonX(), y));
+}
+
+void CTrackSelectionScreen::UpdateTimers() {
+  if (!collectibleButton && !bossButton && !huntButton && !preferredButton && !teamButton &&
+      crucibleId == "" && crucibleIndex == -1 && mixNMatchId == "" && mixNMatchIndex == -1)
+    return;
+  unsigned long now = CServerTime::Get()->Now();
+  unsigned long clock = serverClock.time;
+  CBTD5SpecialEvents::BossEvent *boss = (CBTD5SpecialEvents::BossEvent *)bosses->GetEvent();
+  CBTD5SpecialEvents::CollectibleEvent *collectible = dynamic_cast<CBTD5SpecialEvents::CollectibleEvent *>(
+      CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kCollectible, now));
+  CBTD5SpecialEvents::BloonvasionEvent *invasion = dynamic_cast<CBTD5SpecialEvents::BloonvasionEvent *>(
+      CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kBloonvasion, now));
+  CBTD5SpecialEvents::BloonHuntEvent *hunt = dynamic_cast<CBTD5SpecialEvents::BloonHuntEvent *>(
+      CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kBloonHunt, now));
+  CBTD5SpecialEvents::TheCrucibleEvent *crucibleEvent = dynamic_cast<CBTD5SpecialEvents::TheCrucibleEvent *>(
+      CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kTheCrucible, now));
+  CBTD5SpecialEvents::MixNMatchEvent *mix = dynamic_cast<CBTD5SpecialEvents::MixNMatchEvent *>(
+      CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kMixNMatch, now));
+  CBTD5SpecialEvents::PreferredMonkeyEvent *preferred = dynamic_cast<CBTD5SpecialEvents::PreferredMonkeyEvent *>(
+      CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kPreferredMonkey2, now));
+  if (!preferred)
+    preferred = dynamic_cast<CBTD5SpecialEvents::PreferredMonkeyEvent *>(
+        CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kPreferredMonkey, now));
+  CBTD5SpecialEvents::MonkeyTeamEvent *team = dynamic_cast<CBTD5SpecialEvents::MonkeyTeamEvent *>(
+      CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kMonkeyTeam, now));
+  bool bossSoon = false, collectibleSoon = false, huntSoon = false, preferredSoon = false, teamSoon = false;
+  bool crucibleSoon = false, mixSoon = false;
+  if (boss && bossButton) {
+    bool isWaiting = bosses->IsWaiting();
+    std::string text = "";
+    unsigned long next = profile->bossStart;
+    unsigned long left = boss->end > now ? (boss->end - now) / 1000 : 0;
+    if (!isWaiting) next += bosses->length;
+    unsigned long until = (next - now) / 1000;
+    if (until > left) {
+      until = left;
+      unknown535 = isWaiting;
+    }
+    if (isWaiting) {
+      text = StringHelper::Format("%s", systems->loc->GetClockText(until).c_str());
+      bossText->SetText(systems->loc->GetText(0xbc9, 0));
+    } else {
+      bossText->SetText(systems->loc->GetText(0xbba, 0));
+      if (until < 60)
+        text = systems->loc->GetText(0xbc5, 0);
+      else
+        text = "";
+    }
+    if (unknown535) {
+      boss648->SetText("");
+      boss648->visible = false;
+      boss650->visible = false;
+    } else {
+      if (boss648) {
+        boss648->SetText(text);
+        boss648->visible = isWaiting;
+      }
+      if (boss650) boss650->visible = isWaiting;
+      bossSoon = until < 3600;
+    }
+  }
+  long seconds = clock / 1000;
+  if (collectible && collectibleButton) {
+    collectibleOn = true;
+    if (!collectible->usesDailyMaps) {
+      long next = profile->collectEventEnd;
+      collectibleTimer->SetVisible(next > seconds);
+      if (next > seconds) {
+        int left = std::max((int)(next - seconds), 0);
+        collectibleTimer->SetText(loc->GetClockText(left));
+        collectibleSoon = left < 3600;
+      }
+    }
+  } else {
+    collectibleOn = false;
+  }
+  bloonvasionOn = invasion != 0;
+  if (crucibleEvent) {
+    crucibleOn = true;
+    int end = crucible->GetRunning(0, "").end / 1000;
+    int left = end - (int)(now / 1000);
+    crucibleSoon = left < 3600;
+  } else {
+    crucibleOn = false;
+  }
+  if (mix) {
+    mixNMatchOn = true;
+    int end = mixNMatch->GetRunning(0, "").end / 1000;
+    int left = end - (int)(now / 1000);
+    mixSoon = left < 3600;
+  } else {
+    mixNMatchOn = false;
+  }
+  if (hunt && huntButton) {
+    huntOn = true;
+    long next = profile->nextHunt;
+    huntTimer->SetVisible(next > seconds);
+    if (next > seconds) {
+      unsigned long untilEnd = hunt->end > now ? (hunt->end - now) / 1000 : 0;
+      int left = std::max((int)(next - seconds), 0);
+      if (left < untilEnd) {
+        huntTimer->SetText(loc->GetClockText(left));
+        huntAvailable = false;
+        huntSoon = left < 3600;
+      } else {
+        huntOn = false;
+        huntAvailable = false;
+        RefreshHunt(false);
+      }
+    } else {
+      huntAvailable = true;
+    }
+  } else {
+    huntOn = false;
+  }
+  if (preferred && preferredButton) {
+    preferredMonkeyOn = true;
+    SPreferredMonkeyInfo info = preferredMonkeys->GetInfo(preferredIndex, preferredId);
+    if (profile->IsPreferredMonkeyDone(preferredId, preferredIndex)) {
+      bool changes = info.end < preferred->end;
+      if (changes) {
+        preferredTimer->visible = true;
+        int end = preferredMonkeys->GetPreferredMonkeyInfo(0, "").end / 1000;
+        int left = std::max(end - (int)(now / 1000), 0);
+        preferredTimer->SetText(loc->GetClockText(left));
+        preferredSoon = left < 3600;
+      } else {
+        preferredMonkeyOn = false;
+        RefreshPreferredMonkey(false);
+      }
+    } else {
+      preferredTimer->visible = false;
+    }
+  } else {
+    preferredMonkeyOn = false;
+  }
+  if (team && teamButton) {
+    monkeyTeamOn = true;
+    SMonkeyTeamInfo info = monkeyTeams->GetInfo(teamIndex, teamId);
+    if (profile->IsMonkeyTeamDone(teamId, teamIndex)) {
+      bool changes = info.end < team->end;
+      if (changes) {
+        teamTimer->visible = true;
+        int end = monkeyTeams->GetMonkeyTeamInfo(0, "").end / 1000;
+        int left = std::max(end - (int)(now / 1000), 0);
+        teamTimer->SetText(loc->GetClockText(left));
+        teamSoon = left < 3600;
+      } else {
+        monkeyTeamOn = false;
+        RefreshMonkeyTeam(false);
+      }
+    } else {
+      teamTimer->visible = false;
+    }
+  } else {
+    monkeyTeamOn = false;
+  }
+  timersEvery = bossSoon || collectibleSoon || huntSoon || preferredSoon || teamSoon || crucibleSoon || mixSoon ? 1 : 60;
 }
 
 void CTrackSelectionScreen::RefreshCollectibles(bool force) {
@@ -919,6 +1085,62 @@ void CTrackSelectionScreen::UpdateFixedStep(const float &dt) {
   }
 }
 
+// One pop-up at a time: the mastery mode, the event with collectibles, then the event maps that were unlocked.
+void CTrackSelectionScreen::ShowPopups() {
+  if ((unknown774 && unknown775) || screenCount) return;
+  bool show = !unknown774 && !IsCoop();
+  if (show) {
+    unknown774 = true;
+    int before = profile->masteryPacks;
+    if (systems->mastery->Update()) {
+      SMasteryUnlockData data(profile->masteryPacks, before);
+      Add(GetScreenForParadigm("MasteryUnlockPopupScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+    }
+    int packs = profile->masteryPacks;
+    if (masteryButton) masteryButton->SetLocked(1, packs == 0);
+    if (padlock) padlock->visible = packs == 0;
+    return;
+  }
+  CBTD5SpecialEvents::CollectibleEvent *event = dynamic_cast<CBTD5SpecialEvents::CollectibleEvent *>(
+      CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kCollectible, CServerTime::Get()->Now()));
+  if (event && event->id != profile->GetCollectEvent()) {
+    profile->ResetCollected();
+    profile->collectEvent = event->id;
+    profile->SaveTo(files, true, true);
+    SInfoBoxPopUpData data;
+    data.title = loc->GetText(event->title, 0);
+    data.text = loc->GetText(event->intro, 0);
+    data.unknownc0 = 0;
+    data.textAt = Vec2(0, -35);
+    CSprite *sprite = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr(event->introSheet, event->introTexture), false);
+    sprite->SetPosition(Vec2(0, 128));
+    sprite->SetAnchor(0, 4);
+    data.picture = sprite;
+    data.sheets.push_back(event->introSheet);
+    Add(GetScreenForParadigm("InfoBoxPopUp", CScreen::Instance()->device, systems), &data, -1, 0);
+    return;
+  }
+  unknown775 = true;
+  std::vector<SMapUnlock> maps;
+  for (unsigned i = 0; i < items.size(); i++) {
+    CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(i));
+    if (IsUnlocked(item->GetInfo())) {
+      if (item->GetPack() > 0 && !profile->HasViewedMapUnlock(item->GetTrack()) && !coop) {
+        profile->SetViewedMapUnlock(item->GetTrack(), true);
+        SMapUnlock map;
+        map.map = item->GetTrack();
+        maps.push_back(map);
+      }
+    }
+  }
+  if (!maps.empty()) {
+    profile->SaveTo(files, true, true);
+    SMapUnlockBundleData data;
+    data.maps = maps;
+    Add(GetScreenForParadigm("MapUnlockPopupScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+  }
+}
+
 // Moves what stands on the events' buttons.
 void CTrackSelectionScreen::AnimateButtons(const float &dt) {
   if (collectibleSprite) collectibleSprite->Update(dt);
@@ -1095,6 +1317,225 @@ void CTrackSelectionScreen::Uninit() {
     huntButton = 0;
   }
   STOP(transition6a0);
+}
+
+void CTrackSelectionScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
+  const std::string &name = button->name;
+  bool mastery = profile->masteryOn;
+  if (previousButton == button || nextButton == button) {
+    if (stats->open) return;
+    if (lastRefresh.unknown8 + 0.15f <= lastStep.unknown8) {
+      int from = scroller->middle;
+      if (scrolling) from = target;
+      from += previousButton == button ? -1 : 1;
+      int count = scroller->GetCount();
+      lastRefresh = lastStep;
+      from = std::max(from, 0);
+      target = from < count ? from : count - 1;
+      scrolling = true;
+    }
+  }
+  if (name == "Home") {
+    STransitionScreenData data;
+    data.screen = GetScreenForParadigm("MainMenuScreen", CScreen::Instance()->device, systems);
+    screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+  } else if (name == "Back") {
+    STransitionScreenData data;
+    data.screen = GetScreenForParadigm("MainMenuScreen", CScreen::Instance()->device, systems);
+    screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+  } else if (name == "Special") {
+  } else if (name == "Prev") {
+    if (scroller->middle != 0 && !scrolling) {
+      scrolling = true;
+      target = scroller->middle - 1;
+    }
+  } else if (name == "Next") {
+    if (scroller->middle != scroller->GetCount() - 1 && !scrolling) {
+      scrolling = true;
+      target = scroller->middle + 1;
+    }
+  } else if (name == "MonkeyMoney" && systems->platform->hasShop) {
+    ShowNotEnoughMoney(this, this, 0, true);
+  } else if (name == "Tokens" && systems->platform->hasShop) {
+    ShowNotEnoughTokens(this, this, 0);
+  } else if (name == "MasteryToggle" && !coop) {
+    if (profile->masteryPacks) {
+      if (masteryButton && lightOn) {
+        SetMastery(!profile->masteryOn);
+        touch->Reset();
+      }
+    } else {
+      CSprite *sprite = new CSprite(Vec2(0, -80), textures->GetSpriteInfoPtr("shared_sheet", "mastery_badge"), false);
+      SInfoBoxPopUpData data;
+      data.titleId = 2870;
+      data.textId = 2871;
+      data.picture = sprite;
+      Add(GetScreenForParadigm("InfoBoxPopUp", CScreen::Instance()->device, systems), &data, -1, 0);
+      touch->Reset();
+    }
+  } else if (name == "CollectibleEvent") {
+    CSpecialEvents *events = CSpecialEvents::Get();
+    unsigned long now = CServerTime::Get()->Now();
+    if (events->IsRunning(CBTD5SpecialEvents::kCollectible, now)) {
+      if (mastery) SetMastery(false);
+      ScriptedScreenData data;
+      data.script = "Assets/Scripts/collectionEvent_popup.lua";
+      Add(new ScriptedScreen(systems), &data, -1, 0);
+      touch->Reset();
+      int at = -1;
+      for (unsigned i = 0; i < items.size(); i++) {
+        CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(i));
+        if (profile->GivesCollectibles(item->GetTrack())) {
+          at = i;
+          break;
+        }
+      }
+      if (at != -1 && scroller->middle != at) {
+        target = at;
+        scrolling = true;
+        movingByItself = true;
+      }
+    }
+  } else if (name == "BloonvasionEvent") {
+    OpenBloonvasion();
+  } else if (name == "TheCrucibleEvent") {
+    SCrucibleInfo info = crucible->GetInfo(crucibleIndex, crucibleId);
+    if (info.IsActive() && CServerTime::Get()->Now() < info.end) {
+      if (profile->IsCrucibleDone(crucibleId, crucibleIndex)) {
+        SAlertScreenData data;
+        data.title = systems->loc->GetText(0xca2, 0);
+        data.text = systems->loc->GetText(0xca3, 0);
+        screens->Add(GetScreenForParadigm("AlertScreen", CScreen::Instance()->device, systems), &data, -2, 0);
+      } else {
+        if (mastery) SetMastery(false);
+        for (unsigned i = 0; i < items.size(); i++) {
+          CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(i));
+          if (item->GetTrack() == info.track) {
+            STransitionScreenData data;
+            data.screen = GetScreenForParadigm("GameScreen", CScreen::Instance()->device, systems);
+            data.data = crucible->BuildGamePacket(crucibleIndex);
+            data.unknown20 = dynamic_cast<ITransitionLoader *>(data.screen);
+            screens->Add(new CTransitionScreen(systems), &data, -1, 0);
+            break;
+          }
+        }
+      }
+    }
+  } else if (name == "MixNMatchEvent") {
+    SMixNMatchInfo info = mixNMatch->GetInfo(mixNMatchIndex, mixNMatchId);
+    if (info.IsActive() && CServerTime::Get()->Now() < info.end) {
+      if (profile->IsMixNMatchDone(mixNMatchId, mixNMatchIndex)) {
+        SAlertScreenData data;
+        data.title = systems->loc->GetText(0xca2, 0);
+        data.text = systems->loc->GetText(0xca9, 0);
+        if (info.unknown18)
+          data.text = systems->loc->GetText(0xcaf, 0);
+        else if (info.unknown19)
+          data.text = systems->loc->GetText(0xcb5, 0);
+        screens->Add(GetScreenForParadigm("AlertScreen", CScreen::Instance()->device, systems), &data, -2, 0);
+      } else {
+        if (mastery) SetMastery(false);
+        for (unsigned i = 0; i < items.size(); i++) {
+          CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(i));
+          if (item->GetTrack() == info.track) {
+            if (!item->isLocked) {
+              STransitionScreenData data;
+              data.screen = GetScreenForParadigm("GameScreen", CScreen::Instance()->device, systems);
+              data.data = mixNMatch->BuildGamePacket(mixNMatchIndex, info.track);
+              data.unknown20 = dynamic_cast<ITransitionLoader *>(data.screen);
+              screens->Add(new CTransitionScreen(systems), &data, -1, 0);
+            }
+            break;
+          }
+        }
+      }
+    }
+  } else if (name == "BossEvent") {
+    CBTD5SpecialEvents::BossEvent *boss = (CBTD5SpecialEvents::BossEvent *)bosses->GetEvent();
+    if (boss) {
+      SBossFightPopUpData *data = new SBossFightPopUpData(boss->id, false);
+      CBaseScreen *screen = GetScreenForParadigm("BossFightPopUp", CScreen::Instance()->device, systems);
+      if (screen) {
+        bossOpen = true;
+        Add(screen, data, -1, 0);
+      }
+    }
+  } else if (name == "BloonHuntEvent") {
+    CSpecialEvents *events = CSpecialEvents::Get();
+    unsigned long now = CServerTime::Get()->Now();
+    if (events->IsRunning(CBTD5SpecialEvents::kBloonHunt, now) && huntAvailable) {
+      if (mastery) SetMastery(false);
+      int at = -1;
+      for (unsigned i = 0; i < items.size(); i++) {
+        CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(i));
+        if (profile->HasHunt(item->GetTrack())) {
+          at = i;
+          break;
+        }
+      }
+      if (at != -1 && scroller->middle != at) {
+        target = at;
+        scrolling = true;
+        movingByItself = true;
+      }
+    }
+  } else if (name == "PreferredMonkeyEvent") {
+    SPreferredMonkeyInfo info = preferredMonkeys->GetInfo(preferredIndex, preferredId);
+    if (info.IsActive()) {
+      bool showInfo = profile->IsPreferredMonkeyDone(preferredId, preferredIndex);
+      if (!showInfo) {
+        if (mastery) SetMastery(false);
+        for (unsigned i = 0; i < items.size(); i++) {
+          CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(i));
+          if (item->GetTrack() == info.track) {
+            int at = i;
+            bool isThere = scroller->middle == at;
+            if (at != -1 && !isThere) {
+              target = at;
+              scrolling = true;
+              movingByItself = true;
+            } else if (at != -1 || isThere) {
+              showInfo = true;
+            }
+            break;
+          }
+        }
+      }
+      if (showInfo) {
+        void *event = preferredMonkeys->FindRunning(info.id);
+        SInfoBoxPopUpData data = GetEventInfo(systems, event);
+        Add(GetScreenForParadigm("InfoBoxPopUp", CScreen::Instance()->device, systems), &data, -1, 0);
+      }
+    }
+  } else if (name == "MonkeyTeamEvent") {
+    SMonkeyTeamInfo info = monkeyTeams->GetInfo(teamIndex, teamId);
+    if (info.IsActive()) {
+      bool showInfo = profile->IsMonkeyTeamDone(teamId, teamIndex);
+      if (!showInfo) {
+        if (mastery) SetMastery(false);
+        for (unsigned i = 0; i < items.size(); i++) {
+          CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(i));
+          if (item->GetTrack() == info.track) {
+            int at = i;
+            bool isThere = scroller->middle == at;
+            if (at != -1 && !isThere) {
+              target = at;
+              scrolling = true;
+              movingByItself = true;
+            } else if (at != -1 || isThere) {
+              showInfo = true;
+            }
+            break;
+          }
+        }
+      }
+      if (showInfo) {
+        void *event = monkeyTeams->FindRunning(info.id);
+        SInfoBoxPopUpData data = GetEventInfo(systems, event);
+        Add(GetScreenForParadigm("InfoBoxPopUp", CScreen::Instance()->device, systems), &data, -1, 0);
+      }
+    }
+  }
 }
 
 void CTrackSelectionScreen::SetMastery(bool on) {
@@ -1418,7 +1859,8 @@ void CTrackSelectionScreen::ShowCollectibleInfo() {
   SInfoBoxPopUpData data;
   data.title = loc->GetText(event->title, 0);
   data.text = loc->GetText(event->intro, 0);
-  data.textAt = Vec3(-35, -4, 0);
+  data.unknownc0 = 0;
+  data.textAt = Vec2(0, -35);
   CSprite *sprite = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr(event->introSheet, event->introTexture), false);
   sprite->SetPosition(Vec2(0, 128));
   sprite->SetAnchor(0, 4);

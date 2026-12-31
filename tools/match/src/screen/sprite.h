@@ -68,6 +68,7 @@ public:
   Vec2 GetScreenPosition() const;                // 0x4c96b0, the same without the depth; name is a guess
   void AddChild(CBasePositionableObject *o);     // 0x75c304
   char pad8[0x18 - 0x8];
+  void SetVisible(bool on) { visible = on; }
   bool visible;                                  // +0x18
   char pad19[0x44 - 0x19];
   float halfWidth, halfHeight;                   // +0x44
