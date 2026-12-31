@@ -198,7 +198,7 @@ std::vector<SRoundInfo> *CRoundFactory::Create(const json_spirit::mObject &objec
   return info;
 }
 
-CRound *CRoundFactory::Instantiate(std::vector<SRoundInfo> *info, int id) {
+CRound *CRoundFactory::Instantiate(std::vector<SRoundInfo> *info, int32 id) {
   if (!info) {
     Logger::Get().Log("Game/Factories/RoundFactory.cpp", __PRETTY_FUNCTION__, 0x192, "Instantiate received NULL pointer");
     return 0;

@@ -17,10 +17,10 @@
 // MATCH 0x448c9c _ZN6CBloon11ApplyStatusEP13CStatusEffectRKb
 // MATCH 0x448e6c _ZN6CBloon12RemoveStatusEj
 // MATCH 0x449010 _ZN6CBloon4DrawEv
-// NEAR  0x449144 _ZN6CBloon6UpdateERKf
-// NEAR  0x449408 _ZN6CBloon13MoveAlongPathEff
-// MATCH 0x4496c8 _ZNK6CBloon8IsHiddenEv
-// MATCH 0x4496e8 _ZNK6CBloon13IsUnderBridgeEv
+// MATCH 0x449144 _ZN6CBloon6UpdateERKf
+// MATCH 0x449408 _ZN6CBloon13MoveAlongPathEff
+// MATCH 0x4496c8 _ZNK6CBloon20IsUndergroundNonMOABEv
+// MATCH 0x4496e8 _ZNK6CBloon8IsHiddenEv
 // MATCH 0x449718 _ZN6CBloon7SetCashERK11CTowerStats
 // MATCH 0x449af4 _ZNK6CBloon8WasHitByERK10Projectile
 // MATCH 0x449b34 _ZNK6CBloon8WasHitByEj
@@ -167,8 +167,13 @@ void CBloon::Draw() {
 // this update still changes it.
 void CBloon::Update(const float &dt) {
   CCompoundSprite::Update(dt);
-  if (boss && (def->type == 0x80000 || def->type == 0x20000 || def->type == 0x10000) && scale.x != 0.9)
-    SetScale(0.9f, 0.9f);
+  if (boss) {
+    if (def->type == 0x80000 || def->type == 0x10000) {
+      if (scale.x != 0.9) SetScale(0.9f, 0.9f);
+    } else if (def->type == 0x20000) {
+      if (scale.x != 0.9) SetScale(0.9f, 0.9f);
+    }
+  }
   if (state.frozen) return;
   bool stopped = flag297;
   age += dt;
@@ -198,7 +203,8 @@ void CBloon::MoveAlongPath(float dt, float speed) {
   if (!path) return;
   float round = systems->rounds->round;
   float late = Max(1.0f, (round - 85) / 115 * 6.6f);
-  distance = Max(0.0f, distance + late * speed * (position.flags & 0x20 ? position.speed : 1.0f) * dt);
+  float own = position.flags & 0x20 ? position.speed : 1.0f;
+  distance = Max(0.0f, distance + late * speed * own * dt);
   bool wasOutside = false;
   if (!(position.flags & 8)) {
     if (position.flags & 4) wasOutside = !(position.kind & 8);
@@ -235,9 +241,9 @@ void CBloon::MoveAlongPath(float dt, float speed) {
   }
 }
 
-bool CBloon::IsHidden() const { return def->type < kMOAB && pathFlags & 8; }
+bool CBloon::IsUndergroundNonMOAB() const { return def->type < kMOAB && pathFlags & 8; }
 
-bool CBloon::IsUnderBridge() const {
+bool CBloon::IsHidden() const {
   if (def->type < kGolden) {
     if (pathFlags & 0x10) return true;
     return pathFlags & 8;

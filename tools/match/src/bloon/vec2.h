@@ -48,6 +48,7 @@ struct Vec2 {
   }
   float x, y;
 };
+typedef Vec2 CVec2;            // the original's name
 // To -pi to pi.
 inline float WrapAngle(float a) {
   if (a > 3.1415927f) return Mod(a + 3.1415927f, 6.2831855f) - 3.1415927f;
