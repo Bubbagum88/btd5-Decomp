@@ -25,29 +25,10 @@
 #include "../coop/popup.h"
 #include "../hud/events.h"
 #include "../hud/info_box_pop_up.h"
+#include "info_box_pop_up_screen.h"
 
 extern const CColour kColourTitle;                 // 0xb851f8, name is a guess
 
-class CInfoBoxPopUp : public CPopupScreenBase {
-public:
-  CInfoBoxPopUp(CGameSystemPointers *systems);
-  virtual ~CInfoBoxPopUp() {}
-  void CloseAndReset();                            // name is a guess
-  virtual void Draw();
-  virtual void LoadAssets();
-  virtual void Init(IScreenData *data);
-  virtual void UpdateInput(const float &dt);
-  virtual void Update(const float &dt);
-  virtual void Show();
-  virtual void Uninit();
-  virtual void OnBack();
-  virtual void OnButton(CBaseButton *button, const SButtonEvent &event);
-  virtual void OnChildScreen(const std::string &name, bool opens);
-
-private:
-  CSpriteButton *button;                           // +0x400
-  void *unknown408;
-};
 
 SInfoBoxPopUpData::SInfoBoxPopUpData()
     : title(0), colour(kColourTitle), unknown10("oetztype_44"), closeButton("Close"), text(0), textColour(255, 255, 255, 255),
