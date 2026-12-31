@@ -4,14 +4,18 @@
 // NEAR  0x3a3fcc _ZN9CNewsFeed9LoadLocalEP11CBaseFileIORKi
 // MATCH 0x3a4b10 _ZN5boost11unique_lockINS_5mutexEED2Ev
 // MATCH 0x3a5220 _ZN9CNewsFeed20AddEventDataFromJSONENSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEES7_S7_
+// NEAR  0x3a5594 _ZN9CNewsFeed8GetImageEP9SNewsItemRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
 // MATCH 0x3a5f24 _ZN9CNewsFeed7AddItemEP9SNewsItemRNSt6__ndk14listIS1_NS2_9allocatorIS1_EEEE
-// NEAR  0x3a682c _ZN9CNewsFeed14GetTexturePathERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x3a694c _ZN9CNewsFeed9LoadImageEP10SNewsImageRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+// MATCH 0x3a682c _ZN9CNewsFeed14GetTexturePathENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x3a694c _ZN9CNewsFeed9LoadImageEP10SNewsImageNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+// MATCH 0x3a6a50 _ZN5boost9function4IvbRKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES9_PK7NKErrorED2Ev
+// MATCH 0x3a6a90 _ZN7NKErrorD2Ev
 // MATCH 0x3a6ae4 _ZN9CNewsFeed12GetNewEventsEv
 // MATCH 0x3a6bf8 _ZL7IsNewerP9SNewsItemS0_
 // MATCH 0x3a6c40 _ZN9CNewsFeed7GetNewsEv
 // MATCH 0x3a7144 _ZN9CNewsFeed12UnloadImagesEv
 // MATCH 0x3a73c0 _ZN5boost6system12system_errorD0Ev
+// NEAR  0x3a77c8 _ZNSt6__ndk120__throw_length_errorEPKc
 // MATCH 0x3a7fe4 _ZN5boost11unique_lockINS_5mutexEE4lockEv
 // MATCH 0x3a80a0 _ZN5boost15throw_exceptionINS_10lock_errorEEEvRKT_
 // MATCH 0x3a81e8 _ZN5boost10lock_errorC2EiPKc
@@ -35,12 +39,26 @@
 // MATCH 0x3a8928 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEEC1ERKS5_NS5_9clone_tagE
 // MATCH 0x3a8a2c _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEEC1ERKS5_
 // NEAR  0x3a8b10 _ZN5boost9algorithm6detail20transform_range_copyINSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_NS1_9to_lowerFIcEEEET_RKT0_T1_
+// MATCH 0x3a8bcc _ZN5boost6detail8function15functor_managerINS_3_bi6bind_tIvNS_4_mfi3mf4Iv9CNewsFeedbRKNSt6__ndk112basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEESG_PK7NKErrorEENS3_5list5INS3_5valueIPS7_EENS_3argILi1EEENSP_ILi2EEENSP_ILi3EEENSP_ILi4EEEEEEEE6manageERKNS1_15function_bufferERSX_NS1_30functor_manager_operation_typeE
+// MATCH 0x3a8c7c _ZN5boost6detail8function26void_function_obj_invoker4INS_3_bi6bind_tIvNS_4_mfi3mf4Iv9CNewsFeedbRKNSt6__ndk112basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEESG_PK7NKErrorEENS3_5list5INS3_5valueIPS7_EENS_3argILi1EEENSP_ILi2EEENSP_ILi3EEENSP_ILi4EEEEEEEvbSG_SG_SJ_E6invokeERNS1_15function_bufferEbSG_SG_SJ_
 // MATCH 0x3a8c9c _ZNSt6__ndk14listIP9SNewsItemNS_9allocatorIS2_EEE6__sortIPFbS2_S2_EEENS_15__list_iteratorIS2_PvEESB_SB_mRT_
 // MATCH 0x3a8ec0 _ZNSt6__ndk14listIP9SNewsItemNS_9allocatorIS2_EEE6insertINS_21__list_const_iteratorIS2_PvEEEENS_15__list_iteratorIS2_S8_EES9_T_SC_PNS_9enable_ifIXsr25__is_cpp17_input_iteratorISC_EE5valueEvE4typeE
 #include "news_feed.h"
 #include "../proj/assert_reporter.h"
 #include "../proj/renderable.h"
 #include <boost/algorithm/string/case_conv.hpp>
+#include <boost/bind.hpp>
+#include <memory>
+#include "nk_file_client.h"
+// As in nk_module.h, which cannot be included here.
+enum eNKError { kNKError_None, kNKError_Internal };
+struct NKError {
+  NKError(const eNKError &t, const std::string &m, const std::string &n = "", const std::string &f = "", int c = -1) : type(t), name(n), message(m), fix(f), code(c) {}
+  eNKError type;
+  std::string name, message, fix;
+  int code;
+};
+extern NKFileClient fileClient;  // 0xbf90e0
 
 std::string ReplaceAll(const std::string &s, const std::string &from, const std::string &to);  // 0x83c254
 void UnloadTexture(const std::string &name);                                                  // 0x8298d4
@@ -93,12 +111,12 @@ tNewsItemList CNewsFeed::GetNews() {
   return all;
 }
 
-std::string CNewsFeed::GetTexturePath(const std::string &path) {
+std::string CNewsFeed::GetTexturePath(std::string path) {
   std::string res = boost::to_lower_copy(GetQualityName(CTextureManager::GetQuality()));
   return ReplaceAll(path, "{{RES}}", res);
 }
 
-void CNewsFeed::LoadImage(SNewsImage *image, const std::string &folder) {
+void CNewsFeed::LoadImage(SNewsImage *image, std::string folder) {
   image->texture = textures->GetTexture(image->name);
   if (!image->texture) {
     if (textures->FindSize(folder, image->name, (eTextureType)0, *(CFilePolicy *)((char *)files + 0x20)))
@@ -132,6 +150,45 @@ void CNewsFeed::UnloadImages() {
 
 static C_ZipArchive *FindArchive(CZipManager &zips, std::string name) {
   return zips.FindFile(name);
+}
+
+void CNewsFeed::GetImage(SNewsItem *item, const std::string &url) {
+  SNewsImage *image = new SNewsImage;
+  image->name = url;
+  image->unknown18 = 0;
+  image->unknown20 = 0;
+  image->texture = 0;
+  item->images.push_back(image);
+  std::string path = GetTexturePath(url);
+  size_t slash = path.find_last_of("/");
+  std::string name = slash != std::string::npos ? path.substr(slash + 1) : path;
+  std::string folder = files->GetFolder(FOLDER_CACHE);
+  bool found = files->FileExists(name, *(CFilePolicy *)((char *)files + 0x90));
+  if (!found) {
+    folder = "Assets/Textures/";
+    std::string asset = folder + GetQualityName(CTextureManager::GetQuality()) + "/" + url + ".png";
+    C_ZipArchive *archive = FindArchive(CZipManager::Instance(), asset);
+    if (archive) {
+      std::string problem;
+      std::unique_ptr<IFile> file(archive->Open(asset, problem));
+      found = file && *(const char **)((char *)file.get() + 8);
+    } else {
+      found = files->FileExists(asset, *(CFilePolicy *)((char *)files + 0x20));
+    }
+  }
+  if (found) {
+    LoadImage(image, folder);
+  } else if (url.find("http://") != std::string::npos || url.find("https://") != std::string::npos) {
+    ++downloading;
+    image->name = url;
+    if (!fileClient.IsDownloading(path)) {
+      if (!fileClient.Download(path, boost::bind(&CNewsFeed::ImageDownloadCallback, this, _1, _2, _3, _4))) {
+        NKError error(kNKError_Internal, "Failed to send http request for news image file");
+        std::string none;
+        ImageDownloadCallback(false, none, none, &error);
+      }
+    }
+  }
 }
 
 void CNewsFeed::LoadLocal(CBaseFileIO *unused, const int &version) {

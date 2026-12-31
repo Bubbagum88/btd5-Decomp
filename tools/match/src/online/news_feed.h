@@ -21,14 +21,15 @@ struct SNewsItem {
 typedef std::list<SNewsItem *> tNewsItemList;
 
 struct SNewsImage {
+  SNewsImage() : unknown18(0), texture(0), unknown30(0), frame(0) {}
   std::string name;                                // +0x0
-  char pad18[0x10];
+  void *unknown18, *unknown20;
   CTexture *texture;                               // +0x28
   void *unknown30;
   SSpriteInfo *frame;                              // +0x38
 };
 
-class CBaseFileIO;
+struct NKError;
 class CNewsFeed {
 public:
   void LoadLocal(CBaseFileIO *unused, const int &version);        // 0x3a3fcc, name is a guess
@@ -39,8 +40,9 @@ public:
   bool AddEventDataFromJSON(json_spirit::mObject object, std::string event, std::string type);  // 0x3a5220
 
 private:
-  static std::string GetTexturePath(const std::string &path);      // 0x3a682c
-  void LoadImage(SNewsImage *image, const std::string &folder);    // 0x3a694c
+  std::string GetTexturePath(std::string path);                   // 0x3a682c
+  void LoadImage(SNewsImage *image, std::string folder);           // 0x3a694c
+  void ImageDownloadCallback(const bool ok, const std::string &folder, const std::string &file, const NKError *error);  // 0x3a5fd0
   void GetImage(SNewsItem *item, const std::string &image);        // 0x3a5594
   void AddItem(SNewsItem *item, tNewsItemList &list);              // 0x3a5f24
 
@@ -49,7 +51,8 @@ private:
   CTextureManager *textures;                                      // +0x30
   tNewsItemList news;                                              // +0x38
   tNewsItemList events;                                            // +0x50
-  char pad68[0x20];
+  char pad68[0x1c];
+  int downloading;                                                 // +0x84
   int minVersion;                                                  // +0x88
   int lastSeen;                                                    // +0x8c
 };

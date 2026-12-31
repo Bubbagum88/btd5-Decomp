@@ -70,3 +70,6 @@ The news and the event news are two lists (+0x38, +0x50) under one mutex, each s
 `NewsID`, with the event's name and type; one without `Image` is reported and dropped.
 Before anything is downloaded the game reads `Assets/JSON/NewsFeed/localfeed_android_google.json` from its own files
 (0x3a3fcc), and remembers the highest `NewsID` of the event list as the last one seen.
+An item's picture (0x3a5594) is the file named after the last `/` of the address. It is taken from the cache folder if it
+is there, else from the game's own `Assets/Textures/<quality>/`, else downloaded if the address starts with `http://` or
+`https://`.

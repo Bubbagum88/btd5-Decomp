@@ -6196,3 +6196,5 @@ addr,name,level
 0x3a694c,CNewsFeed::LoadImage,documented
 0x3a6ae4,CNewsFeed::GetNewEvents,documented
 0x3a7144,CNewsFeed::UnloadImages,documented
+0x3a682c,CNewsFeed::GetTexturePath,documented
+0x3a6a90,NKError::~NKError,documented
