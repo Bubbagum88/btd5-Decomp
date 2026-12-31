@@ -54,14 +54,14 @@ CVec2 MonkeyCityWorld::ScreenPosition(const CVec2i &cell, const CBuildingDefinit
 void MonkeyCityWorld::FadeBuildings(float alpha) {
   for (std::vector<boost::shared_ptr<BuildingObject> >::iterator it = buildingObjects.begin(); it != buildingObjects.end(); ++it) {
     boost::shared_ptr<BuildingObject> object = *it;
-    if (object->building->def->category != kBuildingDecorations && object->sprite) object->sprite->SetOpacity(alpha, 4);
+    if (object->building->def->category != kBuildingDecorations && object->sprite) ((CSprite *)object->sprite.get())->SetOpacity(alpha, 4);
   }
 }
 
 void MonkeyCityWorld::FadeResources(float alpha) {
   for (std::vector<boost::shared_ptr<BuildingObject> >::iterator it = resourceObjects.begin(); it != resourceObjects.end(); ++it) {
     boost::shared_ptr<BuildingObject> object = *it;
-    if (object->building->def->category == kBuildingDecorations && object->sprite) object->sprite->SetOpacity(alpha, 4);
+    if (object->building->def->category == kBuildingDecorations && object->sprite) ((CSprite *)object->sprite.get())->SetOpacity(alpha, 4);
   }
 }
 

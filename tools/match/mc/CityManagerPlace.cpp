@@ -1,5 +1,5 @@
 // Places, removes and upgrades the buildings of the city. Event class names are in the binary, other names are ours.
-// MATCH 0x71a2d4 _ZN12CCityManager13PlaceBuildingERK6CVec2iS2_jbil
+// MATCH 0x71a2d4 _ZN12CCityManager13PlaceBuildingERK6CVec2iS2_jbiP13CBuildingData
 // NEAR  0x7180b0 _ZN12CCityManager16SetBuildingLevelEji
 // NEAR  0x7194d0 _ZN12CCityManager21FinishResourceUpgradeEP13CBuildingData
 // MATCH 0x719ee0 _ZN12CCityManager20LoadBuildingForLevelEji
@@ -139,10 +139,10 @@ SCompoundSpriteDef *CCityManager::LoadBuildingForLevel(BuildingId type, int leve
   return systems->textures->GetCompoundSprite(folder, file, true);
 }
 
-void CCityManager::PlaceBuilding(const CVec2i &cell, const CVec2i &size, BuildingId id, bool started, int unknown6, long unknown7) {
+void CCityManager::PlaceBuilding(const CVec2i &cell, const CVec2i &size, BuildingId id, bool started, int level, CBuildingData *existing) {
   boost::shared_ptr<MonkeyCityWorld> city = state.lock();
   if (!city) return;
-  CBuildingData *b = CreateBuilding(this, city.get(), id, cell, size, started, !started, 0, false, 0, 0, 0, unknown6, unknown7, false);
+  CBuildingData *b = create_building(this, *city, id, cell, size, started, !started, false, false, CBuildingData::kNoResearch, 0, 0, level, existing, false);
   if (started) {
     if (b->built) {
       if (b->def->category == kBuildingDecorations) {

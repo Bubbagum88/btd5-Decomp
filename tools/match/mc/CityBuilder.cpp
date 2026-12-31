@@ -42,18 +42,18 @@ void PlaceThemeBuilding(CCityManager *manager, BuildingId id, MonkeyCityWorld *c
 
 
 void PlaceStartingBuildings(const CityTheme *theme, CCityManager *manager, MonkeyCityWorld *city, const CVec2i &corner, const CVec2i &size) {
-  CreateBuilding(manager, city, HashBuildingId("Windmill"), corner + CVec2i(0, 0), CVec2i(0, 0), false, true, 0, false, 0, 0, 0, 1, 0, false);
-  CreateBuilding(manager, city, HashBuildingId("MonkeyDartHall"), corner + CVec2i(4, 0), CVec2i(0, 0), false, true, 0, false, 0, 0, 0, 1, 0, false);
-  CreateBuilding(manager, city, HashBuildingId("MonkeyDartHall"), corner + CVec2i(8, 0), CVec2i(0, 0), false, true, 0, false, 0, 0, 0, 1, 0, false);
-  CreateBuilding(manager, city, HashBuildingId("MonkeyTownHall"), corner + CVec2i(0, 4), CVec2i(0, 0), false, true, 0, false, 0, 0, 0, 1, 0, false);
-  CreateBuilding(manager, city, HashBuildingId("MonkeyBank"), corner + CVec2i(0, 8), CVec2i(0, 0), false, true, 0, false, 0, 0, 0, 1, 0, false);
-  CBuildingData *farm = CreateBuilding(manager, city, HashBuildingId("BananaFarm"), corner + CVec2i(4, 4), CVec2i(0, 0), false, true, 0, false, 0, 0, 0, 1, 0, false);
+  create_building(manager, *city, HashBuildingId("Windmill"), corner + CVec2i(0, 0), CVec2i(0, 0), false, true, false, false, CBuildingData::kNoResearch, 0, 0, 1, 0, false);
+  create_building(manager, *city, HashBuildingId("MonkeyDartHall"), corner + CVec2i(4, 0), CVec2i(0, 0), false, true, false, false, CBuildingData::kNoResearch, 0, 0, 1, 0, false);
+  create_building(manager, *city, HashBuildingId("MonkeyDartHall"), corner + CVec2i(8, 0), CVec2i(0, 0), false, true, false, false, CBuildingData::kNoResearch, 0, 0, 1, 0, false);
+  create_building(manager, *city, HashBuildingId("MonkeyTownHall"), corner + CVec2i(0, 4), CVec2i(0, 0), false, true, false, false, CBuildingData::kNoResearch, 0, 0, 1, 0, false);
+  create_building(manager, *city, HashBuildingId("MonkeyBank"), corner + CVec2i(0, 8), CVec2i(0, 0), false, true, false, false, CBuildingData::kNoResearch, 0, 0, 1, 0, false);
+  CBuildingData *farm = create_building(manager, *city, HashBuildingId("BananaFarm"), corner + CVec2i(4, 4), CVec2i(0, 0), false, true, false, false, CBuildingData::kNoResearch, 0, 0, 1, 0, false);
   boost::shared_ptr<CCollectionTimer> timer = city->FindCollectionTimer(farm);
   timer->SetRemainder(timer->factoryLimit.Get() * 0.5f);
   for (int y = corner.y; y < corner.y + size.y; ++y)
     for (int x = corner.x; x < corner.x + size.x; ++x)
       if (!city->objects.Find(CVec2i(x, y), CVec2i(1, 1), true, false))
-        CreateBuilding(manager, city, HashBuildingId("DirtPath"), CVec2i(x, y), CVec2i(0, 0), false, true, 0, false, 0, 0, 0, 1, 0, false);
+        create_building(manager, *city, HashBuildingId("DirtPath"), CVec2i(x, y), CVec2i(0, 0), false, true, false, false, CBuildingData::kNoResearch, 0, 0, 1, 0, false);
   PlaceThemeBuilding(manager, HashBuildingId(std::string(theme->building)), city);
 }
 
@@ -104,7 +104,7 @@ bool SavedCity::Build(MonkeyCityWorld *city, CCityManager *manager, const CityTh
             break;
           }
     }
-    CBuildingData *made = CreateBuilding(manager, city, b->id, cell, SizeForTurn(b->turn), false, finished, upgrading, repairing, other ? 0x10 : 0, start, end,
+    CBuildingData *made = create_building(manager, *city, b->id, cell, SizeForTurn(b->turn), false, finished, upgrading, repairing, other ? CBuildingData::kBloonResearch : CBuildingData::kNoResearch, start, end,
                                     b->unknown7, 0, false);
     if (!made) continue;
     for (std::vector<Collected>::const_iterator c = collected.begin(); c != collected.end(); ++c)

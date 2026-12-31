@@ -9,6 +9,7 @@
 // MATCH 0x77c630 _Z13CompleteTimerR11GameSystemsP13CBuildingData
 // MATCH 0x77fffc _Z18StartTowerResearchR11GameSystemsP13CBuildingDataiimm
 // MATCH 0x7ff0d8 _ZNK14CPlayerProfile22GetStoredBuildingCountEj
+// MATCH 0x786240 _ZN13CBuildingDataC1ERK6CVec2iP19CBuildingDefinitionjill
 #include <algorithm>
 #include <map>
 #include "buildings.h"
@@ -103,3 +104,20 @@ void MonkeyCityWorld::RemoveCollectionTimer(const CBuildingData *b) {
   std::vector<boost::shared_ptr<CCollectionTimer> >::iterator it = std::find(collections.begin(), collections.end(), timer);
   if (it != collections.end()) collections.erase(it);
 }
+
+extern unsigned g_nextBuildingNumber __attribute__((visibility("hidden")));   // 0x15a43d0
+
+CBuildingData::CBuildingData(const CVec2i &at, CBuildingDefinition *d, tBuildingType i, int l, time_t s, time_t e)
+    : def(d), lastCollected(0), start(s), end(e), id(i) {
+  cell.x = at.x;
+  cell.y = at.y;
+  configuration = 0;
+  level = l;
+  *(unsigned char *)&research = 0;
+  *((unsigned char *)&research + 1) = 0;
+  unknown34 = false;
+  ((signed char *)&turn)[1] = 0;
+  ((signed char *)&turn)[0] = 0;
+  number = g_nextBuildingNumber++;
+}
+

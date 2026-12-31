@@ -4,6 +4,7 @@
 
 class CCollectionTimer : public CBasePositionableObject {
 public:
+  CCollectionTimer(CBuildingData *building, int limit, GameSystems *systems);   // 0x8a6bfc
   virtual ~CCollectionTimer();       // 0x8a7708
   virtual void Draw(int pass);       // 0x8a8ab8
   void Update(const float &dt, bool collect);   // 0x8a856c
