@@ -169,6 +169,20 @@
 // MATCH 0x86c278 _ZNSt6__ndk16vectorI14SpecialRequestNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
 // MATCH 0x86c3dc _ZNSt6__ndk16vectorIP14SpecialRequestNS_9allocatorIS2_EEE21__push_back_slow_pathIS2_EEvOT_
 // MATCH 0x86d10c _ZNSt6__ndk16vectorINS0_I5PointNS_9allocatorIS1_EEEENS2_IS4_EEE8__appendEm
+// MATCH 0x2f6af0 _GLOBAL__sub_I_TerrainGenerator.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/terrain_names.h"
+#include "constants/territory_colours.h"
+#include "constants/empty_string.h"
+#include "constants/building_kinds.h"
+#include "constants/game_constants.h"
+#include "constants/pixel_formats.h"
+#include "constants/easing_names.h"
+#include "constants/link_error.h"
+#include "constants/link_names.h"
+#include "constants/attack_bonuses.h"
+#include "constants/timer_kinds.h"
 #include <math.h>
 #include <boost/scoped_ptr.hpp>
 #include "terrain_seeds.h"

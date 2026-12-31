@@ -24,6 +24,7 @@ public:
   bool SpendCash(unsigned amount, const std::string &reason);
   void AddBloontonium(unsigned amount);
   bool SpendHonor(unsigned amount);
+  bool HasItem(unsigned bit) const { return (items & bit) != 0; }
   void AddHonor(unsigned amount);
   bool IsTowerUpgradeOwned(const unsigned long &tower, unsigned path, int level) const;
   int CountUpgradesFrom(const unsigned long &tower, int level) const;

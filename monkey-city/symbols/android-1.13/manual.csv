@@ -209,7 +209,7 @@ addr,name,level
 0x721e70,CCityManager::GetCashCapacity,decompiled
 0x7e9f5c,CCity::SpendCash,decompiled
 0x7ffe1c,CPlayerProfile::SpendBloonstones,named
-0x6815d8,GetBloonstoneSkipCost,ported
+0x6815d8,GetBloonstoneSkipCost,decompiled
 0x77fffc,CCityManager::StartTowerResearch,decompiled
 0x77d248,CCityManager::CompleteTowerResearch,decompiled
 0x77c630,CCityManager::CompleteBuildingTimer,decompiled
@@ -1969,3 +1969,68 @@ addr,name,level
 0x69c4fc,boost::unordered::detail::table_impl<boost::unordered::detail::map<std::allocator<std::pair<std::basic_string<char; std::char_traits<char>> const; SBloonAbilityInfo*>>; std::basic_string<char; std::char_traits<char>>; SBloonAbilityInfo*; boost::hash<std::basic_string<char; std::char_traits<char>>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>>::operator[],decompiled
 0x69c8c8,boost::unordered::detail::table<boost::unordered::detail::map<std::allocator<std::pair<std::basic_string<char; std::char_traits<char>> const; SBloonAbilityInfo*>>; std::basic_string<char; std::char_traits<char>>; SBloonAbilityInfo*; boost::hash<std::basic_string<char; std::char_traits<char>>>; std::equal_to<std::basic_string<char; std::char_traits<char>>>>>::create_buckets,decompiled
 0x687940,CTowerFactory::CTowerFactory,decompiled
+0x3d6490,_GLOBAL__sub_I_NapalmStatusEffect.cpp,decompiled
+0x4eba58,_GLOBAL__sub_I_CollectableTask.cpp,decompiled
+0x4fb72c,_GLOBAL__sub_I_OverclockTowerTask.cpp,decompiled
+0xa3e958,CRandomFireTask::RandomOffset,decompiled
+0x508534,_GLOBAL__sub_I_RandomFireTask.cpp,decompiled
+0x3d3738,_GLOBAL__sub_I_DazeStatusEffect.cpp,decompiled
+0x50c084,_GLOBAL__sub_I_RayIntersectionTask.cpp,decompiled
+0x4e5bd0,_GLOBAL__sub_I_ChainWeaponTask.cpp,decompiled
+0x510f38,_GLOBAL__sub_I_ResetCooldownWeaponTask.cpp,decompiled
+0x4f8f14,_GLOBAL__sub_I_EnableWeaponSlotTask.cpp,decompiled
+0x90b558,CPath::Find,decompiled
+0x512b18,_GLOBAL__sub_I_TextEffectTask.cpp,decompiled
+0x4e69d4,_GLOBAL__sub_I_ChangeTerrainTask.cpp,decompiled
+0x7bae88,CMap::LoadMarkers,decompiled
+0x4e3058,_GLOBAL__sub_I_ApplyDamageTask.cpp,decompiled
+0x6e74fc,CTowerFactory::LoadSprites,decompiled
+0x6ec6fc,CTowerFactory::ApplyUpgrade,decompiled
+0x6ecdb8,CTowerFactory::IsPro,decompiled
+0x6ece54,CTowerFactory::GetNonProVersion,decompiled
+0x6ef9a0,CTowerFactory::UpgradeWeapons,decompiled
+0x6ede54,CTowerFactory::UpgradeTower,decompiled
+0x6ef878,CUpgradeFactory::Get,decompiled
+0x6efc90,CBaseFactory<SWeaponInfo; CWeapon>::Make,decompiled
+0x6efee0,CBaseFactory<STowerInfo; CBaseTower>::Make,decompiled
+0x6e8e30,CTowerFactory::SetSprite,decompiled
+0x6e8a60,CTowerFactory::AddWeapon,decompiled
+0x6e8d30,CTowerFactory::MakeAircraft,decompiled
+0x22a658,_GLOBAL__sub_I_TowerFactory.cpp,decompiled
+0x510974,_GLOBAL__sub_I_RemoveStatusEffectTask.cpp,decompiled
+0x4e2bdc,_GLOBAL__sub_I_AddChildSprite.cpp,decompiled
+0x517dc0,_GLOBAL__sub_I_TrapBloonTask.cpp,decompiled
+0x5121a4,_GLOBAL__sub_I_SacrificeTask.cpp,decompiled
+0x511be0,_GLOBAL__sub_I_RestoreAmmoTask.cpp,decompiled
+0x4efb88,_GLOBAL__sub_I_CreateTowerTask.cpp,decompiled
+0x4fa7b4,_GLOBAL__sub_I_MultiFireTask.cpp,decompiled
+0x4f8a98,_GLOBAL__sub_I_EnableNextWeaponSlotTask.cpp,decompiled
+0x4e48e8,_GLOBAL__sub_I_AreaOfEffectTask.cpp,decompiled
+0xa44df8,CSparseGraphHelper::Load,decompiled
+0x4f774c,_GLOBAL__sub_I_EffectTask.cpp,decompiled
+0x5143fc,_GLOBAL__sub_I_TowerBoostTask.cpp,decompiled
+0x4f3c4c,_GLOBAL__sub_I_DamageSpreadTask.cpp,decompiled
+0x51822c,_GLOBAL__sub_I_WeaponTask.cpp,decompiled
+0x511764,_GLOBAL__sub_I_ResetPopCountTask.cpp,decompiled
+0x4e525c,_GLOBAL__sub_I_BloonSpawnedEventWeaponTask.cpp,decompiled
+0x504454,_GLOBAL__sub_I_RBELimitedProjectile.cpp,decompiled
+0x77c904,FinishRepair,decompiled
+0x4e7994,_GLOBAL__sub_I_CollectCollectableTask.cpp,decompiled
+0x513484,_GLOBAL__sub_I_TimerFireTask.cpp,decompiled
+0x4f94d8,_GLOBAL__sub_I_Harpoon.cpp,decompiled
+0xb5bc84,AABoundingBox2D::GetScaled,decompiled
+0x2f5454,_GLOBAL__sub_I_BattleLookup.cpp,decompiled
+0x4e3f74,_GLOBAL__sub_I_ApplyTowerModifierTask.cpp,decompiled
+0x4ff87c,_GLOBAL__sub_I_Projectile.cpp,decompiled
+0x4e360c,_GLOBAL__sub_I_ApplyStatusEffectTask.cpp,decompiled
+0x3d4934,_GLOBAL__sub_I_IceStatusEffect.cpp,decompiled
+0x3d44b4,_GLOBAL__sub_I_GlueStatusEffect.cpp,decompiled
+0x50cffc,_GLOBAL__sub_I_RedeployTowerTask.cpp,decompiled
+0x1e61a0,_GLOBAL__sub_I_BloonsMonkeyCityFixedFormulae.cpp,decompiled
+0x858280,std::basic_string<char; std::char_traits<char>> StringHelper::Format<float>,decompiled
+0x2e98ec,_GLOBAL__sub_I_RulesWriter.cpp,decompiled
+0x4e6404,_GLOBAL__sub_I_ChangeSubtaskEnabledTask.cpp,decompiled
+0x2f6af0,_GLOBAL__sub_I_TerrainGenerator.cpp,decompiled
+0xa3940c,CLaunchAircraftTask::Fire,decompiled
+0x4f9e40,_GLOBAL__sub_I_LaunchAircraftTask.cpp,decompiled
+0x3d7ffc,_GLOBAL__sub_I_StunStatusEffect.cpp,decompiled

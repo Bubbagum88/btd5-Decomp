@@ -45,3 +45,38 @@ public:
 private:
   Categories categories;                            // +0x8
 };
+
+inline const CFlagStringConvertor::tCategory *CFlagStringConvertor::GetCategoryPtr(unsigned category) const {
+  Categories::const_iterator i = categories.find(category);
+  if (i == categories.end()) {
+    Problem(0, StringHelper::Format<unsigned>("CFlagStringConvertor: No category of index %x has been loaded", category).c_str(),
+            FLAG_FILE, "const tCategory *CFlagStringConvertor::GetCategoryPtr(uint32)", 0xe5);
+    return 0;
+  }
+  return &i->second;
+}
+
+inline std::string CFlagStringConvertor::Name(unsigned category, unsigned long value) const {
+  const tCategory *c = GetCategoryPtr(category);
+  if (!c) return std::string();
+  int i = -1;
+  switch (c->kind) {
+  case kNumbers: i = value; break;
+  case kFlags:
+    while (value) {
+      value >>= 1;
+      ++i;
+    }
+    break;
+  }
+  if (i < 0 || (size_t)i >= c->names.size()) return "INVALID";
+  return c->names[i];
+}
+
+inline unsigned long CFlagStringConvertor::Find(unsigned category, const std::string &name) const {
+  const tCategory *c = GetCategoryPtr(category);
+  if (!c) return 0;
+  for (unsigned i = 0; i < c->names.size(); ++i)
+    if (c->names[i] == name) return c->kind == kFlags ? 1ul << i : i;
+  return 0;
+}

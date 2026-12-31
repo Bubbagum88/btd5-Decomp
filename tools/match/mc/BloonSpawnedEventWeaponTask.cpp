@@ -10,6 +10,12 @@
 // NEAR  0xa30f14 _ZThn400_N28CBloonSpawnedEventWeaponTask2OnEP18CBloonSpawnedEventPb
 // MATCH 0xa31000 _ZN28CBloonSpawnedEventWeaponTask6UpdateERKf
 // MATCH 0xa31038 _ZN28CBloonSpawnedEventWeaponTask9GetTargetEv
+// MATCH 0x4e525c _GLOBAL__sub_I_BloonSpawnedEventWeaponTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
 #include "weapon_task.h"
 
 CBloonSpawnedEventWeaponTask::CBloonSpawnedEventWeaponTask() : active(false), time(0), target(0) {}

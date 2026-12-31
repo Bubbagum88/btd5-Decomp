@@ -5,6 +5,11 @@
 // MATCH 0xa3fef0 _ZNK16CRestoreAmmoTask5CloneEv
 // MATCH 0xa3ff60 _ZN16CRestoreAmmoTask4FireEP6CBloon4Vec2S2_
 // MATCH 0xa3ffd8 _ZN16CRestoreAmmoTask7RestoreEP10CBaseTower
+// MATCH 0x511be0 _GLOBAL__sub_I_RestoreAmmoTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
 #include "weapon_task.h"
 #include <algorithm>
 

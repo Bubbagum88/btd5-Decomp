@@ -11,6 +11,11 @@
 // MATCH 0x9052d0 _ZThn56_N19CNapalmStatusEffectD1Ev
 // MATCH 0x905324 _ZThn56_N19CNapalmStatusEffectD0Ev
 // MATCH 0x905768 _ZThn56_N19CNapalmStatusEffect6UpdateERKf
+// MATCH 0x3d6490 _GLOBAL__sub_I_NapalmStatusEffect.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
 #include <boost/none.hpp>
 #include <boost/system/error_code.hpp>
 #include "status_effect.h"

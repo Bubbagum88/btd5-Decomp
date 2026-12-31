@@ -11,6 +11,12 @@
 // MATCH 0xa31f84 _ZN16CChainWeaponTask4DrawEv
 // MATCH 0xa32044 _ZNK16CChainWeaponTask5CloneEv
 // MATCH 0xa320a8 _ZN16CChainWeaponTaskC2ERKS_
+// MATCH 0x4e5bd0 _GLOBAL__sub_I_ChainWeaponTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
 #include <boost/none.hpp>
 #include <boost/system/error_code.hpp>
 #include "weapon_task.h"

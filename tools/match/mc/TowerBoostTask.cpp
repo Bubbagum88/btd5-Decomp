@@ -3,6 +3,20 @@
 // MATCH 0xa41f5c _ZNK15CTowerBoostTask5CloneEv
 // MATCH 0xa41fb4 _ZN15CTowerBoostTask4FireEP6CBloon4Vec2S2_
 // MATCH 0xa42120 _ZN15CTowerBoostTaskD0Ev
+// MATCH 0x5143fc _GLOBAL__sub_I_TowerBoostTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/pixel_formats.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
+#include "constants/link_error.h"
+#include "constants/territory_colours.h"
+#include "constants/terrain_names.h"
+#include "constants/link_names.h"
+#include "constants/building_kinds.h"
+#include "constants/attack_bonuses.h"
+#include "constants/timer_kinds.h"
+#include "constants/game_constants.h"
 #include "weapon_task.h"
 #include "game_screen.h"
 

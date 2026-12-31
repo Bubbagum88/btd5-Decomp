@@ -10,6 +10,12 @@
 // MATCH 0xa2dedc _ZNK25CAbsoluteZeroStatusEffect7GetFlagEv
 // MATCH 0xa2dee4 _ZThn56_N25CAbsoluteZeroStatusEffectD1Ev
 // MATCH 0xa2df08 _ZThn56_N25CAbsoluteZeroStatusEffectD0Ev
+// MATCH 0x4e360c _GLOBAL__sub_I_ApplyStatusEffectTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/pixel_formats.h"
+#include "constants/easing_names.h"
 #include "weapon_task.h"
 
 CApplyStatusEffectTask::CApplyStatusEffectTask()

@@ -15,6 +15,13 @@
 // MATCH 0xa3811c _ZN11CEffectTask6UpdateERKf
 // MATCH 0xa38234 _ZN11CEffectTask2OnEP18CTowerRemovedEventPb
 // MATCH 0xa38254 _ZThn400_N11CEffectTask2OnEP18CTowerRemovedEventPb
+// MATCH 0x4f774c _GLOBAL__sub_I_EffectTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/pixel_formats.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
+#include "constants/sound_names.h"
 #include "weapon_task.h"
 #include "math_helper.h"
 #include "tower_manager.h"

@@ -8,43 +8,11 @@
 // MATCH 0x698638 _ZNSt6__ndk16__treeINS_12__value_typeIjN20CFlagStringConvertor9tCategoryEEENS_19__map_value_compareIjS4_NS_4lessIjEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
 #include "flag_string_convertor.h"
 
-const CFlagStringConvertor::tCategory *CFlagStringConvertor::GetCategoryPtr(unsigned category) const {
-  Categories::const_iterator i = categories.find(category);
-  if (i == categories.end()) {
-    Problem(0, StringHelper::Format<unsigned>("CFlagStringConvertor: No category of index %x has been loaded", category).c_str(),
-            FLAG_FILE, "const tCategory *CFlagStringConvertor::GetCategoryPtr(uint32)", 0xe5);
-    return 0;
-  }
-  return &i->second;
-}
-
-std::string CFlagStringConvertor::Name(unsigned category, unsigned long value) const {
-  const tCategory *c = GetCategoryPtr(category);
-  if (!c) return std::string();
-  int i = -1;
-  switch (c->kind) {
-  case kNumbers: i = value; break;
-  case kFlags:
-    while (value) {
-      value >>= 1;
-      ++i;
-    }
-    break;
-  }
-  if (i < 0 || (size_t)i >= c->names.size()) return "INVALID";
-  return c->names[i];
-}
-
-unsigned long CFlagStringConvertor::Find(unsigned category, const std::string &name) const {
-  const tCategory *c = GetCategoryPtr(category);
-  if (!c) return 0;
-  for (unsigned i = 0; i < c->names.size(); ++i)
-    if (c->names[i] == name) return c->kind == kFlags ? 1ul << i : i;
-  return 0;
-}
-
 CFlagStringConvertor *MakeEmpty(const std::string *names, unsigned count) {
   CFlagStringConvertor *c = new CFlagStringConvertor;
   c->RegisterCategory(0, names, count, CFlagStringConvertor::kFlags);
   return c;
 }
+
+// Makes the compiler emit the functions of the header.
+unsigned long UseConvertor(const CFlagStringConvertor &c) { return c.Find(0, c.Name(0, 1)); }

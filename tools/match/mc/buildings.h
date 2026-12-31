@@ -9,7 +9,9 @@
 #include <boost/unordered_map.hpp>
 #include <boost/weak_ptr.hpp>
 #include "game_event.h"
+#include "targeting_filter.h"
 #include "tile.h"
+#include "tower_modifiers.h"
 
 typedef unsigned BuildingId;   // FNV-1a hash of the building's name
 
@@ -128,6 +130,11 @@ void CompleteMove(GameSystems &systems, const Building *b);           // 0x77cf2
 void CompleteTowerResearch(GameSystems &systems, Building *b);        // 0x77d248
 void SaveBuildingTimer(GameSystems &systems, Building *b, CityState *city, int why);  // 0x77d770
 
+// What a special item does to some of the towers.
+struct ItemModifier {
+  TowerModifier modifier;
+  CTowerTargetingFilter filter;                        // +0x1b0
+};
 // A special item. One bit per item in CCity::items.
 struct SpecialItem {
   unsigned bit;
@@ -141,6 +148,7 @@ struct SpecialItem {
   std::string detail;                                  // +0x60
   std::string rules;                                   // +0x78, JSON members for Rules
   std::string setup;                                   // +0x90, and for Setup
+  std::vector<ItemModifier> towers;                    // +0xa8
 };
 struct SpecialMission;
 

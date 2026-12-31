@@ -14,6 +14,11 @@
 // MATCH 0xa2cc6c _ZN11CWeaponTask9GetTargetEv
 // MATCH 0xa2d004 _ZN11CWeaponTask6UpdateERKf
 // MATCH 0xa2d050 _ZN11CWeaponTask4DrawEv
+// MATCH 0x4e3058 _GLOBAL__sub_I_ApplyDamageTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/pixel_formats.h"
 #include "weapon_task.h"
 
 CApplyDamageTask::CApplyDamageTask() : damageTypes(0), damage(0), ceramicScale(1), moabScale(1) {}

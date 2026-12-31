@@ -7,6 +7,11 @@
 // MATCH 0xa2cc08 _ZN15CAddChildSprite4FireEP6CBloon4Vec2S2_
 // MATCH 0xa2cc04 _ZN15CAddChildSprite4DrawEv
 // MATCH 0xa2cc44 _ZN15CAddChildSprite6UpdateERKf
+// MATCH 0x4e2bdc _GLOBAL__sub_I_AddChildSprite.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
 #include "weapon_task.h"
 
 CAddChildSprite::CAddChildSprite() : sprite(0) {}

@@ -2,7 +2,7 @@
 // are ours. The end of tower research is in ResearchDone.cpp. FinishRepair differs only in the order of its
 // first 14 instructions.
 // MATCH 0x77c6a8 _Z18FinishConstructionR11GameSystemsP8Building
-// NEAR  0x77c904 _Z12FinishRepairR11GameSystemsP8Building
+// MATCH 0x77c904 _Z12FinishRepairR11GameSystemsP8Building
 // MATCH 0x77cbf8 _Z19FinishBloonResearchR11GameSystemsP8Building
 // MATCH 0x77cf2c _Z21FinishResourceUpgradeR11GameSystemsP8Building
 #include "buildings.h"

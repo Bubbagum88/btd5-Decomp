@@ -41,10 +41,25 @@ struct SSpriteInfo;
 // What a player has to have to buy an upgrade.
 typedef std::pair<ObfuscatedUInt, ObfuscatedFloat> UpgradeLevel;  // Rank, and XP of the tower
 
+struct UpgradeChoice {
+  UpgradeChoice(unsigned p, unsigned l) : path(p), level(l) {}
+  unsigned path, level;
+};
 // What the JSON file of a tower holds. An array of two has one part per upgrade path.
 struct STowerInfo {
   STowerInfo() : tower(0), cost(0), rankToUnlock(0), confirmsUpgrade(false), sprites(), isNew(false) {}
   ~STowerInfo();                               // 0x6986d0
+  // Counts the lists after `upgrades` too: goes by the number of upgrades on the first path.
+  UpgradeChoice CountUpgrades() const {
+    size_t paths = upgrades[0].size(), most = 0;
+    for (unsigned i = 0; i < paths; ++i)
+      if (upgrades[i].size() > most) most = upgrades[i].size();
+    return UpgradeChoice(paths, most);
+  }
+  bool Has(const UpgradeChoice &u) const {
+    UpgradeChoice n = CountUpgrades();
+    return u.path < n.path && u.level < n.level;
+  }
   CBaseTower *tower;                           // towers are copies of it
   std::string icon;                            // +0x8, Icon
   std::string menuIcon;                        // +0x20, UI_Icon

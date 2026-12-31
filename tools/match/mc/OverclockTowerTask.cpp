@@ -5,6 +5,20 @@
 // MATCH 0xa3bdfc _ZN19COverclockTowerTaskD0Ev
 // MATCH 0xa3be20 _ZNK19COverclockTowerTask5CloneEv
 // MATCH 0xa3be88 _ZN22STowerTargetScreenDataD0Ev
+// MATCH 0x4fb72c _GLOBAL__sub_I_OverclockTowerTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
+#include "constants/link_error.h"
+#include "constants/territory_colours.h"
+#include "constants/terrain_names.h"
+#include "constants/link_names.h"
+#include "constants/building_kinds.h"
+#include "constants/attack_bonuses.h"
+#include "constants/timer_kinds.h"
+#include "constants/game_constants.h"
 #include "weapon_task.h"
 #include "game_screen.h"
 

@@ -8,6 +8,12 @@
 // MATCH 0xa3fcb4 _ZN24CResetCooldownWeaponTask4FireEP6CBloon4Vec2S2_
 // MATCH 0xa3fd2c _ZN24CResetCooldownWeaponTask2OnEP18CTowerRemovedEventPb
 // MATCH 0xa3fd78 _ZThn400_N24CResetCooldownWeaponTask2OnEP18CTowerRemovedEventPb
+// MATCH 0x510f38 _GLOBAL__sub_I_ResetCooldownWeaponTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
 #include "weapon_task.h"
 
 CResetCooldownWeaponTask::CResetCooldownWeaponTask() : made(0) {}

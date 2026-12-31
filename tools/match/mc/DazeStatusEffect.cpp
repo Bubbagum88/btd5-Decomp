@@ -10,6 +10,11 @@
 // MATCH 0x9027cc _ZThn64_N17CDazeStatusEffectD1Ev
 // MATCH 0x902820 _ZThn64_N17CDazeStatusEffectD0Ev
 // MATCH 0x902bfc _ZThn64_N17CDazeStatusEffect6UpdateERKf
+// MATCH 0x3d3738 _GLOBAL__sub_I_DazeStatusEffect.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
 #include <boost/none.hpp>
 #include <boost/system/error_code.hpp>
 #include "status_effect.h"

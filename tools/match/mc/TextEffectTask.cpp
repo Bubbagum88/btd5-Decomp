@@ -12,6 +12,12 @@
 // MATCH 0xa41590 _ZN15CTextEffectTask6UpdateERKf
 // MATCH 0xa415a8 _ZN15CTextEffectTask7SetIconERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
 // MATCH 0xa4168c _ZN15CTextEffectTask7SetTextERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x512b18 _GLOBAL__sub_I_TextEffectTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/pixel_formats.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
 #include "movement.h"
 #include "string_helper.h"
 #include "text_object.h"

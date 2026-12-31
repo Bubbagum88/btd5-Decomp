@@ -1,7 +1,7 @@
 // Game/BloonsMonkeyCityFixedFormulae.cpp (path from the assert string). The
 // namespace CITY_FORMULA is in the binary; function names are ours. Arguments
 // are const references, as the loads show.
-// NEAR  0x6815d8 _ZN12CITY_FORMULA18BloonstoneSkipCostERKl
+// MATCH 0x6815d8 _ZN12CITY_FORMULA18BloonstoneSkipCostERKl
 // MATCH 0x6816f8 _ZN12CITY_FORMULA17BloonstonesToCashERKi
 // MATCH 0x68173c _ZN12CITY_FORMULA9CaptureXPERKiS1_RKfRKj
 // MATCH 0x6817e0 _ZN12CITY_FORMULA11CaptureCashERKiRKfS1_S1_S1_
@@ -21,6 +21,20 @@
 // MATCH 0x6822b8 _ZN12CITY_FORMULA15BloontoniumMadeERKdf
 // MATCH 0x6822dc _ZN12CITY_FORMULA18DifficultyForLevelERKmRKb
 // MATCH 0x681d10 _ZN12CITY_FORMULA4FourEv
+// MATCH 0x1e61a0 _GLOBAL__sub_I_BloonsMonkeyCityFixedFormulae.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/territory_colours.h"
+#include "constants/empty_string.h"
+#include "constants/terrain_names.h"
+#include "constants/building_kinds.h"
+#include "constants/game_constants.h"
+#include "constants/pixel_formats.h"
+#include "constants/easing_names.h"
+#include "constants/link_error.h"
+#include "constants/link_names.h"
+#include "constants/attack_bonuses.h"
+#include "constants/timer_kinds.h"
 #include "fixed_formulae.h"
 
 // Cash per Bloonstone, a protected value (0x1573f20).

@@ -8,6 +8,20 @@
 // MATCH 0xa334cc _ZN23CCollectCollectableTask6UpdateERKf
 // MATCH 0xa33614 _ZN23CCollectCollectableTask4PullERKf
 // MATCH 0xa3374c _ZN23CCollectCollectableTask6FinishEv
+// MATCH 0x4e7994 _GLOBAL__sub_I_CollectCollectableTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
+#include "constants/terrain_names.h"
+#include "constants/building_kinds.h"
+#include "constants/territory_colours.h"
+#include "constants/link_error.h"
+#include "constants/link_names.h"
+#include "constants/attack_bonuses.h"
+#include "constants/timer_kinds.h"
+#include "constants/game_constants.h"
 #include "movement.h"
 #include "math_helper.h"
 #include "touch_input.h"

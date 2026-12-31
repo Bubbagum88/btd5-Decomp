@@ -90,6 +90,13 @@ public:
   virtual ~BloonAbilityList();
   std::vector<class CBloonAbility *> abilities;     // +0x8
 };
+struct Opponent {
+  Opponent() : unknown18(0) {}
+  std::string name;
+  unsigned long unknown18;
+  std::vector<std::string> unknown20, unknown38;
+  std::vector<unsigned> unknown50;
+};
 struct BattleMode {
   char pad0[0x10];
   double time;                 // +0x10
@@ -100,6 +107,8 @@ struct BattleMode {
   std::vector<Vec2> placed;    // +0x180, where the player puts towers that a tower makes
   char pad198[0x38];
   int side;                    // +0x1d0, of this player
+  char pad1d4[0x1c];
+  Opponent opponent;           // +0x1f0
 };
 struct BattleSystems {
   char pad0[8];
@@ -123,9 +132,13 @@ struct BattleSystems {
   class CTowerFactory *towerTypes;  // +0x158
   CWeaponFactory *weapons;     // +0x160
   CBloonFactory *bloonTypes;   // +0x168
-  char pad170[0x20];
+  char pad170[8];
+  class CUpgradeFactory *upgrades;  // +0x178
+  struct Knowledge *knowledge; // +0x180
+  char pad188[8];
   CBloonAbilityFactory *abilityTypes;  // +0x190
-  char pad198[0x10];
+  struct CityModifiers *items; // +0x198
+  char pad1a0[8];
   struct Profile *profile;    // +0x1a8
   struct BattleMode *mode;     // +0x1b0
   const CGameRules *rules;     // +0x1b8

@@ -9,6 +9,11 @@
 // MATCH 0x9077ec _ZThn64_N17CStunStatusEffectD1Ev
 // MATCH 0x907840 _ZThn64_N17CStunStatusEffectD0Ev
 // MATCH 0x907c18 _ZThn64_N17CStunStatusEffect6UpdateERKf
+// MATCH 0x3d7ffc _GLOBAL__sub_I_StunStatusEffect.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
 #include <boost/none.hpp>
 #include <boost/system/error_code.hpp>
 #include "status_effect.h"

@@ -16,6 +16,20 @@
 // MATCH 0xa34a18 _ZN16CCollectableTask7CollectEv
 // MATCH 0xa34cc8 _ZN16CCollectableTask8ShowGainEv
 // MATCH 0xa352fc _ZN15CGiveLivesEventD0Ev
+// MATCH 0x4eba58 _GLOBAL__sub_I_CollectableTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/territory_colours.h"
+#include "constants/easing_names.h"
+#include "constants/terrain_names.h"
+#include "constants/building_kinds.h"
+#include "constants/link_error.h"
+#include "constants/link_names.h"
+#include "constants/attack_bonuses.h"
+#include "constants/timer_kinds.h"
+#include "constants/game_constants.h"
 #include "movement.h"
 #include "math_helper.h"
 #include "profile.h"

@@ -218,6 +218,7 @@ public:
   Vec2 GetAim() const { return aim; }
   Vec2 GetTrackPlace() const { return trackPlace; }
   bool CanTargetCamo() const { return modifiers.CanTargetCamo(canTargetCamo); }
+  void AddTargetMode(unsigned m) { targetModes.push_back(m); }
   PlaceRect GetPlace() const;         // 0x87bbb0
   float GetRadius() const { return modifiers.Footprint(radius); }
   Vec2 GetPlaceSize() const { return Vec2(modifiers.Footprint(width), modifiers.Footprint(height)); }

@@ -4,10 +4,16 @@
 // MATCH 0xa3916c _ZN19CLaunchAircraftTaskD0Ev
 // MATCH 0xa391e4 _ZNK19CLaunchAircraftTask5CloneEv
 // MATCH 0xa3922c _ZN19CLaunchAircraftTaskC2ERKS_
-// NEAR  0xa3940c _ZN19CLaunchAircraftTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa3940c _ZN19CLaunchAircraftTask4FireEP6CBloon4Vec2S2_
 // MATCH 0xa39610 _ZN19CLaunchAircraftTask6LaunchEP9CAircraft
 // MATCH 0xa399f0 _ZN19CLaunchAircraftTask12FireChildrenEP6CBloon4Vec2S2_
 // MATCH 0xa39b48 _ZN19CLaunchAircraftTask8MakePathER10FlightPath
+// MATCH 0x4f9e40 _GLOBAL__sub_I_LaunchAircraftTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
 #include "weapon_task.h"
 #include "math_helper.h"
 #include "tower_manager.h"

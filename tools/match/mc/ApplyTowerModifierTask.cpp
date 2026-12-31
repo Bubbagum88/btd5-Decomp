@@ -34,6 +34,12 @@
 // MATCH 0xa2fbe8 _ZN23CApplyTowerModifierTaskC2ERKS_
 // MATCH 0xa2ffe0 _ZN9CObserverI16CTowerMovedEventED2Ev
 // MATCH 0xa3002c _ZN9CObserverI16CTowerMovedEventED0Ev
+// MATCH 0x4e3f74 _GLOBAL__sub_I_ApplyTowerModifierTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
 #include "weapon_task.h"
 #include "math_helper.h"
 #include "tower_manager.h"
