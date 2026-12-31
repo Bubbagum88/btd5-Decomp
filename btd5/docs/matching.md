@@ -58,7 +58,7 @@ CRegenStatusEffect::Update 0x54cbfc (operands of one addition). Differences from
 ## Bloon manager, factories, rounds, paths, bosses
 Same folder, plus `src/ability/` for the boss abilities, their effects and the health bar, and `src/transition/` for animated
 values (`CTransitions`, 18 easing curves) and `src/spawner/` for the bloon spawner, `src/boss/` for the boss
-event and `src/event/` for the seasonal events `src/quest/` for the daily quests and `src/net/` for the co-op messages, matchmaking and message queue. 1,962 functions (687 KB) are exact in the whole of `src/`.
+event and `src/event/` for the seasonal events `src/quest/` for the daily quests and `src/net/` for the co-op messages, matchmaking, message queue and sockets. 2,196 functions (742 KB) are exact in the whole of `src/`.
 Not exact yet: those two, 0x400bf4 GetBloonsInRange, 0x5575e0, 0x5578e0 and 0x558044 of CPath,
 0x53c104 CStunTowersAbility::Shoot, 0x40b290 (two branches) and 0x40d3a0 of CBossManager. TakeDamage 0x449754 and 0x5578e0 are further off, so match.py doesn't list them.
 What the code does: `mechanics/bosses.md`, `mechanics/generated-rounds.md`, `mechanics/bloon-spawner.md`,
@@ -79,6 +79,8 @@ What the original source looks like, from what made functions exact:
 - The game was built with `-g`: debug values change some branches and nops (found by the projectile work at 0x7afb38;
   `CBloon::Update` became exact with it).
 - Variables of inlined functions get their stack slots before the caller's own.
+- Macros are visible: every `throw` in one function shares one unreachable block. A `throw` from an inlined function has its own.
+- `propagate.py --game btd5 --branches` follows the calls of exact functions and adds the templates they reach.
 
 ## Third-party code
 `tools/match/build_libs.sh` rebuilds it from the public sources and `libfind.py` compares every function and writes

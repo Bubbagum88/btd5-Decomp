@@ -6,7 +6,7 @@
 #include "../constants/log_channels.h"
 #include <string>
 
-extern int gPlatform __attribute__((visibility("default")));
+extern int gPlatform;
 
 std::string GetMatchmakingHost() {
   switch (gPlatform) {

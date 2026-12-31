@@ -24,6 +24,11 @@
 // MATCH 0x60ee88 _ZN15CBossFightPopUp9AddRewardENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES6_iS6_9SColour4fi
 // MATCH 0x60f230 _ZN19SBossFightPopUpDataD2Ev
 // MATCH 0x60f250 _ZN19SBossFightPopUpDataD0Ev
+// MATCH 0x36397c _ZN12StringHelper6FormatIJPKcEEENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_DpT_
+// MATCH 0x369520 _ZN5boost2io6detail13call_put_headIcNSt6__ndk111char_traitsIcEEPKcEEvRNS3_13basic_ostreamIT_T0_EEPKv
+// MATCH 0x369524 _ZN5boost2io6detail13call_put_lastIcNSt6__ndk111char_traitsIcEEPKcEEvRNS3_13basic_ostreamIT_T0_EEPKv
+// MATCH 0x39d094 _ZNSt6__ndk16__treeINS_12__value_typeImjEENS_19__map_value_compareImS2_NS_4lessImEELb1EEENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
+// MATCH 0x4ea8a0 _ZN11SPopupStyleD2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

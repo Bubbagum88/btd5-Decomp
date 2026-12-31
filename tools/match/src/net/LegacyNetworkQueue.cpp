@@ -10,6 +10,7 @@
 // MATCH 0x7cb33c _ZN19CLegacyNetworkQueue7ReceiveER15CNetworkMessage
 // MATCH 0x7cb358 _ZN19CLegacyNetworkQueue10PopLatencyERd
 // MATCH 0x7cb374 _ZN19CLegacyNetworkQueue27GetLegacyConnectionDelegateEv
+// MATCH 0x750a04 _ZNSt6__ndk110shared_ptrI18CConnectionManagerED2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include <cstring>

@@ -60,7 +60,6 @@
 // MATCH 0x7bac80 _ZN9LegacyNet26CNotifyInvitedGamesMessageD2Ev
 // MATCH 0x7bad28 _ZN9LegacyNet19CReadyToPlayMessageC2Ev
 // MATCH 0x7bae3c _ZN9LegacyNet19CLatencyTestMessage6DecodeERK15CNetworkMessage
-// MATCH 0x7bb0a8 _ZN27CLegacyNetConnectionManager19IConnectionDelegate6UpdateEv
 // MATCH 0x7bb0ac _ZNSt6__ndk112__deque_baseI15CNetworkMessageNS_9allocatorIS1_EEED2Ev
 // MATCH 0x7bb224 _ZN15CNetworkMessage5WriteIiEEvRKT_
 // MATCH 0x7bb30c _ZN15CNetworkMessage5WriteIfEEvRKT_
@@ -93,6 +92,10 @@
 // MATCH 0x7bd0c0 _ZNSt6__ndk15dequeI15CNetworkMessageNS_9allocatorIS1_EEE19__add_back_capacityEv
 // MATCH 0x7bd6b4 _ZNSt6__ndk114__split_bufferIP15CNetworkMessageNS_9allocatorIS2_EEE9push_backEOS2_
 // MATCH 0x7bd860 _ZNSt6__ndk114__split_bufferIP15CNetworkMessageNS_9allocatorIS2_EEE10push_frontEOS2_
+// MATCH 0x7065f4 _ZNK5boost9function1IvNSt6__ndk16vectorINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEENS6_IS8_EEEEEclESA_
+// MATCH 0x706ef4 _ZN5boost15throw_exceptionINS_17bad_function_callEEEvRKT_
+// MATCH 0x70705c _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_17bad_function_callEEEED1Ev
+// MATCH 0x7070a0 _ZN5boost16exception_detail19error_info_injectorINS_17bad_function_callEED2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include <boost/function.hpp>

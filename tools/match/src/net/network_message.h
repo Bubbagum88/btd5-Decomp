@@ -7,7 +7,7 @@ static unsigned long s_messageCount;
 
 class CNetworkMessage {
 public:
-  CNetworkMessage() : id(0), written(0), read(0), unknown30(0), failed(false), unknown39(false) { id = ++s_messageCount; }
+  CNetworkMessage() : id(0), written(0), read(0), time(0), failed(false), unknown39(false) { id = ++s_messageCount; }
   virtual ~CNetworkMessage() {}
   // Takes the bytes of another message and reads them.
   virtual bool Decode(const CNetworkMessage &message) { return true; }
@@ -62,7 +62,7 @@ public:
   std::vector<char> data;                           // +0x8
   unsigned long id;                                 // +0x20
   unsigned written, read;                           // +0x28, where the next one goes and comes from
-  unsigned long unknown30;
+  unsigned long time;                               // +0x30, when it came in, in ms
   bool failed, unknown39;                           // +0x38
 };
 

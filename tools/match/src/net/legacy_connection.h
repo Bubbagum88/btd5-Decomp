@@ -1,5 +1,6 @@
 // The connections of a co-op game (Networking/Legacy). Class names are in the binary, member and method names mostly ours.
 #pragma once
+#include <boost/shared_ptr.hpp>
 #include <boost/thread/mutex.hpp>
 #include <deque>
 #include "network_message.h"
@@ -41,25 +42,36 @@ public:
   char unknown[0x98];                               // +0x8
 };
 
+class CNetMgrImpl;                                    // net_manager_impl.h
 class CLegacyNetConnectionManager {
 public:
   enum eConnectionStatus { kNotConnected, kConnecting, kConnected, kConnectionFailed, kDisconnected };
+  enum eConnectionType { kOutgoing, kIncoming, kInvalidType };
   class IConnectionDelegate {
   public:
     inline IConnectionDelegate() {}
     virtual ~IConnectionDelegate();                 // 0x7be340
-    virtual void Update() {}                        // 0x7bb0a8
+    virtual void ConnectionAccepted(tConnectionHandle handle, eConnectionStatus status, int port) {}  // 0x7bb0a8
     virtual void ConnectionStateChanged(tConnectionHandle handle, eConnectionStatus status) = 0;
     virtual void OnMessage(tConnectionHandle handle, CNetworkMessage &message) = 0;
+    void ConnectionStateChanged_(tConnectionHandle handle, eConnectionStatus status);  // 0x7be434
 
     boost::mutex mutex;                             // +0x8
   };
+  CLegacyNetConnectionManager();                    // 0x7bde40
+  ~CLegacyNetConnectionManager();                   // 0x7be038
+  void Update(const float &dt);                     // 0x7be098
   tConnectionHandle Connect(int protocol, SNetworkHost host, IConnectionDelegate *delegate);  // 0x7be0a0
+  void SetConnectionDelegate(tConnectionHandle handle, IConnectionDelegate *delegate);  // 0x7be184
   bool Send(IConnectionDelegate *delegate, tConnectionHandle handle, CNetworkMessage message);  // 0x7be18c
   void Disconnect(tConnectionHandle handle);        // 0x7be194
   SNetworkHost GetHost(tConnectionHandle handle);   // 0x7be19c
   void GetCloseReason(std::string &reason, tConnectionHandle handle);  // 0x7be1a4
+  static bool IsAddress(const std::string &host);   // 0x7be1ac, an IPv4 address instead of a name
   static void Log(tConnectionHandle handle, const char *format, ...);  // 0x7be1b0
+  boost::shared_ptr<CNetMgrImpl> GetImpl() { return impl; }
+
+  boost::shared_ptr<CNetMgrImpl> impl;              // +0x0
 };
-extern CLegacyNetConnectionManager *gLegacyConnections __attribute__((visibility("default")));  // 0xbe88d8
-extern bool gUseLegacyConnections __attribute__((visibility("default")));  // 0xbe87a1
+extern CLegacyNetConnectionManager *gLegacyConnections;  // 0xbe88d8
+extern bool gUseLegacyConnections;  // 0xbe87a1

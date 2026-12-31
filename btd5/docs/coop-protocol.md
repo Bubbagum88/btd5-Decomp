@@ -160,6 +160,26 @@ Fields are written and read in this order. The source of each field is from the 
 
 How the receiver uses the lists is not traced yet.
 
+## Sockets (`CNetMgrImpl`, 0x7bf064-0x7cab40)
+
+Plain TCP through Boost.Asio. `CLegacyNetConnectionManager` (0x7bdbb4-0x7be510) is a thin front for it and `Update` 0x7c0f80 drives
+all of it once per frame:
+
+* Each listening port accepts at most 32 connections per update (0x7c1430). No-delay and keep-alive are on for every connection.
+* A connection that is disconnected or failed tells its delegate, then is closed and deleted. A connected one reads once (up to 0x1000
+  bytes, 0x7c1e88), then sends what waits (0x7c27a4).
+* Reading: end of file, reset, not connected and any error but would-block disconnect. Data goes to a buffer of 0xa000 bytes. A read
+  that would fill it drops the whole buffer.
+* Old protocol: a packet is `KIWI`, the data, `FN` (0x7b697c packs it). Data that holds `FN` isn't escaped, so it cuts the packet
+  short. Garbage without either mark is dropped; with only an end mark it is dropped up to the mark; with an end mark before
+  the start mark it is dropped up to the start mark. The other protocol (1) is `NKMulti::V1` (0x808c48, 0x807d58).
+* Sending: a list of packed messages per connection, tried again after 0.01 s. The wait doubles each time. More than 9 tries in
+  a row without an empty list disconnects ("client will not ack"). Sending all of it resets both.
+
+Connecting runs on its own thread (0x7c2ef0): look up the host, collect all addresses, take number `attempt % count`, open
+the socket without blocking, connect (0x7c4ce8). `network.use_custom_connect` (default true) in the SKU settings makes the
+game wait for the socket itself, for `network.custom_connect_timeout` seconds (default 5). An interrupt is checked before and after.
+
 ## Framing and JSON
 
 * A message is the tag string `GE`, then the payload string; each string is a 4-byte length and its bytes.
@@ -171,6 +191,5 @@ How the receiver uses the lists is not traced yet.
 
 * Type 41 (type only; the ally slider drops a pending entry) and the remaining field meanings.
 * `SSendingPlayerInfo` +0x50 and +0x54 (0 in the sender read here) and the names of the user fields behind +0x40..+0x48.
-* The socket layer (`CNetMgrImpl` 0x7bf064, Boost.Asio) and the newer connection code (`CConnectionManager`). Which of the two
-  runs is a flag (0xbe87a1).
+* The newer connection code (`CConnectionManager`). Which of the two runs is a flag (0xbe87a1).
 * What happens on the receiving side for a build the host rejects (+0x18 false).
