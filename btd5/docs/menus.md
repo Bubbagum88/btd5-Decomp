@@ -182,8 +182,7 @@ and closes; "no" and the close button only close.
 
 ## Specialty buildings pop-up (CSpecialtiesScreen, 0x488 bytes)
 
-Source: `tools/match/src/menu/SpecialtiesScreen.cpp`. Init 0x6cb51c, CreateItems 0x6cbe50, OnButton 0x6cd0f8 and the refresh
-after money changes (0x6cdcfc) aren't written.
+Source: `tools/match/src/menu/SpecialtiesScreen.cpp`. Init 0x6cb51c and CreateItems 0x6cbe50 aren't written.
 
 - Two decks of cards: one card per building (+0x420) and the tier cards of the chosen one (+0x428). The Monkey Money button
   is at +0x478.
@@ -195,3 +194,14 @@ after money changes (0x6cdcfc) aren't written.
 - A drag that ends while the deck still moves sets a flag that eats the next tap (+0x481).
 - The help box (texts 90 and 91, picture "specialty_pop_up_icon") is shown once, when the screen first reaches state 6, and
   the profile is saved as having seen it (0x6cce44).
+
+Buying (0x6cd0f8, 0x6cd6c0):
+
+- "BuyFront" buys the first tier of the middle building (only while it is at level 0), "BuyBack" the next one from the middle
+  tier card (only a tier at or above the level). Levels stop at 4. The price is in the building's list, one for each level.
+- Without "SpecialtyLand.json" owned, only the land itself can be bought. Too little Monkey Money opens the usual pop-up.
+- The money is spent as "<name>:Tier <level + 1>" in "in_frontend". A first purchase of a building other than the land also
+  turns its premium upgrade on when no other one is on.
+- Then the profile is saved, the main menu refreshes (slot 25), the money event and SSpecialityBuildingPurchasedEvent
+  (building id, new level) are sent and sound 15 plays.
+- "State" turns the premium upgrade of the chosen building on or off; only one can be on.

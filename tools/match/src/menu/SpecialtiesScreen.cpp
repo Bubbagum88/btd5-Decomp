@@ -1,6 +1,6 @@
 // CSpecialtiesScreen: the specialty buildings, as two rows of cards that are bought with Monkey Money.
-// The class name is in the binary, member names are ours. Init (0x6cb51c), CreateItems (0x6cbe50), OnButton (0x6cd0f8),
-// OnTap (0x6cdf54), the refresh after money changed (0x6cdcfc) and the help pop-up (0x6cce44) aren't written.
+// The class name is in the binary, member names are ours. Init (0x6cb51c) and CreateItems (0x6cbe50)
+// aren't written.
 // MATCH 0x6cb0ac _ZN18CSpecialtiesScreenD2Ev
 // MATCH 0x6cb214 _ZThn392_N18CSpecialtiesScreenD1Ev
 // MATCH 0x6cb21c _ZThn1032_N18CSpecialtiesScreenD1Ev
@@ -26,7 +26,17 @@
 // MATCH 0x6cdf54 _ZN18CSpecialtiesScreen5OnTapEP16CDynamicScrolleri
 // MATCH 0x6ce300 _ZThn1024_N18CSpecialtiesScreen5OnTapEP16CDynamicScrolleri
 // MATCH 0x6cce44 _ZN18CSpecialtiesScreen8ShowHelpEv
+// MATCH 0x6cdcfc _ZN18CSpecialtiesScreen11UpdateCardsEv
+// MATCH 0x6cd0f8 _ZN18CSpecialtiesScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// MATCH 0x6cdcf4 _ZThn392_N18CSpecialtiesScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// MATCH 0x6cda18 _ZN18CSpecialtiesScreen16UpdateCardStatesEv
+// MATCH 0x6cdabc _ZN18CSpecialtiesScreen11UpdateLocksEv
+// MATCH 0x6cdc48 _ZN18CSpecialtiesScreen13ToggleUpgradeEv
+// MATCH 0x6cd654 _ZNK14CSpecialtyCard6IsLandEv
+// MATCH 0x6cd6b0 _ZN18CSpecialtiesScreen14NotEnoughMoneyEv
+// MATCH 0x6cd6c0 _ZN18CSpecialtiesScreen3BuyEv
 #include <boost/system/error_code.hpp>
+#include <boost/bind.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
 #include "../constants/empty_string.h"
@@ -43,33 +53,50 @@
 
 class CMonkeyMoneyUpdated : public IEvent {
 public:
+  CMonkeyMoneyUpdated(const unsigned long &m) : money(m) {}
   unsigned long money;
 };
 
 // What a card says about its building.
 struct SSpecialtyInfo {
-  char pad0[0x98];
+  char pad0[0x18];
+  std::string name;                                // +0x18, number of its text
+  char pad30[0x60 - 0x30];
+  long id;                                         // +0x60, name is a guess
+  char pad68[0x80 - 0x68];
+  std::vector<unsigned> prices;                    // +0x80, in Monkey Money, one for each tier
   std::vector<std::string *> tiers;                  // +0x98, names are a guess
 };
+
+class SSpecialityBuildingPurchasedEvent : public IEvent {
+public:
+  SSpecialityBuildingPurchasedEvent(long b, int t) : building(b), tier(t) {}
+  long building;                                   // +0x8, names are a guess
+  int tier;                                        // +0x10
+};
+void PlaySound(int id);                            // 0x433794
 
 // The card of one building. It is made in the specialty building items (0x5157bc); names are ours.
 class CSpecialtyCard : public CCard, public IButtonDelegate {
 public:
   virtual ~CSpecialtyCard();
   void SetTier(std::string building, SSpecialtyInfo *info, int tier);  // 0x519428
+  void Built();                                    // 0x516e50, name is a guess
+  void Bought();                                   // 0x5191a0, name is a guess
+  bool IsLand() const { return building == "SpecialtyLand.json"; }
 
-  void *unknown198;
+  CSprite *picture;                                // +0x198, name is a guess
   std::string building;                            // +0x1a0
   SSpecialtyInfo *info;                            // +0x1b8
 };
 
-struct IMainMenuPause {
-  virtual void vf0(); virtual void vf1(); virtual void vf2(); virtual void vf3(); virtual void vf4(); virtual void vf5();
-  virtual void vf6(); virtual void vf7(); virtual void vf8(); virtual void vf9(); virtual void vf10(); virtual void vf11();
-  virtual void vf12(); virtual void vf13(); virtual void vf14(); virtual void vf15(); virtual void vf16(); virtual void vf17();
-  virtual void vf18(); virtual void vf19(); virtual void vf20(); virtual void vf21(); virtual void vf22(); virtual void vf23();
-  virtual void vf24(); virtual void vf25();
-  virtual void Pause();                            // slot 26, names are a guess
+std::string FormatNumber(int number, const std::string &separator);  // 0x83d148
+
+// The main menu, as far as it is used here. Its virtuals follow CBaseScreen's 25; the names are a guess.
+class CMainMenuScreen : public CBaseScreen {
+public:
+  virtual void Refresh();                          // slot 25
+  virtual void Pause();
   virtual void Resume();
 };
 
@@ -97,6 +124,11 @@ public:
   virtual void On(CMonkeyMoneyUpdated *event, bool *stop);      // 0x6ce3c0
 
   void ShowHelp();                                 // 0x6cce44, name is a guess
+  void NotEnoughMoney() { ShowNotEnoughMoney(this, 0, true); }  // 0x6cd6b0
+  void Buy();                                      // 0x6cd6c0
+  void UpdateCardStates();                         // 0x6cda18, name is a guess
+  void UpdateLocks();                              // 0x6cdabc, name is a guess
+  void ToggleUpgrade();                            // 0x6cdc48, name is a guess
   void UpdateCards();                              // 0x6cdcfc, name is a guess
 
   CBasePositionableObject *cards;                  // +0x418
@@ -111,6 +143,109 @@ public:
 };
 
 CSpecialtiesScreen::~CSpecialtiesScreen() {}
+
+void CSpecialtiesScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
+  if (fronts) fronts->OnArrow(button, event);
+  if (backs) backs->OnArrow(button, event);
+  if (button == closeButton) {
+    systems->profile->Save(reinterpret_cast<CFileSystem *>(systems->files), true, true);
+    reinterpret_cast<char *>(systems->towerFactory)[0x11a] = 1;
+    wantsToClose = true;
+  } else if (button == helpButton) {
+    HideAllButtons(boost::bind(&CSpecialtiesScreen::ShowHelp, this));
+  } else if (button->name == "BuyFront" || button->name == "BuyBack") {
+    if (fronts->IsBusy() || backs->IsBusy() || closing) return;
+    CSpecialtyCard *card = static_cast<CSpecialtyCard *>(fronts->GetItem(fronts->middle));
+    unsigned level = systems->profile->GetSpecialtyLevel(card->building);
+    if (level >= card->info->prices.size()) return;
+    unsigned price = card->info->prices[level];
+    int tier = backs->middle;
+    if (button->name == "BuyFront" && (level != 0 || !fronts->visible)) return;
+    if (button->name == "BuyBack" && (tier < level || !backs->visible)) return;
+    if (!card->IsLand() && !systems->profile->HasSpecialty("SpecialtyLand.json")) return;
+    unknown481 = true;
+    if (systems->profile->money < price) {
+      HideAllButtons(boost::bind(&CSpecialtiesScreen::NotEnoughMoney, this));
+    } else {
+      Buy();
+      fronts->UpdateCards();
+      backs->UpdateCards();
+      UpdateCardStates();
+      UpdateLocks();
+      if (button->name == "BuyFront")
+        card->Built();
+      else if (button->name == "BuyBack")
+        static_cast<CSpecialtyCard *>(backs->GetItem(backs->middle))->Bought();
+    }
+    input->TouchCancel(event.touches, 0, 0);
+  } else if (button->name == "State" && systems->profile->HasSpecialty("SpecialtyLand.json")) {
+    if (closing || !fronts->visible) return;
+    unknown481 = true;
+    ToggleUpgrade();
+    UpdateCardStates();
+    input->TouchCancel(event.touches, 0, 0);
+  } else if (button->name == "MonkeyMoney") {
+    if (reinterpret_cast<const bool *>(systems->store)[0x2c])
+      HideAllButtons(boost::bind(&CSpecialtiesScreen::NotEnoughMoney, this));
+  }
+}
+
+void CSpecialtiesScreen::Buy() {
+  CSpecialtyCard *card = static_cast<CSpecialtyCard *>(fronts->GetItem(fronts->middle));
+  if (!card) return;
+  unsigned level = systems->profile->GetSpecialtyLevel(card->building);
+  if (level > 3) return;
+  const std::string &name = systems->loc->GetText(card->info->name, loc->GetLanguage("en", true));
+  unsigned price = card->info->prices[level];
+  std::string item = StringHelper::Format("%s:Tier %d", name.c_str(), level + 1);
+  if (!systems->profile->SpendMonkeyMoney(price, item, "in_frontend")) return;
+  if (level == 0)
+    systems->profile->AddSpecialty(card->building);
+  else
+    systems->profile->SetSpecialtyLevel(card->building, level + 1);
+  if (card->building != "SpecialtyLand.json" && systems->profile->GetSpecialtyList().empty())
+    systems->profile->SetSpecialtyUpgrade(card->building, true);
+  systems->profile->Save(reinterpret_cast<CFileSystem *>(files), true, true);
+  UpdateCards();
+  {
+    CMainMenuScreen *menu = dynamic_cast<CMainMenuScreen *>(parent);
+    menu->Refresh();
+  }
+  systems->events->Send(new CMonkeyMoneyUpdated(systems->profile->money));
+  systems->events->Send(new SSpecialityBuildingPurchasedEvent(card->info->id, level + 1));
+  PlaySound(15);
+}
+
+void CSpecialtiesScreen::UpdateCardStates() {
+  if (!fronts->GetItem(fronts->middle)) return;
+  for (int i = 0; i < fronts->GetCount(); i++) {
+    static_cast<CCard *>(fronts->GetItem(i))->vf49();
+    if (i != fronts->before) static_cast<CCard *>(fronts->GetItem(i))->DisableButtons(true);
+  }
+}
+
+void CSpecialtiesScreen::UpdateLocks() {
+  bool land = systems->profile->HasSpecialty("SpecialtyLand.json");
+  for (unsigned i = 0; i < fronts->GetCount(); i++) {
+    CSpecialtyCard *card = static_cast<CSpecialtyCard *>(fronts->GetItem(i));
+    if (!card) continue;
+    if (land)
+      card->picture->SetAlpha((unsigned char)0xff, 4);
+    else
+      card->picture->SetAlpha((unsigned char)(card->IsLand() ? 0xff : 0x80), 4);
+  }
+}
+
+void CSpecialtiesScreen::ToggleUpgrade() {
+  CSpecialtyCard *card = static_cast<CSpecialtyCard *>(fronts->GetItem(fronts->middle));
+  if (!card) return;
+  if (systems->profile->GetSpecialtyLevel(card->building)) {
+    bool on = systems->profile->HasSpecialtyUpgrade(card->building);
+    systems->profile->ClearSpecialtyUpgrades();
+    systems->profile->SetSpecialtyUpgrade(card->building, !on);
+    dynamic_cast<CMainMenuScreen *>(parent)->Refresh();
+  }
+}
 
 void CSpecialtiesScreen::OnBack() {
   CBaseScreen::OnBack();
@@ -150,7 +285,7 @@ void CSpecialtiesScreen::Update(const float &dt) {
   CPopupScreenBase::Update(dt);
   if (popupState == 2 && wantsToClose) {
     ClosePopup();
-    reinterpret_cast<IMainMenuPause *>(screens->FindFromSelf("MainMenuScreen"))->Resume();
+    static_cast<CMainMenuScreen *>(screens->FindFromSelf("MainMenuScreen"))->Resume();
   }
   if (popupState == 6 && !systems->profile->HasSeenHelp(name)) {
     systems->profile->SetSeenHelp(name, true);
@@ -164,7 +299,7 @@ void CSpecialtiesScreen::Update(const float &dt) {
 
 void CSpecialtiesScreen::Show() {
   CPopupScreenBase::Show();
-  reinterpret_cast<IMainMenuPause *>(screens->FindFromSelf("MainMenuScreen"))->Pause();
+  static_cast<CMainMenuScreen *>(screens->FindFromSelf("MainMenuScreen"))->Pause();
 }
 
 void CSpecialtiesScreen::ShowHelp() {
@@ -208,7 +343,7 @@ void CSpecialtiesScreen::OnTap(CDynamicScroller *scroller, int item) {
   if (scroller == fronts) {
     scroller->StopAnimation();
     CSpecialtyCard *card = static_cast<CSpecialtyCard *>(fronts->GetItem(item));
-    if (card->building == "SpecialtyLand.json" || card->IsBusy()) return;
+    if (card->IsLand() || card->IsBusy()) return;
     fronts->animates = false;
     card->SetParent(cards);
     card->Hide(false, true);
@@ -244,6 +379,11 @@ void CSpecialtiesScreen::OnTap(CDynamicScroller *scroller, int item) {
 }
 
 void CSpecialtiesScreen::On(CMonkeyMoneyUpdated *event, bool *stop) { UpdateCards(); }
+
+void CSpecialtiesScreen::UpdateCards() {
+  if (boost::shared_ptr<CFont>(font) && money)
+    money->SetText("$" + FormatNumber(systems->profile->money, loc->GetText(2, 0)));
+}
 
 void CSpecialtiesScreen::OnChildScreen(const std::string &name, bool opens) {
   ShowAllButtons();
