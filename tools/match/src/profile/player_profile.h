@@ -1,0 +1,200 @@
+#pragma once
+// CPlayerProfileV1: what a player owns, has unlocked and has done. Saved as JSON; the names follow its keys.
+#include <map>
+#include <string>
+#include <vector>
+#include <boost/cstdint.hpp>
+class CFileSystem;
+class CGameSystemPointers;
+class CBaseFileIO;
+
+// XP within a rank.
+struct SStoreItem;
+const SStoreItem *FindStoreItem(const std::string &id);  // 0x4766ec, by name or by the id of a store
+
+struct Progress {
+  Progress();                                // 0x4730f0
+  float GetFraction() const;                 // 0x4730fc
+  double Add(const double &xp);              // 0x47315c, fills up to `required` and returns the rest
+  double value, previous, required;
+};
+
+struct SProfileVersion {
+  SProfileVersion(int a, int b, int c) : major(a), minor(b), patch(c) {}
+  int major, minor, patch;
+};
+
+struct TimedReward {                         // a boost of the money earned
+  int multiplier;
+  uint64_t end;
+};
+
+struct CollectibleMap {                      // 0x20 bytes
+  std::string id;
+  int value;
+};
+
+class CPlayerProfileV1 {
+public:
+  typedef boost::uint64_t uint64;
+  explicit CPlayerProfileV1();                                       // 0x474008
+  void Reset();                                                      // 0x4746dc
+  ~CPlayerProfileV1();                                               // 0x474f60
+  float &GetLabLevel(const std::string &lab);                        // 0x4756a4
+  int GetTowerCount(const uint64 &tower) const;                      // 0x4757d8
+  float &GetTowerXP(const uint64 &tower);                            // 0x475828
+  void GetTowerXP(uint64 tower, uint32_t &xp, uint32_t &needed);               // 0x47594c
+  bool IsTowerFinished(uint64 tower);                                // 0x4759b0
+  bool HasViewedAgent(uint64 agent) const;                           // 0x475a04
+  bool HasViewedAchievementUnlock(const std::string &id) const;      // 0x475a38
+  bool HasViewedMapUnlock(const std::string &id) const;              // 0x475b30
+  bool HasViewedTowerUnlock(const std::string &id) const;            // 0x475c28
+  bool HasViewedScreenHelp(const std::string &id) const;             // 0x475d20
+  bool HasViewedGenericUnlock(const std::string &id) const;          // 0x475e18
+  bool HasViewedEventInfo(const std::string &id) const;              // 0x475f10
+  bool HasUpgrade(const std::string &id) const;                      // 0x476008
+  void AddSpecialItem(int item);                                     // 0x476104
+  void SetUpgrade(const std::string &id, bool on);                   // 0x476120
+  void TurnOffOthers(const std::string &sku);                        // 0x476318
+  void SetViewedAgent(uint64 agent, bool on);                        // 0x4767e4
+  void SetViewedAchievementUnlock(const std::string &id, bool on);   // 0x47696c
+  void SetViewedMapUnlock(const std::string &id, bool on);           // 0x476b7c
+  void SetViewedTowerUnlock(const std::string &id, bool on);         // 0x476d8c
+  void SetViewedScreenHelp(const std::string &id, bool on);          // 0x476f9c
+  void SetViewedGenericUnlock(const std::string &id, bool on);       // 0x4771ac
+  void SetViewedEventInfo(const std::string &id, bool on);           // 0x4773bc
+  bool HasLabItem(const std::string &id) const;                      // 0x4775b4
+  void SetLabItem(const std::string &id, bool on);                   // 0x4776b0
+  void AddTower(uint64 tower);                                       // 0x4778ac
+  void AddLabXP(float xp, const std::string &lab);                   // 0x477a4c
+  bool AddXP(const float &xp);                                       // 0x477b94, true if the rank went up
+  void AddTowerXP(uint64 tower, float xp);                           // 0x478110
+  void Init(CFileSystem *files);                                // 0x478304
+  void SetAchievementIds();                                          // 0x478364
+  void LoadRankGateway(CFileSystem *files);                     // 0x47d8f0
+  void ReplaceTowers(uint64 from, uint64 to);                        // 0x47da34
+  bool Load(CBaseFileIO *files, bool reset);                         // 0x47db6c
+  void ClearBossEvent();                                             // 0x48913c
+  void StartBloonvasionDay();                                        // 0x489168
+  void ClearCrucibleEvent();                                         // 0x489180
+  void ClearMixNMatchEvent();                                        // 0x4891c0
+  void ClearBloonvasionEvent();                                      // 0x489200
+  // In the binary.
+  const bool InternalLoad(class CBaseFileIO *const files, std::string file, bool full);  // 0x47dbf0
+
+  float GetRequiredXP(uint64 r) const { return r < rankXP.size() ? (float)rankXP[r] : 1e37f; }
+
+  CGameSystemPointers *systems;
+  bool unknown8;
+  SProfileVersion version;                             // +0xc
+  SProfileVersion lastGame;                            // +0x18
+  uint64 rank;                                         // +0x28
+  Progress xp;                                         // +0x30
+  std::vector<uint64> rankXP;                          // +0x48
+  std::map<uint64, float> towerXP;                     // +0x60
+  std::map<std::string, float> labs;                   // +0x78
+  std::vector<std::string> viewedScreenHelp;           // +0x90
+  std::vector<std::string> viewedMapUnlocks;           // +0xa8
+  std::vector<std::string> viewedAchievementUnlocks;   // +0xc0
+  std::vector<std::string> viewedTowerUnlocks;         // +0xd8
+  std::vector<std::string> viewedGenericUnlocks;       // +0xf0
+  std::vector<std::string> viewedEventInfo;            // +0x108
+  std::vector<uint64> viewedAgents;                    // +0x120
+  std::map<uint64, bool> unlockedTowers;               // +0x138
+  std::map<uint64, bool> unlockedLevel4;               // +0x150
+  std::map<uint64, std::vector<std::vector<bool> > > unlockedLevelUps;  // +0x168
+  std::map<uint64, std::vector<int> > levelSeen;       // +0x180, one number per path
+  int tipsSeen;                                        // +0x198
+  bool sandboxUnlocked, fastTrackUnlocked, fastTrackActive;
+  bool unknown19f, unknown1a0;
+  uint64 unknown1a8;
+  std::vector<int> quests1, quests2, quests3;          // +0x1b0
+  std::vector<std::string> special;                    // +0x1f8
+  std::vector<std::string> odysseysCompleted;          // +0x210
+  uint64 monkeyMoney;                                  // +0x228
+  uint64 tokens;
+  std::map<uint64, uint32_t> towers;                   // +0x238, how many of each
+  std::vector<std::string> premiumUpgrades;            // +0x250
+  std::map<std::string, int> subscriptions;            // +0x268
+  std::map<std::string, uint32_t> specialties;         // +0x280
+  uint64 specialItems;                                 // +0x298, one bit each
+  int controlScheme;                                   // +0x2a0
+  bool showHints, musicOn, sfxOn, everyplayOn, autoRoundOn, usedQuickPlay;
+  std::string language;                                // +0x2b0
+  bool pushedCoopButton;                               // +0x2c8
+  std::vector<std::string> upgrades;                   // +0x2d0
+  std::vector<std::string> specialtyUpgrades;          // +0x2e8
+  std::vector<std::string> labItems;                   // +0x300
+  int challengesThisWeek[4], challengesEver;           // +0x318
+  uint64 nextChest;                                    // +0x330
+  uint64 daysInRow, chestReward;
+  uint64 bloonsPopped, moabsPopped, bfbsPopped, zomgsPopped, leadsPopped, ceramicsPopped, camosPopped;  // +0x348
+  uint64 tokensEarned;                                 // +0x380
+  std::map<uint64, int> towerPops;                     // +0x388
+  std::map<std::string, float> achievements;           // +0x3a0
+  std::map<std::string, std::string> achievementIds;   // +0x3b8, Google Play
+  std::string file;                                    // +0x3d0
+  std::map<std::string, int> adViews;                  // +0x3e8
+  int gamePlaysSinceAd;                                // +0x400
+  bool unknown404, pushedChallengeButton;
+  uint64 challengeTime;                                // +0x408
+  int challengeSeed;                                   // +0x410
+  // The four daily challenges are single members, not an array: Reset() needs it.
+  bool challengeCompletedEasy;                            // +0x414
+  int challengeSeedEasy;
+  bool challengeLockedEasy;
+  int challengeThisWeekEasy, challengeSpinsEasy;
+  bool challengeCompletedMedium;                          // +0x428
+  int challengeSeedMedium;
+  bool challengeLockedMedium;
+  int challengeThisWeekMedium, challengeSpinsMedium;
+  bool challengeCompletedHard;                            // +0x43c
+  int challengeSeedHard;
+  bool challengeLockedHard;
+  int challengeThisWeekHard, challengeSpinsHard;
+  bool challengeCompletedImpoppable;                      // +0x450
+  int challengeSeedImpoppable;
+  bool challengeLockedImpoppable;
+  int challengeThisWeekImpoppable, challengeSpinsImpoppable;
+  bool odysseyInProgress, odysseyWarningSeen;          // +0x464
+  int unknown468;
+  std::string odysseyId;                               // +0x470
+  int odysseyPath, odyssey48c;                         // +0x488
+  std::vector<int> odyssey490;
+  bool odysseyRandom;                                  // +0x4a8
+  int odysseySeed;
+  uint64 odysseyStart;                                 // +0x4b0
+  int odysseySessions;
+  std::string odyssey4c0;
+  std::vector<std::string> odyssey4d8;
+  int masteryLevel;                                    // +0x4f0
+  bool masteryEnabled;
+  int currency, rewardIndex;                           // +0x4f8
+  int currentMap;                                      // +0x500
+  uint64 mapStart, mapEnd;                             // +0x508
+  std::string collectiblePopup;                        // +0x518
+  std::vector<CollectibleMap> collectibles;            // +0x530
+  std::string bossEvent;                               // +0x548
+  uint64 bossStart, bossSeen;                          // +0x560
+  int bossAttempt, bossIndex;                          // +0x570
+  std::vector<std::string> bloonvasionPrizes;          // +0x578
+  std::string bloonvasionEvent;                        // +0x590
+  uint64 bloonvasionAttempt;                           // +0x5a8
+  int bloonvasionDay, bloonvasionPrizeSeen, bloonvasionPrevRound, bloonvasionRound;  // +0x5b0
+  std::string crucibleEvent, crucibleCompleted;        // +0x5c0
+  int crucibleCycle;                                   // +0x5f0
+  std::string mixNMatchEvent, mixNMatchCompleted;      // +0x5f8
+  int mixNMatchCycle;                                  // +0x628
+  std::string bloonHuntEvent;                          // +0x630
+  int bloonHuntIndex;                                  // +0x648
+  uint64 bloonHuntStart;                               // +0x650
+  std::string preferredMonkeyPopup, preferredMonkeyCompleted;  // +0x658
+  int preferredMonkeyCycle;                            // +0x688
+  std::string monkeyTeamPopup, monkeyTeamCompleted;    // +0x690
+  int monkeyTeamCycle;                                 // +0x6c0
+  std::map<uint64, TimedReward *> timedRewards; // +0x6c8, owned
+  bool seenServerTime, unknown6e1;                     // +0x6e0
+  uint64 firstServerTime, offlineTimer;                // +0x6e8
+  bool canEarnXP, unknown6f9;                          // +0x6f8
+  uint64 unknown700;
+};
