@@ -121,7 +121,7 @@ struct CMoreGamesData : public IScreenData {
   CMoreGamesData(std::string t, std::string x, std::string u, int k)
       : title(t), text(x), unknown38(0), url(u), unknown58(k), at(0, 0), width(CScreen::Instance()->GetWidth() * 0.8333333f),
         unknown9c(true), unknown9d(true), unknown9e(false), unknown100(0), unknown108(0) {}
-  virtual ~CMoreGamesData();                       // 0x4fd0f0
+  // implicit destructor: 0x4fd0f0
   std::string title, text;                         // +0x8
   void *unknown38;
   std::string url;                                 // +0x40
