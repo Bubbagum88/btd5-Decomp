@@ -2641,7 +2641,8 @@ void CTrackSelectionScreen::OnMiddle(CDynamicScroller *list, int i) {
     }
     if (movingByItself) {
       if (target == scroller->middle) movingByItself = false;
-    } else {
+    }
+    if (!movingByItself) {
       CMapSelectItem *before = dynamic_cast<CMapSelectItem *>(scroller->GetItem(scroller->middleBefore));
       if (before->IsUnlockingNow()) before->unlocking = false;
     }
