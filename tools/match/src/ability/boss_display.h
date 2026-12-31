@@ -3,6 +3,9 @@
 #pragma once
 #include "../transition/transitions.h"
 #include "bloon.h"
+#include "button.h"
+#include "popping.h"
+#include "tower.h"
 #include "positionable.h"
 #include "sprite.h"
 #include "bloon_ability.h"
@@ -89,4 +92,56 @@ public:
   void *unknown138;
   void *unknown140;
   std::vector<void *> unknown148;
+};
+
+// Panel with the abilities of a boss that the player has: four buttons that fire weapons, and one that explains them.
+class CBossAbilitiesContainer : public CBasePositionableObject, public IButtonDelegate {
+public:
+  // `d` gets the clicks too. The weapons go to `t`, a tower that isn't on the map.
+  CBossAbilitiesContainer(CGameSystemPointers *s, IButtonDelegate *d, CBaseTower *t, Vec2 shownAt, Vec2 hiddenAt, bool vertical,
+                          bool small);
+  virtual ~CBossAbilitiesContainer();
+  virtual void Draw(bool pass);
+  virtual void Update(const float &dt);
+  virtual void OnButton(CBaseButton *button, const SButtonEvent &event);
+  void CreateWeapons();                        // 0x4c7470
+  CBasePositionableObject *AddPrice(CSpriteButton *button, CWeapon *weapon);  // 0x4c7908
+  void UpdateAllButtons(const float &dt);      // 0x4c83e4
+  void Open(bool o);                           // 0x4c8be4
+  void SlidePanel(float down, float right) {   // the way that it is laid out
+    float to = vertical ? down : right;
+    systems->transitions->Set(movePanel, vertical ? panelEnd->GetY() : panelEnd->GetX(), to, 0.3f, TRANSITION_ELASTIC_OUT, 0, true);
+  }
+  void ShowInfo(bool show);                    // 0x4c8e64
+  void UpdatePrices();                         // 0x4c8f08
+  void Show(bool show, bool force);            // 0x4c904c
+
+  CGameSystemPointers *systems;                // +0x138
+  TRANS_ID moveX, moveY;                       // +0x140
+  TRANS_ID movePanel;                          // +0x148
+  TRANS_ID pulse;                              // +0x14c
+  CBasePositionableObject *root;               // +0x150
+  TRANS_ID moveInfo;                           // +0x158
+  CSpriteButton *mainButton;                   // +0x160
+  CExplodedPoppingObject *abilities;           // +0x168
+  CBasePositionableObject *info;               // +0x170
+  CSpriteButton *chill, *bane, *blast, *weaken;  // +0x178
+  CSpriteButton *infoButton;                   // +0x198
+  CBossAbilityCooldown *chillIcon, *baneIcon, *blastIcon, *weakenIcon;  // +0x1a0
+  CBasePositionableObject *chillPrice, *banePrice, *blastPrice, *weakenPrice;  // +0x1c0
+  CSprite *panel, *panelEnd;                   // +0x1e0
+  BTD5::CScissorObject *panelClip, *infoClip;  // +0x1f0
+  Vec2 shownAt, hiddenAt;                      // +0x200
+  bool shown;                                  // +0x210
+  bool open;                                   // +0x211
+  bool infoShown;                              // +0x212
+  bool closesLater;                            // +0x213, once the explanation is gone
+  bool showsInfoLater;                         // +0x214
+  bool vertical;                               // +0x215
+  CBaseTower *tower;                           // +0x218
+  ScopedPtr<CWeapon> chillWeapon, baneWeapon, blastWeapon, weakenWeapon;  // +0x220
+  CTextObject *chillPrice2, *banePrice2, *blastPrice2, *weakenPrice2;  // +0x240, "10" agents
+  std::vector<CExplodedPoppingObject *> prices;  // +0x260
+  CGameScreen *screen;                         // +0x278
+  void *unknown280, *unknown288;
 };

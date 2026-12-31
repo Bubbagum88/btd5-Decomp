@@ -42,6 +42,7 @@ public:
   virtual void Show(float delay);              // slot 52
   virtual void Hide(float delay);
   void Add(CPoppingObject *p);                 // 0x4e70cc
+  void SetCentre(const Vec3 &c) { centre = Vec2(c.x, c.y); }
   void Wrap(CBasePositionableObject *p);       // 0x4e71f4
 
   Order order;                                 // +0x100

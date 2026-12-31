@@ -13,7 +13,7 @@ public:
   virtual ~CBasePositionableObject();       // 0xb6fe94
   virtual void Draw(bool pass);
   virtual void Update(const float &dt);
-  virtual void vf4();
+  virtual void UpdateTree(const float &dt);  // this and its children, a guess
   virtual bool HitTest(Vec2 at, float radius);
   virtual void vf6();
   virtual void vf7();
@@ -33,7 +33,7 @@ public:
   virtual void SetScale(float x, float y);
   virtual void SetScale(Vec2 s);            // 0x65c71c
   virtual void SetScaleX(float x);
-  virtual void vf24();
+  virtual void SetScaleY(float y);
   virtual void SetAngle(float degrees);     // 0x65c734
   virtual void SetSize(Vec2 s);
   virtual void SetWidth(float width);
@@ -67,6 +67,11 @@ public:
   void MarkMoved();                         // 0xb7010c
   void AddChild(CBasePositionableObject *child);     // 0xb70474
   void UseMatrixOf(CBasePositionableObject *other);  // 0xb70508
+  // On the screen, with the positions of its parents.
+  Vec2 GetScreenPosition() const {
+    if (parent) return parent->GetScreenPosition() + GetPosition();
+    return GetPosition();
+  }
   void SetPosition(float x_, float y_) {
     x = x_;
     y = y_;
