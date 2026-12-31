@@ -2000,3 +2000,17 @@ addr,name,level
 0x43d714,CObserver<CTowerMovedEvent>::~CObserver,documented
 0x43d750,CObserver<CTowerMovedEvent>::~CObserver,documented
 0x43d78c,CObserver<CTowerMovedEvent>::On,documented
+0x656c20,CGameModeScreen::CGameModeScreen,documented
+0x656de8,CGameModeScreen::Uninit,documented
+0x656dec,CGameModeScreen::CreateButton,documented
+0x657040,CGameModeScreen::CreateButtonForGameMode,documented
+0x657950,CGameModeScreen::GetMoneyText,documented
+0x657c70,CGameModeScreen::UpdateSandbox,documented
+0x657dd4,CGameModeScreen::PlayUnlock,documented
+0x658034,CGameModeScreen::Init,documented
+0x65a200,CGameModeScreen::UpdateFixedStep,documented
+0x65af78,CGameModeScreen::OpenShop,documented
+0x65af88,CGameModeScreen::OpenBuySandbox,documented
+0x65b25c,CGameModeScreen::OpenAddons,documented
+0x65b270,CGameModeScreen::SetState,documented
+0x65b2e0,CGameModeScreen::ShowAddons,documented

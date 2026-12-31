@@ -105,10 +105,10 @@
 // MATCH 0x5d3abc _ZN11CGameScreen16OnTransitionDoneEv
 // MATCH 0x5d3b1c _ZThn744_N11CGameScreen16OnTransitionDoneEv
 // MATCH 0x5d3b88 _ZN11CGameScreen11WhenToStartEv
-// MATCH 0x5d3bcc _ZN11CGameScreen8OnButtonEP11CBaseButton
+// MATCH 0x5d3bcc _ZN11CGameScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x5d3d98 _ZN11CGameScreen13ContinueAloneEv
 // MATCH 0x5d3f24 _ZN11CGameScreen13QuitBloonHuntEv
-// MATCH 0x5d419c _ZThn392_N11CGameScreen8OnButtonEP11CBaseButton
+// MATCH 0x5d419c _ZThn392_N11CGameScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x5d41a4 _ZN11CGameScreen2OnEP20CDisconnectGameEventPb
 // MATCH 0x5d4228 _ZThn816_N11CGameScreen2OnEP20CDisconnectGameEventPb
 // MATCH 0x5d42b0 _ZN11CGameScreen2OnEP18CMoneyUpdatedEventPb
@@ -606,7 +606,7 @@ void CGameScreen::Init(IScreenData *packet) {
   PlayArea area = map->area;
   float height = area.bottom - area.top;
   waiting = new CColouredQuad(Vec2(0, 0), Vec2((area.right - area.left) * 0.5f, height));
-  waiting->SetColour(CColour::kBlack, 4);
+  waiting->SetColour(CColour::kRed, 4);
   waiting->SetAlpha(0, 4);
   if (setup.side) {
     Vec2 at(area.left + waiting->halfWidth, height * 0.5f);
@@ -617,7 +617,7 @@ void CGameScreen::Init(IScreenData *packet) {
   }
   waitingText = new CTextObject(Vec2(0, 0), font, loc->GetText(269, 0));
   waitingText->SetParent(waiting);
-  waitingText->SetColour(CColour::kBlack, 0);
+  waitingText->SetColour(CColour::kRed, 0);
   waitingText->SetAlpha(0);
 
   CEventManager *events = systems->events;
@@ -1063,7 +1063,7 @@ void CGameScreen::Continue() {
   SetupGameSetup(setup, false);
   data->Setup(map->GetName(), setup.unknown28, setup.unknown58, setup.mode, setup.unknown8, setup.kind, gameSetup, profile->GetSpecialtyList(),
               setup.unknowna2, setup.unknowna3, setup.unknowna4, setup.unknowna8, setup.unknown188, setup.unknown1a0, setup.unknown1a4,
-              setup.unknownc8, setup.unknowne4, setup.unknowne8, setup.unknowne0, setup.unknownec, setup.unknownf0, setup.unknownf4,
+              setup.unknownc8, setup.unknowne4, setup.unknowne8, setup.unknowne0, setup.unknownec, setup.drop.first, setup.drop.second,
               setup.unknownf8, setup.unknown100, setup.extraRules, setup.allowedTowers ? *setup.allowedTowers : 0);
   hero = systems->towerFactory->CreateByName("GameDummy.tower", data->side);
   hero->SetPosition(-200, 0);
@@ -1151,7 +1151,7 @@ void CGameScreen::ResetRound() {
   SetupGameSetup(setup, true);
   data->Setup(map->GetName(), setup.unknown28, setup.unknown58, setup.mode, setup.unknown8, setup.kind, gameSetup, profile->GetSpecialtyList(),
               setup.unknowna2, setup.unknowna3, setup.unknowna4, setup.unknowna8, setup.unknown188, setup.unknown1a0, setup.unknown1a4,
-              setup.unknownc8, setup.unknowne4, setup.unknowne8, setup.unknowne0, setup.unknownec, setup.unknownf0, setup.unknownf4,
+              setup.unknownc8, setup.unknowne4, setup.unknowne8, setup.unknowne0, setup.unknownec, setup.drop.first, setup.drop.second,
               setup.unknownf8, setup.unknown100, setup.extraRules, setup.allowedTowers ? *setup.allowedTowers : 0);
   hero = systems->towerFactory->CreateByName("GameDummy.tower", data ? data->nextTowerId : 0);
   hero->SetPosition(-200, 0);
@@ -1855,7 +1855,7 @@ void CGameScreen::BringHuntedBloon() {
   for (size_t i = 0; i < hero->weapons.size(); i++) {
     if (hero->weapons[i] && hero->weapons[i]->GetWeapon() && hero->weapons[i]->GetWeapon()->kind == 198) {
       ((CHuntWeapon *)hero->weapons[i]->GetWeapon())->SetUnknown158(setup.unknownec);
-      ((CHuntWeapon *)hero->weapons[i]->GetWeapon())->SetRange(setup.unknownf0, setup.unknownf4);
+      ((CHuntWeapon *)hero->weapons[i]->GetWeapon())->SetRange(setup.drop.first, setup.drop.second);
       hero->weapons[i]->active = true;
       break;
     }
@@ -3351,7 +3351,7 @@ void CGameScreen::OnTransitionDone() {
 
 double CGameScreen::WhenToStart() { return data->time + Now() * 0.5 * speed + 0.2f; }
 
-void CGameScreen::OnButton(CBaseButton *button) {
+void CGameScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
   if (!button) return;
   if (button->name == "GenericConfirmNo") {
     if (lostIsQuit) systems->events->Dispatch(new CLostGameEvent(3));

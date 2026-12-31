@@ -19,6 +19,7 @@ struct Vec2 {
   Vec2 operator+(const Vec2 &o) const { return Vec2(x + o.x, y + o.y); }
   float x, y;
 };
+typedef Vec2 CVec2;  // the name in the game's own messages
 
 class IEvent {
 public:

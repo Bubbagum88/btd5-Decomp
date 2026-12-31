@@ -174,6 +174,12 @@ def resolve(relocs, orig, addr, img):
             yield i, t, sym, add, img.plt.get(tgt, tgt)
         elif t in (277, 278, 284, 285, 286, 299, GOT_LO12):
             page = pages.get((sym, add), ())
+            if len(page) > 1:  # some uses read the GOT and the linker relaxed others: take the adrp that sets this register
+                before = [j for j, (u, s, a) in relocs.items() if j < i and u in (275, 276, 311) and (s, a) == (sym, add)
+                          and word(j) & 31 == w >> 5 & 31]
+                if before:
+                    v = word(max(before))
+                    page = {((addr + max(before)) & ~0xFFF) + (sext((v >> 5 & 0x7FFFF) << 2 | v >> 29 & 3, 21) << 12)}
             if len(page) != 1:
                 yield i, t, sym, add, None
                 continue

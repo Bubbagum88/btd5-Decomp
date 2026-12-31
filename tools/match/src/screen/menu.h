@@ -1,0 +1,130 @@
+// The menus: pop-ups with buttons on them. The class names are in the binary, the other names are ours.
+#pragma once
+#include "game_screen.h"
+#include "special_events.h"
+#include "logger.h"
+#include "string_helper.h"
+#include <boost/function.hpp>
+#include <functional>
+
+bool Problem(int level, const char *text, const char *file, const char *function, int line);  // 0x752920
+std::string FormatNumber(int n, const std::string &separator);  // 0x83d148
+float RoundHalfUp(const float &v);                 // 0x821dec
+inline Vec2 RoundHalfUp(const Vec2 &v) { return Vec2(RoundHalfUp(v.x), RoundHalfUp(v.y)); }
+extern const float kRepeatMoney, kRepeatXP;        // 0x24c5d0, 0.4 and 0.2, for what was won before
+
+class CTouchInput {
+public:
+  void Reset();                                    // 0x7af008, name is a guess
+};
+struct CServerClock {
+  char pad0[0x28];
+  unsigned long time;                              // +0x28, milliseconds
+};
+extern CServerClock serverClock;                   // 0xbd88a0
+class CServerTime {
+public:
+  CServerTime();                                   // 0x7f6700
+  static CServerTime *Get() {
+    if (!instance) instance = new CServerTime;
+    return instance;
+  }
+  unsigned long Now();                             // 0x7f6cf0
+  static CServerTime *instance;                    // 0xbf9e20
+  char pad0[0x90];
+};
+class CMonkeyMoneyUpdated : public IEvent {
+public:
+  CMonkeyMoneyUpdated(const unsigned long &m) : money(m) {}
+  unsigned long money;
+};
+// Between the two, without the upper one.
+inline unsigned RandomBelow(unsigned to, unsigned from) { return rand() % (to - from); }
+unsigned GetMonkeyMoney(CGameSystemPointers *systems, SGameScreenPacket *packet);  // 0x3bf120, for winning; name is a guess
+const std::string GetCoopTrackName(const std::string &track);     // 0x6d86a4, "<track>_coop"
+const std::string GetMasteryTrackName(const std::string &track);  // 0x6d8778, name is a guess
+
+// Buttons with a sprite and text.
+class CMainButton : public CBaseButton, public CSprite {
+public:
+  CSprite *AddSprite(SSpriteInfo *info, int unknown2, int unknown3, Vec2 at);  // 0x4eabe0
+  CTextObject *AddText(boost::shared_ptr<CFont> font, std::string text, Vec2 at, CColour colour);  // 0x4eac78
+  void SetLocked(int unknown, bool locked);        // 0x4eadb4
+};
+
+class CPopupScreenBase : public CBloonsBaseScreen, public IButtonDelegate {
+public:
+  // How the buttons stand and look. Only what the menus set is known.
+  struct SLayout {
+    Vec2 at, cell;                                 // +0x364
+    int columns;                                   // +0x374
+  };
+  struct SStyle {
+    boost::shared_ptr<CFont> font;                 // +0x378
+    CColour colour;                                // +0x388
+    Vec2 textAt, unknown14;                        // +0x38c
+    std::string sheet, iconSheet;                  // +0x3a0
+    char pad58[0x88 - 0x58];
+  };
+  CPopupScreenBase(const std::string &name, CGameSystemPointers *s);  // 0x69f604
+  virtual ~CPopupScreenBase();                     // 0x69f808
+  virtual void vf2();                              // 0x69fb80, loads what it shows
+  virtual void Init(IScreenData *data);            // 0x69fc44
+  virtual void Uninit();                           // 0x6a4f9c
+  virtual void vf5();                              // 0x6a4480
+  virtual void vf11();                             // 0x6a5e50
+  virtual void UpdateFixedStep(const float &dt);   // 0x6a5154
+  virtual void vf18();                             // 0x6a5080
+  virtual void vf19();                             // 0x6a5bf4, draws
+  virtual void popup25();
+  virtual void popup26();
+  virtual void popup27();
+  virtual CMainButton *CreateButton(std::string name, std::string sheet, std::string icon, std::string text, Vec2 at);  // 0x6a1678
+  virtual void popup29();
+  virtual void popup30();
+  virtual void popup31();
+  virtual void popup32();
+  virtual void SetState(int state);                // 0x6a5ccc
+
+  void ClosePopup();                               // 0x6a4850, this and the next two are in the binary
+  void ShowAllButtons();                           // 0x6a4e8c
+  void HideAllButtons(boost::function1<void, int> then);  // 0x6a4ca0
+  void AddCloseButton(int kind, std::string name);  // 0x6a3394
+  CTextObject *SetTitle(unsigned text);            // 0x6a2768
+  void AddRow(CBasePositionableObject *object, void *unknown);  // 0x6a1528, name is a guess
+  void Layout();                                   // 0x6a43ac, name is a guess
+
+  int unknown1f8;
+  bool unknown1fc, unknown1fd;
+  char pad1fe[0x228 - 0x1fe];
+  void *unknown228;
+  char pad230[0x2a8 - 0x230];
+  int popupState;                                  // +0x2a8, 2 = open
+  char pad2ac[0x2be - 0x2ac];
+  bool closing;                                    // +0x2be, name is a guess
+  char pad2bf[0x340 - 0x2bf];
+  CMainButton *closeButton;                        // +0x340
+  char pad348[0x364 - 0x348];
+  SLayout layout;                                  // +0x364
+  SStyle style;                                    // +0x378
+};
+
+// What the pop-up asks before something is bought for Monkey Money.
+struct SBuyPopupData : public IScreenData {
+  SBuyPopupData(IButtonDelegate *delegate, bool unknown10, int unknown14, int unknown30, const std::string &price, void *unknown38,
+                const std::string &text, bool unknown40);  // 0x59a76c
+  virtual ~SBuyPopupData() {}
+  IButtonDelegate *delegate;
+  bool unknown10;
+  int unknown14;
+  std::string price;                               // +0x18
+  int unknown30;
+  void *unknown38;
+  bool unknown40;
+  std::string text;                                // +0x48
+  void *unknown60;
+  std::string unknown68;
+  CColour colour;                                  // +0x80
+  std::string unknown88;
+};
+void ShowNotEnoughMoney(CBloonsBaseScreen *screen, CBaseScreen *on, IButtonDelegate *delegate, bool unknown);  // 0x59a094, name is a guess

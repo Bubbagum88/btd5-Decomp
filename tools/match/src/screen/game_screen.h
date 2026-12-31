@@ -30,12 +30,18 @@ public:
 };
 class CMonkeyTeamManager;
 class CSocial;
+struct SPlatformInfo {
+  char pad0[0x2c];
+  bool hasShop;                       // +0x2c, false also doubles what a bloon hunt pays; name is a guess
+};
 struct CFilePolicy { char pad0[8]; };  // size not known
 class CFileSystem {
 public:
   bool Exists(const std::string &name, const CFilePolicy &policy);  // 0x7598e8
   bool FileDelete(const std::string &name, const CFilePolicy &policy);  // 0x759ae0
-  char pad0[0x58];
+  char pad0[0x20];
+  CFilePolicy assets;                 // +0x20, the game's own files; name is a guess
+  char pad28[0x58 - 0x28];
   CFilePolicy policy;                 // +0x58, the usual one
 };
 class CWeapon {
@@ -555,14 +561,17 @@ public:
   CTextureManager *textures;          // +0x8
   char pad10[0x20];
   CFileSystem *files;                 // +0x30
-  char pad38[0x28];
+  char pad38[0x58 - 0x38];
+  struct SPlatformInfo *platform;     // +0x58, name is ours
   CSocial *social;                    // +0x60
   class CDebugXml *debug;             // +0x68
   char pad70[0x78 - 0x70];
   CConnection *connection;            // +0x78
   char pad80[0x98 - 0x80];
   class CSkuSettings *unknown98;      // +0x98, name not known
-  char pada0[0xc8 - 0xa0];
+  char pada0[0xb8 - 0xa0];
+  class CLoc *loc;                    // +0xb8
+  char padc0[0xc8 - 0xc0];
   CEventManager *events;              // +0xc8
   char padd0[0xe0 - 0xd0];
   CBloonManager *bloons;              // +0xe0
@@ -848,7 +857,11 @@ public:
   bool HasBadge(const std::string &name);        // 0x4a6ef0
   char pad0[0x28];
   size_t rank;                                   // +0x28
-  char pad30[0x298 - 0x30];
+  char pad30[0x19c - 0x30];
+  bool sandbox;                                  // +0x19c, bought
+  char pad19d[0x228 - 0x19d];
+  unsigned long monkeyMoney;                     // +0x228
+  char pad230[0x298 - 0x230];
   unsigned long unknown298;                      // +0x298, bits
   char pad2a0[0x2a4 - 0x2a0];
   bool hints;                                    // +0x2a4, name is a guess
@@ -878,7 +891,12 @@ public:
   char pad451[0xb];
   int wonWeeklyThisWeek;          // +0x45c
   char pad460[4];
-  char pad464[0x570 - 0x464];
+  char pad464[0x500 - 0x464];
+  int collectDay;                                // +0x500, whose maps give collectibles now
+  long nextCollectDay;                           // +0x508, seconds
+  char pad510[0x518 - 0x510];
+  std::string collectEvent;                      // +0x518
+  char pad530[0x570 - 0x530];
   int bossAttempt;                               // +0x570
   int bossIndex;                                 // +0x574
   char pad578[0x590 - 0x578];
@@ -908,13 +926,19 @@ public:
   char pad68c[0x6a8 - 0x68c];
   std::string monkeyTeamDone;                    // +0x6a8
   int monkeyTeamDoneIndex;                       // +0x6c0
+  char pad6c4[0x6f9 - 0x6c4];
+  bool allUnlocked;                              // +0x6f9
+  bool GetFlag(const std::string &name);         // 0x475e18, name is a guess
+  void SetFlag(const std::string &name, int value);  // 0x4771ac, name is a guess
+  bool SpendMonkeyMoney(int amount, const std::string &what, const std::string &where);  // 0x4a5930, name is a guess
+  bool GivesCollectibles(const std::string &track);  // 0x4a8928, name is a guess
   void GiveMonkeyMoney(int amount, bool save);   // 0x4a5898
   const float &GetLabValue(const std::string &name);  // 0x4756a4
   bool HasPremium(const std::string &name);      // 0x476008
   bool Reload(CFileSystem *files, bool reset);   // 0x47db6c
   void AddTokens(unsigned long n);               // 0x4a7dc0
   bool HasBuilding(const std::string &name);     // 0x4a74fc
-  void SaveTo(CFileSystem *files, bool unknown2, bool unknown3);  // 0x48ab5c
+  bool SaveTo(CFileSystem *files, bool unknown2, bool unknown3);  // 0x48ab5c
   bool HasSeen(const std::string &popup);        // 0x475d20
   bool HasAgents();                              // 0x4a5c78
   void SetCollectEventEnd();                     // 0x4a8f20, name is a guess
@@ -1011,6 +1035,7 @@ class CLoc {
 public:
   std::string GetText(unsigned id, const SLanguage *language);  // 0x7d5b10
   std::string GetText(const std::string &key, const SLanguage *language) const;  // 0x7d56e8
+  const std::string *Find(const std::string &key, const SLanguage *language) const;  // 0x7d532c, name is a guess
   const SLanguage *GetLanguage(std::string code, bool unknown);  // 0x7d3b1c, name is a guess
 };
 Vec2 Lerp(const Vec2 &a, const Vec2 &b, float t);  // 0x879b80
@@ -1060,9 +1085,9 @@ public:
   virtual void vf7();
   virtual void vf8();
   virtual void vf9();
-  virtual void vf10();
+  virtual void vf10();              // 0x75d724, the back button
   virtual void vf11();
-  virtual void vf12();
+  virtual void OnChildClosed(const std::string &name, bool unknown);
   virtual void vf13();
   virtual void vf14();
   virtual void vf15();
@@ -1077,11 +1102,14 @@ public:
   virtual void vf24();
   void StartUsingAsset(const CAssetBag::eAssetType &type, const std::string &name);  // 0x75ec48
   CBaseScreen *Find(const std::string &name);  // 0x75d7c8, among its own screens
+  template <class T> T *FindScreen(const std::string &name) { return dynamic_cast<T *>(Find(name)); }
   CBaseScreen *FindBelow(const std::string &name);  // 0x75e8f0
   void Remove(CBaseScreen *screen);  // 0x75d8e8
   void Add(CBaseScreen *screen, IScreenData *data, float z, const SAddFlags &flags);  // 0x75dcf4
   class CTextureManager *textures;  // +0x8
-  char pad10[0x28 - 0x10];
+  char pad10[0x18 - 0x10];
+  class CTouchInput *touch;         // +0x18
+  char pad20[0x28 - 0x20];
   class CFontManager *fonts;        // +0x28
   CFileSystem *files;               // +0x30
   CBaseScreen *screens;             // +0x38, the one this is on
@@ -1093,7 +1121,9 @@ public:
   std::map<int, class CFriend *> *friends;  // +0xa8
   char padb0[0xb8 - 0xb0];
   class CLoc *loc;                  // +0xb8
-  char padc0[0x110 - 0xc0];
+  char padc0[0xf0 - 0xc0];
+  void *unknownf0;                  // +0xf0, a pop-up doesn't close while it is set
+  char padf8[0x110 - 0xf8];
   unsigned flags;                   // +0x110
   char pad114[0x158 - 0x114];
 };
@@ -1149,14 +1179,21 @@ public:
 };
 class CBaseButton {
 public:
-  char pad0[0x80];
+  virtual ~CBaseButton();
+  char pad8[0x80 - 0x8];
   std::string name;  // +0x80
+  char pad98[0x108 - 0x98];
+};
+struct SButtonEvent {
+  SButtonEvent();                              // 0x756be8
+  int unknown0, unknown4;
+  void *unknown8, *unknown10;
 };
 class IButtonDelegate {
 public:
   IButtonDelegate();                           // 0x757f10
   virtual ~IButtonDelegate();
-  virtual void OnButton(CBaseButton *button) = 0;
+  virtual void OnButton(CBaseButton *button, const SButtonEvent &event) = 0;
   virtual void button3();                          // 0x758304
   virtual void button4();                          // 0x7583c0
   virtual void button5();                          // 0x758658
@@ -1194,7 +1231,7 @@ struct SGameScreenPacket : public IScreenData {
   int unknowna8, unknownac;
   std::string unknownb0, unknownc8;
   int unknowne0, unknowne4, unknowne8, unknownec;
-  float unknownf0, unknownf4;
+  std::pair<float, float> drop;        // +0xf0, Monkey Money of the bloon hunt, least and most
   void *unknownf8;
   int unknown100;
   Named preferredMonkey, crucible, mixNMatch, monkeyTeam;  // +0x108
@@ -1390,7 +1427,7 @@ public:
   virtual bool IsLoaded();
   virtual bool IsReady();
   virtual void OnTransitionDone();
-  virtual void OnButton(CBaseButton *button);
+  virtual void OnButton(CBaseButton *button, const SButtonEvent &event);
   virtual void On(CDisconnectGameEvent *event, bool *stop);
   virtual void On(CMoneyUpdatedEvent *event, bool *stop);
 #define ON(n) virtual void On(CGameNetworkEvent<(eNetworkEventType)n> *event, bool *stop);

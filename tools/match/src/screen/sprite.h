@@ -35,6 +35,7 @@ public:
   virtual void SetAnchor(int h, int v);          // slot 31
 #undef V
   void SetParent(CBasePositionableObject *o);    // 0x75c390
+  void AddChild(CBasePositionableObject *o);     // 0x75c304
   char pad8[0x18 - 0x8];
   bool visible;                                  // +0x18
   char pad19[0x44 - 0x19];
@@ -45,6 +46,11 @@ class CSprite : public CBasePositionableObject {
 public:
   CSprite(Vec2 at, SSpriteInfo *info, bool centre);  // 0x83626c
   virtual ~CSprite();
+#define V(n) virtual void sprite##n();
+  V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39) V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47)
+  V(48) V(49) V(50) V(51) V(52) V(53) V(54) V(55) V(56) V(57) V(58)
+#undef V
+  virtual void SetColour(const CColour &c, int channels);  // slot 59, what the number means isn't traced
   char padc8[0xd0 - 0xc8];
   bool isMoving;                                 // +0xd0, name is a guess
   char padd1[0x138 - 0xd1];
@@ -109,6 +115,9 @@ public:
   V(48) V(49) V(50) V(51) V(52) V(53) V(54) V(55)
   virtual void SetAlpha(float alpha);            // slot 56
   virtual void SetColour(const CColour &c, int unknown);
+  V(58) V(59) V(60) V(61)
+  virtual void SetText(const std::string &s);
+  virtual void Layout();                         // slot 63, measures it
 #undef V
   char padc8[0x1a8 - 0xc8];
 };
