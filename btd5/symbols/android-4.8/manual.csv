@@ -6198,3 +6198,6 @@ addr,name,level
 0x3a7144,CNewsFeed::UnloadImages,documented
 0x3a682c,CNewsFeed::GetTexturePath,documented
 0x3a6a90,NKError::~NKError,documented
+0x3a5594,CNewsFeed::GetImage,documented
+0x3a5fd0,CNewsFeed::ImageDownloadCallback,documented
+0x3a6718,NKError::IsSet,documented

@@ -4,8 +4,10 @@
 // NEAR  0x3a3fcc _ZN9CNewsFeed9LoadLocalEP11CBaseFileIORKi
 // MATCH 0x3a4b10 _ZN5boost11unique_lockINS_5mutexEED2Ev
 // MATCH 0x3a5220 _ZN9CNewsFeed20AddEventDataFromJSONENSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEES7_S7_
-// NEAR  0x3a5594 _ZN9CNewsFeed8GetImageEP9SNewsItemRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
+// MATCH 0x3a5594 _ZN9CNewsFeed8GetImageEP9SNewsItemRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
 // MATCH 0x3a5f24 _ZN9CNewsFeed7AddItemEP9SNewsItemRNSt6__ndk14listIS1_NS2_9allocatorIS1_EEEE
+// MATCH 0x3a5fd0 _ZN9CNewsFeed21ImageDownloadCallbackEbRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_PK7NKError
+// MATCH 0x3a6718 _ZNK7NKError5IsSetEv
 // MATCH 0x3a682c _ZN9CNewsFeed14GetTexturePathENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x3a694c _ZN9CNewsFeed9LoadImageEP10SNewsImageNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
 // MATCH 0x3a6a50 _ZN5boost9function4IvbRKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES9_PK7NKErrorED2Ev
@@ -54,6 +56,7 @@
 enum eNKError { kNKError_None, kNKError_Internal };
 struct NKError {
   NKError(const eNKError &t, const std::string &m, const std::string &n = "", const std::string &f = "", int c = -1) : type(t), name(n), message(m), fix(f), code(c) {}
+  bool IsSet() const { return type != kNKError_None || message != "" || name != "" || fix != ""; }  // 0x3a6718
   eNKError type;
   std::string name, message, fix;
   int code;
@@ -62,6 +65,7 @@ extern NKFileClient fileClient;  // 0xbf90e0
 
 std::string ReplaceAll(const std::string &s, const std::string &from, const std::string &to);  // 0x83c254
 void UnloadTexture(const std::string &name);                                                  // 0x8298d4
+eTextureType GetFormat(const std::string &name);                                               // 0x846224
 std::string GetQualityName(const eTextureSize &quality);                                        // 0x8460b8
 
 #define SOURCE "Game/NewsFeed.cpp"
@@ -184,10 +188,51 @@ void CNewsFeed::GetImage(SNewsItem *item, const std::string &url) {
     if (!fileClient.IsDownloading(path)) {
       if (!fileClient.Download(path, boost::bind(&CNewsFeed::ImageDownloadCallback, this, _1, _2, _3, _4))) {
         NKError error(kNKError_Internal, "Failed to send http request for news image file");
-        std::string none;
-        ImageDownloadCallback(false, none, none, &error);
+        std::string none = "";
+        ImageDownloadCallback(false, none, "", &error);
       }
     }
+  }
+}
+
+void CNewsFeed::ImageDownloadCallback(const bool ok, const std::string &folder, const std::string &file, const NKError *error) {
+  boost::unique_lock<boost::mutex> lock(mutex);
+  --downloading;
+  if (!error && ok) {
+    std::string path = folder + "/" + file;
+    size_t dot = file.rfind(".");
+    std::string extension = dot == std::string::npos ? "" : file.substr(dot + 1);
+    std::string name = dot == std::string::npos ? file : file.substr(0, dot);
+    eTextureSize size = CTextureManager::GetQuality();
+    CTexture *texture = textures->CreateTexture(name, path, *(CFilePolicy *)((char *)files + 0x90), GetFormat(extension), size, false);
+    bool found = false;
+    for (tNewsItemList::iterator it = events.begin(); it != events.end() && !found; ++it) {
+      for (size_t i = 0, count = (*it)->images.size(); i < count && !found; ++i) {
+        std::string url = (*it)->images[i]->name;
+        std::string address = GetTexturePath(url);
+        size_t slash = address.find_last_of("/");
+        std::string last = slash != std::string::npos ? address.substr(slash + 1) : address;
+        if (last == file) {
+          (*it)->images[i]->texture = texture;
+          SNewsImage *image = (*it)->images[i];
+          if (image->texture) {
+            if (!image->frame) {
+              image->frame = new SSpriteInfo(CreateSpriteInfo(1, 1, imageSize.x - 2, imageSize.y - 2, Vec2(1, 1), Vec2(0, 0),
+                                                              Vec2(0, 0), imageSize.x, imageSize.y));
+              image->frame->texture = image->texture;
+            }
+          } else {
+            image->frame = NULL;
+          }
+          found = true;
+        }
+      }
+    }
+  } else if (error && error->IsSet()) {
+    REPORT(0xe0, "File download failed for %s with error.\nReason: %s\nType: %s\nFix: %s\nError Code: %i", file.c_str(),
+           error->message.c_str(), error->name.c_str(), error->fix.c_str(), error->type);
+  } else {
+    REPORT(0xe4, "File download failed for %s with no or invalid error (possible missing file upload)", file.c_str());
   }
 }
 
