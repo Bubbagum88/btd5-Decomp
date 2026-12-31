@@ -53,7 +53,7 @@ public:
 };
 
 int CAttackTileInfoPanel::GetCaptureTier() const {
-  MVMTile mvm;
+  CAttackData mvm;
   bool isMVM = !cityAttack && systems->mvm->FindTile(GridPoint(tile->Position()), &mvm);
   unsigned level = systems->profile->CurrentCity().level.Get();
   if (isMVM)
@@ -66,7 +66,7 @@ int CAttackTileInfoPanel::GetCaptureTier() const {
 bool CAttackTileInfoPanel::CanSkipBattle() const {
   if (beacon) return false;
   if (attackSlot != -1) return false;
-  MVMTile mvm;
+  CAttackData mvm;
   bool isMVM = !cityAttack && systems->mvm->FindTile(GridPoint(tile->Position()), &mvm);
   unsigned level = systems->profile->CurrentCity().level.Get();
   int tier = GetCaptureTier();
@@ -81,9 +81,9 @@ bool CAttackTileInfoPanel::CanSkipBattle() const {
 }
 
 int CAttackTileInfoPanel::GetDifficulty() const {
-  MVMTile mvm;
+  CAttackData mvm;
   if (!cityAttack && systems->mvm->FindTile(GridPoint(tile->Position()), &mvm))
-    return CITY_FORMULA::DifficultyForLevel(systems->profile->CurrentCity().level.Get(), mvm.used);
+    return CITY_FORMULA::DifficultyForLevel(systems->profile->CurrentCity().level.Get(), mvm.extraStrong);
   if (tile) return (int)tile->GetDifficulty();
   return 0;
 }

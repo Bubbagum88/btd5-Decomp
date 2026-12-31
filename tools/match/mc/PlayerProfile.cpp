@@ -289,8 +289,8 @@ void CPlayerProfile::GiveFestivalPacks() {
     festivalSpentAncient.Set(festivalSpentAncient.Get() % costs.ancientPack);
     Reporter::Get()->Send(ReportEvent("miniEventReward") << "eventType" << active->id << "reward" << "mkPackAncient", 1, 0, 2);
   }
-  packs += count;
-  ancientPacks += ancient;
+  packs[0] += count;
+  packs[1] += ancient;
   if (count + ancient > 0) systems->bus->Post(new CShowBloonstoneEventRewardPanel());
 }
 

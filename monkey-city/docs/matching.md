@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-31: 2,816 game functions (1,141.7 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-31: 2,970 game functions (1,273.8 KB) match byte for byte, and 5,671
 library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
 apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
@@ -55,7 +55,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `Aircraft.cpp`, `PursuitInfo.cpp` | planes, helicopters, the Chinook ([aircraft.md](aircraft.md)) |
 | `Shapes.cpp` | boxes, circles, lines and rays ([hit-shapes.md](hit-shapes.md)) |
 | `GameRules.cpp`, `Knowledge.cpp`, `UpgradeMask.cpp` | tower and upgrade prices in a battle, bloon health and speed scaling, knowledge ranks |
-| `AttackTilePanel.cpp`, `MVMTile.cpp` | difficulty and capture tier of an attack, when it can be skipped |
+| `AttackTilePanel.cpp`, `MVMTile.cpp` | difficulty and capture tier of an attack, when it can be skipped (`CAttackData` in the binary) |
 | `UpgradeStatus.cpp` | whether an upgrade can be bought in a battle |
 | `GeneratorXml.cpp` | the loader of `RoundGenerator.xml`, with its name lookups, the sort of the themes and the XML helpers it uses |
 | `RoundGenerator.cpp`, `RoundManager.cpp`, `Round.cpp` | the round generator: theme, round count, budgets, affordable bloons, `GenerateRounds` (7,904 bytes); all of the round manager and the round spawner |
@@ -67,6 +67,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `BuildingDefinitionFactory.cpp`, `BuildingDefinition.cpp`, `ResourceBuildingUpgradeFactory.cpp`, `TowerBuildingUpgradeFactory.cpp`, `BloonResearch.cpp`, `BloonResearchFactory.cpp`, `SpecialMissionFactory.cpp`, `KnowledgeBountyFactory.cpp` | files of the city: buildings and where they stand, upgrades, research, special missions, Knowledge bounties. `CBuildingDefinitionFactory::Load` 0x6c4ebc is 16.3 KB |
 | `SpecialItemLoader.cpp`, `TerrainDefinitions.cpp`, `TerrainDefinitionManager.cpp`, `TerrainNames.cpp` | special items, terrains, special terrains and the difficulty of the tracks from their files, and the name lookups |
 | `PlayerProfile.cpp`, `SavedProfile.cpp`, `SavedCity.cpp`, `SavedParts.cpp`, `JSONArchive*.cpp` | the player's profile, reading it and its cities from JSON |
+| `SavedProfileWriter.cpp`, `SavedPartsWriter.cpp`, `SavedProfileFile.cpp`, `CityStateFile.cpp`, `ProfileCopy.cpp` | writing the profile, its encrypted text, the city's binary file |
 | `GameProfile.cpp`, `TowerPlacementScreen.cpp` | a battle's state, placing towers |
 | `CityState.cpp`, `ObjectCells.cpp`, `CityCamera.cpp`, `CityView.cpp`, `PlaceOnMap.cpp` | a city's state and cells, path pictures, tiles in view, fog, taking a building off the map |
 | `CityManagerMain.cpp`, `CityManagerTiles.cpp`, `CityManagerBuildings.cpp`, `CityManagerLoad.cpp`, `CityManagerPlace.cpp`, `CityManagerCounts.cpp`, `CityManagerTileCounts.cpp`, `CityManagerItems.cpp` | `CCityManager`: loading of a city, attacks on it, placing, removing and upgrading of buildings, the counts behind quests, limits and research |
@@ -383,6 +384,15 @@ What usually decided the last differing words:
 - **Names moved into a value** (`std::string n` + `std::move`) zero the source once more than a copy.
 - **`if (!element || Enter())` with one body** and an `if`/`else` with two bodies: both occur in the archive templates.
 - **Two copies of one template at two addresses** are usually its const and non-const version.
+- **`const` and non-const `get_obj`/`get_array`** of a JSON value are two instantiations; check which address is called.
+- **`NamedValue<int>("X", int(member))`** puts the number below the text on the stack; a named local doesn't.
+- **An object declared outside `try`** with its work inside decides the landing pads.
+- **`push_back(lvalue)`** compares the capacity with `!=`, `push_back(rvalue)` with `<`.
+- **`x + width * y` or `y * width + x`** changes the operand order of the `madd`.
+- **`if (f()) { ...; return true; } return false;`** or an early return: only one has the `and w8, w0, #1`.
+- **Big implicit copy constructors** match at once when all member types and groupings are right (`CPlayerProfile`, 11 KB): an array is
+  copied in a loop, a nested struct can have its own copy function, plain neighbours are one `memcpy`.
+- **Unknown globals** are read through the GOT when declared with default visibility and with `adrp`+`add` when hidden.
 
 ## Start-up code
 Nearly every file of the game has a function that fills the constants of the headers it includes (`_GLOBAL__sub_I_<file>`), at

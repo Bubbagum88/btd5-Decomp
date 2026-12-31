@@ -10,7 +10,7 @@ struct GridPoint {
   GridPoint operator+(const GridPoint &o) const { return GridPoint(x + o.x, y + o.y); }
   GridPoint operator*(float f) const { return GridPoint(x * f, y * f); }
   bool operator==(const GridPoint &o) const { return x == o.x && y == o.y; }
-  template <class A> void Serialize(A &a, A &) { a.Load(x).Load(y); }
+  template <class A> void Serialize(A &a, A &) { a.Item(x).Item(y); }
   int x, y;
 };
 

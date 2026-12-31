@@ -68,12 +68,12 @@ void StartOrSkipBattle(CityScreen *screen, bool skip) {
       if (screen->systems->profile->CityLevel() >= 12) {
         float roll = rand() / (RAND_MAX + 1.0);
         if (roll <= 0.1f) {
-          screen->systems->profile->ancientPacks += 1;
-          screen->systems->profile->packs += 1;
+          screen->systems->profile->packs[1] += 1;
+          screen->systems->profile->packs[0] += 1;
           data->packs = 1;
           data->ancientPacks = 1;
         } else {
-          screen->systems->profile->packs += 1;
+          screen->systems->profile->packs[0] += 1;
           data->packs = 1;
         }
       }

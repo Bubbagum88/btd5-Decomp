@@ -18,7 +18,11 @@ public:
   virtual void v30();
   virtual void ReadAll(std::string &text);  // +0x38
   virtual void v40();
-  virtual void Read(void *to, int bytes);   // +0x48
+  virtual void Read(void *to, unsigned long bytes);   // +0x48
+  virtual void v50();
+  virtual bool WriteAll(const std::string &text, int sync);  // +0x58
+  virtual void v60();
+  virtual void Write(const void *from, unsigned long bytes, int sync);  // +0x68
 };
 
 class CFileSystem {
