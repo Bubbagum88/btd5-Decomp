@@ -33,6 +33,8 @@ public:
   bool ValidateSignature(const DroidStoreOrder &order);             // 0x791a5c
   void TestValidation();                                              // 0x7924d0, name is ours
   void TransactionCancelled(bool failed);                             // 0x790fe0, name is ours
+  void UpdateSubscriptionCallback(const std::vector<DroidStoreOrder> &orders);  // 0x790c38
+  bool ValidatePayload(const DroidStoreOrder &order, std::string &payload);     // 0x7911c4
   void SetLicenseKey(const std::string &key) { licenseKey = key; }
 
   int store;                // +0xe8, an eStore

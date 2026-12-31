@@ -2043,3 +2043,7 @@ addr,name,level
 0x790fd0,DroidStore_cancelTransactionCallback,ported
 0x790fe0,DroidStoreInterface::TransactionCancelled,ported
 0x7910a8,DroidStore_completeRestoreCallback,ported
+0x790c38,DroidStoreInterface::UpdateSubscriptionCallback,ported
+0x794e28,CIAPSubscriptionEvent::~CIAPSubscriptionEvent,ported
+0x794e64,CIAPSubscriptionEvent::~CIAPSubscriptionEvent_delete,ported
+0x794ea0,CIAPSubscriptionEvent::CanWait,ported

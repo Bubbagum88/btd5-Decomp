@@ -16,13 +16,20 @@
 // MATCH 0x790fd0 _Z36DroidStore_cancelTransactionCallbackP7_JNIEnvP8_jobjectb
 // MATCH 0x790fe0 _ZN19DroidStoreInterface20TransactionCancelledEb
 // MATCH 0x7910a8 _Z34DroidStore_completeRestoreCallbackP7_JNIEnvP8_jobject
+// MATCH 0x790c38 _ZN19DroidStoreInterface26UpdateSubscriptionCallbackERKNSt6__ndk16vectorI15DroidStoreOrderNS0_9allocatorIS2_EEEE
+// MATCH 0x794e28 _ZN21CIAPSubscriptionEventD2Ev
+// MATCH 0x794e64 _ZN21CIAPSubscriptionEventD0Ev
+// MATCH 0x794ea0 _ZN21CIAPSubscriptionEvent7CanWaitEv
 // MATCH 0x7935cc _ZN7_JNIEnv9NewObjectEP7_jclassP10_jmethodIDz
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
-#include "../bloon/string_helper.h"
+#include "string_helper.h"
 #include "assert_reporter.h"
+#include <map>
+#include "app.h"
 #include "droid_store_interface.h"
+#include "events.h"
 #include "java_class.h"
 
 // Handed to the delegates when the store reports a problem.
@@ -30,6 +37,16 @@ struct SStoreError {
   std::string unknown0;
   int code;
   std::string unknown20, unknown38, message;
+};
+
+// Which subscriptions are running.
+class CIAPSubscriptionEvent : public IEvent {
+public:
+  explicit CIAPSubscriptionEvent(const std::map<std::string, long> &active) : unknown20(0), active(active) {}
+  virtual bool CanWait() { return true; }
+  std::string unknown8;
+  long unknown20;
+  std::map<std::string, long> active;  // +0x28
 };
 
 static inline void Fail(CStoreInterface *store, std::string why) { store->Unknown40(why); }
@@ -302,3 +319,22 @@ void DroidStore_cancelTransactionCallback(JNIEnv *env, jobject thiz, bool failed
 }
 
 void DroidStore_completeRestoreCallback(JNIEnv *env, jobject thiz) { gInterface->Unknown48(); }
+
+void DroidStoreInterface::UpdateSubscriptionCallback(const std::vector<DroidStoreOrder> &orders) {
+  NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x138,
+                                      "UpdateSubscriptionCallback:: Num Orders: %d", orders.size());
+  std::map<std::string, long> active;
+  for (unsigned i = 0; i < orders.size(); ++i) {
+    std::string payload = "";
+    bool valid = ValidatePayload(orders[i], payload);
+    valid = ValidateSignature(orders[i]) && valid;
+    if (valid) {
+      std::string product = orders[i].product;
+      std::string id = _GetGenericIDFromPlatformID(product);
+      active[id] = 0;
+    } else {
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x15b, "UpdateSubscriptionCallback:: Subscription Product %d is Invalid. ID: %s", i, orders[i].product.c_str());
+    }
+  }
+  app->events->Post(new CIAPSubscriptionEvent(active));
+}
