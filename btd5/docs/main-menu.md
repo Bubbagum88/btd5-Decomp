@@ -81,3 +81,9 @@ one whose `version` is below the lowest the game asks for is skipped. `id` is th
 News for events (0x3a4b3c) is rebuilt from the running special events: each running `btd5_news` event adds an item from
 its metadata, each running `btd5_boss` event one from its `newsData`. The highest number in the event list then counts
 as seen.
+
+## Daily quest panel (`CDailyQuestInfoPanel`)
+
+Claiming a finished quest (0x4de5fc) gives the reward at once, then plays four bounces; the particle effects set how long
+the claim takes (`(effects + 1) * 0.4 + 0.001` seconds). A panel that has faded out and has a next quest takes it over and
+fades back in (0x4dd5b4). The texts appear 0.1, 0.2 and 0.4 seconds after the given delay (0x4dd43c).

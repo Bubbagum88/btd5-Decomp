@@ -6205,3 +6205,11 @@ addr,name,level
 0x3a3ea4,CNewsFeed::~CNewsFeed,documented
 0x3a4b3c,CNewsFeed::LoadEvents,documented
 0x3a7234,Json::StyledWriter::~StyledWriter,documented
+0x4dd2b4,CDailyQuestInfoPanel::ShowTime,documented
+0x4dd43c,CDailyQuestInfoPanel::Animate,documented
+0x4dd578,CDailyQuestInfoPanel::SetScale,documented
+0x4dd5b4,CDailyQuestInfoPanel::Update,documented
+0x4de32c,CDailyQuestInfoPanel::~CDailyQuestInfoPanel,documented
+0x4de4cc,CDailyQuestInfoPanel::~CDailyQuestInfoPanel,documented
+0x4de4e4,CDailyQuestInfoPanel::OnDeleteChildren,documented
+0x4de5fc,CDailyQuestInfoPanel::Claim,documented
