@@ -35,11 +35,11 @@ public:
   virtual void vf23();
   virtual void vf24();
   virtual void SetAngle(float degrees);     // 0x65c734
-  virtual void vf26();
-  virtual void vf27();
-  virtual void vf28();
+  virtual void SetSize(Vec2 s);
+  virtual void SetWidth(float width);
+  virtual void SetHeight(float height);
   virtual void SetAnchor(int place);         // 2 = right or left edge, not traced
-  virtual void vf30();
+  virtual void SetAnchorY(int place);
   virtual void vf31();
   virtual void vf32();
   virtual const Vec2 &GetPosition() const;
@@ -61,6 +61,7 @@ public:
   Vec2 GetWorldPosition() const;            // 0x888134
   struct Vec3 GetTotalPosition() const;     // 0x361010, with the positions of its parents
   // Recomputes this object's matrix and its children's before the next use.
+  float GetScaledHeight() const { return halfSize.y * scale.y; }
   void SetVisible(bool v) { visible = v; }
   const struct Matrix &GetMatrix() const;   // 0x75bfcc
   void MarkMoved();                         // 0xb7010c

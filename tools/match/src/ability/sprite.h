@@ -64,7 +64,7 @@ public:
   virtual void sprite51();
   virtual Vec2 GetTopLeft();
   virtual Vec2 GetBottomRight();
-  virtual void SetShader(struct CShader *shader);
+  virtual void SetShader(size_t shader);
   virtual void sprite55();
   virtual void sprite56();
   virtual void sprite57();
