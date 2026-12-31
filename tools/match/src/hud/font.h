@@ -81,9 +81,11 @@ public:
   unsigned replacement;                            // +0x4c, for letters it does not have
 };
 
+struct SLocalisedFontInfo;
 class CFontManager {
 public:
   const boost::shared_ptr<CFont> GetFont(const std::string &name) const;  // 0x79daa8
+  void SetFonts(const std::vector<SLocalisedFontInfo> &fonts);  // 0x79db38
 };
 
 // Kinds of letters.

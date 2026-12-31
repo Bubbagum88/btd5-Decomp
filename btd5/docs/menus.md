@@ -24,3 +24,37 @@ A debug app can open any other screen in step 5. Everything a battle needs is lo
 
 ## Abilities panel on phones (`CAbilitiesSelectionScreen_Phone` 0x70d248-0x7127f0)
 The same as the tablet's panel (`src/hud`) except for its layout.
+
+## Co-op track list (`CTrackListPopup` 0x6d8018-0x6dc1cc)
+* Reads `coop_tracklist.json`: `Size`, `DifficultyColours`, and `Tracks`, each with its pack, track, name key, requirement,
+  rank, two flags and the towers it needs.
+* A locked map is shown only when all of its towers are unlocked. Besides that, pack 1 needs `requirement` maps of pack 0 with
+  a medal, pack 2 the same of pack 1, and packs 3 and 4 need the player's rank to be at least the track's rank.
+* Medals come from the profile's track `<track>_coop`: +0x18 impoppable, +0x19 hard, +0x1a medium, +0x1b easy, +0x1c reverse,
+  +0x1d classic. The names of the last two are guesses.
+* The medals swing when the list moves: `dt * (moved * 0.25) * 100` degrees, clamped to ±45, times 0.65 each frame.
+* `GetCoopTrackName` 0x6d86a4 adds `_coop`, `GetMasteryTrackName` 0x6d8778 adds `_mastery`.
+* Not exact: `IsUnlocked` 0x6da9cc (two registers swapped).
+
+## Small pop-ups
+All derive from `CPopupScreenBase` (`src/coop/popup.h`) and pass every button on to the delegate of their data.
+* `CProcessingScreen` 0x6aa780: one sprite in the middle that turns 360° per second. It takes all input.
+* `CAlertScreen` 0x60110c: title (if not empty), text, close button, an optional object on top.
+* `CConfirmationScreen` 0x61b480: kind 0 = "no" (text 0x106) and "yes" (0x105), kind 1 = "OK" (0x107). Back = OK, else no.
+* `CGenericConfirmationScreen` 0x665c70: two buttons whose texts and names the caller gives, text scaled 0.85, an optional
+  second line. Back = the "no" button.
+* `CToggleUnlockPopup` 0x6d2d6c: one on/off button (texts 0xa2 / 0xa3). With an icon it shows a label and an amount beside it,
+  else a text. The button can be shown disabled.
+* `CLicenseScreen` 0x67851c: stays open until the checker at screen +0x70 says the game is licensed. While it has an answer
+  that says no, it asks again every 30 s with the key from 0x39daa8. The checker's function names are guesses.
+* `CLanguageScreen` 0x676a0c: a vertical list of flag buttons, one for each language of `CLoc` (0x7d5970). Picking one
+  unloads the old language unless it is `en`, loads and sets the new one, saves it in the profile and opens `MainMenuScreen`
+  again; the fonts are set again when the screen closes. Flags: `GetFlagName` 0x675ccc (17 codes, `pt-br`, `zh_hans`, `zh_hant`).
+
+## Unlock pop-ups
+* `CBaseUnlockPopup` 0x601e90: a list (`CDynamicScroller`) that only the two arrows move, one entry at a time in 0.3 s
+  (curve 11). An arrow is at alpha 125 and disabled at its end of the list.
+* `CObjectScrollerItem` 0x4fe570: a list entry that owns one object and can clip it to the list. Its clip uses the x margin
+  for y as well (0x4fe6b0).
+* `CMasteryUnlockPopup` 0x68b060: one page for each mastery level from `before + 1` to `level`, with the texts
+  `LOC_MASTERY_LEVEL_%d` and `LOC_MASTERY_LEVEL_%d_UNLOCKED`. Arrows only when more than one level was reached.
