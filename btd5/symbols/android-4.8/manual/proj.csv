@@ -2052,3 +2052,7 @@ addr,name,level
 0x791cf0,IAPCompletePurchase::IAPCompletePurchase,ported
 0x794cfc,IAPCompletePurchase::~IAPCompletePurchase,ported
 0x794d8c,IAPCompletePurchase::~IAPCompletePurchase_delete,ported
+0x78fe14,DroidStore_updateTransactionCallback,ported
+0x79084c,DroidStore_updateSubscriptionCallback,ported
+0x79020c,DroidStoreOrder::~DroidStoreOrder,ported
+0x792c38,DroidStoreOrder::DroidStoreOrder_copy,ported
