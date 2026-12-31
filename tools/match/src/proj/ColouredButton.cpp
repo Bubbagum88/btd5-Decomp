@@ -21,6 +21,10 @@
 // MATCH 0x761cd4 _ZN15CColouredButton6OnOverEv
 // MATCH 0x761d4c _ZN15CColouredButton5OnOutEv
 // MATCH 0x761c54 _ZN15CColouredButton10UpdateAreaEv
+// MATCH 0x7618f0 _ZThn264_N15CColouredButtonD1Ev
+// MATCH 0x761a90 _ZThn264_N15CColouredButtonD0Ev
+// MATCH 0x761b18 _ZTv0_n24_N15CColouredButtonD0Ev
+// MATCH 0x761ba8 _ZN15CColouredButton13UpdateTouchesERKf
 // A button that is a coloured rectangle.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
@@ -63,4 +67,9 @@ void CColouredButton::OnOut() {
     isPressed = false;
     CBaseButton::scale = CBaseButton::scale * pressedScale;
   }
+}
+
+void CColouredButton::UpdateTouches(const float &dt) {
+  UpdateArea();
+  CBaseButton::UpdateTouches(dt);
 }

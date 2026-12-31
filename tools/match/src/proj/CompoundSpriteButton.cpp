@@ -18,6 +18,7 @@
 // NEAR  0x764be0 _ZN21CCompoundSpriteButton10UpdateAreaEv
 // MATCH 0x764cac _ZN21CCompoundSpriteButton23SetInvisibleAndDisabledEv
 // MATCH 0x764cc0 _ZN21CCompoundSpriteButton20SetVisibleAndEnabledEv
+// MATCH 0x764ab0 _ZThn264_N21CCompoundSpriteButton6UpdateERKf
 // A button that is a compound sprite: grows under a mouse, shrinks under a finger.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"

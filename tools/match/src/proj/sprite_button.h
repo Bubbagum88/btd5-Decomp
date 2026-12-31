@@ -30,6 +30,7 @@ public:
   virtual ~CColouredButton();                      // 0x761860
   virtual void OnOver();                           // 0x761cd4
   virtual void OnOut();                            // 0x761d4c
+  virtual void UpdateTouches(const float &dt);     // 0x761ba8
   virtual void UpdateArea();                       // 0x761c54
   virtual void Draw(bool withChildren);            // 0x761bf4
 };

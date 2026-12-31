@@ -1165,6 +1165,13 @@ addr,name,level
 0x5923ac,CReturnToSenderMovement::CReturnToSenderMovement,documented
 0x592534,CReturnToSenderMovement::Clone,named
 0x5925d0,CReturnToSenderMovement::OnBloonPopped,documented
+0x7526c0,__cxx_global_array_dtor,documented
+0x761ba8,CColouredButton::UpdateTouches,documented
+0x76fbd4,__cxx_global_array_dtor,documented
+0x771334,__cxx_global_array_dtor,documented
+0x771804,__cxx_global_array_dtor,documented
+0x7778c4,CDebugCircle::CDebugCircle,documented
+0x778754,CDebugOutlineCircle::CDebugOutlineCircle,documented
 0x79ab50,__cxx_global_array_dtor,documented
 0x79ac74,__cxx_global_array_dtor.23,documented
 0x79b088,CExplodedTextObject::~CExplodedTextObject,documented

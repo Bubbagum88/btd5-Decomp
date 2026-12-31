@@ -406,6 +406,10 @@ void CApp::LoadFonts() {
 }
 
 // NEAR: the same instructions, but the landing pads keep the exception in x20 and its type in x21, and here it is the other way
+// MATCH 0x750d14 _ZN5boost16thread_exceptionC2EiPKc
+// MATCH 0x750e38 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_16thread_exceptionEEEEC1ERKS4_
+// MATCH 0x7513e4 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_16thread_exceptionEEEEC1ERKS5_NS5_9clone_tagE
+// MATCH 0x7514e8 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_16thread_exceptionEEEEC1ERKS5_
 // round (27 words).
 void CApp::SetupSprites() {
   GetTime();
