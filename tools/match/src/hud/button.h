@@ -117,6 +117,7 @@ public:
     SFlags() { *(unsigned *)this = 0; }
     unsigned disabled : 1, unknown1 : 31;
   } flags;                                         // +0x78
+  void SetName(const std::string &n) { name = n; }  // inlined everywhere, name is a guess
   std::string name;                                // +0x80
   Matrix toLocal;                                  // +0x98
   Vec2 scale;                                      // +0xd8
