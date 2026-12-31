@@ -47,6 +47,7 @@ public:
   int GetCount() const { return items.size(); }
   void ScrollTo(float offset);                     // 0x797944
   void SetEnabled(bool on);                        // 0x797a90
+  void StopAnimating();                            // 0x798830, name is a guess
   void AddDelegate(CDynamicScrollerDelegate *d);   // 0x7969d0
   void Add(CBaseScrollerItem *item);               // 0x796b38
   CBaseScrollerItem *Insert(CBaseScrollerItem *item, unsigned at);  // 0x796c94
@@ -88,6 +89,7 @@ public:
   virtual void Update(const float &dt);            // slot 21
   void SetText(const std::string &s);              // 0x51aa80
   void PlaceInCorner();                            // 0x51ac5c
+  void ShowShop(bool on);                          // 0x5988ec, may be a function outside the class; name is a guess
 };
 class CPoppingObject : public CBasePositionableObject {
 public:

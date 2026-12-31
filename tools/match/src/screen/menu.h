@@ -117,7 +117,10 @@ public:
   void AddCloseButton(int kind, std::string name);  // 0x6a3394
   CTextObject *SetTitle(unsigned text);            // 0x6a2768
   void SetTitle(std::string text);                 // 0x6a27d4
-  void AddOnTop(CTextObject *text, int unknown2, bool unknown3, bool unknown4);  // 0x6a2c28, name is a guess
+  void AddOnTop(CTextObject *text, CBasePositionableObject *unknown2, bool unknown3, bool unknown4);  // 0x6a2c28, name is a guess
+  void AddOnTop(CBasePositionableObject *object, CBasePositionableObject *unknown2, bool unknown3, bool unknown4);  // the same
+  void AddPicture(std::string sheet, std::string name, int place, bool unknown4, bool unknown5, bool mirrored);  // 0x6a3084, name is a guess
+  class CSpriteButtonExtra *AddHelpButton(IButtonDelegate *delegate, std::string name);  // 0x6a37c8, name is a guess
   void AddRow(CBasePositionableObject *object, void *unknown);  // 0x6a1528, name is a guess
   void Layout();                                   // 0x6a43ac, name is a guess
 
@@ -129,12 +132,14 @@ public:
   }
 
   int unknown1f8;
-  bool unknown1fc, unknown1fd;
-  char pad1fe[0x228 - 0x1fe];
+  bool unknown1fc, unknown1fd, unknown1fe, unknown1ff;
+  char pad200[0x210 - 0x200];
+  void *unknown210, *unknown218, *unknown220;
   void *unknown228;
   char pad230[0x2a8 - 0x230];
   int popupState;                                  // +0x2a8, 2 = open
-  char pad2ac[0x2be - 0x2ac];
+  char pad2ac[0x2bd - 0x2ac];
+  bool unknown2bd;
   bool closing;                                    // +0x2be, name is a guess
   char pad2bf[0x340 - 0x2bf];
   CMainButton *closeButton;                        // +0x340

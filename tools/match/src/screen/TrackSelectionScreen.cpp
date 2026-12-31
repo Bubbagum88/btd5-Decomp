@@ -2,7 +2,6 @@
 // and LoadJsonTrackList makes the list, so a debug build that offers every map changes these.
 // MATCH 0x6dd050 _ZN21CTrackSelectionScreenC2EP19CGameSystemPointers
 // MATCH 0x6dd49c _ZN21CTrackSelectionScreenD2Ev
-// MATCH 0x6de544 _ZN21CTrackSelectionScreen4InitEP11IScreenData
 // MATCH 0x6dd940 _ZThn400_N21CTrackSelectionScreenD1Ev
 // MATCH 0x6dd948 _ZThn512_N21CTrackSelectionScreenD1Ev
 // MATCH 0x6dd950 _ZThn528_N21CTrackSelectionScreenD1Ev
@@ -17,6 +16,7 @@
 // MATCH 0x6dda0c _ZN21CTrackSelectionScreen12CreateButtonENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES6_S6_S6_4Vec2
 // MATCH 0x6de288 _ZN21CTrackSelectionScreen4vf19Ev
 // MATCH 0x6de45c _ZN21CTrackSelectionScreen11DrawButtonsEv
+// MATCH 0x6de544 _ZN21CTrackSelectionScreen4InitEP11IScreenData
 // MATCH 0x6e5f38 _ZN21CTrackSelectionScreen17LoadJsonTrackListERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERNS0_6vectorI4Vec3NS4_ISA_EEEEb
 // MATCH 0x6e74dc _ZN21CTrackSelectionScreen11AddCrucibleEPN18CBTD5SpecialEvents16TheCrucibleEventE
 // MATCH 0x6e8248 _ZN21CTrackSelectionScreen12AddMixNMatchEPN18CBTD5SpecialEvents14MixNMatchEventE

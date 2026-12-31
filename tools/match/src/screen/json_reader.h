@@ -105,6 +105,9 @@ public:
     return false;
   }
 
+  // The same without the flag for optional values; defined in loaders/JsonReader.cpp.
+  template <class T> bool TryReadValue(T &out, const std::string &name);
+
   bool HasElement(int index) const {
     if (index < 0) return false;
     if (array && (int)array->size() <= index) return false;

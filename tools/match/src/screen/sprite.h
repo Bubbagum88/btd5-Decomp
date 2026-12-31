@@ -73,19 +73,21 @@ public:
   virtual float GetScaledHeight() const;         // slot 39
   V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47)
 #undef V
+  float GetFullHeight() const { return size.y * scale.y; }  // inline in the game, name is a guess
   float GetHalfScaledWidth() const { return half.x * scale.x; }
   void SetParent(CBasePositionableObject *o);    // 0x75c390
   struct Vec3 GetTotalPosition() const;          // 0x361010, with the positions of its parents
   Vec2 GetScreenPosition() const;                // 0x4c96b0, the same without the depth; name is a guess
   void AddChild(CBasePositionableObject *o);     // 0x75c304
-  char pad8[0x18 - 0x8];
+  int pad8[(0x18 - 0x8) / 4];
   void SetVisible(bool on) { visible = on; }
   bool visible;                                  // +0x18
   void SetUnknown19(bool on) { unknown19 = on; }
   bool unknown19;                                // +0x19
-  char pad1a[0x44 - 0x1a];
+  short pad1a[(0x3c - 0x1a) / 2];  // not char: the game has no stack protector around these
+  Vec2 size;                   // +0x3c
   Vec2 half;                   // +0x44
-  char pad4c[0xc0 - 0x4c];
+  int pad4c[(0xc0 - 0x4c) / 4];
   Vec2 scale;                                    // +0xc0
 };
 class CSprite : public CBasePositionableObject {
@@ -111,14 +113,15 @@ public:
     ownColour = c;
     UpdateTint();
   }
-  char padc8[0xd0 - 0xc8];
+  int padc8[2];
   bool isMoving;                                 // +0xd0, name is a guess
-  char padd1[0xe8 - 0xd1];
+  bool unknownd1;
+  short padd2[(0xe8 - 0xd2) / 2];
   STextureSheet *sheet;                          // +0xe8
-  char padf0[0x100 - 0xf0];
+  int padf0[4];
   int kind;                                      // +0x100, 2 = CCompoundSprite
   SFloatColour ownColour;                        // +0x104
-  char pad114[0x138 - 0x114];
+  int pad114[(0x138 - 0x114) / 4];
 };
 // Clock of an animated sprite.
 struct CSpriteTimeline {
@@ -144,7 +147,7 @@ public:
   std::vector<CSprite *> sprites;                // +0x148
   void *pad160[3];
   CSpriteTimeline *timeline;                     // +0x178
-  char pad180[0x1a8 - 0x180];
+  int pad180[(0x1a8 - 0x180) / 4];
 };
 
 class CRenderableColouredObject : public virtual CBasePositionableObject {

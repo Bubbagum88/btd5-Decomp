@@ -385,7 +385,8 @@ struct SLabInfo {
   std::vector<unsigned> levelGateway;              // +0x60, points a level needs
   struct Level {
     json_spirit::mObject factoryData;              // changes to the files that factories read
-    char pad18[0x148 - 0x18];
+    char pad18[0x130 - 0x18];
+    std::string text;                              // +0x130, a number for the description
   };
   std::vector<Level> levels;                       // +0x78
 };
@@ -456,7 +457,7 @@ public:
   char padff[0x118 - 0xa0];
   bool loaded;                 // +0x118
   bool unknown119;
-  bool ready;                  // +0x11a
+  bool ready;                  // +0x11a, the Monkey Lab sets it after a change
 };
 class CModifierFactory {
 public:
@@ -573,7 +574,8 @@ public:
   void SetRules(CGameRules *r) { rules = r; }
   char pad0[8];
   CTextureManager *textures;          // +0x8
-  char pad10[0x10];
+  char pad10[0x8];
+  class CTouchInput *touch;           // +0x18
   struct SVersion *version;           // +0x20, name is ours
   char pad28[8];
   CFileSystem *files;                 // +0x30
@@ -1056,6 +1058,11 @@ public:
   bool IsMonkeyTeamDone(const std::string &id, int index);       // 0x4a8814
   void GiveMonkeyMoney(int amount, bool save);   // 0x4a5898
   const float &GetLabValue(const std::string &name);  // 0x4756a4
+  void AddLabXP(float xp, const std::string &lab);  // 0x477a4c
+  bool HasLabItem(const std::string &id) const;  // 0x4775b4
+  void SetLabItem(const std::string &id, bool on);  // 0x4776b0
+  unsigned GetMaxLabLevel() const;               // 0x4a5ecc, by the rank; name is a guess
+  bool SpendTokens(unsigned amount);             // 0x4a5bbc
   bool HasPremium(const std::string &name);      // 0x476008
   bool Reload(CFileSystem *files, bool reset);   // 0x47db6c
   void AddTokens(unsigned long n);               // 0x4a7dc0
@@ -1290,7 +1297,9 @@ public:
   size_t screenCount;               // +0xf0, on this one; a pop-up doesn't close while it isn't 0
   char padf8[0x110 - 0xf8];
   unsigned flags;                   // +0x110
-  char pad114[0x138 - 0x114];
+  char pad114[4];
+  std::string name;                 // +0x118
+  char pad130[0x138 - 0x130];
   int state;                        // +0x138, 2 and 3 = closing; name is a guess
   char pad13c[0x158 - 0x13c];
 };
@@ -1346,6 +1355,7 @@ public:
   virtual void vf14();
   // Made by 0x599980. It may be a function outside the class; its name is a guess.
   class CSpriteButtonExtra *CreateMoneyBar(class IButtonDelegate *delegate, bool shop, std::string name, bool unknown);
+  class CSpriteButtonExtra *CreateTokensBar(class IButtonDelegate *delegate, bool shop, bool unknown, std::string name);  // 0x598f28, the same
   boost::shared_ptr<void> GetShared178() { return unknown178; }
   CGameSystemPointers *systems;                // +0x158
   std::vector<void *> unknown160;              // +0x160
