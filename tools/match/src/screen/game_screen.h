@@ -905,7 +905,8 @@ public:
   void SetTowerSeen(const unsigned long &type);  // 0x4a5f68, name is a guess
   void SetAchievementProgress(SAchievementProgress a);  // 0x48a3ec, name is a guess
   bool HasTower(unsigned long type);             // 0x4759b0, name is a guess
-  unsigned CountSpecialsWon();                   // 0x4a6fb8, name is a guess
+  unsigned CountQuestsSeen();                    // 0x4a6fb8, random missions played
+  void ClearQuestsSeen();                        // 0x4a6fc8
   unsigned CountMedals(int medal);               // 0x4a6698
   int GetSpecialtyLevel(const std::string &file);  // 0x4a762c
   void GiveFreeTower(unsigned long type);        // 0x4778ac
@@ -1136,6 +1137,7 @@ public:
   };
   int Create(int group, bool keep);              // 0x862444
   int Create(float from, float to, int kind, float seconds, int curve, int group, bool keep);  // 0x862748
+  int Create(float from, float to, float seconds, int curve, int group, bool keep);  // 0x8625ac
   void AddStep(int id, float from, float to, int kind, float seconds, int curve);  // 0x862b14
   void AddStep(int id, float from, float to, float seconds, int curve);  // 0x862b40
   bool Resolve(int *id, bool create);            // 0x862238
@@ -1356,6 +1358,7 @@ public:
   virtual void vf14();
   // Made by 0x599980. It may be a function outside the class; its name is a guess.
   class CSpriteButtonExtra *CreateMoneyBar(class IButtonDelegate *delegate, bool shop, std::string name, bool unknown);
+  class CSpriteButton *AddBackButton(class IButtonDelegate *delegate, std::string name, bool back);  // 0x598b74, else a cross; by value: its own stack slot
   class CSpriteButtonExtra *CreateTokensBar(class IButtonDelegate *delegate, bool shop, bool unknown, std::string name);  // 0x598f28, the same
   boost::shared_ptr<void> GetShared178() { return unknown178; }
   CGameSystemPointers *systems;                // +0x158

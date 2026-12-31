@@ -3,7 +3,7 @@
 #include "track_selection.h"
 
 class CMissionInfoPanel;
-class IMissionInfoPanelDelegate {                  // name is a guess
+class IMissionInfoPanelListener {                  // the name is in the binary's type names
 public:
   virtual void OnOverlayPlayed(CMissionInfoPanel *panel) = 0;
 };
@@ -11,8 +11,8 @@ class CMissionInfoPanel : public CBaseScrollerItem {
 public:
   enum eType { kRandom = 1, kSpecial = 2 };
   enum eMode { kEasy, kMedium, kHard, kDeflation = 4, kApopalypse = 5 };
-  CMissionInfoPanel(CGameSystemPointers *systems, const boost::shared_ptr<CFont> &textFont, const boost::shared_ptr<CFont> &rewardFont,
-                    const boost::shared_ptr<CFont> &smallFont);  // 0x4f3a60
+  CMissionInfoPanel(CGameSystemPointers *systems, boost::shared_ptr<CFont> textFont, boost::shared_ptr<CFont> rewardFont,
+                    boost::shared_ptr<CFont> smallFont);  // 0x4f3a60
   virtual ~CMissionInfoPanel();                    // 0x4f4120
   virtual void Draw(int layer);                    // 0x4f784c
   virtual void Update(const float &dt);            // 0x4f7728
@@ -31,7 +31,7 @@ public:
   CGameSystemPointers *systems;                    // +0xf0
   CFontManager *fonts;
   CTextureManager *textures;
-  IMissionInfoPanelDelegate *delegate;             // +0x108
+  IMissionInfoPanelListener *delegate;             // +0x108
   boost::shared_ptr<CFont> smallFont;              // +0x110
   CTextObject *text, *rewardText;                  // +0x120
   CCompoundSprite *panel;                          // +0x130
@@ -51,4 +51,11 @@ public:
   int inventory;                                   // +0x244, how many towers the mission gives
   SGameScreenPacket *packet;                       // +0x248
   bool playing;                                    // +0x250
+};
+
+// What the game hands back to the random missions menu: the mission that was played and whether it was won.
+struct CMissionSelectData : public IScreenData {
+  CMissionSelectData() : quest(-1), won(false) {}
+  int quest;                                       // +0x8
+  bool won;                                        // +0xc
 };

@@ -5792,3 +5792,16 @@ addr,name,level
 0x863434,Transport::Context::GetStats,documented
 0x863444,Transport::Context::Run,documented
 0x863454,Transport::Context::Stop,documented
+0x68c8a8,CMissionSelectionScreen::CMissionSelectionScreen,documented
+0x68eb24,CMissionSelectionScreen::CreateList,documented
+0x68ef78,CMissionSelectionScreen::UpdateFixedStep,documented
+0x68f20c,CMissionSelectionScreen::ShowUnlock,documented
+0x68f4ac,CMissionSelectionScreen::ScrollToTarget,documented
+0x68f58c,CMissionSelectionScreen::Uninit,documented
+0x68f678,CMissionSelectionScreen::OnButton,documented
+0x68fd7c,CMissionSelectionScreen::PickNext,documented
+0x690208,CMissionSelectionScreen::Reset,documented
+0x690580,CMissionSelectionScreen::OnMiddle,documented
+0x690758,CMissionSelectionScreen::OnTap,documented
+0x6908c8,CMissionSelectionScreen::OnOverlayPlayed,documented
+0x68cdb0,CMissionSelectionScreen::Init,named

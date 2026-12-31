@@ -16,3 +16,14 @@ fills in the packet that starts the game.
 - **Rank:** a special mission below `nk_rank_required` is shown grey with a padlock.
 - **Towers:** the card shows the locked towers with a cross, or the allowed ones when there are fewer of those. A random mission where
   the player has seen none of the allowed towers and that gives none (`Inventory`) counts as unavailable.
+
+## Random mission menu (`CMissionSelectionScreen`, 0x68c8a8-0x690e34)
+- The profile has a "seen" flag for each of the 250 random missions (`CountQuestsSeen` 0x4a6fb8, `ClearQuestsSeen` 0x4a6fc8).
+- **Next mission** (`PickNext` 0x68fd7c): the pool is every mission 0..249 not seen yet. Up to `500 - 2 * seen` tries: take a random
+  entry out of the pool, build its card, and accept it when the player's rank is at least the mission's rank (or the debug setting
+  `missionsIgnoreLevel` is on) and the mission is not unavailable (towers rule above). Nothing accepted = the empty text.
+- **Reset** button: confirm pop-up (texts 0x84/0x85), then `ClearQuestsSeen` and a profile save.
+- **Texts:** counter "n of 250" (0xe0); empty list 0xdf, or 0xde once all 250 are seen; Random button 0xdc.
+- **Unlock pop-up** (`ShowUnlock` 0x68f20c): the "RandomMission" map-unlock pop-up, shown once.
+- The Random button's icon turns 0..360 degrees in 0.5 s while the list moves to the picked card.
+- Debug build: `missionsIgnoreLevel` is the switch that offers every mission whatever the rank.
