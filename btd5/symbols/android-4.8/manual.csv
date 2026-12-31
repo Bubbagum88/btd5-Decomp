@@ -6173,3 +6173,8 @@ addr,name,level
 0x63cd04,CDailyChallengeScreen::CreatePacket,documented
 0x6380a0,CDailyChallengeScreen::LoadWheel,documented
 0x63d588,CDailyChallengeScreen::BouncePreview,documented
+0x50a4c0,COdysseyTrackInfoScrollerItem::COdysseyTrackInfoScrollerItem,documented
+0x50a59c,COdysseyTrackInfoScrollerItem::COdysseyTrackInfoScrollerItem,documented
+0x50a6c8,COdysseyTrackInfoScrollerItem::Init,documented
+0x50b23c,COdysseyTrackInfoScrollerItem::Draw,documented
+0x50b58c,COdysseyTrackInfoScrollerItem::Update,documented

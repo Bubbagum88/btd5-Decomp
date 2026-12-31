@@ -1,0 +1,14 @@
+# Odyssey screens (Android 4.8)
+
+Addresses are image offsets. Sources: `tools/match/src/screen/`. The event data and rules are in COdysseyManager
+(`tools/match/src/event/OdysseyManager.cpp`).
+
+## One map on the path (COdysseyTrackInfoScrollerItem, `Init` 0x50a6c8)
+- Layouts are in `Assets/JSON/UILayout/Odyssey Mode/`.
+- The last entry of the list is the end island: its picture moves to (80, -y). Every other entry gets the island
+  `odyssey_map_island` and a trail to the next one (`odyssey_island_trail.json`, `..._trail_end.json` before the end),
+  flipped when the entry stands above the middle (y < 0).
+- The ship is `odyssey_ship_start.json` on the first map, `odyssey_ship_move_end.json` on the last and
+  `odyssey_ship_move_2.json` between, flipped when y > 0.
+- On the current map the glow (`odyssey_map_glow.json`) and the ship show once the ship's animation is over and the
+  end island's is more than half done (`Draw` 0x50b23c, `Update` 0x50b58c).

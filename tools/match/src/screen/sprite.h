@@ -95,7 +95,13 @@ public:
   int pad38;
   Vec2 size;                   // +0x3c
   Vec2 half;                   // +0x44
-  int pad4c[(0xc0 - 0x4c) / 4];
+  int pad4c[(0xb4 - 0x4c) / 4];
+  float positionX, positionY, positionZ;         // +0xb4
+  void MarkMoved();                              // 0x75bfd4
+  void MoveZ(float by) {
+    positionZ += by;
+    MarkMoved();
+  }
   Vec2 scale;                                    // +0xc0
 };
 class CSprite : public CBasePositionableObject {
