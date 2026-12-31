@@ -3,11 +3,11 @@
 What buildings cost, how many a city may own, power and storage, and the income of farms and
 Bloontonium factories. Rust: `buildings.rs` and `placement.rs` in BTD5-bot `monkey-city/sim/src`,
 used by the planner in `monkey-city/planner`. Related: [buildings.md](buildings.md) (upgrade files), [research.md](research.md), [rewards.md](rewards.md).
-Addresses are image offsets. "Manager" is `CCityManager`, "city" is `CCity`.
+Addresses are image offsets. "Manager" is `CCityManager`, "city" is `CCityProfile`.
 
 ## Capturing a tile costs no cash
 
-`CCity::SpendCash` (0x7e9f5c) has these callers, each with a reason string:
+`CCityProfile::SpendCash` (0x7e9f5c) has these callers, each with a reason string:
 
 | Reason | Callers |
 |---|---|

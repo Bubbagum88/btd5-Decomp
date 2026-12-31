@@ -101,7 +101,7 @@ so always 0.
 
 ## City XP and levels
 
-`CCity::AddXP` (0x7e781c, `this` = city, XP as a float pointer). Port: BTD5-bot
+`CCityProfile::AddXP` (0x7e781c, `this` = city, XP as a float pointer). Port: BTD5-bot
 `monkey-city/sim/src/level.rs`.
 
 Tables: `ProfileDefinitions/RankGateway.json`, loaded by 0x7e7104 into city +0x110 `RankXP`, +0x128

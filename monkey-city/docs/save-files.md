@@ -1,7 +1,7 @@
 # Saved profile and city
 
 The game keeps one JSON object per player: `CPlayerProfile` (0xc58 bytes), with its cities in `Cities`. The names below are the
-names in the file. They come from the code that reads it: `CPlayerProfile::ReadJSON` 0x80b03c and `CCity` 0x824d6c. The writer is
+names in the file. They come from the code that reads it: `CPlayerProfile::ReadJSON` 0x80b03c and `CCityProfile` 0x824d6c. The writer is
 0x804aa0. Nothing here was compared with a real save file.
 
 Reading (`tools/match/mc/save_archive.h`):
@@ -47,6 +47,27 @@ with a 4-byte count:
 After the lists come the attacks by other players, as a 4-byte length and an encrypted JSON text like the one of the profile (a map from
 a number to `CAttackData`), then the times of the city's two span timers (shield and boost), a 4-byte start and end each. The state is collected by `CProfile_CityState::Fill` 0x7ec724; a tile number is `x + width * y`.
 
+### Saving
+
+`CProfileControl::SaveThread` (0x7f89dc) writes the zip in a thread of its own:
+1. It writes a new zip next to the profile, with `.new` added to the name.
+2. It deletes the `.old` file, renames the current one to `.old`, and the new one to the profile's name.
+3. When it has no state for a city, it copies that city's file from the current zip. The code puts every copied city under the name of
+   the current city.
+4. It uploads the profile if it was never uploaded or if the last upload is older than the interval: 300 seconds, or
+   `upload_interval` of the server's `profile_config` (0x7f98f0). Urgency 2 and 3 upload without waiting.
+
+### Loading
+
+`CPlayerProfile::Load` (0x7fd9e4) tries the profile, then `.new`, then `.old`. If the account id in the profile isn't the one of the
+signed-in user, the file is deleted and the profile starts again, unless flag 0x20 of the user is set. A new profile gets its city
+from `Assets/JSON/City/Default_City.save`.
+
+### Settings
+
+Written and read by `SettingsFiles.cpp`: `sound.settings`, `cmp.settings` (`SeenCMP`) and
+`<account id>/ContestedTerritoryData.json`, which is a JSON string that itself holds JSON.
+
 ## Profile
 
 | Name | Type | Offset |
@@ -74,7 +95,7 @@ a number to `CAttackData`), then the times of the city's two span timers (shield
 | `SeenAgeGate` | bool | +0x8 |
 | `SyncClock` | i64 | +0x0 |
 | `AcceptedTOS` | bool | +0x9 |
-| `Cities` | vector<CCity> | +0x1f8 |
+| `Cities` | vector<CCityProfile> | +0x1f8 |
 | `CurrentCity` | int | +0x210 |
 | `UnlockedTracks` | unordered_set<string> | +0x218 |
 | `Bloonstones` | u64 | +0x248 |
