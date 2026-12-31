@@ -40,33 +40,7 @@
 #include "../hud/screen.h"
 #include "../hud/systems.h"
 #include "ads.h"
-
-class ITransitionLoader {
-public:
-  virtual ~ITransitionLoader() {}
-  virtual bool HasLoaded() = 0;
-  virtual bool IsReady() { return true; }
-  virtual void Update(const float &dt) {}
-  virtual void Delete() {}
-  virtual void OnTransitionDone() = 0;
-};
-struct STransitionScreenData : public IScreenData {
-  STransitionScreenData() : screen(0), data(0), time(6.0f), loader(0), unknown2c(false), unknown30(-1.0f), unknown34(true), unknown38(0) {}
-  CBaseScreen *screen;                             // +0x8, the one to show
-  IScreenData *data;                               // +0x10, for it
-  float time;                                      // +0x18
-  ITransitionLoader *loader;                       // +0x20
-  int unknown28;
-  bool unknown2c;
-  float unknown30;
-  bool unknown34;
-  int unknown38;
-};
-class CTransitionScreen : public CBaseScreen {
-public:
-  CTransitionScreen(CGameSystemPointers *systems);  // 0x6f65bc
-  char pad158[0x1f0 - 0x158];
-};
+#include "transition_screen.h"
 
 class CRewardedAdPopup : public ITransitionLoader, public IAdListener {
 public:
