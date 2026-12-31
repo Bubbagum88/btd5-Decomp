@@ -358,7 +358,9 @@ public:
   float agentsOffset, abilitiesOffset;             // +0x278, and the two lists of the ability bar
 };
 struct STrackProgress {
-  char pad0[0x20];
+  char pad0[0x18];
+  bool wonImpoppable, wonHard, wonMedium, wonEasy;  // +0x18, names are guesses
+  char pad1c[4];
   int plays;                                       // +0x20, a guess, 0 = the map counts as new
 };
 class CPlayerProfile {
