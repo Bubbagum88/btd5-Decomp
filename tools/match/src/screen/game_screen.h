@@ -1066,7 +1066,7 @@ public:
   bool ShouldAskToSave(unsigned long minRank, unsigned short days, std::string help);  // 0x4a5698
   bool HasPurchase(std::string product);         // 0x4a641c, name is a guess
   void SetHuntMovedShown(bool on);               // 0x4a817c, name is a guess
-  int GetAdvertCount(const std::string &id);     // 0x4a7f9c, name is a guess
+  unsigned GetAdvertCount(const std::string &id);     // 0x4a7f9c, name is a guess
   void CountAdvert(const std::string &id, int n);  // 0x4a7fd0, name is a guess
   bool HasAgents();                              // 0x4a5c78
   void SetCollectEventEnd();                     // 0x4a8f20, name is a guess

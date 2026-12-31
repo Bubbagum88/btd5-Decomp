@@ -127,7 +127,7 @@ template <class T> inline void Delete(T *&p) {
 void unknown77cadc();                              // 0x77cadc, does nothing in this build
 bool IsAnyPopUpOpen();                             // 0x6a5e3c, name is a guess
 
-static inline void SetScaleTo(CBasePositionableObject *object, float scale) { object->SetScale(scale, scale); }
+static inline void SetScaleTo(CBasePositionableObject *object, const float &scale) { object->SetScale(scale, scale); }
 
 CMainMenuScreen::CMainMenuScreen(CGameSystemPointers *s)
     : CBloonsBaseScreen("MainMenuScreen", s), active(true), snow(0), unknown290(0), unknown298(0), menuState(4), transition2a4(-1),
@@ -758,13 +758,16 @@ void CMainMenuScreen::ShowPopUps(bool noAdverts) {
       data.title = systems->loc->GetText(327, 0);
       data.text = systems->hunt->GetMovedText();
       ADD_SCREEN("AlertScreen", &data);
-    } else if (ended && info.unknown6c && (!preferred || preferred->id != ended->id) && !systems->profile->HasViewedEventInfo(ended->id + "_ended")) {
+    } else {
+    if (ended && info.unknown6c && (!preferred || preferred->id != ended->id) && !systems->profile->HasViewedEventInfo(ended->id + "_ended")) {
       systems->profile->SetViewedEventInfo(ended->id + "_ended", true);
       systems->profile->SaveTo(files, true, true);
       std::string tower = ended->towers[0];
       SProjectileSkinInfo *skin = systems->skins->GetSkinForTower(tower);
-      const SProduct *product = skin ? SProduct::Find(skin->product) : 0;
-      if (product && !systems->profile->HasPurchase(product->name)) {
+      bool shown = false;
+      if (skin) {
+        const SProduct *product = SProduct::Find(skin->product);
+        if (product && !systems->profile->HasPurchase(product->name)) {
         CCompoundSprite *picture = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/UILayout/", skin->layout, true), 0);
         picture->LoopFrom(0);
         picture->SetPosition(Vec2(0, 85));
@@ -782,10 +785,12 @@ void CMainMenuScreen::ShowPopUps(bool noAdverts) {
         data.unknown70 = "go_to_skin_for_" + tower;
         data.unknown88 = Vec2(0, 120);
         ADD_SCREEN("InfoBoxPopUp", &data);
-      } else {
-        ShowPopUps(noAdverts);
+          shown = true;
+        }
       }
-    } else {
+      if (!shown) ShowPopUps(noAdverts);
+      return;
+    }
     if (collectible && collectible->id != systems->profile->GetCollectEvent()) {
       systems->profile->ResetCollected();
       systems->profile->collectEvent = collectible->id;
@@ -793,8 +798,8 @@ void CMainMenuScreen::ShowPopUps(bool noAdverts) {
       SInfoBoxPopUpData data;
       data.title = loc->GetText(collectible->title, 0);
       data.text = loc->GetText(collectible->intro, 0);
-      data.textAt = Vec2(0, -35);
       data.unknownc0 = 0;
+      data.textAt = Vec2(0, -35);
       CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr(collectible->introSheet, collectible->introTexture), false);
       picture->SetPosition(Vec2(0, 128));
       picture->SetAnchor(0, 4);
@@ -809,8 +814,8 @@ void CMainMenuScreen::ShowPopUps(bool noAdverts) {
       SInfoBoxPopUpData data;
       data.title = loc->GetText(3228, 0);
       data.text = loc->GetText(3226, 0);
-      data.textAt = Vec2(0, -35);
       data.unknownc0 = 0;
+      data.textAt = Vec2(0, -35);
       CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "crucible_image"), false);
       picture->SetPosition(Vec2(0, 128));
       picture->SetAnchor(0, 4);
@@ -853,8 +858,8 @@ void CMainMenuScreen::ShowPopUps(bool noAdverts) {
         SInfoBoxPopUpData data;
         data.title = loc->GetText(2992, 0);
         data.text = loc->GetText(3080, 0);
-        data.textAt = Vec2(0, -35);
         data.unknownc0 = 0;
+        data.textAt = Vec2(0, -35);
         CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("bloonvasion_icon", "bloonvasion_icon"), false);
         picture->SetPosition(Vec2(0, 128));
         picture->SetAnchor(0, 4);
@@ -879,8 +884,8 @@ void CMainMenuScreen::ShowPopUps(bool noAdverts) {
         SInfoBoxPopUpData data;
         data.titleId = 3018;
         data.textId = 3019;
-        data.textAt = Vec2(0, -35);
         data.unknownc0 = 0;
+        data.textAt = Vec2(0, -35);
         CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr(sheet, image), false);
         picture->SetPosition(Vec2(0, 123));
         picture->SetAnchor(0, 4);
@@ -939,7 +944,7 @@ void CMainMenuScreen::ShowPopUps(bool noAdverts) {
       touch->Reset();
       CTracking::Get()->Send(CTrackingEvent("ShownPopup")
                                  .Add("Popup", 10)
-                                 .Add("FromScreen", "MainMenu")
+                                 .Add("FromScreen", std::string("MainMenu"))
                                  .Add("Rank", StringHelper::Format("%d", systems->profile->rank)),
                              true, 0, 2);
       systems->profile->SetViewedScreenHelp("CloudPrompt", true);
@@ -989,7 +994,7 @@ void CMainMenuScreen::ShowPopUps(bool noAdverts) {
     SInfoBoxPopUpData data;
     data.unknownb0 = 400;
     data.unknownb4 = 170;
-    float y;
+    int y;
     int text;
     if (!systems->profile->unknown404) {
       image = "welcome_graphic";
@@ -1026,7 +1031,7 @@ void CMainMenuScreen::ShowPopUps(bool noAdverts) {
     if (name[0]) {
       picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("welcome_sheet", name), false);
       picture->SetPosition(Vec2(0, y));
-      picture->SetScale(1, 1);
+      SetScaleTo(picture, 1);
       picture->SetAnchor(0, 4);
     }
     data.titleId = 74;
