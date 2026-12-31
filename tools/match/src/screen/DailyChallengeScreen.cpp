@@ -19,6 +19,7 @@
 // MATCH 0x63ad00 _ZN21CDailyChallengeScreen4vf10Ev
 // MATCH 0x63adc8 _ZN21CDailyChallengeScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x63b570 _ZN21CDailyChallengeScreen9CloseMenuEi
+// MATCH 0x63bfa0 _ZN21CDailyChallengeScreen4PlayEv
 // MATCH 0x63c730 _ZThn392_N21CDailyChallengeScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x63c968 _ZThn504_N21CDailyChallengeScreen2OnEP19CMonkeyMoneyUpdatedPb
 // MATCH 0x63d6e0 _ZN9CObserverI19CMonkeyMoneyUpdatedE7ReceiveEP6IEventPb
@@ -71,6 +72,7 @@ public:
   void PickMap();                                  // 0x638930
   void FillWheel();                                // 0x638fe8
   void StartConfetti();                            // 0x63d588
+  void CreatePacket();                             // 0x63cd04
   void CloseMenu(int how);                         // 0x63b570
   void Play();                                     // 0x63bfa0
 
@@ -78,7 +80,7 @@ public:
   unsigned day;                                    // +0x20c
   bool done;                                       // +0x210
   unsigned difficulty;                             // +0x214
-  unsigned long cheapTower, camoTower, leadTower, otherTower;  // +0x218
+  unsigned long towers[4];                         // +0x218, cheap, camo, lead and other
   std::string map;                                 // +0x238
   bool unknown250;
   bool pad251;
@@ -99,7 +101,7 @@ public:
   CSprite *moneyIcon;                              // +0x340
   CBasePositionableObject *unknown348;
   CCompoundSprite *unknown350, *unknown358, *unknown360, *unknown368;  // +0x350
-  void *unknown370;
+  SGameScreenPacket *packet;                        // +0x370
   int transition, transition2;                     // +0x378
   CMainButton::SStyle style;                       // +0x380
   CSpriteButton *homeButton;                       // +0x3e8
@@ -121,7 +123,7 @@ template <class T> static void Delete(T *&p) {
 CDailyChallengeScreen::CDailyChallengeScreen(CGameSystemPointers *systems)
     : CBloonsBaseScreen("DailyChallengeScreen", systems), day(0), done(false), unknown250(false), state(0), timer(0),
       iconShown(false), spins(0), respinCost(150), unknown2e8(0), root(0), wheelBack(0), door(0), question(0), spin(0), wheel(0), ring(0),
-      moneyIcon(0), unknown348(0), unknown370(0), transition(-1), transition2(-1) {
+      moneyIcon(0), unknown348(0), packet(0), transition(-1), transition2(-1) {
   unknown350 = unknown358 = unknown360 = unknown368 = 0;
   homeButton = 0;
   startButton = buyButton = 0;
@@ -280,14 +282,45 @@ void CDailyChallengeScreen::CloseMenu(int how) {
   CTracking::Get()->Send(CTrackingEvent("Challenge Spin")
                              .Add("Difficulty", std::string(kDifficultyNames[difficulty]))
                              .Add("Map", map)
-                             .Add("Cheap Tower", systems->towerFactory->GetName(cheapTower))
-                             .Add("Camo Tower", systems->towerFactory->GetName(camoTower))
-                             .Add("Lead Tower", systems->towerFactory->GetName(leadTower))
-                             .Add("Other Tower", systems->towerFactory->GetName(otherTower))
+                             .Add("Cheap Tower", systems->towerFactory->GetName(towers[0]))
+                             .Add("Camo Tower", systems->towerFactory->GetName(towers[1]))
+                             .Add("Lead Tower", systems->towerFactory->GetName(towers[2]))
+                             .Add("Other Tower", systems->towerFactory->GetName(towers[3]))
                              .Add("IsReplay", std::string(replay ? "True" : "False"))
                              .Add("NoOfRespins", StringHelper::Format("%u", spins))
                              .Add("Result", std::string(result.c_str())),
                          true, 0, 2);
+}
+
+void CDailyChallengeScreen::Play() {
+  if (!packet) CreatePacket();
+  unsigned long allowed = 0;
+  for (int i = 0; i < 4; i++) allowed |= towers[i];
+  packet->allowedTowers = allowed | 0xffffff180000UL;
+  std::string fast = "No";
+  if (packet->fastTrack) fast = "Yes";
+  std::string reverse = "No";
+  if (packet->reverse) reverse = "Yes";
+  CTracking::Get()->Send(CTrackingEvent("Play")
+                             .Add("Rank", StringHelper::Format("%d", systems->profile->rank))
+                             .Add("Map", map)
+                             .Add("Game Type", std::string("Challenge"))
+                             .Add("Difficulty", std::string(kDifficultyNames[difficulty]))
+                             .Add("FastTrackEnabled", fast)
+                             .Add("ReverseTrackEnabled", reverse),
+                         true, 0, 2);
+  CloseMenu(0);
+  switch (difficulty) {
+  case 0: systems->profile->challengeLockedEasy = true; break;
+  case 1: systems->profile->challengeLockedMedium = true; break;
+  case 2: systems->profile->challengeLockedHard = true; break;
+  case 3: systems->profile->challengeLockedImpoppable = true; break;
+  }
+  STransitionScreenData data;
+  data.screen = GetScreenForParadigm("GameScreen", CScreen::Instance()->device, systems);
+  data.data = packet;
+  data.unknown20 = dynamic_cast<ITransitionLoader *>(data.screen);
+  screens->Add(new CTransitionScreen(systems), &data, -1, 0);
 }
 
 void CDailyChallengeScreen::UpdateFixedStep(const float &dt) {
