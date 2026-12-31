@@ -1060,7 +1060,7 @@ bool CGameProfile::Save() const {
         CTrackingEvent("slowSave")
             .Add("client_version", StringHelper::Format("%s:%i", std::string(systems->app->versionName).c_str(), systems->app->version))
             .Add("device", GetDeviceName())
-            .Add("device_id", CTracking::Get()->GetDeviceID())
+            .Add("device_id", CTracking::Get()->GetUnlinkedUser())
             .Add("os_language", GetLanguageCode())
             .Add("save_time", (int)(GetTime() - start))
             .Add("save_type", std::string("SaveGame")),

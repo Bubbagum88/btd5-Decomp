@@ -102,9 +102,9 @@ public:
   int GetState() const { return state; }
   bool CanFetch() const { return state == ADSTATE_INIT || state == ADSTATE_NOFILL; }
   bool ShowAds(const tRewardTypeKey &reward);
-  std::string GetPlacement(const tRewardTypeKey &reward) const {
+  std::string GetPlacement(const tRewardTypeKey &reward) {
     std::string placement = defaultPlacement;
-    std::map<std::string, std::string>::const_iterator i = placements.find(reward);
+    std::map<std::string, std::string>::iterator i = placements.find(reward);
     if (i != placements.end()) placement = i->second;
     return placement;
   }

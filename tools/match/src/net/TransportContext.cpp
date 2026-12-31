@@ -16,7 +16,8 @@
 // MATCH 0x863434 _ZN9Transport7Context8GetStatsERKNS_8ListenerE
 // MATCH 0x863444 _ZN9Transport7Context3RunEv
 // MATCH 0x863454 _ZN9Transport7Context4StopEv
-#include "transport.h"
+#include "transport_tcp.h"
+#include "transport_udp.h"
 
 namespace Transport {
 
