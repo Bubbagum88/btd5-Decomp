@@ -277,7 +277,7 @@ SGameScreenPacket *CTheCrucibleManager::BuildGamePacket(int cycle) {
 // The weapon of the plinth.
 static inline int PlinthWeapon(CGameSystemPointers *systems) { return systems->mode->event == 7 ? 0xc4 : 0xc5; }
 void CTheCrucibleManager::On(CTowerMovedEvent *event, bool *stop) {
-  if (!systems->rules->unknown3a) return;
+  if (!systems->rules->waterTowerCrucible) return;
   CBaseTower *tower = event->tower;
   bool placed = event->placed;
   CMapMaskModifier *on = 0;
@@ -308,7 +308,7 @@ void CTheCrucibleManager::On(CTowerMovedEvent *event, bool *stop) {
   }
 }
 void CTheCrucibleManager::On(CTowerSpawnedEvent *event, bool *stop) {
-  if (systems->rules->unknown3a && modifier != -1) {
+  if (systems->rules->waterTowerCrucible && modifier != -1) {
     CBaseTower *tower = event->tower;
     if (tower->type <= 1ul << 45) {
       CMapMaskModifier *on = 0;

@@ -69,3 +69,25 @@ missing there uses the entry `default`.
   2^19, 2^20, 2^40 and 2^41, do nothing there. The side (left or right half of the screen) only picks the pictures.
 - While a tower is dragged over a plinth (0x43c5d8) it already has the tower modifier of the weapon's first task of kind 15, so
   the player sees its range. The modifier goes when the tower leaves the plinth or is placed (0x43c7b4).
+
+## Odyssey (`btd5_od`, `COdysseyManager`)
+- Three paths of maps; path 0, 1, 2 has difficulty Easy, Medium, Hard. One pool of lives lasts for a whole path. The menu shows
+  it as new from rank 20 (`IsNew` 0x426020). The profile keeps the state (0 not started, 1 running, 2 won, 3 rewarded), the
+  path, the lives, how far each path is, and the seed.
+- **Event JSON** (`ReadOdysseyFromJSON` 0x42439c): `nk_rank_required`, `InitialMap`, `Paths[]` with `PathInfo.Health` (lives),
+  `MapInfo[]` (`Map`, `Difficulty`), `CompletionReward`, `AdditionalRules` (merged into the rules of each game). `Rules` is
+  read and not used. The initial map is the first map of every path. A map that does not exist, or that the path already has,
+  is replaced by a random one (`CheckTrack` 0x4288fc).
+- **No event from the server** (`GenerateForWeek` 0x4264e8, `Generate` 0x423160): seed = `(yday - wday + 10) / 7 + year`, the
+  generator is minstd (48271). The first map is an easy one and is the same for all paths; the paths have 3, 4 and 5 maps.
+  The other maps come from track difficulty 0 for path 0, 1 for path 1, 1 or 2 for path 2 (`PickTrack`), never twice in a
+  path. `ice_flow` and `challenger_deep` only count when tower 2^23 is unlocked (`SortTracks` 0x423e04). Prizes: 1000 / 2000 /
+  4000 Monkey Money, 20 / 50 / 100 XP, 2 / 5 / 10 tokens. It ends at midnight (local time): one day later on Monday, two on
+  Sunday, else `8 - weekday` days.
+- **Lives** (`UpdateLives` 0x427040): the path's own number, or 200, 150, 100, 1 by its difficulty, plus the lab upgrade
+  `StartingLives`.
+- **Each game** (`PrepareGamePacket` 0x427e08): mode 1, files `Default/Default.mode`, `Difficulty/<name>.mode`,
+  `Maps/<map>.mode`, `Modes/Odyssey.mode`, then `AdditionalRules`. A saved game (`Odyssey.save`) is continued when there is one.
+- **Prizes** (`AddUpRewards` 0x427a78): for each kind, (the normal prizes of the maps + the path's own) times the multiplier of
+  the path. The maps are left out when the JSON sets `...IgnoreMapRewards`. Special agents become the pro version when the tower
+  has the XP for it (`GiveRewards` 0x429cc0). The generated week only adds the XP of the maps, not their money or tokens.

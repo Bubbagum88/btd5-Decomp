@@ -153,7 +153,8 @@ struct CGameSystemPointers {        // CGameSystemPointers
   CBloonFactory *bloonTypes;   // +0x150
   char pad158[0x10];
   class CSpecialtyFactory *specialties;  // +0x168
-  char pad170[0x10];
+  class CLabFactory *labs;     // +0x170
+  char pad178[8];
   class CPlayerProfile *profile;  // +0x180
   union { struct BattleMode *mode; class CGameData *game; };  // +0x188, the numbers of the running game
   const CGameRules *rules;     // +0x190
@@ -163,6 +164,8 @@ struct CGameSystemPointers {        // CGameSystemPointers
   char pad1b8[0x18];
   class BloonAbilityList *bossAbilities;  // +0x1d0
   union { const SBossSetup *boss; class CBossManager *bosses; };  // +0x1d8
+  char pad1e0[0x40];
+  class CTrackList *tracks;    // +0x220
 };
 
 class CStatusEffect;
