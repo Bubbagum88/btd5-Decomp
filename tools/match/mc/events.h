@@ -16,6 +16,8 @@ public:
 };
 #endif
 
+void LogProblem(int level, const char *text, const char *file, const char *function, int line);  // 0xb66724
+
 template <class T> class CObserver : public IObserver {
 public:
   CObserver() : manager(0) {}
@@ -35,6 +37,14 @@ public:
       m->Subscribe(this, typeid(T));
       manager = m;
     }
+  }
+
+  void Unsubscribe(CEventManager *m) {
+    if (!m) return;
+    if (manager && manager != m)
+      LogProblem(0, "Trying to unsubscribe from a different manager to our subscribed one", "Observer.h", __PRETTY_FUNCTION__, 67);
+    m->Unsubscribe(this, typeid(T));
+    manager = 0;
   }
 
   CEventManager *manager;     // +0x8
@@ -90,6 +100,7 @@ public:
 };
 class CTowerMovedEvent : public IEvent {
 public:
+  CTowerMovedEvent(CBaseTower *t) : tower(t) {}
   CBaseTower *tower;
 };
 class CTowerSoldEvent : public IEvent {

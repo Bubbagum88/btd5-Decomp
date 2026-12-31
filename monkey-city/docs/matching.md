@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-30: 1643 functions (414.2 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-30: 1714 functions (438.3 KB) match byte for byte, and 5,671
 library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
@@ -50,6 +50,8 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `Tower.cpp`, `TowerModifiers.cpp`, `TowerPool.cpp`, `Bloon.cpp`, `BloonWave.cpp` | order in which towers act, tower random numbers, Monkey Knowledge changes, towers left for a battle, bloon speed and hit checks, all of `CBloonWave` (bloons of a wave, their camo, regen and contested territory effects) |
 | `BaseTower.cpp`, `TowerManager.cpp` | what every tower does each tick, targets, upgrades, touch, buffs from other towers ([base-tower.md](base-tower.md)) |
 | `Map.cpp`, `MapMask.cpp`, `MapMaskLoader.cpp` | the map, its mask, where a tower fits ([placement.md](placement.md)) |
+| `Aircraft.cpp`, `PursuitInfo.cpp` | planes, helicopters, the Chinook ([aircraft.md](aircraft.md)) |
+| `Shapes.cpp` | boxes, circles, lines and rays ([hit-shapes.md](hit-shapes.md)) |
 | `GameRules.cpp`, `Knowledge.cpp`, `UpgradeMask.cpp` | tower and upgrade prices in a battle, bloon health and speed scaling, knowledge ranks |
 | `AttackTilePanel.cpp`, `MVMTile.cpp` | difficulty and capture tier of an attack, when it can be skipped |
 | `UpgradeStatus.cpp` | whether an upgrade can be bought in a battle |
@@ -105,6 +107,8 @@ Same logic, not the same bytes yet (`NEAR`):
 | `CBaseTower::~CBaseTower` 0x878c10, `TowerModifiers::SkipsFirstFrame` 0x8801e8 | 29, one extra test before a loop; 17, order of blocks |
 | `CTowerManager::IsAt` 0x76d65c, `DeleteRemoved` 0x76dfd4, `OnTouch` 0x76ef84 | 2, 1 and 9 |
 | `CMapMask::IsAll` 0x908fd4, 0x9091e8, `IsAny` 0x90942c, 0x90963c, `CAreaMapMaskModifier::Touches` 0x909e90 | 59, 66, 43, 33 and 5 |
+| `SPursuitInfo::Stop` 0x8785d4 | 0; the text names a source file with the path of the original build machine |
+| `AABoundingBox2D::GetScaled` 0xb5bc84 | 41, four products that our build does as one vector |
 | `CMap::GetBounds` 0x7ba6a4, `LoadDefinition` 0x7ba8a0, `LoadMarkers` 0x7bae88 | 1, 14 and 568 of 910 |
 
 Seen on the way:
@@ -273,6 +277,17 @@ What usually decided the last differing words:
 - **Reassigning by ternary** (`d = d > a ? x : d < b ? y : d;`) stores in every case, `if`/`else if` skips the store.
 - **Lambda or loop.** If a helper that returns `bool` keeps its `tst`/`cset`, try the plain loop with a named element.
 - **Empty destructors** written by hand on locals give each `return` its own exit and landing pads that only resume.
+- **By-value helpers.** Stack slots shared with an inlined function's locals: the value was one of its by-value parameters.
+- **`MAX`/`MIN` macros** work out their arguments twice: look for repeated calls to `Sqrt`.
+- **Loops entered at the test** (`b` to the condition): the variable was copied from a `const &` parameter. By value, the loop is
+  rotated behind a guard.
+- **Reference getters.** `const float &GetLeft() const` keeps two neighbouring floats as two loads; as plain fields they become one
+  8-byte load.
+- **Repeated bodies.** Unpaired `str` of neighbouring fields in a shared tail: the source wrote that body twice, once per branch.
+- **`d = root; root = Sqrt(root);`** reuses the stack slot of the argument for the result.
+- **`v.push_back(std::move(p))`** or a temporary compares with `b.hs`, a named object with `b.eq`.
+- **Two `Vec2` members** are cleared with 8-byte stores, an array of two isn't.
+- **`GetPosition() + Vec2(c, s) * r`** and the same written per component load the fields in a different order.
 
 ## Library code
 `tools/match/libfind.py` compiles nothing itself: it takes object files, masks the

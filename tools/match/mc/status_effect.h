@@ -7,6 +7,7 @@
 #include <list>
 #include <map>
 #include "bezier_curve.h"
+#include "bezier_curve.h"
 #include "bloon.h"
 #include "bloon_manager.h"
 #include "events.h"
@@ -219,6 +220,9 @@ public:
   bool CanTargetCamo() const { return modifiers.CanTargetCamo(canTargetCamo); }
   PlaceRect GetPlace() const;         // 0x87bbb0
   float GetRadius() const { return modifiers.Footprint(radius); }
+  Vec2 GetPlaceSize() const { return Vec2(modifiers.Footprint(width), modifiers.Footprint(height)); }
+  float GetWidth() const { return modifiers.Footprint(width); }
+  float GetHeight() const { return modifiers.Footprint(height); }
   ShownRange GetShownRange() const { return shownRange; }
   TowerGround GetGround() const { return ground; }
   float GetWeaponRange() const;       // 0x87b2a4, the longest
@@ -357,24 +361,85 @@ public:
   bool highlighted;                   // +0x2f8, drawn larger
   float highlightScale;               // +0x2fc
 };
+// The bloon that an aircraft hunts.
+struct SPursuitInfo : public CObserver<CBloonEscapedEvent>,
+                      public CObserver<CBloonPoppedEvent>,
+                      public CObserver<CBloonUpgradedEvent> {
+  SPursuitInfo();                     // 0x8784c4
+  void Start(CEventManager *events, class CAircraft *a);  // 0x8784f8
+  void Stop(CEventManager *events);                       // 0x8785d4
+  virtual void On(CBloonEscapedEvent *event, bool *stop);   // 0x8783c8
+  virtual void On(CBloonPoppedEvent *event, bool *stop);    // 0x878454
+  virtual void On(CBloonUpgradedEvent *event, bool *stop);  // 0x87848c
+  CBloon *target;                     // +0x30
+  CAircraft *aircraft;                // +0x38
+};
+class CSparseGraph;
+class CPath;
+class CMapMaskModifier;
 class CAircraft : public CBaseTower {
 public:
-  virtual ~CAircraft();
+  // How it flies. The last two are the Chinook's.
+  enum { kPath = 1, kPatrol = 2, kStays = 4, kFollows = 8, kCarries = 0x10, kHunts = 0x20 };
+  CAircraft();                        // 0x87598c
+  virtual ~CAircraft();               // 0x875a88
+  virtual void Update(const float &dt);  // 0x876340
+  virtual void DrawTower();           // 0x876d1c
+  virtual void OnRemoved();           // 0x8762e8
+  virtual int GetPops() const;        // 0x877bdc
+  virtual void AddPops(int pops);     // 0x877bf4
+  virtual void SendAim(struct AimList &out);  // 0x877b18
   void SetBase(CBaseTower *t);        // 0x875db0
   void FlyAround(Vec2 at);            // 0x876edc
-  void FlyAlong(const struct FlightPath &p);  // 0x876d90
+  void FlyAlong(const struct SGraphNode &line);  // 0x876d90
   void SetPath(int kind, bool restart);       // 0x876fec
   void TakeOff();                     // 0x875df4
   void SetHome(Vec2 at);              // 0x877bc8
+  Vec2 GetHome() const { return home; }
+  void SetMode(int m);                // 0x8770ec
   float GetPathLength() const;        // 0x876d7c
   float GetAlong() const { return along; }
+  CBloon *FindPrey() const;           // 0x875e3c
+  void MakeCurves();                  // 0x875f0c, to the prey and back
+  void Fly(float dt);                 // 0x87636c
+  void FlyOnPath(float dt);           // 0x87712c
+  void FlyToPath(float dt);           // 0x877308
+  void KeepApart(float dt);           // 0x877768, from other aircraft
+  void Turn(float dt);                // 0x8778e8
+  void MoveInside(Vec2 to);           // the map
 
-  char pad300[0x28];
+  int mode;                           // +0x300
+  int modeBefore;                     // +0x304
+  bool unknown308;
+  CSparseGraph *graph;                // +0x310, of a path of its own
+  CPath *path;                        // +0x318
+  int kind;                           // +0x320, which of the shared paths
+  bool onPath;                        // +0x324
   float along;                        // +0x328, place on the path
-  char pad32c[0xa4];
+  Vec2 direction;                     // +0x32c
+  Vec2 centre;                        // +0x334, of the path
+  bool leaves;                        // +0x33c, at the end of the path
+  Vec2 home;                          // +0x340
+  int carriedId;                      // +0x348, the tower it moves
+  Vec2 carriedTo;                     // +0x34c
+  bool carrying;                      // +0x354
+  bool waiting;                       // +0x355
+  float wait;                         // +0x358
+  CMapMaskModifier *reserved;         // +0x360, the place it carries the tower to
+  Vec2 patrolA, patrolB;              // +0x368
+  int patrolTo;                       // +0x378
+  SPursuitInfo pursuit;               // +0x380
+  CBasePositionableObject *top;       // +0x3c0, drawn before the tower
+  CBasePositionableObject *bottom;    // +0x3c8
   CBaseTower *base;                   // +0x3d0
-  char pad3d8[8];
+  float pathScale;                    // +0x3d8
+  float speed;                        // +0x3dc
   bool homing;                        // +0x3e0, flies to bloons
+  unsigned leg;                       // +0x3e4, of the curves
+  std::vector<CBezierCurve> curves;   // +0x3e8
+  CBloon *prey;                       // +0x400
+  std::vector<int> unknown408;
+  bool homeChanged;                   // +0x420, not sent yet
 };
 inline CBaseTower *CBaseTower::GetBase() { return isAircraft ? static_cast<CAircraft *>(this)->base : this; }
 inline bool CWeapon::CanTargetCamo() const { return camo.set ? camo.value : tower->CanTargetCamo(); }
