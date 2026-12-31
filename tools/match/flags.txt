@@ -9,6 +9,7 @@
 -DTIXML_USE_TICPP
 -DNDEBUG
 -O3
+-g                         # debug values change some branches and nops (0x7afb38)
 -fPIC
 -ffunction-sections
 -fdata-sections
