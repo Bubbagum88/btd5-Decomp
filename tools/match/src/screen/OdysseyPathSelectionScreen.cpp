@@ -107,7 +107,7 @@ template <class T> static inline void Delete(T *&object) {
 }
 
 void COdysseyPathSelectionScreen::Uninit() {
-  CBloonsBaseScreen::Uninit();
+  CBaseScreen::Uninit();
   Delete(path);
   Delete(left);
   Delete(info);
