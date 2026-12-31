@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-31: 2,273 game functions (841.6 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-31: 2,350 game functions (872.4 KB) match byte for byte, and 5,671
 library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
 apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
@@ -44,7 +44,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 
 | Unit | Covers |
 |---|---|
-| `BloonsMonkeyCityFixedFormulae.cpp` | capture cash, XP, Bloonstones, Bloontonium, tiers, Bloonstone prices |
+| `BloonsMonkeyCityFixedFormulae.cpp` | capture cash, XP, Bloonstones, Bloontonium, tiers, Bloonstone prices, battle worth, prizes of events |
 | `Tile.cpp`, `TileSort.cpp`, `TileDefinition.cpp`, `TileGrid.cpp`, `OwnedTiles.cpp` | all of `CTile`: difficulty, rewards, drawing; tracks, neighbours, owned tiles |
 | `CityManager.cpp`, `Buildings.cpp`, `BuildingTimer.cpp`, `CollectionTimer.cpp`, `City.cpp`, `Currency.cpp`, `Research.cpp` | building counts and limits, build blockers, timers, farm and factory income, tower research, city XP and levels, cash and Bloonstone changes |
 | `TerrainGenerator.cpp`, `TerrainSeeds.cpp`, `Perlin.cpp` | the whole city map generator: seeds, noise, tile grid, `Generate` (8,200 bytes) and its 16 steps |
@@ -66,6 +66,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `WeaponFactory.cpp`, `WeaponTaskNode.cpp`, `UpgradeFactory.cpp` | weapons, their tasks and movements, and upgrades from their files ([weapon-files.md](weapon-files.md)); `ReadTask` 0x6f8854 (30.5 KB) is the largest match so far |
 | `BuildingDefinitionFactory.cpp`, `BuildingDefinition.cpp`, `ResourceBuildingUpgradeFactory.cpp`, `TowerBuildingUpgradeFactory.cpp`, `BloonResearch.cpp`, `BloonResearchFactory.cpp`, `SpecialMissionFactory.cpp`, `KnowledgeBountyFactory.cpp` | files of the city: buildings and where they stand, upgrades, research, special missions, Knowledge bounties. `CBuildingDefinitionFactory::Load` 0x6c4ebc is 16.3 KB |
 | `SpecialItemLoader.cpp`, `TerrainDefinitions.cpp`, `TerrainDefinitionManager.cpp`, `TerrainNames.cpp` | special items, terrains, special terrains and the difficulty of the tracks from their files, and the name lookups |
+| `CityState.cpp`, `ObjectCells.cpp`, `CityCamera.cpp`, `CityView.cpp`, `PlaceOnMap.cpp` | a city's state and cells, path pictures, tiles in view, fog, taking a building off the map |
 | `CityManagerMain.cpp`, `CityManagerTiles.cpp`, `CityManagerBuildings.cpp`, `CityManagerLoad.cpp`, `CityManagerPlace.cpp`, `CityManagerCounts.cpp`, `CityManagerTileCounts.cpp`, `CityManagerItems.cpp` | `CCityManager`: loading of a city, attacks on it, placing, removing and upgrading of buildings, the counts behind quests, limits and research |
 | `BattleRewards.cpp`, `CityBuilder.cpp` | what a battle pays ([rewards.md](rewards.md)); the buildings of a new city and of a saved one ([city-economy.md](city-economy.md)) |
 | `GameRuleFactory.cpp`, `GameSetupFactory.cpp`, `RoundFactory.cpp`, `KnowledgeFactory.cpp`, `TowerModifierReader.cpp` | rules, setup and rounds of a game mode ([battle-files.md](battle-files.md)); Monkey Knowledge and tower modifiers ([knowledge.md](knowledge.md)) |
@@ -357,6 +358,18 @@ What usually decided the last differing words:
 - **Stack slots follow the order in which the code first needs them.** A variable declared before the reads and set after them has its
   slot above the temporaries of the reads.
 - **`SetObject` twice in a row** in a loader is real: the original repeats lines like that.
+- **`v.push_back(x)` that takes the rvalue path** (`b.hs`) although `x` is a variable: the element type differs from the type of `x`.
+- **`sbfiz x,#3,#32` before a vector index:** the coordinates are cast to `short` and multiplied with an `unsigned short` width.
+- **A loop entry test like `x-5 <= x+5` that stays in the code:** the arithmetic is unsigned.
+- **A block that returns 0 and stands after the body:** `__builtin_expect(cond, 1)`.
+- **Extra selector moves in the landing pads** mean a `try`/`catch` in the function, also when the `catch` itself is not visible.
+- **`if ((a && x) || (b && y))`** in one condition and two separate `if`s differ in how the loop around them is unrolled.
+- **An inlined helper that takes its bounds by reference** keeps loop guards that are removed otherwise.
+- **`actor->Stop()` with `if (shared_ptr s = weak.lock()) s->Stop();` inside** has one null test less than the same line in place.
+- **`it++` of a set iterator** leaves a copy of the old one (`mov x13, x10`).
+- **`mul` or `add` with swapped operands:** the values are unsigned, or pass through a small inline function (`UnsignedProduct`).
+- **`return std::move(x);`** copies where `return x;` builds in place.
+- **Default arguments** (`std::string a = std::string()`) moved into a member zero the string with overlapping stores.
 
 ## Start-up code
 Nearly every file of the game has a function that fills the constants of the headers it includes (`_GLOBAL__sub_I_<file>`), at

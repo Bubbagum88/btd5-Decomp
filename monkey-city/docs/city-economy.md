@@ -193,6 +193,13 @@ running (0xa5d8dc), and at least 1 waiting.
   0xa70450) adds `xpGivenForBuilding` to the city's **XP debt** (+0xa0, see [rewards.md](rewards.md)).
   Rebuilding therefore gives no net XP. The handler doesn't check whether the building was finished.
 
+Taking a building off the map (0x8ee5bc, close to exact) puts the ground pictures back, stops its spawner, timer and particles,
+and renews the corner pictures of the tiles around it.
+
+## Path pictures: 0x8f511c
+The picture of a path is a number: north 1, east 2, south 4, west 8, plus the corners north-east 0x10, south-east 0x20,
+south-west 0x40, north-west 0x80. A corner counts only when both sides next to it are joined.
+
 ## PvP loss: 0x71ac10
 
 `ApplyReward` passes a damage budget. The city's finished, undamaged Tower buildings are shuffled

@@ -148,7 +148,7 @@ addr,name,level
 0x681300,ObfuscatedUInt64::Get,decompiled
 0xc4c530,Clamp<int>,decompiled
 0xc4c398,Clamp<float>,decompiled
-0x7e7104,CCity::LoadRankGateway,documented
+0x7e7104,CCity::LoadRankGateway,decompiled
 0x7f5040,CCity::FillXP,decompiled
 0x7ea3f0,ObfuscatedDouble::Get,decompiled
 0x7ea268,ObfuscatedDouble::Set,decompiled
@@ -255,7 +255,7 @@ addr,name,level
 0x8a7ad4,CCollectionTimer::CollectCash,decompiled
 0x8a7834,CCollectionTimer::Collect,decompiled
 0x8a7c88,CCollectionTimer::KeepRest,decompiled
-0x8a856c,CCollectionTimer::Update,documented
+0x8a856c,CCollectionTimer::Update,decompiled
 0x8a76d4,CCollectionTimer::Reset,decompiled
 0x6822b8,CITY_FORMULA::BloontoniumMade,decompiled
 0x8ec278,create_building,documented
@@ -264,8 +264,8 @@ addr,name,level
 0x77cf2c,Building::FinishUpgrade,decompiled
 0xaca568,PlaceBuildingAfterTopup,documented
 0x8f3638,CTileGrid::HasOwnedNeighbour,decompiled
-0x8f3974,CTileGrid::RevealAroundOwned,documented
-0x8f3c3c,CTileGrid::RevealAroundTile,documented
+0x8f3974,CTileGrid::RevealAroundOwned,decompiled
+0x8f3c3c,CTileGrid::RevealAroundTile,decompiled
 0xa5d8dc,CCityScreen::OnTileTapped,documented
 0xa5d134,CCityScreen::OnTileHover,documented
 0x715124,CCityManager::OwnsTile,decompiled
@@ -612,9 +612,9 @@ addr,name,level
 0xacb0ac,CTileBuildingOverlay::TilesAllow,ported
 0x786c44,BuildingDefinition::TerrainAllowed,decompiled
 0x786f60,BuildingDefinition::TerrainRequired,decompiled
-0x8f460c,FindObjectInCells,documented
+0x8f460c,FindObjectInCells,decompiled
 0x7b7ba0,PlaceStartingBuildings,decompiled
-0x7e6ac8,CCity::Reset,documented
+0x7e6ac8,CCity::Reset,decompiled
 0xad80e4,CGameScreen::ResetGame,documented
 0xae1c4c,CGameScreen::OnRoundEnded,ported
 0xae3968,CGameScreen::HandleEvent(CBloonPoppedEvent),ported
@@ -2412,3 +2412,77 @@ addr,name,level
 0x71375c,CityState::FindBuilding,decompiled
 0x713f74,CBuildingDefinition::ResearchLevel,decompiled
 0x714128,CCityManager::FindTower,decompiled
+0x77ee44,CityState::RemoveCollectionTimer,decompiled
+0x77f074,CityState::FindCollectionTimer,decompiled
+0x8ee168,NeighbourTiles,decompiled
+0x8eed6c,std::vector<boost::shared_ptr<CityObject>>::erase,decompiled
+0x8eeeb0,std::remove_if (CityObject pointers; IsObject),decompiled
+0x8f511c,RejoinPaths,decompiled
+0x8f3eb8,TurnFromIndex,decompiled
+0x8f488c,FindObjectOf,decompiled
+0x8f4d74,CObjectCells::FindSolidBuilding,decompiled
+0x8f4f80,CObjectCells::HasFenceInside,decompiled
+0x8f3e18,TurnToIndex,decompiled
+0x8f4c3c,BuildingsOf,decompiled
+0x8f4e44,CObjectCells::HasFence,decompiled
+0x8f5330,PathConfiguration,decompiled
+0x8f63ac,SetPathFrame,decompiled
+0x7eaa7c,CBloontoniumUpdated::~CBloontoniumUpdated,decompiled
+0x7eaa84,CActiveWallTypeUpdated::~CActiveWallTypeUpdated,decompiled
+0x7e6218,CCity::CCity,decompiled
+0x7e7088,CCity::SetProfile,decompiled
+0x7e7f98,CCity::AddTowerXP,decompiled
+0x7e88cc,CCity::AddQuest,decompiled
+0x7e8ec0,CCity::CompleteQuest,decompiled
+0x7e9464,CCity::LevelCash,decompiled
+0x7e9490,CCity::LevelBloonstones,decompiled
+0x7e96d0,CCity::SetTowerUpgrade,decompiled
+0x7e9c2c,CCity::HasUnknown1a0,decompiled
+0x7ea004,CCity::SpendBloontonium,decompiled
+0x7e6934,Obfuscated<unsigned long>::Obfuscated,decompiled
+0x7e77b4,CCity::TowerXP,decompiled
+0x7e81a4,CCity::HasQuest,decompiled
+0x7e83a0,CCity::GetQuestProgress,decompiled
+0x7e86f4,CCity::IsQuestCompleted,decompiled
+0x7e87e0,CCity::IsQuestRewarded,decompiled
+0x7e8b34,CCity::SetQuestProgress,decompiled
+0x7e9368,CCity::SetQuestRewarded,decompiled
+0x7e99d0,CCity::HasUnknown188,decompiled
+0x7e9a00,CCity::AddUnknown188,decompiled
+0x7e9a74,CCity::AddUnknown1a0,decompiled
+0x7ea18c,CCity::SetWallType,decompiled
+0x7ea21c,CCity::AddTile,decompiled
+0x7ea5c8,std::map<std::string; float>::find,decompiled
+0x7ea710,std::map<std::string; float>::__find_equal_key,decompiled
+0x7ea834,std::map<std::string; float>::__find_equal,decompiled
+0x7ea958,std::map<std::string; float>::__construct_node,decompiled
+0x7eace0,std::vector<QuestProgress>::__push_back_slow_path<QuestProgress>,decompiled
+0x7eaf50,std::vector<GridPoint>::__push_back_slow_path<GridPoint>,decompiled
+0x7eaa88,MaskedCopy<unsigned long>::Prepare,decompiled
+0x7eb0b4,std::vector<Obfuscated<unsigned long>>::__push_back_slow_path<Obfuscated<unsigned long>>,decompiled
+0x7eb260,Obfuscated<unsigned long>::Obfuscated,decompiled
+0x8a8ab8,CCollectionTimer::Draw,decompiled
+0x8f3304,CityState::TileInView,decompiled
+0x8f33c0,CityState::MiddleTile,decompiled
+0x8f33fc,CityState::TileOnScreen,decompiled
+0x8f3480,CityState::ScreenPosition,decompiled
+0x8f34ec,CityState::ScreenPosition,decompiled
+0x8f36cc,CityState::FadeBuildings,decompiled
+0x8f3820,CityState::FadeResources,decompiled
+0x7ea5c0,CCityLeveledUp::~CCityLeveledUp,decompiled
+0x7ea5c4,CRankUpdated::~CRankUpdated,decompiled
+0x7eaa78,CCityCashUpdated::~CCityCashUpdated,decompiled
+0x7eaa80,CHonorUpdated::~CHonorUpdated,decompiled
+0x8740d0,CCityCamera::Bounds,decompiled
+0x874c00,CCityCamera::ToScreen,decompiled
+0x874c8c,CCityCamera::ToWorld,decompiled
+0x681bd4,CITY_FORMULA::AddEventName,decompiled
+0x681cc8,CITY_FORMULA::GetEventNames,decompiled
+0x681d18,CITY_FORMULA::EvenHalf,decompiled
+0x681d98,std::basic_string<char; std::char_traits<char>> StringHelper::Format<unsigned int>,decompiled
+0x6821a4,CITY_FORMULA::BattleWorth,decompiled
+0x682850,CITY_FORMULA::GiveEventReward,decompiled
+0x682cf8,CITY_FORMULA::MonkeyTeamsReward,decompiled
+0x682350,CITY_FORMULA::CalculateEventReward,documented
+0x8edd9c,UpdateCorners,documented
+0x8ee5bc,RemoveFromMap,documented
