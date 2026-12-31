@@ -4,7 +4,7 @@
 // MATCH 0x643f08 _GLOBAL__sub_I_DailyRewardPopup.cpp
 // MATCH 0x644594 _ZN17CDailyRewardPopupC2EP19CGameSystemPointers
 // MATCH 0x644688 _ZNSt6__ndk16vectorIP13CBuildingNameNS_9allocatorIS2_EEED2Ev
-// MATCH 0x6446a0 _ZNSt6__ndk16vectorIP23CBasePositionableObjectNS_9allocatorIS2_EEED2Ev
+// MATCH 0x6446a0 _ZNSt6__ndk16vectorIP16CDailyRewardItemNS_9allocatorIS2_EEED2Ev
 // MATCH 0x6446b8 _ZN17CDailyRewardPopupD2Ev
 // MATCH 0x6447c8 _ZThn392_N17CDailyRewardPopupD1Ev
 // MATCH 0x6447d0 _ZN17CDailyRewardPopupD0Ev
@@ -42,6 +42,8 @@ struct SClock {
 extern SClock gameClock;                           // 0xbd88a0
 
 class CCheckAchievementsEvent : public IEvent {};
+// One of the reward boxes (its class is not written yet).
+class CDailyRewardItem : public CBasePositionableObject {};
 
 // As in src/loaders/game_rewards.h, whose headers can't be mixed with these.
 class CGameRewardData {
@@ -85,7 +87,7 @@ public:
   CBasePositionableObject *highlight;              // +0x460
   CSprite *check;                                  // +0x468
   bool daily;                                      // +0x470, a new reward is being given
-  std::vector<CBasePositionableObject *> items;    // +0x478, today's first
+  std::vector<CDailyRewardItem *> items;           // +0x478, today's first
   std::vector<CBuildingName *> names;              // +0x490
   int openTransition;                              // +0x4a8
   int rewardTransition;                            // +0x4ac

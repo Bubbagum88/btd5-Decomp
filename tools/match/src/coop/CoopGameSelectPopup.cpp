@@ -24,6 +24,7 @@
 // MATCH 0x62393c _ZN5boost6detail8function15functor_managerINSt6__ndk19binder1stINS3_10mem_fun1_tIv20CCoopGameSelectPopupiEEEEE6manageERKNS1_15function_bufferERSA_NS1_30functor_manager_operation_typeE
 // MATCH 0x6239ec _ZN5boost6detail8function26void_function_obj_invoker1INSt6__ndk19binder1stINS3_10mem_fun1_tIv20CCoopGameSelectPopupiEEEEviE6invokeERNS1_15function_bufferEi
 // MATCH 0x609a50 _ZN16SAlertScreenDataD2Ev
+// MATCH 0x60a0c8 _ZN16SAlertScreenDataD0Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

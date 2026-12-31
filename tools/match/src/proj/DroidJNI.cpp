@@ -1,4 +1,6 @@
 // BTD5
+// MATCH 0x7835d8 _ZNSt6__ndk13mapIjiNS_4lessIjEENS_9allocatorINS_4pairIKjiEEEEEC2ESt16initializer_listIS6_ERKS2_
+// MATCH 0x7836b8 _ZNSt6__ndk13mapIjiNS_4lessIjEENS_9allocatorINS_4pairIKjiEEEEED2Ev
 // MATCH 0x78198c _Z18CheckJavaExceptionv
 // MATCH 0x781a48 _Z9GetJNIEnvv
 // MATCH 0x781a7c _Z12DetachThreadv
@@ -34,6 +36,14 @@
 // MATCH 0x7825b8 _Z25MainActivity_nativeResizeP7_JNIEnvP8_jobjectii
 // MATCH 0x782e00 _Z29MainActivity_useImmersiveModeP7_JNIEnvP8_jobjectff
 // MATCH 0x782d88 _Z14GetSideMarginsff
+// MATCH 0x781b60 _Z14GetStringFieldP7_JNIEnvP8_jobjectP9_jfieldID
+// MATCH 0x783300 _Z31MainActivity_nativeGetPublicKeyP7_JNIEnvP8_jobject
+// MATCH 0x783324 _Z35MainActivity_nativeOnActivityResultP7_JNIEnvP8_jobjectiiS2_
+// MATCH 0x7834cc _Z30MainActivity_nativeDeepLinkURIP7_JNIEnvP8_jobjectP8_jstring
+// MATCH 0x7836c0 _Z31MainActivity_nativeInputKeyDownP7_JNIEnvP8_jobjectii
+// MATCH 0x7837f8 _Z29MainActivity_nativeInputKeyUpP7_JNIEnvP8_jobjectii
+// NEAR  0x7825e4 _Z23MainActivity_nativeTickP7_JNIEnvP8_jobject
+// (same calls and logic; the cancelled-touch block and some registers sit differently)
 // Platform/Droid/DroidJNI.cpp: the calls into Java, loading and registration. MainActivity's other native methods are
 // only declared.
 #include <android/asset_manager_jni.h>
@@ -43,6 +53,10 @@
 #include <boost/thread/locks.hpp>
 #include <boost/thread/mutex.hpp>
 #include <deque>
+#include <map>
+#include <string>
+#include <vector>
+#include "input.h"
 #include "analytics.h"
 #include "droid_render_layer.h"
 #include "render_system.h"
@@ -59,11 +73,17 @@ __attribute__((visibility("default"))) extern bool largeScreenLayout;  // 0xbe87
 __attribute__((visibility("default"))) extern bool tabletLayout;       // 0xbe87af
 
 // One change of a finger, kept until the next frame.
-struct STouch {
+// A plain pair, so that a change is copied as a block.
+struct STouchPoint {
+  float x, y;
+};
+
+struct STouchEvent {
   enum eType { kStarted, kHeld, kEnded, kCancelled };
-  STouch(const Vec2 &position, int id, bool held, int type) : position(position), id(id), held(held), type(type) {}
-  Vec2 position;
-  int id;
+  STouchEvent() : position(), id(0), held(false), type(kCancelled) {}
+  STouchEvent(const Vec2 &position, int id, bool held, int type) : position{position.x, position.y}, id(id), held(held), type(type) {}
+  STouchPoint position;
+  unsigned id;
   bool held;
   int type;
 };
@@ -103,8 +123,18 @@ jclass activityClass;
 CApp *app;
 SGraphicsContext graphics;
 boost::mutex touchMutex;
-std::deque<STouch> touches;
+std::deque<STouchEvent> touches;
+std::string deepLink;  // waits for the next frame
 bool active;
+
+typedef void (*ActivityResultHandler)(jobject thiz, jint request, jint result, jobject data);
+std::vector<ActivityResultHandler> activityResultHandlers;
+
+// Android's key codes of the keys that the game knows by number: left, right, delete, escape, enter, tab and space.
+static std::map<unsigned, int> specialKeys = {{261, 21}, {262, 22}, {263, 67}, {264, 111},
+                                              {265, 66}, {266, 61}, {267, 62}};
+
+const char *GetPublicKey();  // 0x39daa8
 
 #define REPORT(line, ...) \
   NKAssertReporter::Instance().Report("Platform/Droid/DroidJNI.cpp", __PRETTY_FUNCTION__, line, __VA_ARGS__)
@@ -312,20 +342,20 @@ static Vec2 ToGamePosition(float x, float y) {
 }
 
 void MainActivity_nativeTouchStarted(JNIEnv *, jobject, jfloat x, jfloat y, jint id) {
-  touches.push_back(STouch(ToGamePosition(x, y), id, false, STouch::kStarted));
+  touches.push_back(STouchEvent(ToGamePosition(x, y), id, false, STouchEvent::kStarted));
 }
 
 void MainActivity_nativeTouchHeld(JNIEnv *, jobject, jfloat x, jfloat y, jint id, jboolean held) {
   boost::unique_lock<boost::mutex> lock(touchMutex);
-  if (touches.size() < 200) touches.push_back(STouch(ToGamePosition(x, y), id, held, STouch::kHeld));
+  if (touches.size() < 200) touches.push_back(STouchEvent(ToGamePosition(x, y), id, held, STouchEvent::kHeld));
 }
 
 void MainActivity_nativeTouchEnded(JNIEnv *, jobject, jfloat x, jfloat y, jint id) {
-  touches.push_back(STouch(ToGamePosition(x, y), id, false, STouch::kEnded));
+  touches.push_back(STouchEvent(ToGamePosition(x, y), id, false, STouchEvent::kEnded));
 }
 
 void MainActivity_nativeTouchCancelled(JNIEnv *, jobject, jfloat x, jfloat y, jint id) {
-  touches.push_back(STouch(ToGamePosition(x, y), id, false, STouch::kCancelled));
+  touches.push_back(STouchEvent(ToGamePosition(x, y), id, false, STouchEvent::kCancelled));
 }
 
 void MainActivity_nativeGainedAudioFocus(JNIEnv *, jobject) {
@@ -418,4 +448,146 @@ SMargins GetSideMargins(float width, float height) {
 
 jboolean MainActivity_useImmersiveMode(JNIEnv *, jobject, jfloat width, jfloat height) {
   return UseImmersiveMode(GetSideMargins(width, height).left);
+}
+
+// The text of a Java string; the local reference to it is given back.
+static inline std::string TakeString(JNIEnv *env, jstring text) {
+  int length = env->GetStringUTFLength(text);
+  const char *characters = env->GetStringUTFChars(text, 0);
+  std::string result;
+  if (length) result = characters;
+  env->ReleaseStringUTFChars(text, characters);
+  env->DeleteLocalRef(text);
+  return std::move(result);
+}
+
+std::string GetStringField(JNIEnv *env, jobject object, jfieldID field) {
+  jstring text = (jstring)env->GetObjectField(object, field);
+  if (!text) return "";
+  return TakeString(env, text);
+}
+
+jstring MainActivity_nativeGetPublicKey(JNIEnv *env, jobject) { return env->NewStringUTF(GetPublicKey()); }
+
+void MainActivity_nativeOnActivityResult(JNIEnv *, jobject thiz, jint request, jint result, jobject data) {
+  for (unsigned i = 0; i < activityResultHandlers.size(); ++i) activityResultHandlers[i](thiz, request, result, data);
+}
+
+void MainActivity_nativeDeepLinkURI(JNIEnv *env, jobject, jstring uri) {
+  std::string text = uri ? TakeString(env, uri) : "";
+  deepLink = text;
+}
+
+void MainActivity_nativeInputKeyDown(JNIEnv *, jobject, jint keyCode, jint character) {
+  if (!app) return;
+  bool special = false;
+  for (std::map<unsigned, int>::iterator it = specialKeys.begin(); it != specialKeys.end(); ++it) {
+    if (it->second == keyCode) {
+      app->input->SpecialKeyDown(it->first);
+      special = true;
+    }
+  }
+  if (special) return;
+  if (character < 0xf700)
+    app->input->KeyDown(character);
+  else
+    NKAssertReporter::Instance().Report("Platform/Droid/DroidJNI.cpp", __PRETTY_FUNCTION__, 0x301,
+                                        "Unrecognised Character Pressed %08X", character);
+}
+
+void MainActivity_nativeInputKeyUp(JNIEnv *, jobject, jint keyCode, jint character) {
+  if (!app) return;
+  bool special = false;
+  for (std::map<unsigned, int>::iterator it = specialKeys.begin(); it != specialKeys.end(); ++it) {
+    if (it->second == keyCode) {
+      app->input->SpecialKeyUp(it->first);
+      NKAssertReporter::Instance().Report("Platform/Droid/DroidJNI.cpp", __PRETTY_FUNCTION__, 0x311,
+                                          "Special Key Pressed %08X", it->first);
+      special = true;
+    }
+  }
+  if (special) return;
+  if (character < 0xf700) {
+    app->input->KeyUp(character);
+    NKAssertReporter::Instance().Report("Platform/Droid/DroidJNI.cpp", __PRETTY_FUNCTION__, 0x31b,
+                                        "Character Pressed %08X", character);
+  } else {
+    NKAssertReporter::Instance().Report("Platform/Droid/DroidJNI.cpp", __PRETTY_FUNCTION__, 0x31f,
+                                        "Unrecognised Character Pressed %08X", character);
+  }
+}
+
+void MainActivity_nativeTick(JNIEnv *, jobject) {
+  if (!app) {
+    boost::unique_lock<boost::mutex> lock(touchMutex);
+    touches = std::deque<STouchEvent>();
+    return;
+  }
+  if (!deepLink.empty()) {
+    app->OnDeepLink(deepLink);
+    deepLink = "";
+  }
+  // What each finger did since the last frame, one change for each. The key is the finger's number plus one.
+  std::map<int, STouchEvent> changes;
+  bool dispatch = true;
+  {
+    boost::unique_lock<boost::mutex> lock(touchMutex);
+    while (!touches.empty()) {
+      STouchEvent event = touches.front();
+      touches.pop_front();
+      if (event.type == STouchEvent::kCancelled) {
+        while (!touches.empty()) touches.pop_front();
+        changes.clear();
+        dispatch = false;
+        break;
+      }
+      int id = event.id + 1;
+      std::map<int, STouchEvent>::iterator found = changes.find(id);
+      if (found == changes.end()) {
+        changes[id] = event;
+      } else {
+        switch (event.type) {
+          case STouchEvent::kEnded:
+            if (found->second.type == STouchEvent::kHeld)
+              found->second = event;
+            else if (found->second.type == STouchEvent::kStarted)
+              changes.erase(found);
+            break;
+          case STouchEvent::kHeld:
+            if (found->second.type == STouchEvent::kHeld) found->second = event;
+            break;
+          case STouchEvent::kStarted:
+            if (found->second.type == STouchEvent::kEnded) changes.erase(found);
+            break;
+          default:
+            NKAssertReporter::Instance().Report("Platform/Droid/DroidJNI.cpp", __PRETTY_FUNCTION__, 0x215,
+                                                "Unhandled new touch (%d) action: %d.", id, event.type);
+        }
+      }
+    }
+  }
+  if (dispatch) {
+    for (std::map<int, STouchEvent>::iterator it = changes.begin(); it != changes.end(); ++it) {
+      STouchEvent &touch = it->second;
+      switch (touch.type) {
+        case STouchEvent::kStarted:
+          app->input->TouchDown(Vec2(touch.position.x, touch.position.y), 0, (void *)(size_t)(touch.id + 1), 1.0f, 0);
+          break;
+        case STouchEvent::kHeld:
+          app->input->TouchMove(Vec2(touch.position.x, touch.position.y), 0, (void *)(size_t)(touch.id + 1), 1.0f, touch.held);
+          break;
+        case STouchEvent::kEnded:
+          app->input->TouchUp(Vec2(touch.position.x, touch.position.y), 0, (void *)(size_t)(touch.id + 1), 0);
+          break;
+        default:
+          NKAssertReporter::Instance().Report("Platform/Droid/DroidJNI.cpp", __PRETTY_FUNCTION__, 0x240,
+                                              "Unhandled touch action: %d.", touch.type);
+      }
+    }
+  } else {
+    app->input->Reset();
+  }
+  app->BeginFrame();
+  app->Update();
+  app->EndFrame();
 }

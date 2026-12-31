@@ -1,0 +1,350 @@
+// CSaveDataScreen: which of the two saved games to keep, the one in the cloud or the one on the device. The class name is in the
+// binary, member and helper names are ours. Init (0x6adcdc), Fill (0x6ae848) and UpdateButtons (0x6afcac) are not written yet.
+// NEAR 0x6ad9e4 _ZN15CSaveDataScreenC2EP19CGameSystemPointers (order of the stores)
+// NEAR 0x6aff7c _ZN15CSaveDataScreen11UpdateInputERKf
+// NEAR 0x6b02a8 _ZN15CSaveDataScreen6UpdateERKf (the original holds one value less in a register)
+// MATCH 0x6ad358 _GLOBAL__sub_I_SaveDataScreen.cpp
+// MATCH 0x6adb30 _ZN15CSaveDataScreenD2Ev
+// MATCH 0x6adb34 _ZThn392_N15CSaveDataScreenD1Ev
+// MATCH 0x6adb3c _ZThn1024_N15CSaveDataScreenD1Ev
+// MATCH 0x6adb44 _ZN15CSaveDataScreenD0Ev
+// MATCH 0x6adb5c _ZThn392_N15CSaveDataScreenD0Ev
+// MATCH 0x6adb78 _ZThn1024_N15CSaveDataScreenD0Ev
+// MATCH 0x6adb94 _ZN15CSaveDataScreen4DrawEv
+// MATCH 0x6adb98 _ZN15CSaveDataScreen10LoadAssetsEv
+// MATCH 0x6b049c _ZN15CSaveDataScreen8TransferEii
+// NEAR  0x6b0600 _ZN17ITransitionLoader6DeleteEv
+// MATCH 0x6b0604 _ZN15CSaveDataScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// MATCH 0x6b09d0 _ZN15CSaveDataScreen7ConfirmEi
+// MATCH 0x6b0d1c _ZThn392_N15CSaveDataScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// MATCH 0x6b10ec _ZN15CSaveDataScreen9HasLoadedEv
+// MATCH 0x6b10fc _ZThn1024_N15CSaveDataScreen9HasLoadedEv
+// MATCH 0x6b110c _ZN15CSaveDataScreen16OnTransitionDoneEv
+// MATCH 0x6b1144 _ZThn1024_N15CSaveDataScreen16OnTransitionDoneEv
+// MATCH 0x6b1188 _ZN15CSaveDataScreen13OnChildScreenERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
+// MATCH 0x6b11a8 _ZN15CSaveDataScreen6OnBackEv
+// MATCH 0x6b1204 _ZN5boost6detail8function15functor_managerINSt6__ndk19binder1stINS3_10mem_fun1_tIv15CSaveDataScreeniEEEEE6manageERKNS1_15function_bufferERSA_NS1_30functor_manager_operation_typeE
+// MATCH 0x6b12b4 _ZN5boost6detail8function26void_function_obj_invoker1INSt6__ndk19binder1stINS3_10mem_fun1_tIv15CSaveDataScreeniEEEEviE6invokeERNS1_15function_bufferEi
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/pixel_formats.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
+#include "../constants/social_urls.h"
+#include <functional>
+#include "../coop/popup.h"
+#include "../hud/events.h"
+#include "transition_screen.h"
+
+// Saves in a cloud (src/menu/cloud_save.h).
+class CCloudSaveSystem {
+public:
+  virtual ~CCloudSaveSystem();
+  virtual void GetFileName();
+  virtual void SignIn(void *user);
+  virtual void IsAvailable();
+  virtual void Synchronise();
+  virtual void Upload();
+  virtual bool IsBusy();
+  virtual void Download();
+  bool isSignedIn, isReady;                        // +0x8
+  char pada[0x1e];
+  bool hasCloudFile;                               // +0x28
+  int error;                                       // +0x2c
+};
+class CDailyQuestManager {
+public:
+  void Load(int kind);                             // 0x4100c0, names are guesses
+  void ResetQuests();                              // 0x410d08
+};
+class CPlayerProfileV1 {
+public:
+  CPlayerProfileV1();                              // 0x474008
+  ~CPlayerProfileV1();                             // 0x474f60
+  bool Save(CBaseFileIO *files, bool updateTime, bool updateQuests);  // 0x48ab5c
+  bool Load(CBaseFileIO *files, bool reset);       // 0x47db6c
+  void LoadFromCloud(bool replace);                // 0x4a521c
+  void SaveToCloud();                              // 0x4a5350
+  CGameSystemPointers *systems;
+  char pad8[0x19f - 8];
+  bool unknown19f;
+  char pad1a0[0x3d0 - 0x1a0];
+  std::string fileName;                            // +0x3d0
+  char pad3e8[0x708 - 0x3e8];
+};
+class CCloudProfileLoadedEvent : public IEvent {};  // name is a guess, vtable 0xb22b98
+
+static inline CPlayerProfileV1 *Profile(CGameSystemPointers *s) { return reinterpret_cast<CPlayerProfileV1 *>(s->profile); }
+
+struct SConfirmationScreenData : public IScreenData {
+  SConfirmationScreenData(IButtonDelegate *d, std::string a, std::string b)
+      : delegate(d), title(b), text(a), unknown40(0), offset(0, 0), unknown4c(0, 0) {}
+  virtual ~SConfirmationScreenData() {}            // 0x59a314
+  IButtonDelegate *delegate;
+  std::string title, text;                         // +0x10
+  int unknown40;
+  Vec2 offset, unknown4c;
+};
+
+class CSaveDataScreen : public CPopupScreenBase, public ITransitionLoader {
+public:
+  enum State { IDLE, UPLOAD, DOWNLOAD, WORKING, WAITING };  // names are guesses
+
+  CSaveDataScreen(CGameSystemPointers *systems);   // 0x6ad9e4
+  virtual void LoadAssets();                       // 0x6adb98
+  virtual void Init(IScreenData *data);            // 0x6adcdc
+  virtual void OnBack();                           // 0x6b11a8
+  virtual void OnChildScreen(const std::string &name, bool opens);  // 0x6b1188
+  virtual void Update(const float &dt);            // 0x6b02a8
+  virtual void UpdateInput(const float &dt);       // 0x6aff7c
+  virtual void Draw();                             // 0x6adb94
+  virtual void OnButton(CBaseButton *button, const SButtonEvent &event);  // 0x6b0604
+  virtual bool HasLoaded();                        // 0x6b10ec
+  virtual void OnTransitionDone();                 // 0x6b110c
+
+  void Fill(int side);                             // 0x6ae848
+  void UpdateButtons();                            // 0x6afcac
+  void Refresh();                                  // 0x6b0f9c
+  void Transfer(int download, int upload);       // 0x6b049c
+  void Confirm(int);                               // 0x6b09d0
+  void Restore(int which);                         // 0x6b0bb8
+
+  struct SSide {
+    SSide() : known(false) {}
+    bool known;
+    char pad1[0x27];
+  };
+
+  int textId, titleId;                             // +0x408, of the question
+  CBasePositionableObject *holder;                 // +0x410
+  CBasePositionableObject *panels[2];              // +0x418
+  Vec2 home[2];                                    // +0x428
+  CSpriteButton *buttons[2];                       // +0x438, upload and download, which is which is a guess
+  CBasePositionableObject *targets[2];             // +0x448
+  CBasePositionableObject *cards[2];               // +0x458, the two that can be dragged
+  void *unknown468;
+  SSide sides[2];                                  // +0x470
+  CSpriteButton *restore[2];                       // +0x4c0
+  int action;                                      // +0x4d0, a State that waits for yes
+  int restoreChoice;                               // +0x4d4, 2 = none
+  int dragging;                                    // +0x4d8, -1 = none
+  float timer;                                     // +0x4dc
+  int state;                                       // +0x4e0
+  bool done;                                       // +0x4e4
+};
+
+CSaveDataScreen::CSaveDataScreen(CGameSystemPointers *systems)
+    : CPopupScreenBase("SaveDataScreen", systems), holder(0), panels(), buttons(), targets(), cards(), unknown468(0), restore(),
+      action(0), restoreChoice(2), dragging(-1), timer(0), state(IDLE), done(false) {
+  flags |= STOPS_INPUT;
+  CCloudSaveSystem *cloud = systems->cloudSave;
+  if (!(cloud->isSignedIn && cloud->isReady && cloud->hasCloudFile && cloud->error == 0)) {
+    timer = 0;
+    state = WAITING;
+    systems->cloudSave->Download();
+  }
+}
+
+void CSaveDataScreen::LoadAssets() {
+  CPopupScreenBase::LoadAssets();
+  StartUsingAsset(CAssetBag::eAssetType(0), "icloud_popup");
+  StartUsingAsset(CAssetBag::eAssetType(1), "oetztype_22_grey_stroke");
+  StartUsingAsset(CAssetBag::eAssetType(1), "oetztype_30_black_stroke");
+}
+
+void CSaveDataScreen::Draw() { CPopupScreenBase::Draw(); }
+
+void CSaveDataScreen::UpdateInput(const float &dt) {
+  CPopupScreenBase::UpdateInput(dt);
+  if (!done && dragging == -1 && input->IsTouch(0, 1)) {
+    Vec2 touch = input->GetTouchPosition(0, 1);
+    for (int i = 0; i < 2; i++) {
+      Vec2 by = touch - cards[i]->GetScreenPosition();
+      float reach = cards[i]->GetScaledWidth();
+      if (by.x * by.x + by.y * by.y < reach * reach) dragging = i;
+    }
+  }
+  if (dragging != -1) {
+    if (input->IsTouch(0, 2)) {
+      Vec2 touch = input->GetTouchPosition(0, 1);
+      cards[dragging]->MoveTo(touch - (cards[dragging]->GetScreenPosition() - cards[dragging]->GetPosition()));
+    } else {
+      int pressed = -1;
+      if (dragging != 0) {
+        Vec2 by = cards[dragging]->GetScreenPosition() - targets[0]->GetScreenPosition();
+        float reach = cards[0]->GetScaledWidth();
+        if (by.x * by.x + by.y * by.y < reach * reach) pressed = 0;
+      }
+      if (pressed == -1 && dragging != 1) {
+        Vec2 by = cards[dragging]->GetScreenPosition() - targets[1]->GetScreenPosition();
+        float reach = cards[1]->GetScaledWidth();
+        if (by.x * by.x + by.y * by.y < reach * reach) pressed = 1;
+      }
+      if (pressed != -1) {
+        SButtonEvent event;
+        OnButton(buttons[pressed], event);
+      }
+      dragging = -1;
+    }
+  } else if (state == IDLE) {
+    cards[0]->MoveTo(home[0] + (cards[0]->GetPosition() - home[0]) * 0.5f);
+    cards[1]->MoveTo(home[1] + (cards[1]->GetPosition() - home[1]) * 0.5f);
+  }
+}
+
+void CSaveDataScreen::Update(const float &dt) {
+  CPopupScreenBase::Update(dt);
+  if (popupState == 2) {
+    cards[1]->SetScale(1.0f, 1.0f);
+    cards[0]->SetScale(1.0f, 1.0f);
+  }
+  timer += dt;
+  switch (state) {
+  case UPLOAD: {
+    Vec2 at = cards[0]->GetPosition();
+    Vec2 by = (at - targets[1]->GetPosition()) * 0.5f;
+    cards[0]->MoveTo(by + targets[1]->GetPosition());
+    if (timer > 0.5f) Transfer(0, 1);
+    break;
+  }
+  case WORKING:
+  case WAITING:
+    if (!systems->cloudSave->IsBusy()) {
+      Fill(1);
+      timer = 0;
+      state = IDLE;
+      UpdateButtons();
+    }
+    break;
+  case DOWNLOAD: {
+    Vec2 at = cards[1]->GetPosition();
+    Vec2 by = (at - targets[0]->GetPosition()) * 0.5f;
+    cards[1]->MoveTo(by + targets[0]->GetPosition());
+    if (timer > 0.5f) Transfer(1, 0);
+    break;
+  }
+  }
+}
+
+void CSaveDataScreen::Transfer(int download, int upload) {
+  if (download == 1 && upload == 0) {
+    Profile(systems)->LoadFromCloud(true);
+    systems->quests->Load(1);
+    Refresh();
+    timer = 0;
+    state = WORKING;
+    systems->events->Send(new CCloudProfileLoadedEvent);
+  } else if (download == 0 && upload == 1) {
+    Profile(systems)->SaveToCloud();
+    timer = 0;
+    state = WORKING;
+  }
+  STransitionScreenData data;
+  data.loader = this;
+  data.unknown2c = true;
+  Add(CreateScreen("TransitionScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+}
+
+void CSaveDataScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
+  if (button == closeButton) ClosePopup();
+  if (button == buttons[0]) {
+    action = DOWNLOAD;
+    textId = 0x7c;
+    titleId = 0x7d;
+    HideAllButtons(std::bind1st(std::mem_fun(&CSaveDataScreen::Confirm), this));
+  }
+  if (button == buttons[1]) {
+    action = UPLOAD;
+    textId = 0x7e;
+    titleId = 0x7f;
+    HideAllButtons(std::bind1st(std::mem_fun(&CSaveDataScreen::Confirm), this));
+  }
+  if (button == restore[1]) {
+    restoreChoice = 1;
+    textId = 0x80;
+    titleId = 0x81;
+    HideAllButtons(std::bind1st(std::mem_fun(&CSaveDataScreen::Confirm), this));
+  }
+  if (button == restore[0]) {
+    restoreChoice = 0;
+    textId = 0x82;
+    titleId = 0x83;
+    HideAllButtons(std::bind1st(std::mem_fun(&CSaveDataScreen::Confirm), this));
+  }
+  if (button->name == "ConfirmYes") {
+    if (action == UPLOAD || action == DOWNLOAD) {
+      timer = 0;
+      state = action;
+      action = IDLE;
+    }
+    if (restoreChoice <= 1) {
+      Restore(restoreChoice);
+      restoreChoice = 2;
+    }
+  } else if (button->name == "ConfirmNo") {
+    action = IDLE;
+    restoreChoice = 2;
+  } else if (button->name == "RefreshCloud") {
+    timer = 0;
+    state = WAITING;
+    systems->cloudSave->Download();
+  }
+}
+
+void CSaveDataScreen::Confirm(int) {
+  SConfirmationScreenData data(this, systems->loc->GetText(textId, 0), systems->loc->GetText(titleId, 0));
+  Add(CreateScreen("ConfirmationScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+}
+
+void CSaveDataScreen::Restore(int which) {
+  switch (which) {
+  case 1: {
+    CPlayerProfileV1 *profile = new CPlayerProfileV1;
+    profile->systems = systems;
+    profile->SaveToCloud();
+    delete profile;
+    Fill(1);
+    break;
+  }
+  case 0: {
+    CPlayerProfileV1 *profile = new CPlayerProfileV1;
+    profile->fileName = "Profile.save";
+    profile->systems = systems;
+    profile->Save(systems->files, true, true);
+    delete profile;
+    systems->quests->ResetQuests();
+    Refresh();
+    Profile(systems)->Load(systems->files, true);
+    Fill(0);
+    Profile(systems)->unknown19f = false;
+    break;
+  }
+  }
+  timer = 0;
+  state = WORKING;
+}
+
+bool CSaveDataScreen::HasLoaded() { return state != WORKING; }
+
+void CSaveDataScreen::OnTransitionDone() {
+  Fill(0);
+  Fill(1);
+  UpdateButtons();
+  timer = 0;
+  state = WORKING;
+}
+
+void CSaveDataScreen::OnChildScreen(const std::string &name, bool opens) {
+  if (!opens) {
+    ShowAllButtons();
+    UpdateButtons();
+  }
+}
+
+void CSaveDataScreen::OnBack() {
+  CPopupScreenBase::OnBack();
+  if (children.empty() && popupState == 2 && !closing) {
+    SButtonEvent event;
+    if (closeButton) OnButton(closeButton, event);
+  }
+}

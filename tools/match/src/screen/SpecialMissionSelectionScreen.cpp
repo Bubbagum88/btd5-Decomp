@@ -35,6 +35,8 @@
 // MATCH 0x6c99e4 _ZN30CSpecialMissionSelectionScreen2OnEP14CTokensUpdatedPb
 // MATCH 0x6c99e8 _ZThn536_N30CSpecialMissionSelectionScreen2OnEP14CTokensUpdatedPb
 // MATCH 0x6c99ec _ZN30CSpecialMissionSelectionScreen4vf11Ev
+// MATCH 0x600698 _ZN25CSpecialMissionSelectDataD2Ev
+// MATCH 0x6006b8 _ZN25CSpecialMissionSelectDataD0Ev
 #include "../constants/log_channels.h"
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"

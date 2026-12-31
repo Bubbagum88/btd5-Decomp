@@ -1,5 +1,5 @@
 // BTD5
-// MATCH 0x39272c _ZN4CApp9Unknown21Ev
+// MATCH 0x39272c _ZN4CApp10OnDeepLinkERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x392734 _ZN4CApp9Unknown23Ev
 // MATCH 0x39273c _ZN4CApp9Unknown24Ev
 // MATCH 0x74e628 _ZN8SVersionD2Ev

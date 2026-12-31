@@ -142,3 +142,13 @@ and closes; "no" and the close button only close.
 - Opening it clears the quest manager's flag at `+0x58`. Closing it saves the profile, clears the flag at `+0x59` and
   redraws the monkey hut on the main menu (`0x643454`).
 - `Init` (`0x642968`) is not matched yet.
+
+## Saved game choice (`CSaveDataScreen`, `src/menu/SaveDataScreen.cpp`)
+- It opens a download when the cloud save is not ready (signed in, player known, local copy written, no error).
+- Each of the two cards can be dragged onto the other side. A drop within one card width of the target presses that
+  side's button (`0x6aff7c`). The buttons ask for a yes first, with texts `0x7c`/`0x7d` and `0x7e`/`0x7f`.
+- Keeping the cloud's save loads it (`CPlayerProfileV1::LoadFromCloud`) and reloads the daily quests. Keeping the
+  device's save uploads it (`SaveToCloud`). The move takes 0.5 s before it starts (`0x6b02a8`).
+- Two more buttons restore one side from nothing (texts `0x80`/`0x81` for the cloud, `0x82`/`0x83` for the device).
+  Restoring the device writes an empty profile to `Profile.save`, resets the daily quests and loads it (`0x6b0bb8`).
+- `Init` (`0x6adcdc`) and the functions that fill the cards (`0x6ae848`, `0x6afcac`) are not matched yet.

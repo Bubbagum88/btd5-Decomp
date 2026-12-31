@@ -12,6 +12,7 @@
 // MATCH 0x81f14c _ZN22C_NotificationsAndroid15SetGroupSummaryEiRKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x81f1cc _ZN22C_NotificationsAndroid9Unknown40Ev
 // MATCH 0x81f1d4 _ZN22C_NotificationsAndroid9Unknown48Ev
+// MATCH 0x7935cc _ZN7_JNIEnv9NewObjectEP7_jclassP10_jmethodIDz
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"

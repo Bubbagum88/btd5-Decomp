@@ -77,6 +77,8 @@ public:
   bool IsTimeSynced();               // 0x7f6ce8
   int64_t GetTime();                 // 0x7f6cf0
   time_t GetStartTime() { return startTime; }
+  std::string GetDeviceID() const { return unknown78; }
+  void SetDeviceID(const std::string &id) { unknown78 = id; }
 
   SNKManagerBlackboard *GetBlackboard() { return blackboard; }
   bool IsSigned(const std::string &data, const std::string &signature) { return NKSignature::Verify(GetSettings()->GetSession().token, GetSecret(), data, signature); }
