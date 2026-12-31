@@ -67,7 +67,7 @@
 #include "../hud/renderable.h"
 #include "hall_of_fame_leaderboards_screen.h"
 
-extern const CColour kColourTitle;                 // 0xb85208
+extern const CColour kColourWhite;                 // 0xb85208, name is a guess
 extern const CColour kColourButton;                // 0xb8521c
 
 enum eCut { CUT_START = 0, CUT_MIDDLE = 1, CUT_END = 2 };
@@ -108,7 +108,7 @@ void CHallOfFameLeaderboardsScreen::Init(IScreenData *d) {
   CPopupScreenBase::Init(d);
   unknown1fc = true;
   unknown1fd = true;
-  titleColour = kColourTitle;
+  titleColour = kColourWhite;
   layout.at = Vec2(CScreen::Instance()->width / 2, 100);
   layout.cell = Vec2(150, 40);
   layout.columns = 3;

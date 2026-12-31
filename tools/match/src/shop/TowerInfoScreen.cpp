@@ -342,8 +342,8 @@ void CTowerInfoScreen::Uninit() {
 }
 
 void CTowerInfoScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
-  if (towers && isTowerDeck) towers->OnArrow(button, event);
-  if (upgrades) upgrades->OnArrow(button, event);
+  if (towers && isTowerDeck) towers->OnButton(button, event);
+  if (upgrades) upgrades->OnButton(button, event);
   if (button == closeButton) {
     if (options.fromMenu) static_cast<CMainMenuScreen *>(screens->FindFromSelf("MainMenuScreen"))->menu27();
     systems->profile->Save(files, true, true);

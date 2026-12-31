@@ -234,7 +234,7 @@ void CHallOfFameScreen::Draw() {
 }
 
 void CHallOfFameScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
-  if (achievements) achievements->OnArrow(button, event);
+  if (achievements) achievements->OnButton(button, event);
   if (button == closeButton) {
     ClosePopup();
   } else if (button == helpButton) {

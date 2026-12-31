@@ -1,4 +1,4 @@
-// CBuyPopupCardCard: CBuyPopupCard on a wooden card. The names of the class, the file and Init are in the binary.
+// CBuyPopupCard: CBuyPopup on a wooden card. The names of the class, the file and Init are in the binary.
 // MATCH 0x611f70 _GLOBAL__sub_I_BuyPopupCard.cpp
 // MATCH 0x612558 _ZN13CBuyPopupCardC2EP19CGameSystemPointers
 // MATCH 0x6125f0 _ZN13CBuyPopupCardD2Ev
