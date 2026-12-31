@@ -1,0 +1,337 @@
+// The daily challenge: a wheel behind two doors that shows one map a day for each difficulty. A challenge is started from here,
+// or a new one is bought with Monkey Money.
+// NEAR 0x63c738 _ZN21CDailyChallengeScreen2OnEP19CMonkeyMoneyUpdatedPb
+// NEAR 0x6359c4 _ZN21CDailyChallengeScreen4InitEP11IScreenData
+// MATCH 0x635370 _ZN21CDailyChallengeScreenC2EP19CGameSystemPointers
+// MATCH 0x635564 _ZNSt6__ndk16vectorI11SWheelEntryNS_9allocatorIS1_EEED2Ev
+// MATCH 0x6355e0 _ZN21CDailyChallengeScreenD2Ev
+// MATCH 0x635964 _ZThn392_N21CDailyChallengeScreenD1Ev
+// MATCH 0x63596c _ZThn504_N21CDailyChallengeScreenD1Ev
+// MATCH 0x635974 _ZN21CDailyChallengeScreenD0Ev
+// MATCH 0x63598c _ZThn392_N21CDailyChallengeScreenD0Ev
+// MATCH 0x6359a8 _ZThn504_N21CDailyChallengeScreenD0Ev
+// MATCH 0x639b18 _ZN21CDailyChallengeScreen6UninitEv
+// MATCH 0x639d44 _ZN21CDailyChallengeScreen4vf18ERK9STimeStep
+// MATCH 0x639df8 _ZN21CDailyChallengeScreen15UpdateFixedStepERKf
+// MATCH 0x63aa80 _ZN21CDailyChallengeScreen4vf19Ev
+// MATCH 0x63ad00 _ZN21CDailyChallengeScreen4vf10Ev
+// MATCH 0x63adc8 _ZN21CDailyChallengeScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// MATCH 0x63c730 _ZThn392_N21CDailyChallengeScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// MATCH 0x63c968 _ZThn504_N21CDailyChallengeScreen2OnEP19CMonkeyMoneyUpdatedPb
+// MATCH 0x63d6e0 _ZN9CObserverI19CMonkeyMoneyUpdatedE7ReceiveEP6IEventPb
+// MATCH 0x63d720 _ZN9CObserverI19CMonkeyMoneyUpdatedE11ManagerGoneEv
+// MATCH 0x63d728 _ZN9CObserverI19CMonkeyMoneyUpdatedE2OnEPS0_
+// MATCH 0x63d72c _ZN9CObserverI19CMonkeyMoneyUpdatedED2Ev
+// MATCH 0x63d768 _ZN9CObserverI19CMonkeyMoneyUpdatedED0Ev
+// MATCH 0x63d7a4 _ZN9CObserverI19CMonkeyMoneyUpdatedE2OnEPS0_Pb
+#include "../constants/log_channels.h"
+#include <boost/system/error_code.hpp>
+#include "../constants/pixel_formats.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
+#include "../constants/social_urls.h"
+#define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
+#include "menu.h"
+#include "string_helper.h"
+#include "main_menu.h"
+
+void SetScissor(float x, float y, float width, float height);  // 0x8299ac, names are guesses
+void ClearScissor();                                           // 0x829a50
+
+struct SDailyChallengeScreenData : public IScreenData {
+  int difficulty;                                  // +0x8
+};
+
+// One thing the wheel can stop on. Name and members are guesses.
+struct SWheelEntry {
+  std::string name;
+  long value;
+};
+
+class CDailyChallengeScreen : public CBloonsBaseScreen, public IButtonDelegate, public CObserver<CMonkeyMoneyUpdated> {
+public:
+  CDailyChallengeScreen(CGameSystemPointers *systems);  // 0x635370
+  virtual ~CDailyChallengeScreen();                // 0x6355e0
+  virtual void Init(IScreenData *data);            // 0x6359c4
+  virtual void Uninit();                           // 0x639b18
+  virtual void vf10();                             // 0x63ad00, the back key
+  virtual void UpdateFixedStep(const float &dt);   // 0x639df8
+  virtual void vf18(const STimeStep &step);        // 0x639d44
+  virtual void vf19();                             // 0x63aa80, draws
+  virtual void OnButton(CBaseButton *button, const SButtonEvent &event);  // 0x63adc8
+  virtual void On(CMonkeyMoneyUpdated *event, bool *stop);      // 0x63c738
+
+  void Open();                                     // 0x63a730, the names from here on are guesses
+  void ShowMap();                                  // 0x63a998
+  void CloseMenu(int how);                         // 0x63b570
+  void Play();                                     // 0x63bfa0
+
+  int seed;                                        // +0x208
+  unsigned day;                                    // +0x20c
+  bool done;                                       // +0x210
+  int difficulty;                                  // +0x214
+  int pad218[(0x238 - 0x218) / 4];
+  std::string map;                                 // +0x238
+  bool unknown250;
+  bool pad251;
+  short pad252;
+  CColour mapColour;                               // +0x254
+  int state;                                       // +0x258
+  float timer;                                     // +0x25c
+  bool iconShown;                                  // +0x260
+  int unknown264;
+  unsigned respinCost;                             // +0x268
+  std::vector<SWheelEntry> entries[5];               // +0x270, probably one per difficulty
+  void *unknown2e8;
+  std::vector<int> unknown2f0;                     // +0x2f0
+  CBasePositionableObject *root;                   // +0x308
+  CCompoundSprite *wheelBack;                      // +0x310
+  CCompoundSpriteButton *door, *question;          // +0x318
+  CCompoundSprite *spin, *wheel, *ring;            // +0x328
+  CSprite *moneyIcon;                              // +0x340
+  CBasePositionableObject *unknown348;
+  CCompoundSprite *unknown350, *unknown358, *unknown360, *unknown368;  // +0x350
+  void *unknown370;
+  int transition, transition2;                     // +0x378
+  CMainButton::SStyle style;                       // +0x380
+  CSpriteButton *homeButton;                       // +0x3e8
+  CMainButton *startButton, *buyButton;            // +0x3f0
+  CTextObject *text;                               // +0x400
+  CSpriteButtonExtra *moneyBar;                    // +0x408
+  CSprite *vines[2], *leaves[2];                   // +0x410
+  boost::shared_ptr<CFont> font;                   // +0x430
+  CTextObject *title;                              // +0x440
+};
+
+template <class T> static void Delete(T *&p) {
+  if (p) {
+    delete p;
+    p = 0;
+  }
+}
+
+CDailyChallengeScreen::CDailyChallengeScreen(CGameSystemPointers *systems)
+    : CBloonsBaseScreen("DailyChallengeScreen", systems), seed(1), day(0), done(false), unknown250(false), state(0), timer(0),
+      iconShown(false), unknown264(0), respinCost(150), unknown2e8(0), root(0), wheelBack(0), door(0), question(0), spin(0), wheel(0), ring(0),
+      moneyIcon(0), unknown348(0), unknown370(0), transition(-1), transition2(-1) {
+  unknown350 = unknown358 = unknown360 = unknown368 = 0;
+  homeButton = 0;
+  startButton = buyButton = 0;
+  text = 0;
+  moneyBar = 0;
+  vines[0] = vines[1] = leaves[0] = leaves[1] = 0;
+  title = 0;
+}
+
+CDailyChallengeScreen::~CDailyChallengeScreen() {}
+
+void CDailyChallengeScreen::Uninit() {
+  CBloonsBaseScreen::Uninit();
+  systems->sequencer->DeleteTransition(transition);
+  systems->sequencer->DeleteTransition(transition2);
+  Delete(wheelBack);
+  Delete(door);
+  Delete(question);
+  Delete(startButton);
+  Delete(buyButton);
+  Delete(spin);
+  Delete(wheel);
+  Delete(unknown348);
+  Delete(ring);
+  Delete(moneyBar);
+  Delete(homeButton);
+  Delete(title);
+  Delete(text);
+  Delete(unknown350);
+  Delete(unknown358);
+  Delete(unknown360);
+  Delete(unknown368);
+  Delete(vines[0]);
+  Delete(leaves[0]);
+  Delete(vines[1]);
+  Delete(leaves[1]);
+}
+
+void CDailyChallengeScreen::vf18(const STimeStep &step) {
+  if (homeButton) homeButton->UpdateTouches(step.seconds);
+  if (question) question->UpdateTouches(step.seconds);
+  if (door) door->UpdateTouches(step.seconds);
+  if (startButton) startButton->UpdateTouches(step.seconds);
+  if (buyButton) buyButton->UpdateTouches(step.seconds);
+  if (moneyBar) moneyBar->UpdateTouches(step.seconds);
+}
+
+void CDailyChallengeScreen::vf19() {
+  if (wheelBack) wheelBack->Draw(1);
+  if (unknown350) unknown350->Draw(1);
+  if (unknown358) unknown358->Draw(1);
+  if (unknown360) unknown360->Draw(1);
+  if (unknown368) unknown368->Draw(1);
+  if (door) door->Draw(1);
+  if (question) question->Draw(1);
+  if (unknown348) {
+    SetScissor(unknown348->GetOwnPosition().x - unknown348->half.x, unknown348->GetOwnY() - unknown348->GetScaledHeight(), 200,
+               unknown348->GetScaledHeight() * 2);
+    unknown348->Draw(1);
+    ClearScissor();
+  }
+  if (spin) spin->Draw(1);
+  if (wheel) wheel->Draw(1);
+  if (ring) ring->Draw(1);
+  vines[0]->Draw(1);
+  leaves[0]->Draw(1);
+  vines[1]->Draw(1);
+  leaves[1]->Draw(1);
+  if (title) title->Draw(1);
+  if (homeButton) homeButton->Draw(1);
+  if (startButton) startButton->Draw(1);
+  if (text) text->Draw(1);
+  if (buyButton) buyButton->Draw(1);
+  if (moneyBar) moneyBar->Draw(1);
+}
+
+void CDailyChallengeScreen::vf10() {
+  CBloonsBaseScreen::vf10();
+  if (screenCount) return;
+  if (screens->FindBelow("LoadingScreen")) return;
+  if (!homeButton) return;
+  SButtonEvent event;
+  OnButton(homeButton, event);
+}
+
+void CDailyChallengeScreen::UpdateFixedStep(const float &dt) {
+  CBloonsBaseScreen::UpdateFixedStep(dt);
+  if (homeButton) homeButton->Update(dt);
+  if (moneyBar) moneyBar->Update(dt);
+  if (transition != -1) {
+    root->SetY(systems->sequencer->Value(transition) * 10);
+    if (systems->sequencer->IsDone(transition)) {
+      systems->sequencer->DeleteTransition(transition);
+      transition = -1;
+      root->SetY(0);
+    }
+  }
+  if (transition2 != -1) {
+    unknown348->SetY(CScreen::Instance()->GetHeight() / 2 + systems->sequencer->Value(transition2) * 5);
+    if (systems->sequencer->IsDone(transition2)) {
+      systems->sequencer->DeleteTransition(transition2);
+      transition2 = -1;
+      unknown348->SetY(CScreen::Instance()->GetHeight() / 2);
+    }
+  }
+  switch (state) {
+  case 4:  // first in the game too: its sound name has the topmost stack slot
+    door->Update(dt);
+    if (timer >= 0.5f) {
+      C_GameSFXManager::Instance()->Play(C_GameSFXManager::Instance()->Find("CHALLENGE_SHUT"));
+      Open();
+      timer = 0;
+    } else {
+      timer += dt;
+    }
+    break;
+  case 0:
+    startButton->Update(dt);
+    door->Update(dt);
+    question->Update(dt);
+    break;
+  case 1:
+    spin->Update(dt);
+    wheel->Update(dt);
+    if (timer >= 2) {
+      spin->visible = false;
+      unknown348->visible = true;
+      title->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2, 10));
+      title->SetText(loc->GetText(StringHelper::Format("LOC_MAP_%s", map.c_str()), 0));
+      title->SetColour(mapColour, 0);
+      C_GameSFXManager::Instance()->Play(C_GameSFXManager::Instance()->Find("CHALLENGE_STOP"));
+      C_GameSFXManager::Instance()->Play(C_GameSFXManager::Instance()->Find("CHALLENGE_OPEN"));
+      ShowMap();
+      door->timeline->Play(true);
+      state = 2;
+      timer = 0;
+    } else {
+      timer += dt;
+    }
+    break;
+  case 2:
+    door->Update(dt);
+    if (timer >= 1.5f) {
+      state = 3;
+      timer = 0;
+      buyButton->SetLooksEnabled(true);
+      buyButton->SetDisabled(false);
+      startButton->SetDisabled(done);
+      if (!done) startButton->SetText(loc->GetText(0x160, 0));
+    } else {
+      timer += dt;
+    }
+    break;
+  case 3:
+    if (!done) startButton->Update(dt);
+    buyButton->Update(dt);
+    if (!iconShown) {
+      iconShown = true;
+      moneyIcon = startButton->AddSprite(systems->textures->GetSpriteInfoPtr("shared_sheet", "monkey_money_icon_shared"), 0, 0,
+                                         Vec2(-113, 0));
+      CTextObject *cost = new CTextObject(Vec2(10, 0), font, StringHelper::Format("$%i", respinCost));
+      cost->SetAnchor(1, 0);
+      cost->SetColour(CColour::kMoney, 0);
+      moneyIcon->AddChild(cost);
+    } else if (moneyIcon) {
+      moneyIcon->visible = true;
+    }
+    break;
+  }
+}
+
+void CDailyChallengeScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
+  const std::string &name = button->name;
+  if (name == "Close") {
+    CloseMenu(2);
+    STransitionScreenData data;
+    data.screen = GetScreenForParadigm("MainMenuScreen", CScreen::Instance()->device, systems);
+    screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+  } else if (name == "MonkeyMoney" && systems->platform->hasShop) {
+    ShowNotEnoughMoney(this, this, 0, true);
+  } else if (name == "Spin") {
+    if (state == 0) {
+      startButton->SetDisabled(true);
+      buyButton->SetLooksEnabled(false);
+      buyButton->SetDisabled(true);
+      Open();
+    } else if (state == 3) {
+      if (done) return;
+      if (systems->profile->SpendMonkeyMoney(respinCost, "Buying respin", "in_frontend")) {
+        startButton->SetDisabled(true);
+        CloseMenu(1);
+        buyButton->SetLooksEnabled(false);
+        buyButton->SetDisabled(true);
+        door->timeline->PlayToStart(-4, true);
+        state = 4;
+        systems->events->Dispatch(new CMonkeyMoneyUpdated(systems->profile->monkeyMoney));
+      } else {
+        ShowNotEnoughMoney(this, this, this, false);
+      }
+    }
+  } else if ((name == "Door" || name == "QuestionMark") && state == 0) {
+      startButton->SetDisabled(true);
+      buyButton->SetLooksEnabled(false);
+      buyButton->SetDisabled(true);
+      Open();
+  } else if (name == "Play") {
+    std::string save = "Game.save";
+    if (systems->files->Exists(save, systems->files->policy)) {
+      SConfirmationScreenData data(this, systems->loc->GetText(0x60, 0), systems->loc->GetText(0x61, 0));
+      Add(GetScreenForParadigm("ConfirmationScreen", CScreen::Instance()->device, systems), &data, -1, 0);
+    } else {
+      Play();
+    }
+  } else if (name == "ConfirmYes") {
+    Play();
+  }
+}
+
+void CDailyChallengeScreen::On(CMonkeyMoneyUpdated *event, bool *stop) {
+  if (GetShared178() && moneyBar) moneyBar->SetText("$" + FormatNumber(systems->profile->monkeyMoney, loc->GetText(2, 0)));
+}

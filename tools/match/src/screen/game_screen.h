@@ -580,7 +580,8 @@ public:
   class CFontManager *fonts;                  // +0x28
   CFileSystem *files;                 // +0x30
   CBaseScreen *screens;               // +0x38
-  char pad40[0x58 - 0x40];
+  char pad40[0x50 - 0x40];
+  class CTransitions *sequencer;      // +0x50
   struct SPlatformInfo *platform;     // +0x58, name is ours
   CSocial *social;                    // +0x60
   class CDebugXml *debug;             // +0x68
@@ -1094,6 +1095,12 @@ struct CMusic {
   float speed;                                   // +0x54
 };
 
+class C_GameSFXManager {
+public:
+  static C_GameSFXManager *Instance();           // 0x433664
+  void Play(int sound);                          // 0x4337fc
+  int Find(std::string name);                    // 0x4342a4
+};
 class CSound {
 public:
   static CSound *Get();                          // 0x433664

@@ -70,7 +70,8 @@ public:
   V(32)
   virtual const Vec2 &GetPosition() const;       // slot 33
   virtual Vec2 &GetOwnPosition();                // slot 34, the same; name is a guess
-  V(35) V(36)
+  virtual float &GetOwnY();                      // slot 35, name is a guess
+  V(36)
   virtual Vec2 GetScaledSize() const;            // slot 37
   virtual float GetScaledWidth() const;          // slot 38
   virtual float GetScaledHeight() const;         // slot 39
@@ -136,6 +137,7 @@ public:
 struct CSpriteTimeline {
   void SetTime(const float &time, bool children);  // 0x74bcf4
   void Play(bool children);                        // 0x74c854
+  void PlayToStart(float speed, bool children);    // 0x74ca0c
   void Loop(bool children);                        // 0x74c940
   void LoopChildren(bool children);                // 0x74c8dc, name is a guess
   void SetStart(float time);                       // 0x74c83c, name is a guess
