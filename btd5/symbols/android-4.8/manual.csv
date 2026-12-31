@@ -6186,3 +6186,8 @@ addr,name,level
 0x5095f4,COdysseyRewardItem::HasHidden,documented
 0x509680,COdysseyRewardItem::Draw,documented
 0x5096e4,COdysseyRewardItem::Update,documented
+0x50afd4,COdysseyTrackInfoScrollerItem::SetName,documented
+0x50b108,COdysseyTrackInfoScrollerItem::SetPrize,documented
+0x50b44c,COdysseyTrackInfoScrollerItem::IsArriving,documented
+0x50b4a8,COdysseyTrackInfoScrollerItem::DrawLabels,documented
+0x50b684,COdysseyTrackInfoScrollerItem::ShowArrived,documented

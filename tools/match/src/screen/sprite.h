@@ -90,7 +90,8 @@ public:
   bool visible;                                  // +0x18
   void SetUnknown19(bool on) { unknown19 = on; }
   bool unknown19;                                // +0x19
-  short pad1a[(0x28 - 0x1a) / 2];  // not char: the game has no stack protector around these
+  short pad1a[(0x20 - 0x1a) / 2];  // not char: the game has no stack protector around these
+  CBasePositionableObject *parent;               // +0x20
   Children children;                             // +0x28
   int pad38;
   Vec2 size;                   // +0x3c
