@@ -40,8 +40,8 @@ public:
     if (typeid(*event) == typeid(T)) On(static_cast<T *>(event), stop);
   }
   virtual void ManagerGone() { manager = 0; }
-  virtual void On(T *event, bool *stop) = 0;
-  virtual void vf5() {}
+  virtual void On(T *event, bool *stop) { On(event); }
+  virtual void On(T *event) {}
   void Observe(CEventManager *m) {
     if (manager) {
       manager->Unsubscribe(this, typeid(T));

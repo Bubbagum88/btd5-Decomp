@@ -2,7 +2,9 @@
 #pragma once
 #include "events.h"
 #include <boost/optional.hpp>
+#include <boost/shared_ptr.hpp>
 #include <map>
+#include <queue>
 #include <random>
 
 typedef std::linear_congruential_engine<unsigned, 48271, 0, 2147483647> MinStd;
@@ -225,10 +227,6 @@ public:
   void Clear();                                // 0x3f9a80
   void ApplyProfile(class CPlayerProfile *p);  // 0x3f9704
 };
-class CFreeTowers {
-public:
-  void Give(unsigned long type);  // 0x4778ac
-};
 struct RoundSeed {
   void SeedAll(const unsigned &s) { random.seed(s); }
   char pad0[0xa4];
@@ -255,7 +253,7 @@ public:
   char pad150[0x158 - 0x150];
   RoundSeed *roundFactory;            // +0x158
   char pad160[0x180 - 0x160];
-  CFreeTowers *freeTowers;            // +0x180
+  CPlayerProfile *profile;            // +0x180
   char pad188[0x190 - 0x188];
   CGameRules *rules;                  // +0x190
   CMap *map;                          // +0x198
@@ -287,6 +285,7 @@ public:
 
 class CPlayerProfile {
 public:
+  void GiveFreeTower(unsigned long type);        // 0x4778ac
   void GiveMonkeyMoney(int amount, bool save);   // 0x4a5898
   bool HasPremium(const std::string &name);      // 0x476008
   bool HasAgents();                              // 0x4a5c78
@@ -303,6 +302,7 @@ struct IScreenData {
 };
 class CBaseScreen {
 public:
+  CBaseScreen(const std::string &name);        // 0x75d160
   virtual ~CBaseScreen();
   virtual void vf2();
   virtual void Init();              // slot 3
@@ -342,9 +342,12 @@ public:
 };
 class CBloonsBaseScreen : public CBaseScreen {
 public:
-  virtual ~CBloonsBaseScreen();
-  CGameSystemPointers *systems;   // +0x158
-  char pad160[0x188 - 0x160];
+  CBloonsBaseScreen(const std::string &name, CGameSystemPointers *s) : CBaseScreen(name), systems(s) {}
+  virtual ~CBloonsBaseScreen() {}
+  virtual void vf14();
+  CGameSystemPointers *systems;                // +0x158
+  std::vector<void *> unknown160;              // +0x160
+  boost::shared_ptr<void> unknown178;          // +0x178
 };
 class CBaseButton {
 public:
@@ -353,8 +356,14 @@ public:
 };
 class IButtonDelegate {
 public:
-  virtual ~IButtonDelegate() {}
+  IButtonDelegate();                           // 0x757f10
+  virtual ~IButtonDelegate();
   virtual void OnButton(CBaseButton *button) = 0;
+  virtual void vf3();                          // 0x758304
+  virtual void vf4();                          // 0x7583c0
+  virtual void vf5();                          // 0x758658
+  virtual void vf6();                          // 0x75817c
+  virtual void vf7();                          // 0x75828c
   char pad8[0x70 - 0x8];
 };
 class ITransitionLoader {
@@ -374,6 +383,7 @@ struct SGameScreenPacket : public IScreenData {
     std::string name;
     int value;  // -1 = none
   };
+  SGameScreenPacket();                 // 0x41dba4
   virtual ~SGameScreenPacket();        // 0x41dec4
   int unknown8;                        // +0x8
   int kind;                            // +0xc, 3 = no real game
@@ -432,6 +442,7 @@ class CGameScreen : public CBloonsBaseScreen,
                     public NET(27), public NET(30), public NET(21), public NET(29), public NET(38),
                     public NET(40), public NET(39), public NET(17), public NET(42) {
 public:
+  CGameScreen(CGameSystemPointers *systems);    // 0x5b9198
   virtual ~CGameScreen();
   virtual void On(CBloonPoppedEvent *event, bool *stop);
   virtual void On(CBloonEscapedEvent *event, bool *stop);
@@ -465,7 +476,7 @@ public:
   void Send(const SNetworkEventData &data) { SendNetworkEvent(data, systems->connection); }
   bool PartnerIsBehind() { return setup.coop && data->round > partnerRound; }
   double WhenToStart();                         // 0x5d3b88
-  void AddPopup(CPopupEvent *event) { popups.Push(event); }
+  void AddPopup(CPopupEvent *event) { popups.push(event); }
   void Continue();                              // 0x5be81c
   void ContinueAlone();                         // 0x5d3d98
   void QuitBloonHunt();                         // 0x5d3f24
@@ -478,48 +489,60 @@ public:
   static void SendTowerUpgraded(CGameSystemPointers *systems, CBaseTower *tower);  // 0x5d5928
   static void Overclock(CGameSystemPointers *systems, CBaseTower *tower, CWeapon *weapon, const Vec2 &at);  // 0x5d526c
 
-  // What has to be shown, the lowest kind first.
-  struct Popups {
-    void Push(CPopupEvent *const &event);       // 0x5c034c
-    std::vector<CPopupEvent *> heap;
+  struct LaterPopup {
+    bool operator()(const CPopupEvent *a, const CPopupEvent *b) const { return a->kind > b->kind; }
   };
 
-  int unknown4c0;                     // +0x4c0
+  bool unknown4c0;                    // +0x4c0
+  bool unknown4c1[3];                 // not set by the constructor
   bool lostIsQuit;                    // +0x4c4, not known what it means
-  char pad4c5[0x4e0 - 0x4c5];
+  bool unknown4c5;                    // +0x4c5
+  void *unknown4c8;                   // +0x4c8
+  bool unknown4d0, unknown4d1;        // +0x4d0
+  float unknown4d4, unknown4d8, unknown4dc;  // +0x4d4
   CBloon *hitBloon;                   // +0x4e0
-  char pad4e8[0x528 - 0x4e8];
+  void *unknown4e8, *unknown4f0;
+  int unknown4f8, unknown4fc;
+  void *unknown500, *unknown508, *unknown510, *unknown518;
+  void *unknown520;                   // not set by the constructor
   bool countHits;                     // +0x528
-  char pad529[0x530 - 0x529];
-  float hitDamage, hitLimit;          // +0x530
+  bool unknown529, unknown52a;
+  float unknown52c, hitDamage, hitLimit;  // +0x52c
   SGameScreenPacket setup;            // +0x538
   float unknown7b8, unknown7bc;       // +0x7b8
   char pad7c0[0x7d0 - 0x7c0];
   float step;                         // +0x7d0, seconds in a tick
-  int unknown7d4;                     // +0x7d4
+  float unknown7d4;                   // +0x7d4
   float speed;                        // +0x7d8
   bool paused;                        // +0x7dc
   bool fast;                          // +0x7dd
   bool over;                          // +0x7de
-  char pad7df[0x820 - 0x7df];
+  bool unknown7df;                    // +0x7df
+  int unknown7e0;                     // +0x7e0
+  std::string unknown7e8;             // +0x7e8
+  bool unknown800;                    // +0x800
+  void *unknown808, *unknown810, *unknown818;
   struct Mode {
     char pad0[5];
     bool canEarn;                     // +0x5
   } *mode;                            // +0x820
-  char pad828[0x830 - 0x828];
+  void *unknown828;
   CGameData *data;                    // +0x830
-  char pad838[0x888 - 0x838];
+  void *unknown838, *unknown840, *unknown848, *unknown850, *unknown858, *unknown860;
+  int unknown868, unknown86c;         // +0x868
+  std::vector<void *> unknown870;     // +0x870
   CBaseTower *hero;                   // +0x888, what the plinth and the hit counter work with
   CPlayerProfile *profile;            // +0x890
   CPlayerProfile *profiles[2];        // +0x898
-  char pad8a8[0x8f8 - 0x8a8];
+  std::vector<void *> unknown8a8, unknown8c0;  // +0x8a8
+  void *unknown8d8, *unknown8e0, *unknown8e8;
+  void *unknown8f0;
   bool partnerReady;                  // +0x8f8
   int partnerRound;              // +0x8fc
-  char pad900[0x904 - 0x900];
+  float unknown900;                   // +0x900
   bool moneyChanged;                  // +0x904
-  char pad905[0x918 - 0x905];
-  Popups popups;                      // +0x918
-  int unknown930;                     // +0x930
+  int unknown908, unknown90c, unknown910;  // +0x908
+  std::priority_queue<CPopupEvent *, std::vector<CPopupEvent *>, LaterPopup> popups;  // +0x918
 };
 double Now();                         // 0x3a063c
 static_assert(sizeof(SGameScreenPacket) == 0x280 && sizeof(CGameScreen) == 0x938, "layout");
