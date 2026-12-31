@@ -64,6 +64,9 @@ d1, d2 are two discounts for tower types (rules +0x158 and +0x168); who sets the
   0x3f9a80 puts them back. `Clone` 0x3fa4d0 makes a copy with its own weapons, probably for the second player and their skin.
 - NEAR: `ReadMovement` 0x3f7328 (registers only). `Speed` and the scale rule above are from it.
 
+- The tree of tasks itself (`WeaponTaskNode` 0x3fb6ac-0x3fbbc4): a task is found by its path of child numbers (`Find`) or by its
+  type (`FindKind`, depth first).
+
 ## Specialty buildings: `CSpecialtyFactory::Create` 0x3cec7c (NEAR: registers around `RelatedTower`)
 - Tiers I to IV and X, each with `TowerModifiers` and `InventoryBonuses` (`GameStart` or `EveryNthRound`).
 - A tower modifier may name one weapon slot (`WeaponSlotIndex`) and a `Period`. For a modifier of the whole tower

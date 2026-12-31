@@ -1376,3 +1376,5 @@ addr,name,level
 0x539118,CSlowTowersAbility::Draw,named
 0x53912c,CSlowTowersAbility::Slow,named
 0x5393c4,CSlowTowersAbility::On,named
+0x3fb6ac,WeaponTaskNode::~WeaponTaskNode,documented
+0x3fb75c,WeaponTaskNode::SetPath,documented
