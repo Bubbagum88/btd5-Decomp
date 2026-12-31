@@ -1,5 +1,6 @@
 // Fills in the battle for a tile that the player taps on the city map: difficulty, track, what it pays and which towers there are.
 // Names are ours.
+// MATCH 0xa5bc9c _ZN14CAttackContextaSERKS_
 // MATCH 0xa5b3d0 _Z17PrepareTileBattleR10CityScreenPK5CTileb
 // MATCH 0x9c2cfc _ZN10TileRewardaSERKS_
 #include "battle_setup.h"
@@ -100,3 +101,6 @@ CAttackContext *PrepareTileBattle(CityScreen &screen, const CTile *tile, bool co
   BuildTowerPool(screen, reinterpret_cast<BattleSetup &>(m->attack));
   return &m->attack;
 }
+
+// So that the compiler writes CAttackContext's assignment.
+void CopyAttack(CAttackContext &to, const CAttackContext &from) { to = from; }
