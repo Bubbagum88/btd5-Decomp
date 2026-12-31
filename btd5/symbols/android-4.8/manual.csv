@@ -1738,3 +1738,9 @@ addr,name,level
 0x471b74,CGameProfile::GetMixNMatchID,documented
 0x471b84,CGameProfile::GetMixNMatchCycle,documented
 0x471ce0,CMoneyUpdatedEvent::~CMoneyUpdatedEvent,documented
+0x42e420,CPreferredMonkeyEvents::GetInfo,named
+0x43b1f0,CTheCrucibleEvents::GetInfo,named
+0x41b504,CMixNMatchEvents::GetInfo,named
+0x4208c8,CMonkeyTeamEvents::GetInfo,named
+0x5c4d40,CGameScreen::ReloadSkins,named
+0x4bdd6c,CModifierStack::Copied,named

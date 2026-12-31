@@ -38,17 +38,26 @@ public:
   RewardSettings *settings;      // +0x58
   char pad60[0x80];
   CBloonManager *bloons;       // +0xe0
-  char pade8[8];
+  class CWeaponTaskManager *tasks;  // +0xe8
   CTowerManager *towers;       // +0xf0
   char padf8[8];
   CPathManager *paths;         // +0x100
-  char pad108[0x30];
+  class CAircraftManager *aircraft;  // +0x108
+  char pad110[0x28];
   CTowerFactory *towerFactory; // +0x138
-  char pad140[0x10];
+  class CWeaponFactory *weapons[2];  // +0x140, by player
   CBloonFactory *bloonFactory; // +0x150
   char pad158[0x28];
   CTowerUnlocks *unlocks;      // +0x180
   CGameProfile *gameProfile;  // +0x188
   CGameRules *rules;           // +0x190
   CMap *map;                   // +0x198
+  char pad1a0[0x10];
+  class CGameScreen *screen;   // +0x1b0
+  char pad1b8[0x30];
+  // They know which event battle is on. Names are ours.
+  class CTheCrucibleEvents *theCrucible;  // +0x1e8
+  class CMixNMatchEvents *mixNMatch;      // +0x1f0
+  class CPreferredMonkeyEvents *preferredMonkey;  // +0x1f8
+  class CMonkeyTeamEvents *monkeyTeam;    // +0x200
 };

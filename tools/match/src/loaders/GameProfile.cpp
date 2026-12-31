@@ -1,5 +1,6 @@
 // CGameProfile: the state of a battle, how it is set up, saved and loaded.
 // NEAR  0x465c08 _ZNK12CGameProfile4SaveEv
+// NEAR  0x45fcd8 _ZN12CGameProfile4LoadE9eGameTypeb
 // MATCH 0x45e948 _ZN12CGameProfile17GetDifficultyNameEj
 // MATCH 0x45e9ec _ZN12CGameProfile9ParseModeERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEER9eGameMode
 // MATCH 0x45eb6c _ZN12CGameProfile15ParseDifficultyERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEER15eGameDifficulty
@@ -63,6 +64,8 @@
 #include "json_read.h"
 #include "../tower/status_effect.h"
 #include "tower_factory.h"
+#include "../tower/tower_manager.h"
+#include "../tower/map.h"
 #include "game_profile.h"
 
 class CPlayerProfile {
@@ -104,13 +107,7 @@ public:
 };
 class CWeaponWithTasks {
 public:
-  void GetTasks(int unknown, std::vector<class CRoundsProjectile *> &out) const;  // 0x531f8c
-};
-// A projectile that stays for rounds.
-class CRoundsProjectile : public CWeaponTask {
-public:
-  char pad128[0x228 - sizeof(CWeaponTask)];
-  int persists;                                                                   // +0x228
+  void GetTasks(int unknown, std::vector<class CProjectile *> &out) const;  // 0x531f8c
 };
 
 static const char *kDifficultyNames[] = {"Easy", "Medium", "Hard", "Impoppable"};
@@ -151,7 +148,7 @@ bool CGameProfile::ParseType(const std::string &name, eGameType &type) {
 }
 
 CGameProfile::CGameProfile(CGameSystemPointers *s, int p)
-    : unknown0(0), systems(s), loaded(false), timePlayed(0), clockRuns(true), version(s->app->version), missionID(""),
+    : dummy(0), systems(s), loaded(false), timePlayed(0), clockRuns(true), version(s->app->version), missionID(""),
       missionLocID(""), map(""), type(kStandard), mapDifficulty(5), mode(kModeNone), difficulty(kDifficultyNone), allowedTowers(0), lives(0), cash(0),
       currentRound(0), unknownf0(false), fastTrack(false), reverse(false), classic(false), mastery(false), masteryLevel(0),
       collectibleEventID(""), collectibleReward(0), collectibleStartDay(0), usedBloonScrambler(false), preferredMonkey(new CPreferredMonkeyInfo), preferredMonkeyRewardMet(false),
@@ -175,9 +172,9 @@ CGameProfile::~CGameProfile() {
     delete mixNMatch;
     mixNMatch = 0;
   }
-  if (unknown0) {
-    delete unknown0;
-    unknown0 = 0;
+  if (dummy) {
+    delete dummy;
+    dummy = 0;
   }
   side = 0;
 }
@@ -263,6 +260,540 @@ void CGameProfile::ReadMapDifficulty() {
 
 void CGameProfile::AdvanceClock(const float &dt) {
   if (clockRuns) timePlayed += dt;
+}
+
+// Which event battle is on. The class names are ours.
+class CPreferredMonkeyEvents {
+public:
+  CPreferredMonkeyInfo GetInfo(int cycle, std::string id);                        // 0x42e420
+};
+class CTheCrucibleEvents {
+public:
+  CTheCrucibleInfo GetInfo(int cycle, std::string id);                            // 0x43b1f0
+};
+class CMixNMatchEvents {
+public:
+  CMixNMatchInfo GetInfo(int cycle, std::string id);                              // 0x41b504
+};
+class CMonkeyTeamEvents {
+public:
+  CMonkeyTeamInfo GetInfo(int cycle, std::string id);                             // 0x4208c8
+};
+class CGameScreen {
+public:
+  void ReloadSkins();                                                             // 0x5c4d40
+};
+class CScreen {
+public:
+  static CScreen *Instance();
+  char pad0[0x40];
+  int device;                                                                     // +0x40
+};
+
+// What the save file has of a tower's weapon and of a creeper.
+struct SavedCooldown {
+  SavedCooldown(int s, float t) : slot(s), time(t) {}
+  int slot;
+  float time;
+};
+struct SavedCreeper {
+  SavedCreeper(Vec2 p, float a, int n) : at(p), angle(a), persists(n) {}
+  Vec2 at;
+  float angle;
+  int persists;
+};
+
+#define LOG(...) Logger::Get().Log("Game/Objects/Profile/GameProfile.cpp", __PRETTY_FUNCTION__, __VA_ARGS__)
+#define RESET(info, T) \
+  if (info) {          \
+    delete info;       \
+    info = NULL;       \
+  }                    \
+  info = new T();
+
+bool CGameProfile::Load(eGameType type, bool full) {
+  unknownf0 = false;
+  std::string file = GetFileName(type);
+  CJSONWrapper json(systems->files);
+  json_spirit::mObject root = json.ReadObject(file.c_str(), true);
+  try {
+    JSON_PropertyReader reader;
+    reader.SetObject(root);
+    json_spirit::mObject misc;
+    reader.Read(misc, "Misc");
+    reader.SetObject(misc);
+    reader.Read(timePlayed, "TimePlayed");
+    json_spirit::mObject versionObject;
+    reader.Read(versionObject, "Version");
+    reader.SetObject(versionObject);
+    SVersion saved;
+    reader.TryRead(saved.major, "Major");
+    reader.TryRead(saved.minor, "Minor");
+    reader.TryRead(saved.patch, "Revision");
+    reader.SetObject(misc);
+
+    reader.SetObject(root);
+    json_spirit::mObject level;
+    reader.Read(level, "Level");
+    reader.SetObject(level);
+    reader.Read(missionID, "MissionId");
+    reader.TryRead(missionLocID, "MissionLocId");
+    reader.Read(map, "Level");
+    std::string modeName, difficultyName, typeName;
+    reader.Read(modeName, "Mode");
+    if (!ParseMode(modeName, mode)) mode = kModeNone;
+    reader.Read(difficultyName, "Difficulty");
+    if (!ParseDifficulty(difficultyName, difficulty)) difficulty = kDifficultyNone;
+    reader.Read(typeName, "GameType");
+    if (!ParseType(typeName, this->type)) this->type = kStandard;
+    reader.TryRead(allowedTowers, "AllowedTowers");
+    json_spirit::mArray offset;
+    bool hasOffset = reader.TryRead(offset, "MapOffset");
+    Vec2 savedOffset(0, 0);
+    if (hasOffset) {
+      reader.SetArray(offset);
+      reader.ReadElement(savedOffset.x, 0);
+      reader.ReadElement(savedOffset.y, 1);
+    }
+
+    reader.SetObject(root);
+    json_spirit::mObject playerObject;
+    reader.Read(playerObject, "Player");
+    reader.SetObject(playerObject);
+    reader.Read(lives, "Health");
+    reader.Read(cash, "Money");
+    reader.Read(currentRound, "CurrentRound");
+    reader.TryRead(fastTrack, "FastTrackEnabled");
+    reader.TryRead(reverse, "ReverseEnabled");
+    reader.TryRead(classic, "ClassicEnabled");
+    reader.TryRead(mastery, "Mastery");
+    reader.TryRead(masteryLevel, "MasteryLevel");
+    reader.TryRead(collectibleEventID, "CollectibleEventID");
+    reader.TryRead(collectibleReward, "CollectibleReward");
+    reader.TryRead(collectibleStartDay, "CollectibleStartDay");
+
+    RESET(preferredMonkey, CPreferredMonkeyInfo)
+    {
+      std::string id;
+      int cycle = -1;
+      if (reader.TryRead(id, "PreferredMonkeyEventID") && reader.TryRead(cycle, "PreferredMonkeyEventCycle")) {
+        *preferredMonkey = systems->preferredMonkey->GetInfo(cycle, id);
+        if (systems->screen) systems->screen->ReloadSkins();
+      }
+      reader.TryRead(preferredMonkeyRewardMet, "PreferredMonkeyRewardConditionsMet");
+    }
+    RESET(theCrucible, CTheCrucibleInfo)
+    {
+      std::string id;
+      int cycle = -1;
+      if (reader.TryRead(id, "TheCrucibleEventID") && reader.TryRead(cycle, "TheCrucibleEventCycle"))
+        *theCrucible = systems->theCrucible->GetInfo(cycle, id);
+    }
+    RESET(mixNMatch, CMixNMatchInfo)
+    {
+      std::string id;
+      int cycle = -1;
+      if (reader.TryRead(id, "MixNMatchEventID") && reader.TryRead(cycle, "MixNMatchEventCycle"))
+        *mixNMatch = systems->mixNMatch->GetInfo(cycle, id);
+    }
+    RESET(monkeyTeam, CMonkeyTeamInfo)
+    {
+      std::string id;
+      int cycle = -1;
+      if (reader.TryRead(id, "MonkeyTeamEventID") && reader.TryRead(cycle, "MonkeyTeamEventCycle"))
+        *monkeyTeam = systems->monkeyTeam->GetInfo(cycle, id);
+    }
+
+    reader.TryRead(huntEventID, "BloonHuntEventID");
+    reader.TryRead(huntType, "BloonHuntType");
+    reader.TryRead(huntRound, "BloonHuntRound");
+    reader.TryRead(huntIndex, "BloonHuntIndex");
+    reader.TryRead(huntMoney, "BloonHuntMMAward");
+    reader.TryRead(huntMoneyRange.x, "BloonHuntMMRangeX");
+    reader.TryRead(huntMoneyRange.y, "BloonHuntMMRangeY");
+    reader.TryRead((long &)huntAgents, "BloonHuntAgentAward");
+    reader.TryRead(huntRespawnTime, "BloonHuntRespawnTime");
+    std::string rulesText = "";
+    reader.TryRead(rulesText, "BloonHuntRulesStr");
+    if (rulesText != "") {
+      json_spirit::mValue rules;
+      json_spirit::read_string(rulesText, rules);
+      huntRules = rules.get_obj();
+    }
+    reader.TryRead(usedBloonScrambler, "UsedBloonScrambler");
+
+    json_spirit::mArray items;
+    reader.Read(items, "Inventory");
+    for (unsigned i = 0; i < items.size(); ++i) {
+      reader.SetArray(items);
+      json_spirit::mObject item;
+      reader.ReadElement(item, i);
+      reader.SetObject(item);
+      std::string name;
+      int amount = 0;
+      if (reader.TryRead(name, "Type")) {
+        if (reader.TryRead(amount, "Amount")) {
+          unsigned tower = GetUsableTower(name);
+          TowerInventory::iterator it = inventory.find(tower);
+          if (it != inventory.end())
+            it->second += amount;
+          else
+            inventory[tower] = amount;
+        }
+      }
+    }
+
+    reader.SetObject(playerObject);
+    if (full) {
+      if (systems->rules->unknown3a)
+        dummy = systems->towerFactory->Make("GameDummy.tower", side);
+      else
+        dummy = NULL;
+      Vec2 origin = systems->map->GetOrigin();
+      json_spirit::mArray towers;
+      reader.Read(towers, "Towers");
+      for (size_t i = 0; i < towers.size(); ++i) {
+        reader.SetArray(towers);
+        json_spirit::mObject o;
+        reader.ReadElement(o, i);
+        reader.SetObject(o);
+        std::string name;
+        json_spirit::mArray position;
+        json_spirit::mArray aim;
+        unsigned pops = 0, target = 0, pathA = 0, pathB = 0, worth = 0, age = 0, banked = 0, bonus = 0;
+        int bushPersists = -1;
+        int roundsWaited = 0;
+        std::vector<SavedCreeper> creepers;
+        int birds = 0;
+        json_spirit::mArray heliPosition;
+        Vec2 heliAt(0, 0);
+        json_spirit::mArray heliTarget;
+        Vec2 heliTo(0, 0);
+        bool inCrucible = false;
+        json_spirit::mArray patrolA, patrolB;
+        Vec2 patrolFrom(0, 0), patrolTo(0, 0);
+        unsigned patrolState = 0, heliMode;
+        int acePath = 0;
+        float aceAlong = 0;
+        bool canUpgrade = true, limited = false;
+        float remaining = 0;
+        unsigned colour = CColour(255, 255, 255, 255);
+        std::vector<SavedCooldown> cooldowns;
+        bool canBeSold = true;
+        if (!reader.TryRead(name, "Type")) continue;
+        if (!reader.TryRead(position, "Position") || position.size() != 2) continue;
+        if (!reader.TryRead(pops, "PopCount")) continue;
+        if (!reader.TryRead(target, "Target")) continue;
+        reader.TryRead(pathA, "UpgradePathA");
+        reader.TryRead(pathB, "UpgradePathB");
+        reader.TryRead(aim, "TargetPosition");
+        reader.TryRead(worth, "MoneySpent");
+        reader.TryRead(acePath, "AceFlightPath");
+        reader.TryRead(aceAlong, "AceFlightPathDistanceTravelled");
+        reader.TryRead(birds, "BirdCount");
+        reader.TryRead(banked, "BankedMoney");
+        reader.TryRead(bonus, "TempleBonusDamage");
+        reader.TryRead(canUpgrade, "CanUpgradeInMenu");
+        if (reader.TryRead(limited, "TowerHasLimitedTime")) reader.TryRead(remaining, "TowerLimitedTimeRemaining");
+        reader.TryRead(age, "Age");
+        reader.TryRead(canBeSold, "CanBeSold");
+        reader.TryRead(colour, "TowerColour");
+        reader.TryRead(inCrucible, "IsInCrucible");
+        bool hasHeliAt = false, hasHeliTo = false, patrols = false;
+        if (reader.TryRead(heliMode, "HeliFlightMode")) {
+          hasHeliAt = reader.TryRead(heliPosition, "HeliPosition");
+          hasHeliTo = reader.TryRead(heliTarget, "HeliTargetPosition");
+          patrols = reader.TryRead(patrolA, "HeliPatrolPointA") && reader.TryRead(patrolB, "HeliPatrolPointB") &&
+                    reader.TryRead(patrolState, "HeliTargetPatrolState");
+          if (hasHeliAt) {
+            reader.SetArray(heliPosition);
+            reader.ReadElement(heliAt.x, 0);
+            reader.ReadElement(heliAt.y, 1);
+          }
+          if (hasHeliTo) {
+            reader.SetArray(heliTarget);
+            reader.ReadElement(heliTo.x, 0);
+            reader.ReadElement(heliTo.y, 1);
+          }
+          if (patrols) {
+            reader.SetArray(patrolA);
+            reader.ReadElement(patrolFrom.x, 0);
+            reader.ReadElement(patrolFrom.y, 1);
+            reader.SetArray(patrolB);
+            reader.ReadElement(patrolTo.x, 0);
+            reader.ReadElement(patrolTo.y, 1);
+          }
+        }
+        reader.SetObject(o);
+        json_spirit::mArray cooldownItems;
+        if (reader.TryRead(cooldownItems, "WeaponCooldowns")) {
+          for (unsigned j = 0; j < cooldownItems.size(); ++j) {
+            reader.SetArray(cooldownItems);
+            json_spirit::mArray item;
+            reader.ReadElement(item, j);
+            int slot = 0;
+            float time = 0;
+            reader.SetArray(item);
+            reader.ReadElement(slot, 0);
+            reader.ReadElement(time, 1);
+            cooldowns.push_back(SavedCooldown(slot, time));
+          }
+        }
+        reader.SetObject(o);
+        reader.TryRead(bushPersists, "BushPersists");
+        reader.TryRead(roundsWaited, "RoundsSinceLastCreeperShot");
+        json_spirit::mArray creeperItems;
+        if (reader.TryRead(creeperItems, "Creepers")) {
+          for (unsigned j = 0; j < creeperItems.size(); ++j) {
+            reader.SetArray(creeperItems);
+            json_spirit::mObject item;
+            reader.ReadElement(item, j);
+            reader.SetObject(item);
+            int persists = 0;
+            float angle = 0;
+            reader.Read(persists, "Persists");
+            reader.Read(angle, "Angle");
+            std::vector<double> at;
+            reader.Read(at, "Position");
+            creepers.push_back(SavedCreeper(Vec2(at[0], at[1]), angle, persists));
+          }
+        }
+
+        Vec2 at(0, 0);
+        reader.SetArray(position);
+        reader.ReadElement(at.x, 0);
+        reader.ReadElement(at.y, 1);
+        if (CScreen::Instance()->device == 1 && saved.major <= 1) at += systems->map->GetOrigin();
+        if (hasOffset) {
+          if (origin.x != savedOffset.x || origin.y != savedOffset.y) at += origin - savedOffset;
+        } else if (CScreen::Instance()->device == 0 && saved.major <= 3 && saved.minor <= 11 && origin.x > 0) {
+          at += origin;
+        }
+
+        CBaseTower *t = systems->towerFactory->Make(name + ".tower", 0);
+        std::string towerFile = name + ".tower";
+        STowerInfo *info = systems->towerFactory->GetInfo(towerFile);
+        t->seed = rand();
+        t->random.seed(t->seed);
+        t->MoveTo(at);
+        CMapMaskModifier *on = NULL;
+        systems->map->Fits(t, &on);
+        if (on) on->towers.push_back(t);
+        t->SetPops(pops);
+        t->SetRangeColour(CColour(0, 0, 0, 0x40));
+        t->worth = worth;
+        t->unknown137 = canUpgrade;
+        t->unknown135 = canBeSold;
+        t->unknown18c = age;
+        t->SetTargetMode(target, true);
+        if (limited) {
+          t->hasDuration = true;
+          t->duration = remaining;
+        }
+        if (colour != CColour(255, 255, 255, 255)) t->SetColour(CColour(colour));
+        if ((t->targetMode == 0x80 || t->targetMode == 0x40) && !aim.empty()) {
+          Vec2 to(0, 0);
+          reader.SetArray(aim);
+          reader.ReadElement(to.x, 0);
+          reader.ReadElement(to.y, 1);
+          t->SetAim(to);
+        }
+        if (t->type == 0x800 && pathA == 4) t->unknown148 = false;
+        for (unsigned j = 0; j < pathA; ++j) systems->towers->Upgrade(t, 0, false);
+        for (unsigned j = 0; j < pathB; ++j) systems->towers->Upgrade(t, 1, false);
+        if (!t->targetModes.empty()) {
+          if (std::find(t->targetModes.begin(), t->targetModes.end(), target) == t->targetModes.end()) {
+            target = t->targetModes[0];
+            t->SetTargetMode(target, true);
+            if (target == 0x80 || target == 0x40) t->SetAim(t->GetPosition());
+          }
+        } else if (!info->targetModes.empty()) {
+          if (std::find(info->targetModes.begin(), info->targetModes.end(), target) == info->targetModes.end()) {
+            target = info->targetModes[0];
+            t->SetTargetMode(target, true);
+            if (target == 0x80 || target == 0x40) t->SetAim(t->GetPosition());
+          }
+        }
+        systems->towers->Add(t);
+        systems->towers->ClearPassive();
+        systems->towers->HideRanges();
+        if (t->type == 0x800 && pathA == 4) {
+          json_spirit::mArray enabled;
+          reader.SetObject(o);
+          if (reader.TryRead(enabled, "EnabledWeaponSlots")) {
+            unsigned n = enabled.size();
+            reader.SetArray(enabled);
+            for (unsigned j = 0; j < n; ++j) {
+              bool on;
+              reader.ReadElement(on, j);
+              t->weapons[j]->SetEnabled(on);
+            }
+            if (t->weapons[7]->IsEnabled()) {
+              CWeapon *w = t->weapons[7]->GetWeapon();
+              if (w) {
+                CTowerStatModifier modifier;
+                modifier.damage = StatChange(1, bonus);
+                w->AddModifier(1, modifier);
+                w->tiers = bonus;
+              }
+            }
+          }
+        }
+        if (!t->made.empty()) systems->aircraft->AddMade();
+        systems->aircraft->ClearPassive();
+        t->PlaceMade();
+        for (unsigned j = 0; j < t->made.size(); ++j) {
+          CAircraft *a = (CAircraft *)t->made[j];
+          switch (a->type) {
+            case 0x40000000000000:
+              a->SetMode(heliMode);
+              if (hasHeliAt) a->MoveTo(heliAt);
+              if (hasHeliTo) a->SetHome(heliTo);
+              if (patrols) {
+                a->patrolA = patrolFrom;
+                a->patrolB = patrolTo;
+                a->patrolTo = patrolState;
+              }
+              break;
+            case 0x2000000000000:
+              a->SetPath(acePath, true);
+              a->along = aceAlong;
+              a->Fly(0);
+              break;
+          }
+        }
+        if (t->type == 0x4000) {
+          for (unsigned j = 0; j < t->weapons.size(); ++j) {
+            if (t->weapons[j]) {
+              CWeapon *w = t->weapons[j]->GetWeapon();
+              if (w && w->type == 0x6b) w->AddToBank(banked);
+            }
+          }
+        }
+        if (t->type == 0x80000000000 || t->type == 0x40000000000) {
+          int slot = 0;
+          for (int j = 0; j < birds; ++j) {
+            if (t->weapons[slot]) {
+              CWeapon *w = t->weapons[slot]->GetWeapon();
+              if (w) w->CanFire(NULL);
+            }
+            slot = (slot + 1) % t->weapons.size();
+          }
+        }
+        if ((t->type == 0x20000000000 || t->type == 0x10000000000) && bushPersists >= 0) {
+          for (unsigned j = 0; j < t->weapons.size(); ++j) {
+            if (t->weapons[j]) {
+              CWeapon *w = t->weapons[j]->GetWeapon();
+              if (w && w->type == (t->type == 0x10000000000 ? 0xa2 : 0xa3)) {
+                std::vector<CProjectile *> bushes;
+                ((CWeaponWithTasks *)w)->GetTasks(0, bushes);
+                if (bushes.empty()) LOG(0x37c, "****** ERROR: trying to save bloonberry bush that has no projectiles *********");
+                size_t n = bushes.size();
+                unsigned k = 0;
+                for (unsigned next = 0; (k = next) < n;) {
+                  next = k + 1;
+                  CProjectile *p = bushes[k]->kind == 0 ? bushes[k] : NULL;
+                  if (p) {
+                    p->pierce = bushPersists;
+                    break;
+                  }
+                }
+                if (k < n) break;
+              }
+            }
+          }
+        }
+        if (t->type == 0x20000000000) {
+          CWeapon *shooter = NULL;
+          int shooterSlot = -1;
+          for (unsigned j = 0; j < t->weapons.size(); ++j) {
+            if (t->weapons[j]) {
+              CWeapon *w = t->weapons[j]->GetWeapon();
+              if (w && w->type == 0xa4) {
+                shooter = w;
+                shooterSlot = j;
+                break;
+              }
+            }
+          }
+          if (!shooter) LOG(0x3a5, "*************** Failed to find bloonberry bush pro creeper weapon ************");
+          if (roundsWaited >= 0) shooter->roundsWaited = roundsWaited;
+          CWeaponTask::Source source;
+          source.type.tower = 0x20000000000;
+          source.type.weapon = 0xa4;
+          source.type.slot = shooterSlot;
+          SubtaskPath path;
+          path.weapon = 0xa4;
+          path.indices.push_back(0);
+          path.indices.push_back(0);
+          path.indices.push_back(0);
+          for (unsigned j = 0; j < creepers.size(); ++j) {
+            std::vector<CWeaponTask *> tasks;
+            systems->weapons[0]->GetTasks(source, path, tasks, NULL);
+            bool found = false;
+            for (unsigned k = 0; !found && k < tasks.size(); ++k) {
+              CWeaponTask *task = tasks[k];
+              if (task && task->kind == 0) {
+                CProjectile *creeper = (CProjectile *)task;
+                creeper->SetWeapon(shooter);
+                creeper->SetTower(t);
+                creeper->modifiers = t->modifiers;
+                creeper->modifiers.Copied();
+                creeper->canTargetCamo = creeper->modifiers.CanTargetCamo(creeper->canTargetCamo);
+                systems->tasks->Add(creeper);
+                creeper->Fire(NULL, creepers[j].at, Vec2(1, 0));
+                if (creepers[j].persists >= 0) {
+                  if (creeper->sprite) creeper->sprite->SetAngle(creepers[j].angle);
+                  creeper->pierce = creepers[j].persists;
+                }
+                found = true;
+              }
+            }
+            if (!found) LOG(0x3db, "******* Failed to find creeper projectile ***********");
+          }
+        }
+        for (unsigned j = 0; j < cooldowns.size(); ++j) {
+          int slot = cooldowns[j].slot;
+          if (slot >= 0 && slot < t->weapons.size()) {
+            if (t->weapons[slot]) {
+              CWeapon *w = t->weapons[slot]->GetWeapon();
+              if (w) {
+                w->ResetCooldown();
+                w->activeTime = w->GetCooldown() - cooldowns[j].time;
+              }
+            }
+          } else {
+            LOG(0x3e6, "********** weapon cooldown slot (%lu) does not exists *********", slot);
+          }
+        }
+        if (systems->rules->unknown3a) {
+          t->needsWater = inCrucible;
+          if (inCrucible && dummy) {
+            int weapon = systems->gameProfile->type == kTheCrucible ? 0xc4 : 0xc5;
+            for (unsigned j = 0; j < dummy->weapons.size(); ++j) {
+              if (dummy->weapons[j] && dummy->weapons[j]->GetWeapon() && dummy->weapons[j]->GetWeapon()->type == weapon) {
+                CWeapon *w = dummy->weapons[j]->GetWeapon();
+                dummy->SetAim(t->GetPosition());
+                w->Fire();
+                w->ResetCooldown();
+                break;
+              }
+            }
+          }
+        }
+      }
+    }
+    reader.SetObject(root);
+  } catch (std::exception &e) {
+    LOG(0x41c, e.what());
+    return false;
+  } catch (...) {
+    LOG(0x421, "GameProfile Loading error");
+    return false;
+  }
+  ReadMapDifficulty();
+  loaded = true;
+  return true;
 }
 
 bool CGameProfile::Save() const {
@@ -447,7 +978,7 @@ bool CGameProfile::Save() const {
         if (t->weapons[j]) {
           CWeapon *w = t->weapons[j]->GetWeapon();
           if (w && w->type == bush) {
-            std::vector<CRoundsProjectile *> bushes;
+            std::vector<CProjectile *> bushes;
             ((CWeaponWithTasks *)w)->GetTasks(0, bushes);
             if (bushes.empty())
               Logger::Get().Log("Game/Objects/Profile/GameProfile.cpp", __PRETTY_FUNCTION__, 0x58e,
@@ -456,9 +987,9 @@ bool CGameProfile::Save() const {
             unsigned k = 0;
             for (unsigned next = 0; (k = next) < n;) {
               next = k + 1;
-              CRoundsProjectile *p = bushes[k];
+              CProjectile *p = bushes[k];
               if (p) {
-                o.push_back(json_spirit::Pair("BushPersists", p->persists));
+                o.push_back(json_spirit::Pair("BushPersists", p->pierce));
                 break;
               }
             }
@@ -479,7 +1010,7 @@ bool CGameProfile::Save() const {
                 switch (task->kind) {
                   case 0: {
                     Vec2 at = task->GetPosition();
-                    int persists = ((CRoundsProjectile *)task)->persists;
+                    int persists = ((CProjectile *)task)->pierce;
                     json_spirit::Object creeper;
                     float angle = task->angle;
                     json_spirit::Array position;

@@ -201,7 +201,7 @@ public:
   virtual void Update(const float &dt);                // 0x4b7da0
   virtual void OnRemoved();           // slot 48, 0x4b997c
   virtual int GetPops() const;        // slot 49, 0x4b99a8
-  virtual void vf50();                // 0x4b4bcc
+  virtual void SetPops(int pops);     // slot 50, 0x4b4bcc
   virtual void AddPops(int pops, CBloon *bloon);           // slot 51, 0x4b718c
   virtual void On(CBloonEscapedEvent *event, bool *stop);  // slot 52, 0x4b9594
   virtual void On(CTowerRemovedEvent *event, bool *stop);  // slot 53, 0x4b77f8, its source is gone

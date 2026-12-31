@@ -206,6 +206,7 @@ public:
   void Remove(unsigned group, unsigned id);        // 0x4bc210
   void Clear(unsigned group);                      // 0x4bc348
   float GetProjectileCutOff(const float &v) const;  // 0x4bc7c4
+  void Copied();                                   // 0x4bdd6c, empty, called after a task got its own copy
 
   typedef std::map<unsigned, CTowerStatModifier> Group;
   std::vector<Group> groups;          // +0x8
