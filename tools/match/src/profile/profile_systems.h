@@ -77,6 +77,8 @@ public:
   CTokensUpdated(const unsigned long &n) : amount(n) {}
   unsigned long amount;                      // +0x8
 };
+// One element of a list without a reader.
+bool ReadFrom(json_spirit::mArray *all, json_spirit::mObject &out, int index);  // 0x380f04
 // The game's clock object; the pointer comes from the GOT.
 struct GameClock {
   char pad0[0x28];
@@ -90,6 +92,12 @@ public:
   virtual ~CBaseFileIO();
   bool Exists(const std::string &file, const SSavePath &path);  // 0x7598e8
   bool Exists(const std::string &file) { return Exists(file, (const SSavePath &)savePath); }
+  void FileDelete(const std::string &file, const SSavePath &path);  // 0x759ae0
+  void FileDelete(const std::string &file) { FileDelete(file, (const SSavePath &)savePath); }
+  void FileCopy(const std::string &from, const SSavePath &fromPath, const std::string &to, const SSavePath &toPath, int unknown);  // 0x759c48
+  void FileCopy(const std::string &from, const std::string &to) {
+    FileCopy(from, (const SSavePath &)savePath, to, (const SSavePath &)savePath, 0);
+  }
   char pad8[0x50];
   char savePath[8];                          // +0x58
 };
@@ -116,12 +124,6 @@ class CTouchInput {
 public:
   bool HasMouse() const;                     // 0x7afd58
 };
-struct SAchievementReport {
-  SAchievementReport() : value(0), steps(-1) {}
-  std::string id;
-  float value;                               // +0x18
-  int steps;
-};
 class CAchievementService {                  // Google Play
 public:
   virtual ~CAchievementService();
@@ -130,7 +132,7 @@ public:
   virtual bool IsSignedIn();                 // +0x60
   virtual void V68(); virtual void V70(); virtual void V78(); virtual void V80(); virtual void V88(); virtual void V90();
   virtual void V98(); virtual void VA0(); virtual void VA8();
-  virtual void Report(SAchievementReport report);  // +0xb0
+  virtual void Report(SAchievementProgress report);  // +0xb0
 };
 class CBloon {
 public:

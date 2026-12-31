@@ -179,9 +179,14 @@ writes it with the towers as JSON to `Game.save`, `Odyssey.save` (type 4) or `Bl
 - IsInCrucible makes the event's dummy tower fire weapon 0xc4 (The Crucible) or 0xc5 (MixNMatch) at the tower.
 
 ## Player profile: `CPlayerProfileV1` 0x474008-0x4ab00c (source `tools/match/src/profile/`)
-The object is 0x708 bytes. `player_profile.h` has the whole layout, member names follow the JSON keys. Exact so far: 0x474008-0x47dbf0
-without `Reset` 0x4746dc (NEAR, two registers), and 0x48913c-0x489224. Not written yet: `InternalLoad` 0x47dbf0, `Save` 0x48ab5c, the
-quests and the cloud code.
+The object is 0x708 bytes. `player_profile.h` has the whole layout, member names follow the JSON keys. All of the file is exact except
+`Reset` 0x4746dc, 0x48a1fc, 0x4a8928 (NEAR, registers or order) and the start-up code 0x473660 (one offset); `Save` 0x48ab5c is not written yet.
+- **Loading** (`InternalLoad` 0x47dbf0, 46 KB): reads the save file as JSON. When it can't be read, it reads the copy with "Old" in front of
+  the file name. Every section is optional, a missing one keeps the value of a new profile. Order of the sections: `Version`, `Levels`,
+  `MapMedals`, `Quests`, `MissionCompletion`, `AdData`, the `Viewed...` and `Unlocked...` lists, `Items`, `Upgrades`, `Chest`,
+  `DailyChallenge`, `AchievementAndScoreTracking`, `AchievementProgressObject`, `DateTime`, `Odyssey`, `Mastery`, `Collectibles`, `Bosses`,
+  `Bloonvasion`, `BloonHunt`, `TheCrucible`, `MixNMatch`, `PreferredMonkey`, `MonkeyTeam`, `Timers`, `CloudSavePrompt`,
+  `FakeSubscriptionArray`. Quirk: a specialty with the name "MonkeyCity.json" makes it start over with a new profile.
 - **Rank**: `RankXP` in `ProfileDefinitions/RankGateway.json` is a list of whole numbers, entry `rank` is the XP at which that rank ends
   (0x47d8f0). `AddXP` 0x477b94 fills up to that number, raises the rank and goes on with what is left. It returns whether the rank went
   up. Nothing is added while `canEarnXP` (+0x6f8) is off.

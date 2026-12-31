@@ -1,3 +1,4 @@
+// NEAR  0x473660 _GLOBAL__sub_I_PlayerProfileV1.cpp
 // MATCH 0x474008 _ZN16CPlayerProfileV1C2Ev
 // NEAR  0x4746dc _ZN16CPlayerProfileV15ResetEv
 // MATCH 0x474ee4 _ZNSt6__ndk16vectorI14CollectibleMapNS_9allocatorIS1_EEED2Ev
@@ -38,22 +39,25 @@
 // MATCH 0x47d8f0 _ZN16CPlayerProfileV115LoadRankGatewayEP11CFileSystem
 // MATCH 0x47da34 _ZN16CPlayerProfileV113ReplaceTowersEmm
 // MATCH 0x47db6c _ZN16CPlayerProfileV14LoadEP11CBaseFileIOb
+// MATCH 0x47dbf0 _ZN16CPlayerProfileV112InternalLoadEP11CBaseFileIONSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEb
 // MATCH 0x48913c _ZN16CPlayerProfileV114ClearBossEventEv
 // MATCH 0x489168 _ZN16CPlayerProfileV119StartBloonvasionDayEv
 // MATCH 0x489180 _ZN16CPlayerProfileV118ClearCrucibleEventEv
 // MATCH 0x4891c0 _ZN16CPlayerProfileV119ClearMixNMatchEventEv
 // MATCH 0x489200 _ZN16CPlayerProfileV121ClearBloonvasionEventEv
 // MATCH 0x489230 _ZNSt6__ndk16vectorINS0_IbNS_9allocatorIbEEEENS1_IS3_EEED2Ev
-// MATCH 0x48929c _ZN16CPlayerProfileV113SetQuestMedalERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
-// MATCH 0x489558 _ZN16CPlayerProfileV114SetQuestCountsERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEii
-// MATCH 0x4897c0 _ZN16CPlayerProfileV113SetQuestStateERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEbii
+// MATCH 0x48929c _ZN16CPlayerProfileV113SetQuestMedalENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
+// MATCH 0x489558 _ZN16CPlayerProfileV114SetQuestCountsENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEii
+// MATCH 0x4897c0 _ZN16CPlayerProfileV113SetQuestStateENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEbii
+// MATCH 0x489a70 _ZN19JSON_PropertyReader12TryReadValueINSt6__ndk16vectorImNS1_9allocatorImEEEEEEbRT_RKNS1_12basic_stringIcNS1_11char_traitsIcEENS3_IcEEEE
 // MATCH 0x489bd0 _ZN16CPlayerProfileV113UnlockLevelUpERKmjj
 // MATCH 0x489d38 _ZN16CPlayerProfileV112SetLevelSeenERKmji
 // MATCH 0x489e54 _ZN16CPlayerProfileV114GetTowerByNameERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x48a028 _ZN16CPlayerProfileV16GetSkuENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // NEAR  0x48a1fc _ZN16CPlayerProfileV117AddPremiumUpgradeENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x48a3ec _ZN16CPlayerProfileV114SetAchievementERK20SAchievementProgress
-// MATCH 0x48a4d0 _ZN16CPlayerProfileV114AddTimedRewardEP11TimedReward
+// MATCH 0x48a3ec _ZN16CPlayerProfileV114SetAchievementE20SAchievementProgress
+// MATCH 0x48a42c _ZN19JSON_PropertyReader14TryReadElementINSt6__ndk13mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEN11json_spirit10Value_implINS9_10Config_mapIS8_EEEENS1_4lessIS8_EENS6_INS1_4pairIKS8_SD_EEEEEEEEbRT_i
+// MATCH 0x48a4d0 _ZN16CPlayerProfileV119AddFakeSubscriptionEP16FakeSubscription
 // MATCH 0x48a5cc _ZN16CPlayerProfileV113FillLevelSeenEv
 // MATCH 0x48a834 _ZNK16CPlayerProfileV18HasTowerERKm
 // MATCH 0x48a8c4 _ZN16CPlayerProfileV110HasLevelUpERKmjj
@@ -78,7 +82,7 @@
 // MATCH 0x4a62e4 _ZN16CPlayerProfileV119HasRewardMultiplierEv
 // MATCH 0x4a6334 _ZN16CPlayerProfileV119GetRewardMultiplierEv
 // MATCH 0x4a638c _ZN16CPlayerProfileV117BuyPremiumUpgradeERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x4a657c _ZN16CPlayerProfileV114SetSpecialtiesERKNSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEjNS0_4lessIS7_EENS5_INS0_4pairIKS7_jEEEEEE
+// MATCH 0x4a657c _ZN16CPlayerProfileV116SetSubscriptionsERKNSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEElNS0_4lessIS7_EENS5_INS0_4pairIKS7_lEEEEEE
 // MATCH 0x4a6598 _ZNK16CPlayerProfileV18GetQuestENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x4a6698 _ZNK16CPlayerProfileV111CountMedalsEi
 // MATCH 0x4a69dc _ZNK16CPlayerProfileV19GetMedalsERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
@@ -96,12 +100,12 @@
 // MATCH 0x4a70d8 _ZNK16CPlayerProfileV113GetQuestStateENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x4a71d8 _ZN19JSON_PropertyReader4ReadImEEvRNSt6__ndk16vectorIT_NS1_9allocatorIS3_EEEENS1_12basic_stringIcNS1_11char_traitsIcEENS4_IcEEEE
 // MATCH 0x4a74fc _ZNK16CPlayerProfileV119HasSpecialtyUpgradeERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x4a75f8 _ZN16CPlayerProfileV115SetSubscriptionERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
-// MATCH 0x4a762c _ZNK16CPlayerProfileV115GetSubscriptionERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a75f8 _ZN16CPlayerProfileV117SetSpecialtyLevelERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
+// MATCH 0x4a762c _ZNK16CPlayerProfileV117GetSpecialtyLevelERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x4a7660 _ZN16CPlayerProfileV119SetSpecialtyUpgradeERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
-// MATCH 0x4a7840 _ZNK16CPlayerProfileV115HasSubscriptionERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a7840 _ZNK16CPlayerProfileV112HasSpecialtyERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x4a7864 _ZN16CPlayerProfileV120GetSpecialtyUpgradesEv
-// MATCH 0x4a786c _ZN16CPlayerProfileV115AddSubscriptionERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4a786c _ZN16CPlayerProfileV112AddSpecialtyERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x4a78e0 _ZN16CPlayerProfileV122ClearSpecialtyUpgradesEv
 // MATCH 0x4a7934 _ZN16CPlayerProfileV111GetUpgradesEv
 // MATCH 0x4a793c _ZN16CPlayerProfileV18CountPopEP6CBloon
@@ -141,8 +145,8 @@
 // MATCH 0x4a9104 _ZN16CPlayerProfileV117ResetCollectiblesEv
 // MATCH 0x4a916c _ZN16CPlayerProfileV114ClearBloonHuntEv
 // MATCH 0x4a9194 _ZNK16CPlayerProfileV118HasBloonHuntRewardERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x4a9358 _ZN16CPlayerProfileV117RemoveTimedRewardEi
-// MATCH 0x4a9438 _ZNK16CPlayerProfileV114GetTimedRewardEi
+// MATCH 0x4a9358 _ZN16CPlayerProfileV122RemoveFakeSubscriptionEi
+// MATCH 0x4a9438 _ZNK16CPlayerProfileV119GetFakeSubscriptionEi
 // MATCH 0x4a9484 _ZNSt6__ndk116__copy_unalignedINS_6vectorIbNS_9allocatorIbEEEELb1EEENS_14__bit_iteratorIT_Lb0ELi0EEENS5_IS6_XT0_ELi0EEES8_S7_
 // MATCH 0x4a9728 _ZNSt6__ndk16__treeINS_12__value_typeImfEENS_19__map_value_compareImS2_NS_4lessImEELb1EEENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
 // MATCH 0x4a9764 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEfEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE7destroyEPNS_11__tree_nodeIS8_PvEE
@@ -150,19 +154,34 @@
 // MATCH 0x4a97ec _ZNSt6__ndk16__treeINS_12__value_typeImNS_6vectorINS2_IbNS_9allocatorIbEEEENS3_IS5_EEEEEENS_19__map_value_compareImS8_NS_4lessImEELb1EEENS3_IS8_EEE7destroyEPNS_11__tree_nodeIS8_PvEE
 // MATCH 0x4a9868 _ZNSt6__ndk16__treeINS_12__value_typeImNS_6vectorIiNS_9allocatorIiEEEEEENS_19__map_value_compareImS6_NS_4lessImEELb1EEENS3_IS6_EEE7destroyEPNS_11__tree_nodeIS6_PvEE
 // MATCH 0x4a98b4 _ZNSt6__ndk16__treeINS_12__value_typeImmEENS_19__map_value_compareImS2_NS_4lessImEELb1EEENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
-// MATCH 0x4a98f0 _ZNSt6__ndk16__treeINS_12__value_typeIiP11TimedRewardEENS_19__map_value_compareIiS4_NS_4lessIiEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
+// MATCH 0x4a98f0 _ZNSt6__ndk16__treeINS_12__value_typeIiP16FakeSubscriptionEENS_19__map_value_compareIiS4_NS_4lessIiEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
 // MATCH 0x4a992c _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEfEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE4findIS7_EENS_15__tree_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEERKT_
 // MATCH 0x4a9a3c _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEfEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE12__find_equalIS7_EERPNS_16__tree_node_baseIPvEERPNS_15__tree_end_nodeISJ_EERKT_
 // MATCH 0x4a9b50 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEfEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE25__emplace_unique_key_argsIS7_JRKNS_21piecewise_construct_tENS_5tupleIJRKS7_EEENSJ_IJEEEEEENS_4pairINS_15__tree_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEEbEERKT_DpOT0_
 // MATCH 0x4a9c1c _ZNSt6__ndk113__vector_baseINS_6vectorIbNS_9allocatorIbEEEENS2_IS4_EEED2Ev
+// MATCH 0x4a9c88 _ZNSt6__ndk16vectorINS0_IbNS_9allocatorIbEEEENS1_IS3_EEE21__push_back_slow_pathIRKS3_EEvOT_
+// MATCH 0x4a9eb0 _ZNSt6__ndk114__split_bufferINS_6vectorIbNS_9allocatorIbEEEERNS2_IS4_EEED2Ev
+// MATCH 0x4a9f18 _ZNSt6__ndk16vectorINS0_IbNS_9allocatorIbEEEENS1_IS3_EEE6assignIPS3_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS3_NS_15iterator_traitsIS9_E9referenceEEE5valueEvE4typeES9_S9_
 // MATCH 0x4aa23c _ZNSt6__ndk16vectorI14CollectibleMapNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 // MATCH 0x4aa3d8 _ZNSt6__ndk114__split_bufferI14CollectibleMapRNS_9allocatorIS1_EEED2Ev
 // MATCH 0x4aa43c _ZNSt6__ndk16vectorIbNS_9allocatorIbEEE18__construct_at_endINS_14__bit_iteratorIS3_Lb1ELm0EEEEENS_9enable_ifIXsr27__is_cpp17_forward_iteratorIT_EE5valueEvE4typeES8_S8_
-// MATCH 0x4aa68c _ZNSt6__ndk110unique_ptrINS_11__tree_nodeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEjEEPvEENS_22__tree_node_destructorINS6_ISB_EEEEED2Ev
-// MATCH 0x4aa970 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEjEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE19__node_insert_multiEPNS_11__tree_nodeIS8_PvEE
-// MATCH 0x4aaaa8 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEjEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE18_DetachedTreeCacheD2Ev
+// MATCH 0x4aa5c0 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEElEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE25__emplace_unique_key_argsIS7_JRKNS_21piecewise_construct_tENS_5tupleIJRKS7_EEENSJ_IJEEEEEENS_4pairINS_15__tree_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEEbEERKT_DpOT0_
+// MATCH 0x4aa68c _ZNSt6__ndk110unique_ptrINS_11__tree_nodeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEElEEPvEENS_22__tree_node_destructorINS6_ISB_EEEEED2Ev
+// MATCH 0x4aa6c8 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEElEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE14__assign_multiINS_21__tree_const_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEEEEvT_SM_
+// MATCH 0x4aa970 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEElEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE19__node_insert_multiEPNS_11__tree_nodeIS8_PvEE
+// MATCH 0x4aaaa8 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEElEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE18_DetachedTreeCacheD2Ev
+// MATCH 0x4aaaf0 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEElEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE15__emplace_multiIJRKNS_4pairIKS7_lEEEEENS_15__tree_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEEDpOT_
 // MATCH 0x4aac70 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEiEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE4findIS7_EENS_15__tree_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEERKT_
 // MATCH 0x4aad80 _ZNKSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEiEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE4findIS7_EENS_21__tree_const_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEERKT_
+// MATCH 0x4aae90 _ZNKSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES7_EENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE4findIS7_EENS_21__tree_const_iteratorIS8_PNS_11__tree_nodeIS8_PvEElEERKT_
+#include <boost/system/error_code.hpp>
+#include "../constants/pixel_formats.h"
+#include "../constants/log_channels.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
+#include "../constants/social_urls.h"
+#include "../constants/link_error.h"
+#include "../constants/link_names.h"
 #include "../boss/special_events.h"
 #include "player_profile.h"
 #include <algorithm>
@@ -245,8 +264,8 @@ void CPlayerProfileV1::Reset() {
   monkeyMoney = 100;
   towers.clear();
   premiumUpgrades.clear();
-  subscriptions.clear();
   specialties.clear();
+  subscriptions.clear();
   controlScheme = 0;
   showHints = true;
   autoRoundOn = false;
@@ -350,12 +369,12 @@ void CPlayerProfileV1::Reset() {
   unknown6e1 = false;
   firstServerTime = 0;
   offlineTimer = 0;
-  for (std::map<int, TimedReward *>::iterator i = timedRewards.begin(); i != timedRewards.end();) {
+  for (std::map<int, FakeSubscription *>::iterator i = fakeSubscriptions.begin(); i != fakeSubscriptions.end();) {
     if (i->second) {
       delete i->second;
       i->second = NULL;
     }
-    i = timedRewards.erase(i);
+    i = fakeSubscriptions.erase(i);
   }
   unknown700 = 0;
 }
@@ -623,6 +642,735 @@ bool CPlayerProfileV1::Load(CBaseFileIO *files, bool reset) {
   if (reset) Reset();
   return InternalLoad(files, file, true);
 }
+// What the names of the older copies of a file start with.
+static const std::string kTemp = "Temp";
+static const std::string kOld = "Old";
+#define LOG(...) Logger::Get().Log("Game/Objects/Profile/PlayerProfileV1.cpp", __PRETTY_FUNCTION__, __VA_ARGS__)
+const bool CPlayerProfileV1::InternalLoad(class CBaseFileIO *const files, std::string file, bool full) {
+  for (uint64 tower = 1; tower < 0x1000000; tower <<= 1) {
+    unlockedTowers[tower] = (tower & 2) != 0;
+    unlockedLevel4[tower] = false;
+  }
+  for (uint64 tower = 1; tower < 0x1000000; tower <<= 1) {
+    std::vector<std::vector<bool> > paths;
+    for (int i = 0; i < 2; ++i) {
+      std::vector<bool> path;
+      for (int j = 0; j < 4; ++j) path.push_back(false);
+      paths.push_back(path);
+    }
+    unlockedLevelUps[tower] = paths;
+  }
+  for (uint64 tower = 1; tower < 0x1000000; tower <<= 1) {
+    std::vector<int> seen;
+    for (int i = 0; i < 2; ++i) seen.push_back(0);
+    levelSeen[tower] = seen;
+  }
+  if (!files) return false;
+  if (!files->Exists(file)) {
+    std::string old = kOld + file;
+    if (!files->Exists(old)) return false;
+    file = old;
+  }
+  unknown404 = false;
+  try {
+    CJSONWrapper json((CFileSystem *)files);
+    json_spirit::mObject root = json.ReadObject(file, true);
+    JSON_PropertyReader reader;
+    reader.SetObject(root);
+    {
+      json_spirit::mObject versionObject;
+      reader.Read(versionObject, "Version");
+      json_spirit::mArray profile;
+      reader.SetObject(versionObject);
+      reader.Read(profile, "Profile");
+      reader.SetArray(profile);
+      reader.ReadElement(version.major, 0);
+      reader.ReadElement(version.minor, 1);
+      reader.ReadElement(version.patch, 2);
+      if (!(version.major == 1 && version.minor == 0 && version.patch == 0)) {
+        LOG(0x3ca, "********** incompatible save version (%d.%d.%d) was expecting (1.0.0) **************", version.major, version.minor,
+            version.patch);
+        return false;
+      }
+      reader.SetObject(versionObject);
+      json_spirit::mArray last;
+      reader.Read(last, "LastGame");
+      reader.SetArray(last);
+      reader.ReadElement(lastGame.major, 0);
+      reader.ReadElement(lastGame.minor, 1);
+      reader.ReadElement(lastGame.patch, 2);
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject levels;
+      reader.Read(levels, "Levels");
+      reader.SetObject(levels);
+      reader.Read(rank, "Rank");
+      unsigned savedXP = 0;
+      reader.Read(savedXP, "RankXP");
+      xp.previous = rank ? GetRequiredXP(rank - 1) : 0.f;
+      xp.required = GetRequiredXP(rank);
+      xp.value = savedXP;
+      json_spirit::mArray towerLevels;
+      reader.Read(towerLevels, "Towers");
+      for (size_t i = 0; i < towerLevels.size(); ++i) {
+        reader.SetArray(towerLevels);
+        json_spirit::mObject o;
+        reader.ReadElement(o, i);
+        reader.SetObject(o);
+        std::string type;
+        float amount = 0;
+        reader.Read(type, "Type");
+        reader.Read(amount, "XP");
+        uint64 tower = systems->towerFactory->Find(0, type);
+        towerXP[tower] = amount;
+      }
+      reader.SetObject(levels);
+      json_spirit::mArray labLevels;
+      reader.Read(labLevels, "Lab");
+      for (unsigned i = 0; i < labLevels.size(); ++i) {
+        reader.SetArray(labLevels);
+        json_spirit::mObject o;
+        reader.ReadElement(o, i);
+        reader.SetObject(o);
+        std::string type;
+        float amount = 0;
+        reader.Read(type, "Type");
+        reader.Read(amount, "XP");
+        labs[type] = amount;
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject medals;
+      reader.Read(medals, "MapMedals");
+      reader.SetObject(medals);
+      json_spirit::mArray maps;
+      reader.Read(maps, "Maps");
+      for (size_t i = 0; i < maps.size(); ++i) {
+        reader.SetArray(maps);
+        json_spirit::mObject o;
+        reader.ReadElement(o, i);
+        reader.SetObject(o);
+        std::string name;
+        bool bronze = false, silver = false, gold = false;
+        bool impoppable = false, reverse = false, classic = false;
+        reader.Read(name, "MapName");
+        reader.Read(bronze, "HasBronze");
+        reader.Read(silver, "HasSilver");
+        reader.Read(gold, "HasGold");
+        reader.TryRead(impoppable, "HasImpoppable");
+        reader.TryRead(reverse, "HasReverse");
+        reader.TryRead(classic, "HasClassic");
+        if (bronze) SetQuestMedal(name, 1);
+        if (silver) SetQuestMedal(name, 4);
+        if (gold) SetQuestMedal(name, 8);
+        if (impoppable) SetQuestMedal(name, 0x20);
+        if (reverse) SetQuestMedal(name, 0x10);
+        if (classic) SetQuestMedal(name, 0x40);
+        int highestRound = 0, difficulty = 0;
+        reader.Read(highestRound, "HighestRound");
+        reader.Read(difficulty, "DifficultyLevel");
+        SetQuestCounts(name, highestRound, difficulty);
+      }
+    }
+    reader.SetObject(root);
+    json_spirit::mObject quests;
+    if (reader.TryRead(quests, "Quests")) {
+      reader.SetObject(quests);
+      json_spirit::mArray progress;
+      if (reader.TryRead(progress, "QuestProgress")) {
+        for (size_t i = 0; i < progress.size(); ++i) {
+          reader.SetArray(progress);
+          json_spirit::mObject o;
+          reader.ReadElement(o, i);
+          reader.SetObject(o);
+          std::string name;
+          bool claimed;
+          int day, amount;
+          reader.Read(name, "Name");
+          reader.Read(claimed, "RewardClaimed");
+          reader.Read(day, "Day");
+          reader.Read(amount, "Progress");
+          SetQuestState(name, claimed, day, amount);
+        }
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject missions;
+      reader.Read(missions, "MissionCompletion");
+      reader.SetObject(missions);
+      json_spirit::mArray random;
+      reader.Read(random, "Random");
+      reader.SetArray(random);
+      quests3.clear();
+      for (unsigned i = 0; i < random.size(); ++i) {
+        int id = -1;
+        reader.ReadElement(id, i);
+        quests3.push_back(id);
+      }
+      reader.SetObject(missions);
+      json_spirit::mArray specials;
+      reader.Read(specials, "Special");
+      reader.SetArray(specials);
+      special.clear();
+      for (unsigned i = 0; i < specials.size(); ++i) {
+        std::string id;
+        reader.ReadElement(id, i);
+        special.push_back(id);
+      }
+      reader.SetObject(missions);
+      json_spirit::mArray odysseys;
+      if (reader.TryRead(odysseys, "Odysseys_Completed")) {
+        reader.SetArray(odysseys);
+        odysseysCompleted.clear();
+        for (unsigned i = 0; i < odysseys.size(); ++i) {
+          std::string id;
+          reader.ReadElement(id, i);
+          odysseysCompleted.push_back(id);
+        }
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject ads;
+      if (reader.TryRead(ads, "AdData")) {
+        reader.SetObject(ads);
+        reader.Read(gamePlaysSinceAd, "GamePlaysSinceAd");
+        json_spirit::mArray views;
+        reader.Read(views, "AdViewCount");
+        for (unsigned i = 0; i < views.size(); ++i) {
+          reader.SetArray(views);
+          json_spirit::mObject o;
+          reader.ReadElement(o, i);
+          reader.SetObject(o);
+          std::string id;
+          unsigned count = 0;
+          reader.Read(id, "ID");
+          reader.Read(count, "Count");
+          adViews[id] = count;
+        }
+      }
+    }
+    {
+      reader.SetObject(root);
+      reader.TryRead(viewedAchievementUnlocks, "ViewedAchievementUnlocks");
+      reader.TryRead(viewedScreenHelp, "ViewedScreenHelp");
+      reader.TryRead(viewedMapUnlocks, "ViewedMapUnlocks");
+      reader.TryRead(viewedGenericUnlocks, "ViewedGenericUnlocks");
+      reader.TryRead(viewedEventInfo, "ViewedEventInfo");
+      reader.TryRead(viewedTowerUnlocks, "ViewedTowerUnlocks");
+      reader.TryRead(viewedAgents, "ViewedAgents");
+      json_spirit::mArray allTowers;
+      reader.Read(allTowers, "UnlockedTowers");
+      for (size_t i = 0; i < allTowers.size(); ++i) unlockedTowers[(uint64)1 << i] = allTowers[i].get_bool();
+      json_spirit::mArray allLevel4;
+      reader.Read(allLevel4, "UnlockedLevel4Upgrades");
+      for (size_t i = 0; i < allLevel4.size(); ++i) unlockedLevel4[(uint64)1 << i] = allLevel4[i].get_bool();
+      json_spirit::mObject levelUps;
+      reader.Read(levelUps, "UnlockedTowerLevelUps");
+      for (json_spirit::mObject::iterator t = levelUps.begin(); t != levelUps.end(); ++t) {
+        reader.SetObject(levelUps);
+        json_spirit::mObject o;
+        uint64 tower = systems->towerFactory->Find(0, t->first);
+        reader.Read(o, t->first);
+        json_spirit::mArray pathA, pathB;
+        reader.SetObject(o);
+        reader.Read(pathA, "PathA");
+        reader.Read(pathB, "PathB");
+        for (int i = 0; i < pathA.size(); ++i) {
+          if (pathA[i].get_bool()) UnlockLevelUp(tower, 0, i);
+        }
+        for (int i = 0; i < pathB.size(); ++i) {
+          if (pathB[i].get_bool()) UnlockLevelUp(tower, 1, i);
+        }
+      }
+      reader.SetObject(root);
+      json_spirit::mObject seenObject;
+      reader.TryRead(seenObject, "UnlockedTowerLevelSeen");
+      for (json_spirit::mObject::iterator t = seenObject.begin(); t != seenObject.end(); ++t) {
+        json_spirit::mArray counts;
+        uint64 tower = systems->towerFactory->Find(0, t->first);
+        reader.SetObject(seenObject);
+        reader.Read(counts, t->first);
+        reader.SetArray(counts);
+        for (int i = 0; i < counts.size(); ++i) {
+          int seen;
+          reader.ReadElement(seen, i);
+          SetLevelSeen(tower, i, seen);
+        }
+      }
+      tipsSeen = 0;
+      reader.SetObject(root);
+      reader.TryRead(tipsSeen, "TipsSeen");
+      sandboxUnlocked = false;
+      fastTrackUnlocked = false;
+      fastTrackActive = false;
+      reader.TryRead(sandboxUnlocked, "SandboxUnlocked");
+      reader.TryRead(fastTrackUnlocked, "FastTrackUnlocked");
+      reader.TryRead(fastTrackActive, "FastTrackActive");
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject items;
+      reader.Read(items, "Items");
+      reader.SetObject(items);
+      reader.Read(monkeyMoney, "MonkeyMoney");
+      reader.Read(tokens, "Tokens");
+      reader.TryRead(specialItems, "SpecialItems");
+      int control = 0;
+      reader.TryRead(control, "ControlScheme");
+      controlScheme = control;
+      reader.TryRead(showHints, "ShowHints");
+      reader.TryRead(autoRoundOn, "AutoRoundOn");
+      reader.TryRead(musicOn, "MusicOn");
+      reader.TryRead(sfxOn, "SFXOn");
+      reader.TryRead(everyplayOn, "EveryplayOn");
+      reader.TryRead(usedQuickPlay, "UsedQuickPlay");
+      reader.TryRead(language, "LanguageCode");
+      reader.TryRead(pushedCoopButton, "HasPushedCoopButton");
+      reader.TryRead(pushedChallengeButton, "HasPushedChallengeButton");
+      json_spirit::mArray inventory;
+      reader.Read(inventory, "TowerInventory");
+      for (size_t i = 0; i < inventory.size(); ++i) {
+        reader.SetArray(inventory);
+        json_spirit::mObject o;
+        reader.ReadElement(o, i);
+        reader.SetObject(o);
+        std::string type;
+        unsigned amount = 0;
+        reader.Read(type, "Type");
+        reader.Read(amount, "Amount");
+        uint64 tower = GetTowerByName(type);
+        std::map<uint64, uint32_t>::iterator found = towers.find(tower);
+        if (found != towers.end()) {
+          found->second += amount;
+        } else {
+          towers[tower] = amount;
+        }
+      }
+      json_spirit::mArray premium;
+      reader.SetObject(items);
+      reader.Read(premium, "PremiumUpgrades");
+      for (size_t i = 0; i < premium.size(); ++i) {
+        reader.SetArray(premium);
+        std::string id;
+        reader.ReadElement(id, i);
+        id = GetSku(id);
+        AddPremiumUpgrade(id);
+      }
+      json_spirit::mArray subscriptionArray;
+      reader.SetObject(items);
+      reader.TryRead(subscriptionArray, "Subscriptions");
+      for (size_t i = 0; i < subscriptionArray.size(); ++i) {
+        json_spirit::mObject o;
+        if (ReadFrom(&subscriptionArray, o, i)) {
+          reader.SetObject(o);
+          std::string id;
+          long expires;
+          reader.TryRead(id, "id");
+          reader.TryRead(expires, "exp");
+          id = GetSku(id);
+          subscriptions[id] = expires;
+        }
+      }
+      json_spirit::mArray specialtyArray;
+      reader.SetObject(items);
+      reader.Read(specialtyArray, "Specialties");
+      for (size_t i = 0; i < specialtyArray.size(); ++i) {
+        reader.SetArray(specialtyArray);
+        json_spirit::mObject o;
+        reader.ReadElement(o, i);
+        reader.SetObject(o);
+        std::string type;
+        unsigned level = 0;
+        reader.Read(type, "Type");
+        reader.Read(level, "Level");
+        specialties[type] = level;
+        if (type == "MonkeyCity.json") {
+          Reset();
+          throw JSON_PropertyException("Specialties", "Invalid data found");
+        }
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject upgradeObject;
+      reader.Read(upgradeObject, "Upgrades");
+      reader.SetObject(upgradeObject);
+      json_spirit::mArray all;
+      reader.Read(all, "PremiumUpgrades");
+      for (size_t i = 0; i < all.size(); ++i) {
+        reader.SetArray(all);
+        std::string id;
+        reader.ReadElement(id, i);
+        id = GetSku(id);
+        SetUpgrade(id, true);
+      }
+      reader.SetObject(upgradeObject);
+      reader.Read(specialtyUpgrades, "Specialties");
+      reader.Read(labItems, "LabItems");
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject chest;
+      reader.Read(chest, "Chest");
+      reader.SetObject(chest);
+      int next = 0;
+      reader.TryRead(next, "NextTime3.3");
+      nextChest = next;
+      uint64 days = 0;
+      reader.Read(days, "DaysInRow");
+      daysInRow = days;
+      uint64 reward = 0;
+      reader.TryRead(reward, "ChestRewardIndex");
+      chestReward = reward;
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject daily;
+      reader.TryRead(daily, "DailyChallenge");
+      reader.SetObject(daily);
+      int last = 0;
+      reader.TryRead(last, "LastTime");
+      challengeTime = last;
+      long seed = 0;
+      reader.TryRead(seed, "ChallengeSeedEasy");
+      challengeSeedEasy = seed;
+      reader.TryRead(seed, "ChallengeSeedMedium");
+      challengeSeedMedium = seed;
+      reader.TryRead(seed, "ChallengeSeedHard");
+      challengeSeedHard = seed;
+      reader.TryRead(seed, "ChallengeSeedImpoppable");
+      challengeSeedImpoppable = seed;
+      reader.TryRead(challengeLockedEasy, "ChallengeLockedEasy");
+      reader.TryRead(challengeLockedMedium, "ChallengeLockedMedium");
+      reader.TryRead(challengeLockedHard, "ChallengeLockedHard");
+      reader.TryRead(challengeLockedImpoppable, "ChallengeLockedImpoppable");
+      unsigned week = 0;
+      reader.TryRead(week, "EasyThisWeek");
+      challengeThisWeekEasy = week;
+      reader.TryRead(week, "MediumThisWeek");
+      challengeThisWeekMedium = week;
+      reader.TryRead(week, "HardThisWeek");
+      challengeThisWeekHard = week;
+      reader.TryRead(week, "ImpoppableThisWeek");
+      challengeThisWeekImpoppable = week;
+      unsigned total = 0;
+      reader.TryRead(total, "TotalEver");
+      challengeSeed = total;
+      reader.TryRead(challengeCompletedEasy, "CompletedEasy");
+      reader.TryRead(challengeCompletedMedium, "CompletedMedium");
+      reader.TryRead(challengeCompletedHard, "CompletedHard");
+      reader.TryRead(challengeCompletedImpoppable, "CompletedImpoppable");
+      reader.TryRead(challengeSpinsEasy, "ChallengeEasySpinsToday");
+      reader.TryRead(challengeSpinsMedium, "ChallengeMediumSpinsToday");
+      reader.TryRead(challengeSpinsHard, "ChallengeHardSpinsToday");
+      reader.TryRead(challengeSpinsImpoppable, "ChallengeImpoppableSpinsToday");
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject tracking;
+      reader.Read(tracking, "AchievementAndScoreTracking");
+      reader.SetObject(tracking);
+      uint64 bloons = 0;
+      reader.Read(bloons, "TotalBloonsPopped");
+      bloonsPopped = bloons;
+      uint64 moabs = 0;
+      reader.Read(moabs, "TotalMOABsPopped");
+      moabsPopped = moabs;
+      uint64 bfbs = 0;
+      reader.Read(bfbs, "TotalBFBsPopped");
+      bfbsPopped = bfbs;
+      uint64 zomgs = 0;
+      reader.Read(zomgs, "TotalZOMGsPopped");
+      zomgsPopped = zomgs;
+      uint64 leads = 0;
+      reader.Read(leads, "TotalLeadBloonsPopped");
+      leadsPopped = leads;
+      uint64 ceramics = 0;
+      reader.Read(ceramics, "TotalCeramicBloonsPopped");
+      ceramicsPopped = ceramics;
+      uint64 camos = 0;
+      reader.Read(camos, "TotalCamoBloonsPopped");
+      camosPopped = camos;
+      uint64 earned = 0;
+      reader.Read(earned, "TotalTokensEarned");
+      tokensEarned = earned;
+      json_spirit::mObject pops;
+      if (reader.TryRead(pops, "TowerUnlockPopCount")) {
+        reader.SetObject(pops);
+        for (json_spirit::mObject::iterator t = pops.begin(); t != pops.end(); ++t) {
+          uint64 tower = systems->towerFactory->Find(0, t->first);
+          uint64 count;
+          reader.Read(count, t->first);
+          towerPops[tower] = count;
+        }
+      }
+      reader.SetObject(tracking);
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject progress;
+      reader.Read(progress, "AchievementProgressObject");
+      reader.SetObject(progress);
+      json_spirit::mArray all;
+      reader.Read(all, "AchievementProgressArray");
+      for (size_t i = 0; i < all.size(); ++i) {
+        reader.SetArray(all);
+        json_spirit::mObject o;
+        reader.ReadElement(o, i);
+        reader.SetObject(o);
+        std::string name;
+        float value = 0;
+        reader.Read(name, "Identifier");
+        reader.Read(value, "Progress");
+        std::string id = GetAchievementId(name);
+        SAchievementProgress a;
+        a.id = id;
+        a.value = value;
+        SetAchievement(a);
+      }
+    }
+    reader.SetObject(root);
+    long time;
+    reader.Read(time, "DateTime");
+    savedTime = time;
+    {
+      reader.SetObject(root);
+      json_spirit::mObject odyssey;
+      if (reader.TryRead(odyssey, "Odyssey")) {
+        reader.SetObject(odyssey);
+        bool on = false;
+        if (reader.TryRead(on, "InProgress")) odysseyInProgress = on;
+        bool warned = false;
+        if (reader.TryRead(warned, "ExpiryWarningSeen")) odysseyWarningSeen = warned;
+        reader.TryRead(odysseyId, "CurrentID");
+        if (odysseyInProgress) {
+          int status;
+          reader.TryRead(status, "Status");
+          unknown468 = status;
+          reader.TryRead(odysseyPath, "PathIndex");
+          reader.TryRead(odyssey48c, "Health");
+          reader.TryRead(odysseyRandom, "WasRandom");
+          reader.TryRead(odysseySeed, "RandomSeed");
+          int start = 0;
+          reader.TryRead(start, "StartTime");
+          odysseyStart = start;
+          reader.TryRead(odysseySessions, "SessionCount");
+          odyssey4c0 = "";
+          odyssey4d8.clear();
+          reader.TryRead(odyssey4c0, "TracksId");
+          reader.TryRead(odyssey4d8, "Tracks");
+          odyssey490.clear();
+          json_spirit::mArray progress;
+          reader.Read(progress, "Progress");
+          reader.SetArray(progress);
+          for (unsigned i = 0; i < progress.size(); ++i) {
+            int value = -1;
+            reader.ReadElement(value, i);
+            odyssey490.push_back((int)value);
+          }
+        }
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject mastery;
+      if (reader.TryRead(mastery, "Mastery")) {
+        reader.SetObject(mastery);
+        reader.TryRead(masteryLevel, "UnlockedLevel");
+        reader.TryRead(masteryEnabled, "Enabled");
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject event;
+      if (reader.TryRead(event, "Collectibles")) {
+        reader.SetObject(event);
+        reader.TryRead(currency, "currency");
+        reader.TryRead(rewardIndex, "reward_idx");
+        reader.TryRead(collectiblePopup, "last_collectible_event_popup");
+        reader.TryRead(currentMap, "currentMapIndex");
+        int start = 0;
+        reader.TryRead(start, "currentMapStartTime");
+        mapStart = start;
+        int end = 0;
+        reader.TryRead(end, "currentMapEndTime");
+        mapEnd = end;
+        json_spirit::mArray data;
+        reader.Read(data, "data");
+        for (size_t i = 0; i < data.size(); ++i) {
+          reader.SetArray(data);
+          json_spirit::mObject o;
+          reader.ReadElement(o, i);
+          reader.SetObject(o);
+          CollectibleMap map;
+          reader.TryRead(map.id, "MapName");
+          reader.TryRead(map.value, "DayIndex");
+          collectibles.push_back(map);
+        }
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject bosses;
+      if (reader.TryRead(bosses, "Bosses")) {
+        reader.SetObject(bosses);
+        reader.TryRead(bossEvent, "EventID");
+        reader.TryRead(bossSeen, "SeenTime");
+        reader.TryRead(bossStart, "StartTime");
+        reader.TryRead(bossAttempt, "BossAttempt");
+        reader.TryRead(bossIndex, "BossIndex");
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject event;
+      if (reader.TryRead(event, "Bloonvasion")) {
+        reader.SetObject(event);
+        json_spirit::mArray rewards;
+        reader.Read(rewards, "Rewards");
+        reader.SetArray(rewards);
+        bloonvasionPrizes.clear();
+        for (size_t i = 0; i < rewards.size(); ++i) {
+          std::string id;
+          reader.ReadElement(id, i);
+          bloonvasionPrizes.push_back(id);
+        }
+        reader.SetObject(event);
+        reader.TryRead(bloonvasionEvent, "EventID");
+        reader.TryRead(bloonvasionAttempt, "LastAttempt");
+        reader.TryRead(bloonvasionDay, "AttemptDayIndex");
+        reader.TryRead(bloonvasionPrizeSeen, "PrizeIndexSeen");
+        reader.TryRead(bloonvasionPrevRound, "PrevHighestRound");
+        reader.TryRead(bloonvasionRound, "HighestRound");
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject event;
+      if (reader.TryRead(event, "BloonHunt")) {
+        reader.SetObject(event);
+        reader.TryRead(bloonHuntEvent, "EventID");
+        int start = 0;
+        reader.TryRead(start, "StartTime");
+        bloonHuntStart = start;
+        reader.TryRead(bloonHuntIndex, "Index");
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject event;
+      if (reader.TryRead(event, "TheCrucible")) {
+        reader.SetObject(event);
+        reader.TryRead(crucibleEvent, "current_the_crucible_event");
+        reader.TryRead(crucibleCompleted, "last_completed_the_crucible_event");
+        reader.TryRead(crucibleCycle, "last_completed_the_crucible_event_cycle");
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject event;
+      if (reader.TryRead(event, "MixNMatch")) {
+        reader.SetObject(event);
+        reader.TryRead(mixNMatchEvent, "current_mix_n_match_event");
+        reader.TryRead(mixNMatchCompleted, "last_completed_mix_n_match_event");
+        reader.TryRead(mixNMatchCycle, "last_completed_mix_n_match_event_cycle");
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject event;
+      if (reader.TryRead(event, "PreferredMonkey")) {
+        reader.SetObject(event);
+        reader.TryRead(preferredMonkeyPopup, "last_preferred_monkey_event_popup");
+        reader.TryRead(preferredMonkeyCompleted, "last_completed_preferred_monkey_event");
+        reader.TryRead(preferredMonkeyCycle, "last_completed_preferred_monkey_event_cycle");
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject event;
+      if (reader.TryRead(event, "MonkeyTeam")) {
+        reader.SetObject(event);
+        reader.TryRead(monkeyTeamPopup, "last_monkey_team_event_popup");
+        reader.TryRead(monkeyTeamCompleted, "last_completed_monkey_team_event");
+        reader.TryRead(monkeyTeamCycle, "last_completed_monkey_team_event_cycle");
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject timers;
+      if (reader.TryRead(timers, "Timers")) {
+        reader.SetObject(timers);
+        reader.TryRead(seenServerTime, "SeenServerTime");
+        reader.TryRead(firstServerTime, "FirstServerTime");
+        reader.TryRead(offlineTimer, "OfflineTimer");
+        uint64 multiplier = 0;
+        reader.TryRead(multiplier, "RewardMonkeyMoneyMultiplier");
+        rewardMultiplier = multiplier;
+        if (multiplier > 1) {
+          int end = 0;
+          reader.TryRead(end, "RewardMonkeyMoneyMultiplierEndTime");
+          rewardMultiplierEnd = end;
+        } else {
+          rewardMultiplierEnd = 0;
+        }
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mObject prompt;
+      if (reader.TryRead(prompt, "CloudSavePrompt")) {
+        reader.SetObject(prompt);
+        long last = 0;
+        reader.TryRead(last, "LastCloudSavePromptTime");
+        lastCloudSavePrompt = last;
+      }
+    }
+    {
+      reader.SetObject(root);
+      json_spirit::mArray all;
+      if (reader.TryRead(all, "FakeSubscriptionArray")) {
+        for (size_t i = 0; i < all.size(); ++i) {
+          reader.SetArray(all);
+          json_spirit::mObject o;
+          if (reader.TryReadElement(o, i)) {
+            reader.SetObject(o);
+            int type = 0, awards = 0;
+            uint64 last = 0;
+            reader.TryRead(type, "SubType");
+            reader.TryRead(awards, "AwardsRemaining");
+            reader.TryRead(last, "TimeLastCollected");
+            FakeSubscription *subscription = new FakeSubscription();
+            subscription->type = type;
+            subscription->awards.Set(awards);
+            subscription->lastCollected.Set(last);
+            AddFakeSubscription(subscription);
+          }
+        }
+      }
+    }
+  } catch (std::exception &e) {
+    LOG(0x7b0, e.what());
+    if (full) return InternalLoad(files, kOld + file, false);
+    return false;
+  } catch (...) {
+    LOG(0x7ba, "PlayerProfile loading error");
+    if (full) return InternalLoad(files, kOld + file, false);
+    return false;
+  }
+  FillLevelSeen();
+  if (!full) {
+    std::string from = file;
+    std::string to = this->file;
+    if (files->Exists(to)) files->FileDelete(to);
+    files->FileCopy(from, to);
+  }
+  return true;
+}
 void CPlayerProfileV1::ClearBossEvent() {
   bossEvent = "";
   bossStart = 0;
@@ -668,7 +1416,7 @@ template <class T> static bool Contains(const std::vector<T> &all, T value) {
   return false;
 }
 
-void CPlayerProfileV1::SetQuestMedal(const std::string &id, int medal) {
+void CPlayerProfileV1::SetQuestMedal(std::string id, int medal) {
   SQuestMedals *quest = FindById(quests1, id);
   if (!quest) {
     quest = new SQuestMedals;
@@ -684,7 +1432,7 @@ void CPlayerProfileV1::SetQuestMedal(const std::string &id, int medal) {
     case 0x40: quest->flag6 = true; break;
   }
 }
-void CPlayerProfileV1::SetQuestCounts(const std::string &id, int count1, int count2) {
+void CPlayerProfileV1::SetQuestCounts(std::string id, int count1, int count2) {
   SQuestMedals *quest = FindById(quests1, id);
   if (!quest) {
     quest = new SQuestMedals;
@@ -694,7 +1442,7 @@ void CPlayerProfileV1::SetQuestCounts(const std::string &id, int count1, int cou
   quest->count1 = count1;
   quest->count2 = count2;
 }
-bool CPlayerProfileV1::SetQuestState(const std::string &id, bool done, int step, int progress) {
+bool CPlayerProfileV1::SetQuestState(std::string id, bool done, int step, int progress) {
   SQuestState *quest = FindById(quests2, id);
   bool changed = false;
   if (!quest) {
@@ -753,10 +1501,10 @@ bool CPlayerProfileV1::AddPremiumUpgrade(std::string id) {
   if (!has) premiumUpgrades.push_back(id);
   return !has;
 }
-void CPlayerProfileV1::SetAchievement(const SAchievementProgress &a) { achievements[a.id] = a.value; }
-void CPlayerProfileV1::AddTimedReward(TimedReward *reward) {
-  int multiplier = reward->multiplier;
-  timedRewards[multiplier] = reward;
+void CPlayerProfileV1::SetAchievement(SAchievementProgress a) { achievements[a.id] = a.value; }
+void CPlayerProfileV1::AddFakeSubscription(FakeSubscription *reward) {
+  int type = reward->type;
+  fakeSubscriptions[type] = reward;
 }
 void CPlayerProfileV1::FillLevelSeen() {
   if (lastGame.major >= 2) return;
@@ -929,7 +1677,7 @@ void CPlayerProfileV1::BuyPremiumUpgrade(const std::string &id) {
 bool CPlayerProfileV1::HasPremiumUpgrade(std::string id) const {
   return Contains(premiumUpgrades, id);
 }
-void CPlayerProfileV1::SetSpecialties(const std::map<std::string, uint32_t> &all) { specialties = all; }
+void CPlayerProfileV1::SetSubscriptions(const std::map<std::string, long> &all) { subscriptions = all; }
 SQuestMedals *CPlayerProfileV1::GetQuest(std::string id) const {
   SQuestMedals *found = NULL;
   for (size_t i = 0; i < quests1.size(); ++i)
@@ -1002,23 +1750,23 @@ SQuestState *CPlayerProfileV1::GetQuestState(std::string id) const {
   return found;
 }
 HAS(HasSpecialtyUpgrade, specialtyUpgrades)
-void CPlayerProfileV1::SetSubscription(const std::string &id, int value) {
-  std::map<std::string, int>::iterator i = subscriptions.find(id);
-  if (i != subscriptions.end()) i->second = value;
+void CPlayerProfileV1::SetSpecialtyLevel(const std::string &id, int value) {
+  std::map<std::string, int>::iterator i = specialties.find(id);
+  if (i != specialties.end()) i->second = value;
 }
-int CPlayerProfileV1::GetSubscription(const std::string &id) const {
-  std::map<std::string, int>::const_iterator i = subscriptions.find(id);
-  return i != subscriptions.end() ? i->second : 0;
+int CPlayerProfileV1::GetSpecialtyLevel(const std::string &id) const {
+  std::map<std::string, int>::const_iterator i = specialties.find(id);
+  return i != specialties.end() ? i->second : 0;
 }
 void CPlayerProfileV1::SetSpecialtyUpgrade(const std::string &id, bool on) {
   std::vector<std::string>::iterator i = std::find(specialtyUpgrades.begin(), specialtyUpgrades.end(), id);
   if (i != specialtyUpgrades.end()) specialtyUpgrades.erase(i);
-  if (on && HasSubscription(id)) specialtyUpgrades.push_back(id);
+  if (on && HasSpecialty(id)) specialtyUpgrades.push_back(id);
 }
-bool CPlayerProfileV1::HasSubscription(const std::string &id) const { return subscriptions.find(id) != subscriptions.end(); }
+bool CPlayerProfileV1::HasSpecialty(const std::string &id) const { return specialties.find(id) != specialties.end(); }
 std::vector<std::string> &CPlayerProfileV1::GetSpecialtyUpgrades() { return specialtyUpgrades; }
-void CPlayerProfileV1::AddSubscription(const std::string &id) {
-  if (subscriptions.find(id) == subscriptions.end()) subscriptions[id] = 1;
+void CPlayerProfileV1::AddSpecialty(const std::string &id) {
+  if (specialties.find(id) == specialties.end()) specialties[id] = 1;
 }
 void CPlayerProfileV1::ClearSpecialtyUpgrades() { specialtyUpgrades.clear(); }
 std::vector<std::string> &CPlayerProfileV1::GetUpgrades() { return upgrades; }
@@ -1046,7 +1794,7 @@ float CPlayerProfileV1::GetAchievement(const std::string &id) {
 void CPlayerProfileV1::SendAchievements() {
   if (!systems->achievements->IsSignedIn()) return;
   for (std::map<std::string, float>::iterator i = achievements.begin(); i != achievements.end(); ++i) {
-    SAchievementReport report;
+    SAchievementProgress report;
     report.id = i->first;
     report.value = i->second;
     systems->achievements->Report(report);
@@ -1226,17 +1974,17 @@ bool CPlayerProfileV1::HasBloonHuntReward(const std::string &map) const {
   uint32 day = bloonHuntIndex;
   return event->IsRewardAvailableForMap(map, day);
 }
-void CPlayerProfileV1::RemoveTimedReward(int multiplier) {
-  std::map<int, TimedReward *>::iterator i = timedRewards.find(multiplier);
-  if (i != timedRewards.end()) {
+void CPlayerProfileV1::RemoveFakeSubscription(int type) {
+  std::map<int, FakeSubscription *>::iterator i = fakeSubscriptions.find(type);
+  if (i != fakeSubscriptions.end()) {
     if (i->second) {
       delete i->second;
       i->second = NULL;
     }
-    timedRewards.erase(i);
+    fakeSubscriptions.erase(i);
   }
 }
-TimedReward *CPlayerProfileV1::GetTimedReward(int multiplier) const {
-  std::map<int, TimedReward *>::const_iterator i = timedRewards.find(multiplier);
-  return i != timedRewards.end() ? i->second : NULL;
+FakeSubscription *CPlayerProfileV1::GetFakeSubscription(int type) const {
+  std::map<int, FakeSubscription *>::const_iterator i = fakeSubscriptions.find(type);
+  return i != fakeSubscriptions.end() ? i->second : NULL;
 }

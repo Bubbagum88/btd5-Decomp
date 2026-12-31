@@ -1929,7 +1929,7 @@ addr,name,level
 0x48a028,CPlayerProfileV1::GetSku,documented
 0x48a1fc,CPlayerProfileV1::AddPremiumUpgrade,documented
 0x48a3ec,CPlayerProfileV1::SetAchievement,documented
-0x48a4d0,CPlayerProfileV1::AddTimedReward,documented
+0x48a4d0,CPlayerProfileV1::AddFakeSubscription,documented
 0x48a5cc,CPlayerProfileV1::FillLevelSeen,documented
 0x48a834,CPlayerProfileV1::HasTower,documented
 0x48a8c4,CPlayerProfileV1::HasLevelUp,documented
@@ -1953,7 +1953,7 @@ addr,name,level
 0x4a62e4,CPlayerProfileV1::HasRewardMultiplier,documented
 0x4a6334,CPlayerProfileV1::GetRewardMultiplier,documented
 0x4a638c,CPlayerProfileV1::BuyPremiumUpgrade,documented
-0x4a657c,CPlayerProfileV1::SetSpecialties,documented
+0x4a657c,CPlayerProfileV1::SetSubscriptions,documented
 0x4a6598,CPlayerProfileV1::GetQuest,documented
 0x4a6698,CPlayerProfileV1::CountMedals,documented
 0x4a69dc,CPlayerProfileV1::GetMedals,documented
@@ -1970,10 +1970,10 @@ addr,name,level
 0x4a6fe0,CPlayerProfileV1::RemoveQuestState,documented
 0x4a70d8,CPlayerProfileV1::GetQuestState,documented
 0x4a74fc,CPlayerProfileV1::HasSpecialtyUpgrade,documented
-0x4a75f8,CPlayerProfileV1::SetSubscription,documented
+0x4a75f8,CPlayerProfileV1::SetSpecialtyLevel,documented
 0x4a7660,CPlayerProfileV1::SetSpecialtyUpgrade,documented
-0x4a7840,CPlayerProfileV1::HasSubscription,documented
-0x4a786c,CPlayerProfileV1::AddSubscription,documented
+0x4a7840,CPlayerProfileV1::HasSpecialty,documented
+0x4a786c,CPlayerProfileV1::AddSpecialty,documented
 0x4a78e0,CPlayerProfileV1::ClearSpecialtyUpgrades,documented
 0x4a793c,CPlayerProfileV1::CountPop,documented
 0x4a7b78,CPlayerProfileV1::GetAchievement,documented
@@ -2012,8 +2012,8 @@ addr,name,level
 0x4a9104,CPlayerProfileV1::ResetCollectibles,documented
 0x4a916c,CPlayerProfileV1::ClearBloonHunt,documented
 0x4a9194,CPlayerProfileV1::HasBloonHuntReward,documented
-0x4a9358,CPlayerProfileV1::RemoveTimedReward,documented
-0x4a9438,CPlayerProfileV1::GetTimedReward,documented
+0x4a9358,CPlayerProfileV1::RemoveFakeSubscription,documented
+0x4a9438,CPlayerProfileV1::GetFakeSubscription,documented
 0x422e18,COdysseyManager::COdysseyManager,documented
 0x422f3c,SOdysseyReward::~SOdysseyReward,documented
 0x422f60,COdysseyManager::SetSystems,documented
@@ -2190,3 +2190,4 @@ addr,name,level
 0x455600,CObserver<CTrackCompletedEvent>::~CObserver,documented
 0x45563c,CObserver<CTrackCompletedEvent>::~CObserver,documented
 0x455678,CObserver<CTrackCompletedEvent>::On,documented
+0x47dbf0,CPlayerProfileV1::InternalLoad,documented
