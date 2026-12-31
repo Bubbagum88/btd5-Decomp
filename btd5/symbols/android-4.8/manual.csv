@@ -6159,3 +6159,12 @@ addr,name,level
 0x6dc050,CTrackCard::~CTrackCard,documented
 0x6dc090,CTrackCard::~CTrackCard,documented
 0x6dc0d8,CTrackCard::Update,documented
+0x635370,CDailyChallengeScreen::CDailyChallengeScreen,documented
+0x639b18,CDailyChallengeScreen::Uninit,documented
+0x639df8,CDailyChallengeScreen::UpdateFixedStep,documented
+0x63a730,CDailyChallengeScreen::Open,documented
+0x63a998,CDailyChallengeScreen::Shake,documented
+0x63adc8,CDailyChallengeScreen::OnButton,documented
+0x63b570,CDailyChallengeScreen::CloseMenu,documented
+0x63bfa0,CDailyChallengeScreen::Play,documented
+0x638930,CDailyChallengeScreen::PickMap,documented
