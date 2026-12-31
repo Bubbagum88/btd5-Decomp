@@ -15,7 +15,7 @@
 // MATCH 0x77cae0 _Z14GetDeviceModelv
 // MATCH 0x77cc7c _Z11GetBootTimev
 // MATCH 0x77ccf8 _Z16GetSystemVersionv
-// MATCH 0x77cea0 _Z14ShowMessageBoxRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES7_
+// MATCH 0x77cea0 _Z14ShowMessageBoxNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES5_
 // MATCH 0x77cf80 _Z11GetUniqueIDv
 // MATCH 0x77d170 _Z15GetLanguageCodev
 // MATCH 0x77d2e4 _Z19SetScreenCanTimeoutb
@@ -135,12 +135,12 @@ std::string GetSystemVersion() {
   return CSystemInfo::version;
 }
 
-void ShowMessageBox(const std::string &title, const std::string &text) {
+void ShowMessageBox(std::string text, std::string title) {
   JNIEnv *env = GetJNIEnv();
   jobject activity = GetActivity();
   if (!env || !activity) return;
   jmethodID method = env->GetMethodID(env->GetObjectClass(activity), "showMessageBox", "(Ljava/lang/String;Ljava/lang/String;)V");
-  env->CallVoidMethod(activity, method, env->NewStringUTF(title.c_str()), env->NewStringUTF(text.c_str()));
+  env->CallVoidMethod(activity, method, env->NewStringUTF(text.c_str()), env->NewStringUTF(title.c_str()));
 }
 
 std::string GetUniqueID() {

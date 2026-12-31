@@ -16,7 +16,7 @@ void StopSharing();  // 0x77cadc
 std::string GetDeviceModel();  // 0x77cae0
 int64_t GetBootTime();  // 0x77cc7c
 std::string GetSystemVersion();  // 0x77ccf8
-void ShowMessageBox(const std::string &title, const std::string &text);  // 0x77cea0
+void ShowMessageBox(std::string text, std::string title);  // 0x77cea0
 std::string GetUniqueID();  // 0x77cf80
 std::string GetLanguageCode();  // 0x77d170
 void SetScreenCanTimeout(bool can);  // 0x77d2e4
