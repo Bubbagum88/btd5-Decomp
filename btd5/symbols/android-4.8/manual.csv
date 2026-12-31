@@ -6499,3 +6499,9 @@ addr,name,level
 0x6468d0,CDailyRewardPopup::OnButton,documented
 0x646980,CDailyRewardPopup::OnChildScreen,documented
 0x64698c,CCheckAchievementsEvent::~CCheckAchievementsEvent,documented
+0x781b60,GetStringField,ported
+0x783300,MainActivity_nativeGetPublicKey,ported
+0x783324,MainActivity_nativeOnActivityResult,ported
+0x7834cc,MainActivity_nativeDeepLinkURI,ported
+0x7836c0,MainActivity_nativeInputKeyDown,ported
+0x7837f8,MainActivity_nativeInputKeyUp,ported
