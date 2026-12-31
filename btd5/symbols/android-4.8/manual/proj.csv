@@ -2088,3 +2088,4 @@ addr,name,level
 0x82dda8,ScriptingSystem_array_dtor_1,named
 0x82decc,ScriptingSystem_array_dtor_2,named
 0x82dff0,ScriptingSystem_array_dtor_3,named
+0x745360,CreateApp,ported
