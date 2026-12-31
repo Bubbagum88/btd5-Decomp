@@ -13,14 +13,14 @@
 // MATCH 0x75ae98 _ZThn8_N13CBaseKeyboard7OnPasteEPKc
 // MATCH 0x75aeb0 _ZN13CBaseKeyboard6IsOpenEv
 // MATCH 0x75aeb8 _ZN13CBaseKeyboard7CanOpenEv
-// MATCH 0x75aec0 _ZN13CBaseKeyboard9Unknown10Ev
+// MATCH 0x75aec0 _ZN13CBaseKeyboard8IsClosedEv
 // MATCH 0x75aec8 _ZN13CBaseKeyboard7GetRectEv
 // The part of the keyboard that is the same on every system.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "keyboard.h"
 
-CBaseKeyboard::CBaseKeyboard() : listener(0), unknown30(0), unknown34(0), unknown38(0), unknown3c(-1), open(false) {}
+CBaseKeyboard::CBaseKeyboard() : listener(0), unknown30(0), inputType(0), returnKeyType(0), maxCharacters(-1), open(false) {}
 
 CBaseKeyboard::~CBaseKeyboard() {}
 

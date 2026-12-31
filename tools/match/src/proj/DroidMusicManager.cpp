@@ -1,5 +1,4 @@
 // BTD5
-// MATCH 0x784fcc __cxx_global_array_dtor
 // MATCH 0x369520 _ZN5boost2io6detail13call_put_headIcNSt6__ndk111char_traitsIcEEPKcEEvRNS3_13basic_ostreamIT_T0_EEPKv
 // MATCH 0x369524 _ZN5boost2io6detail13call_put_lastIcNSt6__ndk111char_traitsIcEEPKcEEvRNS3_13basic_ostreamIT_T0_EEPKv
 // MATCH 0x3620c4 _ZN5boost6detail15sp_counted_baseD2Ev
@@ -98,7 +97,6 @@
 // MATCH 0x39baf0 _ZN12StringHelper6FormatIPKcS2_EENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_T_T0_
 // MATCH 0x4302a4 _ZNSt6__ndk113__tree_removeIPNS_16__tree_node_baseIPvEEEEvT_S5_
 // MATCH 0x74f01c _ZN7_JNIEnv14CallVoidMethodEP8_jobjectP10_jmethodIDz
-// MATCH 0x7850f0 _GLOBAL__sub_I_DroidMusicManager.cpp
 // MATCH 0x786020 _Z18CreateMusicManagerP11CBaseFileIO
 // MATCH 0x786088 _ZN17DroidMusicManagerD2Ev
 // MATCH 0x7860b4 _ZN17DroidMusicManagerD0Ev

@@ -36,17 +36,19 @@ public:
   virtual void OnKey(const std::string &key, const std::map<unsigned, bool> &keys);  // 0x75ae20
   virtual void OnBackspace();                      // 0x75ae50
   virtual void OnPaste(const char *text);          // 0x75ae80
-  virtual int Unknown10() { return 0; }            // 0x75aec0
+  virtual bool IsClosed() { return false; }        // 0x75aec0
   virtual SKeyboardRect GetRect() {                // 0x75aec8
     SKeyboardRect none = {0, 0, 0, 0};
     return none;
   }
-  virtual void Unknown12() = 0;
+  virtual void ApplyKeyboardCustomisation() = 0;
 
 protected:
   IKeyboardListener *listener;                     // +0x10
   std::string text;                                // +0x18
-  int unknown30, unknown34, unknown38;
-  int unknown3c;                                   // -1
+  int unknown30;
+  int inputType;                                   // +0x34
+  int returnKeyType;
+  int maxCharacters;                               // +0x3c, -1 = any number
   bool open;                                       // +0x40
 };
