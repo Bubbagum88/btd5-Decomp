@@ -21,7 +21,7 @@
 // MATCH 0x87e1c8 _ZL17transitions_pauseP9lua_State
 // MATCH 0x87e224 _ZL17transitions_resetP9lua_State
 // MATCH 0x87e280 _ZL18transitions_resumeP9lua_State
-// NEAR  0x87e584 _ZL14ui_make_buttonP9lua_State
+// MATCH 0x87e584 _ZL14ui_make_buttonP9lua_State
 // MATCH 0x87eb4c _ZL34ui_make_button_with_compoundspriteP9lua_State
 // MATCH 0x87efc8 _ZL16ui_make_compoundP9lua_State
 // MATCH 0x87f37c _ZL19ui_make_quad_buttonP9lua_State
@@ -441,7 +441,7 @@ static int ui_make_button(lua_State *lua) {
   int callback = CheckCallback(lua, 5);
   CInput *input = systems->input;
   CTextureManager *textures = systems->textures;
-  CSpriteButton *button = new CSpriteButton(at, input, name, textures->GetSpriteInfoPtr(texture, sprite), true);
+  CSpriteButton *button = new CSpriteButton(input, name, at, textures->GetSpriteInfoPtr(texture, sprite), true);
   button->AddDelegate(SButtonDelegate(1, SButtonEvent::CLICKED, scene->delegate));
   scene->root->AddChild(button);
   scene->buttons.push_back(button);
@@ -460,7 +460,7 @@ static int ui_make_button_with_compoundsprite(lua_State *lua) {
   luaL_argcheck(lua, lua_iscfunction(lua, 4) || lua_isnil(lua, 4), 4, "not nil or function");
   int callback = CheckCallback(lua, 4);
   CInput *input = systems->input;
-  CCompoundSpriteButton *button = new CCompoundSpriteButton(at, input, name, sprite->def, true);
+  CCompoundSpriteButton *button = new CCompoundSpriteButton(input, name, at, sprite->def, true);
   button->AddDelegate(SButtonDelegate(1, SButtonEvent::CLICKED, scene->delegate));
   scene->root->AddChild(button);
   scene->buttons.push_back(button);
@@ -505,7 +505,7 @@ static int ui_make_quad_button(lua_State *lua) {
   luaL_argcheck(lua, lua_isfunction(lua, 4) || lua_isnil(lua, 4), 4, "not nil or function");
   int callback = CheckCallback(lua, 4);
   CInput *input = systems->input;
-  CColouredButton *button = new CColouredButton(at, size, input, name, false);
+  CColouredButton *button = new CColouredButton(input, name, at, size, false);
   button->AddDelegate(SButtonDelegate(1, SButtonEvent::CLICKED, scene->delegate));
   scene->root->AddChild(button);
   scene->buttons.push_back(button);
