@@ -15,9 +15,9 @@ enum eTextureLoaderEvent {
   TEXTURE_EVENT_5 = 5
 };
 
-class ITextureListener {
+class ITextureLoaderListener {
 public:
-  virtual ~ITextureListener() {}
+  virtual ~ITextureLoaderListener() {}
   virtual void TextureEvent(eTextureLoaderEvent event, CTexture *texture) = 0;
 };
 
@@ -39,8 +39,8 @@ public:
   void TellEvent5(CTexture *texture);                        // 0x84762c
   bool Unload(CTexture *texture);                            // 0x8476e4
   bool HasWork();                                            // 0x8478b4
-  void AddListener(ITextureListener *listener);              // 0x847d38
-  void RemoveListener(ITextureListener *listener);           // 0x847dd0
+  void AddListener(ITextureLoaderListener *listener);              // 0x847d38
+  void RemoveListener(ITextureLoaderListener *listener);           // 0x847dd0
 
 protected:
   void StartThread();                                        // 0x846bec
@@ -51,7 +51,7 @@ protected:
   boost::mutex listenerMutex;               // +0x40
   void *unknown68;
   std::list<CTexture *> queue;              // +0x70
-  std::list<ITextureListener *> listeners;  // +0x88
+  std::list<ITextureLoaderListener *> listeners;  // +0x88
   int unknowna0;
   CBaseFileIO *files;                       // +0xa8
 };

@@ -2,7 +2,7 @@
 #pragma once
 #include "texture_loader.h"
 
-class GLTextureLoader : public ITextureListener {
+class GLTextureLoader : public ITextureLoaderListener {
 public:
   GLTextureLoader();                                                             // 0x7a4128
   virtual ~GLTextureLoader();                                                    // 0x7a4138

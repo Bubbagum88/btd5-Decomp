@@ -31,8 +31,8 @@
 // MATCH 0x847ba4 _ZN5boost6threadC2INS_3_bi6bind_tIvNS_4_mfi3mf0Iv14CTextureLoaderEENS2_5list1INS2_5valueIPS6_EEEEEEEEOT_
 // MATCH 0x847cd0 _ZN14CTextureLoader13OnThreadStartEv
 // MATCH 0x847cd4 _ZN14CTextureLoader11OnThreadEndEv
-// MATCH 0x847d38 _ZN14CTextureLoader11AddListenerEP16ITextureListener
-// MATCH 0x847dd0 _ZN14CTextureLoader14RemoveListenerEP16ITextureListener
+// MATCH 0x847d38 _ZN14CTextureLoader11AddListenerEP16ITextureLoaderListener
+// MATCH 0x847dd0 _ZN14CTextureLoader14RemoveListenerEP16ITextureLoaderListener
 // MATCH 0x847e7c _ZN5boost6detail11thread_dataINS_3_bi6bind_tIvNS_4_mfi3mf0Iv14CTextureLoaderEENS2_5list1INS2_5valueIPS6_EEEEEEED0Ev
 // MATCH 0x847e94 _ZN5boost6detail11thread_dataINS_3_bi6bind_tIvNS_4_mfi3mf0Iv14CTextureLoaderEENS2_5list1INS2_5valueIPS6_EEEEEEE3runEv
 // MATCH 0x847eb0 _ZN5boost6detail20sp_pointer_constructINS0_16thread_data_baseENS0_11thread_dataINS_3_bi6bind_tIvNS_4_mfi3mf0Iv14CTextureLoaderEENS4_5list1INS4_5valueIPS8_EEEEEEEEEEvPNS_10shared_ptrIT_EEPT0_RNS0_12shared_countE
@@ -120,7 +120,7 @@ CTexture *texture = *i;
 }
 }void CTextureLoader::Tell(eTextureLoaderEvent event, CTexture *texture) {
   boost::unique_lock<boost::mutex> lock(listenerMutex);
-  for (std::list<ITextureListener *>::iterator i = listeners.begin(); i != listeners.end(); ++i) (*i)->TextureEvent(event, texture);
+  for (std::list<ITextureLoaderListener *>::iterator i = listeners.begin(); i != listeners.end(); ++i) (*i)->TextureEvent(event, texture);
 }
 
 void CTextureLoader::Load(CTexture *texture) { LoadTexture(texture, files->assets); }
@@ -249,14 +249,14 @@ void CTextureLoader::OnThreadStart() {}
 
 void CTextureLoader::OnThreadEnd() { thread.reset(); }
 
-void CTextureLoader::AddListener(ITextureListener *listener) {
+void CTextureLoader::AddListener(ITextureLoaderListener *listener) {
   boost::unique_lock<boost::mutex> lock(listenerMutex);
   listeners.push_back(listener);
 }
 
-void CTextureLoader::RemoveListener(ITextureListener *listener) {
+void CTextureLoader::RemoveListener(ITextureLoaderListener *listener) {
   boost::unique_lock<boost::mutex> lock(listenerMutex);
-  std::list<ITextureListener *>::iterator i = listeners.begin();
+  std::list<ITextureLoaderListener *>::iterator i = listeners.begin();
   while (i != listeners.end()) {
     if (*i == listener)
       i = listeners.erase(i);
