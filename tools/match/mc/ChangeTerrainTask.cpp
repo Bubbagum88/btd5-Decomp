@@ -17,6 +17,13 @@
 // MATCH 0xa32fec _ZThn416_N18CChangeTerrainTask2OnEP18CTowerSpawnedEventPb
 // MATCH 0xa33034 _ZN18CChangeTerrainTask6UpdateERKf
 // MATCH 0xa3306c _ZN18CChangeTerrainTask6FinishEv
+// MATCH 0x4e69d4 _GLOBAL__sub_I_ChangeTerrainTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
+#include "constants/effect_names.h"
 #include "weapon_task.h"
 #include <algorithm>
 

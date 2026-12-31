@@ -5,6 +5,12 @@
 // MATCH 0xa30a68 _ZN17CAreaOfEffectTaskD0Ev
 // MATCH 0xa30a8c _ZNK17CAreaOfEffectTask5CloneEv
 // MATCH 0xa30a64 _ZN17CAreaOfEffectTask4DrawEv
+// MATCH 0x4e48e8 _GLOBAL__sub_I_AreaOfEffectTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
 #include "weapon_task.h"
 
 CAreaOfEffectTask::CAreaOfEffectTask()

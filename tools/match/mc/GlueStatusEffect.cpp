@@ -10,6 +10,11 @@
 // MATCH 0x9033fc _ZNK17CGlueStatusEffect5CloneEv
 // MATCH 0x9034e8 _ZThn64_N17CGlueStatusEffectD1Ev
 // MATCH 0x90350c _ZThn64_N17CGlueStatusEffectD0Ev
+// MATCH 0x3d44b4 _GLOBAL__sub_I_GlueStatusEffect.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/pixel_formats.h"
 #include <boost/none.hpp>
 #include <boost/system/error_code.hpp>
 #include "status_effect.h"

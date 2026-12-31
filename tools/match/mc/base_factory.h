@@ -67,6 +67,10 @@ public:
     reader.Read(files, "Files");
     for (unsigned i = 0; i < files.size(); ++i) GetInfo(files[i]);
   }
+  ProductType *Make(std::string file) {
+    InfoType *info = GetInfo(file);
+    return info ? Instantiate(info) : 0;
+  }
   void SetFolder(const std::string &f) { folder = f; }
   virtual InfoType *Create(const json_spirit::mObject &object) = 0;
   virtual ProductType *Instantiate(InfoType *info) = 0;

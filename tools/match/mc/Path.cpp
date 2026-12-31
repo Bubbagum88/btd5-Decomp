@@ -9,7 +9,7 @@
 // MATCH 0x90ae10 _ZNK5CPath16GetStartPositionEv
 // MATCH 0x90ae74 _ZNK5CPath11GetPositionERKf
 // MATCH 0x90b240 _ZNK5CPath11GetPositionERKfRK13CPathPosition
-// NEAR  0x90b558 _ZNK5CPath4FindERKfRK13CPathPositionR9PathIndexS6_S6_
+// MATCH 0x90b558 _ZNK5CPath4FindERKfRK13CPathPositionR9PathIndexS6_S6_
 // MATCH 0x90b80c _ZN5CPath8SetNodesERKNSt6__ndk16vectorIiNS0_9allocatorIiEEEE
 #include "path.h"
 #include "logger.h"

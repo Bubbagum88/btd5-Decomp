@@ -1,0 +1,294 @@
+# Start-up functions (_GLOBAL__sub_I_<file>) of files that have no source here yet, or whose source is not
+# tied to its start-up function yet. Their code comes only from the constants of the headers, so the headers
+# in the right order are enough. A line of header names (mc/constants/), then the functions that they give.
+# When a file gets a source, move its address there, with the headers.
+log_channels empty_string
+    0x1d73e0 0x1d97d8 0x1d9a30 0x1d9c88 0x1d9ee0 0x1dbd70 0x1dbfc8 0x1dc220 0x1dcde0 0x1dd038 0x1dd290
+    0x1dd4e8 0x22df34 0x28ac58 0x2dadd0 0x311540 0x38d410 0x3d9d6c 0x5ee9d4 0x5eec2c 0x61f550 0x61f7a8
+    0x62156c 0x623ccc 0x623f24 0x6245e8 0x626cc4 0x626f1c 0x627174 0x6273cc 0x627854 0x6281cc 0x628424
+    0x62972c 0x62aad8 0x62c400 0x62d4e0 0x63106c 0x6312c4 0x632c6c 0x6330f4 0x633a30 0x636a0c 0x63849c
+    0x63b490 0x63efe4 0x63fb98 0x641454 0x6421f8 0x642d7c 0x645b1c 0x645ff4 0x646c60 0x6480f4 0x64834c
+    0x6485a4 0x6487fc 0x64da7c 0x64eb48 0x650704 0x650c80 0x6528ec 0x652de4 0x6534a8 0x65ae30
+log_channels pixel_formats empty_string
+    0x1d77c4 0x3de59c 0x62d7e0
+log_channels pixel_formats empty_string easing_names
+    0x1d7d84 0x1d86f0 0x1d905c 0x29717c 0x30ab44 0x31045c 0x387dfc 0x5197e4 0x51a150 0x523ac4 0x532fac
+    0x58efe8 0x61deb4 0x622788 0x6254bc 0x62bc84 0x62e21c 0x6340e0 0x643d88 0x6464ac 0x64b484 0x64bdf0
+    0x64c75c
+log_channels empty_string pixel_formats easing_names
+    0x1da328 0x1dac90 0x1db5f8 0x1dc668 0x20ab70 0x2296ec 0x25e4c4 0x2c84f0 0x30a1dc 0x310dc8 0x348e88
+    0x3be3c4 0x3d2a9c 0x3d4efc 0x518c4c 0x51ec2c 0x6230f4 0x643420
+log_channels terrain_names empty_string pixel_formats easing_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants
+    0x1e20a8
+pixel_formats log_channels empty_string easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants
+    0x3588b0 0x388f9c 0x40190c
+pixel_formats log_channels empty_string easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants sound_names tutorial_names effect_names
+    0x1f3898
+log_channels empty_string link_error link_names pixel_formats easing_names terrain_names building_kinds territory_colours attack_bonuses timer_kinds game_constants sound_names
+    0x1fce60
+log_channels empty_string link_error link_names
+    0x201208 0x20a394 0x625c38 0x630a80 0x635554 0x6378c4 0x637eb0 0x6386f4 0x63b6e8 0x63dc90 0x63e9f8
+    0x6539e4 0x653fd0 0x6545bc 0x654ba8 0x655194 0x655780 0x655d6c 0x656640 0x656c2c 0x657218 0x657804
+    0x657df0 0x6583dc 0x658c74 0x659260 0x65984c 0x659e38
+pixel_formats log_channels empty_string easing_names link_error link_names terrain_names building_kinds territory_colours attack_bonuses timer_kinds game_constants
+    0x201fe8
+pixel_formats log_channels empty_string link_error link_names easing_names terrain_names building_kinds territory_colours attack_bonuses timer_kinds game_constants tutorial_names
+    0x206318
+log_channels empty_string pixel_formats
+    0x20b390 0x2a8098 0x315b34 0x39aacc 0x3d0508 0x3da06c 0x518698 0x51f44c 0x5242e8 0x624224 0x6429b8
+    0x6478c4 0x647d30 0x6530e4 0x65aa6c 0x65b674
+log_channels empty_string pixel_formats easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants
+    0x20bf48 0x215414 0x2194d8 0x21f1e0 0x223f8c 0x25aa04 0x2748f4 0x27d574 0x2e1e74 0x2ea4a4
+    0x311f8c 0x3166ec 0x35d350 0x39b684 0x3a58ec 0x3a99b0 0x3c7fd4 0x520004 0x579cbc 0x5c0204 0x5e28d4
+    0x5eaa84
+building_kinds log_channels attack_bonuses empty_string pixel_formats easing_names
+    0x20fc98
+log_channels pixel_formats empty_string easing_names terrain_names building_kinds
+    0x21d354
+building_kinds log_channels empty_string pixel_formats easing_names
+    0x222da0
+log_channels empty_string terrain_names pixel_formats link_error link_names easing_names
+    0x227d08
+log_channels empty_string pixel_formats easing_names sound_names
+    0x22e3bc
+pixel_formats log_channels empty_string
+    0x22f704 0x280eec 0x30bd40 0x3d0974 0x3d0df0 0x3d126c 0x3d16e8 0x3d1b64 0x3d32bc 0x3d3bbc 0x3d4038
+    0x3d571c 0x3d5b98 0x3d6014 0x3d6914 0x3d7704 0x3d7b80 0x3d9768 0x62dc58 0x62f458 0x63365c 0x647448
+    0x650330
+log_channels empty_string territory_colours pixel_formats easing_names effect_names
+    0x22fd34
+log_channels empty_string link_error link_names pixel_formats
+    0x2306a8 0x634904
+pixel_formats log_channels empty_string easing_names
+    0x231008 0x3d2128 0x3d6ed8 0x3d85c8 0x3d8f3c 0x620b70 0x621be4 0x6510c8
+log_channels empty_string pixel_formats easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants sound_names
+    0x236090 0x2789f8 0x39f788 0x3bf370 0x3cc0d8
+log_channels pixel_formats empty_string easing_names sound_names link_error link_names building_kinds terrain_names territory_colours attack_bonuses timer_kinds tutorial_names game_constants
+    0x2401fc
+log_channels building_kinds terrain_names easing_names empty_string territory_colours pixel_formats link_error link_names attack_bonuses timer_kinds game_constants
+    0x2455a8
+pixel_formats log_channels empty_string easing_names building_kinds terrain_names attack_bonuses territory_colours link_error link_names game_constants timer_kinds tutorial_names
+    0x2496e0
+log_channels empty_string link_names pixel_formats link_error easing_names terrain_names building_kinds territory_colours attack_bonuses timer_kinds game_constants
+    0x252078
+log_channels empty_string pixel_formats easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants tutorial_names
+    0x2561a0
+log_channels empty_string building_kinds attack_bonuses pixel_formats easing_names territory_colours terrain_names link_error link_names timer_kinds game_constants
+    0x25f430
+log_channels empty_string building_kinds terrain_names easing_names attack_bonuses territory_colours pixel_formats link_error link_names game_constants timer_kinds
+    0x267620
+pixel_formats log_channels empty_string sound_names
+    0x26b020
+log_channels empty_string terrain_names building_kinds pixel_formats easing_names attack_bonuses territory_colours link_error link_names timer_kinds game_constants
+    0x2707e4
+log_channels empty_string pixel_formats easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants sound_names effect_names
+    0x281b10
+pixel_formats log_channels empty_string easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants sound_names
+    0x28eb00 0x439efc
+building_kinds log_channels terrain_names empty_string pixel_formats easing_names territory_colours link_error link_names attack_bonuses timer_kinds game_constants
+    0x29367c
+building_kinds log_channels attack_bonuses pixel_formats empty_string easing_names
+    0x297d78
+log_channels pixel_formats empty_string easing_names building_kinds terrain_names attack_bonuses territory_colours link_error link_names timer_kinds game_constants
+    0x299384 0x31a7b0
+building_kinds log_channels terrain_names territory_colours empty_string pixel_formats easing_names link_error link_names attack_bonuses timer_kinds game_constants
+    0x29f110
+building_kinds log_channels terrain_names
+    0x2a2db8
+building_kinds log_channels terrain_names easing_names pixel_formats empty_string attack_bonuses territory_colours link_error link_names
+    0x2ad7cc
+building_kinds log_channels terrain_names easing_names empty_string territory_colours pixel_formats link_error link_names attack_bonuses timer_kinds tutorial_names game_constants
+    0x2b01a4
+building_kinds log_channels empty_string terrain_names territory_colours pixel_formats link_error link_names attack_bonuses easing_names timer_kinds game_constants tutorial_names
+    0x2b4a80
+building_kinds log_channels terrain_names attack_bonuses empty_string territory_colours pixel_formats link_error link_names easing_names timer_kinds game_constants
+    0x2bd430
+log_channels empty_string building_kinds attack_bonuses pixel_formats link_error link_names
+    0x2c105c
+log_channels effect_names pixel_formats empty_string easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants
+    0x2c3b98
+log_channels empty_string easing_names
+    0x2c75f0 0x2c7d1c 0x3918d0 0x62f974 0x63f5b4
+log_channels empty_string easing_names pixel_formats
+    0x2c8e58 0x2c97c0 0x360e10
+log_channels empty_string easing_names pixel_formats terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants
+    0x2cb0c8
+log_channels empty_string territory_colours pixel_formats easing_names terrain_names building_kinds link_error link_names attack_bonuses timer_kinds game_constants effect_names
+    0x2d7430
+log_channels empty_string link_error link_names pixel_formats easing_names
+    0x2e06e8 0x63c87c
+log_channels empty_string pixel_formats link_error link_names easing_names building_kinds attack_bonuses terrain_names territory_colours timer_kinds game_constants
+    0x2e5f38
+log_channels empty_string terrain_names pixel_formats easing_names
+    0x2f2340
+log_channels empty_string terrain_names pixel_formats easing_names territory_colours
+    0x2f3c68
+log_channels terrain_names empty_string territory_colours pixel_formats easing_names building_kinds link_error link_names attack_bonuses timer_kinds game_constants
+    0x2fabe8
+log_channels terrain_names
+    0x2fe798 0x309144
+log_channels territory_colours terrain_names empty_string building_kinds attack_bonuses pixel_formats link_error link_names game_constants easing_names timer_kinds
+    0x2ffe34
+pixel_formats log_channels empty_string terrain_names territory_colours
+    0x303b60
+log_channels pixel_formats empty_string easing_names territory_colours terrain_names building_kinds link_error link_names attack_bonuses timer_kinds game_constants effect_names
+    0x3054f8
+pixel_formats log_channels empty_string easing_names effect_names
+    0x30b4cc
+log_channels easing_names empty_string pixel_formats terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants tutorial_names
+    0x31e90c
+log_channels empty_string easing_names pixel_formats link_error territory_colours terrain_names link_names building_kinds attack_bonuses timer_kinds game_constants sound_names
+    0x3236ac
+log_channels empty_string easing_names pixel_formats link_error territory_colours terrain_names link_names building_kinds attack_bonuses timer_kinds game_constants
+    0x328c14
+log_channels easing_names empty_string
+    0x331568 0x352d68 0x6492a8
+log_channels pixel_formats empty_string easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants
+    0x332348 0x36e5d4 0x3967d4 0x3dac24 0x44c400 0x468064 0x484134 0x524ea0 0x581ef0
+log_channels pixel_formats empty_string easing_names link_names terrain_names building_kinds territory_colours link_error attack_bonuses timer_kinds game_constants
+    0x33a740
+log_channels pixel_formats empty_string easing_names building_kinds terrain_names territory_colours link_error link_names attack_bonuses timer_kinds
+    0x33e808
+pixel_formats log_channels empty_string easing_names territory_colours terrain_names building_kinds game_constants
+    0x345c1c
+log_channels easing_names empty_string pixel_formats terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants sound_names
+    0x349e34 0x4d251c
+log_channels pixel_formats empty_string easing_names building_kinds terrain_names territory_colours link_error link_names attack_bonuses timer_kinds game_constants
+    0x34e9b0
+log_channels easing_names pixel_formats empty_string
+    0x35249c 0x382e9c 0x383810 0x38cc8c 0x64ab10 0x64d0c8
+log_channels easing_names empty_string terrain_names building_kinds link_error link_names pixel_formats territory_colours attack_bonuses timer_kinds tutorial_names game_constants sound_names
+    0x361dfc
+log_channels easing_names empty_string pixel_formats building_kinds terrain_names territory_colours link_error link_names attack_bonuses timer_kinds
+    0x3671ec
+log_channels easing_names pixel_formats empty_string terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants sound_names
+    0x369a58 0x37e924
+log_channels easing_names pixel_formats empty_string terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants
+    0x372698 0x37675c 0x37a820
+log_channels easing_names empty_string pixel_formats
+    0x384184
+log_channels easing_names empty_string pixel_formats building_kinds terrain_names territory_colours link_error link_names attack_bonuses timer_kinds sound_names
+    0x385134
+log_channels empty_string pixel_formats easing_names building_kinds terrain_names attack_bonuses territory_colours link_error link_names timer_kinds game_constants
+    0x38de5c
+pixel_formats log_channels empty_string easing_names territory_colours terrain_names building_kinds link_error link_names attack_bonuses timer_kinds game_constants
+    0x3926a8
+log_channels empty_string territory_colours pixel_formats easing_names
+    0x3ad4c0
+pixel_formats log_channels empty_string building_kinds terrain_names attack_bonuses territory_colours link_error link_names easing_names timer_kinds game_constants
+    0x3b2674
+log_channels empty_string terrain_names territory_colours pixel_formats link_error link_names building_kinds attack_bonuses easing_names timer_kinds game_constants
+    0x3e3288 0x3eb4dc 0x3ef5e4 0x4059d0 0x409ad8 0x4127e0 0x420520 0x431c80 0x4482f8 0x4504c4 0x4589bc
+    0x461734 0x470d34 0x47971c 0x47d824 0x4881f8 0x48e9f8 0x4976fc 0x49b804 0x4b7d20
+log_channels empty_string terrain_names territory_colours pixel_formats link_error link_names building_kinds attack_bonuses easing_names timer_kinds game_constants effect_names
+    0x3f8b78 0x4bff50
+log_channels empty_string terrain_names territory_colours pixel_formats link_error link_names building_kinds attack_bonuses easing_names timer_kinds game_constants sound_names
+    0x40dc20 0x49f94c 0x4a6d58
+log_channels pixel_formats empty_string easing_names building_kinds terrain_names territory_colours link_error link_names attack_bonuses timer_kinds game_constants sound_names
+    0x416928
+log_channels empty_string terrain_names territory_colours pixel_formats link_error link_names building_kinds attack_bonuses easing_names timer_kinds
+    0x41b4d0 0x41dcf8 0x46583c
+log_channels empty_string easing_names terrain_names territory_colours building_kinds game_constants attack_bonuses pixel_formats link_error link_names timer_kinds
+    0x424628
+log_channels empty_string terrain_names territory_colours pixel_formats link_error link_names building_kinds attack_bonuses easing_names timer_kinds game_constants sound_names tutorial_names
+    0x4287b0
+log_channels pixel_formats empty_string easing_names link_error link_names terrain_names territory_colours building_kinds attack_bonuses timer_kinds game_constants
+    0x42db8c
+log_channels empty_string terrain_names territory_colours pixel_formats link_error link_names building_kinds attack_bonuses easing_names timer_kinds game_constants sound_names effect_names
+    0x45cb20
+pixel_formats log_channels empty_string easing_names building_kinds terrain_names attack_bonuses territory_colours link_error link_names sound_names game_constants timer_kinds
+    0x46c168
+log_channels empty_string terrain_names territory_colours pixel_formats link_error link_names building_kinds attack_bonuses easing_names timer_kinds game_constants tutorial_names
+    0x474e7c
+log_channels pixel_formats empty_string easing_names terrain_names territory_colours link_error link_names building_kinds attack_bonuses timer_kinds
+    0x48192c
+log_channels pixel_formats empty_string terrain_names territory_colours link_error link_names building_kinds attack_bonuses easing_names
+    0x48c298
+log_channels pixel_formats empty_string building_kinds terrain_names easing_names territory_colours link_error link_names attack_bonuses timer_kinds game_constants sound_names
+    0x492b40
+pixel_formats log_channels empty_string easing_names terrain_names territory_colours link_error link_names building_kinds attack_bonuses timer_kinds
+    0x4a450c
+log_channels easing_names empty_string pixel_formats terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants effect_names sound_names
+    0x4c8d4c
+log_channels easing_names empty_string pixel_formats terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants
+    0x4d7098
+log_channels terrain_names easing_names empty_string pixel_formats building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants
+    0x4db15c
+building_kinds log_channels terrain_names easing_names empty_string pixel_formats territory_colours link_error link_names attack_bonuses timer_kinds game_constants
+    0x4df234
+log_channels pixel_formats empty_string easing_names effect_names link_error territory_colours terrain_names link_names building_kinds attack_bonuses timer_kinds game_constants
+    0x51b0dc
+log_channels pixel_formats empty_string easing_names link_error link_names
+    0x528b90
+log_channels pixel_formats empty_string easing_names link_error territory_colours terrain_names link_names building_kinds attack_bonuses timer_kinds game_constants
+    0x529eb8 0x56a95c
+pixel_formats log_channels empty_string easing_names link_error link_names
+    0x52d9c4 0x64f754
+log_channels pixel_formats empty_string easing_names link_error timer_kinds terrain_names building_kinds territory_colours link_names attack_bonuses game_constants tutorial_names
+    0x52ed2c
+log_channels empty_string terrain_names territory_colours pixel_formats link_error link_names building_kinds attack_bonuses easing_names timer_kinds tutorial_names game_constants sound_names effect_names
+    0x543fc0
+log_channels pixel_formats empty_string easing_names timer_kinds building_kinds terrain_names territory_colours link_error link_names attack_bonuses tutorial_names game_constants
+    0x549424
+log_channels pixel_formats empty_string easing_names timer_kinds terrain_names territory_colours link_error link_names building_kinds attack_bonuses tutorial_names game_constants
+    0x54dd44
+log_channels pixel_formats empty_string easing_names link_names building_kinds terrain_names territory_colours link_error attack_bonuses timer_kinds tutorial_names game_constants effect_names sound_names
+    0x5526a8
+log_channels pixel_formats empty_string easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants tutorial_names
+    0x557aec
+log_channels pixel_formats empty_string easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants tutorial_names effect_names
+    0x55c3ac
+log_channels empty_string link_error link_names pixel_formats easing_names building_kinds terrain_names territory_colours attack_bonuses timer_kinds tutorial_names game_constants sound_names
+    0x560ce8
+log_channels pixel_formats empty_string easing_names timer_kinds terrain_names building_kinds territory_colours link_error link_names attack_bonuses game_constants tutorial_names
+    0x5660cc
+log_channels pixel_formats empty_string easing_names timer_kinds building_kinds terrain_names
+    0x56e88c
+log_channels empty_string effect_names pixel_formats easing_names link_error territory_colours terrain_names link_names building_kinds attack_bonuses timer_kinds game_constants
+    0x57dd9c
+log_channels pixel_formats empty_string easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants effect_names
+    0x594044 0x598168 0x5b33b4 0x5bc0fc 0x5ef694 0x5fcdd0 0x600ef4 0x613254
+log_channels empty_string pixel_formats easing_names timer_kinds link_error territory_colours terrain_names link_names building_kinds attack_bonuses game_constants sound_names
+    0x59c2b0
+log_channels pixel_formats empty_string easing_names timer_kinds terrain_names territory_colours link_error link_names building_kinds attack_bonuses game_constants sound_names
+    0x5a0ec0 0x5a5aa0
+log_channels pixel_formats empty_string easing_names timer_kinds link_error terrain_names building_kinds territory_colours link_names attack_bonuses game_constants sound_names
+    0x5aa680
+log_channels pixel_formats empty_string easing_names timer_kinds link_error territory_colours terrain_names link_names building_kinds attack_bonuses game_constants effect_names
+    0x5af234
+log_channels pixel_formats empty_string easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants effect_names sound_names
+    0x5b7518 0x605058
+log_channels empty_string link_error pixel_formats easing_names terrain_names building_kinds territory_colours link_names attack_bonuses timer_kinds game_constants
+    0x5c42c8
+log_channels pixel_formats empty_string easing_names timer_kinds terrain_names building_kinds territory_colours link_error link_names attack_bonuses game_constants
+    0x5c8388
+log_channels pixel_formats empty_string easing_names timer_kinds
+    0x5cbedc
+log_channels pixel_formats empty_string easing_names timer_kinds terrain_names territory_colours link_error link_names building_kinds attack_bonuses
+    0x5ccf18
+log_channels pixel_formats empty_string easing_names timer_kinds link_error territory_colours terrain_names link_names building_kinds attack_bonuses game_constants sound_names
+    0x5cf76c
+log_channels pixel_formats empty_string easing_names link_error sound_names terrain_names building_kinds territory_colours link_names attack_bonuses timer_kinds game_constants tutorial_names
+    0x5d8974
+pixel_formats log_channels empty_string easing_names building_kinds terrain_names territory_colours link_error link_names attack_bonuses timer_kinds sound_names game_constants
+    0x5ddd3c
+pixel_formats log_channels empty_string easing_names building_kinds terrain_names territory_colours link_error link_names attack_bonuses timer_kinds game_constants
+    0x5e6998
+log_channels pixel_formats empty_string easing_names link_error territory_colours terrain_names link_names building_kinds attack_bonuses timer_kinds game_constants effect_names
+    0x5f37b8 0x609c3c
+log_channels empty_string pixel_formats easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants sound_names effect_names tutorial_names
+    0x5f79bc
+pixel_formats log_channels empty_string easing_names terrain_names building_kinds territory_colours link_error link_names attack_bonuses timer_kinds game_constants sound_names effect_names tutorial_names
+    0x60de40
+log_channels empty_string link_error pixel_formats easing_names
+    0x636e54
+log_channels empty_string link_error
+    0x637618 0x63e27c 0x653738 0x6589c8
+log_channels empty_string link_names
+    0x638ce0 0x639280 0x639820 0x639dc0 0x63a360 0x63aef0 0x65a424
+pixel_formats log_channels
+    0x63fe98
+log_channels pixel_formats empty_string easing_names link_names link_error
+    0x640470
+log_channels easing_names
+    0x648b9c 0x649c0c

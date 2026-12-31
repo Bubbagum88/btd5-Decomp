@@ -3,6 +3,11 @@
 // MATCH 0xa3f9ac _ZN23CRemoveStatusEffectTask4FireEP6CBloon4Vec2S2_
 // MATCH 0xa3fa28 _ZN23CRemoveStatusEffectTaskD0Ev
 // MATCH 0xa3fa4c _ZNK23CRemoveStatusEffectTask5CloneEv
+// MATCH 0x510974 _GLOBAL__sub_I_RemoveStatusEffectTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
 #include "weapon_task.h"
 #include "math_helper.h"
 

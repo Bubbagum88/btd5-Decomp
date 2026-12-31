@@ -1,12 +1,27 @@
 // Fires at a random place around a point: at the track, where a tower fits, or anywhere.
 // MATCH 0xa3e8fc _ZN15CRandomFireTaskC2Ev
-// NEAR  0xa3e958 _ZN15CRandomFireTask12RandomOffsetEf
+// MATCH 0xa3e958 _ZN15CRandomFireTask12RandomOffsetEf
 // NEAR  0xa3eb80 _ZN15CRandomFireTask5ShootEv
 // MATCH 0xa3ea8c _ZN15CRandomFireTask4FireEP6CBloon4Vec2S2_
 // MATCH 0xa3f0c4 _ZN15CRandomFireTask6UpdateERKf
 // MATCH 0xa3f13c _ZN15CRandomFireTaskD0Ev
 // MATCH 0xa3f160 _ZNK15CRandomFireTask5CloneEv
 // MATCH 0xa3f1e0 _ZN15CRandomFireTask9GetTargetEv
+// MATCH 0x508534 _GLOBAL__sub_I_RandomFireTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
+#include "constants/effect_names.h"
+#include "constants/link_error.h"
+#include "constants/territory_colours.h"
+#include "constants/terrain_names.h"
+#include "constants/link_names.h"
+#include "constants/building_kinds.h"
+#include "constants/attack_bonuses.h"
+#include "constants/timer_kinds.h"
+#include "constants/game_constants.h"
 #include "weapon_task.h"
 #include "math_helper.h"
 #include "path_manager.h"

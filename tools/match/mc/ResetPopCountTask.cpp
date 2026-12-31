@@ -4,6 +4,11 @@
 // MATCH 0xa3fdf0 _ZN18CResetPopCountTaskD0Ev
 // MATCH 0xa3fe14 _ZNK18CResetPopCountTask5CloneEv
 // MATCH 0xa3fe6c _ZN18CResetPopCountTask4FireEP6CBloon4Vec2S2_
+// MATCH 0x511764 _GLOBAL__sub_I_ResetPopCountTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
 #include "weapon_task.h"
 
 CResetPopCountTask::CResetPopCountTask() {}

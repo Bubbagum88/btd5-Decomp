@@ -19,5 +19,6 @@
 -funwind-tables
 -fstack-protector          # CaptureXP 0x68173c takes addresses of locals but has no canary
 -fvisibility=hidden
+-g                         # changes some instruction schedules in this clang; the start-up functions 0x4f774c, 0x2561a0 need it
 -DNDEBUG                   # boost::shared_ptr::operator-> has no null check (OwnsTile 0x715124)
 -fno-strict-aliasing       # vector<int>::push_back reloads the end pointer after the store (AddOwnedTile 0x714f30)

@@ -3,6 +3,10 @@
 // MATCH 0x7ea1fc _ZN5CCity14StartMVMBattleE9GridPointii
 // MATCH 0x8618ac _Z21TerrainTypeFromStringRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
 // SYM 0x15bc120 g_terrainStatics
+// MATCH 0x2f5454 _GLOBAL__sub_I_BattleLookup.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/terrain_names.h"
 #include "battle_setup.h"
 
 // The statics of the original's file, which the compiler merged into one block. Filled by a static constructor.

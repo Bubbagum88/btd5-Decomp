@@ -5,7 +5,7 @@
 // MATCH 0x85805c _ZN12CRulesWriter3SetERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
 // MATCH 0x858110 _ZN12CRulesWriter3SetERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
 // MATCH 0x8581d0 _ZN12CRulesWriter3SetERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEf
-// NEAR  0x858280 _ZN12StringHelper6FormatIfEENSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES7_T_
+// MATCH 0x858280 _ZN12StringHelper6FormatIfEENSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES7_T_
 // MATCH 0x858684 _ZN12CRulesWriter6AppendERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x8586f0 _ZN12CRulesWriter9EndObjectEv
 // MATCH 0x85873c _ZN12CRulesWriter3EndEv
@@ -13,6 +13,11 @@
 // MATCH 0x8587e8 _ZN12CRulesWriter10AddToArrayERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x858884 _ZN12CRulesWriter8EndArrayEv
 // MATCH 0x858894 _ZNK12CRulesWriter5ParseEv
+// MATCH 0x2e98ec _GLOBAL__sub_I_RulesWriter.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/pixel_formats.h"
 #include "rules_writer.h"
 #include "string_helper.h"
 

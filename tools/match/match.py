@@ -205,6 +205,8 @@ def check_refs(obj, allsyms, relocs, orig, addr, img):
             if not ok:
                 errs.append('+%#x: constant %s+%#x differs from %#x' % (i, name, at, tgt))
         if not const or r['type'] != 3 and not name.startswith('.L'):
+            if r['bind'] == 0 and r['name'].startswith(('__cxx_global_', '_MergedGlobals')):
+                name = '.' + name        # every file has its own
             refs.append((name, tgt if isinstance(tgt, str) else tgt - add))
     return refs, errs
 
@@ -238,6 +240,72 @@ def compare(obj, img, addr, sym):
     return bad, len(code), refs, errs
 
 
+def startup_parts(obj, addr, sym):
+    """The other functions of the file's start-up code: (address, symbol), when `sym` is at addr.
+    The linker keeps the section whole, so their places are known."""
+    syms = [s for s in obj.symbols() if s['type'] == 2 and s['shndx']]
+    main = [s for s in syms if s['name'] == sym]
+    if not main:
+        return []
+    m = main[0]
+    return [(addr - m['value'] + s['value'], s['name']) for s in sorted(syms, key=lambda s: s['value'])
+            if s['shndx'] == m['shndx'] and s is not m]
+
+
+def read_startup(path):
+    """startup.txt: a line of header names, then the indented addresses of the files that have just those."""
+    groups = []
+    for line in open(path):
+        line = line.split('#', 1)[0]
+        if not line.strip():
+            continue
+        if line[0].isspace():
+            groups[-1][1].extend(int(x, 16) for x in line.split())
+        else:
+            groups.append((line.split(), []))
+    return groups
+
+
+def check_startup(cc, flags, img, sizes, path, srcdir, td, verbose):
+    """Files with no source here yet: only the start-up code that their headers give them."""
+    from concurrent.futures import ThreadPoolExecutor
+    groups = read_startup(path)
+
+    def build(k):
+        src = os.path.join(td, 'startup%d.cpp' % k)
+        with open(src, 'w') as f:
+            f.write('#include <boost/system/error_code.hpp>\n')
+            for h in groups[k][0]:
+                f.write('#include "constants/%s.h"\n' % h)
+        compile_src(cc, flags + ['-iquote', srcdir], src, src + '.o')
+        return Elf(src + '.o')
+
+    mac_env()
+    n = good = size = 0
+    with ThreadPoolExecutor(os.cpu_count()) as ex:
+        for k, obj in enumerate(ex.map(build, range(len(groups)))):
+            sym = '_GLOBAL__sub_I_startup%d.cpp' % k
+            for addr in groups[k][1]:
+                places = {}
+                for at, name in startup_parts(obj, addr, sym) + [(addr, sym)]:
+                    n += 1
+                    bad, sz, refs, errs = compare(obj, img, at, name)
+                    for r, tgt in refs:
+                        if r.startswith('.') and places.setdefault(r, tgt) != tgt:
+                            errs.append('%s is %#x and %#x' % (r, places[r], tgt))
+                    if sizes.get(at, sz) != sz:
+                        errs.append('size is %d in functions.csv' % sizes[at])
+                    if bad or errs:
+                        print('DIFF    %#x %s %s %s' % (at, name, groups[k][0], errs or '%d words differ' % len(bad)))
+                        continue
+                    good += 1
+                    size += sz
+                    if verbose:
+                        print('START   %#x %d' % (at, sz))
+    print('%d/%d start-up functions of files without a source match, %d bytes' % (good, n, size))
+    return good == n
+
+
 def objdump(path, start, size, reloc=False):
     cmd = ['llvm-objdump', '-d', '--no-show-raw-insn', '--start-address=%#x' % start,
            '--stop-address=%#x' % (start + size), path]
@@ -262,6 +330,8 @@ def main():
     ap.add_argument('--so')
     ap.add_argument('--cc')
     ap.add_argument('--diff', action='store_true', help='print side-by-side asm for mismatches')
+    ap.add_argument('--startup', action='store_true', help='check startup.txt, and only the sources named')
+    ap.add_argument('--list', action='store_true', help='with startup.txt: print every function')
     ap.add_argument('--syms', action='store_true', help='print every address the relocations give')
     a = ap.parse_args()
     global MAC_BUILT
@@ -273,6 +343,10 @@ def main():
     srcdir = os.path.join(HERE, g['src'])
     srcs = a.srcs or sorted(os.path.join(srcdir, f) for f in os.listdir(srcdir)
                             if f.endswith(('.cpp', '.c')))
+    startup = os.path.join(srcdir, 'startup.txt')
+    with_startup = a.startup or not a.srcs and os.path.exists(startup)
+    if a.startup:
+        srcs = a.srcs
     sizes = {}
     csvp = os.path.join(HERE, g['functions'])
     if os.path.exists(csvp):
@@ -306,7 +380,10 @@ def main():
                 bad, n = compare(obj, img, addr, sym)[:2]
                 print('NEAR    %#x %-50s %s' % (addr, sym, n if bad is None else
                                                 '%4d bytes, %d words differ' % (n, len(bad))))
-            for addr, sym in targets_of(src):
+            targets = targets_of(src)
+            for addr, sym in [t for t in targets if t[1].startswith('_GLOBAL__sub_I_')]:
+                targets += startup_parts(obj, addr, sym)
+            for addr, sym in targets:
                 total += 1
                 bad, n, refs, errs = compare(obj, img, addr, sym)
                 if bad is None:
@@ -337,11 +414,12 @@ def main():
                 ok += 1
                 size_ok += n
                 print('MATCH   %#x %-50s %4d bytes' % (addr, sym, n))
+        fine = not with_startup or check_startup(cc, flags, img, sizes, startup, srcdir, td, a.list)
     if a.syms:
         for sym, (tgt, where) in sorted(known.items(), key=lambda k: k[1][0]):
             print('%#x,%s,%s' % (tgt, sym, where))
     print('%d/%d functions match, %d bytes' % (ok, total, size_ok))
-    return 0 if ok == total else 1
+    return 0 if ok == total and fine else 1
 
 
 if __name__ == '__main__':

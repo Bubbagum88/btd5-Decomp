@@ -8,6 +8,20 @@
 // MATCH 0xa36944 _ZN17CDamageSpreadTask6UpdateERKf
 // MATCH 0xa36948 _ZN17CDamageSpreadTask4DrawEv
 // MATCH 0xa3694c _ZN17CDamageSpreadTaskD0Ev
+// MATCH 0x4f3c4c _GLOBAL__sub_I_DamageSpreadTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
+#include "constants/terrain_names.h"
+#include "constants/building_kinds.h"
+#include "constants/territory_colours.h"
+#include "constants/link_error.h"
+#include "constants/link_names.h"
+#include "constants/attack_bonuses.h"
+#include "constants/timer_kinds.h"
+#include "constants/game_constants.h"
 #include <algorithm>
 #include "weapon_task.h"
 

@@ -9,6 +9,12 @@
 // MATCH 0xa3b3e4 _ZN14CMultiFireTask6UpdateERKf
 // MATCH 0xa3b4b8 _ZN14CMultiFireTask10NextTargetEv
 // MATCH 0xa3b8a4 _ZN14CMultiFireTask9GetTargetEv
+// MATCH 0x4fa7b4 _GLOBAL__sub_I_MultiFireTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
 #include "movement.h"
 
 unsigned NextHitId();                        // 0xa3be8c

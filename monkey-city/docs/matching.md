@@ -1,8 +1,9 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-30: 1844 functions (535.1 KB) match byte for byte, and 5,671
-library functions are identified. Tool: `tools/match/` (shared with BTD5, see
+and headers. Status 2026-12-30: 1,863 game functions (555.8 KB) match byte for byte, and 5,671
+library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
+apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
 ## Toolchain (verified)
@@ -31,6 +32,7 @@ library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 | `-O3` | more template instances found at -O3 than at -O2 (123 against 108 with the r12b headers) |
 | no fp contraction | `CaptureCash` 0x6817e0 keeps `fmul` + `fadd` (this clang's default) |
 | `-fvisibility=hidden` | calls between game functions are direct, not through the PLT |
+| `-g` | this clang counts debug notes when it decides how to schedule a short block, so code compiled without `-g` differs: the start-up functions 0x4f774c and 0x2561a0, `CMap::LoadMarkers` 0x7bae88 and others. Nothing that matched without it changed |
 | `-DNDEBUG` | `boost::shared_ptr::operator->` has no null check (`OwnsTile` 0x715124) |
 | `-fno-strict-aliasing` | `vector::push_back` reloads the end pointer after storing the element (`AddOwnedTile` 0x714f30) |
 | frame pointer kept | prologues set `x29` (default for this target) |
@@ -60,7 +62,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `SetupTileBattle.cpp`, `ContestedManager.cpp`, `BattleLookup.cpp`, `RulesWriter.cpp` | everything a tile battle starts with ([special-battles.md](special-battles.md)), the JSON rules it writes |
 | `BuildTowerPool.cpp`, `BuildingLookup.cpp`, `ResearchDone.cpp`, `BuildingDone.cpp` | which towers a battle offers; what happens when a building, repair, resource upgrade, bloon research or tower upgrade is finished |
 | `SkipBattle.cpp`, `TileReward.cpp`, `SpecialItems.cpp` | skipping a battle, paying the reward, the items of chests and their bonuses |
-| `TowerFactory.cpp`, `Factories.cpp`, `BaseFactory.cpp`, `BloonAbilityFactory.cpp` | towers, bloons and abilities from their files ([loaders.md](loaders.md)) |
+| `TowerFactory.cpp`, `Factories.cpp`, `BaseFactory.cpp`, `BloonAbilityFactory.cpp` | towers, bloons and abilities from their files ([loaders.md](loaders.md)), making and upgrading towers ([upgrades.md](upgrades.md)) |
 | `JsonReader.cpp`, `JsonPropertyReader.cpp`, `FlagStringConvertor.cpp` | `JSON_PropertyReader`: values by name or index, with adjustments put on top |
 | `StatusEffect.cpp`, `StatusEffects.cpp`, `BeeSting.cpp`, `NapalmStatusEffect.cpp`, `StunStatusEffect.cpp`, `DazeStatusEffect.cpp`, `ContestedTerritoryStatusEffect.cpp`, `CrippleMOABEffect.cpp`, `DamageMultiplierStatusEffect.cpp`, `GlueStatusEffect.cpp`, `IceStatusEffect.cpp`, `ModifySpeedStatusEffect.cpp`, `MoveOnCurveStatusEffect.cpp`, `MoveToPathStatusEffect.cpp` | what a shot leaves on a bloon ([status-effects.md](status-effects.md)) |
 | `RegenStatusEffect.cpp`, `ShredBloon.cpp`, `VacStatusEffect.cpp`, `WeaponStatusEffect.cpp`, `ViralFrostStatusEffect.cpp` | regrow, Bloonchipper, vacuum, effects that fire weapons, viral frost |
@@ -77,42 +79,36 @@ Same logic, not the same bytes yet (`NEAR`):
 
 | Function | Words that differ |
 |---|---|
-| `BloonstoneSkipCost` 0x6815d8 | 5 of 72, scheduling |
 | `CRoundGeneratorV2::GenerateRound` 0x84b2f8 | 51 of 2,257, order of instructions and choice of registers in 4 places |
 | `CRoundGeneratorV2::ParseGeneratorXML` 0x8443fc | 2 of 2,710, one swapped pair before the call of `std::sort` |
 | `SetupTileBattle` 0xa67370 | same steps and frame; in the first half some values are in other registers or on the stack, the second half is identical |
 | `ContestedManager::GetRoundsToBeat` 0x732bc0 | the original loads one pointer again |
-| `FinishRepair` 0x77c904 | 14 of 189, order of the first instructions |
-| `StringHelper::Format<float>` 0x858280 | order of instructions for the static error text |
 | `Perlin::Perlin` 0x85ad30 | 11 of 159, when the generator's log flag is loaded |
 | `CTerrainGenStep_Specials::Place` 0x868d34 | 178 of 325, shape of the loop that tests for free tiles of a large special |
 | `CContestedTerritoryStatusEffect::OnApply` 0x901264 | 7, two stack slots are swapped |
 | `CBezierCurve::GetPoint` 0xb1c664, `Build` 0xb1c6f4 | 2 and 8, order of instructions |
 | `ReportEvent::Add` 0x8a8b30, 0x8a8d7c | about 40, order in which temporary strings are destroyed |
-| `CRegenStatusEffect::Update` 0x905c18, `CPath::Find` 0x90b558 | 1 each |
+| `CRegenStatusEffect::Update` 0x905c18 | 1 |
 | `CViralFrostStatusEffect::Fire` 0x908764, `CAreaOfEffectTask::Fire` 0xa303f8 | 3 and 4 |
-| `CRandomFireTask::RandomOffset` 0xa3e958 | 8, when one float is turned into an integer |
 | `CBloon::Update` 0x77a148, `ApplyStatus` 0x779d08, `MoveAlongPath` 0x77a3e8, `TakeDamage` 0x77a6d0 | 5, 27, 73 and 254 |
 | `CBloonTargetingFilter::Get` 0x76cac8 | 23 |
 | `CReturnToSenderMovement::Update` 0xa49618 | order of blocks, one pointer kept in a register |
 | `CBloonManager::GetBloonsInRange` 0x708278 | 11, choice of registers in the counting loop |
 | `CBloonFactory::SpawnCopy` 0x6c1a48, `AddAbilities` 0x6c20ac | 17 and 8, two swapped registers; when the boss level is widened |
 | `BossHealth` 0x70f23c, `CShieldAbility::Update` 0x8fcdd0 | order of instructions |
-| `CCollectableTask` 0xa3375c, 0xa33a20, `CTextEffectTask` 0xa413b4, `CLaunchAircraftTask` 0xa3940c, `CChangeTerrainTask` 0xa32d38 | order of loads, registers |
+| `CCollectableTask` 0xa3375c, 0xa33a20, `CTextEffectTask` 0xa413b4, `CChangeTerrainTask` 0xa32d38 | order of loads, registers |
 | `CHarpoon::Fire` 0xa38af8, `CChainWeaponTask::Update` 0xa31e54, `CRBELimitedProjectile::Clone` 0xa3e158 | order of loads or blocks |
 | `CSacrificeTask::EnableWeapons` 0xa40a04, `CApplyTowerModifierTask::Fire` 0xa2f2ac | 2 and 1 |
 | `CRandomFireTask::Shoot` 0xa3eb80 | 14, two registers swapped, direction of one counter |
 | `CWeapon::GetMuzzle` 0x8ead78, `Fire` 0x8eae8c, `CEventManager::Send` 0xbaf478 | 6 and 4; order of instructions |
-| `CSparseGraphHelper::Load` 0xa44df8 | 5, when the y of a point is loaded |
 | `CBloonSpawnedEventWeaponTask::On` 0xa30f14 (thunk) | 52, how `this` is adjusted |
 | `CBaseTower::~CBaseTower` 0x878c10, `TowerModifiers::SkipsFirstFrame` 0x8801e8 | 29, one extra test before a loop; 17, order of blocks |
 | `CTowerManager::IsAt` 0x76d65c, `DeleteRemoved` 0x76dfd4, `OnTouch` 0x76ef84 | 2, 1 and 9 |
 | `CMapMask::IsAll` 0x908fd4, 0x9091e8, `IsAny` 0x90942c, 0x90963c, `CAreaMapMaskModifier::Touches` 0x909e90 | 59, 66, 43, 33 and 5 |
 | `CWeaponFactory` constructor 0x68a330 | 912, 8 bytes longer |
 | `CBloonAbilityFactory::Create` 0x6bf674 | 27, when a list is cleared |
-| `CTowerFactory::LoadSprites` 0x6e74fc | its static string sits in a block with those of functions that aren't written yet |
-| `AABoundingBox2D::GetScaled` 0xb5bc84 | 41, four products that our build does as one vector |
-| `CMap::GetBounds` 0x7ba6a4, `LoadDefinition` 0x7ba8a0, `LoadMarkers` 0x7bae88 | 1, 14 and 568 of 910 |
+| `CMap::GetBounds` 0x7ba6a4, `LoadDefinition` 0x7ba8a0 | 1 and 14 |
+| `CTowerFactory::Instantiate` 0x6e7d80 | same instructions, 24 bytes longer: copies between registers and the order of blocks |
 
 Seen on the way:
 - `CountBuiltBuildings` 0x715648 has a bug. In its second list (city state +0x128) it compares
@@ -300,6 +296,24 @@ What usually decided the last differing words:
 - **`cmp w,#1` in the landing pads** with an empty handler: there is a `try` around the body.
 - **Statics in functions** share one block per file. Their offsets are right only when all functions with statics are there.
 - **`std::pair`** members are always inlined, a struct's own copy constructor isn't.
+- **Functions in headers.** If two functions differ only in extra loads of a string's fields after a call, the original saw that
+  the string isn't kept: the function that returns it has its body in the header (`FlagStringConvertor`).
+- **Order of blocks.** When only a frame base register or the order of a few stores differs, swap the branches of an `if`.
+- **By value through a getter.** `std::vector<T> all(t->list)` and `all = t->GetList()` compute the end differently. An inline
+  function that takes its argument by value puts the temporaries at the top of the frame.
+- **`static` or not.** A `static` variable sits in the file's block of constants, a global one after it.
+
+## Start-up code
+Nearly every file of the game has a function that fills the constants of the headers it includes (`_GLOBAL__sub_I_<file>`), at
+0x1d6650-0x65c000. That is 4.7 MB, more than a third of the binary's code. The headers are in `tools/match/mc/constants/`: log channels,
+texture formats, easing curves, terrains, special items, building kinds, sounds, tutorial steps and 30 protected numbers.
+
+- `mc/startup.txt` lists the files that have nothing of their own there, with their headers in order. `match.py` checks them
+  together with the small functions that free the lists. Of about 568 files it covers 416; 45 more have their start-up function in their source, and 107 have constants of their own and are left.
+- **The order of these functions is the order in which the files were linked**, and that is also the order of their code. So the
+  list shows where each file begins, how many files there are between two known ones, and what they include. 35 of them in a row
+  are the weapon tasks, in alphabetical order.
+- A source that has its start-up function also gets the right addresses for its statics.
 
 ## Library code
 `tools/match/libfind.py` compiles nothing itself: it takes object files, masks the
@@ -331,7 +345,7 @@ done: the game's copy is a newer version, and functions that throw hold its line
 ## What is left
 | Part | Functions | Bytes |
 |---|---|---|
-| Static initialisers and import code, 0x1d6650-0x65c000 | 4,682 | 4.7 MB |
+| Start-up and import code, 0x1d6650-0x65c000 (3.65 MB of it done) | 4,682 | 4.7 MB |
 | Game, engine and template code, 0x65c000-0xcd0000 | 18,171 | 6.7 MB |
 | Third-party code not identified yet, 0xcd0000+ | 2,900 | 1.2 MB |
 

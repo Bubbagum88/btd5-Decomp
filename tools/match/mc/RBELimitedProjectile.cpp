@@ -11,6 +11,20 @@
 // MATCH 0xa3e3c8 _ZN21CRBELimitedProjectile3HitEP6CBloon
 // MATCH 0xa3e5e4 _ZN21CRBELimitedProjectile6FinishEv
 // MATCH 0xa3e768 _Z11CountBloonsP13CBloonFactoryPK10SBloonInfo
+// MATCH 0x504454 _GLOBAL__sub_I_RBELimitedProjectile.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/pixel_formats.h"
+#include "constants/easing_names.h"
+#include "constants/terrain_names.h"
+#include "constants/building_kinds.h"
+#include "constants/territory_colours.h"
+#include "constants/link_error.h"
+#include "constants/link_names.h"
+#include "constants/attack_bonuses.h"
+#include "constants/timer_kinds.h"
+#include "constants/game_constants.h"
 #include "weapon_task.h"
 #include "game_rules.h"
 #include "movement.h"

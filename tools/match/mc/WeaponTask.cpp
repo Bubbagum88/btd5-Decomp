@@ -7,6 +7,11 @@
 // MATCH 0xa42b84 _ZN11CWeaponTaskD0Ev
 // MATCH 0xa42ba8 _ZN11CWeaponTask5SetUpEPS_
 // MATCH 0xa42c38 _ZNK11CWeaponTask13CanTargetCamoEv
+// MATCH 0x51822c _GLOBAL__sub_I_WeaponTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/pixel_formats.h"
 #include "movement.h"
 
 CWeaponTask::CWeaponTask()

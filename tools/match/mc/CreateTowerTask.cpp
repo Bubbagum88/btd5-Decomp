@@ -11,6 +11,20 @@
 // MATCH 0xa35dd0 _ZN16CCreateTowerTask6UpdateERKf
 // MATCH 0xa35e68 _ZN16CCreateTowerTask6FireAtERK4Vec2
 // MATCH 0xa35fa8 _ZNK16CCreateTowerTask5CloneEv
+// MATCH 0x4efb88 _GLOBAL__sub_I_CreateTowerTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
+#include "constants/terrain_names.h"
+#include "constants/building_kinds.h"
+#include "constants/territory_colours.h"
+#include "constants/link_error.h"
+#include "constants/link_names.h"
+#include "constants/attack_bonuses.h"
+#include "constants/timer_kinds.h"
+#include "constants/game_constants.h"
 #include "weapon_task.h"
 #include "tower_manager.h"
 #include "track_screen.h"

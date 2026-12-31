@@ -112,9 +112,39 @@ public:
   void AddMade();                                  // 0x7042a8
   CPath *MakePath();                               // 0x704454
 };
-struct UpgradeChoice {
-  UpgradeChoice(unsigned p, unsigned l) : path(p), level(l) {}
-  unsigned path, level;
+// What a player who has Monkey Knowledge gets, by the kind of tower.
+struct Knowledge {
+  enum { kRanks = 15 };
+  struct Kind {
+    char pad0[0x24];
+    unsigned id;                      // +0x24, for GetKnowledgeRank
+    CTowerTargetingFilter filter;     // +0x28
+    CTargetingFilter *filters[kRanks];  // +0x60, null = all towers of the kind
+    std::vector<TowerModifier> modifiers[kRanks];  // +0xd8, by rank
+    struct {
+      TowerModifier *modifier;
+      int every;
+    } shots[kRanks];                  // +0x240, for the main weapon, every n-th shot
+  };
+  char pad0[0x10];
+  boost::unordered_map<std::string, Kind> kinds;   // +0x10
+};
+// What the file of an upgrade holds.
+struct SUpgradeInfo {
+  json_spirit::mObject tower, weapon;           // what changes
+  std::vector<json_spirit::mObject> weapons;    // +0x30
+  char pad48[0x18];
+  bool changesTower, changesWeapon, changesWeapons;  // +0x60
+  bool forAircraft;                             // +0x63, that the tower made
+};
+class CUpgradeFactory : public CBaseFactory<std::map<std::string, SUpgradeInfo>, std::map<std::string, SUpgradeInfo> > {
+public:
+  virtual std::map<std::string, SUpgradeInfo> *Create(const json_spirit::mObject &object);
+  virtual std::map<std::string, SUpgradeInfo> *Instantiate(std::map<std::string, SUpgradeInfo> *info);
+  SUpgradeInfo &Get(std::string file, std::string name) {
+    std::map<std::string, SUpgradeInfo> *info = GetInfo(file);
+    return info->find(name)->second;
+  }  // 0x6ef878
 };
 class CTowerFactory : public CBaseFactory<STowerInfo, CBaseTower>, public CFlagStringConvertor {
 public:
@@ -127,7 +157,17 @@ public:
   virtual void KeepShared();                       // 0x6ec674
   virtual void ForgetShared();                     // 0x6ec680
 
-  CBaseTower *Make(std::string type);              // 0x6efee0
+  CWeapon *AddWeapon(STowerInfo *info, CBaseTower *t, std::string type, std::string name, unsigned slot, bool on);  // 0x6e8a60
+  CBaseTower *MakeAircraft(CBaseTower *t, std::string type, std::string name);  // 0x6e8d30
+  bool IsPro(unsigned long type) const;            // 0x6ecdb8
+  unsigned long GetNonProVersion(unsigned long type) const;  // 0x6ece54, in the binary
+  void UpgradeWeapons(CBaseTower *t, const json_spirit::mObject &changes, const unsigned &path, int slot);  // 0x6ef9a0, slot below 0 = those that it names
+  void UpgradeTower(CBaseTower *t, STowerInfo *info, const std::string &name, SUpgradeInfo &u);  // 0x6ede54
+  const std::string &GetUpgradeName(unsigned long type, const UpgradeChoice &u) {
+    STowerInfo *d = GetDefinition(type);
+    if (d && d->Has(u)) return d->upgrades[u.path][u.level];
+    return unknownc0;
+  }
   void FindSprites(std::vector<SSpriteInfo *> &out, const std::vector<std::string> &names, const char *sheet);  // 0x6e7374
   void LoadSprites(const json_spirit::mObject &object, STowerInfo *info);  // 0x6e74fc
   STowerInfo *GetDefinition(unsigned long type);   // 0x694c38

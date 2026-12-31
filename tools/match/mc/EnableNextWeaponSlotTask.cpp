@@ -4,6 +4,11 @@
 // MATCH 0xa382b4 _ZN25CEnableNextWeaponSlotTaskD0Ev
 // MATCH 0xa382d8 _ZNK25CEnableNextWeaponSlotTask5CloneEv
 // MATCH 0xa38358 _ZN25CEnableNextWeaponSlotTask4FireEP6CBloon4Vec2S2_
+// MATCH 0x4f8a98 _GLOBAL__sub_I_EnableNextWeaponSlotTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
 #include "weapon_task.h"
 
 CEnableNextWeaponSlotTask::CEnableNextWeaponSlotTask() : wraps(false), disablesThis(false) {}

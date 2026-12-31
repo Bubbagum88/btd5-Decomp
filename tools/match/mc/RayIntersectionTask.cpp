@@ -5,6 +5,12 @@
 // MATCH 0xa3f6dc _ZN20CRayIntersectionTaskD0Ev
 // MATCH 0xa3f700 _ZNK20CRayIntersectionTask5CloneEv
 // MATCH 0xa3f6d8 _ZN20CRayIntersectionTask4DrawEv
+// MATCH 0x50c084 _GLOBAL__sub_I_RayIntersectionTask.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/pixel_formats.h"
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/easing_names.h"
 #include "weapon_task.h"
 
 CRayIntersectionTask::CRayIntersectionTask() {}

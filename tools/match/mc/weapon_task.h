@@ -859,6 +859,7 @@ public:
   virtual SWeaponInfo *Create(const json_spirit::mObject &object);
   virtual CWeapon *Instantiate(SWeaponInfo *info);
 
+  void ApplyUpgrade(CWeapon *weapon, const json_spirit::mObject &changes, unsigned path);      // 0x7018a4, in the binary
   const SWeaponInfo *Find(const unsigned long &type, const int &level);                 // 0x6f7f5c
   // The tasks under `task` in the weapon's tree.
   void GetTasks(const CWeapon *weapon, std::vector<CWeaponTask *> &out);                       // 0x6f759c

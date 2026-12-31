@@ -15,6 +15,12 @@
 // MATCH 0xa38dac _ZN8CHarpoon6ArriveEv
 // MATCH 0xa38f20 _ZN8CHarpoon6UpdateERKf
 // MATCH 0xa39088 _ZN8CHarpoon9GetTargetEv
+// MATCH 0x4f94d8 _GLOBAL__sub_I_Harpoon.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/pixel_formats.h"
+#include "constants/easing_names.h"
 #include "weapon_task.h"
 #include "math_helper.h"
 #include "movement.h"

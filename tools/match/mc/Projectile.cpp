@@ -28,6 +28,21 @@
 // MATCH 0xa39018 _ZN11CProjectile12SetDirectionE4Vec2
 // MATCH 0xa3907c _ZNK11CProjectile12GetDirectionEv
 // MATCH 0xa3be8c _Z9NextHitIdv
+// MATCH 0x4ff87c _GLOBAL__sub_I_Projectile.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/pixel_formats.h"
+#include "constants/easing_names.h"
+#include "constants/territory_colours.h"
+#include "constants/terrain_names.h"
+#include "constants/building_kinds.h"
+#include "constants/link_error.h"
+#include "constants/link_names.h"
+#include "constants/attack_bonuses.h"
+#include "constants/timer_kinds.h"
+#include "constants/game_constants.h"
+#include "constants/sound_names.h"
 #include "logger.h"
 #include "movement.h"
 
@@ -35,7 +50,7 @@ void PlaySound(int id);                       // 0x768c0c
 float ToAngle(Vec2 v);                        // 0xca64ec, degrees
 Vec2 FromAngle(float degrees, float length);  // 0xca6524
 
-static unsigned lastHitId;
+unsigned lastHitId;
 unsigned NextHitId() { return ++lastHitId; }
 
 #define PROJECTILE_FIELDS \

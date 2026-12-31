@@ -10,6 +10,11 @@
 // MATCH 0x903c30 _ZNK16CIceStatusEffect5CloneEv
 // MATCH 0x903cf4 _ZThn56_N16CIceStatusEffectD1Ev
 // MATCH 0x903d18 _ZThn56_N16CIceStatusEffectD0Ev
+// MATCH 0x3d4934 _GLOBAL__sub_I_IceStatusEffect.cpp
+#include <boost/system/error_code.hpp>
+#include "constants/log_channels.h"
+#include "constants/empty_string.h"
+#include "constants/pixel_formats.h"
 #include <boost/none.hpp>
 #include <boost/system/error_code.hpp>
 #include "status_effect.h"
