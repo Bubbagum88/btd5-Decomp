@@ -1,4 +1,8 @@
 // BTD5
+// MATCH 0x58da28 __cxx_global_array_dtor
+// MATCH 0x58dc70 __cxx_global_array_dtor.45
+// MATCH 0x58db4c __cxx_global_array_dtor.25
+// MATCH 0x58defc __cxx_global_array_dtor.50
 // MATCH 0x58df6c _GLOBAL__sub_I_ForwardMovement.cpp
 // MATCH 0x58e538 _ZN16CForwardMovementC2Ev
 // MATCH 0x58e58c _ZN16CForwardMovementD2Ev

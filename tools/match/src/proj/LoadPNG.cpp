@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x89f378 __cxx_global_array_dtor
 // MATCH 0x89f49c _GLOBAL__sub_I_LoadPNG.cpp
 // MATCH 0x89f5fc _Z14png_error_funcP14png_struct_defPKc
 // MATCH 0x89f630 _Z13png_read_funcP14png_struct_defPhm

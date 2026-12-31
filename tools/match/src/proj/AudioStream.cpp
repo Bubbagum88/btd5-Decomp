@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x78ddb4 __cxx_global_array_dtor
 // MATCH 0x78ded8 _GLOBAL__sub_I_AudioStream.cpp
 // MATCH 0x78e014 _ZN13CAudioChannelD2Ev
 // MATCH 0x78e018 _ZN13CAudioChannelD0Ev

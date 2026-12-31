@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x76e964 __cxx_global_array_dtor
 // MATCH 0x361b8c _ZN5boost16exception_detail20copy_boost_exceptionEPNS_9exceptionEPKS1_
 // MATCH 0x36205c _ZN5boost16exception_detail10clone_baseD2Ev
 // MATCH 0x362060 _ZN5boost16exception_detail10clone_baseD0Ev

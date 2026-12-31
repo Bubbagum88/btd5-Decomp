@@ -1,4 +1,6 @@
 // BTD5
+// MATCH 0x8213b0 __cxx_global_array_dtor
+// MATCH 0x8214d4 __cxx_global_array_dtor.23
 // MATCH 0x8215f8 _GLOBAL__sub_I_PixelConversion.cpp
 // MATCH 0x821858 _ZN16PIXEL_CONVERSION13ConvertPixelsEPv12ePixelFormatS1_jj
 // MATCH 0x821c30 _ZN16PIXEL_CONVERSION11ToGreyAlphaEPvS0_jjb

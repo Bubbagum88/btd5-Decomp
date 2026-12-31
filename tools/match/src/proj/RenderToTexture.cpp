@@ -1,6 +1,6 @@
 // BTD5
-// MATCH 0x36c170 _ZNSt6__ndk127__tree_balance_after_insertIPNS_16__tree_node_baseIPvEEEEvT_S5_
-// MATCH 0x4302a4 _ZNSt6__ndk113__tree_removeIPNS_16__tree_node_baseIPvEEEEvT_S5_
+// MATCH 0x829e14 __cxx_global_array_dtor
+// MATCH 0x829f38 __cxx_global_array_dtor.25
 // MATCH 0x82a05c _GLOBAL__sub_I_RenderToTexture.cpp
 // NEAR  0x82a2dc _ZN16CRenderToTexture8InstanceEv
 // MATCH 0x82a324 _ZN16CRenderToTexture17CreateFrameBufferEP17SFrameBufferSetup

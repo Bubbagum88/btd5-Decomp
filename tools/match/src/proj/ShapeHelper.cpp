@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x760b48 __cxx_global_array_dtor
 // MATCH 0x760c6c _GLOBAL__sub_I_ShapeHelper.cpp
 // NEAR  0x760da8 _Z14BoxMeetsCircleRK15AABoundingBox2DRK16BoundingCircle2D
 // NEAR  0x760f40 _Z15LineMeetsCircleRK4Vec2S1_bS1_RKfRNSt6__ndk16vectorIS_NS4_9allocatorIS_EEEE

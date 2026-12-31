@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x595134 __cxx_global_array_dtor
 // MATCH 0x595258 _GLOBAL__sub_I_WeaponTaskMovement.cpp
 // MATCH 0x595394 _ZN19CWeaponTaskMovementC2ERKi
 // MATCH 0x5953ac _ZN19CWeaponTaskMovementD2Ev

@@ -1,4 +1,10 @@
 // BTD5
+// MATCH 0x4b1f14 __cxx_global_array_dtor.23
+// MATCH 0x4b2038 __cxx_global_array_dtor.45
+// MATCH 0x4b1df0 __cxx_global_array_dtor
+// MATCH 0x4b22c4 __cxx_global_array_dtor.50
+// MATCH 0x4b2b88 _ZNSt6__ndk16vectorIiNS_9allocatorIiEEED2Ev
+// MATCH 0x4b2ba0 _ZNSt6__ndk16vectorI12CBezierCurveNS_9allocatorIS1_EEED2Ev
 // MATCH 0x3610bc _ZN23CBasePositionableObject7HitTestE4Vec2f
 // MATCH 0x3610f0 _ZN23CBasePositionableObject6MoveToE4Vec3
 // MATCH 0x361100 _ZN23CBasePositionableObject6MoveToE4Vec2

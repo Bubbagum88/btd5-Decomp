@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x79c484 _ZNSt6__ndk114__split_bufferIN11CFilePolicy6SPlaceERNS_9allocatorIS2_EEED2Ev
 // MATCH 0x79bc54 _ZN11CFilePolicyC2Ev
 // MATCH 0x79bc88 _ZN11CFilePolicy9AddFolderE11eFileFolder
 // MATCH 0x79bdd4 _ZNSt6__ndk16vectorIN11CFilePolicy6SPlaceENS_9allocatorIS2_EEE6insertENS_11__wrap_iterIPKS2_EEOS2_

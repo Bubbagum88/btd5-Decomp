@@ -1,4 +1,6 @@
 // BTD5
+// MATCH 0x81f43c __cxx_global_array_dtor
+// MATCH 0x81f560 __cxx_global_array_dtor.35
 // MATCH 0x81f7ec _GLOBAL__sub_I_ParticleEmitter.cpp
 // MATCH 0x81fc08 _ZN16CParticleEmitterC2ERK4Vec2P11SSpriteInfoP15SCompoundSprite
 // MATCH 0x81fda4 _ZN16CParticleEmitterD2Ev

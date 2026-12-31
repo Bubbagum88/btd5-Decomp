@@ -1,4 +1,6 @@
 // BTD5
+// MATCH 0x8482a8 __cxx_global_array_dtor
+// MATCH 0x8483cc __cxx_global_array_dtor.25
 // MATCH 0x8484f0 _GLOBAL__sub_I_JPNGTextures.cpp
 // MATCH 0x848770 _Z15LoadJPNGTextureP11CBaseFileIORKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEPiSA_Pj
 //

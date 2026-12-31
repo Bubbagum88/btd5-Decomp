@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x74b61c __cxx_global_array_dtor
 // MATCH 0x36c170 _ZNSt6__ndk127__tree_balance_after_insertIPNS_16__tree_node_baseIPvEEEEvT_S5_
 // MATCH 0x74422c _ZNSt6__ndk16__treeINS_12__value_typeIjPNS_6vectorIP9SKeyframeNS_9allocatorIS4_EEEEEENS_19__map_value_compareIjS9_NS_4lessIjEELb1EEENS5_IS9_EEE7destroyEPNS_11__tree_nodeIS9_PvEE
 // MATCH 0x74b740 _GLOBAL__sub_I_AnimationSystem.cpp

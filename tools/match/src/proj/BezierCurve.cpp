@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x704cc0 __cxx_global_array_dtor
 // MATCH 0x704de4 _GLOBAL__sub_I_BezierCurve.cpp
 // MATCH 0x704f20 _ZN12CBezierCurveC2Ev
 // MATCH 0x704f3c _ZN12CBezierCurveC2ERK4Vec2S2_S2_S2_

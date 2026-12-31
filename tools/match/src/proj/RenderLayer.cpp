@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x8261a4 __cxx_global_array_dtor
 // MATCH 0x8262c8 _GLOBAL__sub_I_RenderLayer.cpp
 // MATCH 0x826428 _ZN12CRenderLayerC2Ev
 // MATCH 0x826490 _ZN12CRenderLayerD2Ev

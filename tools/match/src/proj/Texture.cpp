@@ -1,4 +1,6 @@
 // BTD5
+// MATCH 0x845ac0 __cxx_global_array_dtor
+// MATCH 0x845be4 __cxx_global_array_dtor.23
 // MATCH 0x845d08 _GLOBAL__sub_I_Texture.cpp
 // MATCH 0x845f88 _ZN8CTextureC2Ev
 // MATCH 0x845fe4 _ZN8CTextureD2Ev

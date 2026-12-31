@@ -1,4 +1,8 @@
 // BTD5
+// MATCH 0x58f880 __cxx_global_array_dtor
+// MATCH 0x58f9a4 __cxx_global_array_dtor.25
+// MATCH 0x58fac8 __cxx_global_array_dtor.45
+// MATCH 0x590aac _ZNSt6__ndk113__vector_baseI12CBezierCurveNS_9allocatorIS1_EEED2Ev
 // MATCH 0x4b4f74 _ZNSt6__ndk114__split_bufferI12CBezierCurveRNS_9allocatorIS1_EEED2Ev
 // MATCH 0x4b4fe0 _ZNSt6__ndk16vectorI12CBezierCurveNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 // MATCH 0x58fd54 _GLOBAL__sub_I_MotionCurveMovement.cpp

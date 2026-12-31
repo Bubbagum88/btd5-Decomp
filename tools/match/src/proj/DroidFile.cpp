@@ -1,4 +1,6 @@
 // BTD5
+// MATCH 0x77d3ec __cxx_global_array_dtor
+// MATCH 0x77d86c _ZN5boost10shared_ptrI17CFilePlatformDataED2Ev
 // MATCH 0x3620e4 _ZN5boost6detail15sp_counted_base7destroyEv
 // MATCH 0x77d510 _GLOBAL__sub_I_DroidFile.cpp
 // MATCH 0x77d670 _ZN11CBaseFileIO5CFileC2EPv

@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x7d9508 __cxx_global_array_dtor
 // MATCH 0x7d962c _GLOBAL__sub_I_Matrix.cpp
 // MATCH 0x7d9768 _ZN6MatrixC2Ei
 // MATCH 0x7d97a4 _ZN6Matrix11SetIdentityEv

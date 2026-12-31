@@ -27,6 +27,8 @@ public:
   bool littleEndian;  // +0x18
 };
 
+enum eWAVFormat { WAV_NONE, WAV_PCM, WAV_FLOAT = 3 };
+
 class CWAVData {
 public:
   CWAVData();                           // 0x87abf0
@@ -36,7 +38,7 @@ public:
 
   int32 formatSize;      // +0x8
   int16 format;          // +0xc, 1 = whole numbers, 3 = floats
-  int32 audioFormat;     // +0x10, the same as an int
+  eWAVFormat audioFormat;  // +0x10
   uint16 channels;       // +0x14
   int32 sampleRate;      // +0x18
   int32 bytesPerSecond;  // +0x1c

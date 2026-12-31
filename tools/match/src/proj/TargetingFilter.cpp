@@ -1,4 +1,7 @@
 // BTD5
+// MATCH 0x4386a4 __cxx_global_array_dtor
+// MATCH 0x4387c8 __cxx_global_array_dtor.23
+// MATCH 0x4388ec __cxx_global_array_dtor.45
 // MATCH 0x438b78 _GLOBAL__sub_I_TargetingFilter.cpp
 // NEAR  0x4390bc _ZNK21CBloonTargetingFilter3GetEPKvi
 // MATCH 0x439168 _ZNK21CTowerTargetingFilter3GetEPKvi

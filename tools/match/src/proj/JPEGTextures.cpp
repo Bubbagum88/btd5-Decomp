@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x848a14 __cxx_global_array_dtor
 // MATCH 0x848b38 _GLOBAL__sub_I_JPEGTextures.cpp
 // MATCH 0x848c98 _Z15LoadJPEGTextureP11CBaseFileIORKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEER11CFilePolicyPiSC_Pj
 // MATCH 0x849054 _ZL7OnErrorP18jpeg_common_struct

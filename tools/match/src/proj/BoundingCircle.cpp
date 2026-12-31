@@ -1,5 +1,5 @@
 // BTD5
-// MATCH 0x746164 _ZN21CBoundingGeometryBaseD2Ev
+// MATCH 0x75fe54 __cxx_global_array_dtor
 // MATCH 0x75ff78 _GLOBAL__sub_I_BoundingCircle.cpp
 // MATCH 0x7600b4 _ZN16BoundingCircle2DC2ERKfS1_S1_
 // MATCH 0x7600dc _ZN16BoundingCircle2D9GetScaledE4Vec2P21CBoundingGeometryBase

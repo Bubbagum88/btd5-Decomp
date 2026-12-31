@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x8375ec __cxx_global_array_dtor
 // MATCH 0x362c14 _ZN11SSpriteInfoD2Ev
 // MATCH 0x837710 _GLOBAL__sub_I_SpriteInfo.cpp
 // NEAR  0x837870 _Z16CreateSpriteInfoffff4Vec2S_S_jj

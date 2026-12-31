@@ -1,4 +1,6 @@
 // BTD5
+// MATCH 0x70c720 __cxx_global_array_dtor
+// MATCH 0x70c844 __cxx_global_array_dtor.25
 // MATCH 0x70c968 _GLOBAL__sub_I_SpatialHashing.cpp
 // MATCH 0x70cbe8 _ZN15CSpatialHashingC2Ei
 // MATCH 0x70cc88 _ZN15CSpatialHashing5SplitEP13PartitionCelli

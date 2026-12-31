@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x825e24 __cxx_global_array_dtor
 // MATCH 0x825f48 _GLOBAL__sub_I_RenderBatch.cpp
 // MATCH 0x8260a8 _ZN12IRenderBatchC2EPK14SVertexElementii
 // MATCH 0x8260dc _ZN12IRenderBatchD2Ev

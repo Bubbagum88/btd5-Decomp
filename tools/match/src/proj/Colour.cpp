@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x87986c __cxx_global_array_dtor
 // MATCH 0x879990 _GLOBAL__sub_I_Colour.cpp
 // MATCH 0x879acc _ZN4Vec49TransformERK6Matrix
 // MATCH 0x879af4 _ZN7CColourC2Ev

@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x8277c0 __cxx_global_array_dtor
 // MATCH 0x8278e4 _GLOBAL__sub_I_RenderQueue.cpp
 // MATCH 0x827a44 _ZN12CRenderQueue8InstanceEv
 // MATCH 0x827aa0 _ZN12CRenderQueueC2Ev

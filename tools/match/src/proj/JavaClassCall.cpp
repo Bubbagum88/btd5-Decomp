@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x7b5310 __cxx_global_array_dtor
 // MATCH 0x7b5434 _GLOBAL__sub_I_JavaClassCall.cpp
 // MATCH 0x7b5570 _ZN10CJavaClass4CallERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_Pvz
 // MATCH 0x7b576c _ZN10CJavaClass4CallERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_Pbz

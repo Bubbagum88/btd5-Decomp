@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x8788c4 __cxx_global_array_dtor
 // MATCH 0x8789e8 _GLOBAL__sub_I_ByteSwap.cpp
 // MATCH 0x878b48 _Z9SwapBytesPhjj
 //

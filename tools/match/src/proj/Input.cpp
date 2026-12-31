@@ -1,4 +1,6 @@
 // BTD5
+// MATCH 0x7aecb4 __cxx_global_array_dtor
+// MATCH 0x7af274 _ZNSt6__ndk110__list_impIP14IInputListenerNS_9allocatorIS2_EEED2Ev
 // MATCH 0x7aedd8 _GLOBAL__sub_I_Input.cpp
 // MATCH 0x7aef14 _ZN6CInputC2Ev
 // NEAR  0x7af008 _ZN6CInput5ResetEv

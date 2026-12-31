@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x820f60 __cxx_global_array_dtor
 // MATCH 0x821084 _GLOBAL__sub_I_ParticleModifiers.cpp
 // MATCH 0x8211e4 _ZN9PARTICLES13CFadeWithGrav6UpdateERKdPNS_9CParticleE
 // MATCH 0x82124c _ZN9PARTICLES13CSnowModifier6UpdateERKdPNS_9CParticleE

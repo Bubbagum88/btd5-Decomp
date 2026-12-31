@@ -1,4 +1,7 @@
 // BTD5
+// MATCH 0x58e948 __cxx_global_array_dtor
+// MATCH 0x58ea6c __cxx_global_array_dtor.25
+// MATCH 0x58eb90 __cxx_global_array_dtor.45
 // MATCH 0x3d1344 _ZN16CTargetingFilterC2ERKS_
 // MATCH 0x58ee1c _GLOBAL__sub_I_GoToTargetMovement.cpp
 // MATCH 0x58f360 _ZN19CGoToTargetMovementC2Ev
