@@ -2,6 +2,18 @@
 
 Source: `tools/match/src/screen/TrackSelectionScreen.cpp`. Addresses are image offsets. Names of members are guesses unless noted.
 
+## Setting the screen up (`Init`, 0x6de544)
+- With no data it is the single-player list. `SCoopTrackSelectData` switches to co-op and `coop_tracklist.json`. `CTrackSelectData`
+  says which map to start on, which medals were just won and which event reward to animate.
+- Of Crucible, Mix N Match and Bloonvasion only one entry is added, in that order of preference, and never in co-op. The list still
+  starts on the first normal map when no map was asked for, unless profile +0x198 (seen tips) has bit 0x1000.
+- Coming from the Preferred Monkey or Monkey Team buttons, it starts on that event's map if it isn't done, and turns mastery off.
+- Not in co-op either: the mastery switch (locked until profile `masteryPacks` isn't 0) and the boss, hunt, Preferred Monkey and Monkey Team buttons.
+- The collectibles button shows in co-op only when the event has `canShowInCoop`.
+- The bloon hunt button also needs profile rank >= the event's `rankUnlock`.
+
+For the debug app: the `!coop` tests here are the only thing that keeps the event entries and buttons out of the co-op list.
+
 ## Which seasonal buttons are live (`UpdateTimers`, 0x6ea79c)
 It runs every 60 s, or every 1 s once any shown time is under an hour. "Now" is the server time (`CServerTime::Now`).
 - **Boss**: while `CBossManager::IsWaiting` the button counts down to profile +0x560; otherwise to that time + the attack's length

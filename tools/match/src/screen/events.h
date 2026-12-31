@@ -17,6 +17,7 @@ struct Vec2 {
   }
   Vec2 operator*(float k) const { return Vec2(x * k, y * k); }
   Vec2 operator+(const Vec2 &o) const { return Vec2(x + o.x, y + o.y); }
+  Vec2 operator+(float k) const { return Vec2(x + k, y + k); }
   float x, y;
 };
 typedef Vec2 CVec2;  // the name in the game's own messages

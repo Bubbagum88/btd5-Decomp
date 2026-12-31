@@ -107,9 +107,10 @@ public:
 // The sign with the name of the pack of maps, the same as on the towers' buildings.
 class CBuildingName : public CTextObject {
 public:
-  CBuildingName(CGameSystemPointers *s, Vec2 at, SSpriteInfo *info, const boost::shared_ptr<CFont> &font, const std::string &text);  // 0x4cd734, not traced
+  CBuildingName(boost::shared_ptr<CFont> font, class CTransitions *transitions, float unknown);  // 0x4cd734
   virtual ~CBuildingName();
   void Hide();                                     // 0x4cdb44
+  void HideLetters();                              // 0x4cd9ec, scales them to 0; name is a guess
   void Show();                                     // 0x4ce044
   void SetName(const std::string &name);           // 0x4ce2ac
   bool IsHidden();                                 // 0x4cd8f0, names are guesses from here on
@@ -120,6 +121,7 @@ public:
   char pad1a8[0x1e8 - 0x1a8];
   bool IsFading() const { return !transitions.empty() && transitions[0] != -1; }
   std::vector<int> transitions;                    // +0x1e8
+  void *unknown200;
 };
 struct SRect {
   bool Contains(const Vec2 &at) const {
@@ -136,6 +138,8 @@ struct SRect {
 // The panel with the medals.
 class CStatsPanel {
 public:
+  CStatsPanel(CGameSystemPointers *s, CBaseScreen *screen);  // 0x51b7ac
+  void Create(boost::shared_ptr<CFont> font, boost::shared_ptr<CFont> small, const std::vector<Vec3> &colours);  // 0x51c5cc, name is a guess
   virtual ~CStatsPanel();
   struct SPercents { int packs[5]; };
   void SetPercents(const SPercents &p);            // 0x51b910, names are guesses
@@ -147,6 +151,7 @@ public:
   void UpdateInput(const float &dt);               // 0x51dc58
   char pad8[0x260 - 0x8];
   bool open;                                       // +0x260
+  char pad264[0x288 - 0x264];
 };
 
 // A map or an event in the list.

@@ -13,7 +13,7 @@
 // MATCH 0x6dd9b8 _ZThn528_N21CTrackSelectionScreenD0Ev
 // MATCH 0x6dd9d4 _ZThn544_N21CTrackSelectionScreenD0Ev
 // MATCH 0x6dd9f0 _ZThn560_N21CTrackSelectionScreenD0Ev
-// MATCH 0x6dda0c _ZN21CTrackSelectionScreen12CreateButtonERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_S8_S8_4Vec2
+// MATCH 0x6dda0c _ZN21CTrackSelectionScreen12CreateButtonENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES6_S6_S6_4Vec2
 // MATCH 0x6de288 _ZN21CTrackSelectionScreen4vf19Ev
 // MATCH 0x6de45c _ZN21CTrackSelectionScreen11DrawButtonsEv
 // MATCH 0x6e5f38 _ZN21CTrackSelectionScreen17LoadJsonTrackListERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERNS0_6vectorI4Vec3NS4_ISA_EEEEb
@@ -84,6 +84,7 @@
 // MATCH 0x6f5940 _ZN9CObserverI29CollectibleRewardIndexUpdatedED2Ev
 // MATCH 0x6f597c _ZN9CObserverI29CollectibleRewardIndexUpdatedED0Ev
 // MATCH 0x6f59b8 _ZN9CObserverI29CollectibleRewardIndexUpdatedE2OnEPS0_Pb
+// MATCH 0x6f59c4 _ZNSt6__ndk16vectorIiNS_9allocatorIiEEE6assignIPiEENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIiNS_15iterator_traitsIS7_E9referenceEEE5valueEvE4typeES7_S7_
 #include "../constants/log_channels.h"
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"
@@ -150,7 +151,7 @@ public:
   virtual void On(CBossUpdatedEvent *event, bool *stop);  // 0x6f4974
   virtual void On(CollectibleRewardIndexUpdated *event);  // 0x6f4994
 
-  CMainButton *CreateButton(const std::string &name, const std::string &sprite, const std::string &icon, const std::string &text, Vec2 at);  // 0x6dda0c
+  CMainButton *CreateButton(std::string name, std::string sprite, std::string icon, std::string text, Vec2 at);  // 0x6dda0c
   void DrawButtons();                              // 0x6de45c
   void LoadJsonTrackList(const std::string &file, std::vector<Vec3> &colours, bool coopList);  // 0x6e5f38
   void AddCrucible(CBTD5SpecialEvents::TheCrucibleEvent *event);  // 0x6e74dc
@@ -235,25 +236,28 @@ public:
   CSpriteButton *collectibleButton;                // +0x5b0
   CSprite *collectibleSprite, *collectible5c0;
   CTextObject *collectibleTimer;                   // +0x5c8
-  CSprite *collectible5d0, *collectible5d8, *collectible5e0;  // +0x5d0, the reward that flies there
+  CBasePositionableObject *collectible5d0;
+  CSprite *collectible5d8, *collectible5e0;  // +0x5d0, the reward that flies there
   int transition5e8, transition5ec, transition5f0;
   CBasePositionableObject *iconHolder;                   // +0x5f8
   CPoppingObject *leftHolder, *rightHolder;        // +0x600
   CSprite *leftIcon, *rightIcon;                   // +0x610
   CSpriteButton *bossButton;                       // +0x620
   CSprite *bossGlow, *bossIcon, *bossTick;         // +0x628
-  CTextObject *bossText, *boss648, *boss650;       // +0x640
+  CTextObject *bossText, *boss648;                 // +0x640
+  CSprite *boss650;
   int transition658, transition65c, transition660;
   CSpriteButton *huntButton;                       // +0x668
-  CSprite *huntSprite, *hunt678;
-  CPoppingObject *hunt680, *hunt688;
+  CSprite *huntSprite;
+  CBasePositionableObject *hunt678;
+  CSprite *hunt680, *hunt688;
   CTextObject *huntTimer;                          // +0x690
-  void *hunt698;
+  CSprite *hunt698;
   int transition6a0;
   CSpriteButton *preferredButton;                  // +0x6a8
   CSprite *preferredSprite;
   CTextObject *preferredTimer;
-  void *preferred6c0;
+  CSprite *preferred6c0;
   std::string preferredId;                         // +0x6c8
   int preferredIndex;
   std::string crucibleId;                          // +0x6e8
@@ -263,7 +267,7 @@ public:
   CSpriteButton *teamButton;                       // +0x728
   CSprite *teamSprite;
   CTextObject *teamTimer;
-  void *team740;
+  CSprite *team740;
   std::string teamId;                              // +0x748
   int teamIndex;
   bool unknown764;
@@ -314,8 +318,7 @@ CTrackSelectionScreen::CTrackSelectionScreen(CGameSystemPointers *s)
 
 CTrackSelectionScreen::~CTrackSelectionScreen() {}
 
-CMainButton *CTrackSelectionScreen::CreateButton(const std::string &name, const std::string &sprite, const std::string &icon,
-                                                 const std::string &text, Vec2 at) {
+CMainButton *CTrackSelectionScreen::CreateButton(std::string name, std::string sprite, std::string icon, std::string text, Vec2 at) {
   CMainButton::SStyle style;
   style.font = fonts->Get("oetztype_22_grey_stroke");
   style.textAt = Vec2(0, 30);
@@ -404,6 +407,562 @@ void CTrackSelectionScreen::PlaceEventButtons() {
   }
   if (teamButton)
     teamButton->SetPosition(Vec2(GetEventButtonX(), y));
+}
+
+static inline void SetScaleTo(CBasePositionableObject *p, const float &s) { p->SetScale(s, s); }
+void CTrackSelectionScreen::Init(IScreenData *data) {
+  CBloonsBaseScreen::Init(data);
+  CObserver<CMonkeyMoneyUpdated>::Observe(systems->events);
+  CObserver<CTokensUpdated>::Observe(systems->events);
+  CObserver<CBossUpdatedEvent>::Observe(systems->events);
+  CObserver<CollectibleRewardIndexUpdated>::Observe(events);
+  mapNameFont = fonts->Get("map_name_font");
+  font36 = fonts->Get("oetztype_36");
+  font24 = fonts->Get("oetztype_24");
+  font30Black = fonts->Get("oetztype_30_black_stroke");
+  font24Black = fonts->Get("oetztype_24_black_stroke");
+  font22Grey = fonts->Get("oetztype_22_grey_stroke");
+  StartUsingAsset(CAssetBag::TEXTURE, "map_select");
+  StartUsingAsset(CAssetBag::TEXTURE, "map_select_walls");
+  StartUsingAsset(CAssetBag::TEXTURE, "map_preview_thumbs");
+  StartUsingAsset(CAssetBag::TEXTURE, "newshared");
+  StartUsingAsset(CAssetBag::TEXTURE, "shared_sheet");
+  StartUsingAsset(CAssetBag::TEXTURE, "boss_images");
+  StartUsingAsset(CAssetBag::TEXTURE, "medal_icons");
+  StartUsingAsset(CAssetBag::TEXTURE, "cog_sheet");
+  StartUsingAsset(CAssetBag::TEXTURE, "flames");
+
+  unsigned long now = CServerTime::Get()->Now();
+  CSpecialEvents::SpecialEvent *found = CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kCollectible, now);
+  if (found) {
+    CBTD5SpecialEvents::CollectibleEvent *event = dynamic_cast<CBTD5SpecialEvents::CollectibleEvent *>(found);
+    eventTexture = event->texture.c_str();
+    mapIcon = event->mapIcon;
+    unknown7c0 = !event->usesDailyMaps;
+    StartUsingAsset(CAssetBag::TEXTURE, event->texture);
+    StartUsingAsset(CAssetBag::TEXTURE, event->introSheet);
+    StartUsingAsset(CAssetBag::TEXTURE, "prize_sheet");
+    StartUsingAsset(CAssetBag::TEXTURE, "basic_avatars");
+    StartUsingAsset(CAssetBag::TEXTURE, "special_agent_hut_avatars_icons");
+  }
+  CBTD5SpecialEvents::BloonHuntEvent *hunt = dynamic_cast<CBTD5SpecialEvents::BloonHuntEvent *>(
+      CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kBloonHunt, now));
+  if (hunt && profile->rank >= hunt->rankUnlock) {
+    huntJson = StringHelper::Format("collection_%s.json", hunt->bloonType.c_str());
+    StartUsingAsset(CAssetBag::TEXTURE, "bloonhunt_sheet");
+    std::string id = hunt->id;
+    std::string before = profile->GetHuntId();
+    if (id != before) {
+      profile->ResetHunt();
+      profile->SetHuntId(id);
+      profile->SaveTo(systems->files, true, true);
+    }
+  }
+  if (CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kBloonvasion, now)) {
+    StartUsingAsset(CAssetBag::TEXTURE, "prize_sheet");
+    StartUsingAsset(CAssetBag::TEXTURE, "basic_avatars");
+    StartUsingAsset(CAssetBag::TEXTURE, "special_agent_hut_avatars_icons");
+    StartUsingAsset(CAssetBag::TEXTURE, "quest_icons");
+  }
+  if (crucible->FindRunning("")) {
+    StartUsingAsset(CAssetBag::TEXTURE, "prize_sheet");
+    StartUsingAsset(CAssetBag::TEXTURE, "basic_avatars");
+    StartUsingAsset(CAssetBag::TEXTURE, "special_agent_hut_avatars_icons");
+    StartUsingAsset(CAssetBag::TEXTURE, "quest_icons");
+    StartUsingAsset(CAssetBag::TEXTURE, "the_crucible");
+  }
+  if (mixNMatch->FindRunning("")) {
+    StartUsingAsset(CAssetBag::TEXTURE, "prize_sheet");
+    StartUsingAsset(CAssetBag::TEXTURE, "basic_avatars");
+    StartUsingAsset(CAssetBag::TEXTURE, "special_agent_hut_avatars_icons");
+    StartUsingAsset(CAssetBag::TEXTURE, "quest_icons");
+  }
+  void *preferredEvent = preferredMonkeys->FindRunning("");
+  if (preferredEvent) {
+    StartUsingAsset(CAssetBag::TEXTURE, "basic_avatars");
+    StartUsingAsset(CAssetBag::TEXTURE, "special_agent_hut_avatars_icons");
+    SPreferredMonkeyInfo info = preferredMonkeys->GetPreferredMonkeyInfo(0, "");
+    if (info.IsActive() && !info.building.empty()) {
+      SBuildingInfo *building = systems->buildings->GetInfo(info.building);
+      if (building) StartUsingAsset(CAssetBag::TEXTURE, building->sheet);
+    }
+  }
+  void *teamEvent = monkeyTeams->FindRunning("");
+  if (teamEvent) {
+    StartUsingAsset(CAssetBag::TEXTURE, "basic_avatars");
+    StartUsingAsset(CAssetBag::TEXTURE, "special_agent_hut_avatars_icons");
+  }
+  StartUsingAsset(CAssetBag::FONT, "map_name_font");
+  StartUsingAsset(CAssetBag::FONT, "oetztype_36");
+  StartUsingAsset(CAssetBag::FONT, "oetztype_24");
+  StartUsingAsset(CAssetBag::FONT, "oetztype_30_black_stroke");
+  StartUsingAsset(CAssetBag::FONT, "oetztype_24_black_stroke");
+  StartUsingAsset(CAssetBag::FONT, "oetztype_22_grey_stroke");
+
+  std::string file = "tracklist.json";
+  if (data) {
+    if (SCoopTrackSelectData *coopData = dynamic_cast<SCoopTrackSelectData *>(data)) {
+      coop = true;
+      waiting = coopData->waiting;
+      file = "coop_tracklist.json";
+      delete coopData;
+    } else {
+      CTrackSelectData *selectData = dynamic_cast<CTrackSelectData *>(data);
+      startTrack = selectData->track;
+      unlocked = selectData->unlocked;
+      unknown2e8 = selectData->unknown38;
+      unknown31c = selectData->unknown3c;
+      unknown31d = selectData->unknown3d;
+      unknown31e = selectData->unknown3e;
+      unknown31f = selectData->unknown3f;
+      unknown320 = selectData->unknown40;
+      unknown321 = selectData->unknown41;
+      delete selectData;
+    }
+  }
+  glow = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/ScreenDefinitions/MapSelectScreen/",
+                                                                     "unlock_rotating_glow_compoundsprite.json", true), 0);
+  glow->timeline->Loop(false);
+  glow->visible = false;
+  std::vector<Vec3> colours;
+  LoadJsonTrackList(file, colours, coop);
+
+  const std::string folder = "Assets/JSON/UILayout/";
+  rear = new CCompoundSprite(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2),
+         textures->GetCompoundSprite(folder, "map_select_rear.json", true), 0);
+  front = new CCompoundSprite(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2),
+         textures->GetCompoundSprite(folder, "map_select_front.json", true), 0);
+  cogs = new CCompoundSprite(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2),
+         textures->GetCompoundSprite(folder, "rotating_cog_layout.json", true), 0);
+  packName = new CBuildingName(mapNameFont, sequencer, 0);
+  packName->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2 - 114.f));
+  packName->HideLetters();
+  bestRound = new CTextObject(Vec2(0, 0), font36, "");
+  bestRound->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2 + 120.f));
+  bestRound->SetColour(CColour::kText, 0);
+  bestDifficulty = new CTextObject(Vec2(0, 0), font36, "");
+  bestDifficulty->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2 + 140.f));
+  bestDifficulty->SetColour(CColour::kText, 0);
+  moneyBar = CreateMoneyBar(this, systems->platform->hasShop, "MonkeyMoney", true);
+  stats = new CStatsPanel(systems, this);
+  stats->Create(font24, font24Black, colours);
+
+  float y = CScreen::Instance()->GetHeight() * 0.875;
+  CSpecialEvents *running = CSpecialEvents::Get();
+  if (!coop) {
+    CBTD5SpecialEvents::BloonvasionEvent *invasion = dynamic_cast<CBTD5SpecialEvents::BloonvasionEvent *>(
+        running->FindRunning(CBTD5SpecialEvents::kBloonvasion, CServerTime::Get()->Now()));
+    CBTD5SpecialEvents::TheCrucibleEvent *crucibleEvent = dynamic_cast<CBTD5SpecialEvents::TheCrucibleEvent *>(
+        running->FindRunning(CBTD5SpecialEvents::kTheCrucible, CServerTime::Get()->Now()));
+    CBTD5SpecialEvents::MixNMatchEvent *mix = dynamic_cast<CBTD5SpecialEvents::MixNMatchEvent *>(
+        running->FindRunning(CBTD5SpecialEvents::kMixNMatch, CServerTime::Get()->Now()));
+    if (crucibleEvent && !coop) {
+      if (startTrack.empty() && !items.empty() && !(profile->tips & 0x1000)) startTrack = items[0]->GetTrack();
+      AddCrucible(crucibleEvent);
+    } else if (mix && !coop) {
+      if (systems->mixNMatch->FindRunning(mix->id)) {
+        if (startTrack.empty() && !items.empty() && !(profile->tips & 0x1000)) startTrack = items[0]->GetTrack();
+        AddMixNMatch(mix);
+      }
+    } else if (invasion && !coop) {
+      if (startTrack.empty() && !items.empty() && !(profile->tips & 0x1000)) startTrack = items[0]->GetTrack();
+      AddBloonvasion(invasion);
+    }
+    SPreferredMonkeyInfo preferred = preferredMonkeys->GetPreferredMonkeyInfo(0, "");
+    if (preferred.IsActive()) {
+      preferredId = preferred.id;
+      preferredIndex = preferred.index;
+    }
+    SMonkeyTeamInfo team = monkeyTeams->GetMonkeyTeamInfo(0, "");
+    if (team.IsActive()) {
+      teamId = team.id;
+      teamIndex = team.index;
+    }
+    if (unknown31e) {
+      if (preferred.IsActive()) {
+        if (!profile->IsPreferredMonkeyDone(preferred.id, preferred.index)) startTrack = preferred.track;
+        profile->masteryOn = false;
+      }
+    } else if (unknown31f) {
+      if (team.IsActive()) {
+        if (!profile->IsMonkeyTeamDone(team.id, team.index)) startTrack = team.track;
+        profile->masteryOn = false;
+      }
+    }
+  }
+  CreateScroller();
+
+  homeButton = new CSpriteButton(touch, "Home", Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "newshared_back"), true);
+  homeButton->AddAction(SButtonAction(15, 8, this));
+  homeButton->SetPosition(Vec2(homeButton->halfWidth + 5, homeButton->halfHeight + 5));
+  selected = 0;
+  previousButton = new CSpriteButton(touch, "PrevMission", Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "newshared_blue_arrow"), false);
+  previousButton->SetParent(scroller);
+  previousButton->unknownec = true;
+  previousButton->unknowned = true;
+  previousButton->SetPosition(RoundHalfUp(Vec2(CScreen::Instance()->GetWidth() * -0.45f, 0)));
+  previousButton->SetPosition(RoundHalfUp(Vec2(-CScreen::Instance()->fullWidth * 0.5 + 50, 0)));
+  previousButton->AddAction(SButtonAction(15, 4, this));
+  nextButton = new CSpriteButton(touch, "NextMission", Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "newshared_blue_arrow"), false);
+  nextButton->SetParent(scroller);
+  nextButton->unknownec = true;
+  nextButton->unknowned = true;
+  nextButton->SetPosition(RoundHalfUp(Vec2(CScreen::Instance()->fullWidth * 0.5 - 50, 0)));
+  nextButton->AddAction(SButtonAction(15, 4, this));
+  nextButton->SetDepth(-1);
+  if (!coop) {
+    int packs = profile->masteryPacks;
+    Vec2 size = Vec2(items[0]->animation->GetScaledWidth(), items[0]->animation->GetScaledHeight()) * 0.5f;
+    masteryHolder = new CPoppingObject(systems, 0, 6, 1, 0.2f);
+    masteryHolder->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2 - (int)(size.x + 45),
+                                    CScreen::Instance()->GetHeight() / 2 - (int)(size.y * 1.11)));
+    masteryButton = CreateButton("MasteryToggle", "newshared_button", "", "", Vec2(0, 0));
+    masteryButton->SetLocked(1, packs == 0);
+    masteryButton->SetScale(0.7f, 0.7f);
+    masteryHolder->AddChild(masteryButton);
+    light = new CSprite(Vec2(20, -6), textures->GetSpriteInfoPtr("newshared", "newshared_button_light"), false);
+    CSprite *lightOff = new CSprite(Vec2(14, -16), textures->GetSpriteInfoPtr("newshared", "newshared_lightOFF_small"), false);
+    light->AddChild(lightOff);
+    light->SetParent(masteryButton);
+    lightOn = new CSprite(Vec2(14, -16), textures->GetSpriteInfoPtr("newshared", "newshared_lightON_small"), false);
+    lightOn->visible = profile->masteryOn;
+    lightOn->SetParent(light);
+    CSprite *badge = new CSprite(Vec2(0, -1), textures->GetSpriteInfoPtr("shared_sheet", "mastery_badge"), false);
+    SetScaleTo(badge, 1);
+    masteryButton->AddChild(badge);
+    padlock = new CSprite(Vec2(14, -16), textures->GetSpriteInfoPtr("newshared", "newshared_info"), false);
+    SetScaleTo(padlock, 0.7f);
+    padlock->visible = false;
+    light->AddChild(padlock);
+  }
+
+  CBTD5SpecialEvents::CollectibleEvent *collectible = dynamic_cast<CBTD5SpecialEvents::CollectibleEvent *>(
+      running->FindRunning(CBTD5SpecialEvents::kCollectible, CServerTime::Get()->Now()));
+  if (collectible && (collectible->canShowInCoop || !coop)) {
+    hasTimers = true;
+    collectibleButton = new CSpriteButton(touch, "CollectibleEvent", Vec2(GetEventButtonX(), y - 20), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
+    collectibleButton->AddAction(SButtonAction(1, 8, this));
+    collectibleButton->unknownec = true;
+    collectibleButton->unknowned = true;
+    collectibleSprite = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/UILayout/", "spinning_flare.json", true), 0);
+    static_cast<CCompoundSprite *>(collectibleSprite)->timeline->Loop(false);
+    collectibleSprite->SetParent(collectibleButton);
+    SetScaleTo(collectibleSprite, 0.65f);
+    collectibleSprite->visible = false;
+    CTextObject *text = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), loc->GetText(collectible->buttonText, 0));
+    text->SetParent(collectibleButton);
+    text->SetPosition(Vec2(-30, 0));
+    text->SetWrap(50, true);
+    text->SetColour(CColour::kReward, 0);
+    text->SetLayer(1);
+    text->Layout();
+    SetScaleTo(text, 0.9f);
+    float height = collectibleButton->GetScaledHeight();
+    if (text->GetScaledHeight() > (float)(height * 0.85)) {
+      text->SetWrap(70, true);
+      text->Layout();
+      if (text->GetScaledWidth() > 50) SetScaleTo(text, 50 / text->GetScaledWidth());
+    }
+    collectible5c0 = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr(collectible->texture, collectible->uiIcon), false);
+    Vec2 iconAt(17 - collectibleButton->GetHalfScaledWidth(), -3);
+    collectible5c0->SetParent(collectibleButton);
+    collectible5c0->SetPosition(iconAt);
+    float clockX = 26 - collectibleButton->GetHalfScaledWidth();
+    CSprite *clock = new CSprite(Vec2(0, 0) + collectible5c0->GetScaledWidth(), textures->GetSpriteInfoPtr("shared_sheet", "stopwatch_icon"), false);
+    clock->SetParent(collectibleButton);
+    clock->SetPosition(Vec2(clockX, 20));
+    clock->SetLayer(1);
+    clock->visible = false;
+    SetScaleTo(clock, 0.75f);
+    clockX += clock->GetScaledWidth();
+    collectibleTimer = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), "");
+    collectibleTimer->SetParent(collectibleButton);
+    collectibleTimer->SetPosition(Vec2(clockX, 22));
+    collectibleTimer->SetLayer(1);
+    collectibleTimer->visible = false;
+    SetScaleTo(collectibleTimer, 0.8f);
+    collectibleSprite->SetPosition(collectible5c0->GetPosition());
+    transition5e8 = sequencer->Create(0, true);
+    sequencer->AddStep(transition5e8, 0, 1, 1, 0.2f, 0);
+    sequencer->AddStep(transition5e8, 1, 1, 1, 1.5f, 0);
+    sequencer->AddStep(transition5e8, 1, 0, 1, 0.2f, 0);
+    sequencer->Restart(transition5e8);
+    sequencer->Pause(transition5e8);
+    float delay = unlocked.empty() ? 0 : 0.3f;
+    if (unknown2e8 > 0) {
+      Vec2 size = dynamic_cast<CMapSelectItem *>(scroller->GetItem(0))->animation->GetScaledSize();
+      Vec2 at = Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2) + Vec2(size.x * 0.5f, size.y * -0.5f);
+      collectible5d0 = new CBasePositionableObject;
+      collectible5d0->SetPosition(at);
+      collectible5d8 = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/ScreenDefinitions/MapSelectScreen/",
+                                                                               "unlock_rotating_glow_compoundsprite.json", true), 0);
+      static_cast<CCompoundSprite *>(collectible5d8)->timeline->Loop(false);
+      collectible5d8->SetParent(collectible5d0);
+      SetScaleTo(collectible5d8, 0.65f);
+      collectible5e0 = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr(collectible->texture, collectible->uiIcon), false);
+      collectible5e0->SetParent(collectible5d0);
+      path.p1 = at;
+      path.p2 = at + Vec2(10, -30);
+      path.p3 = at + Vec2(30, -10);
+      path.p4 = iconAt + collectibleButton->GetPosition();
+      collectible5d0->visible = false;
+      transition2ec = sequencer->Create(0, true);
+      sequencer->AddStep(transition2ec, 0, 0, delay, 0);
+      sequencer->AddStep(transition2ec, 0, 0, 1, 0);
+      sequencer->AddStep(transition2ec, 0, 1, 1, 3);
+      sequencer->Pause(transition2ec);
+      transition2f4 = sequencer->Create(0, true);
+      sequencer->AddStep(transition2f4, 1, 1, delay, 0);
+      sequencer->AddStep(transition2f4, 1, 0, 1, 3);
+      sequencer->Pause(transition2f4);
+      transition2f0 = sequencer->Create(0, true);
+      sequencer->AddStep(transition2f0, 1, 1, delay, 0);
+      sequencer->AddStep(transition2f0, 1, 1, 0.8f, 0);
+      sequencer->AddStep(transition2f0, 1, 1.6f, 0.4f, 3);
+      sequencer->AddStep(transition2f0, 1.6f, 1, 0.4f, 3);
+      sequencer->AddStep(transition2f0, 1, 0.5f, 0.3f, 3);
+      sequencer->AddStep(transition2f0, 0.5f, 0, 0.1f, 3);
+      sequencer->Pause(transition2f0);
+      transition2f8 = sequencer->Create(0, true);
+      sequencer->AddStep(transition2f8, 1, 1, 1, delay, 0);
+      sequencer->AddStep(transition2f8, 1, 1.4f, 1, 0.1f, 3);
+      sequencer->AddStep(transition2f8, 1.4f, 1, 1, 0.1f, 3);
+      sequencer->AddStep(transition2f8, 1, 1, 1, 0.05f, 3);
+      sequencer->AddStep(transition2f8, 1, 1.2f, 1, 0.05f, 3);
+      sequencer->AddStep(transition2f8, 1.2f, 1, 1, 0.05f, 3);
+      sequencer->AddStep(transition2f8, 1, 1, 1, 1.5f, 0);
+      sequencer->Restart(transition2f8);
+      sequencer->Pause(transition2f8);
+    } else {
+      collectibleSprite->SetVisible(profile->HasCollected(collectible->rewardLevels));
+    }
+  }
+
+  if (bosses->GetEvent() && !coop) {
+    hasTimers = true;
+    std::string name = bosses->name;
+    int type = systems->bloonFactory->names.Find(0, name);
+    bossButton = new CSpriteButton(touch, "BossEvent", Vec2(GetEventButtonX(), y - 20), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
+    bossButton->AddAction(SButtonAction(1, 8, this));
+    bossButton->unknownec = true;
+    bossButton->unknowned = true;
+    static_cast<CSprite *>(bossButton)->visible = false;
+    bossGlow = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/UILayout/", "spinning_flare.json", true), 0);
+    static_cast<CCompoundSprite *>(bossGlow)->timeline->Loop(false);
+    bossGlow->SetParent(bossButton);
+    SetScaleTo(bossGlow, 0.65f);
+    std::string lower = ToLower(name.c_str());
+    std::string icon = StringHelper::Format("%s_icon", lower.c_str());
+    bossIcon = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("map_select", icon), false);
+    float x = bossIcon->GetHalfScaledWidth() - bossButton->GetHalfScaledWidth() + 2;
+    bossIcon->SetParent(bossButton);
+    bossIcon->SetPosition(Vec2(x, 0));
+    bossTick = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("map_select", icon), false);
+    bossTick->SetParent(bossButton);
+    bossTick->SetPosition(Vec2(x, 0));
+    bossTick->visible = false;
+    bossText = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), loc->GetText(0xbba, 0));
+    bossText->SetParent(bossButton);
+    bossText->SetPosition(Vec2(-10, 0));
+    SetScaleTo(bossText, 0.9f);
+    bossText->SetWrap(55, true);
+    bossText->SetColour(bosses->GetTextColour(type), 0);
+    bossText->SetLayer(0);
+    SetScaleTo(bossText, 0.9f);
+    bossText->Layout();
+    float height = bossButton->GetScaledHeight();
+    if (bossText->GetScaledHeight() > (float)(height * 0.85)) {
+      bossText->SetWrap(70, true);
+      bossText->Layout();
+      if (bossText->GetScaledWidth() > 50) SetScaleTo(bossText, 50 / bossText->GetScaledWidth());
+    }
+    float clockX = 26 - bossButton->GetHalfScaledWidth();
+    boss650 = new CSprite(Vec2(0, 0) + bossIcon->GetScaledWidth(), textures->GetSpriteInfoPtr("shared_sheet", "stopwatch_icon"), false);
+    boss650->SetParent(bossButton);
+    boss650->SetPosition(Vec2(clockX, 20));
+    boss650->SetLayer(1);
+    boss650->visible = false;
+    SetScaleTo(boss650, 0.75f);
+    clockX += boss650->GetScaledWidth();
+    boss648 = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), "");
+    boss648->SetParent(bossButton);
+    boss648->SetPosition(Vec2(clockX, 22));
+    boss648->SetLayer(1);
+    boss648->visible = false;
+    SetScaleTo(boss648, 0.8f);
+    bossGlow->SetPosition(bossIcon->GetPosition());
+    transition658 = sequencer->Create(0, true);
+    sequencer->AddStep(transition658, 0, 1, 1, 0.2f, 0);
+    sequencer->AddStep(transition658, 1, 1, 1, 1.5f, 0);
+    sequencer->AddStep(transition658, 1, 0, 1, 0.2f, 0);
+    sequencer->Restart(transition658);
+    sequencer->Pause(transition658);
+    transition65c = sequencer->Create(0, true);
+    sequencer->AddStep(transition65c, 1, 0, 1, 0.3f, 0);
+    sequencer->AddStep(transition65c, 0, 0, 1, 0.3f, 0);
+    sequencer->Restart(transition65c);
+    sequencer->Pause(transition65c);
+    transition660 = sequencer->Create(0, true);
+    sequencer->AddStep(transition660, 0, 1, 1, 0.3f, 0);
+    sequencer->Restart(transition660);
+    sequencer->Pause(transition660);
+  }
+
+  if (hunt && !coop && profile->rank >= hunt->rankUnlock) {
+    hasTimers = true;
+    std::string icon = StringHelper::Format("collection_%s", hunt->bloonType.c_str());
+    huntButton = new CSpriteButton(touch, "BloonHuntEvent", Vec2(GetEventButtonX(), y - 20), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
+    huntButton->AddAction(SButtonAction(1, 8, this));
+    huntButton->unknownec = true;
+    huntButton->unknowned = true;
+    huntSprite = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/UILayout/", "spinning_flare.json", true), 0);
+    static_cast<CCompoundSprite *>(huntSprite)->timeline->Loop(false);
+    huntSprite->SetParent(huntButton);
+    SetScaleTo(huntSprite, 0.65f);
+    CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("bloonhunt_sheet", icon.c_str()), false);
+    float x = 17 - huntButton->GetHalfScaledWidth();
+    picture->SetParent(huntButton);
+    picture->SetPosition(Vec2(x, -3));
+    SetScaleTo(picture, 0.75f);
+    huntSprite->SetPosition(Vec2(x, -3));
+    CTextObject *text = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), loc->GetText(0xbce, 0));
+    text->SetParent(huntButton);
+    text->SetPosition(Vec2(-10, 0));
+    SetScaleTo(text, 0.9f);
+    text->SetWrap(55, true);
+    text->SetColour(CColour::kGold, 0);
+    if (unknown31c) {
+      Vec2 size = dynamic_cast<CMapSelectItem *>(scroller->GetItem(0))->animation->GetScaledSize();
+      Vec2 at = Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2) + Vec2(size.x * 0.5f, size.y * -0.5f);
+      hunt678 = new CBasePositionableObject;
+      hunt678->SetPosition(at);
+      hunt680 = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/ScreenDefinitions/MapSelectScreen/",
+                                                                               "unlock_rotating_glow_compoundsprite.json", true), 0);
+      static_cast<CCompoundSprite *>(hunt680)->timeline->Loop(false);
+      hunt680->SetParent(hunt678);
+      SetScaleTo(hunt680, 0.65f);
+      hunt688 = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("bloonhunt_sheet", icon.c_str()), false);
+      hunt688->SetParent(hunt678);
+      hunt678->visible = false;
+      float delay = unlocked.empty() ? 0 : 0.3f;
+      transition6a0 = sequencer->Create(0, true);
+      sequencer->AddStep(transition6a0, 0, 0, delay, 0);
+      sequencer->AddStep(transition6a0, 0, 0, 1, 0);
+      sequencer->AddStep(transition6a0, 0, 1, 1, 3);
+      sequencer->AddStep(transition6a0, 1, 0.8f, 0.2f, 3);
+      sequencer->AddStep(transition6a0, 0.8f, 1, 0.2f, 3);
+      sequencer->AddStep(transition6a0, 1, 0.8f, 0.2f, 3);
+      sequencer->AddStep(transition6a0, 0.8f, 1, 0.2f, 3);
+      sequencer->AddStep(transition6a0, 1, 0.8f, 0.2f, 3);
+      sequencer->AddStep(transition6a0, 0.8f, 1, 0.2f, 3);
+      sequencer->AddStep(transition6a0, 1, 0, 0.5f, 3);
+      sequencer->Restart(transition6a0);
+      sequencer->Pause(transition6a0);
+    }
+    float clockX = 26 - huntButton->GetHalfScaledWidth();
+    hunt698 = new CSprite(Vec2(0, 0) + picture->GetScaledWidth(), textures->GetSpriteInfoPtr("shared_sheet", "stopwatch_icon"), false);
+    hunt698->SetParent(huntButton);
+    hunt698->SetPosition(Vec2(clockX, 20));
+    hunt698->SetLayer(1);
+    hunt698->visible = false;
+    SetScaleTo(hunt698, 0.75f);
+    clockX += hunt698->GetScaledWidth();
+    huntTimer = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), "");
+    huntTimer->SetParent(huntButton);
+    huntTimer->SetPosition(Vec2(clockX, 22));
+    huntTimer->SetLayer(1);
+    huntTimer->visible = false;
+    SetScaleTo(huntTimer, 0.8f);
+  }
+
+  if (preferredEvent && !coop) {
+    hasTimers = true;
+    preferredButton = new CSpriteButton(touch, "PreferredMonkeyEvent", Vec2(GetEventButtonX(), y - 20), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
+    preferredButton->AddAction(SButtonAction(1, 8, this));
+    preferredButton->unknownec = true;
+    preferredButton->unknowned = true;
+    preferredSprite = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/UILayout/", "spinning_flare.json", true), 0);
+    static_cast<CCompoundSprite *>(preferredSprite)->timeline->Loop(false);
+    preferredSprite->SetParent(preferredButton);
+    SetScaleTo(preferredSprite, 0.65f);
+    CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "preferred_monkey_icon"), false);
+    float x = 17 - preferredButton->GetHalfScaledWidth();
+    picture->SetParent(preferredButton);
+    picture->SetPosition(Vec2(x, -3));
+    SetScaleTo(picture, 0.65f);
+    preferredSprite->SetPosition(picture->GetPosition());
+    CTextObject *text = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), loc->GetText(0xbd6, 0));
+    text->SetParent(preferredButton);
+    text->SetPosition(Vec2(-8, 0));
+    SetScaleTo(text, 0.7f);
+    text->SetWrap(54 / text->scale.x, true);
+    text->SetColour(CColour::kGold, 0);
+    float clockX = 26 - preferredButton->GetHalfScaledWidth();
+    preferred6c0 = new CSprite(Vec2(0, 0) + picture->GetScaledWidth(), textures->GetSpriteInfoPtr("shared_sheet", "stopwatch_icon"), false);
+    preferred6c0->SetParent(preferredButton);
+    preferred6c0->SetPosition(Vec2(clockX, 20));
+    preferred6c0->SetLayer(1);
+    preferred6c0->visible = false;
+    SetScaleTo(preferred6c0, 0.75f);
+    clockX += preferred6c0->GetScaledWidth();
+    preferredTimer = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), "");
+    preferredTimer->SetParent(preferredButton);
+    preferredTimer->SetPosition(Vec2(clockX, 22));
+    preferredTimer->SetLayer(1);
+    preferredTimer->visible = false;
+    SetScaleTo(preferredTimer, 0.8f);
+  }
+  if (teamEvent && !coop) {
+    hasTimers = true;
+    teamButton = new CSpriteButton(touch, "MonkeyTeamEvent", Vec2(GetEventButtonX(), y - 20), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
+    teamButton->AddAction(SButtonAction(1, 8, this));
+    teamButton->unknownec = true;
+    teamButton->unknowned = true;
+    teamSprite = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/UILayout/", "spinning_flare.json", true), 0);
+    static_cast<CCompoundSprite *>(teamSprite)->timeline->Loop(false);
+    teamSprite->SetParent(teamButton);
+    SetScaleTo(teamSprite, 0.65f);
+    CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "challenge_monkey_icon"), false);
+    float x = 17 - teamButton->GetHalfScaledWidth();
+    picture->SetParent(teamButton);
+    picture->SetPosition(Vec2(x, -3));
+    SetScaleTo(picture, 0.65f);
+    teamSprite->SetPosition(picture->GetPosition());
+    CTextObject *text = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), loc->GetText(0xbdd, 0));
+    text->SetParent(teamButton);
+    text->SetPosition(Vec2(-8, 0));
+    SetScaleTo(text, 0.7f);
+    text->SetWrap(54 / text->scale.x, true);
+    text->SetColour(CColour::kGold, 0);
+    float clockX = 26 - teamButton->GetHalfScaledWidth();
+    team740 = new CSprite(Vec2(0, 0) + picture->GetScaledWidth(), textures->GetSpriteInfoPtr("shared_sheet", "stopwatch_icon"), false);
+    team740->SetParent(teamButton);
+    team740->SetPosition(Vec2(clockX, 20));
+    team740->SetLayer(1);
+    team740->visible = false;
+    SetScaleTo(team740, 0.75f);
+    clockX += team740->GetScaledWidth();
+    teamTimer = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), "");
+    teamTimer->SetParent(teamButton);
+    teamTimer->SetPosition(Vec2(clockX, 22));
+    teamTimer->SetLayer(1);
+    teamTimer->visible = false;
+    SetScaleTo(teamTimer, 0.8f);
+  }
+
+  PlaceEventButtons();
+  UpdateTimers();
+  RefreshCollectibles(false);
+  RefreshBossButton(true);
+  RefreshHunt(false);
+  RefreshPreferredMonkey(false);
+  RefreshCrucible(false);
+  RefreshMixNMatch(false);
+  RefreshMonkeyTeam(false);
+  UpdateEventButtons(STimeStep().seconds);
+  hasTimers = true;
+  sinceTimers = timersEvery + 10;
+  OnMiddle(scroller, scroller->middle);
 }
 
 void CTrackSelectionScreen::LoadJsonTrackList(const std::string &file, std::vector<Vec3> &colours, bool coopList) {
@@ -919,7 +1478,6 @@ void CTrackSelectionScreen::RefreshCollectibles(bool force) {
   }
 }
 
-static inline void SetScaleTo(CBasePositionableObject *p, const float &s) { p->SetScale(s, s); }
 void CTrackSelectionScreen::RefreshBossButton(bool force) {
   if (!bossButton) return;
   std::string name = bosses->name;

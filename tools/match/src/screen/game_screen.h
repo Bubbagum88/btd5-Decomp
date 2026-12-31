@@ -719,6 +719,7 @@ public:
   char pad0[0x41];
   bool isRunning;                                           // +0x41, name is a guess
   SCrucibleInfo GetRunning(uint64_t time, std::string id);  // 0x43b3a4, name is a guess
+  void *FindRunning(std::string id);                        // 0x43ae80, name is a guess
   SGameScreenPacket *BuildGamePacket(int cycle);            // 0x43cb2c
   void Update(const float &dt);                             // 0x43a744
   SEventRewards OnWon();                                     // 0x43c8a4
@@ -893,7 +894,8 @@ public:
   bool HasBadge(const std::string &name);        // 0x4a6ef0
   char pad0[0x28];
   size_t rank;                                   // +0x28
-  char pad30[0x19c - 0x30];
+  char pad30[0x198 - 0x30];
+  unsigned tips;                                 // +0x198, the kinds of CTipPopupEvent that were shown; name is a guess
   bool sandbox, fastTrack;                       // +0x19c, bought
   bool fastTrackOn, reverseOn, classicOn;        // +0x19e, as they were chosen last
   char pad1a1[0x228 - 0x1a1];
@@ -963,7 +965,9 @@ public:
   char pad5f4[0x610 - 0x5f4];
   std::string mixNMatchDone;                     // +0x610
   int mixNMatchDoneIndex;                        // +0x628
-  char pad62c[0x648 - 0x62c];
+  std::string GetHuntId() const { return huntId; }
+  void SetHuntId(std::string id) { huntId = id; }
+  std::string huntId;                            // +0x630
   int huntCount;                                 // +0x648
   char pad64c[4];
   long nextHunt;                        // +0x650, seconds
@@ -1002,6 +1006,7 @@ public:
   bool HasSeen(const std::string &popup);        // 0x475d20
   bool HasAgents();                              // 0x4a5c78
   void SetCollectEventEnd();                     // 0x4a8f20, name is a guess
+  void ResetHunt();                              // 0x4a916c, name is a guess
 };
 
 struct CMusic {
@@ -1056,6 +1061,7 @@ public:
   };
   int Create(int group, bool keep);              // 0x862444
   int Create(float from, float to, int kind, float seconds, int curve, int group, bool keep);  // 0x862748
+  void AddStep(int id, float from, float to, int kind, float seconds, int curve);  // 0x862b14
   void AddStep(int id, float from, float to, float seconds, int curve);  // 0x862b40
   bool Resolve(int *id, bool create);            // 0x862238
   float Value(int id);                           // 0x8622d8
@@ -1193,7 +1199,9 @@ public:
   std::map<int, class CFriend *> *friends;  // +0xa8
   char padb0[0xb8 - 0xb0];
   class CLoc *loc;                  // +0xb8
-  char padc0[0xf0 - 0xc0];
+  char padc0[0xc8 - 0xc0];
+  CEventManager *events;            // +0xc8
+  char padd0[0xf0 - 0xd0];
   int GetScreenCount() const { return screenCount; }
   size_t screenCount;               // +0xf0, on this one; a pop-up doesn't close while it isn't 0
   char padf8[0x110 - 0xf8];
@@ -1224,7 +1232,16 @@ class CTrackSelectData : public IScreenData {
 public:
   CTrackSelectData(std::string track, std::vector<int> unknown2, bool unknown3, bool unknown4, bool unknown5, bool unknown6,
                    bool unknown7, bool unknown8, bool unknown9);  // 0x5b702c
-  char pad8[0x48 - 8];
+  std::string track;                           // +0x8
+  std::vector<int> unlocked;                   // +0x20
+  int unknown38;
+  bool unknown3c, unknown3d, unknown3e, unknown3f, unknown40, unknown41;
+};
+// The same for a co-op game.
+class SCoopTrackSelectData : public IScreenData {
+public:
+  virtual ~SCoopTrackSelectData();
+  bool waiting;                                // +0x8, name is a guess
 };
 class CGameHudScreen_Phone : public CBaseScreen {
 public:
@@ -1241,6 +1258,8 @@ public:
   virtual void Init(IScreenData *data);        // 0x598900
   virtual void Uninit();                       // 0x598a94
   virtual void vf14();
+  // Made by 0x599980. It may be a function outside the class; its name is a guess.
+  class CSpriteButtonExtra *CreateMoneyBar(class IButtonDelegate *delegate, bool shop, std::string name, bool unknown);
   boost::shared_ptr<void> GetShared178() { return unknown178; }
   CGameSystemPointers *systems;                // +0x158
   std::vector<void *> unknown160;              // +0x160
@@ -1260,7 +1279,8 @@ public:
 #define V(n) virtual void button##n();
   V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10)
   virtual void UpdateTouches(const float &dt);  // slot 11
-  V(12) V(13) V(14) V(15)
+  virtual void AddAction(const struct SButtonAction &a);  // slot 12, name is a guess
+  V(13) V(14) V(15)
   virtual void SetDisabled(bool off);  // slot 16, name is a guess
   V(17) V(18) V(19)
 #undef V
@@ -1276,6 +1296,12 @@ struct SButtonEvent {
   SButtonEvent();                              // 0x756be8
   int unknown0, unknown4;
   void *unknown8, *unknown10;
+};
+// Which touch the delegate hears of; the numbers aren't traced.
+struct SButtonAction {
+  SButtonAction(int event, int kind, class IButtonDelegate *delegate) : event(event), kind(kind), delegate(delegate) {}
+  int event, kind;
+  IButtonDelegate *delegate;
 };
 class IButtonDelegate {
 public:

@@ -64,7 +64,8 @@ public:
   virtual void SetAnchor(int h, int v);          // slot 31
   V(32)
   virtual const Vec2 &GetPosition() const;       // slot 33
-  V(34) V(35) V(36) V(37)
+  V(34) V(35) V(36)
+  virtual Vec2 GetScaledSize() const;            // slot 37
   virtual float GetScaledWidth() const;          // slot 38
   virtual float GetScaledHeight() const;         // slot 39
   V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47)
