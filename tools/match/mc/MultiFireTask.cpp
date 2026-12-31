@@ -35,9 +35,9 @@ void CMultiFireTask::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
   direction = dir;
   CWeapon *w = weapon;
   int slot = w ? w->slot : 0;
-  float shots = modifiers.FireCount((w ? w->shotsLeft : 0) + count, slot);
+  float shots = modifiers.FireCount((w ? w->left.shots : 0) + count, slot);
   unsigned n = shots;
-  if (w) w->shotsLeft = shots - n;
+  if (w) w->left.shots = shots - n;
   if (n != count) {
     if (n > 1) step = count * step / (n - 1);
     count = n;
@@ -63,11 +63,11 @@ void CMultiFireTask::Shoot(CBloon *bloon, Vec2 at, Vec2 dir, unsigned shots) {
   angle += ToDegrees(base);
   bool moab = sharesHits && target && target->GetTypeFlag() >= 0x1000;
   CWeapon *w = weapon;
-  float keep = w ? w->pierceLeft : 0;
+  float keep = w ? w->left.pierce : 0;
   Vec2 from = at;
   for (unsigned i = 0; i < shots; ++i) {
     if (count == 0) return;
-    if (w) weapon->pierceLeft = keep;
+    if (w) weapon->left.pierce = keep;
     if (muzzles.size()) {
       int m = i % muzzles.size();
       Vec2 muzzle = muzzles[m];

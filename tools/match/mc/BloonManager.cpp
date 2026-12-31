@@ -302,7 +302,7 @@ void CBloonManager::RemoveAll() {
 
 void CBloonManager::Draw(unsigned moveStates) {
   for (std::vector<CBloon *>::iterator i = objects.begin(); i != objects.end(); ++i)
-    if ((*i)->moveState & moveStates) (*i)->DrawWithEffects();
+    if ((*i)->moveState & moveStates) (*i)->Draw();
 }
 
 void CBloonManager::DrawEffects() { effects->Draw(); }

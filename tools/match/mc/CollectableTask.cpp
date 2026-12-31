@@ -27,7 +27,7 @@ CCollectableTask::CCollectableTask(SSpriteInfo *info)
       levelMoney(0), moves(true), ready(true), takesItself(false), growth(0), loops(false) {
   sprite = new CSprite(0, 0, info, 0);
   sprite->UseMatrixOf(this);
-  unknown11c = 4;
+  layer = 4;
 }
 
 CCollectableTask::CCollectableTask(SCompoundSpriteDef *def)
@@ -38,7 +38,7 @@ CCollectableTask::CCollectableTask(SCompoundSpriteDef *def)
   sprite = s;
   s->SetSprite(def, true, true);
   s->UseMatrixOf(this);
-  unknown11c = 4;
+  layer = 4;
 }
 
 CCollectableTask::CCollectableTask(SCompoundSpriteDef *def, const CCollectableTask &o)
@@ -52,7 +52,7 @@ CCollectableTask::CCollectableTask(SCompoundSpriteDef *def, const CCollectableTa
     sprite = s;
     s->SetSprite(def, true, true);
     s->UseMatrixOf(this);
-    unknown11c = 4;
+    layer = 4;
   }
 }
 
@@ -66,7 +66,7 @@ CCollectableTask::CCollectableTask(const CCollectableTask &o)
     sprite = new CSprite(0, 0, o.sprite->GetSprite(), 0);
     sprite->UseMatrixOf(this);
   }
-  unknown11c = 4;
+  layer = 4;
 }
 
 CCollectableTask::~CCollectableTask() {

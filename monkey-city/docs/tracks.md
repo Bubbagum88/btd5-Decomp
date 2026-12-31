@@ -106,3 +106,16 @@ Difficulty is the `TrackDifficulty.json` multiplier for the track; terrain is th
 | `level_Volcano2Def` | Volcano | VolcanoTerrain | 1.0 | 1/1 | 1019.4 | 53.9 | 0.0 |
 | `level_Volcano3Def` | Volcano | VolcanoTerrain | 1.0 | 1/1 | 1505.7 | 45.3 | 0.0 |
 | `level_Volcano4Def` | Volcano | VolcanoTerrain | 1.0 | 1/1 | 1817.4 | 24.7 | 0.0 |
+
+## Entrances (`CPathManager`, `CPathModifierFactory`)
+Matched code: `PathManager.cpp`, `PathModifierFactory.cpp`, `DepthFirstPathFinder.cpp`, `SparseGraphHelper.cpp`.
+
+- Entrances are the nodes with flag 1, in the order of the `.path` file. All bloons use entrance 0 unless the track has
+  a modifier. Each entrance has one path: a depth-first search along the first links until a node without links, or
+  whose first link leads to itself.
+- A **reversed** track (0xa434fc) turns every line and link around and swaps flags 1 and 2. Its entrances are listed in the
+  order of the original exits (0x90c6c0).
+- `Modifiers` of type `pattern` in the `.map` file change the entrance. `pattern` is a list of rows of entrance indices;
+  a reversed track uses `reversePattern` if there is one. With rounds counted from 0:
+  - when round `r` ends or the round is set: row `(r + 1) % rows`, first entry;
+  - after each bloon of round `r`: the next entry of row `r % rows`, in a circle. Rows with one entry don't change.

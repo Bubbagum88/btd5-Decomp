@@ -6,6 +6,7 @@
 #include <boost/intrusive/list.hpp>
 #include <vector>
 
+class CSprite;
 template <class T> class ObjectManager {
 public:
   ObjectManager() : systems(0) {}
@@ -28,7 +29,7 @@ public:
     for (typename std::vector<T>::iterator i = objects.begin(); i != objects.end(); ++i) (*i)->Update(dt);
   }
   virtual void Draw() {
-    for (typename std::vector<T>::iterator i = objects.begin(); i != objects.end(); ++i) (*i)->DrawWithEffects();
+    for (typename std::vector<T>::iterator i = objects.begin(); i != objects.end(); ++i) (*i)->Draw();
   }
   virtual void SetSystems(BattleSystems *s) { systems = s; }
 
@@ -38,7 +39,7 @@ public:
 
 class CBloonEffects {
 public:
-  CBloonEffects(CTextureManager *textures, int most);  // 0x75b804
+  CBloonEffects(CTextureManager *textures, unsigned most);  // 0x75b804
   ~CBloonEffects();                                // 0x75bb6c
   void Update(const float &dt);                    // 0x75bc90
   void Draw();                                     // 0x75bd28
@@ -46,7 +47,12 @@ public:
   void AddSpark(const Vec2 &at, float angle);      // 0x75be7c
   void Clear();                                    // 0x75bf38
 private:
-  char pad0[0x38];
+  struct Effect {
+    CSprite *sprite;
+    float left;                                    // +0x8, seconds
+  };
+  std::vector<Effect> pops, sparks;
+  unsigned popCount, sparkCount;                   // +0x30, shown now
 };
 
 class C_GameSFXManager {
@@ -57,6 +63,8 @@ public:
 };
 struct ScreenSize {
   int width, height;
+  char pad8[0x24];
+  float scale;                 // +0x2c, from the units of the game's files
 };
 ScreenSize &GetScreenSize();                       // 0xbbfe2c
 

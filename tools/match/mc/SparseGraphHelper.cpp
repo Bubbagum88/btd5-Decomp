@@ -1,0 +1,75 @@
+// Reads the graph of a track from its .path file.
+// NEAR  0xa44df8 _ZN18CSparseGraphHelper4LoadER12CJSONWrapperRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEER12CSparseGraphRK4Vec2b
+// MATCH 0xa45334 _ZN18CSparseGraphHelper10JSONToNodeER12CJSONWrapperRKNSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEER10SGraphNode
+// MATCH 0xa455d0 _ZN18CSparseGraphHelper10JSONToLinkER12CJSONWrapperRKNSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEER10SGraphLink
+#include "sparse_graph_helper.h"
+#include "bloon_manager.h"
+#include "logger.h"
+
+const bool CSparseGraphHelper::Load(CJSONWrapper &json, const std::string &name, CSparseGraph &graph,
+                                    const Vec2 &offset, bool reversed) {
+  graph.Clear();
+  try {
+    json_spirit::mObject file = json.ReadObject(name);
+    json_spirit::mObject::iterator nodes = file.find("Nodes");
+    if (nodes == file.end()) {
+      Logger::Get().Log("Game/Objects/Maps/Paths/Graph/SparseGraphHelper.cpp", __PRETTY_FUNCTION__, 0x2a,
+                        "Graph contains no nodes");
+      return false;
+    }
+    json_spirit::mArray &array = nodes->second.get_array();
+    for (size_t i = 0; i < array.size(); ++i) {
+      SGraphNode node;
+      node.flags = 0;
+      JSONToNode(json, array[i].get_obj(), node);
+      for (unsigned j = 0; j < node.points.size(); ++j) node.points[j] += offset;
+      graph.AddNode(node);
+    }
+    json_spirit::mObject::iterator links = file.find("Links");
+    if (links != file.end()) {
+      json_spirit::mArray &array = links->second.get_array();
+      for (size_t i = 0; i < array.size(); ++i) {
+        SGraphLink link;
+        JSONToLink(json, array[i].get_obj(), link);
+        graph.AddLink(link);
+      }
+    }
+    if (reversed) graph.Reverse();
+  } catch (std::exception &e) {
+    Logger::Get().Log("Game/Objects/Maps/Paths/Graph/SparseGraphHelper.cpp", __PRETTY_FUNCTION__, 0x48, "%s", e.what());
+    return false;
+  }
+  return true;
+}
+
+void CSparseGraphHelper::JSONToNode(CJSONWrapper &, const json_spirit::mObject &object, SGraphNode &node) {
+  json_spirit::mObject::const_iterator points = object.find("Points");
+  if (points != object.end()) {
+    json_spirit::mArray array = points->second.get_array();
+    for (size_t i = 0; i < array.size(); ++i) {
+      json_spirit::mArray &point = array[i].get_array();
+      float x = point[0].get_real();
+      float y = point[1].get_real();
+      float scale = GetScreenSize().scale;
+      node.points.push_back(Vec2(x * scale, y * scale));
+    }
+  }
+  json_spirit::mObject::const_iterator flags = object.find("Flags");
+  if (flags != object.end()) node.flags = flags->second.get_int();
+}
+
+void CSparseGraphHelper::JSONToLink(CJSONWrapper &, const json_spirit::mObject &object, SGraphLink &link) {
+  json_spirit::mObject::const_iterator from = object.find("Start");
+  json_spirit::mObject::const_iterator to = object.find("End");
+  json_spirit::mObject::const_iterator flags = object.find("Flags");
+  json_spirit::mObject::const_iterator kind = object.find("DrawLayer");
+  if (from == object.end() || to == object.end() || flags == object.end()) {
+    Logger::Get().Log("Game/Objects/Maps/Paths/Graph/SparseGraphHelper.cpp", __PRETTY_FUNCTION__, 0x88,
+                      "Link object does not contain all requirements");
+    return;
+  }
+  link.from = from->second.get_int();
+  link.to = to->second.get_int();
+  link.flags = flags->second.get_int();
+  if (kind != object.end()) link.kind = kind->second.get_int();
+}

@@ -33,7 +33,7 @@ void CRestoreAmmoTask::Restore(CBaseTower *t) {
   }
   unsigned first = 0;
   for (unsigned i = 0; i < t->weapons.size(); ++i) {
-    if (t->weapons[i] && t->weapons[i]->GetWeapon() && t->weapons[i]->GetWeapon()->hasAmmo) {
+    if (t->weapons[i] && t->weapons[i]->GetWeapon() && t->weapons[i]->GetWeapon()->automatic) {
       first = i;
       break;
     }

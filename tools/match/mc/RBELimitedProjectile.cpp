@@ -58,7 +58,7 @@ CWeaponTask *CRBELimitedProjectile::Clone() const {
   p->source = source;
   p->onlyTarget = onlyTarget;
   p->timesByPierce = timesByPierce;
-  p->unknown11c = unknown11c;
+  p->layer = layer;
   p->hitsAfterArrival = hitsAfterArrival;
   p->arrived = arrived;
   p->loops = loops;

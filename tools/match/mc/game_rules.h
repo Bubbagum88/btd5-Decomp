@@ -93,7 +93,9 @@ public:
   float roundEndCashBoost;     // +0x64
   char pad68[8];
   float extraPierce;           // +0x70
-  char pad74[0x54];
+  char pad74[4];
+  float cooldownScale;         // +0x78
+  char pad7c[0x4c];
   std::map<unsigned, float> bloonHealth;                            // +0xc8
   std::map<TowerId, float> priceMultipliers;                        // +0xe0
   std::vector<std::string> unlockedUpgrades;                        // +0xf8

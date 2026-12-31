@@ -32,7 +32,8 @@ class CRoundManager {
 public:
   char pad0[0x50];
   ObfuscatedInt round;         // +0x50
-  char pad60[8];
+  char pad60[4];
+  float length;                // +0x64, seconds
   bool playing;                // +0x68
 };
 class CEventManager;
@@ -115,7 +116,7 @@ struct BattleSystems {
   char pad10[8];
   class CTouchInput *touch;    // +0x18
   char pad20[0x10];
-  void *unknown30;
+  void *files;                 // +0x30
   class CScreenManager *screens;  // +0x38
   char pad40[0x88];
   CEventManager *events;       // +0xc8
@@ -219,7 +220,7 @@ public:
   void ApplyStatus(CStatusEffect *effect, const bool &force);  // 0x779d08
   void RemoveStatus(unsigned flags);                           // 0x779ef8
   void PopLayer(bool onlyUsedUp);                              // 0x779944
-  void DrawWithEffects();                                      // 0x77a060
+  void Draw();                                      // 0x77a060
   void MoveAlongPath(float dt, float speed);                   // 0x77a3e8
   void TakeDamage(float damage, unsigned types, bool force);   // 0x77a6d0
   void SetProperties(unsigned properties);                     // 0x77abc0

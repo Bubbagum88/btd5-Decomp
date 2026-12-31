@@ -37,6 +37,7 @@ struct SubtaskChange {
 
 struct TowerModifier {
   TowerModifier();                    // 0x87d4a0
+  TowerModifier &operator=(const TowerModifier &o);  // 0x6f06ec
   ~TowerModifier();                   // 0x87d534
   bool Matches(int slot) const;
   bool SubtaskEnabled(const bool &v, int slot, const SubtaskPath &path) const;  // 0x87dfac
@@ -147,6 +148,7 @@ public:
   bool CanPopAllBloons(const bool &v) const;
   float Range(const float &v) const;  // 0x880608
 
+  void Prepare();                     // 0x8813b4, empty
   TowerModifiers();                   // 0x87e230
 
   std::vector<std::vector<TowerModifier> > lists;

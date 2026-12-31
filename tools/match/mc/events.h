@@ -5,26 +5,16 @@
 #include "vec2.h"
 #include <typeinfo>
 
-class IEvent {
-public:
-  virtual ~IEvent() {}
-  virtual int vf2() { return 0; }
-};
+#include "event_base.h"
 
-class CEventManager;
-class IObserver {
-public:
-  virtual ~IObserver() {}
-  virtual void Receive(IEvent *event, bool *stop) = 0;
-  virtual void ManagerGone() = 0;
-};
-
+#ifndef MC_EVENT_MANAGER  // event_manager.h has the members
 class CEventManager {
 public:
   void Subscribe(IObserver *observer, const std::type_info &type);    // 0xbaec6c
   void Unsubscribe(IObserver *observer, const std::type_info &type);  // 0xbaf03c
   void Send(IEvent *event);                                           // 0xbaf478
 };
+#endif
 
 template <class T> class CObserver : public IObserver {
 public:
@@ -113,7 +103,10 @@ class CBloonLeftStoreEvent : public CBaseBloonEvent {
 public:
   CBloonLeftStoreEvent(CBloon *b) : CBaseBloonEvent(b) {}
 };
+class CRoundStartedEvent;     // game_event.h has the members
 class CRoundEndedEvent : public IEvent {
+public:
+  int round;                   // +0x8
 };
 class CBloonSparkEvent : public CBaseBloonEvent {
 public:
@@ -134,6 +127,12 @@ public:
 class CTowerAddedManualWeaponEvent : public IEvent {
 public:
   CTowerAddedManualWeaponEvent(CBaseTower *t, class CWeapon *w) : tower(t), weapon(w) {}
+  CBaseTower *tower;          // +0x8
+  CWeapon *weapon;            // +0x10
+};
+class CTowerRemovedManualWeaponEvent : public IEvent {
+public:
+  CTowerRemovedManualWeaponEvent(CBaseTower *t, CWeapon *w) : tower(t), weapon(w) {}
   CBaseTower *tower;          // +0x8
   CWeapon *weapon;            // +0x10
 };

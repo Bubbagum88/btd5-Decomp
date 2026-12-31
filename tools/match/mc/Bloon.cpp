@@ -10,7 +10,7 @@
 // MATCH 0x779944 _ZN6CBloon8PopLayerEb
 // NEAR  0x779d08 _ZN6CBloon11ApplyStatusEP13CStatusEffectRKb
 // MATCH 0x779ef8 _ZN6CBloon12RemoveStatusEj
-// MATCH 0x77a060 _ZN6CBloon15DrawWithEffectsEv
+// MATCH 0x77a060 _ZN6CBloon4DrawEv
 // NEAR  0x77a148 _ZN6CBloon6UpdateERKf
 // NEAR  0x77a3e8 _ZN6CBloon13MoveAlongPathEff
 // MATCH 0x77a624 _ZNK6CBloon8IsHiddenEv
@@ -119,7 +119,7 @@ void CBloon::RemoveStatus(unsigned flags) {
   }
 }
 
-void CBloon::DrawWithEffects() {
+void CBloon::Draw() {
   for (std::map<unsigned, CStatusEffect *>::iterator i = statuses.begin(); i != statuses.end(); ++i)
     if (i->second->unknown30 == 1) i->second->Draw();
   CCompoundSprite::Draw(1);
