@@ -15,6 +15,7 @@
 // MATCH 0x8f0530 _ZNSt6__ndk16vectorIN5boost10shared_ptrI14BuildingObjectEENS_9allocatorIS4_EEE21__push_back_slow_pathIRKS4_EEvOT_
 // MATCH 0x752f24 _ZNSt6__ndk16vectorIN5boost10shared_ptrI13CBuildingDataEENS_9allocatorIS4_EEE21__push_back_slow_pathIRKS4_EEvOT_
 // MATCH 0x781130 _ZNSt6__ndk16vectorIP14BuildingObjectNS_9allocatorIS2_EEE21__push_back_slow_pathIS2_EEvOT_
+// MATCH 0x8f03a0 _ZNSt6__ndk114__split_bufferIP14BuildingObjectRNS_9allocatorIS2_EEE9push_backEOS2_
 // create_building: same blocks and calls as the original and 36 bytes shorter; the registers the manager and the
 // picture store live in differ, and with them where the clean-up code sits.
 // SetUpObject: all but the choice of the picture of a port on a lake is the same; there the tests are grouped differently.
