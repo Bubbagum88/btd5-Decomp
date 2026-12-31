@@ -103,7 +103,7 @@ Fields are written and read in this order. The source of each field is from the 
 | 3 | +0x40 | int32 | user +8 |
 | 4, 5 | +0x44, +0x45 | bool | user +0xa2, +0xa3 |
 | 6 | +0x48 | 8 bytes | user +0x20 if user +0x18 is set, else -1 |
-| 7, 8 | +0x50, +0x54 | int32 | not set by this sender |
+| 7, 8 | +0x50, +0x54 | int32 | not set by this sender. +0x54 = what a quick match may be, see [coop-setup.md](coop-setup.md) |
 | 9 | +0x58 | 8 bytes | bit mask: bit n (n from 1) set when 0x48a834(profile, 1 << n) is true, a flag in the map at profile +0x140 |
 | 10 | +0x60 | bool | always 1 |
 | 11 | +0x68 | string list | `CGameProfile::GetSpecialtyList` |
@@ -129,6 +129,6 @@ How the receiver uses the lists is not traced yet.
 ## Open
 
 * Type 41 (type only; the ally slider drops a pending entry) and the remaining field meanings.
-* `SSendingPlayerInfo` +0x50 and +0x54 (0 in the sender read here) and the names of the user fields behind +0x40..+0x48.
+* `SSendingPlayerInfo` +0x50 (0 in the senders read so far) and the names of the user fields behind +0x40..+0x48.
 * The transport under `CLegacyNetworkQueue` (matchmaking, relay, connection setup).
 * What happens on the receiving side for a build the host rejects (+0x18 false).

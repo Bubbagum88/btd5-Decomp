@@ -48,6 +48,8 @@
 // MATCH 0x7179cc _ZThn576_N32CAbilitiesSelectionScreen_Phone5D0Ev
 // MATCH 0x7179e8 _ZThn592_N32CAbilitiesSelectionScreen_Phone5D1Ev
 // MATCH 0x7179f0 _ZThn592_N32CAbilitiesSelectionScreen_Phone5D0Ev
+// MATCH 0x7127f0 _ZNSt6__ndk16__treeINS_12__value_typeIjNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEEENS_19__map_value_compareIjS8_NS_4lessIjEELb1EEENS5_IS8_EEE7destroyEPNS_11__tree_nodeIS8_PvEE
+// MATCH 0x71283c _ZNSt6__ndk16__treeINS_12__value_typeIm10SAgentIconEENS_19__map_value_compareImS3_NS_4lessImEELb1EEENS_9allocatorIS3_EEE7destroyEPNS_11__tree_nodeIS3_PvEE
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

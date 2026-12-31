@@ -30,6 +30,7 @@
 // MATCH 0x5f01a0 _ZThn520_N21CTowerPlacementScreenD0Ev
 // MATCH 0x5f01bc _ZN19CTowerPlacementDoneD0Ev
 // MATCH 0x5f01c0 _ZN17SManualTargetDataD0Ev
+// MATCH 0x5a1d88 _ZN9CObserverI14CLostGameEventED2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

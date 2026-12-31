@@ -72,6 +72,16 @@ bar, cash/lives/round display, borders, map props. A debug build that wants its 
 - Pointers and bools declared before a call and assigned after it share one pad.
 - `bool changed = a != b;` before a `switch` keeps the comparison in the registers.
 - Which of two `else if` branches comes first can be read from the order of compares in the tail that they share.
+- `if (!x) continue; ...` at the end of a loop body and `if (x) { ... }` give another merge of the clean-up code.
+- The order of the zero stores of a constructor follows its body: `left = 0;` in the body against `left(0)` in the list, and the
+  order of the lines. A random search over both finds it fast (60 variants in about a minute).
+- `a * b + c * d` in one expression: the first product is the one that is fused. `-100 * m + i * 100` and `i * 100 - m * 100` differ.
+- `count < unsigned(N)` and `i != count` tell the compiler that a counter isn't negative (`b.ls` and `cbz` instead of `b.le`).
+- A function that returns `const std::string` makes the caller copy the text, one that returns `std::string` makes it move.
+- `const std::string &x = f();` and `std::string x = f();` have other landing pads.
+- By-value string parameters with default values: the last one evaluated has the highest stack slot.
+- `delete p` without a null check = an inline member that does `delete this`.
+- A thunk that adds offsets in one step or in two = the member lies in another part of the padding. Type the padding.
 
 ## Not exact
 Order of instructions or layout of the clean-up code only, checked by hand against the disassembly:

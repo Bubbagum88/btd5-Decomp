@@ -40,6 +40,7 @@
 // NEAR  0x75df60 _ZN11CBaseScreen8SendBackEMS_FvvE
 // NEAR  0x75e260 _ZN11CBaseScreen10UpdateTreeERKf
 // NEAR  0x75e5c0 _ZN11CBaseScreen15UpdateInputTreeERKf
+// MATCH 0x39f5a4 _ZN14CScreenSystemsD2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
