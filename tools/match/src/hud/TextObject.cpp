@@ -47,6 +47,112 @@ int CountSpaces(const std::string &s, unsigned from, unsigned to) {
   return spaces;
 }
 
+inline float GetLetterWidth(const boost::shared_ptr<CFont> &font, Vec2 spacing, int tabWidth, float size, unsigned c,
+                            unsigned previous, bool canReplace) {
+  bool isTab = IsTab(c);
+  if (IsTab(c)) c = ' ';
+  SGlyph glyph = font->GetGlyph(c, canReplace);
+  return (glyph.GetKerning(previous) + glyph.advance * (isTab ? tabWidth : 1)) * size + spacing.x;
+}
+
+// Breaks `text` at its new lines, and between words where a line gets wider than `width` (0: any width is fine).
+// With `isOneLine` it stops there instead and puts `end` (three dots, say) after the letters that still fit.
+void SplitLines(const boost::shared_ptr<CFont> &font, const std::string &text, Vec2 spacing, int tabWidth, float scale,
+                unsigned width, bool isOneLine, const std::string &end, std::vector<STextLine> &lines, bool canReplace) {
+  int length = utf8::distance(text.begin(), text.end());
+  if (length == 0) return;
+  float size = font->scale * scale;
+  std::string::const_iterator lineStart = text.begin();
+  std::string::const_iterator breakAt = text.begin();
+  float endWidth = 0;
+  if (isOneLine && end.length() >= 2) {
+    std::string::const_iterator i = end.begin(), last = end.end();
+    unsigned previous = utf8::peek_next(i, last);
+    utf8::next(i, last);
+    while (i != last) {
+      unsigned c = utf8::peek_next(i, last);
+      utf8::advance(i, 1, last);
+      endWidth += GetLetterWidth(font, spacing, tabWidth, size, c, previous, canReplace);
+      previous = c;
+    }
+  }
+  float y = 0;
+  float lineWidth = 0;
+  float widthAfterBreak = 0;
+  unsigned previous = 0;
+  for (std::string::const_iterator i = text.begin(); i != text.end(); utf8::advance(i, 1, text.end())) {
+    unsigned c = utf8::peek_next(i, text.end());
+    if (IsNewline(c)) {
+      lines.push_back(STextLine{Vec2(0, y), int(lineWidth), std::string(lineStart, i)});
+      lineStart = i;
+      utf8::advance(lineStart, 1, text.end());
+      breakAt = lineStart;
+      y += font->GetLineHeight();
+      y += spacing.y;
+      lineWidth = 0;
+      widthAfterBreak = 0;
+      previous = 0;
+      continue;
+    }
+    if (IsTab(c)) c = ' ';
+    if (IsSpace(c) || IsBreak(previous)) {
+      breakAt = i;
+      widthAfterBreak = 0;
+    }
+    float letterWidth = GetLetterWidth(font, spacing, tabWidth, size, c, previous, canReplace);
+    if (width) {
+      float restWidth = endWidth;
+      if (isOneLine && !end.empty()) {
+        restWidth += GetLetterWidth(font, spacing, tabWidth, size, utf8::peek_next(end.begin(), end.end()), previous,
+                                    canReplace);
+      }
+      if (lineWidth + letterWidth + restWidth > width) {
+        if (isOneLine) {
+          std::string line(lineStart, i);
+          line += end;
+          lines.push_back(STextLine{Vec2(0, y), int(lineWidth + restWidth), line});
+          return;
+        }
+        if (lineWidth != widthAfterBreak) {
+          lineWidth -= widthAfterBreak;
+        } else {
+          breakAt = i;
+          widthAfterBreak = 0;
+        }
+        std::string::const_iterator lineEnd = breakAt;
+        std::string::const_iterator space = breakAt;
+        utf8::prior(space, text.begin());
+        while (space != text.begin() && IsSpace(*space)) {
+          std::string::const_iterator before = space;
+          unsigned c = *space;
+          lineWidth -= GetLetterWidth(font, spacing, tabWidth, size, c, utf8::prior(before, text.begin()), canReplace);
+          lineEnd = space;
+          space = before;
+        }
+        lines.push_back(STextLine{Vec2(0, y), int(lineWidth), std::string(lineStart, lineEnd)});
+        lineWidth = widthAfterBreak;
+        while (breakAt != text.end() && IsSpace(*breakAt)) {
+          unsigned c = *breakAt;
+          float spaceWidth = GetLetterWidth(font, spacing, tabWidth, size, c, utf8::prior(breakAt, text.begin()), canReplace);
+          utf8::advance(breakAt, 2, text.end());
+          widthAfterBreak -= spaceWidth;
+          lineWidth -= spaceWidth;
+        }
+        lineStart = breakAt;
+        y += font->GetLineHeight();
+        y += spacing.y;
+      }
+    }
+    widthAfterBreak += letterWidth;
+    lineWidth += letterWidth;
+    previous = c;
+  }
+  if (utf8::distance(lineStart, text.end()) > 0) {
+    std::string::const_iterator last = text.end();
+    lines.push_back(STextLine{Vec2(0, y), int(lineWidth), std::string(lineStart, last)});
+  }
+}
+
 void generate_draw_vertices(const boost::shared_ptr<CFont> &font, const Vec2 &at, const int alignment,
                             const STextLine &line, const Vec2 &spacing, const int tabWidth, const float scale,
                             TextureVertex *vertices, int *made, const bool canReplace,
@@ -85,13 +191,13 @@ void generate_draw_vertices(const boost::shared_ptr<CFont> &font, const Vec2 &at
     if (!IsSpace(c)) {
       float x = glyph.x, width = glyph.width;
       vertices[5].x = fromX + left + pen + x * size;
-      vertices[1].x = from.x + left + pen + x * size;
-      vertices[0].x = from.x + left + pen + x * size;
-      vertices[2].x = from.x + left + pen + (x + width) * size;
-      vertices[3].x = from.x + left + pen + (x + width) * size;
-      vertices[4].x = from.x + left + pen + (x + width) * size;
+      vertices[1].x = fromX + left + pen + x * size;
+      vertices[0].x = fromX + left + pen + x * size;
+      vertices[2].x = fromX + left + pen + (x + width) * size;
+      vertices[3].x = fromX + left + pen + (x + width) * size;
+      vertices[4].x = fromX + left + pen + (x + width) * size;
       float top = fromY + glyph.y * size;
-      float bottom = from.y + (glyph.y + glyph.height) * size;
+      float bottom = fromY + (glyph.y + glyph.height) * size;
       vertices[0].y = top;
       vertices[2].y = top;
       vertices[4].y = top;
@@ -371,9 +477,6 @@ void CTextObject::FitWidth(float width, float smallest) {
   }
 }
 
-void SplitLines(const boost::shared_ptr<CFont> &font, const std::string &text, Vec2 spacing, int tabWidth,
-                       float scale, unsigned width, bool isOneLine, const std::string &end, std::vector<STextLine> &lines,
-                       bool canReplace);
 void SplitLinesByPictures(CTextObject *object, const boost::shared_ptr<CFont> &font, const std::string &text,
                                  Vec2 spacing, float scale, unsigned width, std::vector<STextLine> &lines);
 
