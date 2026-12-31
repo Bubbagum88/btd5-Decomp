@@ -19,7 +19,7 @@ name` marks a function that computes the same thing but is not byte-equal yet; i
 is listed and does not count.
 
 Usage:  match.py [--game btd5|mc] [--so lib.so] [--cc clang++] [--diff] [--syms] [src.cpp ...]
-Env:    BTD5_SO, MATCH_CC (clang++ 14.0.6); MC_SO, MC_NDK (android-ndk-r13b),
+Env:    BTD5_SO, BTD5_NDK (android-ndk-r25b), MATCH_CC; MC_SO, MC_NDK (android-ndk-r13b),
         MC_BOOST (unpacked boost_1_63_0), MC_JSON_SPIRIT (dir with
         json_spirit_value.h 4.06), MC_TICPP (dir with ticpp.h 2009, after
         ticpp_mc.py), MC_CC
@@ -52,13 +52,14 @@ GOT_LO12 = 312
 TOOLS = '/home/claude/tools/'
 GAMES = {
     'btd5': dict(src='src', flags='flags.txt', so=('BTD5_SO', '/home/claude/bin/libnative.so'),
-                 cc=('MATCH_CC', TOOLS + 'llvm14/bin/clang++'),
+                 cc=('MATCH_CC', '{R25}/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++'),
                  functions='../../btd5/symbols/android-4.8/functions.csv'),
     'mc': dict(src='mc', flags='flags-mc.txt', so=('MC_SO', '/home/claude/bin/bmc.so'),
                cc=('MC_CC', '{NDK}/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++'),
                functions='../../monkey-city/symbols/android-1.13/functions.csv'),
 }
 NDK = os.environ.get('MC_NDK', TOOLS + 'android-ndk-r13b')
+R25 = os.environ.get('BTD5_NDK', TOOLS + 'android-ndk-r25b')
 BOOST = os.environ.get('MC_BOOST', TOOLS + 'boost_1_63_0')
 TICPP = os.environ.get('MC_TICPP', TOOLS + 'ticpp')
 JSON_SPIRIT = os.environ.get('MC_JSON_SPIRIT', TOOLS + 'json_spirit')
@@ -69,7 +70,7 @@ def read_flags(name):
     for line in open(os.path.join(HERE, name)):
         line = line.split('#', 1)[0].strip()
         if line:
-            out += line.replace('{NDK}', NDK).replace('{BOOST}', BOOST).replace('{JSON_SPIRIT}', JSON_SPIRIT).replace('{TICPP}', TICPP).split()
+            out += line.replace('{NDK}', NDK).replace('{R25}', R25).replace('{BOOST}', BOOST).replace('{JSON_SPIRIT}', JSON_SPIRIT).replace('{TICPP}', TICPP).split()
     return out
 
 
@@ -338,11 +339,11 @@ def main():
     MAC_BUILT = a.game == 'mc'
     g = GAMES[a.game]
     so = a.so or os.environ.get(*g['so'])
-    cc = a.cc or os.environ.get(*g['cc']).replace('{NDK}', NDK)
+    cc = a.cc or os.environ.get(*g['cc']).replace('{NDK}', NDK).replace('{R25}', R25)
     flags = read_flags(g['flags'])
     srcdir = os.path.join(HERE, g['src'])
-    srcs = a.srcs or sorted(os.path.join(srcdir, f) for f in os.listdir(srcdir)
-                            if f.endswith(('.cpp', '.c')))
+    srcs = a.srcs or sorted(os.path.join(d, f) for d, _, fs in os.walk(srcdir) for f in fs
+                            if f.endswith(('.cpp', '.c')) and os.path.basename(d) != 'lib')
     startup = os.path.join(srcdir, 'startup.txt')
     with_startup = a.startup or not a.srcs and os.path.exists(startup)
     if a.startup:
