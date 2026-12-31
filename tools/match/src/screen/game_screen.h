@@ -1156,6 +1156,7 @@ public:
   void Set(int id, int curve, int unknown3, int unknown4, float from, float to, float seconds, bool unknown5);  // 0x862a00
   void Restart(int id);                          // 0x86239c
   void Pause(int id);                            // 0x862300
+  void SetRepeat(int id, bool on);               // 0x8623c8, name is a guess
   void Resume(int id);                           // 0x862348
   void DeleteTransition(int id);                 // 0x862b68
   int State(int id) {

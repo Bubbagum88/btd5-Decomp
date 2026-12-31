@@ -12,3 +12,10 @@ Addresses are image offsets. Sources: `tools/match/src/screen/`. The event data 
   `odyssey_ship_move_2.json` between, flipped when y > 0.
 - On the current map the glow (`odyssey_map_glow.json`) and the ship show once the ship's animation is over and the
   end island's is more than half done (`Draw` 0x50b23c, `Update` 0x50b58c).
+
+## A prize on the results screen (COdysseyRewardItem, constructor 0x508c38)
+- The picture pops up to 1.5 in 0.4 s; the number under it pulses between 1.35 and 1.45.
+- When a fly target is set (0x5092ac) it takes 0.5 s along a cubic Bezier curve: start, (+-10 towards the middle,
+  start y - 60), (target x, target y - 30), target.
+- The number counts up after the flight, per frame by 1 (under 20 left), 5 (under 100), 10 (under 500) or 100
+  (`Update` 0x5096e4).

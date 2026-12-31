@@ -6178,3 +6178,11 @@ addr,name,level
 0x50a6c8,COdysseyTrackInfoScrollerItem::Init,documented
 0x50b23c,COdysseyTrackInfoScrollerItem::Draw,documented
 0x50b58c,COdysseyTrackInfoScrollerItem::Update,documented
+0x508c38,COdysseyRewardItem::COdysseyRewardItem,documented
+0x5092ac,COdysseyRewardItem::FlyTo,documented
+0x509334,COdysseyRewardItem::UpdateText,documented
+0x509420,COdysseyRewardItem::Fly,documented
+0x50954c,COdysseyRewardItem::HasCounted,documented
+0x5095f4,COdysseyRewardItem::HasHidden,documented
+0x509680,COdysseyRewardItem::Draw,documented
+0x5096e4,COdysseyRewardItem::Update,documented
