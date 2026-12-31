@@ -121,7 +121,7 @@ public:
   bool HasTower(const uint64 &tower) const;                                // 0x48a834
   bool HasLevelUp(const uint64 &tower, unsigned path, unsigned level);     // 0x48a8c4
   bool SaveIfChanged(CBaseFileIO *files);                                  // 0x48ab20
-  void Save(CBaseFileIO *files, bool backup, bool unknown);                // 0x48ab5c
+  bool Save(CBaseFileIO *files, bool updateTime, bool updateQuests);       // 0x48ab5c
   void LoadFromCloud(bool replace);                                        // 0x4a521c
   void SaveToCloud();                                                      // 0x4a5350
   const bool ReadCloudFileDateTime(time_t &time) const;                    // 0x4a53d0

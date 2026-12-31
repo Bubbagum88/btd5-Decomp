@@ -2191,3 +2191,4 @@ addr,name,level
 0x45563c,CObserver<CTrackCompletedEvent>::~CObserver,documented
 0x455678,CObserver<CTrackCompletedEvent>::On,documented
 0x47dbf0,CPlayerProfileV1::InternalLoad,documented
+0x48ab5c,CPlayerProfileV1::Save,documented

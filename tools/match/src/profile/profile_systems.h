@@ -98,6 +98,10 @@ public:
   void FileCopy(const std::string &from, const std::string &to) {
     FileCopy(from, (const SSavePath &)savePath, to, (const SSavePath &)savePath, 0);
   }
+  void FileMove(const std::string &from, const SSavePath &fromPath, const std::string &to, const SSavePath &toPath, int unknown);  // 0x759f10
+  void FileMove(const std::string &from, const std::string &to) {
+    FileMove(from, (const SSavePath &)savePath, to, (const SSavePath &)savePath, 0);
+  }
   char pad8[0x50];
   char savePath[8];                          // +0x58
 };
@@ -115,6 +119,7 @@ public:
 class CDailyQuestManager {
 public:
   void Clear();                              // 0x410d08
+  void WriteToProfile();                     // 0x410db0
 };
 class COdysseyManager {
 public:
@@ -151,11 +156,20 @@ public:
   char pad0[0x90];
   static ServerClock *s_instance __attribute__((visibility("default")));
 };
+struct SAppInfo {
+  char pad0[0x11c];
+  int version;                               // +0x11c, 10000 * major + 100 * minor + patch
+  std::string versionName;
+};
+double GetTime();                            // 0x77c5a0, seconds
+std::string GetDeviceName();                 // 0x77cae0
+std::string GetLanguageCode();               // 0x77d170
 class CGameSystemPointers {
 public:
   char pad0[0x18];
   CTouchInput *input;                        // +0x18
-  char pad20[0x10];
+  struct SAppInfo *app;                      // +0x20
+  char pad28[8];
   class CBaseFileIO *files;                  // +0x30
   CScreenManager *screens;                   // +0x38
   char pad40[0x20];

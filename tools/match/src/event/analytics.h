@@ -34,5 +34,6 @@ public:
 class CTracking {
 public:
   static CTracking *Get();                                                                  // 0x770200
+  std::string GetDeviceID();                                                                // 0x770e68
   void Send(const CTrackingEvent &event, bool unknown2, bool unknown3, int unknown4);       // 0x770b28
 };

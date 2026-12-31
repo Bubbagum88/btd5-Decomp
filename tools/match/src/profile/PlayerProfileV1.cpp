@@ -1,4 +1,4 @@
-// NEAR  0x473660 _GLOBAL__sub_I_PlayerProfileV1.cpp
+// MATCH 0x473660 _GLOBAL__sub_I_PlayerProfileV1.cpp
 // MATCH 0x474008 _ZN16CPlayerProfileV1C2Ev
 // NEAR  0x4746dc _ZN16CPlayerProfileV15ResetEv
 // MATCH 0x474ee4 _ZNSt6__ndk16vectorI14CollectibleMapNS_9allocatorIS1_EEED2Ev
@@ -62,6 +62,7 @@
 // MATCH 0x48a834 _ZNK16CPlayerProfileV18HasTowerERKm
 // MATCH 0x48a8c4 _ZN16CPlayerProfileV110HasLevelUpERKmjj
 // MATCH 0x48ab20 _ZN16CPlayerProfileV113SaveIfChangedEP11CBaseFileIO
+// NEAR  0x48ab5c _ZN16CPlayerProfileV14SaveEP11CBaseFileIObb
 // MATCH 0x4a5104 _ZNSt6__ndk16vectorINS0_IbNS_9allocatorIbEEEENS1_IS3_EEEC2ERKS5_
 // MATCH 0x4a521c _ZN16CPlayerProfileV113LoadFromCloudEb
 // MATCH 0x4a5350 _ZN16CPlayerProfileV111SaveToCloudEv
@@ -1538,6 +1539,466 @@ bool CPlayerProfileV1::SaveIfChanged(CBaseFileIO *files) {
   if (unknown8) {
     Save(files, true, true);
     return !unknown8;
+  }
+  return true;
+}
+// NEAR: two neighbouring instructions of the comparison with `slowest` are swapped.
+bool CPlayerProfileV1::Save(CBaseFileIO *files, bool updateTime, bool updateQuests) {
+  double start = GetTime();
+  if (!files) return false;
+  unknown8 = false;
+  {
+    static time_t lastSave = 0;                       // 0xb96420
+    time_t now = ::time(0);
+    if (lastSave == now) {
+      unknown8 = true;
+      return false;
+    }
+    lastSave = now;
+  }
+  if (updateQuests) systems->quests->WriteToProfile();
+
+  json_spirit::Object root;
+  json_spirit::Object versionObject;
+  {
+    json_spirit::Array last;
+    last.push_back(lastGame.major);
+    last.push_back(lastGame.minor);
+    last.push_back(lastGame.patch);
+    json_spirit::Array profile;
+    profile.push_back(version.major);
+    profile.push_back(version.minor);
+    profile.push_back(version.patch);
+    versionObject.push_back(json_spirit::Pair("LastGame", last));
+    versionObject.push_back(json_spirit::Pair("Profile", profile));
+  }
+  root.push_back(json_spirit::Pair("Version", versionObject));
+
+  json_spirit::Object levels;
+  levels.push_back(json_spirit::Pair("Rank", rank));
+  levels.push_back(json_spirit::Pair("RankXP", (uint64)xp.value));
+  {
+    json_spirit::Array towerLevels;
+    for (std::map<uint64, float>::iterator t = towerXP.begin(); t != towerXP.end(); ++t) {
+      json_spirit::Object o;
+      std::string name = systems->towerFactory->Name(0, t->first);
+      o.push_back(json_spirit::Pair("Type", name));
+      o.push_back(json_spirit::Pair("XP", t->second));
+      towerLevels.push_back(o);
+    }
+    levels.push_back(json_spirit::Pair("Towers", towerLevels));
+    json_spirit::Array labLevels;
+    for (std::map<std::string, float>::iterator t = labs.begin(); t != labs.end(); ++t) {
+      json_spirit::Object o;
+      o.push_back(json_spirit::Pair("Type", t->first));
+      o.push_back(json_spirit::Pair("XP", t->second));
+      labLevels.push_back(o);
+    }
+    levels.push_back(json_spirit::Pair("Lab", labLevels));
+  }
+  root.push_back(json_spirit::Pair("Levels", levels));
+
+  json_spirit::Object medals;
+  {
+    json_spirit::Array maps;
+    for (size_t i = 0; quests1.size() > i; ++i) {
+      json_spirit::Object o;
+      o.push_back(json_spirit::Pair("MapName", quests1[i]->id));
+      o.push_back(json_spirit::Pair("HasBronze", quests1[i]->flag4));
+      o.push_back(json_spirit::Pair("HasSilver", quests1[i]->flag3));
+      o.push_back(json_spirit::Pair("HasGold", quests1[i]->flag2));
+      o.push_back(json_spirit::Pair("HasImpoppable", quests1[i]->flag1));
+      o.push_back(json_spirit::Pair("HasReverse", quests1[i]->flag5));
+      o.push_back(json_spirit::Pair("HasClassic", quests1[i]->flag6));
+      o.push_back(json_spirit::Pair("HighestRound", quests1[i]->count1));
+      o.push_back(json_spirit::Pair("DifficultyLevel", quests1[i]->count2));
+      maps.push_back(o);
+    }
+    medals.push_back(json_spirit::Pair("Maps", maps));
+  }
+  root.push_back(json_spirit::Pair("MapMedals", medals));
+
+  json_spirit::Object quests;
+  {
+    json_spirit::Array progress;
+    for (size_t i = 0; quests2.size() > i; ++i) {
+      json_spirit::Object o;
+      o.push_back(json_spirit::Pair("Name", quests2[i]->id));
+      o.push_back(json_spirit::Pair("RewardClaimed", quests2[i]->done));
+      o.push_back(json_spirit::Pair("Day", quests2[i]->step));
+      o.push_back(json_spirit::Pair("Progress", quests2[i]->progress));
+      progress.push_back(o);
+    }
+    quests.push_back(json_spirit::Pair("QuestProgress", progress));
+  }
+  root.push_back(json_spirit::Pair("Quests", quests));
+
+  json_spirit::Object missions;
+  {
+    json_spirit::Array random;
+    for (unsigned i = 0; i < quests3.size(); ++i) random.push_back(quests3[i]);
+    missions.push_back(json_spirit::Pair("Random", random));
+    json_spirit::Array specials;
+    for (unsigned i = 0; i < special.size(); ++i) specials.push_back(special[i]);
+    missions.push_back(json_spirit::Pair("Special", specials));
+    json_spirit::Array odysseys;
+    for (unsigned i = 0; i < odysseysCompleted.size(); ++i) odysseys.push_back(odysseysCompleted[i]);
+    missions.push_back(json_spirit::Pair("Odyssey", odysseys));
+  }
+  root.push_back(json_spirit::Pair("MissionCompletion", missions));
+
+  json_spirit::Object items;
+  {
+    json_spirit::Array inventory;
+    for (std::map<uint64, uint32_t>::iterator t = towers.begin(); t != towers.end(); ++t) {
+      json_spirit::Object o;
+      std::string name = systems->towerFactory->Name(0, t->first);
+      o.push_back(json_spirit::Pair("Type", name));
+      o.push_back(json_spirit::Pair("Amount", (uint64)t->second));
+      inventory.push_back(o);
+    }
+    json_spirit::Array premium;
+    for (size_t i = 0; premiumUpgrades.size() > i; ++i) premium.push_back(premiumUpgrades[i]);
+    json_spirit::Array subscriptionArray;
+    for (std::map<std::string, long>::iterator t = subscriptions.begin(); t != subscriptions.end(); ++t) {
+      json_spirit::Object o;
+      o.push_back(json_spirit::Pair("id", t->first));
+      o.push_back(json_spirit::Pair("exp", (uint64)t->second));
+      subscriptionArray.push_back(o);
+    }
+    json_spirit::Array specialtyArray;
+    for (std::map<std::string, int>::iterator t = specialties.begin(); t != specialties.end(); ++t) {
+      json_spirit::Object o;
+      o.push_back(json_spirit::Pair("Type", t->first));
+      o.push_back(json_spirit::Pair("Level", (uint64)(unsigned)t->second));
+      specialtyArray.push_back(o);
+    }
+    items.push_back(json_spirit::Pair("MonkeyMoney", monkeyMoney));
+    items.push_back(json_spirit::Pair("Tokens", tokens));
+    items.push_back(json_spirit::Pair("SpecialItems", specialItems));
+    items.push_back(json_spirit::Pair("TowerInventory", inventory));
+    items.push_back(json_spirit::Pair("PremiumUpgrades", premium));
+    items.push_back(json_spirit::Pair("Subscriptions", subscriptionArray));
+    items.push_back(json_spirit::Pair("Specialties", specialtyArray));
+    items.push_back(json_spirit::Pair("ControlScheme", controlScheme));
+    items.push_back(json_spirit::Pair("ShowHints", showHints));
+    items.push_back(json_spirit::Pair("AutoRoundOn", autoRoundOn));
+    items.push_back(json_spirit::Pair("MusicOn", musicOn));
+    items.push_back(json_spirit::Pair("SFXOn", sfxOn));
+    items.push_back(json_spirit::Pair("EveryplayOn", everyplayOn));
+    items.push_back(json_spirit::Pair("UsedQuickPlay", usedQuickPlay));
+    items.push_back(json_spirit::Pair("LanguageCode", language));
+    items.push_back(json_spirit::Pair("HasPushedCoopButton", pushedCoopButton));
+    items.push_back(json_spirit::Pair("HasPushedChallengeButton", pushedChallengeButton));
+  }
+  root.push_back(json_spirit::Pair("Items", items));
+
+  {
+    json_spirit::Array screenHelp;
+    for (size_t i = 0; viewedScreenHelp.size() > i; ++i) screenHelp.push_back(viewedScreenHelp[i]);
+    json_spirit::Array mapUnlocks;
+    for (size_t i = 0; viewedMapUnlocks.size() > i; ++i) mapUnlocks.push_back(viewedMapUnlocks[i]);
+    json_spirit::Array towerUnlocks;
+    for (size_t i = 0; viewedTowerUnlocks.size() > i; ++i) towerUnlocks.push_back(viewedTowerUnlocks[i]);
+    json_spirit::Array genericUnlocks;
+    for (size_t i = 0; viewedGenericUnlocks.size() > i; ++i) genericUnlocks.push_back(viewedGenericUnlocks[i]);
+    json_spirit::Array eventInfo;
+    for (size_t i = 0; viewedEventInfo.size() > i; ++i) eventInfo.push_back(viewedEventInfo[i]);
+    json_spirit::Array achievementUnlocks;
+    for (size_t i = 0; viewedAchievementUnlocks.size() > i; ++i) achievementUnlocks.push_back(viewedAchievementUnlocks[i]);
+    json_spirit::Array agents;
+    for (size_t i = 0; viewedAgents.size() > i; ++i) agents.push_back(viewedAgents[i]);
+    json_spirit::Array allTowers;
+    for (size_t i = 0; unlockedTowers.size() > i; ++i) allTowers.push_back(unlockedTowers.find((uint64)1 << i)->second);
+    json_spirit::Array allLevel4;
+    for (size_t i = 0; unlockedLevel4.size() > i; ++i) allLevel4.push_back(unlockedLevel4.find((uint64)1 << i)->second);
+    root.push_back(json_spirit::Pair("ViewedScreenHelp", screenHelp));
+    root.push_back(json_spirit::Pair("ViewedMapUnlocks", mapUnlocks));
+    root.push_back(json_spirit::Pair("ViewedTowerUnlocks", towerUnlocks));
+    root.push_back(json_spirit::Pair("ViewedGenericUnlocks", genericUnlocks));
+    root.push_back(json_spirit::Pair("ViewedEventInfo", eventInfo));
+    root.push_back(json_spirit::Pair("ViewedAchievementUnlocks", achievementUnlocks));
+    root.push_back(json_spirit::Pair("ViewedAgents", agents));
+    root.push_back(json_spirit::Pair("UnlockedTowers", allTowers));
+    root.push_back(json_spirit::Pair("UnlockedLevel4Upgrades", allLevel4));
+    json_spirit::Object levelUps;
+    for (std::map<uint64, std::vector<std::vector<bool> > >::iterator t = unlockedLevelUps.begin(); t != unlockedLevelUps.end(); ++t) {
+      json_spirit::Object o;
+      std::vector<std::vector<bool> > paths = t->second;
+      for (size_t i = 0; paths.size() > i; ++i) {
+        json_spirit::Array a;
+        std::vector<bool> path = paths[i];
+        for (size_t j = 0; path.size() > j; ++j) {
+          if (path[j]) {
+            a.push_back(true);
+          } else {
+            a.push_back(false);
+          }
+        }
+        if (i == 0) {
+          o.push_back(json_spirit::Pair("PathA", a));
+        } else {
+          o.push_back(json_spirit::Pair("PathB", a));
+        }
+      }
+      levelUps.push_back(json_spirit::Pair(systems->towerFactory->Name(0, t->first), o));
+    }
+    root.push_back(json_spirit::Pair("UnlockedTowerLevelUps", levelUps));
+    json_spirit::Object seenObject;
+    for (std::map<uint64, std::vector<int> >::iterator t = levelSeen.begin(); t != levelSeen.end(); ++t) {
+      json_spirit::Array a;
+      std::vector<int> seen = t->second;
+      for (size_t i = 0; seen.size() > i; ++i) a.push_back(seen[i]);
+      seenObject.push_back(json_spirit::Pair(systems->towerFactory->Name(0, t->first), a));
+    }
+    root.push_back(json_spirit::Pair("UnlockedTowerLevelSeen", seenObject));
+    root.push_back(json_spirit::Pair("TipsSeen", (int)tipsSeen));
+    root.push_back(json_spirit::Pair("SandboxUnlocked", sandboxUnlocked));
+    root.push_back(json_spirit::Pair("FastTrackUnlocked", fastTrackUnlocked));
+    root.push_back(json_spirit::Pair("FastTrackActive", fastTrackActive));
+  }
+
+  json_spirit::Object upgradeObject;
+  {
+    json_spirit::Array all;
+    for (size_t i = 0; upgrades.size() > i; ++i) all.push_back(upgrades[i]);
+    upgradeObject.push_back(json_spirit::Pair("PremiumUpgrades", all));
+    json_spirit::Array specialtyArray;
+    for (unsigned i = 0; i < specialtyUpgrades.size(); ++i) specialtyArray.push_back(specialtyUpgrades[i]);
+    upgradeObject.push_back(json_spirit::Pair("Specialties", specialtyArray));
+    json_spirit::Array labArray;
+    for (unsigned i = 0; i < labItems.size(); ++i) labArray.push_back(labItems[i]);
+    upgradeObject.push_back(json_spirit::Pair("LabItems", labArray));
+  }
+  root.push_back(json_spirit::Pair("Upgrades", upgradeObject));
+
+  json_spirit::Object ads;
+  {
+    ads.push_back(json_spirit::Pair("GamePlaysSinceAd", (uint64)gamePlaysSinceAd));
+    json_spirit::Array views;
+    for (std::map<std::string, int>::iterator t = adViews.begin(); t != adViews.end(); ++t) {
+      json_spirit::Object o;
+      o.push_back(json_spirit::Pair("ID", t->first));
+      o.push_back(json_spirit::Pair("Count", (uint64)(unsigned)t->second));
+      views.push_back(o);
+    }
+    ads.push_back(json_spirit::Pair("AdViewCount", views));
+  }
+  root.push_back(json_spirit::Pair("AdData", ads));
+
+  json_spirit::Object chest;
+  chest.push_back(json_spirit::Pair("NextTime3.3", (boost::int64_t)nextChest));
+  chest.push_back(json_spirit::Pair("DaysInRow", (uint64)(unsigned)daysInRow));
+  chest.push_back(json_spirit::Pair("ChestRewardIndex", (uint64)(unsigned)chestReward));
+  root.push_back(json_spirit::Pair("Chest", chest));
+
+  json_spirit::Object daily;
+  daily.push_back(json_spirit::Pair("LastTime", (boost::int64_t)challengeTime));
+  daily.push_back(json_spirit::Pair("EasyThisWeek", (uint64)challengeThisWeekEasy));
+  daily.push_back(json_spirit::Pair("MediumThisWeek", (uint64)challengeThisWeekMedium));
+  daily.push_back(json_spirit::Pair("HardThisWeek", (uint64)challengeThisWeekHard));
+  daily.push_back(json_spirit::Pair("ImpoppableThisWeek", (uint64)challengeThisWeekImpoppable));
+  daily.push_back(json_spirit::Pair("TotalEver", (uint64)(unsigned)challengeSeed));
+  daily.push_back(json_spirit::Pair("EasySpinsToday", (uint64)challengeSpinsEasy));
+  daily.push_back(json_spirit::Pair("MediumSpinsToday", (uint64)challengeSpinsMedium));
+  daily.push_back(json_spirit::Pair("HardSpinsToday", (uint64)challengeSpinsHard));
+  daily.push_back(json_spirit::Pair("ImpoppableSpinsToday", (uint64)challengeSpinsImpoppable));
+  daily.push_back(json_spirit::Pair("CompletedEasy", challengeCompletedEasy));
+  daily.push_back(json_spirit::Pair("ChallengeSeedEasy", (boost::int64_t)(unsigned)challengeSeedEasy));
+  daily.push_back(json_spirit::Pair("ChallengeLockedEasy", challengeLockedEasy));
+  daily.push_back(json_spirit::Pair("CompletedMedium", challengeCompletedMedium));
+  daily.push_back(json_spirit::Pair("ChallengeSeedMedium", (boost::int64_t)(unsigned)challengeSeedMedium));
+  daily.push_back(json_spirit::Pair("ChallengeLockedMedium", challengeLockedMedium));
+  daily.push_back(json_spirit::Pair("CompletedHard", challengeCompletedHard));
+  daily.push_back(json_spirit::Pair("ChallengeSeedHard", (boost::int64_t)(unsigned)challengeSeedHard));
+  daily.push_back(json_spirit::Pair("ChallengeLockedHard", challengeLockedHard));
+  daily.push_back(json_spirit::Pair("CompletedImpoppable", challengeCompletedImpoppable));
+  daily.push_back(json_spirit::Pair("ChallengeSeedImpoppable", (boost::int64_t)(unsigned)challengeSeedImpoppable));
+  daily.push_back(json_spirit::Pair("ChallengeLockedImpoppable", challengeLockedImpoppable));
+  root.push_back(json_spirit::Pair("DailyChallenge", daily));
+
+  json_spirit::Object tracking;
+  tracking.push_back(json_spirit::Pair("TotalBloonsPopped", bloonsPopped));
+  tracking.push_back(json_spirit::Pair("TotalMOABsPopped", moabsPopped));
+  tracking.push_back(json_spirit::Pair("TotalBFBsPopped", bfbsPopped));
+  tracking.push_back(json_spirit::Pair("TotalZOMGsPopped", zomgsPopped));
+  tracking.push_back(json_spirit::Pair("TotalLeadBloonsPopped", leadsPopped));
+  tracking.push_back(json_spirit::Pair("TotalCeramicBloonsPopped", ceramicsPopped));
+  tracking.push_back(json_spirit::Pair("TotalCamoBloonsPopped", camosPopped));
+  tracking.push_back(json_spirit::Pair("TotalTokensEarned", tokensEarned));
+  {
+    json_spirit::Object pops;
+    for (std::map<uint64, uint64>::iterator t = towerPops.begin(); t != towerPops.end(); ++t)
+      pops.push_back(json_spirit::Pair(systems->towerFactory->Name(0, t->first), t->second));
+    tracking.push_back(json_spirit::Pair("TowerUnlockPopCount", pops));
+  }
+  root.push_back(json_spirit::Pair("AchievementAndScoreTracking", tracking));
+
+  json_spirit::Object progressObject;
+  {
+    json_spirit::Array all;
+    for (std::map<std::string, float>::iterator t = achievements.begin(); t != achievements.end(); ++t) {
+      json_spirit::Object o;
+      o.push_back(json_spirit::Pair("Identifier", t->first));
+      o.push_back(json_spirit::Pair("Progress", t->second));
+      all.push_back(o);
+    }
+    progressObject.push_back(json_spirit::Pair("AchievementProgressArray", all));
+  }
+  root.push_back(json_spirit::Pair("AchievementProgressObject", progressObject));
+
+  json_spirit::Object odyssey;
+  odyssey.push_back(json_spirit::Pair("InProgress", odysseyInProgress));
+  odyssey.push_back(json_spirit::Pair("CurrentID", odysseyId));
+  if (odysseyInProgress) {
+    odyssey.push_back(json_spirit::Pair("ExpiryWarningSeen", odysseyWarningSeen));
+    odyssey.push_back(json_spirit::Pair("Status", unknown468));
+    odyssey.push_back(json_spirit::Pair("PathIndex", odysseyPath));
+    odyssey.push_back(json_spirit::Pair("Health", odyssey48c));
+    odyssey.push_back(json_spirit::Pair("WasRandom", odysseyRandom));
+    odyssey.push_back(json_spirit::Pair("RandomSeed", odysseySeed));
+    odyssey.push_back(json_spirit::Pair("StartTime", (boost::int64_t)odysseyStart));
+    odyssey.push_back(json_spirit::Pair("SessionCount", odysseySessions));
+    odyssey.push_back(json_spirit::Pair("TracksId", odyssey4c0));
+    json_spirit::Array tracks;
+    for (unsigned i = 0; i < odyssey4d8.size(); ++i) tracks.push_back(odyssey4d8[i]);
+    odyssey.push_back(json_spirit::Pair("Tracks", tracks));
+    json_spirit::Array progress;
+    for (unsigned i = 0; i < odyssey490.size(); ++i) progress.push_back(odyssey490[i]);
+    odyssey.push_back(json_spirit::Pair("Progress", progress));
+  }
+  root.push_back(json_spirit::Pair("Odyssey", odyssey));
+
+  json_spirit::Object mastery;
+  mastery.push_back(json_spirit::Pair("UnlockedLevel", (uint64)masteryLevel));
+  mastery.push_back(json_spirit::Pair("Enabled", masteryEnabled));
+  root.push_back(json_spirit::Pair("Mastery", mastery));
+
+  json_spirit::Object collectible;
+  {
+    json_spirit::Array data;
+    for (size_t i = 0; collectibles.size() > i; ++i) {
+      json_spirit::Object o;
+      o.push_back(json_spirit::Pair("MapName", collectibles[i].id));
+      o.push_back(json_spirit::Pair("DayIndex", (uint64)collectibles[i].value));
+      data.push_back(o);
+    }
+    collectible.push_back(json_spirit::Pair("data", data));
+    collectible.push_back(json_spirit::Pair("currency", (uint64)currency));
+    collectible.push_back(json_spirit::Pair("reward_idx", (uint64)rewardIndex));
+    collectible.push_back(json_spirit::Pair("last_collectible_event_popup", collectiblePopup));
+    collectible.push_back(json_spirit::Pair("currentMapIndex", (uint64)currentMap));
+    collectible.push_back(json_spirit::Pair("currentMapStartTime", mapStart));
+    collectible.push_back(json_spirit::Pair("currentMapEndTime", mapEnd));
+  }
+  root.push_back(json_spirit::Pair("Collectibles", collectible));
+
+  json_spirit::Object bosses;
+  bosses.push_back(json_spirit::Pair("EventID", bossEvent));
+  bosses.push_back(json_spirit::Pair("StartTime", bossStart));
+  bosses.push_back(json_spirit::Pair("SeenTime", bossSeen));
+  bosses.push_back(json_spirit::Pair("BossAttempt", bossAttempt));
+  bosses.push_back(json_spirit::Pair("BossIndex", bossIndex));
+  root.push_back(json_spirit::Pair("Bosses", bosses));
+
+  json_spirit::Object bloonvasion;
+  {
+    json_spirit::Array rewards;
+    for (std::string id : bloonvasionPrizes) rewards.push_back(id);
+    bloonvasion.push_back(json_spirit::Pair("Rewards", rewards));
+    bloonvasion.push_back(json_spirit::Pair("EventID", bloonvasionEvent));
+    bloonvasion.push_back(json_spirit::Pair("LastAttempt", (boost::int64_t)bloonvasionAttempt));
+    bloonvasion.push_back(json_spirit::Pair("AttemptDayIndex", bloonvasionDay));
+    bloonvasion.push_back(json_spirit::Pair("PrizeIndexSeen", bloonvasionPrizeSeen));
+    bloonvasion.push_back(json_spirit::Pair("PrevHighestRound", bloonvasionPrevRound));
+    bloonvasion.push_back(json_spirit::Pair("HighestRound", bloonvasionRound));
+  }
+  root.push_back(json_spirit::Pair("Bloonvasion", bloonvasion));
+
+  json_spirit::Object bloonHunt;
+  bloonHunt.push_back(json_spirit::Pair("EventID", bloonHuntEvent));
+  bloonHunt.push_back(json_spirit::Pair("StartTime", bloonHuntStart));
+  bloonHunt.push_back(json_spirit::Pair("Index", bloonHuntIndex));
+  root.push_back(json_spirit::Pair("BloonHunt", bloonHunt));
+
+  json_spirit::Object crucible;
+  crucible.push_back(json_spirit::Pair("current_the_crucible_event", crucibleEvent));
+  crucible.push_back(json_spirit::Pair("last_completed_the_crucible_event", crucibleCompleted));
+  crucible.push_back(json_spirit::Pair("last_completed_the_crucible_event_cycle", crucibleCycle));
+  root.push_back(json_spirit::Pair("TheCrucible", crucible));
+
+  json_spirit::Object mixNMatch;
+  mixNMatch.push_back(json_spirit::Pair("current_mix_n_match_event", mixNMatchEvent));
+  mixNMatch.push_back(json_spirit::Pair("last_completed_mix_n_match_event", mixNMatchCompleted));
+  mixNMatch.push_back(json_spirit::Pair("last_completed_mix_n_match_event_cycle", mixNMatchCycle));
+  root.push_back(json_spirit::Pair("MixNMatch", mixNMatch));
+
+  json_spirit::Object preferredMonkey;
+  preferredMonkey.push_back(json_spirit::Pair("last_preferred_monkey_event_popup", preferredMonkeyPopup));
+  preferredMonkey.push_back(json_spirit::Pair("last_completed_preferred_monkey_event", preferredMonkeyCompleted));
+  preferredMonkey.push_back(json_spirit::Pair("last_completed_preferred_monkey_event_cycle", preferredMonkeyCycle));
+  root.push_back(json_spirit::Pair("PreferredMonkey", preferredMonkey));
+
+  json_spirit::Object monkeyTeam;
+  monkeyTeam.push_back(json_spirit::Pair("last_monkey_team_event_popup", monkeyTeamPopup));
+  monkeyTeam.push_back(json_spirit::Pair("last_completed_monkey_team_event", monkeyTeamCompleted));
+  monkeyTeam.push_back(json_spirit::Pair("last_completed_monkey_team_event_cycle", monkeyTeamCycle));
+  root.push_back(json_spirit::Pair("MonkeyTeam", monkeyTeam));
+
+  json_spirit::Object timers;
+  timers.push_back(json_spirit::Pair("SeenServerTime", seenServerTime));
+  timers.push_back(json_spirit::Pair("FirstServerTime", firstServerTime));
+  timers.push_back(json_spirit::Pair("OfflineTimer", offlineTimer));
+  timers.push_back(json_spirit::Pair("RewardMonkeyMoneyMultiplier", (uint64)(unsigned)rewardMultiplier));
+  timers.push_back(json_spirit::Pair("RewardMonkeyMoneyMultiplierEndTime", (boost::int64_t)rewardMultiplierEnd));
+  root.push_back(json_spirit::Pair("Timers", timers));
+
+  json_spirit::Object prompt;
+  prompt.push_back(json_spirit::Pair("LastCloudSavePromptTime", (boost::int64_t)lastCloudSavePrompt));
+  root.push_back(json_spirit::Pair("CloudSavePrompt", prompt));
+
+  {
+    json_spirit::Array all;
+    for (std::map<int, FakeSubscription *>::iterator t = fakeSubscriptions.begin(); t != fakeSubscriptions.end(); ++t) {
+      json_spirit::Object o;
+      o.push_back(json_spirit::Pair("SubType", t->second->type));
+      o.push_back(json_spirit::Pair("AwardsRemaining", (int)t->second->awards.Get()));
+      o.push_back(json_spirit::Pair("TimeLastCollected", (uint64)t->second->lastCollected.Get()));
+      all.push_back(o);
+    }
+    root.push_back(json_spirit::Pair("FakeSubscriptionArray", all));
+  }
+
+  if (updateTime) savedTime = ::time(0);
+  root.push_back(json_spirit::Pair("DateTime", (boost::int64_t)savedTime));
+  root.push_back(json_spirit::Pair("BypassRanks", !canEarnXP));
+  root.push_back(json_spirit::Pair("UnlockAll", unknown6f9));
+  root.push_back(json_spirit::Pair("DebugTime", (boost::int64_t)unknown700));
+
+  CJSONWrapper json((CFileSystem *)files);
+  std::string temp = kTemp + file;
+  std::string old = kOld + file;
+  std::string path = file;
+  if (files->Exists(temp)) files->FileDelete(temp);
+  if (json.Write(root, kTemp + file, 1, 0)) {
+    if (files->Exists(old)) files->FileDelete(old);
+    if (files->Exists(path)) files->FileMove(path, old);
+    if (files->Exists(temp)) files->FileMove(temp, path);
+  } else {
+    unknown8 = true;
+  }
+  static float slowest = 0;                       // 0xb96404, seconds
+  slowest = slowest > GetTime() - start ? slowest : GetTime() - start;
+  if (GetTime() - start > 5.0) {
+    CTracking::Get()->Send(
+        CTrackingEvent("slowSave")
+            .Add("client_version", StringHelper::Format("%s:%i", std::string(systems->app->versionName).c_str(), systems->app->version))
+            .Add("device", GetDeviceName())
+            .Add("device_id", CTracking::Get()->GetDeviceID())
+            .Add("os_language", GetLanguageCode())
+            .Add("save_time", (int)(GetTime() - start))
+            .Add("save_type", std::string("SaveProfile")),
+        true, 0, 2);
   }
   return true;
 }
