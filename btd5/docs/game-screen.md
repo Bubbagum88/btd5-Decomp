@@ -16,6 +16,25 @@ The menus fill an `SGameScreenPacket` (0x280 bytes, constructor 0x41dba4), kept 
 
 `CanSave` 0x5c04cc: not kind 3, not co-op, not mode 5, 7 or 8. `Save` 0x5c4abc also wants +0x4c4 to be off.
 
+## Opening the screen (Init 0x5b9848)
+In order, for the packet that the menus hand over (session fields above):
+1. The packet is copied to screen +0x538 and deleted. The phone may only sleep when the game isn't co-op. Kind 3 and co-op clear +0x4c5.
+2. Textures: the track's own sheet (the sheet has the track's name), InGame, in_game_hud, upgrade_icons, upgrades_popup, shared_sheet.
+   Mode 5 (boss) takes the boss type from packet +0xac: 0x10000 Bloonarius, 0x20000 Blastapopoulos, 0x40000 Vortex, 0x80000 Dreadbloon,
+   loads that boss's sheet, boss_death and boss_defeat.
+3. Co-op clones the weapon factory, so each player has their own weapons (systems +0x140 and +0x148). Skins go on each player's factories.
+4. Packet +0xe4 other than 1 = a Bloon hunt: its sheet and two animations.
+5. "Continue" (packet +0xa0) loads the saved game (0x5be81c), otherwise the round is reset (0x5bf6b0). Modes 4 and 6 never continue.
+6. The screen subscribes to 43 events. Tip 0x1000 is queued, and tip 0x80 when agents are owned and it isn't Sandbox.
+7. Co-op: the guest's tower ids start at INT_MAX, the host's at 0 (0xb97728).
+8. Boss mode: the boss's intro sprites are put at the start of the boss path (Dreadbloon 30 left and 67 up of it).
+
+Names of `CGameData` +0x80 (0xb1d358): 0 Standard, 1 Apopolypse, 2 Deflation, 3 Sandbox. Of +0x78, the mode (0xb1cac0): Standard, Random,
+Special, Challenge, Odyssey, Boss, Bloonvasion, TheCrucible, MixNMatch. Of +0x84 (0xb1cb08): Easy, Medium, Hard, Impoppable.
+
+For a debug build: any mode, kind, difficulty, track or co-op map can be opened by filling this packet; Init checks none of them against
+what the profile has unlocked.
+
 ## Starting a game (0x5be81c)
 Resets the screen, deletes the save of this mode (not for mode 4), then in order: map (LoadMap 0x5c0510), rules
 (SetupGameRules 0x5c0978), co-op partner profile (0x5c13d8), starting setup (SetupGameSetup 0x5c1a54), game data, the dummy

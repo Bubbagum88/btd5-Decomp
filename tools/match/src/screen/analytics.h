@@ -2,6 +2,7 @@
 #pragma once
 #include <map>
 #include <string>
+#include "string_helper.h"
 
 class CTrackingEvent {
 public:
@@ -17,10 +18,15 @@ public:
   std::string unknown48;
   std::map<std::string, std::string> values;  // +0x60
 };
+template <> inline CTrackingEvent &CTrackingEvent::Add(const std::string &key, unsigned value) {
+  values.insert(std::pair<std::string, std::string>(key, StringHelper::Format("%u", value)));
+  return *this;
+}
 
 class CTracking {
 public:
   static CTracking *Get();                                                                  // 0x770200
+  void Begin(std::string name, const std::map<std::string, std::string> &values);  // 0x7709dc, name is a guess
   void Log(std::string name, const std::map<std::string, std::string> &values);  // 0x770a50
   void Log(const std::string &name, const std::string &value);                            // 0x770ac4
   void Send(const CTrackingEvent &event, bool unknown2, bool unknown3, int unknown4);         // 0x770b28

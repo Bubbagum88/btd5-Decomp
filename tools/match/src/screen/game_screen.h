@@ -53,6 +53,7 @@ public:
   virtual void vf11();
   virtual void vf12();
   virtual void Fire();                   // slot 13
+  CBaseTower *GetTower();                // 0x531380
   virtual bool Activate(CBloon *target);  // slot 14
   char pad8[0x5c - 0x8];
   int kind;  // +0x5c
@@ -134,8 +135,28 @@ public:
   float cashWithBonus;  // +0x2b4
 };
 
+class CBaseTower;
+// The upgrades and boosts that count for a tower and what it throws.
+class CModifierStack {
+public:
+  struct CTowerStatModifier {
+    CTowerStatModifier(const CTowerStatModifier &o);
+    ~CTowerStatModifier();
+    char pad0[8];
+  };
+  virtual ~CModifierStack() {}                 // 0x4b6ab8
+  virtual void OnAdded(CBaseTower *t);
+#define V(n) virtual void vf##n();
+  V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19) V(20) V(21)
+#undef V
+  virtual bool CanTargetCamo(const bool &v) const;  // slot 22, 0x4bd13c
+  void Changed();                              // 0x4bdd6c, empty, name is a guess
+  std::vector<std::map<unsigned, CTowerStatModifier> > groups;  // +0x8
+  CBaseTower *tower;                           // +0x20
+};
 class CBaseTower : public CBasePositionable {
 public:
+  static int nextId;                  // 0xb97728
   virtual ~CBaseTower();
   void SetTargetMode(int mode, bool all);  // 0x4b72a0
   void SetTargetPoint(Vec2 at);   // 0x4b7b64
@@ -144,6 +165,7 @@ public:
   void MoveMade(Vec2 to);                  // 0x4b7894
   void TurnMade(float degrees);            // 0x4b78ec
   void PlaceMade();                        // 0x4b93c0
+  Vec2 GetWeaponOrigin();                  // 0x4b7cec
   void ResetWeapons();                     // 0x4b73fc
   void RefreshWeapons();                   // 0x4b7448
   void Seed(unsigned s) {
@@ -178,7 +200,8 @@ public:
   int level[2];                       // +0x190
   unsigned spent;                     // +0x198
   int worth;                          // +0x19c, name is a guess
-  char pad1a0[0x1e0 - 0x1a0];
+  CModifierStack modifiers;           // +0x1a0
+  char pad1c8[0x1e0 - 0x1c8];
   std::vector<CWeaponSlot *> weapons;  // +0x1e0
   char pad1f8[4];
   int targetMode;                     // +0x1fc, one bit
@@ -249,15 +272,43 @@ public:
   char pad20[0x58 - 0x20];
   std::vector<NewTower> waiting;     // +0x58
 };
-class CWeaponTask;
 class CCollectableTask {
 public:
   bool IsClaimable();   // 0x56b948
   bool IsCollected();   // 0x56b968
   void Collect();       // 0x56bdfc
 };
+class CWeapon;
+class CWeaponTask : public CBasePositionableObject {
+public:
+#define V(n) virtual void vf##n();
+  V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39) V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47) V(48) V(49) V(50)
+#undef V
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);  // slot 51
+  void SetWeapon(CWeapon *w);                  // 0x5867d0
+  void SetTower(CBaseTower *t);                // 0x5867d8
+  void SetModifiers(const CModifierStack &m) {
+    modifiers = m;
+    modifiers.Changed();
+    canTargetCamo = modifiers.CanTargetCamo(canTargetCamo);
+  }
+  char padc8[0x118 - 0xc8];
+  int kind;                                    // +0x118
+  char pad11c[0x170 - 0x11c];
+  CModifierStack modifiers;                    // +0x170
+  bool canTargetCamo;                          // +0x198
+};
+class COverclockTowerTask : public CWeaponTask {
+public:
+  virtual ~COverclockTowerTask();
+  void *screen;                                // +0x1a0
+  bool picked;                                 // +0x1a8
+  Vec2 at;                                     // +0x1ac, of the picked tower
+};
 class CWeaponTaskManager {
 public:
+  virtual ~CWeaponTaskManager();
+  virtual void Add(CWeaponTask *task);         // slot 2
   void Draw(int layers);  // 0x446c00
   void FindTasksInRange(int kind, const Vec2 &at, float range, std::vector<CCollectableTask *> *out);  // 0x446cb0
 };
@@ -290,7 +341,9 @@ public:
   virtual ~CBloonManager();
   virtual void Add(CBloon *bloon);  // slot 2
   std::vector<CBloon *> bloons;  // +0x8
-  char pad20[0x30d0 - 0x20];
+  char pad20[0x30c0 - 0x20];
+  class CPath *bossPath;         // +0x30c0
+  char pad30c8[8];
   CSparkEffect *hits;            // +0x30d0
 };
 struct SBloonInfo;
@@ -394,6 +447,8 @@ public:
 };
 class CModifierFactory {
 public:
+  void GetTasks(CWeapon *weapon, std::vector<CWeaponTask *> &out);        // 0x3ee644
+  CModifierFactory *Clone(CGameSystemPointers *s, bool ownInfos) const;  // 0x3fa4d0
   virtual ~CModifierFactory();
   void Clear();                                // 0x3f9a80
   void ApplySkins(struct SProjectileSkinInfo *p);  // 0x3f9704
@@ -456,20 +511,37 @@ public:
   virtual void vf5();
   virtual void vf6();
   virtual void vf7();
-  virtual void vf8();
-  virtual void vf9();
-  virtual void vf10();
-  virtual void vf11();
-  virtual void vf12();
-  virtual void vf13();
-  virtual void vf14();
+  virtual bool IsOn();                // slot 8, name is a guess
+#define V(n) virtual void vf##n();
+  V(9) V(10) V(11) V(12) V(13) V(14)
   virtual void Flush();               // slot 15
+  V(16) V(17) V(18) V(19) V(20) V(21) V(22) V(23)
+  virtual void SetState(int state);   // slot 24, name is a guess
+  V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32)
+  virtual void SetValue(std::string name, std::string value);  // slot 33, name is a guess
+#undef V
 };
 class CEffectList {
 public:
+  void SetKind(int kind);             // 0x410a44, not traced
   void Clear();                       // 0x410a9c
   char pad0[0x59];
   bool unknown59;                     // +0x59
+};
+
+class CSparkList {
+public:
+  void Start();                       // 0x52fac4, name is a guess: listens to three tower events
+};
+class CLateList {
+public:
+  void Clear();                       // 0x3aa824
+  char pad0[0x20];
+  bool unknown20;                     // +0x20
+};
+class CPath {
+public:
+  const Vec2 GetStartPosition() const;  // 0x557880
 };
 
 class CGameSystemPointers {
@@ -499,7 +571,7 @@ public:
   CRoundManager *rounds;              // +0xf8
   char pad100[0x108 - 0x100];
   CTowerManager *aircraft;            // +0x108
-  char pad110[0x118 - 0x110];
+  class CSparkList *unknown110;       // +0x110, name not known
   SHunt *hunt;                        // +0x118
   char pad120[0x128 - 0x120];
   class CEffectList *unknown128;      // +0x128, name not known
@@ -518,7 +590,8 @@ public:
   CMap *map;                          // +0x198
   char pad1a0[0x1b0 - 0x1a0];
   SCoopState *coop;                   // +0x1b0
-  char pad1b8[0x1d0 - 0x1b8];
+  class CLateList *unknown1b8;        // +0x1b8, name not known
+  char pad1c0[0x1d0 - 0x1c0];
   CBloonAbilityList *abilities;       // +0x1d0
   class CBossManager *bosses;         // +0x1d8, name not known
   class CBloonvasionManager *bloonvasion;  // +0x1e0
@@ -688,6 +761,7 @@ public:
   void AddCash(double amount);               // 0x4713a8
   void GiveFreeTower(unsigned long type);    // 0x45faa0
   bool HasAgents();                          // 0x45f84c
+  std::string GetTrackName();                // 0x47149c, name is a guess
   void SetLives(int n) { lives = n; }
   void LoseLives(int n) { lives -= n; }
   void SetSide(int s) { side = s; }
@@ -843,6 +917,7 @@ public:
   void SaveTo(CFileSystem *files, bool unknown2, bool unknown3);  // 0x48ab5c
   bool HasSeen(const std::string &popup);        // 0x475d20
   bool HasAgents();                              // 0x4a5c78
+  void SetCollectEventEnd();                     // 0x4a8f20, name is a guess
 };
 
 struct CMusic {
@@ -891,6 +966,9 @@ public:
     std::vector<Step *> steps;                   // +0x28
     int current;                                 // +0x40
   };
+  int Create(int group, bool keep);              // 0x862444
+  int Create(float from, float to, int kind, float seconds, int curve, int group, bool keep);  // 0x862748
+  void AddStep(int id, float from, float to, float seconds, int curve);  // 0x862b40
   bool Resolve(int *id, bool create);            // 0x862238
   float Value(int id);                           // 0x8622d8
   void Set(int id, int curve, int unknown3, int unknown4, float from, float to, float seconds, bool unknown5);  // 0x862a00
@@ -932,6 +1010,8 @@ struct SLanguage;
 class CLoc {
 public:
   std::string GetText(unsigned id, const SLanguage *language);  // 0x7d5b10
+  std::string GetText(const std::string &key, const SLanguage *language) const;  // 0x7d56e8
+  const SLanguage *GetLanguage(std::string code, bool unknown);  // 0x7d3b1c, name is a guess
 };
 Vec2 Lerp(const Vec2 &a, const Vec2 &b, float t);  // 0x879b80
 
@@ -964,12 +1044,16 @@ struct SAddFlags {  // 1 = close the others, 16 = sets +0x110 of the screen
   SAddFlags(int f) : flags(f) {}
   int flags, unused;
 };
+class CAssetBag {
+public:
+  enum eAssetType { TEXTURE, FONT };
+};
 class CBaseScreen {
 public:
   CBaseScreen(const std::string &name);        // 0x75d160
   virtual ~CBaseScreen();
   virtual void vf2();
-  virtual void Init();              // slot 3
+  virtual void Init(IScreenData *data);  // slot 3
   virtual void Uninit();            // slot 4
   virtual void vf5();
   virtual void vf6();
@@ -991,12 +1075,14 @@ public:
   virtual void vf22();
   virtual void vf23();
   virtual void vf24();
+  void StartUsingAsset(const CAssetBag::eAssetType &type, const std::string &name);  // 0x75ec48
   CBaseScreen *Find(const std::string &name);  // 0x75d7c8, among its own screens
   CBaseScreen *FindBelow(const std::string &name);  // 0x75e8f0
   void Remove(CBaseScreen *screen);  // 0x75d8e8
   void Add(CBaseScreen *screen, IScreenData *data, float z, const SAddFlags &flags);  // 0x75dcf4
   class CTextureManager *textures;  // +0x8
-  char pad10[0x30 - 0x10];
+  char pad10[0x28 - 0x10];
+  class CFontManager *fonts;        // +0x28
   CFileSystem *files;               // +0x30
   CBaseScreen *screens;             // +0x38, the one this is on
   char pad40[0x50 - 0x40];
@@ -1047,6 +1133,7 @@ class CBloonsBaseScreen : public CBaseScreen {
 public:
   CBloonsBaseScreen(const std::string &name, CGameSystemPointers *s) : CBaseScreen(name), systems(s) {}
   virtual ~CBloonsBaseScreen() {}
+  virtual void Init(IScreenData *data);        // 0x598900
   virtual void Uninit();                       // 0x598a94
   virtual void vf14();
   CGameSystemPointers *systems;                // +0x158
@@ -1315,6 +1402,7 @@ public:
   bool PartnerIsBehind() { return setup.coop && data->round > partnerRound; }
   double WhenToStart();                         // 0x5d3b88
   void AddPopup(CPopupEvent *event) { popups.push(event); }
+  virtual void Init(IScreenData *packet);       // 0x5b9848
   void Continue();                              // 0x5be81c
   virtual void Uninit();                        // 0x5c2e44
   virtual void vf5();                           // 0x5c3c08
@@ -1400,8 +1488,8 @@ public:
   float unknown52c, hitDamage, hitLimit;  // +0x52c
   SGameScreenPacket setup;            // +0x538
   Vec2 mapOffset;                     // +0x7b8
-  CBasePositionableObject *unknown7c0;
-  char pad7c8[0x7d0 - 0x7c8];
+  CColouredQuad *waiting;             // +0x7c0, over the half of the player who waits; names are guesses
+  CTextObject *waitingText;           // +0x7c8
   float step;                         // +0x7d0, seconds in a tick
   float left;                         // +0x7d4, time not run yet
   float speed;                        // +0x7d8

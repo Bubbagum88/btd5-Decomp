@@ -1771,3 +1771,5 @@ addr,name,level
 0x5d38f0,CGameScreen::IsPartnerDone,documented
 0x5d3f24,CGameScreen::QuitBloonHunt,documented
 0x5b8e30,ShortAddress,documented
+0x5b9848,CGameScreen::Init,documented
+0x5d526c,CGameScreen::Overclock,documented

@@ -1,8 +1,10 @@
 // What stands on the screen. CBasePositionableObject, CSprite and CCompoundSprite are in the binary, member names are ours.
 #pragma once
 #include "events.h"
+#include <boost/shared_ptr.hpp>
 #include <string>
 #include <vector>
+#include "colour.h"
 
 struct SSpriteInfo {
   char pad0[0x28];
@@ -67,4 +69,44 @@ public:
   char pad138[0x178 - 0x138];
   CSpriteTimeline *timeline;                     // +0x178
   char pad180[0x1a8 - 0x180];
+};
+
+class CRenderableColouredObject : public virtual CBasePositionableObject {
+public:
+  virtual ~CRenderableColouredObject();
+#define V(n) virtual void coloured##n();
+  V(1) V(2) V(3) V(4) V(5) V(6) V(7)
+#undef V
+  char pad8[0x18];
+};
+// Rectangle with a colour for each corner, 4 = all of them.
+class CColouredQuad : public CRenderableColouredObject {
+public:
+  CColouredQuad(Vec2 at, Vec2 size);             // 0x762194
+  virtual ~CColouredQuad();
+#define V(n) virtual void quad##n();
+  V(9) V(10) V(11) V(12) V(13) V(14) V(15)
+#undef V
+  virtual void DrawParts(int layer);             // slot 16
+  void SetColour(const CColour &c, int corner);  // 0x76231c
+  void SetAlpha(float alpha, int corner);        // 0x76243c
+  CColour colours[4];                            // +0x20
+  char pad30[8];
+};
+class CFont;
+class CFontManager {
+public:
+  boost::shared_ptr<CFont> Get(const std::string &name);  // 0x79daa8
+};
+class CTextObject : public CBasePositionableObject {
+public:
+  CTextObject(const Vec2 &at, const boost::shared_ptr<CFont> &font, const std::string &text);  // 0x840e28
+  virtual ~CTextObject();
+#define V(n) virtual void text##n();
+  V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39) V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47)
+  V(48) V(49) V(50) V(51) V(52) V(53) V(54) V(55)
+  virtual void SetAlpha(float alpha);            // slot 56
+  virtual void SetColour(const CColour &c, int unknown);
+#undef V
+  char padc8[0x1a8 - 0xc8];
 };

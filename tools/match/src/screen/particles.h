@@ -25,7 +25,25 @@ public:
   virtual void vf3();
   virtual void vf4();
   virtual void vf5();
+  void SetGravity(const Vec2 &g) { gravity = g; }
   Vec2 gravity;
+};
+
+// How snow falls. The members aren't traced.
+class CSnowModifier : public CParticleModifier {
+public:
+  CSnowModifier()
+      : unknown8(250), unknownc(500), unknown10(100), unknown14(-250), unknown18(15), unknown1c(15), unknown20(0), unknown24(0) {}
+  virtual ~CSnowModifier();
+  virtual void vf2();
+  virtual void vf3();
+  virtual void vf4();
+  virtual void vf5();
+  float unknown8;
+  int unknownc;
+  float unknown10;
+  int unknown14;
+  float unknown18, unknown1c, unknown20, unknown24;
 };
 }
 

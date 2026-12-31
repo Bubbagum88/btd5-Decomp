@@ -2,10 +2,16 @@
 // a small handler in its thunk too, so most of them stand twice in the library.
 // MATCH 0x5b7f18 _GLOBAL__sub_I_GameScreen.cpp
 // MATCH 0x5b8e30 _Z12ShortAddressRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
+// MATCH 0x5b9848 _ZN11CGameScreen4InitEP11IScreenData
 // MATCH 0x5be81c _ZN11CGameScreen8ContinueEv
 // MATCH 0x5bf6b0 _ZN11CGameScreen10ResetRoundEv
 // MATCH 0x5bfc9c _ZNSt6__ndk14pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES6_EC2IRA4_KcRS6_Lb0EEEOT_OT0_
 // MATCH 0x5bfd60 _ZNSt6__ndk14pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES6_EC2IRA10_KcRKPS9_Lb0EEEOT_OT0_
+// MATCH 0x5bfe9c _ZNSt6__ndk14pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES6_EC2IRA11_KcRKPS9_Lb0EEEOT_OT0_
+// MATCH 0x5bffd8 _ZNSt6__ndk14pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES6_EC2IRA17_KcRS6_Lb0EEEOT_OT0_
+// MATCH 0x5c009c _ZNSt6__ndk14pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES6_EC2IRA20_KcRS6_Lb0EEEOT_OT0_
+// MATCH 0x5c0160 _ZNSt6__ndk14pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES6_EC2IRA19_KcRS6_Lb0EEEOT_OT0_
+// MATCH 0x5c0224 _ZNSt6__ndk14pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES6_EC2IRA13_KcRS6_Lb0EEEOT_OT0_
 // MATCH 0x5c02e8 _ZNK15SMonkeyTeamInfo8IsActiveEv
 // MATCH 0x5c034c _ZNSt6__ndk114priority_queueIP11CPopupEventNS_6vectorIS2_NS_9allocatorIS2_EEEEN11CGameScreen10LaterPopupEE4pushEOS2_
 // MATCH 0x5c04cc _ZN11CGameScreen7CanSaveEv
@@ -34,7 +40,7 @@
 // MATCH 0x5c4e30 _Z11PartnerNameRKNSt6__ndk13mapIiP7CFriendNS_4lessIiEENS_9allocatorINS_4pairIKiS2_EEEEEE
 // MATCH 0x5c5098 _ZN12CBaseFactoryI10SGameSetupS0_E19InstantiateFromJSONENSt6__ndk13mapINS2_12basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEN11json_spirit10Value_implINSA_10Config_mapIS9_EEEENS2_4lessIS9_EENS7_INS2_4pairIKS9_SE_EEEEEES9_i
 // MATCH 0x5c516c _ZN11CGameScreen4vf19Ev
-// MATCH 0x5c54c8 _ZN5boost2io6detail13call_put_headIcNSt6__ndk111char_traitsIcEEmEEvRNS3_13basic_ostreamIT_T0_EEPKv
+// MATCH 0x5c54c8 _ZN5boost2io6detail13call_put_headIcNSt6__ndk111char_traitsIcEEPKcEEvRNS3_13basic_ostreamIT_T0_EEPKv
 // MATCH 0x5c54cc _ZN11CGameScreen11ProcessGameEv
 // MATCH 0x5c6488 _ZN11CGameScreen9BringBossEv
 // MATCH 0x5c6a5c _ZN11CGameScreen16BringHuntedBloonEv
@@ -45,9 +51,7 @@
 // MATCH 0x5ca7d0 _ZN11CGameScreen11SendNetTickEv
 // MATCH 0x5cbff4 _ZN21SAchievementPopupDataD2Ev
 // MATCH 0x5cc014 _ZN23STowerLevelUpBundleDataD2Ev
-// MATCH 0x5cc0a8 _ZN8SAddressD2Ev
 // MATCH 0x5cc0dc _ZN30SGenericConfirmationScreenDataD2Ev
-// MATCH 0x5cdb4c _ZNSt6__ndk16vectorI20SAchievementProgressNS_9allocatorIS1_EEED2Ev
 // MATCH 0x5ccccc _ZN11CGameScreen10SaveResultEib
 // MATCH 0x5ccf2c _ZN6SScoreD2Ev
 // MATCH 0x5ccf80 _ZN11CGameScreen9SendScoreEv
@@ -129,6 +133,7 @@
 // MATCH 0x5d5160 _ZThn960_N11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType8EEPb
 // MATCH 0x5d5170 _ZN11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType31EEPb
 // MATCH 0x5d5264 _ZThn976_N11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType31EEPb
+// MATCH 0x5d526c _ZN11CGameScreen9OverclockEP19CGameSystemPointersP10CBaseTowerP7CWeaponRK4Vec2
 // MATCH 0x5d54ac _ZN11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType34EEPb
 // MATCH 0x5d558c _ZThn992_N11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType34EEPb
 // MATCH 0x5d5594 _ZN11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType32EEPb
@@ -157,6 +162,7 @@
 // MATCH 0x5d60d0 _ZThn1168_N11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType39EEPb
 // NEAR  0x5d610c _ZN11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType42EEPb
 // MATCH 0x5d6368 _ZThn1200_N11CGameScreen2OnEP17CGameNetworkEventIL17eNetworkEventType42EEPb
+// MATCH 0x5d6370 _ZN14CTrackingEvent3AddIjEERS_RKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEET_
 // MATCH 0x5d6558 _ZN11CGameScreenD2Ev
 // MATCH 0x5d6f54 _ZN11CGameScreenD0Ev
 // MATCH 0x5d6f6c _ZThn392_N11CGameScreenD1Ev
@@ -363,9 +369,6 @@
 // MATCH 0x5d7ffc _ZN30SGenericConfirmationScreenDataD0Ev
 // MATCH 0x5d8014 _ZN20CTrackCompletedEventD0Ev
 // MATCH 0x5d8018 _ZN25CAchievementUnlockedEventD2Ev
-// MATCH 0x5d8038 _ZN25CAchievementUnlockedEventD0Ev
-// NEAR  0x5c7e88 _ZN11CGameScreen14ReportProgressEv
-// NEAR  0x5ca8bc _ZN11CGameScreen13ProcessPopUpsEv
 // MATCH 0x5d8068 _ZN24CTowerPurchaseAgentEventD0Ev
 // MATCH 0x5d806c _ZN10CHintEventD0Ev
 // MATCH 0x5d8070 _ZN12CRankUpEventD0Ev
@@ -469,6 +472,11 @@
 // MATCH 0x5d90c8 _ZNSt6__ndk16vectorI17STowerLevelUpDataNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 // MATCH 0x5d922c _ZNSt6__ndk16vectorI20SAchievementProgressNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 // MATCH 0x5d93c8 _ZNSt6__ndk114__split_bufferI20SAchievementProgressRNS_9allocatorIS1_EEED2Ev
+// MATCH 0x5d8038 _ZN25CAchievementUnlockedEventD0Ev
+// MATCH 0x5cdb4c _ZNSt6__ndk16vectorI20SAchievementProgressNS_9allocatorIS1_EEED2Ev
+// MATCH 0x5cc0a8 _ZN8SAddressD2Ev
+// NEAR  0x5c7e88 _ZN11CGameScreen14ReportProgressEv
+// NEAR  0x5ca8bc _ZN11CGameScreen13ProcessPopUpsEv
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
@@ -483,6 +491,7 @@
 #include "analytics.h"
 #include "logger.h"
 #include <algorithm>
+#include <climits>
 #include <ctime>
 //@LIST
 //@END
@@ -502,6 +511,283 @@ CGameScreen::CGameScreen(CGameSystemPointers *s)
       partnerRound(0), unknown900(0.1f), moneyChanged(true), unknown908(-1), unknown90c(0), unknown910(-1) {}
 
 CGameScreen::~CGameScreen() {}
+
+// The names of the game modes and difficulties, as the statistics have them.
+const char *const kModeNames[] = {"Standard", "Random", "Special", "Challenge", "Odyssey", "Boss", "Bloonvasion", "TheCrucible", "MixNMatch"};
+const char *const kDifficultyNames[] = {"Easy", "Medium", "Hard", "Impoppable"};
+const char *const kKindNames[] = {"Standard", "Apopolypse", "Deflation", "Sandbox"};
+
+void SetScreenCanTimeout(bool can);  // 0x77d2e4
+void SetCoopRunning(bool coop);      // 0x3b2e3c, name is a guess
+
+void CGameScreen::Init(IScreenData *packet) {
+  CBloonsBaseScreen::Init(packet);
+  systems->coop = reinterpret_cast<SCoopState *>(this);
+  boost::shared_ptr<CFont> font = fonts->Get("oetztype_30_black_stroke");
+  systems->unknown1b8->Clear();
+  systems->unknown1b8->unknown20 = false;
+  setup = *static_cast<SGameScreenPacket *>(packet);
+  delete static_cast<SGameScreenPacket *>(packet);
+  SetScreenCanTimeout(!setup.coop);
+  SetCoopRunning(setup.coop);
+  systems->unknown128->SetKind(setup.kind);
+  if (setup.kind == 3 || setup.coop) unknown4c5 = false;
+  unknown4c0 = setup.unknowna0;
+  if (unknown4c0 && setup.kind == 0 && !setup.unknown188.empty()) profile->SetCollectEventEnd();
+  systems->unknown110->Start();
+  StartUsingAsset(CAssetBag::TEXTURE, setup.track);
+  StartUsingAsset(CAssetBag::TEXTURE, "InGame");
+  StartUsingAsset(CAssetBag::TEXTURE, "in_game_hud");
+  StartUsingAsset(CAssetBag::TEXTURE, "upgrade_icons");
+  StartUsingAsset(CAssetBag::TEXTURE, "upgrades_popup");
+  StartUsingAsset(CAssetBag::TEXTURE, "shared_sheet");
+  StartUsingAsset(CAssetBag::FONT, "oetztype_30_black_stroke");
+  if (setup.mode == 5) {
+    bossType = setup.unknownac;
+    switch (bossType) {
+      case 0x10000:
+        StartUsingAsset(CAssetBag::TEXTURE, "bloonarius_sheet");
+        break;
+      case 0x40000:
+        StartUsingAsset(CAssetBag::TEXTURE, "vortex_sheet");
+        break;
+      case 0x20000:
+        StartUsingAsset(CAssetBag::TEXTURE, "blastapopoulos_sheet");
+        StartUsingAsset(CAssetBag::TEXTURE, "blastapopoulos_fireball_sheet");
+        break;
+      case 0x80000:
+        StartUsingAsset(CAssetBag::TEXTURE, "dreadbloon_sheet");
+        break;
+    }
+    StartUsingAsset(CAssetBag::TEXTURE, "boss_death");
+    StartUsingAsset(CAssetBag::TEXTURE, "boss_defeat");
+  }
+  if (setup.coop) {
+    CModifierFactory *partnerFactory = systems->weaponFactory->Clone(systems, true);
+    systems->upgradeFactory = partnerFactory;
+  }
+  int players = setup.coop ? 2 : 1;
+  for (int i = 0; i < players; i++) {
+    skins[i] = GetSkinData(i);
+    (i == 0 ? systems->weaponFactory : systems->upgradeFactory)->ApplySkins(skins[i]);
+    systems->towerFactory->ApplySkins(skins[i], i);
+  }
+  if (setup.unknowne4 != 1) {
+    StartUsingAsset(CAssetBag::TEXTURE, "bloonhunt_sheet");
+    flightAt = sequencer->Create(0, true);
+    sequencer->AddStep(flightAt, 0, 0, 0, 0);
+    sequencer->AddStep(flightAt, 0, 0, 1, 0);
+    sequencer->AddStep(flightAt, 0, 1, 1, 3);
+    sequencer->Start(flightAt);
+    flightScale = sequencer->Create(0, true);
+    sequencer->AddStep(flightScale, 1, 1, 0, 0);
+    sequencer->AddStep(flightScale, 1, 1, 0.7f, 0);
+    sequencer->AddStep(flightScale, 1, 1.6f, 0.3f, 3);
+    sequencer->AddStep(flightScale, 1.6f, 1, 0.6f, 3);
+    sequencer->AddStep(flightScale, 1, 0.7f, 0.3f, 3);
+    sequencer->AddStep(flightScale, 0.7f, 0.5f, 0.1f, 3);
+    sequencer->Start(flightScale);
+    countHits = true;
+  }
+  unknown908 = sequencer->Create(0, 1, 1, Lerp(1.f, 2.f, rand() / (float)RAND_MAX), 0, 0, true);
+  sequencer->Start(unknown908);
+  spark = textures->GetSpriteInfoPtr("shared_sheet", "sparkle_shared");
+  unknown8d8 = new PARTICLES::CFadeWithGrav();
+  static_cast<PARTICLES::CFadeWithGrav *>(unknown8d8)->SetGravity(Vec2(0, CScreen::Instance()->GetHeight()));
+  unknown8e0 = new PARTICLES::CFadeWithGrav();
+  snowFall = new PARTICLES::CSnowModifier();
+  if (unknown4c0) {
+    Continue();
+  } else {
+    ResetRound();
+    unknown4c0 = true;
+  }
+  if (setup.mode == 4 || setup.mode == 6) unknown4c0 = false;
+  PlayArea area = map->area;
+  float height = area.bottom - area.top;
+  waiting = new CColouredQuad(Vec2(0, 0), Vec2((area.right - area.left) * 0.5f, height));
+  waiting->SetColour(CColour::kBlack, 4);
+  waiting->SetAlpha(0, 4);
+  if (setup.side) {
+    Vec2 at(area.left + waiting->halfWidth, height * 0.5f);
+    waiting->SetPosition(at);
+  } else {
+    Vec2 at(area.right - waiting->halfWidth, height * 0.5f);
+    waiting->SetPosition(at);
+  }
+  waitingText = new CTextObject(Vec2(0, 0), font, loc->GetText(269, 0));
+  waitingText->SetParent(waiting);
+  waitingText->SetColour(CColour::kBlack, 0);
+  waitingText->SetAlpha(0);
+
+  CEventManager *events = systems->events;
+  CObserver<CBloonPoppedEvent>::Observe(events);
+  CObserver<CBloonEscapedEvent>::Observe(events);
+  CObserver<CRoundStartedEvent>::Observe(events);
+  CObserver<CRoundEndedEvent>::Observe(events);
+  CObserver<CGiveMoneyEvent>::Observe(events);
+  CObserver<CGiveLivesEvent>::Observe(events);
+  CObserver<CGiveMonkeyMoneyEvent>::Observe(events);
+  CObserver<CGiveAgentEvent>::Observe(events);
+  CObserver<CTowerUnlockedEvent>::Observe(events);
+  CObserver<CTowerLeveledUpEvent>::Observe(events);
+  CObserver<CTipPopupEvent>::Observe(events);
+  CObserver<CLostGameEvent>::Observe(events);
+  CObserver<CWonGameEvent>::Observe(events);
+  CObserver<CTowerPurchaseAgentEvent>::Observe(events);
+  CObserver<CMoneyUpdatedEvent>::Observe(events);
+  CObserver<CBloonDamagedEvent>::Observe(events);
+  CObserver<CBloonStunProjectileEvent>::Observe(events);
+  CObserver<CTowerSpawnedEvent>::Observe(events);
+  CObserver<CTowerMovedEvent>::Observe(events);
+  CObserver<CDisconnectGameEvent>::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)13> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)15> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)16> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)14> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)18> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)35> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)19> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)21> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)31> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)34> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)32> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)33> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)20> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)9> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)27> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)30> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)28> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)29> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)17> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)38> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)40> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)39> >::Observe(events);
+  CObserver<CGameNetworkEvent<(eNetworkEventType)42> >::Observe(events);
+  events->Dispatch(new CTipPopupEvent(0x1000));
+  if ((data->HasAgents() || profile->HasAgents()) && systems->data->unknown80 != 3) events->Dispatch(new CTipPopupEvent(0x80));
+
+  std::string fastTrack = "No";
+  if (setup.unknowna1) fastTrack = "Yes";
+  std::string reverseTrack = "No";
+  if (setup.unknowna2) reverseTrack = "Yes";
+  std::string classicMode = "No";
+  if (setup.unknowna3) classicMode = "Yes";
+  std::string coop = "No";
+  if (setup.coop) {
+    coop = "Yes";
+    lostIsQuit = true;
+  }
+  std::map<std::string, std::string> info;
+  info.insert(std::pair<std::string, std::string>("Rank", StringHelper::Format("%d", systems->profile->rank)));
+  info.insert(std::pair<std::string, std::string>("Map", setup.track));
+  info.insert(std::pair<std::string, std::string>("Game Type", kModeNames[(unsigned)systems->data->unknown78]));
+  info.insert(std::pair<std::string, std::string>("Difficulty", kDifficultyNames[(unsigned)systems->data->difficulty]));
+  info.insert(std::pair<std::string, std::string>("FastTrackEnabled", fastTrack));
+  info.insert(std::pair<std::string, std::string>("ReverseTrackEnabled", reverseTrack));
+  info.insert(std::pair<std::string, std::string>("ClassicModeEnabled", classicMode));
+  info.insert(std::pair<std::string, std::string>("Playing Coop", coop));
+  info.insert(std::pair<std::string, std::string>("MasteryEnabled", StringHelper::Format("%s", setup.unknowna4 ? "Yes" : "No")));
+  info.insert(std::pair<std::string, std::string>("MasteryLevel", StringHelper::Format("%d", setup.unknowna8)));
+  CTracking::Get()->Begin("Play", info);
+  CTracking::Get()->Send(CTrackingEvent("starttrack")
+                             .Add("Rank", StringHelper::Format("%d", systems->profile->rank))
+                             .Add("Map", setup.track)
+                             .Add("Game Type", std::string(kModeNames[(unsigned)systems->data->unknown78]))
+                             .Add("Difficulty", std::string(kDifficultyNames[(unsigned)systems->data->difficulty]))
+                             .Add("FastTrackEnabled", fastTrack)
+                             .Add("ReverseTrackEnabled", reverseTrack)
+                             .Add("ClassicModeEnabled", classicMode)
+                             .Add("Playing Coop", coop)
+                             .Add("MasteryEnabled", StringHelper::Format("%s", setup.unknowna4 ? "Yes" : "No"))
+                             .Add("MasteryLevel", StringHelper::Format("%d", setup.unknowna8)),
+                         true, false, 2);
+  SPreferredMonkeyInfo preferred = systems->preferredMonkeys->GetInfo(setup.preferredMonkey.value, setup.preferredMonkey.name);
+  if (preferred.IsActive()) {
+    CTracking::Get()->Send(CTrackingEvent("PrefMonkeyStart")
+                               .Add("EventID", preferred.id)
+                               .Add("EventCycle", preferred.index)
+                               .Add("Coop", (int)setup.coop)
+                               .Add("Difficulty", std::string(kDifficultyNames[(unsigned)systems->data->difficulty])),
+                           true, false, 2);
+  }
+  SMonkeyTeamInfo team = systems->monkeyTeams->GetInfo(setup.monkeyTeam.value, setup.monkeyTeam.name);
+  if (team.IsActive()) {
+    CTracking::Get()->Send(CTrackingEvent("ChallengeMonkeyStart")
+                               .Add("EventID", team.id)
+                               .Add("EventCycle", team.index)
+                               .Add("Coop", (int)setup.coop)
+                               .Add("Difficulty", std::string(kDifficultyNames[(unsigned)systems->data->difficulty])),
+                           true, false, 2);
+  }
+  if (systems->unknown98->IsOn()) {
+    std::string mapName = systems->data->GetTrackName();
+    if (mapName == "Invalid") mapName = loc->GetText(setup.unknown58, loc->GetLanguage("en", true));
+    else mapName = loc->GetText(mapName, loc->GetLanguage("en", true));
+    std::string difficulty = kDifficultyNames[(unsigned)systems->data->difficulty];
+    std::string gameMode = kKindNames[(unsigned)systems->data->unknown80];
+    std::string missionName = "";
+    if (setup.unknown58 != "") missionName = loc->GetText(setup.unknown58, loc->GetLanguage("en", true));
+    systems->unknown98->SetState(2);
+    systems->unknown98->SetValue("map", mapName);
+    if (gameMode == "Standard") systems->unknown98->SetValue("difficulty", difficulty);
+    systems->unknown98->SetValue("gameMode", gameMode);
+    if (!missionName.empty()) systems->unknown98->SetValue("missionName", missionName);
+  }
+  if (setup.coop) CBaseTower::nextId = setup.side ? INT_MAX : 0;
+  data->unknown20 = false;
+  data->AddCash(0);
+  if (setup.coop) {
+    CTracking::Get()->Log("Playing Coop", "YES");
+    popups.push(new CPopupEvent(0));
+  } else CTracking::Get()->Log("Playing Coop", "NO");
+  static int entered = 0;
+  entered++;
+  CTracking::Get()->Log("Entered GameScreen", StringHelper::Format("%d", entered));
+  std::string mapName = systems->data->GetTrackName();
+  if (mapName == "Invalid") mapName = loc->GetText(setup.unknown58, loc->GetLanguage("en", true));
+  else mapName = loc->GetText(mapName, loc->GetLanguage("en", true));
+  CTracking::Get()->Log("Map", StringHelper::Format("%s", mapName.c_str()));
+  std::string gameType = kModeNames[(unsigned)systems->data->unknown78];
+  CTracking::Get()->Log("Game Type", StringHelper::Format("%s", gameType.c_str()));
+  systems->towerFactory->SetRank(systems->profile->rank);
+  if (setup.mode == 5) {
+    Vec2 at = systems->bloons->bossPath->GetStartPosition();
+    switch (bossType) {
+      case 0x10000:
+        unknown850 = new CCompoundSprite(at, textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "bloonarius_04.json", true), 0);
+        break;
+      case 0x40000:
+        unknown840 = new CCompoundSprite(at, textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "vortex_intro_cover.json", true), 0);
+        unknown848 = new CCompoundSprite(at, textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "vortex_intro.json", true), 0);
+        unknown850 = new CCompoundSprite(at, textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "vortex_03.json", true), 0);
+        unknown858 = new CCompoundSprite(at, textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "vortex_pop_in.json", true), 0);
+        break;
+      case 0x20000:
+        unknown850 = new CCompoundSprite(at, textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "blastapopoulos_03.json", true), 0);
+        break;
+      case 0x80000:
+        at = at + Vec2(-30, -67);
+        unknown850 = new CCompoundSprite(at, textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_03.json", true), 0);
+        break;
+    }
+    if (unknown840 && bossType != 0x80000) {
+      unknown840->timeline->state = 0;
+      unknown840->visible = false;
+    }
+    if (unknown850) unknown850->visible = false;
+    if (unknown848) {
+      unknown848->timeline->state = 0;
+      unknown848->visible = false;
+    }
+    if (unknown858) {
+      unknown858->timeline->state = 0;
+      unknown858->visible = false;
+    }
+  }
+  CPlayerProfile *player = profile;
+  player->SaveTo(files, true, true);
+}
 
 // The highest level of a lab upgrade that this many points reach.
 void CGameScreen::LoadMap(std::string track, int, bool unknown3, bool unknown4, bool unknown5) {
@@ -966,10 +1252,6 @@ inline CFriend *FindFriend(const std::map<int, CFriend *> &friends, int id) {
   return i != friends.end() ? i->second : 0;
 }
 
-// The names of the game modes and difficulties, as the statistics have them.
-const char *const kModeNames[] = {"Standard", "Random", "Special", "Challenge", "Odyssey", "Boss", "Bloonvasion", "TheCrucible", "MixNMatch"};
-const char *const kDifficultyNames[] = {"Easy", "Medium", "Hard", "Impoppable"};
-
 const char *const kProductNames[] = {
     "MonkeyMoney", "StashOMonkeyMoney", "BundleOMonkeyMoney", "StackOMonkeyMoney", "PileOMonkeyMoney", "MountainOMonkeyMoney",
     "StackOMonkeyMoneySale", "PileOMonkeyMoneySale", "TowerMaxRank", "PlayerNextRank", "HandfulOTokens", "StashOTokens",
@@ -1090,9 +1372,9 @@ void CGameScreen::Uninit() {
     delete snowFall;
     snowFall = 0;
   }
-  if (unknown7c0) {
-    delete unknown7c0;
-    unknown7c0 = 0;
+  if (waiting) {
+    delete waiting;
+    waiting = 0;
   }
   if (unknown840) {
     delete unknown840;
@@ -1593,7 +1875,8 @@ void CGameScreen::BringHuntedBloon() {
   hitBloon->AddFollower((CBasePositionable *)huntTrail);
   profile->nextHunt = serverClock.time / 1000 + setup.unknown100;
   profile->huntCount++;
-  profile->SaveTo(files, true, true);
+  CPlayerProfile *player = profile;
+  player->SaveTo(files, true, true);
 }
 
 // Fireworks of a won game: one on a random place of the map, not in the middle.
@@ -2545,7 +2828,7 @@ void CGameScreen::vf19() {
   if (unknown808) unknown808->Draw(1);
   for (unsigned i = 0; i < unknown8a8.size(); i++) unknown8a8[i]->Draw(1);
   for (unsigned i = 0; i < snow.size(); i++) snow[i]->Draw();
-  if (setup.coop && unknown7c0) unknown7c0->DrawParts(1);
+  if (setup.coop && waiting) waiting->DrawParts(1);
   ClipEnd();
   if (unknown850) unknown850->Draw(1);
   if (unknown840) unknown840->Draw(1);
@@ -3224,6 +3507,26 @@ ON(34) {
     if (!weapon || weapon->kind != 181) continue;
     Overclock(systems, tower, weapon, m->to);
     return;
+  }
+}
+
+// The Engineer's boost of another tower, `at` from the Engineer. Sending needs no pick, so the task gets it here.
+void CGameScreen::Overclock(CGameSystemPointers *systems, CBaseTower *tower, CWeapon *weapon, const Vec2 &at) {
+  CModifierStack modifiers = tower->modifiers;
+  std::vector<CWeaponTask *> tasks;
+  CWeaponTaskManager *manager = systems->tasks;
+  (&systems->weaponFactory)[tower->owner]->GetTasks(weapon, tasks);
+  for (CWeaponTask *task : tasks) {
+    task->SetWeapon(weapon);
+    task->SetTower(weapon->GetTower());
+    task->SetModifiers(modifiers);
+    manager->Add(task);
+    if (task->kind == 30) {
+      COverclockTowerTask *overclock = dynamic_cast<COverclockTowerTask *>(task);
+      overclock->picked = true;
+      overclock->at = tower->GetPosition() + at;
+    }
+    task->Fire(0, tower->GetWeaponOrigin(), Vec2(1, 0));
   }
 }
 
