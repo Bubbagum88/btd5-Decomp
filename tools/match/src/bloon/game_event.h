@@ -1,0 +1,148 @@
+// Event bus (0xbaf478 = post, takes ownership) and the systems block behind most
+// managers. Class names of the events come from their typeinfo, the rest is ours.
+#pragma once
+#include "mc_min.h"
+
+class GameEvent {
+public:
+  virtual ~GameEvent() {}
+};
+
+class EventBus {
+public:
+  void Post(GameEvent *e);  // 0xbaf478
+};
+
+class CCityManager;
+class CMVMManager;
+class ContestedManager;
+class CRoundGeneratorV2;
+class RoundManager;
+struct BattleTerrains;
+struct CityModifiers;
+struct Profile;
+
+class SoundPlayer;
+
+// The object behind systems+0x20. Its class and the other functions are not traced.
+class OnlineStatus {
+public:
+  virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3();
+  virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7();
+  virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
+  virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
+  virtual int EventsActive();   // +0x80, special events count only if not 0
+};
+
+class CFileSystem;
+
+struct GameSystems {
+  char pad0[0x20];
+  OnlineStatus *online;     // +0x20
+  char pad28[8];
+  CFileSystem *files;       // +0x30
+  char pad38[0x18];
+  SoundPlayer *sound;       // +0x50
+  char pad58[0x70];
+  EventBus *bus;            // +0xc8
+  char padd0[0x28];
+  RoundManager *rounds;         // +0xf8
+  char pad100[0x18];
+  CCityManager *cityManager;    // +0x118
+  char pad120[0x18];
+  BattleTerrains *terrains;     // +0x138
+  CMVMManager *mvm;             // +0x140
+  ContestedManager *contested;  // +0x148
+  char pad150[0x48];
+  CityModifiers *modifiers;     // +0x198
+  CRoundGeneratorV2 *generator; // +0x1a0
+  Profile *profile;             // +0x1a8
+};
+
+class CCityCashUpdated : public GameEvent {
+public:
+  CCityCashUpdated(bool full = false) : bankFull(full), b(false) {}
+  virtual ~CCityCashUpdated() {}
+  bool bankFull, b;
+};
+class CCityPopupEvent : public GameEvent {
+public:
+  CCityPopupEvent(int k) : kind(k) {}
+  virtual ~CCityPopupEvent() {}
+  int kind;
+};
+class CCityLeveledUp : public CCityPopupEvent {
+public:
+  CCityLeveledUp(unsigned long l) : CCityPopupEvent(2), level(l) {}
+  virtual ~CCityLeveledUp() {}
+  unsigned long level;
+};
+class CRankUpdated : public GameEvent {
+public:
+  CRankUpdated(bool p = false) : player(p) {}
+  virtual ~CRankUpdated() {}
+  bool player;
+};
+class CBloontoniumUpdated : public GameEvent {
+public:
+  CBloontoniumUpdated(float v, float c) : value(v), capacity(c) {}
+  virtual ~CBloontoniumUpdated() {}
+  float value, capacity;
+};
+class CBloonstonesUpdated : public GameEvent {
+public:
+  virtual ~CBloonstonesUpdated() {}
+};
+class CMoneyUpdatedEvent : public GameEvent {
+public:
+  CMoneyUpdatedEvent(double m) : money(m) {}
+  virtual ~CMoneyUpdatedEvent() {}
+  double money;
+};
+class CFreezeHUDBarsEvent : public GameEvent {
+public:
+  CFreezeHUDBarsEvent(bool f) : freeze(f) {}
+  virtual ~CFreezeHUDBarsEvent() {}
+  bool freeze;
+};
+class CRoundSetEvent : public GameEvent {
+public:
+  CRoundSetEvent(int r) : round(r), b(0) {}
+  virtual ~CRoundSetEvent() {}
+  int round, b;
+};
+// Both values are stored before the vtable pointer, so they belong to a base class (name ours).
+class CRoundEvent : public GameEvent {
+public:
+  CRoundEvent(int r, const float &d) : round(r), duration(d) {}
+  virtual ~CRoundEvent() {}
+  int round;
+  float duration;
+};
+class CRoundStartedEvent : public CRoundEvent {
+public:
+  CRoundStartedEvent(int r, const float &d) : CRoundEvent(r, d) {}
+  virtual ~CRoundStartedEvent() {}
+};
+struct Building;
+class CHonorUpdated : public GameEvent {
+public:
+  CHonorUpdated() {}
+  virtual ~CHonorUpdated() {}
+};
+class CUpdateBuildingGraphic : public GameEvent {
+public:
+  CUpdateBuildingGraphic(Building *b) : building(b) {}
+  virtual ~CUpdateBuildingGraphic() {}
+  Building *building;
+};
+
+// The game's clock object; the pointer comes from the GOT.
+struct GameClock {
+  char pad0[0x18];
+  int seed;                 // +0x18, what srand gets
+  char pad1c[0xc];
+  unsigned long nowMs;      // +0x28
+  unsigned long Seconds() const { return nowMs / 1000; }
+};
+extern GameClock g_clock __attribute__((visibility("default")));

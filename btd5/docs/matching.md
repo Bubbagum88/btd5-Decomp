@@ -7,12 +7,8 @@ the same bytes as the original (relocated fields masked). Tool: `tools/match/`.
 - `.comment`: `Android (8490178, based on r450784d) clang version 14.0.6` and
   `Linker: LLD 14.0.6`. `.note.android.ident` says NDK **r25b** (build 8937393).
   So the game code was built with NDK r25b, LLD 14, target API from the NDK.
-- Two more `.comment` entries come from prebuilt static libraries:
-  `Android clang 3.8.256229` and `GCC 4.9.x 20150123`. Candidates: the
-  third-party libs linked after the game code (zlib 0x8c10ec+, libjpeg
-  0x8ccae0+, Lua 0x8f9734+, OpenSSL 0x91af34-0xa69718). Which lib uses which
-  compiler is not checked yet. These do not need to be rewritten: they can be
-  linked as prebuilt objects (or rebuilt from their public source versions).
+- Two more `.comment` entries come from static libraries: `Android clang 3.8.256229` (Boost) and
+  `GCC 4.9.x 20150123` (zlib, libjpeg, Lua), both from NDK r13b. See "Third-party code" below.
 - libc++ (`std::__ndk1`, 0xa780dc+) is the NDK r25b `libc++_static`; it is
   built with PAC/BTI (`paciasp`), the game code is not.
 - Game code is image 0x3608b0-0x8c10ec: 14,339 functions, 5.6 MB. This count
@@ -26,7 +22,8 @@ See `tools/match/flags.txt`.
 |---|---|
 | `-O3` | GetScaled 0x745b2c: return blocks are tail-duplicated (3-insn epilogue copied into each path). -O2 shares one epilogue. |
 | `-fno-strict-aliasing` | AABoundingBox2D(const CRect&) 0x745ae0: every load stays after the previous store, vptr store first. With TBAA clang hoists all loads. |
-| `-fvisibility=hidden` + hidden declarations | vtables and typeinfo of classes from other TUs are `adrp+add`, never GOT loads. `-fvisibility=hidden` alone still uses the GOT for undeclared-here typeinfo, so the build must hide declarations too (e.g. `#pragma GCC visibility push(hidden)` in a common header, or `-fvisibility` plus attributes). Assumption: the exact mechanism is unknown; the pragma reproduces it. |
+| `-fvisibility=hidden` | vtables and typeinfo of the file's own classes are `adrp+add`. Those of other files go through the GOT, and LLD relaxes that to `adrp+add` where it can. No visibility pragma. |
+| `-fstack-protector` | 198 functions with character arrays read TPIDR_EL0 (e.g. 0x465c08). `-strong` adds canaries that the original doesn't have. |
 | `-fomit-frame-pointer` | Non-leaf functions save `x30` without `x29` (`stp x30, x19`). |
 | `-ffp-contract=on` (clang 14 default) | Collision::CircleCircle 0x70c380 uses `fmadd` inside one expression. |
 | `-fPIC`, `-ffunction-sections` | Standard NDK flags; no counter-evidence. |
@@ -39,20 +36,78 @@ AABoundingBox2D ctor x2, Set, GetScaled (dynamic_cast + assert path, SLP
 vectorised), Contains; Economy::AddCash, SpendCash (event dispatch, tail
 call); Math::ClampFloat, RoundHalfUp, DegreesFromDir; Collision::CircleCircle (fmadd).
 
-The compiler here is **upstream LLVM 14.0.6** (GitHub release), not the NDK
-build: `dl.google.com` is blocked in cloud sessions. All 11 matched anyway.
-The Android build carries a few cherry-picks, so some functions may need the
-real NDK. To get it: download `android-ndk-r25b-linux.zip` on the PC, put it
-in the gitignored `secrets/` folder, stage it, and set
-`MATCH_CC=<ndk>/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++`.
+The compiler is the NDK r25b's own clang (`BTD5_NDK`, from dl.google.com), with its libc++, Boost 1.63.0 and
+json_spirit 4.06.
+
+## File layout
+- .text is in link order. Each file is: destructors of its constant arrays, `_GLOBAL__sub_I_<file>`, then its
+  functions in source order, then the inline ones that no earlier file had.
+- The start-up code shows which constant headers a file includes, and in which order. `tools/match/src/startup.txt`
+  has that for 515 of 613 files; `tools/match/src/constants/` has the headers.
+
+## Bloons
+`tools/match/src/bloon/`: CBloon and 24 status effects, from Monkey City's sources. All but 2 functions are exact:
+TakeDamage 0x449754 (same code, other order) and
+CRegenStatusEffect::Update 0x54cbfc (operands of one addition). Differences from Monkey City that change play:
+- Cripple MOAB: ZOMG (0x8000) at most 0.5 s, BFB (0x4000) at most 2 s, MOABs the full time.
+- Regrow: glue doesn't slow it. Losing the effect takes the regrow property away.
+- Viral frost: gives its remaining time and `spreads - 1` to every ice and frost task (Monkey City has a bug here).
+- The Bloonchipper has no DDT case: a MOAB takes 2 hits of 100, bigger ones 6.
+- Foam and the signal flare share status bit 0x8000.
+
+## Bloon manager, factories, rounds, paths, bosses
+Same folder, plus `src/ability/` for the boss abilities, their effects and the health bar, and `src/transition/` for animated
+values (`CTransitions`, 18 easing curves) and `src/spawner/` for the bloon spawner, `src/boss/` for the boss
+event and `src/event/` for the seasonal events `src/quest/` for the daily quests, `src/online/` for the online service (rules in online-service.md) and `src/net/` for the co-op messages, matchmaking, message queue and sockets. 3,202 functions (1066 KB) are exact in the whole of `src/`.
+Not exact yet: those two, 0x400bf4 GetBloonsInRange, 0x5575e0, 0x5578e0 and 0x558044 of CPath,
+0x53c104 CStunTowersAbility::Shoot, 0x40b290 (two branches) and 0x40d3a0 of CBossManager. TakeDamage 0x449754 and 0x5578e0 are further off, so match.py doesn't list them.
+What the code does: `mechanics/bosses.md`, `mechanics/generated-rounds.md`, `mechanics/bloon-spawner.md`,
+`mechanics/seasonal-events.md`, `mechanics/daily-quests.md`.
+
+What the original source looks like, from what made functions exact:
+- An argument passed by value has a stack slot of its own; one passed by reference to a temporary shares a slot with others.
+  So a frame that is too small, or a temporary in the wrong slot, tells which strings a function takes by value.
+- A cast such as `int x = f() * n` in its own local runs later than the same cast inside an argument.
+- Unknown fields of a base class must not be one array when a second base has virtual functions: the thunks address
+  their fields differently.
+- One landing pad per scope that holds a variable or temporary. `T *p; Call(); p = ...` and `Call(); T *p = ...` differ.
+- `std::max(0.f, x)` gives fmaxnm, `std::max(x, 0.f)` fmax; `std::min` the same way.
+- Two statements never fuse: `float h = k*x; f(x - h)` gives fmul + fsub, `f(x - k*x)` gives fmsub.
+- The key table of the masked numbers must be defined in the header (`MaskedCopy::kKeys`, `mc_min.h`). Only then does
+  the compiler know its size, and that it can't overlap an object member, and loads all bytes before it stores.
+- Texts from `__PRETTY_FUNCTION__` show the original's types: `int32`, `CVec2`, `const bool`.
+- The game was built with `-g`: debug values change some branches and nops (found by the projectile work at 0x7afb38;
+  `CBloon::Update` became exact with it).
+- Variables of inlined functions get their stack slots before the caller's own.
+- Macros are visible: every `throw` in one function shares one unreachable block. A `throw` from an inlined function has its own.
+- `propagate.py --game btd5 --branches` follows the calls of exact functions and adds the templates they reach.
+
+## Third-party code
+`tools/match/build_libs.sh` rebuilds it from the public sources and `libfind.py` compares every function and writes
+`symbols/android-4.8/library.csv`: 8,525 functions, 2.37 MB exact, about 98% of the library code.
+
+| Library | Built with |
+|---|---|
+| OpenSSL 1.0.2n (`android`, engines included) | r25b clang, the game's flags without `-fvisibility=hidden` |
+| curl 7.57.0 (configure defaults, with OpenSSL and zlib) | r25b clang `-Os`, without `-fomit-frame-pointer` |
+| libpng 1.6.17, TinyXML++, minizip (older than zip64) | r25b clang, the game's flags |
+| Lua 5.3.2 (`LUA_USE_POSIX`, `LUA_COMPAT_5_2`) | GCC 4.9 `-O2` |
+| zlib 1.2.8, libjpeg 9a | GCC 4.9 `-O0` |
+| Boost 1.63.0 libraries | r13b clang 3.8 `-O2`; thread, filesystem and system without `-fvisibility=hidden` |
+| libc++, libc++abi, libunwind | prebuilt in r25b |
+
+- The C libraries built with GCC have no unwind tables, so `functions.csv` doesn't list them. libfind uses exported names
+  and searches the gaps.
+- Not exact: three functions of minizip's `zip.c` (the game has more helper functions, so a changed copy; not traced),
+  15 of Boost.Thread, and a few templates of libc++ and TinyXML++.
 
 ## How the compare works
 `match.py` compiles a source with `flags.txt`, finds each `// MATCH <addr>
 <symbol>` in the object, and compares it word by word with the original at
 that image offset. Bits a relocation fills (adrp/add/ldst lo12/bl/b) are
 masked. LLD 14 relaxes GOT `adrp+ldr` to `adrp+add`; a GOT slot accepts
-either. `--diff` prints both sides. Not checked yet: that each relocation
-points at the right target symbol (needs the symbol map; next step).
+either, and if both occur in one function they must agree. LLD also moves a load that follows an `adrp` at the end of a page into a patch
+block (Cortex-A53 erratum 843419, two places); match.py puts it back before comparing. `--diff` prints both sides. Constants and calls to functions with a known address are checked too.
 
 ## What is still missing for a full matching build
 1. NDK r25b sysroot and libc++ headers. Most game code uses `std::string`,

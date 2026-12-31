@@ -19,13 +19,14 @@ name` marks a function that computes the same thing but is not byte-equal yet; i
 is listed and does not count.
 
 Usage:  match.py [--game btd5|mc] [--so lib.so] [--cc clang++] [--diff] [--syms] [src.cpp ...]
-Env:    BTD5_SO, MATCH_CC (clang++ 14.0.6); MC_SO, MC_NDK (android-ndk-r13b),
+Env:    BTD5_SO, BTD5_NDK (android-ndk-r25b), MATCH_CC; MC_SO, MC_NDK (android-ndk-r13b),
         MC_BOOST (unpacked boost_1_63_0), MC_JSON_SPIRIT (dir with
         json_spirit_value.h 4.06), MC_TICPP (dir with ticpp.h 2009, after
         ticpp_mc.py), MC_CC
 """
 import argparse, os, re, subprocess, sys, tempfile, struct
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from concurrent.futures import ThreadPoolExecutor
 from elfmini import Elf
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -42,26 +43,30 @@ for t in (277, 278, 284, 285, 286, 299, 312):   # ADD/LDSTn_ABS_LO12_NC, LD64_GO
     MASKS[t] = 0x003FFC00
 for t in (282, 283):                 # JUMP26, CALL26
     MASKS[t] = 0x03FFFFFF
+MASKS[273] = 0x00FFFFE0             # LD_PREL_LO19
 for t in (280,):                     # CONDBR19
     MASKS[t] = 0x00FFFFE0
 for t in (279,):                     # TSTBR14
     MASKS[t] = 0x0007FFE0
 GOT_LO12 = 312
+MASKS[GOT_LO12] = 0xFFFFFC00        # LLD turns this ldr into an add if the symbol is in the library; resolve() checks that
 
 
 TOOLS = '/home/claude/tools/'
 GAMES = {
     'btd5': dict(src='src', flags='flags.txt', so=('BTD5_SO', '/home/claude/bin/libnative.so'),
-                 cc=('MATCH_CC', TOOLS + 'llvm14/bin/clang++'),
+                 cc=('MATCH_CC', '{R25}/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++'),
                  functions='../../btd5/symbols/android-4.8/functions.csv'),
     'mc': dict(src='mc', flags='flags-mc.txt', so=('MC_SO', '/home/claude/bin/bmc.so'),
                cc=('MC_CC', '{NDK}/toolchains/llvm/prebuilt/linux-x86_64/bin/clang++'),
                functions='../../monkey-city/symbols/android-1.13/functions.csv'),
 }
 NDK = os.environ.get('MC_NDK', TOOLS + 'android-ndk-r13b')
+R25 = os.environ.get('BTD5_NDK', TOOLS + 'android-ndk-r25b')
 BOOST = os.environ.get('MC_BOOST', TOOLS + 'boost_1_63_0')
 TICPP = os.environ.get('MC_TICPP', TOOLS + 'ticpp')
 JSON_SPIRIT = os.environ.get('MC_JSON_SPIRIT', TOOLS + 'json_spirit')
+JSONCPP = os.environ.get('MC_JSONCPP', TOOLS + 'jsoncpp')
 
 
 def read_flags(name):
@@ -69,7 +74,7 @@ def read_flags(name):
     for line in open(os.path.join(HERE, name)):
         line = line.split('#', 1)[0].strip()
         if line:
-            out += line.replace('{NDK}', NDK).replace('{BOOST}', BOOST).replace('{JSON_SPIRIT}', JSON_SPIRIT).replace('{TICPP}', TICPP).split()
+            out += line.replace('{NDK}', NDK).replace('{R25}', R25).replace('{BOOST}', BOOST).replace('{JSON_SPIRIT}', JSON_SPIRIT).replace('{TICPP}', TICPP).replace('{JSONCPP}', JSONCPP).split()
     return out
 
 
@@ -124,6 +129,26 @@ class Image:
             self.plt[sec['.plt']['addr'] + 32 + 16 * i] = self.dyn[sym]['name']
         for off, typ, sym, add in self._relas(sec['.rela.dyn']):
             self.got[off] = add if typ == 1027 else self.dyn[sym]['name']
+        self.patched = self._undo_erratum_843419(sec['.text'])
+
+    def _undo_erratum_843419(self, text):
+        """LLD (--fix-cortex-a53-843419) moves a load that follows an adrp at the end of a page into a block of its own
+        and leaves a branch there. Put the load back, as the compiler wrote it. Returns the addresses."""
+        d = self.elf.data = bytearray(self.elf.data)
+        base = text['offset'] - text['addr']
+        word = lambda a: struct.unpack_from('<I', d, a + base)[0] if text['addr'] <= a < text['addr'] + text['size'] else 0
+        to = lambda a: a + 4 * sext(word(a) & 0x3FFFFFF, 26) if word(a) >> 26 == 5 else None
+        out = []
+        for page in range(text['addr'] & ~0xFFF, text['addr'] + text['size'], 0x1000):
+            for adrp in (page + 0xFF8, page + 0xFFC):
+                if word(adrp) & 0x9F000000 != 0x90000000:
+                    continue
+                for a in (adrp + 8, adrp + 12):
+                    t = to(a)
+                    if t is not None and to(t + 4) == a + 4:
+                        struct.pack_into('<I', d, a + base, word(t))
+                        out.append(a)
+        return out
 
     def _relas(self, s):
         for i in range(s['size'] // 24):
@@ -146,6 +171,14 @@ def sext(v, bits):
     return v - (1 << bits) if v >> (bits - 1) else v
 
 
+def got_slot(relocs, sym, add, orig, page, img):
+    """The addresses that the loads from a symbol's GOT slot and the adds that replace some of them agree on"""
+    ws = [struct.unpack_from('<I', orig, i)[0] for i, r in relocs.items() if r == (GOT_LO12, sym, add)]
+    loads = [{img.got.get(p + (w >> 10 & 0xFFF) * 8) for p in page} for w in ws if w >> 22 == 0x3E5]
+    adds = [{p + (w >> 10 & 0xFFF) for p in page} for w in ws if w >> 22 == 0x244]
+    return set.intersection(*loads, *adds) - {None} if loads and adds else set()
+
+
 def resolve(relocs, orig, addr, img):
     """Yield (offset, type, symidx, addend, target) as linked in the original.
     target is an address, or a name for PLT calls and imported GOT slots."""
@@ -158,16 +191,26 @@ def resolve(relocs, orig, addr, img):
             pages.setdefault((sym, add), set()).add(((addr + i) & ~0xFFF) + (imm << 12))
     for i, (t, sym, add) in sorted(relocs.items()):
         w = word(i)
-        if t in (282, 283):
+        if t == 273:
+            yield i, t, sym, add, addr + i + sext((word(i) >> 5 & 0x7FFFF) << 2, 21)
+        elif t in (282, 283):
             tgt = addr + i + 4 * sext(w & 0x3FFFFFF, 26)
             yield i, t, sym, add, img.plt.get(tgt, tgt)
         elif t in (277, 278, 284, 285, 286, 299, GOT_LO12):
             page = pages.get((sym, add), ())
+            if t == GOT_LO12 and len(page) == 2 and w >> 22 in (0x3E5, 0x244):
+                # LLD turned only some loads of this symbol's GOT slot into adds: both kinds must give the same address
+                both = got_slot(relocs, sym, add, orig, page, img)
+                yield i, t, sym, add, both.pop() if len(both) == 1 else None
+                continue
             if len(page) != 1:
                 yield i, t, sym, add, None
                 continue
             imm = w >> 10 & 0xFFF
             is_load = (w >> 24 & 0x3B) == 0x39
+            if t == GOT_LO12 and w >> 22 not in (0x3E5, 0x244):      # ldr x, add x
+                yield i, t, sym, add, None
+                continue
             tgt = next(iter(page)) + imm * ((ACCESS.get(t, 8) if t != 277 else 1) if is_load else 1)
             if t == GOT_LO12 and is_load:
                 tgt = img.got.get(tgt)
@@ -268,15 +311,20 @@ def read_startup(path):
 
 def check_startup(cc, flags, img, sizes, path, srcdir, td, verbose):
     """Files with no source here yet: only the start-up code that their headers give them."""
-    from concurrent.futures import ThreadPoolExecutor
     groups = read_startup(path)
+    done = set()                     # files that have a source by now
+    for d, _, fs in os.walk(srcdir):
+        for f in fs:
+            if f.endswith('.cpp'):
+                done |= {a for a, s in targets_of(os.path.join(d, f)) if s.startswith('_GLOBAL__sub_I_')}
 
     def build(k):
         src = os.path.join(td, 'startup%d.cpp' % k)
         with open(src, 'w') as f:
-            f.write('#include <boost/system/error_code.hpp>\n')
-            for h in groups[k][0]:
-                f.write('#include "constants/%s.h"\n' % h)
+            names = groups[k][0]
+            for h in names if 'error_code' in names else ['error_code'] + names:
+                f.write('#include %s\n' % ('<boost/system/error_code.hpp>' if h == 'error_code' else
+                                           '"constants/%s.h"' % h))
         compile_src(cc, flags + ['-iquote', srcdir], src, src + '.o')
         return Elf(src + '.o')
 
@@ -285,7 +333,7 @@ def check_startup(cc, flags, img, sizes, path, srcdir, td, verbose):
     with ThreadPoolExecutor(os.cpu_count()) as ex:
         for k, obj in enumerate(ex.map(build, range(len(groups)))):
             sym = '_GLOBAL__sub_I_startup%d.cpp' % k
-            for addr in groups[k][1]:
+            for addr in [x for x in groups[k][1] if x not in done]:
                 places = {}
                 for at, name in startup_parts(obj, addr, sym) + [(addr, sym)]:
                     n += 1
@@ -338,11 +386,11 @@ def main():
     MAC_BUILT = a.game == 'mc'
     g = GAMES[a.game]
     so = a.so or os.environ.get(*g['so'])
-    cc = a.cc or os.environ.get(*g['cc']).replace('{NDK}', NDK)
+    cc = a.cc or os.environ.get(*g['cc']).replace('{NDK}', NDK).replace('{R25}', R25)
     flags = read_flags(g['flags'])
     srcdir = os.path.join(HERE, g['src'])
-    srcs = a.srcs or sorted(os.path.join(srcdir, f) for f in os.listdir(srcdir)
-                            if f.endswith(('.cpp', '.c')))
+    srcs = a.srcs or sorted(os.path.join(d, f) for d, _, fs in os.walk(srcdir) for f in fs
+                            if f.endswith(('.cpp', '.c')) and os.path.basename(d) != 'lib')
     startup = os.path.join(srcdir, 'startup.txt')
     with_startup = a.startup or not a.srcs and os.path.exists(startup)
     if a.startup:
@@ -372,9 +420,12 @@ def main():
         return None
 
     with tempfile.TemporaryDirectory() as td:
+        objs = {src: os.path.join(td, '%d_%s.o' % (k, os.path.basename(src))) for k, src in enumerate(srcs)}
+        mac_env()
+        with ThreadPoolExecutor(os.cpu_count()) as ex:
+            list(ex.map(lambda src: compile_src(cc, flags, src, objs[src]), srcs))
         for src in srcs:
-            objp = os.path.join(td, os.path.basename(src) + '.o')
-            compile_src(cc, flags, src, objp)
+            objp = objs[src]
             obj = Elf(objp)
             for addr, sym in targets_of(src, 'NEAR'):
                 bad, n = compare(obj, img, addr, sym)[:2]
