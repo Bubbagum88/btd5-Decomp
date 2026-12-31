@@ -5514,3 +5514,6 @@ addr,name,level
 0x15a67d0,g_turnFrames,named
 0xf80e30,kPortFrames,named
 0xac83c0,ClosestSide,decompiled
+0xacb318,SetTreeAlpha,decompiled
+0xac8e84,CTileBuildingOverlay::SnapFence,decompiled
+0xac5020,CTileBuildingOverlay::UpdateCanPlace,decompiled
