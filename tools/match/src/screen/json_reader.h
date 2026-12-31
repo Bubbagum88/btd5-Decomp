@@ -107,6 +107,7 @@ public:
 
   // The same without the flag for optional values; defined in loaders/JsonReader.cpp.
   template <class T> bool TryReadValue(T &out, const std::string &name);
+  template <class T> bool TryGet(T &out, std::string name) { return TryReadValue(out, name); }  // inline in the game, name is a guess
 
   bool HasElement(int index) const {
     if (index < 0) return false;

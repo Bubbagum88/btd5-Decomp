@@ -1,6 +1,7 @@
 // What stands on the screen. CBasePositionableObject, CSprite and CCompoundSprite are in the binary, member names are ours.
 #pragma once
 #include "events.h"
+#include <boost/intrusive/list.hpp>
 #include <boost/shared_ptr.hpp>
 #include <string>
 #include <vector>
@@ -34,8 +35,10 @@ struct STextureSheet {
 };
 struct SFloatColour { float r, g, b, a; };
 
-class CBasePositionableObject {
+class CBasePositionableObject : public boost::intrusive::list_base_hook<> {  // hook at +0x8, one of its parent's children
 public:
+  typedef boost::intrusive::list<CBasePositionableObject, boost::intrusive::base_hook<boost::intrusive::list_base_hook<> >,
+                                 boost::intrusive::constant_time_size<false> > Children;
   CBasePositionableObject();                     // 0x75bca8
   virtual ~CBasePositionableObject();
 #define V(n) virtual void vf##n();
@@ -71,7 +74,9 @@ public:
   virtual Vec2 GetScaledSize() const;            // slot 37
   virtual float GetScaledWidth() const;          // slot 38
   virtual float GetScaledHeight() const;         // slot 39
-  V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47)
+  V(40)
+  virtual void vf41(int unknown);                // slot 41
+  V(42) V(43) V(44) V(45) V(46) V(47)
 #undef V
   float GetFullHeight() const { return size.y * scale.y; }  // inline in the game, name is a guess
   float GetHalfScaledWidth() const { return half.x * scale.x; }
@@ -79,12 +84,14 @@ public:
   struct Vec3 GetTotalPosition() const;          // 0x361010, with the positions of its parents
   Vec2 GetScreenPosition() const;                // 0x4c96b0, the same without the depth; name is a guess
   void AddChild(CBasePositionableObject *o);     // 0x75c304
-  int pad8[(0x18 - 0x8) / 4];
+  void RemoveChild(CBasePositionableObject *o);  // 0x75be90, name is a guess
   void SetVisible(bool on) { visible = on; }
   bool visible;                                  // +0x18
   void SetUnknown19(bool on) { unknown19 = on; }
   bool unknown19;                                // +0x19
-  short pad1a[(0x3c - 0x1a) / 2];  // not char: the game has no stack protector around these
+  short pad1a[(0x28 - 0x1a) / 2];  // not char: the game has no stack protector around these
+  Children children;                             // +0x28
+  int pad38;
   Vec2 size;                   // +0x3c
   Vec2 half;                   // +0x44
   int pad4c[(0xc0 - 0x4c) / 4];
@@ -95,7 +102,9 @@ public:
   CSprite(Vec2 at, SSpriteInfo *info, bool centre);  // 0x83626c
   virtual ~CSprite();
 #define V(n) virtual void sprite##n();
-  V(48) V(49) V(50) V(51) V(52) V(53) V(54) V(55) V(56) V(57) V(58)
+  V(48) V(49) V(50) V(51) V(52) V(53) V(54) V(55)
+  virtual void SetAllColours(const CColour &c, int channels);  // slot 56, name is a guess
+  V(57) V(58)
 #undef V
   virtual void SetColour(const CColour &c, int channels);  // slot 59, what the number means isn't traced
 #define V(n) virtual void sprite##n();
@@ -173,7 +182,10 @@ public:
   CColour colours[4];                            // +0x20
   char pad30[8];
 };
-class CFont;
+class CFont {
+public:
+  float GetLineHeight() const;                     // 0x79ce08, name is a guess
+};
 class CFontManager {
 public:
   const boost::shared_ptr<CFont> Get(const std::string &name);  // 0x79daa8
@@ -191,7 +203,10 @@ public:
   V(58) V(59) V(60) V(61)
   virtual void SetText(const std::string &s);
   virtual void Layout();                         // slot 63, measures it
+  virtual int CountLines();                      // slot 64, name is a guess
 #undef V
   void SetWrap(float w, bool unknown);           // 0x844c88, name is a guess
-  char padc8[0x1a8 - 0xc8];
+  char padc8[0x110 - 0xc8];
+  boost::shared_ptr<CFont> font;                 // +0x110
+  char pad120[0x1a8 - 0x120];
 };

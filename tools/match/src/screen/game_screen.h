@@ -450,7 +450,7 @@ public:
   void ApplySkins(struct SProjectileSkinInfo *p, int side);  // 0x3e2f24
   virtual ~CTowerFactory();
   virtual void vf2();
-  virtual void vf3();
+  virtual Info *GetInfo(std::string file);  // slot 3
   virtual void Finish();       // slot 4
   char pad8[0x80 - 0x8];
   CFlagStringConvertor names;  // +0x80
@@ -933,6 +933,7 @@ public:
   void OnRandomWon(int seed);                    // 0x4a6b7c
   Medals *GetTrack(std::string track);           // 0x4a6598
   bool HasBadge(const std::string &name);        // 0x4a6ef0
+  bool HasQuestSeen(int quest) const;            // 0x4a6ea0
   void SetVersion(int v) {
     major = v / 10000;
     v -= 10000 * major;

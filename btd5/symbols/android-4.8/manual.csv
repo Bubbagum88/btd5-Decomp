@@ -2804,3 +2804,14 @@ addr,name,level
 0x70a0c4,SpecialTimedEventHelper::AddTrackLists,documented
 0x70aa1c,SpecialTimedEventHelper::PopulateCycleRewardsHelper,documented
 0x70bf30,SpecialTimedEventHelper::GetRewardDataJSONForEvent,documented
+0x4f3a60,CMissionInfoPanel::CMissionInfoPanel,documented
+0x4f43bc,CMissionInfoPanel::SetRandom,documented
+0x4f44f8,CMissionInfoPanel::ReadMissionFile,documented
+0x4f6abc,CMissionInfoPanel::SetSpecial,documented
+0x4f6c08,CMissionInfoPanel::TintAll,documented
+0x4f6d00,CMissionInfoPanel::BuildGamePacket,documented
+0x4f754c,CMissionInfoPanel::CreatePacket,documented
+0x4f7598,CMissionInfoPanel::HideOverlay,documented
+0x4f75d0,CMissionInfoPanel::PlayOverlay,documented
+0x4f7630,CMissionInfoPanel::SetAlphaOfAll,documented
+0x4f7728,CMissionInfoPanel::Update,documented

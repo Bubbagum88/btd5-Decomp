@@ -315,6 +315,7 @@ struct NKAssertReporter {
 };
 std::string ToLower(const std::string &s);         // 0x83c6a8
 float Abs(const float &v);                         // 0x821d74
+double Abs(const double &v);                       // 0x821e20
 double Clamp(const double &v, const double &low, const double &high);  // 0x821ea4
 float Clampf(const float &v, const float &low, const float &high);      // 0x821dcc
 int Clamp(const int &v, const int &low, const int &high);              // 0x821f90
