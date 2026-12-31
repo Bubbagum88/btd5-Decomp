@@ -32,7 +32,7 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
   else
     tile = screen->grid->GetTile(GridPoint(m->position));
 
-  const SpecialMission *mission = m->mission;
+  const SSpecialMissionDefinition *mission = m->mission;
   if (mission)
     m->mission = 0;
   else if (!contested && custom && custom->special != -1)
@@ -66,8 +66,8 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
       data.c = m->battlePick;
       data.maxBloon = mvm.kind;
       data.theme = (RoundThemeId)mvm.slots;
-      if (mvm.rank <= 3) mods.camo = 0;
-      if (mvm.rank < 3) mods.regen = 0;
+      if (mvm.rank <= 3) mods.camo = SRoundMods::kNever;
+      if (mvm.rank < 3) mods.regen = SRoundMods::kNever;
       out.theme = data.theme;
       out.contested = data.contested;
       screen->systems->profile->CurrentCity().StartMVMBattle(m->position, 0, rounds);
@@ -86,7 +86,7 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
     rounds = screen->systems->generator->RoundCount(data.difficulty);
     data.c = m->battlePick;
     data.longGame = true;
-    mods.start = screen->systems->profile->bossRound.Get() - 1;
+    mods.startingRound = screen->systems->profile->bossRound.Get() - 1;
     data.maxBloon = 0x4000;
   } else {
     out.gameMode = 0;
@@ -102,8 +102,8 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
     }
     rounds = screen->systems->generator->RoundCount(data.difficulty);
     if (mission) {
-      if (mission->mods.rounds > 0) rounds = mission->mods.rounds;
-      data.maxBloon = mission->maxBloon;
+      if (mission->rounds.numberOfRounds > 0) rounds = mission->rounds.numberOfRounds;
+      data.maxBloon = mission->strongestBloon;
     } else {
       data.maxBloon = 2;
       if (!(data.difficulty < 2)) data.maxBloon = 4;
@@ -150,7 +150,7 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
     }
     if (out.theme == 12 && data.maxBloon == 0x4000) data.maxBloon = 0x8000;
   }
-  if (mission) mods = mission->mods;
+  if (mission) mods = mission->rounds;
 
   json_spirit::mObject waves;
   if (contested && !screen->systems->contested->GetRounds().empty()) {
@@ -175,9 +175,9 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
   int money = BaseMoney(level);
   int crates = screen->systems->rounds->cratesUsed;
   if (mission) {
-    int extra = mission->extraCash.Get();
-    if (mission->cash.Get() >= 0)
-      money = mission->cash.Get();
+    int extra = mission->bonusCash.Get();
+    if (mission->cashOverride.Get() >= 0)
+      money = mission->cashOverride.Get();
     else
       money += extra;
   }

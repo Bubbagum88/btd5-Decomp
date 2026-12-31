@@ -13,6 +13,7 @@
 #include "fixed_formulae.h"
 #include "profile.h"
 #include "special_events.h"
+#include "collection_timer.h"
 
 using BMCSpecialEvents::MultiplierPrefabEvent;
 
@@ -21,25 +22,6 @@ void *GetLogger();                                      // 0xbec934
 void LogError(void *logger, const char *file, const char *function, int line, const char *text);  // 0xbeca2c
 
 enum IncomeKind { kFarm = 0, kFactory = 1 };
-
-class CCollectionTimer {
-public:
-  void Reset();
-  bool Collect();
-  int GetPending(const unsigned long &now) const;
-  bool CollectCash(int amount);
-  void SetRemainder(int amount);
-
-  char pad0[0xc8];
-  GameSystems *systems;              // +0xc8
-  int sound;                         // +0xd0
-  char padd4[0x2c];
-  Building *building;                // +0x100
-  ObfuscatedInt factoryLimit;        // +0x108
-  ObfuscatedInt farmLimit;           // +0x118
-  char pad128[4];
-  int kind;                          // +0x12c, IncomeKind
-};
 
 template <class T> std::string Format(const std::string &format, T value);   // 0x69165c u64, 0x697650 int
 template <> std::string Format(const std::string &format, unsigned long value);

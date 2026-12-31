@@ -79,7 +79,7 @@ unsigned CCityManager::GetBuildBlockers(const BuildingId &id) const {
   int max = MaxAllowed(id, level);
   if (max > 0 && CountBuildings(id) >= max) out |= kLimitReached;
   for (unsigned i = 0; i < def->specialItems.size(); ++i) {
-    if (!systems->cityManager->OwnsSpecialItem(def->specialItems[i])) {
+    if (!systems->cityManager->CountMissionTiles(def->specialItems[i])) {
       out |= kNeedsSpecialItem;
       break;
     }

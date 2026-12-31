@@ -8,38 +8,21 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/unordered_map.hpp>
 #include <boost/weak_ptr.hpp>
+#include "definition_factory.h"
 #include "game_event.h"
+#include "special_terrain.h"
 #include "targeting_filter.h"
-#include "tile.h"
+#include "tile_grid.h"
 #include "tower_modifiers.h"
+#include "tower_research.h"
 
 typedef unsigned BuildingId;   // FNV-1a hash of the building's name
-
-class CTileGrid;
-
-struct UpgradeResearch {
-  char pad0[0x18];
-  ObfuscatedInt cash;                   // +0x18
-  ObfuscatedInt bloonstones;            // +0x28
-  char pad38[0x10];
-  ObfuscatedInt xp;                     // +0x48
-  ObfuscatedInt minLevel;               // +0x58
-  std::vector<std::string> buildings;   // +0x68, all must be built
-};
-
-struct TowerUpgrades {
-  unsigned long Id() const { return id; }
-  unsigned long id;                     // the tower type
-  std::string name;                     // +0x8
-  const UpgradeResearch *upgrades[2][4];  // +0x20
-};
 
 enum eBuildingCategory {
   kBuildingNoCategory = -1,
   kBuildingTower, kBuildingUpgrade, kBuildingSpecial, kBuildingPVP, kBuildingResource, kBuildingDecorations,
   kBuildingCategoryCount
 };
-enum eSpecialTerrainType { kNoSpecialTerrain = -1 };
 enum eDecorationCategory { kNoDecoration = -1, kDecorationCategoryCount = 5 };
 eBuildingCategory BuildingCategoryFromString(std::string name);      // 0x7877b8
 eDecorationCategory DecorationCategoryFromString(std::string name);  // 0x787be4
@@ -82,9 +65,9 @@ struct CBuildingDefinition {
   std::vector<std::string> towerNames;       // +0x170, for category 1
   std::vector<std::string> buildingUpgrades;  // +0x188
   std::vector<eSpecialTerrainType> specialItems;  // +0x1a0, a tile with each of these special terrains
-  int category;                  // +0x1b8, 0 = gives towers, 1 = towers are researched here
-  int displayCategory;           // +0x1bc
-  int decorationCategory;        // +0x1c0
+  eBuildingCategory category;    // +0x1b8, 0 = gives towers, 1 = towers are researched here
+  eBuildingCategory displayCategory;// +0x1bc
+  eDecorationCategory decorationCategory; // +0x1c0
   std::string graphic;           // +0x1c8, a format with the level
   std::string sound;             // +0x1e0
   bool canBuild, canStore, isPath;  // +0x1f8
@@ -131,26 +114,36 @@ struct TimerEntry {
   boost::function<void()> onDone;  // +0x10
 };
 
-struct CityState {
+struct CityState : CTileGrid {
   boost::shared_ptr<CBuildingTimer> FindTimer(const Building *b) const;
   Building *FindBuildingById(BuildingId id) const;
   void RemoveTimer(const Building *b);
-  char pad0[0x10];
-  std::vector<int> ownedTiles;                         // +0x10
-  char pad28[0xe8];
+  boost::shared_ptr<class CCollectionTimer> FindCollectionTimer(const Building *b) const;   // 0x77f074
+  void UpdateGraphic(class CCityManager *manager, Building *b);                             // 0x8f5458
+  void RemoveBuilding(const Building *b);              // 0x71b6d8
+  char pad90[0x80];
   std::vector<boost::shared_ptr<Building> > buildings; // +0x110
   std::vector<boost::shared_ptr<Building> > resources; // +0x128
-  char pad140[0x78];
+  std::vector<boost::shared_ptr<class CCollectionTimer> > collections;  // +0x140
+  char pad158[0x60];
   std::vector<TimerEntry> timers;                      // +0x1b8
 };
 
-struct BuildingDefinitions {
+enum {  // for GetSpecialBuildingId
+  kBananaFarm, kBloonInflationFactory, kBloonResearchLab, kWallPicketLarge, kMicroAgriculture, kMonkeyBank, kMonkeyTownHall,
+  kWatermill, kWindmill, kAceAirport, kMonkeyBlimp
+};
+
+// The class name is in the binary.
+class CBuildingDefinitionFactory : public CDefinitionFactory<unsigned, CBuildingDefinition> {
+public:
+  CBuildingDefinitionFactory(BattleSystems *systems);  // 0x6c4e20
+  virtual void Load(const std::string &file);          // 0x6c4ebc
   const CBuildingDefinition *Find(BuildingId id) const {
-    boost::unordered_map<BuildingId, CBuildingDefinition>::const_iterator it = map.find(id);
-    return it == map.end() ? 0 : &it->second;
+    boost::unordered_map<BuildingId, CBuildingDefinition>::const_iterator it = infos.find(id);
+    return it == infos.end() ? 0 : &it->second;
   }
-  char pad0[0x10];
-  boost::unordered_map<BuildingId, CBuildingDefinition> map;  // +0x10
+  std::vector<BuildingId> buyable;                     // +0x40
 };
 
 const BuildingId &GetSpecialBuildingId(const int &which);     // 0x7881b4
@@ -198,7 +191,8 @@ struct SpecialItem {
 };
 unsigned SpecialItemFromName(const std::string &name);  // 0x861cd4, 0 = unknown
 
-struct SpecialMission;
+class CSpecialMissionDefinitionFactory;
+struct SSpecialMissionDefinition;
 
 struct CSpecialItemManager {
   std::vector<SpecialItem *> GetItems() const { return items; }
@@ -222,8 +216,6 @@ struct CSpecialItemManager {
   float Get(const std::string &name, const std::string &detail) const;  // 0x76bd94
 };
 
-enum MissionId { kNoMission = -1 };
-struct SpecialMissions;
 
 class CCityManager {
 public:
@@ -234,13 +226,33 @@ public:
   void CountBananaBarns();
   int MaxAllowed(BuildingId id, int cityLevel) const;
   unsigned GetBuildBlockers(const BuildingId &id) const;
-  int OwnsSpecialItem(int id) const;                   // 0x715b3c
+  int CountMissionTiles(eSpecialTerrainType special) const;            // 0x715b3c
+  int CountRealBuildings() const;                      // 0x71cb54
+  int CountCategory(eBuildingCategory category) const;  // 0x71cca8
+  int LevelOfNext(BuildingId id) const;                // 0x71ced4
+  int CountTowerBuildings() const;                     // 0x71d010
+  std::map<unsigned long, int> CountByTower() const;   // 0x71d2a4
+  std::map<BuildingId, std::vector<unsigned long> > TowersByBuilding() const;  // 0x71db34
+  std::map<BuildingId, unsigned long> TowerOfBuilding() const;                 // 0x71e0e8
+  unsigned CountOwnedTiles() const;                    // 0x71e248
+  int CountOwnedSpecials() const;                      // 0x71e6c0
+  int CountTerrainTiles(int terrain) const;            // 0x71e3c8
+  const std::vector<CTile *> GetTilesAroundCity() const;     // 0x71bb4c
+  const std::vector<CTile *> GetMapBorderTiles() const;      // 0x71c19c
+  CTile *const GetTileForIncomingAttack(bool easiest) const;           // 0x71c3e0
+  void RemoveBuildingEffects(const Building *b);       // 0x71894c
   void AddPowerUsed(const Building &b);
   int GetCashCapacity() const;
-  const TowerUpgrades *FindTower(const std::string &name) const;       // 0x714128
+  const CTowerBuildingUpgradeDefinition *FindTower(const std::string &name) const;       // 0x714128
   const CBuildingDefinition *FindDefinition(BuildingId id) const;
   void SetBuildingLevel(BuildingId id, int level);     // 0x7180b0
-  void BreakBuildings(unsigned damage);                // 0x71ac10
+  const class CResourceBuildingUpgradeDefinition *FindResourceUpgrade(BuildingId id) const;  // 0x719cd8
+  struct SCompoundSpriteDef *LoadBuildingForLevel(BuildingId type, int level);              // 0x719ee0
+  void PlaceBuilding(GridPoint cell, GridPoint size, BuildingId id, bool started, int unknown6, long unknown7);  // 0x71a2d4
+  void ForgetBuilding(Building *b);                    // 0x71ba30
+  void RemoveBuilding(Building *b, bool onlyFromMap, bool unknown);                         // 0x71b444
+  void BreakRandomBuildings(int count);                // 0x71b03c
+  void BreakBuildings(int damage);                // 0x71ac10
   void UpdateAfterBattle();                            // 0x71f9d4
   void AddBuildingEffects(const Building *b);          // 0x719050
   void FinishResourceUpgrade(Building *b);             // 0x7194d0
@@ -258,13 +270,22 @@ public:
       default: return false;
     }
   }
-  const SpecialMission *FindMission(int special) const;                // 0x71cac0
+  const SSpecialMissionDefinition *FindMission(int special) const;                // 0x71cac0
+
+  void LoadData();                                     // 0x7163e8
+  void LoadBuildingDefinitions();                      // 0x716a44
+  void LoadResourceUpgrades();                         // 0x716e48
+  void LoadTowerUpgrades();                            // 0x717050
+  void LoadBloonResearch();                            // 0x717350
+  void LoadSpecialMissions();                          // 0x71755c
+  void CreateBuildingGraphics();                       // 0x7178a4
+  void ReloadBuildingGraphics();                       // 0x717dcc
 
   GameSystems *systems;
   char pad8[0x78];
   unsigned chestItem;                                  // +0x80, item of the reward that starts at +0x10
   char pad84[0x34];
-  const SpecialMission *mission;                       // +0xb8, used once
+  const SSpecialMissionDefinition *mission;                       // +0xb8, used once
   char padc0[0x18];
   int battleSource;                                    // +0xd8, BattleSource
   GridPoint position;                                  // +0xdc
@@ -278,11 +299,16 @@ public:
   bool endless, endless2;                              // +0x154
   int battleMode;                                      // +0x158, 1 or a boss
   boost::weak_ptr<CityState> state;                    // +0x160
-  char pad170[0x10];
-  BuildingDefinitions *definitions;                    // +0x180
-  char pad188[0x38];
-  SpecialMissions *missions;                           // +0x1c0
-  char pad1c8[0x48];
+  boost::shared_ptr<class CBuildingGraphicStore> graphics;             // +0x170
+  boost::shared_ptr<CBuildingDefinitionFactory> definitions;           // +0x180
+  boost::shared_ptr<class CResourceBuildingUpgradeDefinitionFactory> resourceUpgrades;  // +0x190
+  boost::shared_ptr<class CBloonResearchDataFactory> bloonResearch;    // +0x1a0
+  boost::shared_ptr<class CTowerBuildingUpgradeDefinitionFactory> towerUpgrades;  // +0x1b0
+  boost::shared_ptr<CSpecialMissionDefinitionFactory> missions;        // +0x1c0
+  boost::shared_ptr<class CAvatarLibrary> avatars;     // +0x1d0
+  boost::shared_ptr<class CAssetBag> assets;           // +0x1e0
+  boost::shared_ptr<class NKMassUserLookup> users;     // +0x1f0
+  char pad200[0x10];
   ObfuscatedInt powerUsed;                             // +0x210
   ObfuscatedInt powerCapacity;                         // +0x220
   ObfuscatedInt cashCapacity;                          // +0x230

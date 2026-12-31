@@ -1,7 +1,9 @@
 // Things that a file defines, by a number for each. The class name is in the binary.
 #pragma once
 #include <boost/unordered_map.hpp>
-#include "bloon.h"
+#include <string>
+
+struct BattleSystems;
 
 template <class Type, class Info> class CDefinitionFactory {
 public:

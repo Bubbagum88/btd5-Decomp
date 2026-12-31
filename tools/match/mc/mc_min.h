@@ -62,6 +62,7 @@ public:
   void Set(const T &v);
   void operator=(T v) { Set(v); }
   void operator+=(const T &v) { Set(Get() + v); }
+  void operator-=(const T &v) { Set(Get() - v); }
   MaskedCopy<T> a, b;
 };
 

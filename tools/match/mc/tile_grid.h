@@ -19,9 +19,12 @@ public:
     if (in) in = Height() > (unsigned)p.y && Width() > p.x;
     return in;
   }
+  int IdOf(const GridPoint &p) const { return Width() * p.y + p.x; }
   CTile *At(const GridPoint &p) const { return Contains(p) ? tiles[Width() * p.y + p.x] : 0; }
 
-  char pad0[0x70];
+  char pad0[0x10];
+  std::vector<int> ownedTiles;                       // +0x10, ids
+  char pad28[0x48];
   std::vector<CTile *> tiles;                        // +0x70
   unsigned size;                                     // +0x88, height << 16 | width
   unsigned short tileSize;                           // +0x8c, pixels

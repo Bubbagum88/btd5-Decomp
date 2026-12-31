@@ -7,6 +7,7 @@
 #include "json_reader.h"
 #include "round_generator.h"
 #include "tile_grid.h"
+#include "special_missions.h"
 
 enum BattleSource { kTileBattle = 1, kBeaconBattle = 2, kCustomBattle = 3 };
 
@@ -93,17 +94,6 @@ struct CustomBattle {
   std::string track;                // +8
   int theme;                        // +0x20, 16 = pick one
   float difficulty;                 // +0x24
-};
-
-struct SpecialMission {
-  int id;
-  int difficulty;
-  int maxBloon;
-  int theme;
-  ObfuscatedInt cash;               // +0x10, negative = as usual
-  ObfuscatedInt extraCash;          // +0x20
-  std::string rules;                // +0x30, JSON members for Rules
-  SRoundMods mods;                  // +0x48
 };
 
 struct TowerCostModifier {

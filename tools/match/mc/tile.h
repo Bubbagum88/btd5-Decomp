@@ -8,6 +8,7 @@
 struct GridPoint {
   GridPoint(int x_, int y_) : x(x_), y(y_) {}
   GridPoint operator+(const GridPoint &o) const { return GridPoint(x + o.x, y + o.y); }
+  bool operator==(const GridPoint &o) const { return x == o.x && y == o.y; }
   int x, y;
 };
 

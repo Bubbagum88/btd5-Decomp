@@ -10,14 +10,9 @@
 #include "json_wrapper.h"
 #define FILE_NAME "Utilities/JSON/JSON_PropertyReader/JSON_Read.h"
 #include "json_read.h"
+#include "bloon.h"
 #include "definition_factory.h"
 #include "bloon_research.h"
-
-class CBloonResearchDataFactory : public CDefinitionFactory<eBloonResearchType, CBloonResearchData> {
-public:
-  CBloonResearchDataFactory(BattleSystems *systems);  // 0x6c3b88
-  virtual void Load(const std::string &file);         // 0x6c3bb4
-};
 
 CBloonResearchDataFactory::CBloonResearchDataFactory(BattleSystems *systems)
     : CDefinitionFactory<eBloonResearchType, CBloonResearchData>(systems) {}

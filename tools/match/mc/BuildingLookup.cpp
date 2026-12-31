@@ -18,8 +18,8 @@ const CBuildingDefinition *CCityManager::FindDefinition(BuildingId id) const { r
 // The building that gives each tower type.
 std::map<unsigned long, BuildingId> CCityManager::BuildingsByTower() const {
   std::map<unsigned long, BuildingId> out;
-  boost::unordered_map<BuildingId, CBuildingDefinition>::const_iterator it = definitions->map.begin();
-  for (; it != definitions->map.end(); ++it) {
+  boost::unordered_map<BuildingId, CBuildingDefinition>::const_iterator it = definitions->infos.begin();
+  for (; it != definitions->infos.end(); ++it) {
     unsigned long kind = it->second.kind;
     BuildingId id = it->second.id;
     if (kind != kNoTower) out[kind] = id;
