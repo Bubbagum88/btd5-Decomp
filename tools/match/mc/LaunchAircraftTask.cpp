@@ -103,8 +103,8 @@ void CLaunchAircraftTask::MakePath(FlightPath &p) {
   CBaseTower *t = tower;
   for (unsigned i = 0; i < points.size(); ++i) {
     Vec2 v;
-    v.x = Lerp(points[i].left, points[i].right, t->NextRandomUnit());
-    v.y = Lerp(points[i].top, points[i].bottom, t->NextRandomUnit());
+    v.x = Lerp(points[i].x.x, points[i].x.y, t->NextRandomUnit());
+    v.y = Lerp(points[i].y.x, points[i].y.y, t->NextRandomUnit());
     p.points.push_back(v);
   }
 }

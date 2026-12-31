@@ -27,7 +27,7 @@ void CAreaOfEffectTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
   CBloonManager *bloons = systems->bloons;
   std::vector<CBloon *> targets;
   CWeaponFactory *factory = systems->weapons;
-  CBloonTargetingFilter filter = factory->Find(source.type.type, source.type.level)->filter;
+  CBloonTargetingFilter filter = factory->GetInfo(source.type.tower, source.type.weapon)->filter;
   if (!CanTargetCamo()) filter.Add(1, FilterRule(kFilterStatus, 0x400, 1));
   if (!hitsHidden) filter.Add(1, FilterRule(kFilterType, 0x200, 1));
   bloons->filter = &filter;

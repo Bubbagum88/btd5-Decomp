@@ -4,7 +4,8 @@
 
 enum {
   kForwardMovement = 1, kRotateAroundTowerMovement = 2, kGoToTargetMovement = 4, kTargetMovement = 8,
-  kMotionCurveMovement = 0x10, kReturnToSenderMovement = 0x20, kMoveToTouchMovement = 0x40, kBeeMovement = 0x80
+  kMotionCurveMovement = 0x10, kReturnToSenderMovement = 0x20, kMoveToTouchMovement = 0x40,
+  kBeeMovement = 0x80, kBeeSwarmMovement = 0x100
 };
 
 class CWeaponTaskMovement {
@@ -49,6 +50,13 @@ public:
   virtual void OnHit(CBloon *bloon);
   virtual void Start(CWeaponTask *task, CBloon *bloon, Vec2 &at, Vec2 &direction);
   virtual void Update(const float &dt);
+
+  float GetSpeed() const { return speed; }
+  void SetSpeed(float s) { speed = s; }
+  float GetRange() const { return range; }
+  void SetRange(float r) { range = r; }
+  bool GetEndsAlone() const { return endsAlone; }
+  void SetEndsAlone(bool e) { endsAlone = e; }
 
   float speed;                // +0x14
   float range;                // +0x18, to the next bloon

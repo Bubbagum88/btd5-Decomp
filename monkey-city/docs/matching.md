@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-30: 1,863 game functions (555.8 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-31: 1,908 game functions (617.0 KB) match byte for byte, and 5,671
 library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
 apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
@@ -63,6 +63,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `BuildTowerPool.cpp`, `BuildingLookup.cpp`, `ResearchDone.cpp`, `BuildingDone.cpp` | which towers a battle offers; what happens when a building, repair, resource upgrade, bloon research or tower upgrade is finished |
 | `SkipBattle.cpp`, `TileReward.cpp`, `SpecialItems.cpp` | skipping a battle, paying the reward, the items of chests and their bonuses |
 | `TowerFactory.cpp`, `Factories.cpp`, `BaseFactory.cpp`, `BloonAbilityFactory.cpp` | towers, bloons and abilities from their files ([loaders.md](loaders.md)), making and upgrading towers ([upgrades.md](upgrades.md)) |
+| `WeaponFactory.cpp`, `WeaponTaskNode.cpp`, `UpgradeFactory.cpp` | weapons, their tasks and movements, and upgrades from their files ([weapon-files.md](weapon-files.md)); `ReadTask` 0x6f8854 (30.5 KB) is the largest match so far |
 | `JsonReader.cpp`, `JsonPropertyReader.cpp`, `FlagStringConvertor.cpp` | `JSON_PropertyReader`: values by name or index, with adjustments put on top |
 | `StatusEffect.cpp`, `StatusEffects.cpp`, `BeeSting.cpp`, `NapalmStatusEffect.cpp`, `StunStatusEffect.cpp`, `DazeStatusEffect.cpp`, `ContestedTerritoryStatusEffect.cpp`, `CrippleMOABEffect.cpp`, `DamageMultiplierStatusEffect.cpp`, `GlueStatusEffect.cpp`, `IceStatusEffect.cpp`, `ModifySpeedStatusEffect.cpp`, `MoveOnCurveStatusEffect.cpp`, `MoveToPathStatusEffect.cpp` | what a shot leaves on a bloon ([status-effects.md](status-effects.md)) |
 | `RegenStatusEffect.cpp`, `ShredBloon.cpp`, `VacStatusEffect.cpp`, `WeaponStatusEffect.cpp`, `ViralFrostStatusEffect.cpp` | regrow, Bloonchipper, vacuum, effects that fire weapons, viral frost |
@@ -108,6 +109,7 @@ Same logic, not the same bytes yet (`NEAR`):
 | `CWeaponFactory` constructor 0x68a330 | 912, 8 bytes longer |
 | `CBloonAbilityFactory::Create` 0x6bf674 | 27, when a list is cleared |
 | `CMap::GetBounds` 0x7ba6a4, `LoadDefinition` 0x7ba8a0 | 1 and 14 |
+| `CWeaponFactory::ApplyUpgrade` 0x7018a4 | 1 of 756 |
 | `CTowerFactory::Instantiate` 0x6e7d80 | same instructions, 24 bytes longer: copies between registers and the order of blocks |
 
 Seen on the way:
@@ -302,6 +304,17 @@ What usually decided the last differing words:
 - **By value through a getter.** `std::vector<T> all(t->list)` and `all = t->GetList()` compute the end differently. An inline
   function that takes its argument by value puts the temporaries at the top of the frame.
 - **`static` or not.** A `static` variable sits in the file's block of constants, a global one after it.
+- **`mov x25,x0; mov x0,x25` after every `new`**: the whole function is inside a `try`.
+- **Ternaries.** `T *t = old ? static_cast<T *>(old) : new T;` and the same with `if` differ in the test and in copies of registers.
+- **Which file.** If the original still frees a vector that ours knows to be empty, the called function wasn't in the same file, or
+  it calls one that wasn't. Moving `WeaponTaskNode` to its own file fixed `GetTasks` that way.
+- **A value that nobody uses.** Clang drops the return value of a `static` function if no caller reads it. If the original keeps it,
+  the function isn't `static`.
+- **One more local.** `T *info = Get(...); list.push_back(info);` and the same in one line differ in register pressure, and
+  with it in which constants are moved out of the loop.
+- **Last `case`.** Its place in the source decides the layout of the blocks and which endings are shared.
+- **Order of zeros.** Of several locals that start at zero, the first one's register is shared by the others.
+- **Small structs.** One with a constructor is aligned to 8 bytes where an array of the same size isn't.
 
 ## Start-up code
 Nearly every file of the game has a function that fills the constants of the headers it includes (`_GLOBAL__sub_I_<file>`), at

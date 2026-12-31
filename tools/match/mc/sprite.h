@@ -9,7 +9,7 @@ struct SSpriteInfo {
   void *unknown0;
   CTexture *texture;
   char pad10[0x18];
-  float width;                         // +0x28
+  float width, height;                 // +0x28
 };
 struct SCompoundSpriteDef;
 

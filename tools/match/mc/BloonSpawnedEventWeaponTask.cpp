@@ -28,9 +28,9 @@ CBloonSpawnedEventWeaponTask::~CBloonSpawnedEventWeaponTask() {
 CWeaponTask *CBloonSpawnedEventWeaponTask::Clone() const {
   CBloonSpawnedEventWeaponTask *t = new CBloonSpawnedEventWeaponTask();
   t->time = time;
-  t->source.at = source.at;
+  t->source.upgrades = source.upgrades;
   t->source.type = source.type;
-  t->unknown138 = unknown138;
+  t->path = path;
   t->systems = systems;
   return t;
 }

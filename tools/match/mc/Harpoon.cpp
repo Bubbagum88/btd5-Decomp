@@ -66,7 +66,7 @@ CWeaponTask *CHarpoon::Clone() const {
   h->hasLifetime = hasLifetime;
   h->lifetime = lifetime;
   h->systems = systems;
-  h->unknown138 = unknown138;
+  h->path = path;
   h->source = source;
   if (movement) h->movement = movement->Clone();
   h->start = start;

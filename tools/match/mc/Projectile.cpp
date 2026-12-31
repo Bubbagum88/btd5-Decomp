@@ -122,7 +122,7 @@ static void Copy(const CProjectile &from, CProjectile *p) {
   p->subtasks = from.subtasks;
   p->endSubtasks = from.endSubtasks;
   p->systems = from.systems;
-  p->unknown138 = from.unknown138;
+  p->path = from.path;
   p->source = from.source;
   p->onlyTarget = from.onlyTarget;
   p->timesByPierce = from.timesByPierce;

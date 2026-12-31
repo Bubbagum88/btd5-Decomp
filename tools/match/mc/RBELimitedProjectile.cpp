@@ -68,7 +68,7 @@ CWeaponTask *CRBELimitedProjectile::Clone() const {
   p->subtasks = subtasks;
   p->endSubtasks = endSubtasks;
   p->systems = systems;
-  p->unknown138 = unknown138;
+  p->path = path;
   p->source = source;
   p->onlyTarget = onlyTarget;
   p->timesByPierce = timesByPierce;

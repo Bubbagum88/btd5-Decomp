@@ -131,16 +131,17 @@ struct Knowledge {
 };
 // What the file of an upgrade holds.
 struct SUpgradeInfo {
+  SUpgradeInfo() : changesTower(false), changesWeapon(false), forAircraft(false) {}
   json_spirit::mObject tower, weapon;           // what changes
   std::vector<json_spirit::mObject> weapons;    // +0x30
-  char pad48[0x18];
+  json_spirit::mObject unknown48;
   bool changesTower, changesWeapon, changesWeapons;  // +0x60
   bool forAircraft;                             // +0x63, that the tower made
 };
 class CUpgradeFactory : public CBaseFactory<std::map<std::string, SUpgradeInfo>, std::map<std::string, SUpgradeInfo> > {
 public:
-  virtual std::map<std::string, SUpgradeInfo> *Create(const json_spirit::mObject &object);
-  virtual std::map<std::string, SUpgradeInfo> *Instantiate(std::map<std::string, SUpgradeInfo> *info);
+  virtual std::map<std::string, SUpgradeInfo> *Create(const json_spirit::mObject &object);  // 0x6f3ee4
+  virtual std::map<std::string, SUpgradeInfo> *Instantiate(std::map<std::string, SUpgradeInfo> *info);  // 0x6f44a4
   SUpgradeInfo &Get(std::string file, std::string name) {
     std::map<std::string, SUpgradeInfo> *info = GetInfo(file);
     return info->find(name)->second;

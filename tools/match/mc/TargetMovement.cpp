@@ -120,7 +120,7 @@ CBloon *CTargetMovement::FindTarget() {
   CBloonManager *manager = task->systems->bloons;
   std::vector<CBloon *> bloons;
   CBloonTargetingFilter filter =
-      task->systems->weapons->Find(task->source.type.type, task->source.type.level)->filter;
+      task->systems->weapons->GetInfo(task->source.type.tower, task->source.type.weapon)->filter;
   if (!task->CanTargetCamo()) filter.Add(1, FilterRule(kFilterStatus, kCamo, 1));
   manager->filter = &filter;
   manager->GetBloonsInRange(task->GetPosition(), range, bloons);
