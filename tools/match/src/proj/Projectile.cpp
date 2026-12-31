@@ -188,7 +188,7 @@ void CProjectile::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
                                             "virtual void CProjectile::FireAt(CBloon *, CVec2, CVec2)", 273,
                                             "BaseTower is NULL, weapon type %d", w->type);
     }
-    float angle = ToAngle(direction.x, direction.y);
+    float angle = ToAngle(direction);
     angle += spread * -0.5f + t->NextRandom() / (RAND_MAX / spread);
     direction = FromAngle(angle, 1);
   }

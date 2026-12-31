@@ -28,7 +28,7 @@ public:
 
 enum {
   kFilterType = 1, kFilterStatus = 2, kFilterStatusImmunity = 4, kFilterDamageImmunity = 8,
-  kFilterBloon = 0x10, kFilterId = 0x20, kFilterHidden = 0x40, kFilterUnderBridge = 0x80
+  kFilterBloon = 0x10, kFilterId = 0x20, kFilterUnderground = 0x40, kFilterHidden = 0x80
 };
 
 class CBloonTargetingFilter : public CTargetingFilter {

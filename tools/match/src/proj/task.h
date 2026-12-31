@@ -144,6 +144,12 @@ public:
   void *unknown20;
 };
 
+class CWeapon;
+class CWeaponSlot {
+public:
+  CWeapon *GetWeapon() const;                      // 0x4befc4
+};
+
 class CBaseTower : public CBasePositionableObject {
 public:
   unsigned NextRandom();                           // 0x4b98c4
@@ -155,7 +161,9 @@ public:
   int users;                  // +0xfc
   char pad100[0x40];
   CBaseTower *spotter;        // +0x140, what an aircraft came from
-  char pad148[0xd4];
+  char pad148[0x98];
+  std::vector<CWeaponSlot *> weapons;  // +0x1e0
+  char pad1f8[0x24];
   Vec2 aim;                   // +0x21c, where the player points
   char pad224[0xd0];
   int GetSide() const { return side; }
@@ -165,7 +173,9 @@ class CWeapon {
 public:
   char pad0[0x5c];
   int type;                   // +0x5c
-  char pad60[0xc0];
+  char pad60[0x60];
+  CBloon *target;             // +0xc0
+  char padc8[0x58];
   int shotsOut;               // +0x120
 };
 
