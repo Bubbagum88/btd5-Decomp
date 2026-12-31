@@ -41,6 +41,8 @@ struct SFloatColour {
     c.a = a * o.a;
     return c;
   }
+  bool operator!=(const SFloatColour &o) const { return r != o.r || g != o.g || b != o.b || a != o.a; }
   bool IsWhite() const { return r == 1 && g == 1 && b == 1 && a == 1; }
   float r, g, b, a;
 };
+inline SFloatColour ToFloat(const CColour &c) { return SFloatColour(c); }  // 0x844b90
