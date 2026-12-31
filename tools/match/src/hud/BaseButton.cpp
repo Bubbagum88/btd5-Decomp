@@ -2,18 +2,18 @@
 // MATCH 0x756a54 _GLOBAL__sub_I_BaseButton.cpp
 // MATCH 0x756bd4 _ZN8CSettingD2Ev
 // MATCH 0x756be8 _ZN12SButtonEventC2Ev
-// MATCH 0x756bf4 _ZN11CBaseButtonC2EP11CTouchInputRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEb
-// MATCH 0x756d30 _ZNSt6__ndk13mapIjP6STouchNS_4lessIjEENS_9allocatorINS_4pairIKjS2_EEEEED2Ev
+// MATCH 0x756bf4 _ZN11CBaseButtonC2EP6CInputRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEb
+// MATCH 0x756d30 _ZNSt6__ndk13mapIjP12SButtonTouchNS_4lessIjEENS_9allocatorINS_4pairIKjS2_EEEEED2Ev
 // MATCH 0x756d38 _ZNSt6__ndk110__list_impIP15SButtonDelegateNS_9allocatorIS2_EEED2Ev
 // MATCH 0x756f20 _ZN11CBaseButtonD0Ev
 // MATCH 0x756f38 _ZN11CBaseButton11AddDelegateERK15SButtonDelegate
-// MATCH 0x756fc0 _ZN11CBaseButton5OnOutEv
+// MATCH 0x756fc0 _ZN11CBaseButton11DrawOutlineEP23CBasePositionableObject
 // MATCH 0x756fc4 _ZN11CBaseButton6UpdateERKf
-// MATCH 0x7576d0 _ZN11CBaseButton12OnTouchBeganEjRK4Vec2
-// MATCH 0x7578ac _ZN11CBaseButton12OnTouchMovedEjRK4Vec2
-// MATCH 0x757ab8 _ZN11CBaseButton12OnTouchEndedEjRK4Vec2
-// MATCH 0x757cc4 _ZN11CBaseButton16OnTouchCancelledEj
-// MATCH 0x757da4 _ZN11CBaseButton12ClearTouchesEv
+// MATCH 0x7576d0 _ZN11CBaseButton11OnTouchDownEiRK4Vec2
+// MATCH 0x7578ac _ZN11CBaseButton11OnTouchMoveEiRK4Vec2
+// MATCH 0x757ab8 _ZN11CBaseButton9OnTouchUpEiRK4Vec2
+// MATCH 0x757cc4 _ZN11CBaseButton12OnTouchEndedEi
+// MATCH 0x757da4 _ZN11CBaseButton7OnResetEv
 // MATCH 0x757e80 _ZN11CBaseButton11SetDisabledEb
 // MATCH 0x757ec8 _ZN11CBaseButton23SetInvisibleAndDisabledEv
 // MATCH 0x757eec _ZN11CBaseButton20SetVisibleAndEnabledEv
@@ -27,8 +27,8 @@
 // MATCH 0x758304 _ZN15IButtonDelegate13UpdateButtonsERKf
 // MATCH 0x7583c0 _ZN15IButtonDelegate9AddButtonEP11CBaseButton
 // MATCH 0x758658 _ZN15IButtonDelegate12RemoveButtonEP11CBaseButton
-// MATCH 0x75884c _ZN11CBaseButton8button19Ev
-// MATCH 0x758850 _ZNSt6__ndk16__treeINS_12__value_typeIjP6STouchEENS_19__map_value_compareIjS4_NS_4lessIjEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
+// MATCH 0x75884c _ZN11CBaseButton10UpdateAreaEv
+// MATCH 0x758850 _ZNSt6__ndk16__treeINS_12__value_typeIjP12SButtonTouchEENS_19__map_value_compareIjS4_NS_4lessIjEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
 // NEAR  0x756d94 _ZN11CBaseButtonD2Ev
 #include <boost/system/error_code.hpp>
 #include <algorithm>
@@ -49,10 +49,10 @@ static CSetting geometryOutlines("button.geometry_outlines", "Flag to display bu
 
 SButtonEvent::SButtonEvent() : unknown4(0), touch(0) {}
 
-CBaseButton::CBaseButton(CTouchInput *i, const std::string &n, bool s)
-    : area(0), defaultArea(new AABoundingBox2D), unknown38(0), toLocal(1), scale(1, 1), unknowne0(false),
-      unknowne1(false), pressedScale(0.9f), releasedScale(1.05f), scales(s), animates(s), unknownf0(0),
-      unknownf8(0.1), wentDown(false), isDown(false), updating(false), clearsLater(false) {
+CBaseButton::CBaseButton(CInput *i, const std::string &n, bool s)
+    : area(0), defaultArea(new AABoundingBox2D), unknown38(0), toLocal(1), scale(1, 1), isPressed(false),
+      isHovered(false), pressedScale(0.9f), hoverScale(1.05f), scalesPressed(s), scalesHovered(s), unknownf0(0),
+      unknownf8(0.2), isOver(false), isDown(false), updating(false), clearsLater(false) {
   input = i;
   input->AddListener(this);
   name = n;
@@ -68,7 +68,7 @@ CBaseButton::~CBaseButton() {
     area = 0;
   }
   input->RemoveListener(this);
-  ClearTouches();
+  OnReset();
   for (std::list<SButtonDelegate *>::iterator i = delegates.begin(); i != delegates.end(); ++i) {
     if ((*i)->delegate) (*i)->delegate->RemoveButton(this);
     if (*i) {
@@ -85,6 +85,8 @@ void CBaseButton::AddDelegate(const SButtonDelegate &d) {
   if (copy->delegate) copy->delegate->AddButton(this);
 }
 
+void CBaseButton::DrawOutline(CBasePositionableObject *object) {}
+
 static unsigned ToBit(int touch) {
   switch (touch) {
   case 0: return 1;
@@ -100,45 +102,45 @@ static inline bool IsIn(const CBoundingGeometryBase *box, const Vec2 &p) { retur
 void CBaseButton::Update(const float &dt) {
   CBoundingGeometryBase *box = area ? area : defaultArea;
   box = box->GetScaled(scale, box);
-  const CTouchInput *in = input;
+  const CInput *in = input;
   Vec2 back(1.f / scale.x, 1.f / scale.y);
-  wentDown = in->wentDown && IsIn(box, toLocal * in->downAt);
-  isDown = wentDown || (in->isDown && IsIn(box, toLocal * in->at));
+  isOver = in->touches[0].state & IS_UP && IsIn(box, toLocal * in->touches[0].positions[AT_HOVER]);
+  isDown = isOver || (in->touches[0].state & IS_DOWN && IsIn(box, toLocal * in->touches[0].positions[AT_MOVE]));
   if (flags.disabled) return;
   updating = true;
-  for (std::map<unsigned, STouch *>::iterator i = touches.begin(); i != touches.end();) {
+  for (std::map<unsigned, SButtonTouch *>::iterator i = touches.begin(); i != touches.end();) {
     int id = i->first;
-    STouch *touch = i->second;
+    SButtonTouch *touch = i->second;
     Vec2 at = toLocal * touch->at;
     Vec2 previous = toLocal * touch->previous;
     Vec2 start = toLocal * touch->start;
-    if (touch->state == STouch::BEGAN && IsIn(box, at))
+    if (touch->state == SButtonTouch::BEGAN && IsIn(box, at))
       OnOver();
-    else if (touch->state == STouch::MOVED &&
-             (touch->previousState == STouch::BEGAN || touch->previousState == STouch::MOVED) && IsIn(box, at) &&
+    else if (touch->state == SButtonTouch::MOVED &&
+             (touch->previousState == SButtonTouch::BEGAN || touch->previousState == SButtonTouch::MOVED) && IsIn(box, at) &&
              !IsIn(box, previous))
       OnOver();
-    else if (touch->state == STouch::ENDED || !IsIn(box, at))
+    else if (touch->state == SButtonTouch::ENDED || !IsIn(box, at))
       OnOut();
     for (std::list<SButtonDelegate *>::iterator d = delegates.begin(); d != delegates.end() && touches.size(); ++d) {
       unsigned bit = ToBit(id);
       SButtonDelegate *to = *d;
       if (!(to->touches & bit)) continue;
-      if (to->pressed && touch->state == STouch::BEGAN && IsIn(box, start)) {
+      if (to->pressed && touch->state == SButtonTouch::BEGAN && IsIn(box, start)) {
           SButtonEvent event;
           event.type = SButtonEvent::PRESSED;
           event.touches = bit;
           event.touch = touch;
           (*d)->delegate->OnButton(this, event);
       }
-      if (to->moved && touch->state == STouch::MOVED && IsIn(box, at)) {
+      if (to->moved && touch->state == SButtonTouch::MOVED && IsIn(box, at)) {
           SButtonEvent event;
           event.type = SButtonEvent::MOVED;
           event.touches = bit;
           event.touch = touch;
           (*d)->delegate->OnButton(this, event);
       }
-      if (to->released && touch->state == STouch::ENDED && IsIn(box, at)) {
+      if (to->released && touch->state == SButtonTouch::ENDED && IsIn(box, at)) {
           SButtonEvent event;
           event.type = SButtonEvent::RELEASED;
           event.touches = bit;
@@ -146,7 +148,7 @@ void CBaseButton::Update(const float &dt) {
           OnOut();
           (*d)->delegate->OnButton(this, event);
       }
-      if (to->clicked && touch->state == STouch::ENDED && IsIn(box, start) && IsIn(box, at)) {
+      if (to->clicked && touch->state == SButtonTouch::ENDED && IsIn(box, start) && IsIn(box, at)) {
           SButtonEvent event;
           event.type = SButtonEvent::CLICKED;
           event.touches = bit;
@@ -154,8 +156,8 @@ void CBaseButton::Update(const float &dt) {
           OnClick();
           (*d)->delegate->OnButton(this, event);
       }
-      if (to->left && touch->state == STouch::MOVED &&
-            (touch->previousState == STouch::BEGAN || touch->previousState == STouch::MOVED) && !IsIn(box, at) &&
+      if (to->left && touch->state == SButtonTouch::MOVED &&
+            (touch->previousState == SButtonTouch::BEGAN || touch->previousState == SButtonTouch::MOVED) && !IsIn(box, at) &&
             IsIn(box, previous)) {
           SButtonEvent event;
           event.type = SButtonEvent::LEFT;
@@ -163,7 +165,7 @@ void CBaseButton::Update(const float &dt) {
           event.touch = touch;
           (*d)->delegate->OnButton(this, event);
       }
-      if (to->outside && touch->state == STouch::MOVED && !IsIn(box, at)) {
+      if (to->outside && touch->state == SButtonTouch::MOVED && !IsIn(box, at)) {
           SButtonEvent event;
           event.type = SButtonEvent::OUTSIDE;
           event.touches = bit;
@@ -174,10 +176,10 @@ void CBaseButton::Update(const float &dt) {
     if (!touches.size()) {
       box->GetScaled(back, box);
       updating = false;
-      if (clearsLater) ClearTouches();
+      if (clearsLater) OnReset();
       return;
     }
-    if (touch->state == STouch::ENDED) {
+    if (touch->state == SButtonTouch::ENDED) {
       delete touch;
       touches.erase(i++);
     } else {
@@ -186,59 +188,59 @@ void CBaseButton::Update(const float &dt) {
   }
   updating = false;
   box->GetScaled(back, box);
-  if (clearsLater) ClearTouches();
+  if (clearsLater) OnReset();
 }
 
-void CBaseButton::OnTouchBegan(unsigned id, const Vec2 &p) {
-  std::map<unsigned, STouch *>::iterator i = touches.find(id);
+void CBaseButton::OnTouchDown(int id, const Vec2 &p) {
+  std::map<unsigned, SButtonTouch *>::iterator i = touches.find(id);
   if (i != touches.end()) {
-    i->second->state = STouch::BEGAN;
+    i->second->state = SButtonTouch::BEGAN;
     i->second->start = p;
     i->second->at = p;
     i->second->previous = p;
     i->second->id = id;
-    i->second->previousState = STouch::NONE;
+    i->second->previousState = SButtonTouch::NONE;
     return;
   }
-  touches.insert(std::pair<unsigned, STouch *>(id, new STouch(id, p)));
+  touches.insert(std::pair<unsigned, SButtonTouch *>(id, new SButtonTouch(id, p)));
 }
 
-void CBaseButton::OnTouchMoved(unsigned id, const Vec2 &p) {
-  std::map<unsigned, STouch *>::iterator i = touches.find(id);
+void CBaseButton::OnTouchMove(int id, const Vec2 &p) {
+  std::map<unsigned, SButtonTouch *>::iterator i = touches.find(id);
   if (i != touches.end()) {
     i->second->previousState = touches[id]->state;
-    i->second->state = STouch::MOVED;
+    i->second->state = SButtonTouch::MOVED;
     i->second->previous = touches[id]->at;
     i->second->at = p;
   }
 }
 
-void CBaseButton::OnTouchEnded(unsigned id, const Vec2 &p) {
-  std::map<unsigned, STouch *>::iterator i = touches.find(id);
+void CBaseButton::OnTouchUp(int id, const Vec2 &p) {
+  std::map<unsigned, SButtonTouch *>::iterator i = touches.find(id);
   if (i != touches.end()) {
     i->second->previousState = touches[id]->state;
-    i->second->state = STouch::ENDED;
+    i->second->state = SButtonTouch::ENDED;
     i->second->previous = touches[id]->at;
     i->second->at = p;
   }
 }
 
-void CBaseButton::OnTouchCancelled(unsigned id) {
-  std::map<unsigned, STouch *>::iterator i = touches.find(id);
+void CBaseButton::OnTouchEnded(int id) {
+  std::map<unsigned, SButtonTouch *>::iterator i = touches.find(id);
   if (i != touches.end()) {
-    STouch *touch = i->second;
+    SButtonTouch *touch = i->second;
     touches.erase(i);
     delete touch;
   }
 }
 
-void CBaseButton::ClearTouches() {
+void CBaseButton::OnReset() {
   clearsLater = false;
   if (updating) {
     clearsLater = true;
     return;
   }
-  for (std::map<unsigned, STouch *>::iterator i = touches.begin(); i != touches.end(); ++i) {
+  for (std::map<unsigned, SButtonTouch *>::iterator i = touches.begin(); i != touches.end(); ++i) {
     if (i->second) {
       delete i->second;
       i->second = 0;
@@ -250,7 +252,7 @@ void CBaseButton::ClearTouches() {
 
 void CBaseButton::SetDisabled(bool on) {
   if ((flags.disabled && !on) || (!flags.disabled && on)) {
-    ClearTouches();
+    OnReset();
     flags.disabled = on;
   }
 }

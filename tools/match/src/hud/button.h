@@ -6,15 +6,17 @@
 #include <string>
 #include <vector>
 #include "geometry.h"
+#include "input.h"
 #include "matrix.h"
 
 class CBaseButton;
+class CBasePositionableObject;
 class IButtonDelegate;
 
 // A finger, or a mouse button, that went down on the screen.
-struct STouch {
+struct SButtonTouch {
   enum EState { NONE, BEGAN, MOVED, ENDED = 4 };
-  STouch(unsigned id_, const Vec2 &p) {
+  SButtonTouch(unsigned id_, const Vec2 &p) {
     start = p;
     at = p;
     previous = p;
@@ -27,32 +29,6 @@ struct STouch {
   Vec2 start;                                      // +0xc
   Vec2 at;                                         // +0x14
   Vec2 previous;                                   // +0x1c
-};
-
-class ITouchListener {
-public:
-  virtual ~ITouchListener() {}
-  virtual void OnTouchBegan(unsigned id, const Vec2 &p) = 0;
-  virtual void OnTouchMoved(unsigned id, const Vec2 &p) = 0;
-  virtual void OnTouchEnded(unsigned id, const Vec2 &p) = 0;
-  virtual void OnTouchCancelled(unsigned id) = 0;
-  virtual void touch6() {}
-  virtual void touch7() {}
-  virtual void touch8() {}
-  virtual void ClearTouches() {}
-  virtual void touch10() {}
-};
-
-class CTouchInput {
-public:
-  void AddListener(ITouchListener *l);             // 0x7af3cc
-  void RemoveListener(ITouchListener *l);          // 0x7af414
-  void *unknown0;
-  int unknown8;
-  unsigned unknownc : 1, isDown : 1, wentDown : 1, unknownrest : 29; // +0xc
-  int unknown10, unknown14;
-  Vec2 at;                                         // +0x18
-  Vec2 downAt;                                     // +0x20
 };
 
 struct SButtonEvent {
@@ -69,7 +45,7 @@ struct SButtonEvent {
   unsigned touches;                                // the touch as a bit, 0xf from the fifth on
   int unknown4;
   int type;                                        // +0x8, EType
-  STouch *touch;                                   // +0x10
+  SButtonTouch *touch;                                   // +0x10
 };
 
 // Which events of which touches go to a delegate.
@@ -102,15 +78,19 @@ public:
   std::vector<IButtonDelegate **> pointers;        // +0x58
 };
 
-class CBaseButton : public ITouchListener {
+class CBaseButton : public IInputListener {
 public:
-  CBaseButton(CTouchInput *input, const std::string &name, bool scales);  // 0x756bf4
+  CBaseButton(CInput *input, const std::string &name, bool scales);  // 0x756bf4
   virtual ~CBaseButton();                          // 0x756d94
-  virtual void OnTouchBegan(unsigned id, const Vec2 &p);  // 0x7576d0
-  virtual void OnTouchMoved(unsigned id, const Vec2 &p);  // 0x7578ac
-  virtual void OnTouchEnded(unsigned id, const Vec2 &p);  // 0x757ab8
-  virtual void OnTouchCancelled(unsigned id);      // 0x757cc4
-  virtual void ClearTouches();                     // 0x757da4
+  virtual void OnTouchDown(int touch, const Vec2 &p);  // 0x7576d0
+  virtual void OnTouchMove(int touch, const Vec2 &p);  // 0x7578ac
+  virtual void OnTouchUp(int touch, const Vec2 &p);    // 0x757ab8
+  virtual void OnTouchEnded(int touch);            // 0x757cc4
+  virtual void OnTouchCancelled(int touch) {}
+  virtual void OnKeyDown(unsigned key) {}
+  virtual void OnKeyUp(unsigned key) {}
+  virtual void OnReset();                          // 0x757da4, forgets the touches
+  virtual void OnIdle(float dt) {}
   virtual void Update(const float &dt);            // 0x756fc4
   virtual void AddDelegate(const SButtonDelegate &d);  // 0x756f38
   virtual void OnClick() {}
@@ -119,15 +99,17 @@ public:
   virtual void SetDisabled(bool on);               // 0x757e80
   virtual void SetInvisibleAndDisabled();          // 0x757ec8
   virtual void SetVisibleAndEnabled();             // 0x757eec
-  virtual void button19() {}
+  virtual void UpdateArea() {}                     // where the touches of the next update are looked up
+
+  void DrawOutline(CBasePositionableObject *object);  // 0x756fc0, nothing in this build
 
   CBoundingGeometryBase *area;                     // +0x8, instead of the default one
   CBoundingGeometryBase *defaultArea;              // +0x10
   Vec2 unknown18, unknown20, unknown28, unknown30;
   void *unknown38;
-  CTouchInput *input;                              // +0x40
+  CInput *input;                              // +0x40
   std::list<SButtonDelegate *> delegates;          // +0x48
-  std::map<unsigned, STouch *> touches;            // +0x60
+  std::map<unsigned, SButtonTouch *> touches;            // +0x60
   struct SFlags {
     SFlags() { *(unsigned *)this = 0; }
     unsigned disabled : 1, unknown1 : 31;
@@ -135,11 +117,11 @@ public:
   std::string name;                                // +0x80
   Matrix toLocal;                                  // +0x98
   Vec2 scale;                                      // +0xd8
-  bool unknowne0, unknowne1;
-  float pressedScale, releasedScale;               // +0xe4
-  bool scales, animates;                           // +0xec
+  bool isPressed, isHovered;                       // +0xe0, drawn with that scale
+  float pressedScale, hoverScale;                  // +0xe4
+  bool scalesPressed, scalesHovered;               // +0xec
   double unknownf0, unknownf8;
-  bool wentDown;                                   // +0x100
+  bool isOver;                                     // +0x100, a mouse without a button
   bool isDown;                                     // +0x101
   bool updating;                                   // +0x102
   bool clearsLater;                                // +0x103

@@ -36,7 +36,7 @@ public:
   virtual CBoundingGeometryBase *GetScaled(CVec2 scale, CBoundingGeometryBase *into);  // 0xb5bc84
   virtual int GetOutline(std::vector<Vec2> &points) const;                                  // 0xb5bf0c
   bool Meets(const AABoundingBox2D &o) const;      // 0xb5bebc
-  void Set(float l, float r, float t, float b) { left = l; right = r; top = t; bottom = b; }
+  void Set(float l, float r, float t, float b);    // 0x745b18
   const float &GetLeft() const { return left; }
   const float &GetRight() const { return right; }
   const float &GetTop() const { return top; }
