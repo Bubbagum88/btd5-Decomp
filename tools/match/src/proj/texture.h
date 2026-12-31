@@ -36,7 +36,7 @@ public:
   void SetPremultiply(bool b) { premultiply = b; }
   void SetName(std::string n) { name = n; }
   void SetPath(std::string p) { path = p; }
-  void SetState(int state);           // 0x846098, a texture without a state of its own takes the one of `shared`
+  void SetId(int id);                 // 0x846098, a texture without an id of its own takes the one of `shared`
 
   int unknownc;
   int width, height;                  // +0x10
@@ -47,7 +47,7 @@ public:
   size_t unknown50;
   void *pixels;                       // +0x58
   int folder;                         // +0x60, eFileFolder
-  int state;                          // +0x64
+  int id;                             // +0x64, in OpenGL
   unsigned size;                      // +0x68, bytes of the pixels
   eTextureSize quality;            // +0x6c
   bool keepsPixels, unknown71;        // +0x70

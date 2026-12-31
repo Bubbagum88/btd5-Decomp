@@ -1,4 +1,6 @@
 // BTD5
+// NEAR  0x3612ec _ZN5boost16exception_detail27get_static_exception_objectINS0_10bad_alloc_EEENS_13exception_ptrEv
+// NEAR  0x361610 _ZN5boost16exception_detail27get_static_exception_objectINS0_14bad_exception_EEENS_13exception_ptrEv
 // MATCH 0x361a34 _ZN5boost16exception_detail10clone_implINS0_10bad_alloc_EED1Ev
 // MATCH 0x361a7c _ZN5boost16exception_detail10bad_alloc_D2Ev
 // MATCH 0x361ac4 _ZN5boost16exception_detail10bad_alloc_D0Ev
@@ -179,14 +181,14 @@ bool CTextureLoader::LoadTexture(CTexture *texture, CFilePolicy &policy) {
   uint8_t *pixels = 0;
   if (files->FileExists(path, policy)) {
     int width = 1, height = 1;
-    int state = 0;
+    int id = 0;
     unsigned size = 0;
     switch (type) {
     case FORMAT_PNG:
       pixels = load_png(files, path.c_str(), policy, &width, &height);
       size = width * height * 4;
       break;
-    case FORMAT_PVR: pixels = LoadPVRTexture(path.c_str(), &width, &height, &state, &size); break;
+    case FORMAT_PVR: pixels = LoadPVRTexture(path.c_str(), &width, &height, &id, &size); break;
     case FORMAT_JPG: pixels = LoadJPEGTexture(files, path, policy, &width, &height, &size); break;
     case FORMAT_JPNG: pixels = LoadJPNGTexture(files, path, &width, &height, &size); break;
     case FORMAT_EMPTY: break;
@@ -209,7 +211,7 @@ bool CTextureLoader::LoadTexture(CTexture *texture, CFilePolicy &policy) {
       texture->width = width;
       texture->height = height;
       texture->size = size;
-      texture->SetState(state);
+      texture->SetId(id);
       if (texture->pixels && !texture->keepsPixels) free(texture->pixels);
       texture->pixels = pixels;
       texture->loading = 2;

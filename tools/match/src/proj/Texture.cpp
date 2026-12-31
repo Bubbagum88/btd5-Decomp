@@ -3,7 +3,7 @@
 // MATCH 0x845f88 _ZN8CTextureC2Ev
 // MATCH 0x845fe4 _ZN8CTextureD2Ev
 // MATCH 0x846034 _ZN8CTextureD0Ev
-// MATCH 0x846098 _ZN8CTexture8SetStateEi
+// MATCH 0x846098 _ZN8CTexture5SetIdEi
 // MATCH 0x8460b8 _Z14GetQualityNameRK12eTextureSize
 // MATCH 0x846174 _Z13GetFormatNameRK12eTextureType
 // MATCH 0x846224 _Z9GetFormatRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
@@ -15,7 +15,7 @@
 #include <cstdlib>
 
 CTexture::CTexture()
-    : width(0), height(0), name(""), type(FORMAT_PNG), loading(0), unknown50(0), pixels(0), folder(3), state(0), size(0), keepsPixels(false),
+    : width(0), height(0), name(""), type(FORMAT_PNG), loading(0), unknown50(0), pixels(0), folder(3), id(0), size(0), keepsPixels(false),
       premultiply(false), wraps(0), unknown78(1), format(1), shared(0) {}
 
 CTexture::~CTexture() {
@@ -25,9 +25,9 @@ CTexture::~CTexture() {
   }
 }
 
-void CTexture::SetState(int s) {
-  state = s;
-  if (state == 0 && shared) state = shared->state;
+void CTexture::SetId(int i) {
+  id = i;
+  if (id == 0 && shared) id = shared->id;
 }
 
 std::string GetQualityName(const eTextureSize &quality) {

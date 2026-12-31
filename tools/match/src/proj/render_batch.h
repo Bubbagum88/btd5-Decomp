@@ -1,5 +1,6 @@
 // What a render layer draws in one go. IRenderBatch is in the binary, the rest of the names is ours.
 #pragma once
+#include <cstdint>
 #include <cstdlib>
 #include <cstring>
 #include "matrix.h"
@@ -13,7 +14,16 @@ enum eRenderMode {
   RENDER_MODES
 };
 enum eRenderPrimitive { PRIMITIVE_0, PRIMITIVE_1, PRIMITIVE_2, PRIMITIVE_3, PRIMITIVE_4, PRIMITIVE_5, PRIMITIVE_6 };
-struct SVertexElement;                                             // one value of a vertex
+enum eComponentType { COMPONENT_INT8, COMPONENT_UINT8, COMPONENT_INT16, COMPONENT_UINT16, COMPONENT_INT32, COMPONENT_UINT32, COMPONENT_FLOAT };
+
+// One value of a vertex. The last one of a format has -1 as its attribute.
+struct SVertexElement {
+  uint32_t attribute;
+  uint32_t components;                                             // 1 to 4
+  eComponentType type;                                             // +0x8
+  bool normalised;                                                 // +0xc
+  uint32_t stride, offset;                                         // +0x10
+};
 
 class IRenderBatch {
 public:
@@ -52,7 +62,7 @@ public:
   }
   void Clear() {
     count = 0;
-    unknown34 = unknown35 = false;
+    indexCount = 0;
   }
 
   int mode, primitive;                                             // eRenderMode, eRenderPrimitive
@@ -60,7 +70,7 @@ public:
   void *vertices, *indices;                                        // +0x18
   unsigned unknown28;
   unsigned count, capacity;                                        // +0x2c
-  bool unknown34, unknown35, unknown36, unknown37;
+  uint16_t indexCount, unknown36;                                  // +0x34
   Matrix matrix;                                                   // +0x38
 };
 
@@ -71,11 +81,11 @@ public:
     unknown84 = 0;
     unknown88 = 0;
     unknown90 = 0;
-    unknown78 = 0;
-    unknown80 = unknown81 = false;
+    vertexBuffer = indexBuffer = 0;
+    transparent = unknown81 = false;
   }
-  void *unknown78;
-  bool unknown80, unknown81;
+  uint32_t vertexBuffer, indexBuffer;                              // +0x78, of OpenGL
+  bool transparent, unknown81;                                     // +0x80
   int unknown84, unknown88;
   void *unknown90;
 };

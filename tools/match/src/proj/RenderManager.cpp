@@ -1,11 +1,11 @@
 // BTD5
+// MATCH 0x826e4c _ZN14CRenderManager8InstanceEv
+// MATCH 0x826e9c _ZN14CRenderManager6SubmitERK14SRenderCommand
+// MATCH 0x826ef8 _ZN14CRenderManager5FlushEv
 // MATCH 0x826f3c _ZN14CRenderManager5ResetEv
 // NEAR  0x826f98 _ZN14CRenderManager3GetEP23CBasePositionableObject
 // MATCH 0x827190 _ZN14CRenderManager3GetE11eRenderMode16eRenderPrimitivePK14SVertexElementRK12SRenderState
 // MATCH 0x8272e4 _ZN14CRenderManager8SetStateERK12SRenderState
-// MATCH 0x826e4c _ZN14CRenderManager8InstanceEv
-// MATCH 0x826e9c _ZN14CRenderManager6SubmitERK14SRenderCommand
-// MATCH 0x826ef8 _ZN14CRenderManager5FlushEv
 #include "assert_reporter.h"
 #include "render_batches.h"
 #include "renderable.h"

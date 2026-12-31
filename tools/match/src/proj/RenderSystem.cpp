@@ -12,6 +12,7 @@
 // MATCH 0x829d18 _Z10SetUniformmRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPvii
 #include "assert_reporter.h"
 #include "render_batches.h"
+#include "render_commands.h"
 #include "render_queue.h"
 #include "render_system.h"
 
@@ -19,30 +20,6 @@ struct CommandArgs {
   int count;
   const char *name;
   const char *arguments[1];
-};
-
-// The data of the commands.
-struct SScissor {
-  SScissor(Vec2 at_, Vec2 size_) : at(at_), size(size_), unknown10(false) {}
-  Vec2 at, size;
-  bool unknown10;
-};
-struct SCommand7 {
-  SCommand7(int a_, int b_) : a(a_), b(b_) {}
-  int a, b;
-};
-struct SCommand8 {
-  SCommand8(const std::string &a_, const std::string &b_, const std::string &c_) : a(a_), b(b_), c(c_) {}
-  std::string a, b, c;
-};
-struct SUniform {
-  SUniform(size_t shader_, const std::string &name_, void *value_, int size_, int kind_)
-      : shader(shader_), name(name_), id(0), value(value_), size(size_), kind(kind_) {}
-  size_t shader;
-  std::string name;
-  size_t id;
-  void *value;
-  int size, kind;
 };
 
 namespace render_system_commands {
@@ -99,17 +76,17 @@ void RenderCommand4() {
 
 void RenderCommand7(int a, int b) {
   if (CRenderManager::Instance()->Collects()) {
-    CRenderManager::Instance()->Submit(SRenderCommand(COMMAND_7, new SCommand7(a, b)));
+    CRenderManager::Instance()->Submit(SRenderCommand(COMMAND_7, new SToggle(a, b)));
   } else {
-    CRenderQueue::Instance()->Add(SRenderCommand(COMMAND_7, new SCommand7(a, b)));
+    CRenderQueue::Instance()->Add(SRenderCommand(COMMAND_7, new SToggle(a, b)));
   }
 }
 
 void RenderCommand8(const std::string &a, const std::string &b, const std::string &c) {
   if (CRenderManager::Instance()->Collects()) {
-    CRenderManager::Instance()->Submit(SRenderCommand(COMMAND_8, new SCommand8(a, b, c)));
+    CRenderManager::Instance()->Submit(SRenderCommand(COMMAND_8, new SNewShader(a, b, c)));
   } else {
-    CRenderQueue::Instance()->Add(SRenderCommand(COMMAND_8, new SCommand8(a, b, c)));
+    CRenderQueue::Instance()->Add(SRenderCommand(COMMAND_8, new SNewShader(a, b, c)));
   }
 }
 

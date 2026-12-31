@@ -26,6 +26,7 @@ struct SFrameBuffer {
 
 class CRenderToTexture {
 public:
+  SFrameBuffer *GetActive() const { return active; }
   static CRenderToTexture *Instance();                                                                          // 0x82a2dc
   uint32 CreateFrameBuffer(SFrameBufferSetup *setup);                                                           // 0x82a324
   void DeleteFrameBuffer(const std::string &name);                                                              // 0x82a55c

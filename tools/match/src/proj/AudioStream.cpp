@@ -7,7 +7,7 @@
 // MATCH 0x78e338 _ZN12CAudioStreamD0Ev
 // MATCH 0x78e3d4 _ZN12CAudioStream22ProcessSoundRingBufferEv
 // MATCH 0x78e6ac _ZN12CAudioStream10AddCommandEP12CLoadedSoundNS_19eAudioStreamCommandE
-// NEAR  0x78e744 _ZN12CAudioStream11ReadSamplesER11CRingBufferIsLm65536EEj
+// MATCH 0x78e744 _ZN12CAudioStream11ReadSamplesER11CRingBufferIsLm65536EEj
 //
 // Mixes the sounds that play. See audio_stream.h for the names.
 #include <boost/system/error_code.hpp>

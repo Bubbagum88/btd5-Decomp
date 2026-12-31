@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x8278e4 _GLOBAL__sub_I_RenderQueue.cpp
 // MATCH 0x827a44 _ZN12CRenderQueue8InstanceEv
 // MATCH 0x827aa0 _ZN12CRenderQueueC2Ev
 // MATCH 0x827cc8 _ZN12CRenderQueueD2Ev
@@ -13,7 +14,6 @@
 // MATCH 0x8286e0 _ZNSt6__ndk15dequeI14SRenderCommandNS_9allocatorIS1_EEE19__add_back_capacityEv
 // MATCH 0x828cd4 _ZNSt6__ndk114__split_bufferIP14SRenderCommandNS_9allocatorIS2_EEE9push_backEOS2_
 // MATCH 0x828e80 _ZNSt6__ndk114__split_bufferIP14SRenderCommandNS_9allocatorIS2_EEE10push_frontEOS2_
-// MATCH 0x8278e4 _GLOBAL__sub_I_RenderQueue.cpp
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
