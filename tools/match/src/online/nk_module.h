@@ -35,15 +35,20 @@ public:
   std::shared_ptr<HttpCallbackFunctor> self;           // +0x40
 };
 
+// What went wrong. An enum in the binary (boost::format prints it with a function of its own), its names are ours.
+enum eNKError {
+  kNKError_None, kNKError_Internal, kNKError_NoAnswer, kNKError_Refused, kNKError_BadData, kNKError_BadServerSignature,
+  kNKError_Conflict, kNKError_NoCallback, kNKError_BadSignature, kNKError_File = 10
+};
 struct NKError {
   NKError();  // 0x7f2b0c
-  NKError(const int &t, const std::string &m, const std::string &n = "", const std::string &f = "", int c = -1) : type(t), name(n), message(m), fix(f), code(c) {}
+  NKError(const eNKError &t, const std::string &m, const std::string &n = "", const std::string &f = "", int c = -1) : type(t), name(n), message(m), fix(f), code(c) {}
 
   inline std::string GetText() const {
     return StringHelper::Format("Code: %d\nType: %s\nReason: %s\nFix: %s", type, name.c_str(), message.c_str(), fix.c_str());
   }
 
-  int type;             // 2 = no answer, 3 = refused, 8 = wrong signature
+  eNKError type;
   std::string name;     // +0x8
   std::string message;  // +0x20
   std::string fix;      // +0x38

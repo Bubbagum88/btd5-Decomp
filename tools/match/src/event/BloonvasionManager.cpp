@@ -256,7 +256,7 @@ json_spirit::mObject CBloonvasionManager::GetRewardDataJSONFromString(std::strin
   return out;
 }
 void CBloonvasionManager::SetupSKUData() {
-  const json_spirit::mValue settings = CSkuSettings::Get()->GetValue("settings", true);
+  const json_spirit::mValue settings = NKSKUSettings::Get()->GetValue("settings", true);
   if (settings.type() == json_spirit::obj_type) try {
     JSON_PropertyReader reader;
     reader.SetObject(settings.get_obj());

@@ -175,7 +175,7 @@ struct SubtaskPath {
     return *this;
   }
   int depth;
-  std::vector<int> ids;
+  std::vector<unsigned> ids;
 };
 // Changes to a tower and its shots.
 class CModifierStack {
@@ -386,7 +386,7 @@ public:
   virtual void On(CTowerRemovedEvent *event, bool *stop);
   virtual void Hit(CBloon *bloon);                 // slot 60
 
-  void GetSubtasks(const std::vector<int> &ids, std::vector<CWeaponTask *> &out);  // 0x579aa4
+  void GetSubtasks(const std::vector<unsigned> &ids, std::vector<CWeaponTask *> &out);  // 0x579aa4
   void SetSprite(SSpriteInfo *info);               // 0x579c08
   void SetSprite(SCompoundSprite *def);         // 0x579cd0
   void CheckImmunity(CWeaponTask *task, CBloon *bloon, bool &canPop, bool &notFrozen);  // 0x57a380
@@ -394,9 +394,9 @@ public:
   void AddHit(int id);                             // 0x57632c, in another file
 
   unsigned hitId;                     // +0x1c0
-  std::vector<int> hitBloons;         // +0x1c8, ids, with kHitsMOABsOnce
-  std::vector<int> subtasks;          // +0x1e0, that hits fire, empty = all
-  std::vector<int> endSubtasks;       // +0x1f8, that the end fires
+  std::vector<unsigned> hitBloons;         // +0x1c8, ids, with kHitsMOABsOnce
+  std::vector<unsigned> subtasks;          // +0x1e0, that hits fire, empty = all
+  std::vector<unsigned> endSubtasks;       // +0x1f8, that the end fires
   std::map<int, float> timesByPierce;  // +0x210, place in the animation by pierce left
   int pierce;                         // +0x228, -1 = no limit
   int hitMode;                        // +0x22c

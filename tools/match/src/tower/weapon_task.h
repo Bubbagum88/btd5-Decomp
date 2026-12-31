@@ -608,7 +608,7 @@ public:
   virtual void On(CTowerRemovedEvent *event, bool *stop);
   virtual void Hit(CBloon *bloon);
 
-  void GetSubtasks(const std::vector<int> &ids, std::vector<CWeaponTask *> &out);
+  void GetSubtasks(const std::vector<unsigned> &ids, std::vector<CWeaponTask *> &out);
   void SetSprite(SSpriteInfo *info);
   void SetSprite(SCompoundSpriteDef *def);
   void CheckImmunity(CWeaponTask *task, CBloon *bloon, bool &canPop, bool &notFrozen);
@@ -617,10 +617,10 @@ public:
   Vec2 GetLast() const { return last; }
 
   unsigned hitId;                     // +0x1c0
-  void AddHitBloon(int id) { hitBloons.push_back(id); }
-  std::vector<int> hitBloons;         // +0x1c8, ids, with kHitsMOABsOnce
-  std::vector<int> subtasks;          // +0x1e0, that hits fire, empty = all
-  std::vector<int> endSubtasks;       // +0x1f8, that the end fires
+  void AddHitBloon(unsigned id) { hitBloons.push_back(id); }
+  std::vector<unsigned> hitBloons;         // +0x1c8, ids, with kHitsMOABsOnce
+  std::vector<unsigned> subtasks;          // +0x1e0, that hits fire, empty = all
+  std::vector<unsigned> endSubtasks;       // +0x1f8, that the end fires
   std::map<int, float> timesByPierce;  // +0x210, place in the animation by pierce left
   int pierce;                         // +0x228, -1 = no limit
   int hitMode;                        // +0x22c
@@ -746,7 +746,7 @@ public:
   CSprite *sprite;                    // +0x1e8
   float unknown1e0, unknown1e4;
   float fade;                         // +0x1f8, seconds left
-  std::vector<int> hitBloons;         // +0x200, ids
+  std::vector<unsigned> hitBloons;         // +0x200, ids
   std::vector<CWeaponTask *> children;  // +0x218
   int state;                          // +0x230, 0 = jumps, 1 = fades
 };

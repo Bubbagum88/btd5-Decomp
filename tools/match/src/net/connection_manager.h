@@ -13,20 +13,11 @@
 #include "connection_stats.h"
 #include "delegate_map.h"
 #include "listener.h"
+#include "network_config.h"
 #include "transport.h"
 
 class CDebugStream;
 class CEventManager;
-// The settings that the server can change (0x81b768). Class name ours.
-class CNetworkConfig {
-public:
-  CNetworkConfig(CEventManager *events);            // 0x81b768
-  virtual ~CNetworkConfig();
-  unsigned GetMaxTries() const;                     // 0x81c668, sends without an answer before the connection is dropped
-
-  char unknown8[0x50];                              // +0x8
-};
-
 class CConnectionManager : public std::enable_shared_from_this<CConnectionManager> {
 public:
   // A connection has something to send (0) or to read (1).

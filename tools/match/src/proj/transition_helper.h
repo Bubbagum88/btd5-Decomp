@@ -118,6 +118,6 @@ private:
   CEventManager *events;                           // +0x20
   int unknown28;
   std::vector<STransitionGroup *> groups;          // +0x30
-  std::vector<int> unknown48;
+  std::vector<eTransitionContent> unknown48;  // not int, unsigned or float, never filled
 };
 void SetAlphaOfAll(CBasePositionableObject *object, const float &alpha);   // 0x860038

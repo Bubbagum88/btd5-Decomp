@@ -102,7 +102,7 @@ void CTheCrucibleManager::SetupSKUData() {
   ready = false;
   eventId = "";
   cycle = -1;
-  const json_spirit::mValue settings = CSkuSettings::Get()->GetValue("settings", true);
+  const json_spirit::mValue settings = NKSKUSettings::Get()->GetValue("settings", true);
   if (settings.type() == json_spirit::obj_type) try {
     JSON_PropertyReader reader;
     reader.SetObject(settings.get_obj());

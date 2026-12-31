@@ -610,7 +610,7 @@ public:
   Vec2 GetLast() const { return last; }
 
   unsigned hitId;                     // +0x1c0
-  void AddHitBloon(int id) { hitBloons.push_back(id); }
+  void AddHitBloon(unsigned id) { hitBloons.push_back(id); }
   std::vector<int> hitBloons;         // +0x1c8, ids, with kHitsMOABsOnce
   std::vector<int> subtasks;          // +0x1e0, that hits fire, empty = all
   std::vector<int> endSubtasks;       // +0x1f8, that the end fires

@@ -4,7 +4,7 @@
 // MATCH 0x577780 __cxx_global_array_dtor.25
 // MATCH 0x577b30 __cxx_global_array_dtor.86
 // MATCH 0x394fd0 _ZNSt6__ndk16__treeINS_12__value_typeIifEENS_19__map_value_compareIiS2_NS_4lessIiEELb1EEENS_9allocatorIS2_EEE7destroyEPNS_11__tree_nodeIS2_PvEE
-// MATCH 0x3d118c _ZNSt6__ndk16vectorIiNS_9allocatorIiEEE6assignIPiEENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIiNS_15iterator_traitsIS7_E9referenceEEE5valueEvE4typeES7_S7_
+// MATCH 0x3d118c _ZNSt6__ndk16vectorIjNS_9allocatorIjEEE6assignIPjEENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIjNS_15iterator_traitsIS7_E9referenceEEE5valueEvE4typeES7_S7_
 // MATCH 0x3fab20 _ZNSt6__ndk16vectorI10FilterRuleNS_9allocatorIS1_EEE6assignIPS1_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsIS8_E9referenceEEE5valueEvE4typeES8_S8_
 // MATCH 0x4b99b0 _ZN9CObserverI18CTowerRemovedEventED2Ev
 // MATCH 0x4b99ec _ZN9CObserverI18CTowerRemovedEventED0Ev
@@ -35,7 +35,7 @@
 // MATCH 0x5795c4 _ZN11CProjectile2OnEP16CRoundEndedEventPb
 // MATCH 0x579644 _ZThn416_N11CProjectile2OnEP16CRoundEndedEventPb
 // MATCH 0x5796c8 _ZN11CProjectile4FireEP6CBloon4Vec2S2_
-// MATCH 0x579aa4 _ZN11CProjectile11GetSubtasksERKNSt6__ndk16vectorIiNS0_9allocatorIiEEEERNS1_IP11CWeaponTaskNS2_IS8_EEEE
+// MATCH 0x579aa4 _ZN11CProjectile11GetSubtasksERKNSt6__ndk16vectorIjNS0_9allocatorIjEEEERNS1_IP11CWeaponTaskNS2_IS8_EEEE
 // MATCH 0x579c08 _ZN11CProjectile9SetSpriteEP11SSpriteInfo
 // MATCH 0x579cd0 _ZN11CProjectile9SetSpriteEP15SCompoundSprite
 // MATCH 0x579dc4 _ZN11CProjectile6UpdateERKf
@@ -222,7 +222,7 @@ void CProjectile::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
   }
 }
 
-void CProjectile::GetSubtasks(const std::vector<int> &ids, std::vector<CWeaponTask *> &out) {
+void CProjectile::GetSubtasks(const std::vector<unsigned> &ids, std::vector<CWeaponTask *> &out) {
   CEnabledSubtaskFilter filter = enabled;
   filter.Require(ids);
   weapons->GetChildren(this, out, &filter);

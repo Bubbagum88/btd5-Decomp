@@ -29,8 +29,8 @@
 // MATCH 0x62112c _ZN20CCoopEnterCodeScreen7OnPasteEPKc
 // MATCH 0x621348 _ZThn1024_N20CCoopEnterCodeScreen7OnPasteEPKc
 // MATCH 0x621350 _ZN20STextInputScreenDataD0Ev
-// MATCH 0x6213cc _ZN4utf84nextINSt6__ndk111__wrap_iterIPcEEEEjRT_S5_
-// MATCH 0x62149c _ZN4utf88internal13validate_nextINSt6__ndk111__wrap_iterIPcEEEENS0_9utf_errorERT_S7_Rj
+// MATCH 0x6213cc _ZN4utf84nextINSt6__ndk111__wrap_iterIPKcEEEEjRT_S6_
+// MATCH 0x62149c _ZN4utf88internal13validate_nextINSt6__ndk111__wrap_iterIPKcEEEENS0_9utf_errorERT_S8_Rj
 // MATCH 0x6216c8 _ZN4utf815not_enough_roomD0Ev
 // MATCH 0x6216e0 _ZNK4utf815not_enough_room4whatEv
 // MATCH 0x6216ec _ZN4utf812invalid_utf8D0Ev
@@ -281,12 +281,12 @@ void CCoopEnterCodeScreen::Update(const float &dt) {
 
 void CCoopEnterCodeScreen::Erase(int count) {
   std::string s = code, rest;
-  long left = utf8::distance(s.begin(), s.end()) - count;
-  std::string::iterator i = s.begin();
+  long left = utf8::distance(s.cbegin(), s.cend()) - count;
+  std::string::const_iterator i = s.cbegin();
   for (long n = 0; n < left; ++n) {
-    if (i == s.end()) break;
-    utf8::append(utf8::peek_next(i, s.end()), std::back_inserter(rest));
-    utf8::advance(i, 1, s.end());
+    if (i == s.cend()) break;
+    utf8::append(utf8::peek_next(i, s.cend()), std::back_inserter(rest));
+    utf8::advance(i, 1, s.cend());
   }
   if (count > 0) SetCode(rest);
 }
@@ -330,8 +330,8 @@ void CCoopEnterCodeScreen::OnTextEntered(const std::string &) { Enter(); }
 std::string CCoopEnterCodeScreen::Filter(std::string s, boost::shared_ptr<CFont> font, std::vector<unsigned> not_) {
   std::string out;
   try {
-    for (std::string::iterator i = s.begin(); i != s.end(); utf8::advance(i, 1, s.end())) {
-      unsigned c = utf8::peek_next(i, s.end());
+    for (std::string::const_iterator i = s.cbegin(); i != s.cend(); utf8::advance(i, 1, s.cend())) {
+      unsigned c = utf8::peek_next(i, s.cend());
       bool isExcluded = std::find(not_.begin(), not_.end(), c) != not_.end();
       if (font->HasLetter(c) && !isExcluded) utf8::append(c, std::back_inserter(out));
     }

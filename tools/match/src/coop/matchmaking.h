@@ -28,8 +28,8 @@ void NetworkMessageTranslator(CEventManager *events, CNetworkMessage &message); 
 // Friends of a service that the player can ask to a game: Game Center, Steam or by a code that they send themselves.
 enum EInviteService { NO_SERVICE, GAME_CENTER, STEAM = 4, INVITE_CODE };
 // A game of a friend that this player can join.
-struct SAvailableGame {
-  SAvailableGame() : service(NO_SERVICE), unknown34(true) {}
+struct SPrivateGameReqData {
+  SPrivateGameReqData() : service(NO_SERVICE), unknown34(true) {}
   std::string code, name;                          // name is on the card
   int service;                                     // +0x30, EInviteService
   bool unknown34;
@@ -46,7 +46,7 @@ public:
   virtual std::string GetPlayerId();               // slot 7
   virtual void vf8();
   virtual void vf9();
-  virtual SAvailableGame GetGame(std::string id);  // slot 10
+  virtual SPrivateGameReqData GetGame(std::string id);  // slot 10
   virtual std::string GetName();                   // slot 11, of the player
   virtual std::string GetInviteCode();             // slot 12
   virtual void vf13();
