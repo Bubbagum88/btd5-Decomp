@@ -88,7 +88,7 @@ const boost::shared_ptr<const SFontDefinition> CXmlFontImporter::Import(IFile *c
   try {
     ticpp::Document document;
     std::string text;
-    if (!file->Read(text)) {
+    if (!file->ReadString(text)) {
       NKAssertReporter::Instance().Report("Graphics/Font/XmlFontImporter.cpp", __PRETTY_FUNCTION__, 63, "Couldn't read contents of file '%s'", file->GetPath().c_str());
       return boost::shared_ptr<const SFontDefinition>();
     }

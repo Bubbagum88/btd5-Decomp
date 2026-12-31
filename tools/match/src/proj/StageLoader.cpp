@@ -57,7 +57,7 @@ bool CStageLoader::Load(CTextureManager *textures, CBaseFileIO *files, const std
     return false;
   }
   std::string text;
-  if (!file->Read(text)) {
+  if (!file->ReadString(text)) {
     NKAssertReporter::Instance().Report("Graphics/Management/StageLoader.cpp", __PRETTY_FUNCTION__, 46,
                                         "CStageLoader:: Couldn't read string from file (%s)", path.c_str());
     return false;
