@@ -7,13 +7,23 @@
 // MATCH 0x793004 _ZN19DroidStoreInterface17AcknowledgeOrdersERKNSt6__ndk16vectorI15DroidStoreOrderNS0_9allocatorIS2_EEEE
 // MATCH 0x794758 _ZN19DroidStoreInterface17_RestorePurchasesEv
 // MATCH 0x7948d0 _ZN19DroidStoreInterface18CheckSubscriptionsEv
+// MATCH 0x794a3c _ZN19DroidStoreInterface16RefreshPurchasesEv
+// MATCH 0x7946ec _ZN11SStoreErrorD2Ev
 // MATCH 0x7935cc _ZN7_JNIEnv9NewObjectEP7_jclassP10_jmethodIDz
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
+#include "../bloon/string_helper.h"
 #include "assert_reporter.h"
 #include "droid_store_interface.h"
 #include "java_class.h"
+
+// Handed to the delegates when the store reports a problem.
+struct SStoreError {
+  std::string unknown0;
+  int code;
+  std::string unknown20, unknown38, message;
+};
 
 static inline void Fail(CStoreInterface *store, std::string why) { store->Unknown40(why); }
 
@@ -165,6 +175,31 @@ void DroidStoreInterface::CheckSubscriptions() {
       NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x3ca, "CheckSubscriptions returned error: %d",
                                           error);
       Fail(this, "An Error Occurred.");
+    }
+  }
+}
+
+void DroidStoreInterface::RefreshPurchases() {
+  PurchaseStarted();
+  JNIEnv *env = GetJNIEnv();
+  if (!env || !gStore || !gRefreshPurchases) {
+    NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x3d8,
+                                        "RefreshPurchases cannot be called. env %d, store %d, ResfreshPurchases %d",
+                                        env, gStore, gRefreshPurchases);
+    SStoreError error;
+    error.code = 1;
+    error.message = StringHelper::Format("RefreshPurchases cannot be called. env %d, store %d, product %d", env, gStore,
+                                         gRefreshPurchases);
+    Unknown20(&error);
+  } else {
+    int result = env->CallIntMethod(gStore, gRefreshPurchases);
+    if (result) {
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x3e6, "RefreshPurchases returned error: %d",
+                                          result);
+      SStoreError error;
+      error.code = result == 2 ? 12 : 2;
+      error.message = StringHelper::Format("RefreshPurchases returned error: %d", result);
+      Unknown20(&error);
     }
   }
 }

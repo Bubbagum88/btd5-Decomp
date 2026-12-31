@@ -6701,3 +6701,5 @@ addr,name,level
 0x793004,DroidStoreInterface::AcknowledgeOrders,ported
 0x794758,DroidStoreInterface::_RestorePurchases,ported
 0x7948d0,DroidStoreInterface::CheckSubscriptions,ported
+0x794a3c,DroidStoreInterface::RefreshPurchases,ported
+0x7946ec,SStoreError::~SStoreError,ported
