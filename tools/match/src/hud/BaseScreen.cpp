@@ -37,6 +37,9 @@
 // MATCH 0x75ecb4 _ZN11CBaseScreen8IsLoadedEv
 // MATCH 0x75ecc4 _ZN11CBaseScreen5PrintEiRNSt6__ndk118basic_stringstreamIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x75ee44 _ZNSt6__ndk14listIP11CBaseScreenNS_9allocatorIS2_EEE6__sortIPFbPKS1_S8_EEENS_15__list_iteratorIS2_PvEESD_SD_mRT_
+// NEAR  0x75df60 _ZN11CBaseScreen8SendBackEMS_FvvE
+// NEAR  0x75e260 _ZN11CBaseScreen10UpdateTreeERKf
+// NEAR  0x75e5c0 _ZN11CBaseScreen15UpdateInputTreeEP11CTouchInput
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
