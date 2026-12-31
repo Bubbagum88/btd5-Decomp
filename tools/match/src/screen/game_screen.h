@@ -776,6 +776,9 @@ public:
   int GetDay(int round);                                    // 0x4092c8, name is a guess
   char pad0[0x58];
   bool isRunning;                                           // +0x58, name is a guess
+  char pad59[0x90 - 0x59];
+  int dayIndex;                                             // +0x90, name is a guess
+  boost::optional<std::vector<std::string> > GetAllowedTowersForCurrentEvent(int day);  // 0x407e14
   void Update(const float &dt);                             // 0x405f54
   std::string GetRunningId() const;                         // 0x406cd8, name is a guess
   long GetSecondsToNextTry() const;                         // 0x4088e4
