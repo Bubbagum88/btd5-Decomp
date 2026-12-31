@@ -117,7 +117,7 @@ CStatusEffect *CDamageOverTimeStatusEffect::Clone() const {
 }
 void CDamageOverTimeStatusEffect::Update(const float &dt) {
   if (tower && range >= 0) {
-    Vec2 d = tower->GetPosition() - bloon->GetPosition();
+    CVec2 d = tower->GetPosition() - bloon->GetPosition();
     if (d.x * d.x + d.y * d.y > range * range) expired = true;
   }
   if (interval >= 0) {

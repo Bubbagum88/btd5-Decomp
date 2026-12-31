@@ -25,10 +25,10 @@ const SSpecialMissionDefinition *CCityManager::FindMission(int special) const {
 
 void CCity::StartMVMBattle(GridPoint tile, int round, int rounds) {
   mvmStarted = true;
-  mvmTile.x = tile.x;
-  mvmTile.y = tile.y;
-  mvmRound = round;
-  mvmRounds = rounds;
+  defense.tile.x = tile.x;
+  defense.tile.y = tile.y;
+  defense.roundReached = round;
+  defense.totalRounds = rounds;
 }
 
 int TerrainTypeFromString(const std::string &name) {

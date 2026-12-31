@@ -154,11 +154,11 @@ void ReadTowerModifier(const json_spirit::mObject &object, const CFlagStringConv
     reader.SetObject(modifier);
     if (reader.TryRead(file, "Display")) {
       SCompoundSpriteDef *def = textures->GetCompoundSprite("Assets/JSON/TowerSprites/", file, true);
-      if (def) out->sprite = new CCompoundSprite(Vec2(0, 0), def, 0);
+      if (def) out->sprite = new CCompoundSprite(CVec2(0, 0), def, 0);
     }
     if (reader.TryRead(file, "BaseDisplay")) {
       SCompoundSpriteDef *def = textures->GetCompoundSprite("Assets/JSON/TowerSprites/", file, true);
-      if (def) out->base = new CCompoundSprite(Vec2(0, 0), def, 0);
+      if (def) out->base = new CCompoundSprite(CVec2(0, 0), def, 0);
     }
     json_spirit::mArray active;
     if (reader.TryRead(active, "ActiveWeapon")) {

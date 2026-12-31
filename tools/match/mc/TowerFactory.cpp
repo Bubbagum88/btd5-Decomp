@@ -24,8 +24,20 @@
 // MATCH 0x6e8a60 _ZN13CTowerFactory9AddWeaponEP10STowerInfoP10CBaseTowerNSt6__ndk112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEESA_jb
 // MATCH 0x6e8d30 _ZN13CTowerFactory12MakeAircraftEP10CBaseTowerNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEES8_
 // MATCH 0x22a658 _GLOBAL__sub_I_TowerFactory.cpp
+// MATCH 0x665b34 _ZN19JSON_PropertyReader16ReadElementValueINSt6__ndk16vectorIN11json_spirit10Value_implINS3_10Config_mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEEEEENS9_ISD_EEEEEEvRT_i
+// MATCH 0x6efdbc _ZNSt6__ndk16vectorIP11CWeaponSlotNS_9allocatorIS2_EEE7reserveEm
+// MATCH 0x6f0d58 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE12SUpgradeInfoEENS_19__map_value_compareIS7_S9_NS_4lessIS7_EELb1EEENS5_IS9_EEE4findIS7_EENS_15__tree_iteratorIS9_PNS_11__tree_nodeIS9_PvEElEERKT_
+// MATCH 0x6f1038 _ZNSt6__ndk16vectorINS0_IiNS_9allocatorIiEEEENS1_IS3_EEE6assignIPS3_EENS_9enable_ifIXaasr21__is_forward_iteratorIT_EE5valuesr16is_constructibleIS3_NS_15iterator_traitsIS9_E9referenceEEE5valueEvE4typeES9_S9_
+// MATCH 0x6f1690 _ZNSt6__ndk16vectorI10ObfuscatedIiENS_9allocatorIS2_EEE21__push_back_slow_pathIS2_EEvOT_
+// MATCH 0x6f1938 _ZNSt6__ndk16vectorI10ObfuscatedIiENS_9allocatorIS2_EEE26__swap_out_circular_bufferERNS_14__split_bufferIS2_RS4_EE
+// MATCH 0x6f1ad4 _ZNSt6__ndk16vectorINS_4pairI10ObfuscatedIjES2_IfEEENS_9allocatorIS5_EEE21__push_back_slow_pathIS5_EEvOT_
+// MATCH 0x6f1e98 _ZNSt6__ndk16vectorINS_4pairI10ObfuscatedIjES2_IfEEENS_9allocatorIS5_EEE26__swap_out_circular_bufferERNS_14__split_bufferIS5_RS7_EE
+// MATCH 0x6f2418 _ZNSt6__ndk16vectorIjNS_9allocatorIjEEE21__push_back_slow_pathIjEEvOT_
+// MATCH 0x6f391c _ZNSt6__ndk16vectorIP11CWeaponSlotNS_9allocatorIS2_EEE8__appendEmRKS2_
+// MATCH 0x6f3ab8 _ZNSt6__ndk16vectorIP11CWeaponSlotNS_9allocatorIS2_EEE21__push_back_slow_pathIS2_EEvOT_
 #include <sstream>
 #include <boost/system/error_code.hpp>
+#include "game_profile.h"
 #include "constants/log_channels.h"
 #include "constants/pixel_formats.h"
 #include "constants/empty_string.h"
@@ -101,7 +113,7 @@ STowerInfo *CTowerFactory::Create(const json_spirit::mObject &object) {
       for (unsigned i = 0; i < offsets.size(); ++i) {
         std::vector<double> at;
         reader.ReadElement(at, i);
-        info->weaponOffsets.push_back(Vec2((float)at[0], (float)at[1]));
+        info->weaponOffsets.push_back(CVec2((float)at[0], (float)at[1]));
       }
       reader.SetObject(object);
     }
@@ -434,7 +446,7 @@ void CTowerFactory::SetSprite(CBaseTower *t, STowerInfo *d) {
   CCompoundSprite *s;
   if (!d->sprite.empty()) {
     static const std::string kFolder("Assets/JSON/TowerSprites/");
-    s = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite(kFolder, d->sprite, true), 0);
+    s = new CCompoundSprite(CVec2(0, 0), textures->GetCompoundSprite(kFolder, d->sprite, true), 0);
   } else {
     unsigned left = t->upgrades[0], right = t->upgrades[1];
     if (left > 4 || right > 4) return;
@@ -444,7 +456,7 @@ void CTowerFactory::SetSprite(CBaseTower *t, STowerInfo *d) {
       return;
     }
     SCompoundSpriteDef *def = from->def;
-    s = new CCompoundSprite(Vec2(0, 0), 0, 0);
+    s = new CCompoundSprite(CVec2(0, 0), 0, 0);
     s->SetSprite(def, false, true);
     s->SetTopLeft(from->GetTopLeft());
     s->SetBottomRight(from->GetBottomRight());
@@ -482,7 +494,7 @@ void CTowerFactory::LoadSprites(const json_spirit::mObject &object, STowerInfo *
           info->sprites[left][right] = 0;
         }
         SCompoundSpriteDef *d = textures->GetCompoundSprite(kFolder, files[n] + ".json", true);
-        info->sprites[left][right] = new CCompoundSprite(Vec2(0, 0), d, 0);
+        info->sprites[left][right] = new CCompoundSprite(CVec2(0, 0), d, 0);
       }
     }
   }

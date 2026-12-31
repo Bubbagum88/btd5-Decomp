@@ -2,13 +2,13 @@
 // MATCH 0x707074 _ZN13CBloonManagerD2Ev
 // MATCH 0x707394 _ZN13CBloonManagerD0Ev
 // MATCH 0x7073b8 _ZN13CBloonManager11MakeEffectsEv
-// MATCH 0x707410 _ZN13CBloonManager9FindFirstERK4Vec2f
-// MATCH 0x707788 _ZN13CBloonManager8FindLastERK4Vec2f
-// MATCH 0x707b18 _ZN13CBloonManager13FindStrongestERK4Vec2f
+// MATCH 0x707410 _ZN13CBloonManager9FindFirstERK5CVec2f
+// MATCH 0x707788 _ZN13CBloonManager8FindLastERK5CVec2f
+// MATCH 0x707b18 _ZN13CBloonManager13FindStrongestERK5CVec2f
 // MATCH 0x707df0 _ZN13CBloonManager17FindFirstOnScreenEv
-// MATCH 0x708000 _ZN13CBloonManager11FindClosestE4Vec2f
-// NEAR  0x708278 _ZN13CBloonManager16GetBloonsInRangeE4Vec2fRNSt6__ndk16vectorIP6CBloonNS1_9allocatorIS4_EEEE
-// MATCH 0x708584 _Z8GetCellsfRK4Vec2S1_
+// MATCH 0x708000 _ZN13CBloonManager11FindClosestE5CVec2f
+// NEAR  0x708278 _ZN13CBloonManager16GetBloonsInRangeE5CVec2fRNSt6__ndk16vectorIP6CBloonNS1_9allocatorIS4_EEEE
+// MATCH 0x708584 _Z8GetCellsfRK5CVec2S1_
 // MATCH 0x7087fc _Z9IsFurtherRK6CBloonS1_
 // MATCH 0x708848 _ZN13CBloonManager21FindStrongestOnScreenEv
 // MATCH 0x7089f8 _Z10IsStrongerRK6CBloonS1_
@@ -21,7 +21,7 @@
 // MATCH 0x708da0 _ZN13CBloonManager11DrawEffectsEv
 // MATCH 0x70a428 _ZN13CBloonManager10ForgetGoneEPP6CBloon
 // MATCH 0x70a474 _ZN13CBloonManager7CollideEP11CProjectile
-// MATCH 0x70a600 _Z6TryHitP13CBloonManagerP6CBloonP11CProjectileRK4Vec2
+// MATCH 0x70a600 _Z6TryHitP13CBloonManagerP6CBloonP11CProjectileRK5CVec2
 // MATCH 0x70b8d8 _ZN13ObjectManagerIP6CBloonE6RemoveES1_
 // MATCH 0x70b968 _ZN13ObjectManagerIP6CBloonE4DrawEv
 // MATCH 0x70b9a0 _ZN13ObjectManagerIP6CBloonE10SetSystemsEP13BattleSystems
@@ -35,13 +35,16 @@
 // MATCH 0x709f64 _ZN13CBloonManager4SortEv
 // MATCH 0x70b550 _ZN13CBloonManager10LoadSoundsEv
 // MATCH 0x70b7b8 _ZN13CBloonManager9PopWholesEv
+// MATCH 0x709548 _ZNSt6__ndk16vectorIP6CBloonNS_9allocatorIS2_EEE6insertINS_11__wrap_iterIPS2_EEEENS_9enable_ifIXaasr21__is_forward_iteratorIT_EE5valuesr16is_constructibleIS2_NS_15iterator_traitsISB_E9referenceEEE5valueES9_E4typeENS7_IPKS2_EESB_SB_
+// MATCH 0x70a800 _ZN5boost9intrusive9list_implINS0_8bhtraitsI6CBloonNS0_16list_node_traitsIPvEELNS0_14link_mode_typeE2E18SByDistanceListTagLj1EEEmLb0EvE4sortIPFbRKS3_SD_EEEvT_
+// MATCH 0x70aea8 _ZN5boost9intrusive9list_implINS0_8bhtraitsI6CBloonNS0_16list_node_traitsIPvEELNS0_14link_mode_typeE2E18SByStrengthListTagLj1EEEmLb0EvE4sortIPFbRKS3_SD_EEEvT_
 #include "weapon_task.h"
 
 
-bool CirclesTouch(const Vec2 &a, const float &radiusA, const Vec2 &b, const float &radiusB);  // 0xb1ce28
-bool RayTouches(const Vec2 &from, const Vec2 &step, const Vec2 &at, const float &radius);     // 0xb1ce58
+bool CirclesTouch(const CVec2 &a, const float &radiusA, const CVec2 &b, const float &radiusB);  // 0xb1ce28
+bool RayTouches(const CVec2 &from, const CVec2 &step, const CVec2 &at, const float &radius);     // 0xb1ce58
 
-GridCells GetCells(float radius, const Vec2 &at, const Vec2 &cell) {
+GridCells GetCells(float radius, const CVec2 &at, const CVec2 &cell) {
   int x0 = Clamp(Floor((at.x - radius) / cell.x) - 1, 0.0f, 23.0f);
   int y0 = Clamp(Floor((at.y - radius) / cell.y) - 1, 0.0f, 15.0f);
   int x1 = Clamp(Floor((at.x + radius) / cell.x) + 1, 0.0f, 23.0f);
@@ -84,13 +87,13 @@ void CBloonManager::MakeEffects() {
   if (!effects) effects = new CBloonEffects(systems->textures, 40);
 }
 
-inline bool Near(const CBloon &b, const Vec2 &at, float range) {
-  Vec2 d = b.GetPosition() - at;
+inline bool Near(const CBloon &b, const CVec2 &at, float range) {
+  CVec2 d = b.GetPosition() - at;
   float r = b.GetTargetRadius() + range;
   return d.LengthSquared() <= r * r;
 }
 
-CBloon *CBloonManager::FindFirst(const Vec2 &at, float range) {
+CBloon *CBloonManager::FindFirst(const CVec2 &at, float range) {
   GridCells c = GetCells(range, at, cell);
   int x1 = c.x1, y1 = c.y1;
   CBloon *best = 0;
@@ -116,7 +119,7 @@ CBloon *CBloonManager::FindFirst(const Vec2 &at, float range) {
   return best;
 }
 
-CBloon *CBloonManager::FindLast(const Vec2 &at, float range) {
+CBloon *CBloonManager::FindLast(const CVec2 &at, float range) {
   GridCells c = GetCells(range, at, cell);
   int x1 = c.x1, y1 = c.y1;
   CBloon *best = 0;
@@ -142,7 +145,7 @@ CBloon *CBloonManager::FindLast(const Vec2 &at, float range) {
   return best;
 }
 
-CBloon *CBloonManager::FindStrongest(const Vec2 &at, float range) {
+CBloon *CBloonManager::FindStrongest(const CVec2 &at, float range) {
   GridCells c = GetCells(range, at, cell);
   int x1 = c.x1, y1 = c.y1;
   CBloon *best = 0;
@@ -217,7 +220,7 @@ CBloon *CBloonManager::FindStrongestOnScreen() {
   return best;
 }
 
-CBloon *CBloonManager::FindClosest(const Vec2 at, float range) {
+CBloon *CBloonManager::FindClosest(const CVec2 at, float range) {
   GridCells c = GetCells(range, at, cell);
   int x1 = c.x1, y1 = c.y1;
   CBloon *best = 0;
@@ -251,7 +254,7 @@ CBloon *CBloonManager::FindClosest(const Vec2 at, float range) {
   return best;
 }
 
-void CBloonManager::GetBloonsInRange(const Vec2 at, float range, std::vector<CBloon *> &out) {
+void CBloonManager::GetBloonsInRange(const CVec2 at, float range, std::vector<CBloon *> &out) {
   GridCells c = GetCells(range, at, cell);
   int x1 = c.x1, y1 = c.y1;
   CBloon *b = 0;
@@ -313,7 +316,7 @@ void CBloonManager::ForgetGone(CBloon **bloon) {
   if (b && (b->popped || b->HasReachedEnd() || b->regrowType)) *bloon = 0;
 }
 
-void TryHit(CBloonManager *manager, CBloon *bloon, CProjectile *shot, const Vec2 &back) {
+void TryHit(CBloonManager *manager, CBloon *bloon, CProjectile *shot, const CVec2 &back) {
   if (shot->hitMode == kHitsOnArrival || !bloon->IsInPlay() || bloon->IsHidden() || bloon->IsUnderBridge()) return;
   if (bloon->Has(kCamo) && !shot->CanTargetCamo()) return;
   if (shot->onlyTarget && shot->target && shot->target->id != bloon->id) return;
@@ -331,7 +334,7 @@ void CBloonManager::Collide(CProjectile *shot) {
   if (shot->done || shot->hitMode == kHitsOnArrival) return;
   GridCells c = GetCells(shot->GetRadius(), shot->GetPosition(), cell);
   int x1 = c.x1, y1 = c.y1;
-  Vec2 back = shot->GetLast() - shot->GetPosition();
+  CVec2 back = shot->GetLast() - shot->GetPosition();
   for (int x = c.x0; x <= x1; ++x) {
     for (int y = c.y0; y <= y1; ++y) {
       ByDistance &l = byDistance[x][y];
@@ -502,7 +505,7 @@ void CBloonManager::Sort() {
       bigByDistance.push_back(*b);
       bigByStrength.push_back(*b);
     } else {
-      const Vec2 &at = b->GetPosition();
+      const CVec2 &at = b->GetPosition();
       int x = Clamp(Floor(at.x / cell.x), 0.0f, 23.0f);
       int y = Clamp(Floor(at.y / cell.y), 0.0f, 15.0f);
       byDistance[x][y].push_back(*b);

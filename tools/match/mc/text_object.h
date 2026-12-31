@@ -11,7 +11,7 @@ public:
 class CTextObject : public CBasePositionableObject {
 public:
   CTextObject(const boost::shared_ptr<CFont> &font, const std::string &text);  // 0xc7ec74
-  CTextObject(const Vec2 &at, const boost::shared_ptr<CFont> &font, const std::string &text);
+  CTextObject(const CVec2 &at, const boost::shared_ptr<CFont> &font, const std::string &text);
   virtual ~CTextObject();
 #define V(n) virtual void text##n();
   V(48) V(49) V(50) V(51) V(52) V(53) V(54) V(55) V(56)

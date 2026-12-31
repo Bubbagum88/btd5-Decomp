@@ -10,24 +10,24 @@ public:
   virtual void Draw(int pass);
   virtual void Update(const float &dt);
   virtual void vf4();
-  virtual void vf5();
+  virtual bool Contains(CVec2 at, float scale);  // slot 5
   virtual void vf6();
   virtual void vf7();
   virtual void vf8();
   virtual void vf9();
   virtual void vf10();
-  virtual void MoveTo(Vec2 to);             // 0x65c688
+  virtual void MoveTo(CVec2 to);             // 0x65c688
   virtual void MoveTo(float x, float y);
   virtual void SetX(float x);
   virtual void SetY(float y);
   virtual void vf15();
   virtual void vf16();
-  virtual void MoveBy(Vec2 by);
+  virtual void MoveBy(CVec2 by);
   virtual void vf18();
   virtual void vf19();
   virtual void vf20();
   virtual void SetScale(float x, float y);
-  virtual void SetScale(Vec2 s);            // 0x65c71c
+  virtual void SetScale(CVec2 s);            // 0x65c71c
   virtual void vf23();
   virtual void vf24();
   virtual void SetAngle(float degrees);     // 0x65c734
@@ -38,7 +38,7 @@ public:
   virtual void vf30();
   virtual void vf31();
   virtual void vf32();
-  virtual const Vec2 &GetPosition() const;
+  virtual const CVec2 &GetPosition() const;
   virtual const float &GetX() const;
   virtual const float &GetY() const;
   virtual void vf36();
@@ -54,7 +54,7 @@ public:
   virtual void vf46();
   virtual void vf47();
 
-  Vec2 GetWorldPosition() const;            // 0x888134
+  CVec2 GetWorldPosition() const;            // 0x888134
   // Recomputes this object's matrix and its children's before the next use.
   void MarkMoved();                         // 0xb7010c
   void AddChild(CBasePositionableObject *child);     // 0xb70474
@@ -74,8 +74,8 @@ private:
   CBasePositionableObject *parent;          // +0x20
   char pad28[0x14];
 public:
-  Vec2 size;                 // +0x3c
-  Vec2 halfSize;             // +0x44
+  CVec2 size;                 // +0x3c
+  CVec2 halfSize;             // +0x44
 private:
   char pad4c[0x54];
 public:
@@ -86,5 +86,5 @@ public:
   float x, y;                // +0xb0
   float padb8;
   float angle;               // +0xbc, degrees
-  Vec2 scale;                // +0xc0
+  CVec2 scale;                // +0xc0
 };

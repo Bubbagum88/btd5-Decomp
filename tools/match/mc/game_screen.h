@@ -97,7 +97,7 @@ public:
   virtual void vf25();
   virtual void vf26();
   virtual void vf27();
-  virtual void Place(int type, const std::string &icon, Vec2 at);  // slot 28
+  virtual void Place(int type, const std::string &icon, CVec2 at);  // slot 28
 };
 class CScreenManager {
 public:

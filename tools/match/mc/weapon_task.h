@@ -23,9 +23,9 @@ public:
   virtual ~CWeaponTask();                          // 0xa428ac
   virtual void Update(const float &dt) {}
   virtual CWeaponTask *Clone() const = 0;          // slot 48
-  virtual void SetDirection(Vec2 d) {}
-  virtual Vec2 GetDirection() const { return Vec2(1, 0); }
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction) = 0;
+  virtual void SetDirection(CVec2 d) {}
+  virtual CVec2 GetDirection() const { return CVec2(1, 0); }
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction) = 0;
   virtual void SetTime(float t) {}
   virtual void Finish() { done = true; }
   virtual void Arrive() {}
@@ -68,7 +68,7 @@ public:
   CApplyStatusEffectTask();                        // 0xa2d29c
   virtual ~CApplyStatusEffectTask() {}
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
 
   long flag;                          // +0x190, of the effect
   float duration;                     // +0x198
@@ -96,7 +96,7 @@ public:
   CApplyDamageTask();                              // 0xa2cc74
   virtual ~CApplyDamageTask() {}
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
 
   unsigned damageTypes;               // +0x18c
   unsigned damage;                    // +0x190
@@ -111,9 +111,9 @@ public:
   virtual ~CMultiFireTask();                       // 0xa3a6cc
   virtual CWeaponTask *Clone() const;
   virtual void Update(const float &dt);
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual CBloon **GetTarget();
-  void Shoot(CBloon *bloon, Vec2 at, Vec2 direction, unsigned shots);              // 0xa3ae3c
+  void Shoot(CBloon *bloon, CVec2 at, CVec2 direction, unsigned shots);              // 0xa3ae3c
   CBloon *NextTarget();                            // 0xa3b4b8
 
   float arc;                          // +0x18c, degrees, below 0 = `angle` and `step` stay
@@ -127,8 +127,8 @@ public:
   unsigned hitId;                     // +0x1a4
   float time;                         // +0x1a8, since the last shot
   CBloon *target;                     // +0x1b0
-  Vec2 direction;                     // +0x1b8
-  std::vector<Vec2> muzzles;          // +0x1c0
+  CVec2 direction;                     // +0x1b8
+  std::vector<CVec2> muzzles;          // +0x1c0
   std::vector<float> muzzleAngles;    // +0x1d8
   bool muzzlesAim;                    // +0x1f0
   std::set<CBloon *> targeted;        // +0x1f8
@@ -142,7 +142,7 @@ public:
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
   virtual void Draw();
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   void SetSprite(SCompoundSpriteDef *def);         // 0xa2cb8c
 
   CCompoundSprite *sprite;            // +0x190
@@ -153,7 +153,7 @@ public:
   CChangeSubtaskEnabledTask();
   virtual ~CChangeSubtaskEnabledTask() {}
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
 
   std::vector<int> enable;            // +0x190
   std::vector<int> disable;           // +0x1a8
@@ -165,7 +165,7 @@ public:
   CEnableNextWeaponSlotTask();
   virtual ~CEnableNextWeaponSlotTask();
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
 
   bool wraps;                         // +0x189, from the last weapon to the first
   bool disablesThis;                  // +0x18a
@@ -177,7 +177,7 @@ public:
   CEnableWeaponSlotTask();
   virtual ~CEnableWeaponSlotTask();
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
 
   bool enable;                        // +0x189
   unsigned slot;                      // +0x18c
@@ -189,7 +189,7 @@ public:
   virtual ~CRedeployTowerTask() {}
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
 };
 
 // Money or lives that lie on the map until someone takes them: bananas.
@@ -202,7 +202,7 @@ public:
   virtual ~CCollectableTask();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Draw();
   bool CanCollect() const;                         // 0xa3445c
   bool IsOwn() const;                              // 0xa3447c, of this player
@@ -243,13 +243,13 @@ public:
   virtual ~CCollectCollectableTask();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Finish();
   CCollectableTask *Find();                        // 0xa333b4
   bool Pull(const float &dt);                      // 0xa33614, true = it is here
 
   CCollectableTask *target;           // +0x190
-  Vec2 to;                            // +0x198
+  CVec2 to;                            // +0x198
   float speed;                        // +0x1a0
   float radius;                       // +0x1a4
   std::vector<int> enable;            // +0x1a8, weapons of the tower
@@ -269,7 +269,7 @@ public:
   virtual ~CTextEffectTask();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void SetTime(float t);
   virtual void Draw();
   std::string FillIn(const std::string &s) const;  // 0xa411c8
@@ -292,18 +292,18 @@ public:
   virtual ~CEffectTask();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Finish();
   virtual void Draw();
   virtual void On(CTowerRemovedEvent *event, bool *stop);
-  void SetPlace(Vec2 p);                           // 0xa37a4c
+  void SetPlace(CVec2 p);                           // 0xa37a4c
   void SetSprite(SCompoundSpriteDef *def);         // 0xa37f08
   void SetSprite(SSpriteInfo *info);               // 0xa37f5c
-  void SetSprite(SCompoundSpriteDef *def, Vec2 topLeft, Vec2 bottomRight);
+  void SetSprite(SCompoundSpriteDef *def, CVec2 topLeft, CVec2 bottomRight);
 
   CSprite *sprite;                    // +0x1a0
   float duration;                     // +0x1a8
-  Vec2 place;                         // +0x1ac
+  CVec2 place;                         // +0x1ac
   float size;                         // +0x1b4
   float start;                        // +0x1b8, time in the animation
   int times;                          // +0x1bc, that it is shown
@@ -325,17 +325,17 @@ public:
   virtual ~CChangeTerrainTask();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Finish();
   virtual void Draw();
   virtual void On(CTowerRemovedEvent *event, bool *stop);
   virtual void On(CTowerSpawnedEvent *event, bool *stop);
-  void Change(const Vec2 &at);                     // 0xa32b9c
+  void Change(const CVec2 &at);                     // 0xa32b9c
   void FireAt(CBaseTower *t);                      // 0xa32e80
 
   float radius;                       // +0x1b0
   int terrain;                        // +0x1b4
-  Vec2 size;                          // +0x1b8
+  CVec2 size;                          // +0x1b8
   bool isArea;                        // +0x1c0, `size`, else `radius`
   CMap *map;                          // +0x1c8
   CMapMaskModifier *modifier;         // +0x1d0
@@ -350,22 +350,22 @@ public:
   CLaunchAircraftTask();                           // 0xa39090
   virtual ~CLaunchAircraftTask() {}
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   void End();
   void Launch(CAircraft *a);                       // 0xa39610
-  void FireChildren(CBloon *bloon, Vec2 at, Vec2 direction);  // 0xa399f0
+  void FireChildren(CBloon *bloon, CVec2 at, CVec2 direction);  // 0xa399f0
   void MakePath(FlightPath &p);                    // 0xa39b48
 
   std::string type;                   // +0x190
   float duration;                     // +0x1a8, below 0 = the tower's own
-  Vec2 place;                         // +0x1ac
+  CVec2 place;                         // +0x1ac
   bool atPlace;                       // +0x1b4, else where the shot starts
   int path;                           // +0x1b8
   bool spreads;                       // +0x1bc, evenly on the path with those that fly already
   bool reloads;                       // +0x1bd
   struct Area {
-    Area(const Vec2 &x, const Vec2 &y) : x(x), y(y) {}
-    Vec2 x, y;                        // from, to
+    Area(const CVec2 &x, const CVec2 &y) : x(x), y(y) {}
+    CVec2 x, y;                        // from, to
   };
   std::vector<Area> points;           // +0x1c0, a path through a random point of each
   bool ownPath;                       // +0x1d8
@@ -380,11 +380,11 @@ public:
   virtual ~COverclockTowerTask() {}
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
 
   CGameScreen *screen;                // +0x190
   bool picked;                        // +0x198
-  Vec2 at;                            // +0x19c, of the picked tower
+  CVec2 at;                            // +0x19c, of the picked tower
 };
 
 class CRestoreAmmoTask : public CWeaponTask {
@@ -392,7 +392,7 @@ public:
   CRestoreAmmoTask();
   virtual ~CRestoreAmmoTask();
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   void Restore(CBaseTower *t);                     // 0xa3ffd8
 
   bool ofCarrier;                     // +0x189, the tower that an aircraft came from
@@ -407,7 +407,7 @@ public:
   CRemoveStatusEffectTask();
   virtual ~CRemoveStatusEffectTask() {}
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
 
   unsigned flags;                     // +0x18c
   float chance;                       // +0x190, below 0 = always
@@ -418,7 +418,7 @@ public:
   CResetPopCountTask();
   virtual ~CResetPopCountTask();
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
 };
 
 class CTowerBoostTask : public CWeaponTask {
@@ -426,7 +426,7 @@ public:
   CTowerBoostTask();
   virtual ~CTowerBoostTask() {}
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
 };
 
 // The Bloon Trap.
@@ -435,7 +435,7 @@ public:
   CTrapBloonTask();
   virtual ~CTrapBloonTask() {}
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
 
   bool traps;                         // +0x189
 };
@@ -447,7 +447,7 @@ public:
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
   virtual void Draw();
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
 
   float radius;                       // +0x18c
   float duration;                     // +0x190
@@ -466,7 +466,7 @@ public:
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
   virtual void Draw();
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   void Spread(std::vector<CBloon *> &bloons);      // 0xa365e4
 
   float radius;                       // +0x18c
@@ -483,7 +483,7 @@ public:
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
   virtual void Draw();
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
 };
 
 // Fires its subtasks at every bloon that enters.
@@ -493,7 +493,7 @@ public:
   virtual ~CBloonSpawnedEventWeaponTask();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual CBloon **GetTarget();
   virtual void On(CBloonSpawnedEvent *event, bool *stop);
 
@@ -509,7 +509,7 @@ public:
   CResetCooldownWeaponTask();
   virtual ~CResetCooldownWeaponTask() {}
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void On(CTowerRemovedEvent *event, bool *stop);
 
   CBaseTower *made;                   // +0x1a0
@@ -522,9 +522,9 @@ public:
   virtual ~CRandomFireTask() {}
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual CBloon **GetTarget();
-  Vec2 RandomOffset(float most);                   // 0xa3e958
+  CVec2 RandomOffset(float most);                   // 0xa3e958
   void Shoot();                                    // 0xa3eb80
 
   CBloon *target;                     // +0x190
@@ -537,7 +537,7 @@ public:
   float least;                        // +0x1b0
   float minDelay, maxDelay;           // +0x1b4
   float delay;                        // +0x1bc
-  Vec2 from;                          // +0x1c0
+  CVec2 from;                          // +0x1c0
   boost::random::minstd_rand0 random;  // +0x1c8
 };
 
@@ -549,7 +549,7 @@ public:
   virtual ~CTimerFireTask();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Draw();
   virtual CBloon **GetTarget();
   virtual void SetSprite(SCompoundSpriteDef *def);
@@ -557,7 +557,7 @@ public:
   std::vector<SSpriteInfo *> frames;  // +0x190
   float delay;                        // +0x1a8
   float time;                         // +0x1ac, left
-  Vec2 direction;                     // +0x1b0
+  CVec2 direction;                     // +0x1b0
   CBloon *target;                     // +0x1b8
   CSprite *sprite;                    // +0x1c0
   int frame;                          // +0x1c8
@@ -573,15 +573,15 @@ class CProjectile : public CWeaponTask,
                     public CObserver<CRoundEndedEvent>,
                     public CObserver<CTowerRemovedEvent> {
 public:
-  CProjectile(Vec2 at, SSpriteInfo *info);         // 0xa3bea0
-  CProjectile(Vec2 at, SCompoundSpriteDef *def);   // 0xa3c134
-  CProjectile(Vec2 at, SCompoundSpriteDef *def, const Vec2 &topLeft, const Vec2 &bottomRight);  // 0xa3c3f0
+  CProjectile(CVec2 at, SSpriteInfo *info);         // 0xa3bea0
+  CProjectile(CVec2 at, SCompoundSpriteDef *def);   // 0xa3c134
+  CProjectile(CVec2 at, SCompoundSpriteDef *def, const CVec2 &topLeft, const CVec2 &bottomRight);  // 0xa3c3f0
   virtual ~CProjectile();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void SetDirection(Vec2 d);
-  virtual Vec2 GetDirection() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void SetDirection(CVec2 d);
+  virtual CVec2 GetDirection() const;
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Finish();
   virtual void Arrive();
   virtual void Draw();
@@ -596,7 +596,7 @@ public:
   void CheckImmunity(CWeaponTask *task, CBloon *bloon, bool &canPop, bool &notFrozen);  // 0xa3dc5c
   bool HasHit(CBloon *bloon) const;                // 0xa3dcf8
   float GetRadius() const { return radius; }
-  Vec2 GetLast() const { return last; }
+  CVec2 GetLast() const { return last; }
 
   unsigned hitId;                     // +0x1b0
   std::vector<int> hitBloons;         // +0x1b8, ids, with kHitsMOABsOnce
@@ -622,8 +622,8 @@ public:
   float lifetime;                     // +0x248
   float time;                         // +0x24c, since it was fired
   bool fixedAngle;                    // +0x250
-  Vec2 last;                          // +0x254, position
-  Vec2 direction;                     // +0x25c
+  CVec2 last;                          // +0x254, position
+  CVec2 direction;                     // +0x25c
   CSprite *sprite;                    // +0x268
   CBloon *target;                     // +0x270
   bool fixedPierce;                   // +0x278
@@ -639,8 +639,8 @@ enum { kHitsMOABsOnce = 1, kHitsOnArrival = 4 };
 // through its subtasks. MOABs pass.
 class CRBELimitedProjectile : public CProjectile {
 public:
-  CRBELimitedProjectile(const Vec2 &at, SSpriteInfo *info);        // 0xa3e030
-  CRBELimitedProjectile(const Vec2 &at, SCompoundSpriteDef *def);  // 0xa3e080
+  CRBELimitedProjectile(const CVec2 &at, SSpriteInfo *info);        // 0xa3e030
+  CRBELimitedProjectile(const CVec2 &at, SCompoundSpriteDef *def);  // 0xa3e080
   virtual ~CRBELimitedProjectile();
   virtual CWeaponTask *Clone() const;
   virtual void Finish();
@@ -654,7 +654,7 @@ public:
 // A line through points, each with a width.
 class CThickLines : public CBasePositionableObject {
 public:
-  CThickLines(const Vec2 &at, const CColour &colour);  // 0xc8e8b0
+  CThickLines(const CVec2 &at, const CColour &colour);  // 0xc8e8b0
   virtual ~CThickLines();                              // 0xc8eaac
   virtual void Draw(int pass);                         // 0xc8f844
   virtual void lines48();
@@ -665,14 +665,14 @@ public:
   virtual void lines53();
   virtual void lines54();
   virtual void SetTexture(CTexture *texture);
-  void Add(const Vec2 &at, const float &width);        // 0xc8eb94
+  void Add(const CVec2 &at, const float &width);        // 0xc8eb94
   void Clear();                                        // 0xc8ebf4
   void Build();                                        // 0xc8e97c
   void SetInfo(SSpriteInfo *i) { info = i; }
   void SetColour(const CColour &colour);               // 0xc8ec1c, of the built line
 
   struct Point {
-    Vec2 at;
+    CVec2 at;
     unsigned colour;
     float width;
   };
@@ -692,7 +692,7 @@ public:
     Link() : time(0), jumps(0), at(0, 0), bloon(0), line(0) {}
     float time;
     int jumps;                        // +0x4, left
-    Vec2 at;                          // +0x8
+    CVec2 at;                          // +0x8
     CBloon *bloon;                    // +0x10, unused
     CThickLines *line;                // +0x18
   };
@@ -701,13 +701,13 @@ public:
   virtual ~CChainWeaponTask();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Finish();
   virtual void Draw();
 
   void Jump(Link *from);                                  // 0xa31284
-  void AddLine(Vec2 from, Vec2 to, CBloon *bloon, CThickLines *line);  // 0xa317a0
-  void Hit(CBloon *bloon, Link *from, Vec2 at);           // 0xa3192c
+  void AddLine(CVec2 from, CVec2 to, CBloon *bloon, CThickLines *line);  // 0xa317a0
+  void Hit(CBloon *bloon, Link *from, CVec2 at);           // 0xa3192c
   bool HasHit(const CBloon *bloon) const {
     for (unsigned i = 0; i < hitBloons.size(); ++i)
       if (hitBloons[i] == bloon->id) return true;
@@ -732,19 +732,19 @@ public:
 // A projectile on a line. It holds on to one bloon and fires its subtasks at that one when it arrives.
 class CHarpoon : public CProjectile {
 public:
-  CHarpoon(const Vec2 &at, SSpriteInfo *info);
-  CHarpoon(const Vec2 &at, SCompoundSpriteDef *def);
-  CHarpoon(const Vec2 &at, SCompoundSpriteDef *def, const Vec2 &topLeft, const Vec2 &bottomRight);
+  CHarpoon(const CVec2 &at, SSpriteInfo *info);
+  CHarpoon(const CVec2 &at, SCompoundSpriteDef *def);
+  CHarpoon(const CVec2 &at, SCompoundSpriteDef *def, const CVec2 &topLeft, const CVec2 &bottomRight);
   virtual ~CHarpoon();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Arrive();
   virtual void Draw();
   virtual CBloon **GetTarget();
   virtual void Hit(CBloon *bloon);
 
-  Vec2 start;                         // +0x298, where the line begins
+  CVec2 start;                         // +0x298, where the line begins
   CBloon *caught;                     // +0x2a0
   CThickLines line;                   // +0x2a8
 };
@@ -756,7 +756,7 @@ public:
   virtual ~CSacrificeTask();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Draw();
   void DisableWeapons();                           // 0xa40844
   void RestartSprite();                            // 0xa40934
@@ -766,7 +766,7 @@ public:
       delete sprite;
       sprite = 0;
     }
-    sprite = new CCompoundSprite(Vec2(0, 0), def, 0);
+    sprite = new CCompoundSprite(CVec2(0, 0), def, 0);
   }
 
   unsigned worth[5];                  // +0x18c, of the towers taken, by group
@@ -780,10 +780,10 @@ public:
   virtual ~CCreateTowerTask();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Draw();
   virtual void On(CTowerRemovedEvent *event, bool *stop);
-  void FireAt(const Vec2 &at);                     // 0xa35e68
+  void FireAt(const CVec2 &at);                     // 0xa35e68
 
   unsigned long towerType;            // +0x1a0
   CBaseTower *made;                   // +0x1a8
@@ -809,7 +809,7 @@ public:
   virtual ~CApplyTowerModifierTask();
   virtual void Update(const float &dt);
   virtual CWeaponTask *Clone() const;
-  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Fire(CBloon *bloon, CVec2 at, CVec2 direction);
   virtual void Draw();
   virtual void On(CTowerUpgradedEvent *event, bool *stop);
   virtual void On(CTowerSpawnedEvent *event, bool *stop);
@@ -817,7 +817,7 @@ public:
   virtual void On(CTowerMovedEvent *event, bool *stop);
 
   void Apply(CBaseTower *t);                       // 0xa2e5dc
-  void FireAt(const Vec2 &at);                     // 0xa2e96c
+  void FireAt(const CVec2 &at);                     // 0xa2e96c
   void RemoveAll();                                // 0xa2eb08
   bool Reaches(CBaseTower *t);                     // 0xa2ece0
   void RemoveFrom(CBaseTower *t);                  // 0xa2ee2c
@@ -854,7 +854,7 @@ public:
   virtual void Update(const float &dt);
   void DrawLayers(unsigned layers);                // 0x775e04
   void ForgetGoneTargets();                        // 0x775e60
-  void GetInRange(int kind, const Vec2 &at, float radius, std::vector<CWeaponTask *> &out) const;  // 0x775eb4
+  void GetInRange(int kind, const CVec2 &at, float radius, std::vector<CWeaponTask *> &out) const;  // 0x775eb4
 
   std::vector<CWeaponTask *> added;                // +0x28, during an update
   bool updating;                                   // +0x40

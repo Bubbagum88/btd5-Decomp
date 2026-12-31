@@ -10,6 +10,9 @@
 // MATCH 0x859680 _ZNK10CGameRules18GetSpeedMultiplierEv
 // MATCH 0x859cdc _ZN10CGameRules20AddTowerCostModifierEmf
 // MATCH 0x8594e8 _ZNK10CGameRules21BloonHealthMultiplierEji
+// MATCH 0x6c05a0 _ZNSt6__ndk16vectorIfNS_9allocatorIfEEE21__push_back_slow_pathIRKfEEvOT_
+// MATCH 0x859f04 _ZNKSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS_6vectorIhNS5_IhEEEEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE4findIS7_EENS_21__tree_const_iteratorISB_PNS_11__tree_nodeISB_PvEElEERKT_
+// MATCH 0x85a04c _ZNSt6__ndk16vectorI12CostModifierNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 #include "game_rules.h"
 
 float CGameRules::GetSpeedMultiplier() const { return speedMultiplier; }

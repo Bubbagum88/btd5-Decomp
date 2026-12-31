@@ -12,7 +12,7 @@
 #include "status_effect.h"
 
 CBeeSting::CBeeSting(CTextureManager *t, float d, float i)
-    : CStatusEffect(1), CCompoundSprite(Vec2(0, 0), 0, 0), textures(t), interval(i), time(0) {
+    : CStatusEffect(1), CCompoundSprite(CVec2(0, 0), 0, 0), textures(t), interval(i), time(0) {
   duration = d;
   left = d;
   unknown30 = 1;

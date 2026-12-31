@@ -97,19 +97,7 @@ struct Opponent {
   std::vector<std::string> unknown20, unknown38;
   std::vector<unsigned> unknown50;
 };
-struct BattleMode {
-  char pad0[0x10];
-  double time;                 // +0x10
-  char pad18[0x5c];
-  int kind;                    // +0x74
-  char pad78[0x100];
-  bool paused;                 // +0x178
-  std::vector<Vec2> placed;    // +0x180, where the player puts towers that a tower makes
-  char pad198[0x38];
-  int side;                    // +0x1d0, of this player
-  char pad1d4[0x1c];
-  Opponent opponent;           // +0x1f0
-};
+class CGameProfile;
 struct BattleSystems {
   char pad0[8];
   CTextureManager *textures;   // +0x8
@@ -141,8 +129,8 @@ struct BattleSystems {
   CBloonAbilityFactory *abilityTypes;  // +0x190
   struct CSpecialItemManager *items; // +0x198
   char pad1a0[8];
-  struct Profile *profile;    // +0x1a8
-  struct BattleMode *mode;     // +0x1b0
+  struct CPlayerProfile *profile;    // +0x1a8
+  class CGameProfile *mode;    // +0x1b0
   const CGameRules *rules;     // +0x1b8
   class CMap *map;             // +0x1c0
   char pad1c8[8];
@@ -198,7 +186,7 @@ struct BloonState {
 
 class CBloon : public CCompoundSprite, public ByDistanceHook, public ByStrengthHook {
 public:
-  CBloon(SCompoundSpriteDef *def, Vec2 at);        // 0x779654
+  CBloon(SCompoundSpriteDef *def, CVec2 at);        // 0x779654
   virtual ~CBloon();
   virtual void Update(const float &dt);
 

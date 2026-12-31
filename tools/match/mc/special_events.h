@@ -3,6 +3,7 @@
 #include <string>
 #include <map>
 #include <vector>
+#define JSON_SPIRIT_MVALUE_ENABLED
 #include "json_spirit_value.h"
 #include "mc_min.h"
 
@@ -10,7 +11,7 @@ namespace CSpecialEvents {
 class SpecialEvent {
 public:
   virtual ~SpecialEvent() {}
-  char pad8[0x18];
+  std::string id;           // +0x8
   std::string name;         // +0x20, a guess
   char pad38[0x30];
   int seed;                 // +0x68
@@ -32,9 +33,22 @@ using CSpecialEvents::SpecialEvent;
 class MiniPrefabEvent : public CSpecialEvents::SpecialEvent {
 public:
   virtual ~MiniPrefabEvent() {}
-  char pad6c[0xd4];
+  char pad6c[0x88];
+  int minLevel;             // +0xf4, city level
+  char padf8[0x48];
   std::vector<int> levels;  // +0x140, city levels, each set is for the levels below
   std::vector<std::map<std::string, json_spirit::mValue> > rewards;   // +0x158
+};
+// Spending Bloonstones gives Monkey Knowledge packs.
+class FestivalBloonstonePrefabEvent : public CSpecialEvents::SpecialEvent {
+public:
+  virtual ~FestivalBloonstonePrefabEvent() {}
+  char pad6c[0x88];
+  int minLevel;             // +0xf4, city level
+  char padf8[0x90];
+  struct Costs { int pack, ancientPack; };
+  Costs GetCosts() const { return costs; }
+  Costs costs;              // +0x188, in Bloonstones
 };
 class MonkeyTeamsPrefabEvent : public CSpecialEvents::SpecialEvent {
 public:
@@ -66,6 +80,7 @@ public:
 
 extern const char *const kBountifulHarvest __attribute__((visibility("default")));  // "bmc_bountifulharvest"
 extern const char *const kBossEvent __attribute__((visibility("default")));         // "bmc_boss"
+extern const char *const kFestivalBloonstones __attribute__((visibility("default")));  // "bmc_festivalbloonstones"
 extern const char *const kMeltdown __attribute__((visibility("default")));          // "bmc_meltdown"
 extern const char *const kMonkeyTeams __attribute__((visibility("default")));       // "bmc_monkeyteams"
 

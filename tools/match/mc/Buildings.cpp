@@ -8,7 +8,7 @@
 // MATCH 0x77e580 _Z13BreakBuildingR11GameSystemsP8Building
 // MATCH 0x77c630 _Z13CompleteTimerR11GameSystemsP8Building
 // MATCH 0x77fffc _Z18StartTowerResearchR11GameSystemsP8Buildingiimm
-// MATCH 0x7ff0d8 _ZNK7Profile22GetStoredBuildingCountEj
+// MATCH 0x7ff0d8 _ZNK14CPlayerProfile22GetStoredBuildingCountEj
 #include <algorithm>
 #include <map>
 #include "buildings.h"
@@ -87,7 +87,7 @@ void StartTowerResearch(GameSystems &systems, Building *b, int path, int tier, u
   systems.bus->Post(new CUpdateBuildingGraphic(b));
 }
 
-unsigned Profile::GetStoredBuildingCount(unsigned id) const {
+unsigned CPlayerProfile::GetStoredBuildingCount(unsigned id) const {
   std::map<unsigned, ObfuscatedUInt>::const_iterator it = storedBuildings.find(id);
   return it != storedBuildings.end() ? it->second.Get() : 0;
 }

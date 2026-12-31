@@ -11,13 +11,14 @@
 // MATCH 0xa344bc _ZN16CCollectableTask9SetSpriteEP18SCompoundSpriteDef
 // MATCH 0xa34570 _ZNK16CCollectableTask5CloneEv
 // MATCH 0xa34624 _ZN16CCollectableTask4DrawEv
-// MATCH 0xa34678 _ZN16CCollectableTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa34678 _ZN16CCollectableTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa34954 _ZN16CCollectableTask6UpdateERKf
 // MATCH 0xa34a18 _ZN16CCollectableTask7CollectEv
 // MATCH 0xa34cc8 _ZN16CCollectableTask8ShowGainEv
 // MATCH 0xa352fc _ZN15CGiveLivesEventD0Ev
 // MATCH 0x4eba58 _GLOBAL__sub_I_CollectableTask.cpp
 #include <boost/system/error_code.hpp>
+#include "game_profile.h"
 #include "constants/pixel_formats.h"
 #include "constants/log_channels.h"
 #include "constants/empty_string.h"
@@ -48,7 +49,7 @@ CCollectableTask::CCollectableTask(SCompoundSpriteDef *def)
     : sprite(0), unknown198(0), money(0), moneyRange(0, 0), moneyScale(1), lives(0), livesRange(0, 0),
       livesScale(1), lifetime(-1), time(0), unknown1e0(0), toBank(false), unknown1e5(false),
       levelMoney(0), moves(true), ready(true), takesItself(false), growth(0), loops(false) {
-  CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), 0, 0);
+  CCompoundSprite *s = new CCompoundSprite(CVec2(0, 0), 0, 0);
   sprite = s;
   s->SetSprite(def, true, true);
   s->UseMatrixOf(this);
@@ -62,7 +63,7 @@ CCollectableTask::CCollectableTask(SCompoundSpriteDef *def, const CCollectableTa
       unknown1e5(o.unknown1e5), levelMoney(o.levelMoney), moves(o.moves), ready(o.ready),
       takesItself(o.takesItself), growth(o.growth), loops(false) {
   if (o.sprite) {
-    CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), 0, 0);
+    CCompoundSprite *s = new CCompoundSprite(CVec2(0, 0), 0, 0);
     sprite = s;
     s->SetSprite(def, true, true);
     s->UseMatrixOf(this);
@@ -108,7 +109,7 @@ void CCollectableTask::SetSprite(SSpriteInfo *info) {
 void CCollectableTask::SetSprite(SCompoundSpriteDef *def) {
   if (sprite->kind != 2) {
     delete sprite;
-    CCompoundSprite *s = new CCompoundSprite(Vec2(0, 0), def, 0);
+    CCompoundSprite *s = new CCompoundSprite(CVec2(0, 0), def, 0);
     s->UseMatrixOf(this);
     sprite = s;
   } else {
@@ -133,7 +134,7 @@ void CCollectableTask::Draw() {
   if (sprite && !toBank) sprite->Draw(1);
 }
 
-void CCollectableTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CCollectableTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   CBaseTower *t = tower;
   moneyRange.least = modifiers.CollectableMoney(moneyRange.least);
   moneyRange.most = modifiers.CollectableMoney(moneyRange.most);

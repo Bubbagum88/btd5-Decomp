@@ -25,7 +25,7 @@ public:
   bool IsTowerUpgradeOwned(const unsigned long &tower, unsigned path, int level) const;
   char size[0x2e8];
 };
-struct Profile {
+struct CPlayerProfile {
   const CCity &CurrentCity() const { return cities[currentCity]; }
   char pad0[0x1f8];
   CCity *cities;                  // +0x1f8
@@ -52,7 +52,7 @@ struct BattleSystems {
   char pad120[0x38];
   TowerFactory *towers;           // +0x158
   char pad160[0x48];
-  Profile *profile;               // +0x1a8
+  CPlayerProfile *profile;               // +0x1a8
   char pad1b0[8];
   CGameRules *rules;              // +0x1b8
 };

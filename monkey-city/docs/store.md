@@ -113,6 +113,10 @@ The shown price is the platform product's localized price string (product +0x48 
 backend, 0xc795c0), set in the Play Console, not in the app. The JSON `price` is only a fallback
 label. An item without a platform product is not listed.
 
+## Festival Bloonstones event
+While the event runs and the city level is at least its `minLevel`, spent Bloonstones count up (0x800264). Every `costs.pack` of
+them gives a Monkey Knowledge pack, every `costs.ancientPack` an ancient pack, and the rest stays for later (0x8004f4).
+
 ## Steam
 The Steam build has the same `CPremiumItemsManager`. Only the ten building/path/wall packs carry
 `platform_id_steam` (`DLC_<appid>`), sold as Steam DLC (`CPremiumPurchaseConfirmationPanel`). There

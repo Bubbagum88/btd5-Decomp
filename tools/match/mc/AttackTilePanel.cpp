@@ -16,7 +16,7 @@ public:
   ObfuscatedUInt level;           // +0x30
   char pad40[0x2a8];
 };
-struct Profile {
+struct CPlayerProfile {
   const CCity &CurrentCity() const { return cities[currentCity]; }
   char pad0[0x1f8];
   CCity *cities;                  // +0x1f8
@@ -31,7 +31,7 @@ struct GameSystems {
   char pad0[0x140];
   CMVMManager *mvm;               // +0x140
   char pad148[0x60];
-  Profile *profile;               // +0x1a8
+  CPlayerProfile *profile;               // +0x1a8
   char pad1b0[0x80];
   CBloonBeacon *beacon;           // +0x230
 };

@@ -3,6 +3,8 @@
 // MATCH 0x719050 _ZN12CCityManager18AddBuildingEffectsEPK8Building
 // MATCH 0x71894c _ZN12CCityManager21RemoveBuildingEffectsEPK8Building
 // MATCH 0x71ac10 _ZN12CCityManager14BreakBuildingsEi
+// MATCH 0x711ae8 _ZNSt6__ndk124uniform_int_distributionIlEclINS_12__rs_defaultEEElRT_RKNS1_10param_typeE
+// MATCH 0x72281c _ZNSt6__ndk16vectorIP8BuildingNS_9allocatorIS2_EEE21__push_back_slow_pathIS2_EEvOT_
 #include <algorithm>
 #include "constants/game_constants.h"
 #include "buildings.h"

@@ -11,6 +11,7 @@
 // MATCH 0x8f4e44 _ZNK12CObjectCells8HasFenceERK9GridPointS2_S2_
 // MATCH 0x8f5330 _Z17PathConfigurationRK9GridPointRK12CObjectCells
 // MATCH 0x8f63ac _Z12SetPathFrameP15CCompoundSpritet
+// MATCH 0x73f3ec _ZNSt6__ndk16vectorIP8BuildingNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
 // SYM 0x15f0840 g_neighbours
 // SYM 0x15f0a60 g_turns
 #include "buildings.h"

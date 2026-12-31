@@ -61,7 +61,7 @@ struct CBuildingDefinition {
   ObfuscatedInt power;           // +0xf0
   ObfuscatedInt xp;              // +0x100
   ObfuscatedInt towers;          // +0x110, how many towers it gives in battles
-  Vec2 footprint;                // +0x120, cells
+  CVec2 footprint;                // +0x120, cells
   std::vector<std::string> terrain;          // +0x128, must be near
   std::vector<std::string> disallowTerrain;  // +0x140
   std::vector<std::string> requirements;     // +0x158, buildings
@@ -161,7 +161,7 @@ enum BuildingFilter {   // our names, for CityState::FindBuilding
 // Something that stands on a cell of the map. Name and members ours.
 enum CityObjectType { kObjectProp = 1, kObjectBuilding = 2, kObjectOther = 4 };
 struct CityObject {
-  Vec2 offset;
+  CVec2 offset;
   char pad8[8];
   class CSprite *sprite;         // +0x10
   char pad18[8];
@@ -192,12 +192,12 @@ void RejoinPaths(const GridPoint &cell, class CCityManager *manager, struct City
 int TurnToIndex(const GridPoint &turn);                                                  // 0x8f3e18
 const GridPoint TurnFromIndex(unsigned index);                                           // 0x8f3eb8
 
-struct Vec2FromPoint : Vec2 {
+struct Vec2FromPoint : CVec2 {
   Vec2FromPoint(const WidePoint &p);   // 0xca6230
 };
 
 struct PointFromVec2 : GridPoint {
-  PointFromVec2(const Vec2 &v);        // 0xca6214, cuts the fractions off
+  PointFromVec2(const CVec2 &v);        // 0xca6214, cuts the fractions off
 };
 
 struct ViewBounds { float left, right, top, bottom; };
@@ -206,12 +206,12 @@ struct ViewBounds { float left, right, top, bottom; };
 class CCityCamera {
 public:
   ViewBounds Bounds() const;                           // 0x8740d0
-  Vec2 ToScreen(const Vec2 &world) const;              // 0x874c00
-  Vec2 ToWorld(const Vec2 &screen) const;              // 0x874c8c
+  CVec2 ToScreen(const CVec2 &world) const;              // 0x874c00
+  CVec2 ToWorld(const CVec2 &screen) const;              // 0x874c8c
   float Zoom() const { return zoom + extraZoom; }
 
   char pad0[4];
-  Vec2 center;                                         // +0x4
+  CVec2 center;                                         // +0x4
   char padc[0x10];
   float zoom, extraZoom;                               // +0x1c
 };
@@ -233,9 +233,9 @@ struct CityState : CTileGrid {
   void RevealAround(const CTile *tile);                // 0x8f3c3c
   CTile *TileInView() const;                           // 0x8f3304
   CTile *MiddleTile() const;                           // 0x8f33c0
-  CTile *TileOnScreen(Vec2 screen) const;              // 0x8f33fc
-  Vec2 ScreenPosition(const CTile *tile) const;        // 0x8f3480
-  Vec2 ScreenPosition(const GridPoint &cell, const CBuildingDefinition *def) const;   // 0x8f34ec
+  CTile *TileOnScreen(CVec2 screen) const;              // 0x8f33fc
+  CVec2 ScreenPosition(const CTile *tile) const;        // 0x8f3480
+  CVec2 ScreenPosition(const GridPoint &cell, const CBuildingDefinition *def) const;   // 0x8f34ec
   void FadeBuildings(float alpha);                     // 0x8f36cc
   void FadeResources(float alpha);                     // 0x8f3820
   CObjectCells objects;                                // +0x90

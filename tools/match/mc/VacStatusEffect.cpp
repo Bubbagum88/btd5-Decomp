@@ -40,7 +40,7 @@ void CVacStatusEffect::OnApply() {
   offset = bloon->GetPosition() - tower->GetPosition();
   offset.Normalise();
   float k = 2 * tower->modifiers.Footprint(tower->radius);
-  offset = Vec2(k * offset.x, k * offset.y);
+  offset = CVec2(k * offset.x, k * offset.y);
   CObserver<CBloonPoppedEvent>::Observe(tower->systems->events);
   CObserver<CTowerRemovedEvent>::Observe(tower->systems->events);
   bloon->RemoveStatus(kMoveOnCurve);
@@ -73,15 +73,15 @@ void CVacStatusEffect::Update(const float &dt) {
     return;
   }
   if (!tower) return;
-  Vec2 to = Vec2(offset.x, offset.y) + tower->GetPosition();
+  CVec2 to = CVec2(offset.x, offset.y) + tower->GetPosition();
   if (arrived) {
     float shake = Lerp(-1, 1, tower->NextRandomUnit());
-    bloon->MoveTo(to + Vec2(shake, shake) * 50 * dt);
+    bloon->MoveTo(to + CVec2(shake, shake) * 50 * dt);
   } else {
-    Vec2 d = to - bloon->GetPosition();
+    CVec2 d = to - bloon->GetPosition();
     if (d.Dot(d) > 5) {
       d.Normalise();
-      Vec2 p = bloon->GetPosition() + d * 50 * dt;
+      CVec2 p = bloon->GetPosition() + d * 50 * dt;
       bloon->MoveTo(p);
     } else {
       arrived = true;

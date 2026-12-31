@@ -11,7 +11,7 @@
 // MATCH 0xa2e58c _ZThn432_N23CApplyTowerModifierTaskD0Ev
 // MATCH 0xa2e5b4 _ZThn448_N23CApplyTowerModifierTaskD0Ev
 // MATCH 0xa2e5dc _ZN23CApplyTowerModifierTask5ApplyEP10CBaseTower
-// MATCH 0xa2e96c _ZN23CApplyTowerModifierTask6FireAtERK4Vec2
+// MATCH 0xa2e96c _ZN23CApplyTowerModifierTask6FireAtERK5CVec2
 // MATCH 0xa2eab4 _ZN23CApplyTowerModifierTask2OnEP19CTowerUpgradedEventPb
 // MATCH 0xa2eb08 _ZN23CApplyTowerModifierTask9RemoveAllEv
 // MATCH 0xa2ec14 _ZThn400_N23CApplyTowerModifierTask2OnEP19CTowerUpgradedEventPb
@@ -23,7 +23,7 @@
 // MATCH 0xa2f1bc _ZThn432_N23CApplyTowerModifierTask2OnEP18CTowerRemovedEventPb
 // MATCH 0xa2f1c4 _ZN23CApplyTowerModifierTask2OnEP16CTowerMovedEventPb
 // MATCH 0xa2f238 _ZThn448_N23CApplyTowerModifierTask2OnEP16CTowerMovedEventPb
-// NEAR  0xa2f2ac _ZN23CApplyTowerModifierTask4FireEP6CBloon4Vec2S2_
+// NEAR  0xa2f2ac _ZN23CApplyTowerModifierTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa2f7dc _ZN21CTowerTargetingFilterC2ERKS_
 // MATCH 0xa2f9fc _ZN23CApplyTowerModifierTask6UpdateERKf
 // MATCH 0xa2fa94 _ZN23CApplyTowerModifierTask4DrawEv
@@ -35,6 +35,9 @@
 // MATCH 0xa2ffe0 _ZN9CObserverI16CTowerMovedEventED2Ev
 // MATCH 0xa3002c _ZN9CObserverI16CTowerMovedEventED0Ev
 // MATCH 0x4e3f74 _GLOBAL__sub_I_ApplyTowerModifierTask.cpp
+// MATCH 0xa2fb6c _ZNSt6__ndk16__treeINS_12__value_typeIP10CBaseTowerNS_6vectorINS_4pairIiiEENS_9allocatorIS6_EEEEEENS_19__map_value_compareIS3_SA_NS_4lessIS3_EELb1EEENS7_ISA_EEE7destroyEPNS_11__tree_nodeISA_PvEE
+// MATCH 0xa30084 _ZNSt6__ndk16__treeINS_12__value_typeIP10CBaseTowerNS_6vectorINS_4pairIiiEENS_9allocatorIS6_EEEEEENS_19__map_value_compareIS3_SA_NS_4lessIS3_EELb1EEENS7_ISA_EEE12__find_equalIS3_EERPNS_16__tree_node_baseIPvEENS_21__tree_const_iteratorISA_PNS_11__tree_nodeISA_SJ_EElEESM_RKT_
+// MATCH 0xa3025c _ZNSt6__ndk16__treeINS_12__value_typeIP10CBaseTowerNS_6vectorINS_4pairIiiEENS_9allocatorIS6_EEEEEENS_19__map_value_compareIS3_SA_NS_4lessIS3_EELb1EEENS7_ISA_EEE16__construct_nodeIJRKNS5_IKS3_S9_EEEEENS_10unique_ptrINS_11__tree_nodeISA_PvEENS_22__tree_node_destructorINS7_ISP_EEEEEEDpOT_
 #include <boost/system/error_code.hpp>
 #include "constants/pixel_formats.h"
 #include "constants/log_channels.h"
@@ -72,7 +75,7 @@ void CApplyTowerModifierTask::Apply(CBaseTower *t) {
   if (towersLeft > 0) --towersLeft;
 }
 
-void CApplyTowerModifierTask::FireAt(const Vec2 &at) {
+void CApplyTowerModifierTask::FireAt(const CVec2 &at) {
   if (!firesSubtasks) return;
   CWeaponFactory *weapons = systems->weapons;
   std::vector<CWeaponTask *> tasks;
@@ -81,7 +84,7 @@ void CApplyTowerModifierTask::FireAt(const Vec2 &at) {
     CWeaponTask *t = *i;
     SetUp(t);
     systems->tasks->Add(t);
-    t->Fire(0, at, Vec2(1, 0));
+    t->Fire(0, at, CVec2(1, 0));
   }
 }
 
@@ -117,12 +120,12 @@ bool CApplyTowerModifierTask::Reaches(CBaseTower *t) {
   if (tower == t && ownTower) return true;
   if (isArea) {
     float w = width * 0.5f, h = height * 0.5f;
-    const Vec2 &a = t->GetPosition();
-    const Vec2 &b = GetPosition();
+    const CVec2 &a = t->GetPosition();
+    const CVec2 &b = GetPosition();
     float dx = a.x - b.x, dy = a.y - b.y;
     return Abs((double)dx) <= w && Abs((double)dy) <= h;
   }
-  Vec2 d = t->GetPosition() - GetPosition();
+  CVec2 d = t->GetPosition() - GetPosition();
   float distance = d.x * d.x + d.y * d.y;
   int slot = weapon ? weapon->slot : 0;
   float r = modifiers.TargetRange(range, slot);
@@ -162,7 +165,7 @@ void CApplyTowerModifierTask::On(CTowerMovedEvent *event, bool *stop) {
   else RemoveFrom(t);
 }
 
-void CApplyTowerModifierTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CApplyTowerModifierTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   int slot = 0;
   CWeapon *w = weapon;
   if (w) {
@@ -223,6 +226,6 @@ void CApplyTowerModifierTask::Draw() {}
 
 CWeaponTask *CApplyTowerModifierTask::Clone() const {
   CApplyTowerModifierTask *t = new CApplyTowerModifierTask(*this);
-  if (modifier.sprite) t->modifier.sprite = new CCompoundSprite(Vec2(0, 0), modifier.sprite->def, 0);
+  if (modifier.sprite) t->modifier.sprite = new CCompoundSprite(CVec2(0, 0), modifier.sprite->def, 0);
   return t;
 }

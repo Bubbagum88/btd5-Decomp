@@ -29,6 +29,8 @@ City research definitions (tower upgrades bought in buildings, resource upgrades
 City economy (building costs, limits, power, storage, farm and factory income, refunds): [`docs/city-economy.md`](docs/city-economy.md).
 Which tiles can be attacked, and skipping easy battles: [`docs/tile-attacks.md`](docs/tile-attacks.md).
 How a tile battle starts (track, lives, cash, rules, pop cash): [`docs/battle-setup.md`](docs/battle-setup.md).
+Saved profile and city, every field: [`docs/save-files.md`](docs/save-files.md).
+
 Store (StoreItems.json load, tab filter, sale offers, purchase grants): [`docs/store.md`](docs/store.md).
 Tower research rules (check, timers, Bloonstone finish price, rewarded-ad speedup): [`docs/research.md`](docs/research.md).
 Where towers fit (mask of a track): [`docs/placement.md`](docs/placement.md). What every tower does each tick, targets, buffs from other towers: [`docs/base-tower.md`](docs/base-tower.md). Planes, helicopters and the Chinook: [`docs/aircraft.md`](docs/aircraft.md). Boxes, circles and rays: [`docs/hit-shapes.md`](docs/hit-shapes.md).

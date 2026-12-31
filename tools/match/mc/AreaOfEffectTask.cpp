@@ -1,6 +1,6 @@
 // Fires its subtasks at every bloon in a circle.
 // MATCH 0xa303a8 _ZN17CAreaOfEffectTaskC2Ev
-// NEAR  0xa303f8 _ZN17CAreaOfEffectTask4FireEP6CBloon4Vec2S2_
+// NEAR  0xa303f8 _ZN17CAreaOfEffectTask4FireEP6CBloon5CVec2S2_
 // MATCH 0xa30a3c _ZN17CAreaOfEffectTask6UpdateERKf
 // MATCH 0xa30a68 _ZN17CAreaOfEffectTaskD0Ev
 // MATCH 0xa30a8c _ZNK17CAreaOfEffectTask5CloneEv
@@ -22,7 +22,7 @@ void CAreaOfEffectTask::Draw() {}
 
 CWeaponTask *CAreaOfEffectTask::Clone() const { return new CAreaOfEffectTask(*this); }
 
-void CAreaOfEffectTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CAreaOfEffectTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   MoveTo(at);
   CBloonManager *bloons = systems->bloons;
   std::vector<CBloon *> targets;

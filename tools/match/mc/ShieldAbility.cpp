@@ -18,6 +18,7 @@
 // MATCH 0x8fe018 _ZThn48_N14CShieldAbility2OnEP16CBloonSparkEventPb
 // MATCH 0x8fe06c _ZN14CShieldAbility10DrawTowersEv
 // MATCH 0x8fe080 _ZN14CShieldAbility4DrawEv
+// MATCH 0x6f3d80 _ZNSt6__ndk16vectorIP11SSpriteInfoNS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
 #include "bloon_ability.h"
 #include "bloon_manager.h"
 #include "profile.h"
@@ -42,18 +43,18 @@ CShieldAbility::CShieldAbility(BattleSystems *s, CBloon *b, unsigned t, int c, s
   nextGrow = rand() % 10 + 25;
 
   armour = new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour.json", true), 0);
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour.json", true), 0);
   armour->timeline->state = 0;
   armour->UseMatrixOf(bloon);
   armour->visible = false;
   pieces.push_back(new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_01.json", true), 0));
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_01.json", true), 0));
   pieces.push_back(new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_02.json", true), 0));
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_02.json", true), 0));
   pieces.push_back(new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_03.json", true), 0));
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_03.json", true), 0));
   pieces.push_back(new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_04.json", true), 0));
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonSprites/", "dreadbloon_armour_on_04.json", true), 0));
   for (size_t i = 0; i < pieces.size(); ++i) {
     pieces[i]->timeline->state = 0;
     pieces.at(i)->UseMatrixOf(bloon);

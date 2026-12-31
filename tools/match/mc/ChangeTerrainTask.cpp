@@ -8,8 +8,8 @@
 // MATCH 0xa329f8 _ZThn416_N18CChangeTerrainTaskD0Ev
 // MATCH 0xa32a20 _ZNK18CChangeTerrainTask5CloneEv
 // MATCH 0xa32ab4 _ZN18CChangeTerrainTask4DrawEv
-// MATCH 0xa32ab8 _ZN18CChangeTerrainTask4FireEP6CBloon4Vec2S2_
-// MATCH 0xa32b9c _ZN18CChangeTerrainTask6ChangeERK4Vec2
+// MATCH 0xa32ab8 _ZN18CChangeTerrainTask4FireEP6CBloon5CVec2S2_
+// MATCH 0xa32b9c _ZN18CChangeTerrainTask6ChangeERK5CVec2
 // MATCH 0xa32c34 _ZN18CChangeTerrainTask2OnEP18CTowerRemovedEventPb
 // NEAR  0xa32d38 _ZThn400_N18CChangeTerrainTask2OnEP18CTowerRemovedEventPb
 // MATCH 0xa32e3c _ZN18CChangeTerrainTask2OnEP18CTowerSpawnedEventPb
@@ -36,14 +36,14 @@ CWeaponTask *CChangeTerrainTask::Clone() const { return new CChangeTerrainTask(*
 
 void CChangeTerrainTask::Draw() {}
 
-void CChangeTerrainTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CChangeTerrainTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   CObserver<CTowerRemovedEvent>::Observe(systems->events);
   CObserver<CTowerSpawnedEvent>::Observe(systems->events);
   unknown1d8 = tower->unknown125 && !tower->unknown126;
   Change(at);
 }
 
-void CChangeTerrainTask::Change(const Vec2 &at) {
+void CChangeTerrainTask::Change(const CVec2 &at) {
   map = systems->map;
   if (isArea) modifier = new CAreaMapMaskModifier(at, size, terrain);
   else modifier = new CCircleMapMaskModifier(at, radius, terrain);

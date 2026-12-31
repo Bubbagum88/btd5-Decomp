@@ -1,6 +1,6 @@
 // The Bloon Trap takes a whole bloon: the tower gets its RBE as pops.
 // MATCH 0xa42144 _ZN14CTrapBloonTaskC2Ev
-// MATCH 0xa42178 _ZN14CTrapBloonTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa42178 _ZN14CTrapBloonTask4FireEP6CBloon5CVec2S2_
 // MATCH 0x517dc0 _GLOBAL__sub_I_TrapBloonTask.cpp
 #include <boost/system/error_code.hpp>
 #include "constants/log_channels.h"
@@ -12,7 +12,7 @@ CTrapBloonTask::CTrapBloonTask() : traps(false) {}
 
 CWeaponTask *CTrapBloonTask::Clone() const { return new CTrapBloonTask(*this); }
 
-void CTrapBloonTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+void CTrapBloonTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   if (bloon && tower && traps) {
     tower->AddPops(bloon->GetRBE());
     bloon->state.frozen = true;

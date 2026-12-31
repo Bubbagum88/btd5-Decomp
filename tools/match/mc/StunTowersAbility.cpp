@@ -12,6 +12,7 @@
 // MATCH 0x9009e8 _ZThn32_N18CStunTowersAbility2OnEP18CTowerRemovedEventPb
 // MATCH 0x9009f0 _ZN18CStunTowersAbility2OnEP15CTowerSoldEventPb
 // MATCH 0x9009f4 _ZThn48_N18CStunTowersAbility2OnEP15CTowerSoldEventPb
+// MATCH 0x900aec _ZNSt6__ndk16vectorIN18CStunTowersAbility4ShotENS_9allocatorIS2_EEE21__push_back_slow_pathIRKS2_EEvOT_
 #include "bloon_ability.h"
 #include "profile.h"
 #include "weapon_task.h"
@@ -128,7 +129,7 @@ void CStunTowersAbility::Stun(CBaseTower *tower) {
   t.left = kStunTime;
   t.angle = tower->angle;
   t.effect = new CCompoundSprite(
-      Vec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonAbilitySprites/", "stun_fx.json", true), 0);
+      CVec2(0, 0), systems->textures->GetCompoundSprite("Assets/JSON/BloonAbilitySprites/", "stun_fx.json", true), 0);
   t.effect->timeline->Loop(true);
   t.effect->MoveTo(tower->GetPosition());
   stunned.push_back(t);

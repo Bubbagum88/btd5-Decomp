@@ -16,7 +16,7 @@ struct SGraphLink {
 struct SGraphNode {
   SGraphNode() {}
   SGraphNode(const SGraphNode &o);  // 0xa43c50
-  std::vector<Vec2> points;
+  std::vector<CVec2> points;
   std::vector<float> lengths;  // +0x18, up to each point
   unsigned flags;              // +0x30, 4 = tunnel, 8 = under a bridge
 };
@@ -60,8 +60,8 @@ struct PathIndex {
 
 struct CPathPosition {
   CPathPosition();             // 0x90a59c
-  Vec2 step;                   // between the points before and after
-  Vec2 position;               // +0x8
+  CVec2 step;                   // between the points before and after
+  CVec2 position;               // +0x8
   // +0x10, of the link, and 0x100 = at the end, 0x200 = between two points, 0x400 = in a tunnel,
   // 0x800 = under a bridge
   unsigned flags;
@@ -78,11 +78,11 @@ public:
   CPath(CSparseGraph *graph);                                                    // 0x90a5b4
   ~CPath();                                                                      // 0x90a6dc
   // The point of the path closest to `to`.
-  void FindClosest(const Vec2 &to, float &away, float &distance, Vec2 &step, bool notHidden) const;  // 0x90a7b0
+  void FindClosest(const CVec2 &to, float &away, float &distance, CVec2 &step, bool notHidden) const;  // 0x90a7b0
   // The point closest to `to` where the path runs within `spread` degrees of `angle`.
-  void FindClosest(const Vec2 &to, float angle, float spread, Vec2 &position, Vec2 &direction) const;  // 0x90aa7c
+  void FindClosest(const CVec2 &to, float angle, float spread, CVec2 &position, CVec2 &direction) const;  // 0x90aa7c
   float Length() const;        // 0x90adf0
-  const Vec2 GetStartPosition() const;                                           // 0x90ae10
+  const CVec2 GetStartPosition() const;                                           // 0x90ae10
   CPathPosition GetPosition(const float &distance) const;  // 0x90ae74
   // The same, searched from the last position on.
   CPathPosition GetPosition(const float &distance, const CPathPosition &last) const;  // 0x90b240

@@ -1,7 +1,7 @@
 // The tiles that the city map shows, and the fog around captured tiles. Names are ours.
 // MATCH 0x8f3304 _ZNK9CityState10TileInViewEv
 // MATCH 0x8f33c0 _ZNK9CityState10MiddleTileEv
-// MATCH 0x8f33fc _ZNK9CityState12TileOnScreenE4Vec2
+// MATCH 0x8f33fc _ZNK9CityState12TileOnScreenE5CVec2
 // MATCH 0x8f3480 _ZNK9CityState14ScreenPositionEPK5CTile
 // MATCH 0x8f34ec _ZNK9CityState14ScreenPositionERK9GridPointPK19CBuildingDefinition
 // MATCH 0x8f36cc _ZN9CityState13FadeBuildingsEf
@@ -12,7 +12,7 @@
 #include "buildings.h"
 #include "sprite.h"
 
-inline Vec2 ScreenMiddle() { return Vec2(GetScreenSize().width, GetScreenSize().height) * 0.5f; }
+inline CVec2 ScreenMiddle() { return CVec2(GetScreenSize().width, GetScreenSize().height) * 0.5f; }
 
 CTile *CityState::TileInView() const {
   ViewBounds view = camera->Bounds();
@@ -28,13 +28,13 @@ CTile *CityState::MiddleTile() const {
   int y = Height() >> 1, x = (size & 0xffff) >> 1;
   return At(GridPoint(x, y)); }
 
-CTile *CityState::TileOnScreen(Vec2 screen) const {
-  Vec2 at = camera->ToWorld(screen);
+CTile *CityState::TileOnScreen(CVec2 screen) const {
+  CVec2 at = camera->ToWorld(screen);
   return At(GridPoint((int)(at.x / tileSize), (int)(at.y / tileSize)));
 }
 
-Vec2 CityState::ScreenPosition(const CTile *tile) const {
-  Vec2 at;
+CVec2 CityState::ScreenPosition(const CTile *tile) const {
+  CVec2 at;
   if (tile)
     at = camera->ToScreen(tile->GetPosition());
   else
@@ -42,12 +42,12 @@ Vec2 CityState::ScreenPosition(const CTile *tile) const {
   return at;
 }
 
-Vec2 CityState::ScreenPosition(const GridPoint &cell, const CBuildingDefinition *def) const {
+CVec2 CityState::ScreenPosition(const GridPoint &cell, const CBuildingDefinition *def) const {
   CTile *tile = tiles[(short)(cell.x * 0.25f) + (short)(cell.y * 0.25f) * width];
   if (!def) return ScreenPosition(tile);
-  Vec2 corner = tile->GetPosition() + Vec2(-32, -32);
+  CVec2 corner = tile->GetPosition() + CVec2(-32, -32);
   Vec2FromPoint offset(WidePoint(cell.x & 3, cell.y & 3));
-  Vec2 inside = offset * (float)objects.cellSize, size = def->footprint * (float)objects.cellSize;
+  CVec2 inside = offset * (float)objects.cellSize, size = def->footprint * (float)objects.cellSize;
   return camera->ToScreen(corner + inside + size * 0.5f);
 }
 
