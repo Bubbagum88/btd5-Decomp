@@ -34,6 +34,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 # A `__FILE__` of the original names the developer's folder, which stays out of the sources.
 # They write "$BUILD/JSON_Read.h" instead: only the part after $BUILD has to be the same.
 BUILD = b'$BUILD/'
+LEFT_OUT = b'<left out>\0'
 
 # AArch64 relocation type -> instruction bits the linker fills in.
 MASKS = {}
@@ -65,9 +66,14 @@ NDK = os.environ.get('MC_NDK', TOOLS + 'android-ndk-r13b')
 R25 = os.environ.get('BTD5_NDK', TOOLS + 'android-ndk-r25b')
 BOOST = os.environ.get('MC_BOOST', TOOLS + 'boost_1_63_0')
 TICPP = os.environ.get('MC_TICPP', TOOLS + 'ticpp')
-JSON_SPIRIT = os.environ.get('MC_JSON_SPIRIT', TOOLS + 'json_spirit')
 UTF8 = os.environ.get('BTD5_UTF8', TOOLS + 'utf8')
 JSONCPP = os.environ.get('MC_JSONCPP', TOOLS + 'jsoncpp')
+JPEG = os.environ.get('BTD5_JPEG', TOOLS + 'jpeg')
+HASHLIB = os.environ.get('BTD5_HASHLIB', TOOLS + 'hashlib')
+LUA = os.environ.get('BTD5_LUA', TOOLS + 'lua')
+CURL = os.environ.get('BTD5_CURL', TOOLS + 'curl')
+PNG = os.environ.get('BTD5_PNG', TOOLS + 'png')
+JSON_SPIRIT = os.environ.get('MC_JSON_SPIRIT', TOOLS + 'json_spirit')
 
 
 def read_flags(name):
@@ -75,7 +81,7 @@ def read_flags(name):
     for line in open(os.path.join(HERE, name)):
         line = line.split('#', 1)[0].strip()
         if line:
-            out += line.replace('{NDK}', NDK).replace('{R25}', R25).replace('{BOOST}', BOOST).replace('{JSON_SPIRIT}', JSON_SPIRIT).replace('{TICPP}', TICPP).replace('{UTF8}', UTF8).replace('{JSONCPP}', JSONCPP).split()
+            out += line.replace('{NDK}', NDK).replace('{R25}', R25).replace('{BOOST}', BOOST).replace('{JSON_SPIRIT}', JSON_SPIRIT).replace('{TICPP}', TICPP).replace('{UTF8}', UTF8).replace('{JSONCPP}', JSONCPP).replace('{JPEG}', JPEG).replace('{HASHLIB}', HASHLIB).replace('{LUA}', LUA).replace('{CURL}', CURL).replace('{PNG}', PNG).split()
     return out
 
 
@@ -119,6 +125,8 @@ def binary_texts(src, img):
 
 
 def compile_src(cc, flags, src, obj, img=None):
+    if src.endswith('.c'):  # Libraries written in C: calls then have no noundef marks, which allows more tail calls.
+        flags = [f for f in flags if not f.startswith('-std=')] + ['-x', 'c']
     cmd = [cc] + flags + binary_texts(src, img) + ['-c', src, '-o', obj]
     r = subprocess.run(cmd, capture_output=True, text=True, env=mac_env())
     if r.returncode:
@@ -256,6 +264,8 @@ def check_refs(obj, allsyms, relocs, orig, addr, img):
             if want.startswith(BUILD):       # path on the build machine: compare its end only
                 path = img.read(tgt, 512).split(b'\0')[0] + b'\0'
                 ok = path.startswith(b'/') and path.endswith(want[len(BUILD) - 1:])
+            elif want == LEFT_OUT:           # a password: only that there is a text
+                ok = img.read(tgt, 1).isalnum()
             else:
                 ok = img.read(tgt, n) == want
             if not ok:
