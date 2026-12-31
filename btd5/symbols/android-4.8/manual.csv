@@ -6546,3 +6546,4 @@ addr,name,level
 0x608678,CBloonvasionScreen::Uninit,documented
 0x609338,CBloonvasionScreen::OnButton,documented
 0x609968,CBloonvasionScreen::UpdateFixedStep,documented
+0x60805c,CBloonvasionScreen::UpdateTimes,documented

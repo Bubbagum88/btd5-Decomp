@@ -1,5 +1,6 @@
 // The Bloonvasion event's screen (CBloonvasionScreen, its name is in the binary; member names are ours).
 // NEAR 0x605fb4 _ZN18CBloonvasionScreen3vf2Ev
+// NEAR 0x608478 _ZN18CBloonvasionScreen13UpdateButtonsEv
 // Init (0x6061ac), AddRewardIcons (0x608680) and the functions that fill the screen aren't written yet.
 // NEAR  0x605cd0 _ZN18CBloonvasionScreenC2EP19CGameSystemPointers
 // MATCH 0x605e6c _ZN18CBloonvasionScreenD2Ev
@@ -10,6 +11,7 @@
 // MATCH 0x605f60 _ZThn392_N18CBloonvasionScreenD0Ev
 // MATCH 0x605f7c _ZThn1024_N18CBloonvasionScreenD0Ev
 // MATCH 0x605f98 _ZThn1040_N18CBloonvasionScreenD0Ev
+// MATCH 0x60805c _ZN18CBloonvasionScreen11UpdateTimesEv
 // MATCH 0x608678 _ZN18CBloonvasionScreen6UninitEv
 // MATCH 0x60867c _ZN18CBloonvasionScreen3vf5Ev
 // MATCH 0x609324 _ZN18CBloonvasionScreen4vf10Ev
@@ -37,12 +39,33 @@
 #include "track_selection.h"
 
 class GameTime;
+enum TRANSITION_TYPE { kTransitionLinear };
 class CTransitionHelper {
 public:
   CTransitionHelper(CTransitions *transitions, const std::string &name, CEventManager *events);  // 0x85e308
   ~CTransitionHelper();                            // 0x85e3d0
   void Process(const GameTime &time);              // 0x85f128
-  char pad0[0x60];
+  void Remove(int group);                          // 0x85ea14
+  int AddSpriteAlpha(int group, CSprite *sprite, float seconds, float delay, bool withChildren, TRANSITION_TYPE curve,
+                     bool setAtStart);             // 0x85eb88
+  void AddScale(int group, CBasePositionableObject *object, float seconds, float delay, Vec2 first, Vec2 last,
+                TRANSITION_TYPE curve, bool setAtStart);  // 0x85ec1c
+  void AddShow(int group, CBasePositionableObject *object, float delay);  // 0x85ecbc
+  void Start(int group, float speed, bool unused);  // 0x85ed44
+  int NewGroup() {
+    lastGroup = lastGroup < 0 ? 10000 : lastGroup + 1;
+    return lastGroup;
+  }
+  char pad0[0x28];
+  int lastGroup;                                   // +0x28
+  char pad2c[0x60 - 0x2c];
+};
+// What of the profile the screen reads and writes.
+struct SBloonvasionProgress {
+  char pad0[0x5b4];
+  int shownPrize;                                  // +0x5b4
+  int unused5b8;
+  int round;                                       // +0x5bc
 };
 
 // Names of the fonts the screen loads.
@@ -51,7 +74,7 @@ extern const std::string kBloonvasionFont4, kBloonvasionFont5, kBloonvasionFont6
 
 CBloonvasionScreen::CBloonvasionScreen(CGameSystemPointers *s)
     : CPopupScreenBase("CBloonvasionScreen", s), manager(s->bloonvasion), profile(s->profile), day(NULL), rewards(NULL),
-      clock(NULL), unknown450(NULL), unknown458(NULL), unknown460(NULL), clockEnd(0), unknown484(-1), unknown488(-1) {
+      clock(NULL), labelPlay(NULL), labelLeft(NULL), labelToday(NULL), clockEnd(0), unknown484(-1), unknown488(-1) {
   flags |= 8;
   unknown1fc = true;
   unknown1fd = true;
@@ -115,3 +138,47 @@ void CBloonvasionScreen::OnButton(CBaseButton *button, const SButtonEvent &event
 void CBloonvasionScreen::On(CBloonvasionEventChangedEvent *event, bool *stop) { Refresh(); }
 
 void CBloonvasionScreen::On(CBloonvasionDayChangedEvent *event, bool *stop) { Refresh(); }
+
+void CBloonvasionScreen::UpdateTimes() {
+  labelLeft->SetText(StringHelper::Format(loc->GetText(3014, 0), manager->GetTimeLeftText().c_str()));
+  if (manager->GetSecondsLeft() == manager->GetSecondsLeftToday()) {
+    labelToday->visible = false;
+  } else {
+    labelToday->visible = true;
+    labelToday->SetText(StringHelper::Format(loc->GetText(2994, 0), manager->GetTimeLeftTodayText().c_str()));
+  }
+  if (manager->GetSecondsToNextTry() > 0) {
+    labelPlay->SetScale(0.7f, 0.7f);
+    labelPlay->SetText(StringHelper::Format(loc->GetText(2997, 0), manager->GetTimeToNextTryText().c_str()));
+  } else {
+    labelPlay->SetScale(1, 1);
+    labelPlay->SetText(loc->GetText(61, 0));
+  }
+}
+
+void CBloonvasionScreen::UpdateButtons() {
+  clock->animation->SetTime(0, true);
+  clock->animation->StopAll();
+  SBloonvasionProgress *progress = reinterpret_cast<SBloonvasionProgress *>(profile);
+  int shown = progress->shownPrize;
+  int prize = manager->GetDay(progress->round);
+  float step = clock->animation->length / 7;
+  float from = std::min(step * (float)(shown + 1), clock->animation->length);
+  clockEnd = std::min(step * (float)(prize + 1), clock->animation->length);
+  clock->animation->SetTime(from, false);
+  if (unknown488 >= 0) helper->Remove(unknown488);
+  unknown488 = helper->NewGroup();
+  float delay = 0.5f;
+  for (unsigned i = 0; i < std::min<size_t>(icons.size(), prize + 1); ++i) {
+    if ((unsigned)(shown + 1) <= i) {
+      helper->AddShow(unknown488, icons[i], delay);
+      helper->AddScale(unknown488, icons[i], 0.25f, delay, Vec2(0, 0), Vec2(1, 1), (TRANSITION_TYPE)5, true);
+      helper->AddSpriteAlpha(unknown488, icons[i], 0.25f, delay, true, (TRANSITION_TYPE)0, true);
+      delay += 0.4f;
+    } else {
+      icons[i]->visible = true;
+    }
+  }
+  helper->Start(unknown488, 1, false);
+  progress->shownPrize = prize;
+}

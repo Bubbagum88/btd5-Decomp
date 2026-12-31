@@ -349,8 +349,8 @@ public:
   class CPlayerProfile *profile;                   // +0x430
   CBasePositionableObject *day, *rewards;          // +0x438
   SBloonvasionClock *clock;                        // +0x448
-  void *unknown450, *unknown458, *unknown460;
-  std::vector<void *> unknown468;                  // +0x468
+  CTextObject *labelPlay, *labelLeft, *labelToday;  // +0x450, the names are guesses
+  std::vector<CSprite *> icons;                    // +0x468
   float clockEnd;                                  // +0x480, name is a guess
   int unknown484, unknown488;
 };
