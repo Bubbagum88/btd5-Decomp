@@ -82,3 +82,7 @@ All derive from `CPopupScreenBase` (`src/coop/popup.h`) and pass every button on
   `CFakeSubscriptions` GetRewards (0x413ec0, name read from the symbol) and a button with text 0xb98. The button, the
   "Close" button and Back all confirm the rewards (0x4141b8), close the pop-up and clear the input. Back does nothing
   while a child screen is open.
+* `CEveryplayPopup` 0x6475b8: swaps textures around the Everyplay video overlay. Show 0x6475e4 pauses the music. Update
+  0x6475fc: a touch hides and stops a busy overlay. Once it is not busy and Show was called, it first unloads the listed
+  textures, prepares and opens the overlay and clears the input; on later updates it loads the textures again, and when all
+  are in (state 3) it marks itself done and resumes the music.

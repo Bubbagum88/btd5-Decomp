@@ -6196,3 +6196,9 @@ addr,name,level
 0x648ea4,CFakeSubscriptionAwardScreen::OnButton,documented
 0x648f90,CFakeSubscriptionAwardScreen::OnChildScreen,documented
 0x6488b4,CFakeSubscriptionAwardScreen::AddRewards,documented
+0x6475b8,CEveryplayPopup::CEveryplayPopup,documented
+0x6475d4,IEveryplayListener::~IEveryplayListener,documented
+0x6475d8,CEveryplayPopup::~CEveryplayPopup,documented
+0x6475dc,CEveryplayPopup::IsDone,documented
+0x6475e4,CEveryplayPopup::Show,documented
+0x6475fc,CEveryplayPopup::Update,documented
