@@ -15,6 +15,7 @@
 // MATCH 0x6b6998 _ZN10CShopPopUp10LoadAssetsEv
 // MATCH 0x6b6bbc _ZN10CShopPopUp4InitEP11IScreenData
 // NEAR  0x6b73b0 _ZN10CShopPopUp17CreateCashDisplayEv
+// NEAR  0x6bc02c _ZN10CShopPopUp18CreateTokenDisplayEv
 // MATCH 0x6be21c _ZN10CShopPopUp4DrawEv
 // MATCH 0x6be324 _ZN10CShopPopUp11UpdateInputERKf
 // MATCH 0x6be328 _ZN10CShopPopUp6UpdateERKf
@@ -64,6 +65,8 @@
 #include "../constants/social_urls.h"
 #include "../constants/sound_names.h"
 #include "../bloon/json_reader.h"
+#include "../bloon/json_wrapper.h"
+#include "../profile/store_items.h"
 #include "../hud/assert_reporter.h"
 #include "../hud/font.h"
 #include "../hud/info_box_pop_up.h"
@@ -89,6 +92,19 @@ public:
 extern const CColour kColourCode;                  // 0xb85218, name from the co-op screens
 extern const CColour kColourShopPrice;             // 0xb85210, the name is a guess
 extern const CColour kColourCash;                  // 0xb851f8, the name is a guess
+std::string GetStoreName();                        // 0x8b4710
+const SStoreItem *FindStoreItem(const std::string &id);  // 0x4766ec
+struct SProductInfo {                              // what the store says of a product
+  char pad0[0x48];
+  std::string price;                               // +0x48
+};
+class CMultipliers {                               // the whole class is in event
+public:
+  static CMultipliers *Get();                      // 0x435530
+  float Find(int kind);                            // 0x43594c
+};
+extern const CColour kColourTokens;                // 0xb851ec
+extern const CColour kColourButton;                // 0xb8521c
 class CPlayerProfileV1 {                           // the whole class is in profile
 public:
   bool SpendMonkeyMoney(unsigned amount, const std::string &description, const std::string &map);  // 0x4a5930
@@ -376,6 +392,99 @@ void CShopPopUp::SetState(int state) {
 }
 
 // Not exact yet: the two button styles share a stack slot here and not in the original, so it is 12 bytes short.
+void CShopPopUp::CreateTokenDisplay() {
+  CJSONWrapper json(files);
+  json_spirit::mObject object = json.ReadObject("Assets/JSON/ScreenDefinitions/MainMenu/PremiumShop.json");
+  JSON_PropertyReader reader;
+  reader.SetObject(object);
+  json_spirit::mArray premiums;
+  reader.Read(premiums, "Premiums");
+  layout.at = Vec2(-60, 0);
+  layout.cell = Vec2(220, 90);
+  layout.columns = 2;
+  style.sheet = "newshared";
+  style.font = unknown468;
+  style.unknown58 = 130;
+  style.textAt = Vec2(40, 0);
+  style.unknown5c = 1;
+  style.unknown60 = 4;
+  style.colour = kColourTokens;
+  std::vector<CShopPopUpButton *> buttons;
+  for (unsigned i = 0; i < premiums.size(); ++i) {
+    reader.SetArray(premiums);
+    json_spirit::mObject premium;
+    reader.ReadElement(premium, i);
+    reader.SetObject(premium);
+    std::string type;
+    if (!reader.TryRead(type, "ProductType") || type != "Token") continue;
+    std::string icon;
+    reader.Read(icon, "PopupIcon");
+    std::string id;
+    reader.Read(id, "Type");
+    if (std::find(unknown488.begin(), unknown488.end(), id) != unknown488.end()) continue;
+    int total;
+    reader.Read(total, "TotalEnclosed");
+    int bonus = 0;
+    reader.TryRead(bonus, "BonusEnclosed");
+    std::string displayName;
+    reader.Read(displayName, "BackupDisplayName");
+    std::string title = loc->GetText(displayName + "_short", 0);
+    std::string descriptionKey;
+    std::string description;
+    reader.Read(descriptionKey, "BackupDescription");
+    if (descriptionKey == "TokenValue") {
+      if (bonus == 0)
+        description = StringHelper::Format(systems->loc->GetText(1352, 0), FormatNumber(total, loc->GetText(2, 0)).c_str());
+      else
+        description = StringHelper::Format(systems->loc->GetText(1353, 0), FormatNumber(total, loc->GetText(2, 0)).c_str(),
+                                           FormatNumber(bonus, loc->GetText(2, 0)).c_str());
+    } else if (!descriptionKey.empty()) {
+      description = loc->GetText(descriptionKey, 0);
+    }
+    bool activeIfNoSKU = false;
+    reader.TryRead(activeIfNoSKU, "ActiveIfNoSKU");
+    if (!unknown449 && !activeIfNoSKU) continue;
+    std::string price;
+    reader.Read(price, "BackupPrice");
+    json_spirit::mObject platform;
+    if (reader.TryRead(platform, GetStoreName())) {
+      reader.SetObject(platform);
+      reader.TryRead(price, "BackupPrice");
+      reader.SetObject(premium);
+    }
+    std::string number = FormatNumber(CMultipliers::Get()->Find(111) * total, loc->GetText(2, 0));
+    const SStoreItem *info = FindStoreItem(id);
+    if (!info)
+      NKAssertReporter::Instance().Report("Game/Screens/Generic/Menu/ShopPopUp.cpp", "void CShopPopUp::CreateTokenDisplay()",
+                                          1017, "Unkown product info id for type: %s", id.c_str());
+    std::string sku = info->sku;
+    CShopPopUpButton *button = new CShopPopUpButton(
+        input, this, type, textures->GetSpriteInfoPtr("newshared", "newshared_button"),
+        textures->GetSpriteInfoPtr("shared_sheet", icon), CMainButton::SStyle(style), type, sku, title, displayName, description,
+        number + " " + loc->GetText(420, 0), number + " " + loc->GetText(420, 0), activeIfNoSKU);
+    button->unknown398 = price;
+    buttons.push_back(button);
+    CTextObject *amount = button->AddText(unknown478, number, Vec2(0, 38), kColourTokens);
+    amount->SetAnchors(0, 3);
+    SProductInfo *product = store->Find(info->sku);
+    if (product) button->unknown398 = product->price;
+    CTextObject *cost = button->AddText(
+        unknown468, StringHelper::Format(systems->loc->GetText(339, 0), "", button->unknown398.c_str()), Vec2(40, 20),
+        kColourButton);
+    cost->SetAnchors(1, 0);
+  }
+  if (buttons.size() > 4) {
+    for (unsigned long i = 0; i < buttons.size(); ++i)
+      if (buttons[i]->unknown3b0) AddRow(buttons[i], unknown228);
+  } else {
+    for (unsigned long i = 0; i < buttons.size(); ++i) AddRow(buttons[i], unknown228);
+  }
+  Layout();
+  moneyButton = AddTokensButton(this, false, 1);
+  AddCorner("pile_of_tokens", "pile_of_tokens", 2, 1, 1, 0);
+  AddCorner("pile_of_tokens", "pile_of_tokens", 3, 1, 1, 1);
+}
+
 void CShopPopUp::CreateCashDisplay() {
   titleColour = kColourPlayer;
   layout.at = Vec2(-60, -20);
