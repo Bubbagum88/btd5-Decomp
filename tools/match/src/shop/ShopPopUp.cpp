@@ -15,6 +15,7 @@
 // MATCH 0x6b6998 _ZN10CShopPopUp10LoadAssetsEv
 // MATCH 0x6b6bbc _ZN10CShopPopUp4InitEP11IScreenData
 // NEAR  0x6b73b0 _ZN10CShopPopUp17CreateCashDisplayEv
+// NEAR  0x6b8ccc _ZN10CShopPopUp24CreateMonkeyMoneyDisplayEv
 // NEAR  0x6bc02c _ZN10CShopPopUp18CreateTokenDisplayEv
 // MATCH 0x6be21c _ZN10CShopPopUp4DrawEv
 // MATCH 0x6be324 _ZN10CShopPopUp11UpdateInputERKf
@@ -98,10 +99,20 @@ struct SProductInfo {                              // what the store says of a p
   char pad0[0x48];
   std::string price;                               // +0x48
 };
+struct SMultiplier {                               // of a sale; the whole struct is in the main menu
+  char pad0[0x70];
+  std::vector<std::string> products;               // +0x70
+};
 class CMultipliers {                               // the whole class is in event
 public:
   static CMultipliers *Get();                      // 0x435530
   float Find(int kind);                            // 0x43594c
+  SMultiplier *FindSale(int kind);                 // 0x43809c, name is a guess
+};
+class CEarnMonkeyMoneyButton : public CSpriteButton {
+public:
+  CEarnMonkeyMoneyButton(float x, float y, CGameSystemPointers *systems, const std::string &text, SSpriteInfo *info);  // 0x4e57e4
+  char pad[0x2b8 - sizeof(CSpriteButton)];
 };
 extern const CColour kColourTokens;                // 0xb851ec
 extern const CColour kColourButton;                // 0xb8521c
@@ -392,6 +403,166 @@ void CShopPopUp::SetState(int state) {
 }
 
 // Not exact yet: the two button styles share a stack slot here and not in the original, so it is 12 bytes short.
+void CShopPopUp::CreateMonkeyMoneyDisplay() {
+  Observe(systems->events);
+  CJSONWrapper json(files);
+  json_spirit::mObject object = json.ReadObject("Assets/JSON/ScreenDefinitions/MainMenu/PremiumShop.json");
+  JSON_PropertyReader reader;
+  reader.SetObject(object);
+  json_spirit::mArray premiums;
+  reader.Read(premiums, "Premiums");
+  CBaseScreen *game = screens->Find("GameScreen");
+  bool noEarning = game && reinterpret_cast<const char *>(deviceInfo)[0x10f];
+  layout.at = Vec2(-60, 0);
+  layout.cell = Vec2(220, 90);
+  layout.columns = 2;
+  titleColour = kColourGreen;
+  style.font = unknown468;
+  style.textAt = Vec2(40, 0);
+  style.unknown58 = 130;
+  style.unknown5c = 1;
+  style.unknown60 = 4;
+  style.colour = kColourShopPrice;
+  style.sheet = "newshared";
+  if (!noEarning) layout.at.y += -15.0f;
+  std::vector<CShopPopUpButton *> buttons;
+  std::vector<std::string> saleIds;
+  SMultiplier *sale = CMultipliers::Get()->FindSale(113);
+  if (sale) saleIds = sale->products;
+  bool anySale = false;
+  for (unsigned i = 0; i < premiums.size(); ++i) {
+    reader.SetArray(premiums);
+    json_spirit::mObject premium;
+    reader.ReadElement(premium, i);
+    reader.SetObject(premium);
+    std::string type;
+    if (!reader.TryRead(type, "ProductType") || type != "MonkeyMoney") continue;
+    std::string icon, id, originalId, displayName, title, descriptionKey, description, price;
+    int total;
+    int bonus = 0;
+    bool activeIfNoSKU = false;
+    reader.Read(icon, "PopupIcon");
+    reader.Read(id, "Type");
+    originalId = id;
+    if (std::find(unknown488.begin(), unknown488.end(), id) != unknown488.end()) continue;
+    bool onSale = false;
+    if (!saleIds.empty() && std::find(saleIds.begin(), saleIds.end(), std::string(id)) != saleIds.end()) {
+      id.append("Sale");
+      onSale = true;
+      anySale = true;
+    }
+    reader.Read(total, "TotalEnclosed");
+    reader.TryRead(bonus, "BonusEnclosed");
+    reader.Read(displayName, "BackupDisplayName");
+    title = loc->GetText(displayName + "_short", 0);
+    reader.Read(descriptionKey, "BackupDescription");
+    if (descriptionKey == "MonkeyMoneyValue") {
+      if (bonus == 0)
+        description = StringHelper::Format(systems->loc->GetText(1350, 0), FormatNumber(total, loc->GetText(2, 0)).c_str());
+      else
+        description = StringHelper::Format(systems->loc->GetText(1351, 0), FormatNumber(total, loc->GetText(2, 0)).c_str(),
+                                           FormatNumber(bonus, loc->GetText(2, 0)).c_str());
+    } else if (!descriptionKey.empty()) {
+      description = loc->GetText(descriptionKey, 0);
+    }
+    reader.TryRead(activeIfNoSKU, "ActiveIfNoSKU");
+    if (!unknown449 && !activeIfNoSKU) continue;
+    reader.Read(price, "BackupPrice");
+    json_spirit::mObject platform;
+    if (reader.TryRead(platform, GetStoreName())) {
+      reader.SetObject(platform);
+      reader.TryRead(price, "BackupPrice");
+      reader.SetObject(premium);
+    }
+    std::string number = FormatNumber(CMultipliers::Get()->Find(101) * total, loc->GetText(2, 0));
+    std::string plain = FormatNumber(total, loc->GetText(2, 0));
+    const SStoreItem *info = FindStoreItem(id);
+    if (!info)
+      NKAssertReporter::Instance().Report("Game/Screens/Generic/Menu/ShopPopUp.cpp",
+                                          "void CShopPopUp::CreateMonkeyMoneyDisplay()", 730,
+                                          "Unkown product info id for type: %s", id.c_str());
+    const SStoreItem *original = originalId == id ? info : FindStoreItem(originalId);
+    std::string sku = info->sku;
+    CShopPopUpButton *button = new CShopPopUpButton(
+        input, this, type, textures->GetSpriteInfoPtr("newshared", "newshared_button"),
+        textures->GetSpriteInfoPtr("shared_sheet", icon), CMainButton::SStyle(style), type, sku, title, displayName, description,
+        number + " " + loc->GetText(418, 0), number + " " + loc->GetText(419, 0), activeIfNoSKU);
+    button->unknown398 = price;
+    reinterpret_cast<char *>(button)[0x121] = 1;
+    buttons.push_back(button);
+    CTextObject *amount = button->AddText(unknown478, "$" + plain, Vec2(0, 32), kColourGreen);
+    amount->SetAnchors(0, 3);
+    amount->SetScale(Vec2(0.84f, 0.84f));
+    SProductInfo *product = store->Find(info->sku);
+    if (product) button->unknown398 = product->price;
+    std::string originalPrice = product->price;
+    if (original) {
+      SProductInfo *before = store->Find(original->sku);
+      if (before) originalPrice = before->price;
+    }
+    CTextObject *buy = button->AddText(unknown468, systems->loc->GetText(279, 0), Vec2(40, 20), kColourButton);
+    buy->SetAnchors(1, 0);
+    buy->RefreshVertices();
+    CTextObject *cost = button->AddText(unknown468, button->unknown398.c_str(),
+                                        Vec2(buy->GetScaledWidth() + 4 + 40, 20), kColourButton);
+    cost->SetAnchors(1, 0);
+    if (onSale) {
+      cost->MoveYBy(8);
+      CTextObject *old = button->AddText(unknown468, originalPrice, Vec2(buy->GetScaledWidth() + 4 + 40, 12), kColourButton);
+      old->SetAnchors(1, 0);
+      old->RefreshVertices();
+      CSprite *stroke = new CSprite(old->GetScaledHalfWidth(), 0,
+                                    textures->GetSpriteInfoPtr("premium_store_building", "price_stroke"), false);
+      stroke->SetParent(old);
+      CSprite *banner = new CSprite(0, 0, textures->GetSpriteInfoPtr("newshared", "sale_banner_rounded"), false);
+      banner->SetParent(button);
+    }
+  }
+  if (buttons.size() > 4) {
+    for (unsigned long i = 0; i < buttons.size(); ++i)
+      if (buttons[i]->unknown3b0) AddRow(buttons[i], unknown228);
+  } else {
+    for (unsigned long i = 0; i < buttons.size(); ++i) AddRow(buttons[i], unknown228);
+  }
+  Layout();
+  if (static_cast<int>(CMultipliers::Get()->Find(101)) >= 2) {
+    CBasePositionableObject *row = MakeSection(0, Vec2(0, -100));
+    CTextObject *text = new CTextObject(Vec2(0, -20), fonts->GetFont("oetztype_30_black_stroke"), loc->GetText(421, 0));
+    text->SetParent(row);
+    text->SetColour(kColourPlayer, 0);
+    text->SetScale(Vec2(0.8f, 0.8f));
+    text->RefreshVertices();
+    row->SetParent(content);
+    AddOnTop(row, 0, true, 1);
+  } else if (anySale) {
+    CBasePositionableObject *bar = new CBasePositionableObject;
+    bar->MoveTo(Vec2(0, -118));
+    CSprite *banner = new CSprite(0, 0, textures->GetSpriteInfoPtr("shared_sheet", "popup_sale_banner"), false);
+    banner->SetParent(bar);
+    AddOnTop(bar, 0, true, 1);
+  }
+  if (!noEarning) {
+    CScreen *screen = CScreen::Instance();
+    Vec2 at = RoundToInteger(Vec2(0, screen->height / 2 + screen->height / -10 - 10));
+    CEarnMonkeyMoneyButton *earn = new CEarnMonkeyMoneyButton(
+        at.x, at.y, systems, loc->GetText(422, 0), textures->GetSpriteInfoPtr("shared_sheet", "earn_monkey_money_icon"));
+    unknown450 = earn;
+    CCompoundSprite *flare = new CCompoundSprite(
+        unknown450->GetPosition(), textures->GetCompoundSprite("Assets/JSON/UILayout/", "spinning_flare.json", true), 0);
+    unknown458 = flare;
+    unknown458->SetScale(Vec2(0.5f, 0.5f));
+    unknown458->SetAlpha(0.5f, 4);
+    flare->timeline->Loop(false);
+    CBasePositionableObject *group = new CBasePositionableObject;
+    group->AddChild(unknown458);
+    group->AddChild(unknown450);
+    AddOnTop(group, content, true, 0);
+  }
+  moneyButton = AddMoneyButton(this, false, "MonkeyMoney", true);
+  AddCorner("pile_of_cash", "pile_of_cash", 2, 1, 1, 0);
+  AddCorner("pile_of_cash", "pile_of_cash", 3, 1, 1, 1);
+}
+
 void CShopPopUp::CreateTokenDisplay() {
   CJSONWrapper json(files);
   json_spirit::mObject object = json.ReadObject("Assets/JSON/ScreenDefinitions/MainMenu/PremiumShop.json");
