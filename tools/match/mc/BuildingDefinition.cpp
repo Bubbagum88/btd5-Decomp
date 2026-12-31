@@ -4,7 +4,7 @@
 // MATCH 0x787798 _Z22DecorationCategoryText19eDecorationCategory
 // MATCH 0x788234 _Z18BuildingNameFromIdRKj
 // MATCH 0x786c44 _ZNK19CBuildingDefinition10AllowsTileEPK5CTile
-// MATCH 0x786f60 _ZNK19CBuildingDefinition10HasTerrainEPK5CTileRKP9CTileGrid
+// MATCH 0x786f60 _ZNK19CBuildingDefinition10HasTerrainEPK5CTileN5boost10shared_ptrI15MonkeyCityWorldEE
 // MATCH 0x786304 _ZN19CBuildingDefinitionC1Ev
 // MATCH 0x7873f4 _ZNK19CBuildingDefinition14TowerNameCountEv
 // MATCH 0x787520 _ZNK19CBuildingDefinition16RequirementCountEv
@@ -48,7 +48,7 @@ bool CBuildingDefinition::AllowsTile(const CTile *tile) const {
   return std::find(disallowTerrain.begin(), disallowTerrain.end(), name) == disallowTerrain.end();
 }
 
-bool CBuildingDefinition::HasTerrain(const CTile *tile, CTileGrid *const &grid) const {
+bool CBuildingDefinition::HasTerrain(const CTile *tile, boost::shared_ptr<MonkeyCityWorld> grid) const {
   if (!tile) return false;
   if (terrain.empty()) return false;
   if (std::find(terrain.begin(), terrain.end(), "WaterEdge") != terrain.end()) {

@@ -14,6 +14,8 @@ public:
   void Setup(CGameSystemPointers *systems);        // 0x415aa4
   void SetOn(bool on);                             // 0x415b5c, also in the profile
   void Play(std::string file);                     // 0x415f10
+  void Push();                                     // 0x41603c, name is a guess
+  void Pop();                                      // 0x416048
   bool IsOn() const { return isOn; }
   char pad0[0x10];
   bool isOn;                                       // +0x10
