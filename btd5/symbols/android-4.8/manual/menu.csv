@@ -472,3 +472,11 @@ addr,name,level
 0x6ce3cc,CSpecialtiesScreen::OnChildScreen,documented
 0x6ce3f4,CSpecialtiesScreen::SetState,documented
 0x6ce430,CSpecialtiesScreen::OnRefresh,documented
+0x6cd0f8,CSpecialtiesScreen::OnButton,documented
+0x6cd654,CSpecialtyCard::IsLand,documented
+0x6cd6b0,CSpecialtiesScreen::NotEnoughMoney,documented
+0x6cd6c0,CSpecialtiesScreen::Buy,documented
+0x6cda18,CSpecialtiesScreen::UpdateCardStates,documented
+0x6cdabc,CSpecialtiesScreen::UpdateLocks,documented
+0x6cdc48,CSpecialtiesScreen::ToggleUpgrade,documented
+0x6cdcfc,CSpecialtiesScreen::UpdateCards,documented
