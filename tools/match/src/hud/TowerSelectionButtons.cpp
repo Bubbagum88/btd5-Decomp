@@ -123,7 +123,7 @@ CTowerSelectionButtons::~CTowerSelectionButtons() {
 
 void CTowerSelectionButtons::Update(const float &dt) {
   if (freeOwned) {
-    int count = 0;
+    unsigned count = 0;
     if (systems && systems->profile && systems->mode->unknown80 != 3) count = systems->profile->CountFreeTowers(type);
     if (count) {
       freeOwned->SetText(StringHelper::Format("%u", count));
@@ -133,7 +133,7 @@ void CTowerSelectionButtons::Update(const float &dt) {
     }
   }
   if (freeHere) {
-    int count = 0;
+    unsigned count = 0;
     if (systems && systems->mode && systems->mode->unknown80 != 3) count = systems->mode->CountFreeTowers(type);
     if (count) {
       freeHere->SetText(StringHelper::Format("%u", count));

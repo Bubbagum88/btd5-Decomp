@@ -888,7 +888,7 @@ void CTowerUpgradeScreen_Phone::UpdateSellText() {
   int rounds = systems->rules->roundsToLive;
   if (rounds != -1) {
     sellText->SetAnchors(1, 0);
-    sellText->SetText(StringHelper::Format("%d", rounds - tower->roundsLived));
+    sellText->SetText(StringHelper::Format("%d", (unsigned)(rounds - tower->roundsLived)));
     sellText->SetColour(CColour(255, 255, 255, 255), 0);
   } else {
     bool canSell = tower->CanSell();
@@ -1141,7 +1141,7 @@ void CTowerUpgradeScreen_Phone::ShowPops() {
   DELETE(unknown410)
   DELETE(balanceText)
   SetupSprite(&popsIcon, &root, Vec2(-15, 71), "in_game_hud", "pops_icon", 2, 4);
-  std::string text = tower ? StringHelper::Format("%lu", tower->GetPops()) : "0";
+  std::string text = tower ? StringHelper::Format("%lu", (unsigned)tower->GetPops()) : "0";
   SetupFontObject(&popsText, &textRoot, blackFont, Vec2(-25, 71), 2, 3, text, CColour(255, 255, 255, 255));
 }
 
