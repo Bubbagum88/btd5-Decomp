@@ -39,3 +39,8 @@ that order, redrawn until it differs from the earlier picks. The fourth pick is 
 ## Game setup (`0x63cd04`)
 Loads `Default/Default.mode`, `Maps/<map>.mode`, `Difficulty/<difficulty>.mode` and
 `Modes/Challenge<difficulty>.mode`, in that order.
+
+## Wheel data (`0x6380a0`)
+`Assets/JSON/tracklist.json`: `Size` is the picture's width and height, `DifficultyColours` one colour per list, and
+each entry of `Tracks` gives the list (0 to 4), the map and, as its sixth element, the map's flag. `ice_flow` and
+`challenger_deep` are left out until tower `0x800000` has been seen.

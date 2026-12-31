@@ -2,6 +2,7 @@
 // or a new one is bought with Monkey Money.
 // NEAR 0x63c738 _ZN21CDailyChallengeScreen2OnEP19CMonkeyMoneyUpdatedPb
 // NEAR 0x6359c4 _ZN21CDailyChallengeScreen4InitEP11IScreenData
+// NEAR 0x6380a0 _ZN21CDailyChallengeScreen9LoadWheelEv
 // NEAR 0x638fe8 _ZN21CDailyChallengeScreen9FillWheelEv
 // MATCH 0x635370 _ZN21CDailyChallengeScreenC2EP19CGameSystemPointers
 // MATCH 0x635564 _ZNSt6__ndk16vectorI11SWheelEntryNS_9allocatorIS1_EEED2Ev
@@ -33,6 +34,7 @@
 // MATCH 0x63d72c _ZN9CObserverI19CMonkeyMoneyUpdatedED2Ev
 // MATCH 0x63d768 _ZN9CObserverI19CMonkeyMoneyUpdatedED0Ev
 // MATCH 0x63d7a4 _ZN9CObserverI19CMonkeyMoneyUpdatedE2OnEPS0_Pb
+// MATCH 0x63d7b0 _ZNSt6__ndk16vectorI11SWheelEntryNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
 // MATCH 0x63d904 _ZNSt6__ndk114__split_bufferI11SWheelEntryRNS_9allocatorIS1_EEED2Ev
 // MATCH 0x63d968 _ZNSt6__ndk16vectorI11SWheelEntryNS_9allocatorIS1_EEE6assignIPS1_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsIS8_E9referenceEEE5valueEvE4typeES8_S8_
 #include "../constants/log_channels.h"
@@ -44,6 +46,8 @@
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 #include "menu.h"
 #include "string_helper.h"
+#include "json_wrapper.h"
+#include "json_read.h"
 #include "analytics.h"
 #include <boost/random/linear_congruential.hpp>
 #include "main_menu.h"
@@ -80,6 +84,7 @@ public:
   void PickMap();                                  // 0x638930
   void StartConfetti();                            // 0x63d588
   void CreatePacket();                             // 0x63cd04
+  void LoadWheel();                                // 0x6380a0
   void FillWheel();                                // 0x638fe8
   bool IsCheap(unsigned long type, const CTowerFactory::Info *info);  // 0x63d344
   void CloseMenu(int how);                         // 0x63b570
@@ -102,7 +107,7 @@ public:
   unsigned respinCost;                             // +0x268
   std::vector<SWheelEntry> entries[5];               // +0x270, probably one per difficulty
   Vec2 thumbSize;                                  // +0x2e8
-  std::vector<float> colours;                      // +0x2f0, red, green and blue of each difficulty
+  std::vector<Vec3> colours;                       // +0x2f0, red, green and blue of each difficulty
   CBasePositionableObject *root;                   // +0x308
   CCompoundSprite *wheelBack;                      // +0x310
   CCompoundSpriteButton *door, *question;          // +0x318
@@ -347,8 +352,59 @@ bool CDailyChallengeScreen::IsCheap(unsigned long type, const CTowerFactory::Inf
   return price <= 650;
 }
 
+
 static const unsigned long kSpecialTower = 0x800000;  // at 0x251280, only offered once it has been seen
 
+// Not exact: the same steps; the game calls one array destructor that is inlined here (116 bytes longer).
+void CDailyChallengeScreen::LoadWheel() {
+  json_spirit::mObject root = CJSONWrapper(files).ReadObject("Assets/JSON/tracklist.json");
+  JSON_PropertyReader reader;
+  reader.SetObject(root);
+  json_spirit::mArray size;
+  reader.Read(size, "Size");
+  reader.SetArray(size);
+  int width, height;
+  reader.ReadElement(width, 0);
+  reader.ReadElement(height, 1);
+  thumbSize.x = width;
+  thumbSize.y = height;
+  reader.SetObject(root);
+  json_spirit::mArray all;
+  reader.Read(all, "DifficultyColours");
+  reader.SetArray(all);
+  for (size_t i = 0; i < all.size(); i++) {
+    reader.SetArray(all);
+    json_spirit::mArray colour;
+    reader.ReadElement(colour, i);
+    reader.SetArray(colour);
+    Vec3 rgb(0, 0, 0);
+    reader.ReadElement(rgb.x, 0);
+    reader.ReadElement(rgb.y, 1);
+    reader.ReadElement(rgb.z, 2);
+    colours.push_back(rgb);
+  }
+  reader.SetObject(root);
+  json_spirit::mArray tracks;
+  reader.Read(tracks, "Tracks");
+  for (size_t i = 0; i < tracks.size(); i++) {
+    reader.SetArray(tracks);
+    json_spirit::mArray track;
+    reader.ReadElement(track, i);
+    reader.SetArray(track);
+    int difficulty;
+    std::string name;
+    bool flag;
+    reader.ReadElement(difficulty, 0);
+    reader.ReadElement(name, 1);
+    reader.ReadElement(flag, 5);
+    if (difficulty < 5) {
+      if ((name == "ice_flow" || name == "challenger_deep") && !systems->profile->HasSeenTower(kSpecialTower)) continue;
+      entries[difficulty].push_back(SWheelEntry{name, flag});
+    }
+  }
+}
+
+// Not exact: the same steps; the game lays out the category branches and registers differently (92 bytes shorter).
 void CDailyChallengeScreen::FillWheel() {
   CreatePacket();
   std::vector<unsigned long> cheap, camo, lead, other;
@@ -419,6 +475,7 @@ void CDailyChallengeScreen::Play() {
   screens->Add(new CTransitionScreen(systems), &data, -1, 0);
 }
 
+// Not exact: all instructions but the order of two clean-up blocks.
 void CDailyChallengeScreen::PickMap() {
   std::vector<SWheelEntry> list;
   switch (difficulty) {
@@ -450,19 +507,19 @@ void CDailyChallengeScreen::PickMap() {
   }
   float r, g, b;
   switch (difficulty) {
-  case 0: r = colours[0], g = colours[1], b = colours[2]; break;
-  case 1: r = colours[3], g = colours[4], b = colours[5]; break;
+  case 0: r = colours[0].x, g = colours[0].y, b = colours[0].z; break;
+  case 1: r = colours[1].x, g = colours[1].y, b = colours[1].z; break;
   case 2:
     if (index < entries[1].size())
-      r = colours[3], g = colours[4], b = colours[5];
+      r = colours[1].x, g = colours[1].y, b = colours[1].z;
     else
-      r = colours[6], g = colours[7], b = colours[8];
+      r = colours[2].x, g = colours[2].y, b = colours[2].z;
     break;
   case 3:
     if (index < entries[2].size())
-      r = colours[6], g = colours[7], b = colours[8];
+      r = colours[2].x, g = colours[2].y, b = colours[2].z;
     else
-      r = colours[9], g = colours[10], b = colours[11];
+      r = colours[3].x, g = colours[3].y, b = colours[3].z;
     break;
   default:
     r = 0, g = 0, b = 0;

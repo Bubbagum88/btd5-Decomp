@@ -6171,3 +6171,4 @@ addr,name,level
 0x638fe8,CDailyChallengeScreen::FillWheel,documented
 0x63d344,CDailyChallengeScreen::IsCheap,documented
 0x63cd04,CDailyChallengeScreen::CreatePacket,documented
+0x6380a0,CDailyChallengeScreen::LoadWheel,documented
