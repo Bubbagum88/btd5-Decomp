@@ -9,9 +9,11 @@
 
 struct Projectile;
 class CBloon;
-struct BloonDefinition {
+class CBloon;
+struct SBloonInfo {
   std::vector<std::string> children;  // what comes out
-  char pad18[0x20];
+  unsigned childStatuses;      // +0x18, kRegen and kCamo, for the children
+  char pad1c[0x1c];
   unsigned type;               // +0x38, one bit per type
   int rbe;                     // +0x3c
   char pad40[8];
@@ -22,7 +24,8 @@ struct BloonDefinition {
   char pad52[6];
   std::map<int, float> healthTimes;  // +0x58, place in the animation by health left
   std::map<int, CCompoundSprite *> damageSprites;  // +0x70, picture by health left
-  float health;                // +0x88
+  mutable float health;        // +0x88
+  CBloon *prototype;           // +0x90, bloons are copies of it
 };
 
 class CRoundManager {
@@ -35,11 +38,51 @@ class CBloonManager;
 class CWeaponTaskManager;
 class CWeaponFactory;
 
+class CBloon;
+class CFlagStringConvertor {
+public:
+  virtual ~CFlagStringConvertor();
+  std::string Name(int category, unsigned long flag) const;  // 0x69d620, 0 = bloons
+private:
+  char pad8[0x18];
+};
+// What the four boss abilities read from their JSON files.
+struct SBloonAbilityInfo {
+  int count;                           // how many times it is used over the life of the boss
+  std::vector<std::vector<int> > bloons;  // +0x8, by boss level: bloon types to spawn
+  std::vector<float> slowRadii;        // +0x20
+  std::vector<float> slowTimes;        // +0x38
+  std::vector<float> stunRadii;        // +0x50
+  std::vector<float> shields;          // +0x68
+};
+class CBloonAbilityFactory {
+public:
+  virtual ~CBloonAbilityFactory();
+  virtual void vf2();
+  virtual const SBloonAbilityInfo *Get(std::string file);
+  const SBloonAbilityInfo *GetInfo(unsigned type);         // 0x6c2cdc
+
+  char pad8[0x98];
+  CFlagStringConvertor names;                              // +0xa0
+};
+
 class CBloonFactory {
 public:
   virtual ~CBloonFactory();
   virtual void vf2();
-  virtual const BloonDefinition *Get(std::string type);
+  virtual const SBloonInfo *Get(std::string file);
+  virtual void vf4();
+  virtual CBloon *Instantiate(const SBloonInfo *info);     // 0x6c0704
+  virtual CBloon *SpawnCopy(const SBloonInfo *info);       // 0x6c1a48
+
+  const SBloonInfo *GetInfo(unsigned type);                // 0x6c2ae0, by flag
+  CBloon *Create(std::string file);                        // 0x6c2bb0
+  void AddAbilities(CBloon *bloon);                        // 0x6c20ac
+  void CreateChildren(const CBloon *bloon, std::vector<CBloon *> &out);  // 0x6c28c4
+
+  struct BattleSystems *systems;                           // +0x8
+  char pad10[0x90];
+  CFlagStringConvertor names;                              // +0xa0
 };
 
 struct BloonAbility {
@@ -52,13 +95,21 @@ class BloonAbilityList {
 public:
   std::vector<BloonAbility *> Get(int kind) const;  // 0x705e98
   void RemoveForBloon(CBloon *bloon);               // 0x705df0
+  void Add(class CBloonAbility *a) { abilities.push_back(a); }
+  virtual ~BloonAbilityList();
+  std::vector<class CBloonAbility *> abilities;     // +0x8
+};
+struct BattleMode {
+  char pad0[0x74];
+  int kind;                    // +0x74
 };
 struct BattleSystems {
   char pad0[8];
   CTextureManager *textures;   // +0x8
   char pad10[0x20];
   void *unknown30;
-  char pad38[0x90];
+  class CScreenManager *screens;  // +0x38
+  char pad40[0x88];
   CEventManager *events;       // +0xc8
   char padd0[0x10];
   CBloonManager *bloons;       // +0xe0
@@ -68,9 +119,15 @@ struct BattleSystems {
   char pad100[0x60];
   CWeaponFactory *weapons;     // +0x160
   CBloonFactory *bloonTypes;   // +0x168
-  char pad170[0x48];
+  char pad170[0x20];
+  CBloonAbilityFactory *abilityTypes;  // +0x190
+  char pad198[0x10];
+  struct Profile *profile;    // +0x1a8
+  struct BattleMode *mode;     // +0x1b0
   const CGameRules *rules;     // +0x1b8
-  char pad1c0[0x58];
+  char pad1c0[0x10];
+  class CTrackScreen *track;   // +0x1d0
+  char pad1d8[0x40];
   BloonAbilityList *abilities; // +0x218
 };
 
@@ -96,16 +153,19 @@ typedef boost::intrusive::list_base_hook<boost::intrusive::tag<SByDistanceListTa
 typedef boost::intrusive::list_base_hook<boost::intrusive::tag<SByStrengthListTag>,
                                          boost::intrusive::link_mode<boost::intrusive::auto_unlink> > ByStrengthHook;
 
-struct CHitList {
+template <int N> struct CIdRing {
   struct Pair { unsigned a, b; };
-  CHitList() : unknown0(), used() {}
+  CIdRing() : used() {}
   void Add(unsigned id) {
     ids[used.b] = id;
-    used.b = (used.b + 1) % 20;
-    used.a = used.a >= 20 ? 20 : used.a + 1;
+    used.b = (used.b + 1) % N;
+    used.a = used.a >= N ? N : used.a + 1;
   }
-  Pair unknown0;
-  unsigned ids[20];
+  void Add(const CIdRing &o) {
+    unsigned n = o.used.a;
+    for (unsigned i = 0; i < n; ++i) Add(o.ids[i]);
+  }
+  int ids[N];
   Pair used;                   // how many, and where the next one goes
 };
 
@@ -127,9 +187,19 @@ public:
   bool WasHitBy(const Projectile &p) const;
   bool WasHitBy(unsigned id) const;
   bool HasReachedEnd() const;
+  // Out of the way of the searches, until it is deleted.
+  void TakeOut() {
+    popped = true;
+    flag29a = true;
+    ByDistanceHook::unlink();
+    ByStrengthHook::unlink();
+  }
+  float GetRadius() const;                                     // 0x779c78, for projectiles
+  float GetTargetRadius() const;                               // 0x779c84, added to the range
   bool CanBeHit() const {
     return !state.frozen && state.canBeHit;
   }
+  bool IsInPlay() const { return !popped && CanBeHit(); }
   bool IsHidden() const;                                       // 0x77a624
   bool IsUnderBridge() const;                                  // 0x77a648
   void SetCash(const TowerModifiers &m);                       // 0x77a66c
@@ -145,21 +215,22 @@ public:
   void SetMoveState(int s) { moveState = s; }
   bool Has(unsigned flag) const { return statusFlags & flag; }
   bool IsImmune(unsigned flags) const { return statusImmunity & flags; }
+  bool HasAbility(int n) const { return abilities >> n & 1; }
   bool Regrows() const { return properties >> 1 & 1; }
   void SetDamageSprites(std::map<int, CCompoundSprite *> sprites) { damageSprites = sprites; }
   // Ends an effect at the next update.
   void ExpireStatus(unsigned flag);
 
   int id;                      // +0x1c8
-  char pad1cc[0x40];
-  CHitList hitBy;              // +0x20c, ids of the last projectiles
+  CIdRing<16> ancestors;       // +0x1cc
+  CIdRing<20> hitBy;           // +0x214, ids of the last projectiles
   int unknown26c;
-  const BloonDefinition *def;  // +0x270
+  const SBloonInfo *def;  // +0x270
   unsigned regrowType;         // +0x278, type to grow back to, 0 = none
   unsigned statusFlags;        // +0x27c
   unsigned statusImmunity;     // +0x280
   unsigned damageImmunity;     // +0x284
-  int unknown288;
+  unsigned abilities;          // +0x288, of bosses: 1 spawns bloons, 2 stuns towers, 4 slows them, 8 shield
   int moveState;               // +0x28c
   unsigned properties;         // +0x290, kBloonCamo, kBloonRegrow
   BloonState state;            // +0x294

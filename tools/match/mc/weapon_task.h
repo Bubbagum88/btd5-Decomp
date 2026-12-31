@@ -3,21 +3,12 @@
 #pragma once
 #include "status_effect.h"
 #include <boost/random/linear_congruential.hpp>
+#include <map>
 #include <set>
 #include <vector>
 
-// Where the shots of a CMultiFireTask come from and go.
-class CFirePattern {
-public:
-  virtual ~CFirePattern();
-  virtual CFirePattern *Clone() const;
-  virtual void vf3();
-  virtual void vf4();
-  virtual void Start(CWeaponTask *task, CBloon *bloon, Vec2 &at, Vec2 &direction);
-  virtual void Update(const float &dt);
-};
-
-enum { kProjectileTask = 0, kStatusEffectTask = 3 };
+class CWeaponTaskMovement;
+enum { kProjectileTask = 0, kDamageTask = 2, kStatusEffectTask = 3 };
 
 class CWeaponTask : public CBasePositionableObject {
 public:
@@ -26,12 +17,12 @@ public:
   virtual ~CWeaponTask();                          // 0xa428ac
   virtual void Update(const float &dt) {}
   virtual CWeaponTask *Clone() const = 0;          // slot 48
-  virtual void vf49() {}
+  virtual void SetDirection(Vec2 d) {}
   virtual Vec2 GetDirection() const { return Vec2(1, 0); }
   virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction) = 0;
   virtual void vf52() {}
   virtual void Finish() { done = true; }
-  virtual void vf54() {}
+  virtual void Arrive() {}
   virtual void Draw() {}
   virtual CBloon **GetTarget() { return 0; }
   virtual void SetUp(CWeaponTask *child);          // slot 57, 0xa42ba8
@@ -63,7 +54,7 @@ public:
     std::vector<int> unknown8;
   } unknown138;                       // +0x138
   BattleSystems *systems;             // +0x158
-  CFirePattern *pattern;              // +0x160
+  CWeaponTaskMovement *movement;              // +0x160
   TowerModifiers modifiers;           // +0x168
   bool canTargetCamo;                 // +0x188
 };
@@ -363,12 +354,72 @@ public:
   int timesLeft;                      // +0x1d8
 };
 
-class CProjectile : public CWeaponTask {
+// Class of the functions that all shots share; hits what is in its way.
+class CProjectile : public CWeaponTask,
+                    public CObserver<CRoundEndedEvent>,
+                    public CObserver<CTowerRemovedEvent> {
 public:
-  char pad18c[0x24];
+  CProjectile(Vec2 at, SSpriteInfo *info);         // 0xa3bea0
+  CProjectile(Vec2 at, SCompoundSpriteDef *def);   // 0xa3c134
+  CProjectile(Vec2 at, SCompoundSpriteDef *def, const Vec2 &topLeft, const Vec2 &bottomRight);  // 0xa3c3f0
+  virtual ~CProjectile();
+  virtual void Update(const float &dt);
+  virtual CWeaponTask *Clone() const;
+  virtual void SetDirection(Vec2 d);
+  virtual Vec2 GetDirection() const;
+  virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);
+  virtual void Finish();
+  virtual void Arrive();
+  virtual void Draw();
+  virtual CBloon **GetTarget();
+  virtual void On(CRoundEndedEvent *event, bool *stop);
+  virtual void On(CTowerRemovedEvent *event, bool *stop);
+  virtual void Hit(CBloon *bloon);
+
+  void GetSubtasks(const std::vector<int> &ids, std::vector<CWeaponTask *> &out);  // 0xa3d124
+  void SetSprite(SSpriteInfo *info);               // 0xa3d4dc
+  void SetSprite(SCompoundSpriteDef *def);         // 0xa3d5bc
+  void CheckImmunity(CWeaponTask *task, CBloon *bloon, bool &canPop, bool &notFrozen);  // 0xa3dc5c
+  bool HasHit(CBloon *bloon) const;                // 0xa3dcf8
+  float GetRadius() const { return radius; }
+  Vec2 GetLast() const { return last; }
+
   unsigned hitId;                     // +0x1b0
-  std::vector<unsigned> hitBloons;    // +0x1b8
+  std::vector<int> hitBloons;         // +0x1b8, ids, with kHitsMOABsOnce
+  std::vector<int> subtasks;          // +0x1d0, that hits fire, empty = all
+  std::vector<int> endSubtasks;       // +0x1e8, that the end fires
+  std::map<int, float> timesByPierce;  // +0x200, place in the animation by pierce left
+  int pierce;                         // +0x218, -1 = no limit
+  int hitMode;                        // +0x21c
+  int passes;                         // +0x220, statuses of bloons that it does not touch
+  bool endsUsedUp;                    // +0x224, when no pierce is left
+  bool endsWithRound;                 // +0x225
+  bool refills;                       // +0x226, at the end of a round
+  bool endsWithTower;                 // +0x227
+  bool endNeedsUsedUp;                // +0x228, for `endSubtasks`
+  int refill;                         // +0x22c
+  int mostPierce;                     // +0x230
+  float radius;                       // +0x234
+  bool spreads;                       // +0x238, random direction
+  float spread;                       // +0x23c, degrees
+  float turn;                         // +0x240, degrees a second, of the picture
+  bool hasLifetime;                   // +0x244
+  bool randomAngle;                   // +0x245, of the picture
+  float lifetime;                     // +0x248
+  float time;                         // +0x24c, since it was fired
+  bool fixedAngle;                    // +0x250
+  Vec2 last;                          // +0x254, position
+  Vec2 direction;                     // +0x25c
+  CSprite *sprite;                    // +0x268
+  CBloon *target;                     // +0x270
+  bool fixedPierce;                   // +0x278
+  bool onlyTarget;                    // +0x279, passes the others
+  bool hitsAfterArrival;              // +0x27a, not before
+  bool arrived;                       // +0x27b
+  bool loops;                         // +0x27c, the animation
+  std::vector<CWeaponTask *> children;  // +0x280, for a hit
 };
+enum { kHitsMOABsOnce = 1, kHitsOnArrival = 4 };
 
 class CWeaponTaskManager {
 public:

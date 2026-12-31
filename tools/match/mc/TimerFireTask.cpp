@@ -53,8 +53,8 @@ CWeaponTask *CTimerFireTask::Clone() const {
 
 void CTimerFireTask::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
   MoveTo(at);
-  time = modifiers.TimerDelay(delay);
-  timesLeft = modifiers.TimerRepeats(timesLeft);
+  time = modifiers.TimerFireTime(delay);
+  timesLeft = modifiers.NumLoops(timesLeft);
   direction = dir;
 }
 

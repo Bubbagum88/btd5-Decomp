@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-30: 943 functions (247.8 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-30: 1167 functions (298.5 KB) match byte for byte, and 5,671
 library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
@@ -61,7 +61,9 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `RegenStatusEffect.cpp`, `ShredBloon.cpp`, `VacStatusEffect.cpp`, `WeaponStatusEffect.cpp`, `ViralFrostStatusEffect.cpp` | regrow, Bloonchipper, vacuum, effects that fire weapons, viral frost |
 | `Path.cpp`, `SparseGraph.cpp` | the track as a graph, positions on it |
 | `WeaponTask.cpp`, `ApplyDamageTask.cpp`, `MultiFireTask.cpp`, `AreaOfEffectTask.cpp`, `DamageSpreadTask.cpp`, `RayIntersectionTask.cpp`, `ApplyStatusEffectTask.cpp`, `TimerFireTask.cpp`, `RandomFireTask.cpp`, `TargetingFilter.cpp`, `Line.cpp` and the other `*Task.cpp` | what a shot does ([weapon-tasks.md](weapon-tasks.md)) |
-| `MathHelper.cpp`, `BezierCurve.cpp`, `WorldPosition.cpp` | the game's math functions, curves, positions of nested objects |
+| `Projectile.cpp`, `ForwardMovement.cpp`, `GoToTargetMovement.cpp`, `MotionCurveMovement.cpp`, `MoveToTouchMovement.cpp`, `RotateAroundTowerMovement.cpp`, `TargetMovement.cpp`, `ReturnToSenderMovement.cpp`, `BeeMovement.cpp`, `BeeSwarmMovement.cpp`, `WeaponTaskMovement.cpp` | projectiles: pierce, hits, how they end; every way they move ([projectiles.md](projectiles.md)) |
+| `BloonManager.cpp`, `BloonFactory.cpp` | the grid of bloons, target searches, collisions, popping, regrowing, making bloons |
+| `Geometry.cpp`, `Angles.cpp`, `MathHelper.cpp`, `BezierCurve.cpp`, `WorldPosition.cpp` | the game's math functions, curves, positions of nested objects |
 | `Obfuscated.cpp`, `Fnv.cpp` | the anti-tamper values, the name hash |
 
 Same logic, not the same bytes yet (`NEAR`):
@@ -85,6 +87,9 @@ Same logic, not the same bytes yet (`NEAR`):
 | `CRandomFireTask::RandomOffset` 0xa3e958 | 8, when one float is turned into an integer |
 | `CBloon::Update` 0x77a148, `ApplyStatus` 0x779d08, `MoveAlongPath` 0x77a3e8, `TakeDamage` 0x77a6d0 | 5, 27, 73 and 254 |
 | `CBloonTargetingFilter::Get` 0x76cac8 | 23 |
+| `CReturnToSenderMovement::Update` 0xa49618 | order of blocks, one pointer kept in a register |
+| `CBloonManager::GetBloonsInRange` 0x708278 | 11, choice of registers in the counting loop |
+| `CBloonFactory::SpawnCopy` 0x6c1a48, `AddAbilities` 0x6c20ac | 17 and 8, two swapped registers; when the boss level is widened |
 | `CBloonSpawnedEventWeaponTask::On` 0xa30f14 (thunk) | 52, how `this` is adjusted |
 
 Seen on the way:
@@ -217,6 +222,18 @@ What usually decided the last differing words:
 - **Local copies** (`Vec2 from = a;`) stop the compiler from merging float operations into vectors.
 - When a few words are left, generate variants: compiling 1,000 small sources takes about
   half a minute, and the ones that match show which choice mattered.
+- **`Clone`.** Merged `this != p` checks come from a `static` copy helper that gets both objects; fields copied
+  again after `new X(*this)` leave extra stores.
+- **By value or by reference.** `SetX(Vec2 v)` gives `ldp`, `const Vec2 &` two `ldr`. Getters that return by value
+  give early loads and stack copies.
+- **Running values.** A value parameter changed through a lambda that captures it by reference stays in `s0`; a
+  local copy goes through a `w` register.
+- **`switch` with two cases** tests the later case first.
+- **`if (n > max) n = max;`** and `std::min` compare in opposite order.
+- **Bits.** `x >> 3 & 1` loads a byte, `x & 8` the whole word.
+- **Order of locals.** `int x1 = c.x1, y1 = c.y1;` before nested loops decides the order in which a returned struct is
+  taken apart; a local for `size()` decides the direction of the loop.
+- **`best = &*i`** in an `if` keeps a branch, `best = b` becomes `csel`.
 
 ## Library code
 `tools/match/libfind.py` compiles nothing itself: it takes object files, masks the

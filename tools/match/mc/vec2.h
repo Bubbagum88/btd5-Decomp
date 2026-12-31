@@ -22,6 +22,11 @@ struct Vec2 {
       y /= length;
     }
   }
+  Vec2 Normalised() const {
+    Vec2 v = *this;
+    v.Normalise();
+    return v;
+  }
   float LengthSquared() const { return x * x + y * y; }
   // 0 to 2 pi.
   float Angle() const {
@@ -36,6 +41,7 @@ struct Vec2 {
   }
   float x, y;
 };
+inline Vec2 operator*(const float &k, const Vec2 &v) { return Vec2(k * v.x, k * v.y); }
 
 // The point of the line through `a` and `b` closest to `p`, between the two with `clamp`.
 Vec2 ClosestOnLine(const Vec2 &a, const Vec2 &b, const Vec2 &p, bool clamp);  // 0xb73880

@@ -54,7 +54,7 @@ static int bloonCount;  // 0x15a19a0
 
 CBloon::CBloon(SCompoundSpriteDef *d, Vec2 at)
     : CCompoundSprite(at, d, 0), def(0), regrowType(0), statusFlags(0),
-      statusImmunity(0), damageImmunity(0), unknown288(0), moveState(1), properties(0),
+      statusImmunity(0), damageImmunity(0), abilities(0), moveState(1), properties(0),
       offTrack(false), flag297(false), popped(false), givesCash(true), flag29a(true), health(1),
       damageTaken(1), age(0), boss(false), cash(1), cashWithBonus(1), lastDamageTypes(0), path(0), distance(0),
       pathFlags(0), systems(0) {

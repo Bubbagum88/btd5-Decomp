@@ -3,6 +3,9 @@
 // Order only: two instructions in GetPoint, three multiplications and the sum of squares in Build.
 // NEAR  0xb1c664 _ZN12CBezierCurve8GetPointEf
 // NEAR  0xb1c6f4 _ZN12CBezierCurve5BuildEv
+// MATCH 0xb1c8e0 _ZN12CBezierCurve9GetLengthEv
+// MATCH 0xb1c970 _ZN12CBezierCurve6RotateEf
+// MATCH 0xb1cba0 _ZN12CBezierCurve5ScaleEf
 #include <math.h>
 #include "bezier_curve.h"
 
@@ -37,4 +40,24 @@ void CBezierCurve::Build() {
     last = p;
   }
   changed = false;
+}
+
+float CBezierCurve::GetLength() {
+  if (changed) Build();
+  float last = (unsigned)(points.size() - 1);
+  return points.at((unsigned)last).length - points.at((unsigned)(last * 0)).length;
+}
+
+void CBezierCurve::Rotate(float radians) {
+  start.SetAngle(start.Angle() + radians);
+  control1.SetAngle(control1.Angle() + radians);
+  control2.SetAngle(control2.Angle() + radians);
+  end.SetAngle(end.Angle() + radians);
+}
+
+void CBezierCurve::Scale(float k) {
+  start = start * k;
+  control1 = control1 * k;
+  control2 = control2 * k;
+  end = end * k;
 }

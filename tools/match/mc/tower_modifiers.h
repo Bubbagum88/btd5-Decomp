@@ -14,15 +14,29 @@ struct OptionalBool {
   bool present, value;
 };
 
-// Subtasks that a modifier turns on or off.
+// Where a subtask sits in a weapon: the index in each level of its tasks.
+struct SubtaskPath {
+  bool operator==(const SubtaskPath &o) const {
+    size_t n = indices.size();
+    if (n != o.indices.size()) return false;
+    for (size_t i = 0; i < n; ++i)
+      if (indices[i] != o.indices[i]) return false;
+    return true;
+  }
+  int pad0;
+  std::vector<int> indices;
+};
+// A subtask that a modifier turns on or off.
 struct SubtaskChange {
-  char pad0[0x10];
-  std::vector<int> subtasks;
+  bool operator==(const SubtaskChange &o) const { return slot == o.slot && path == o.path; }
+  int slot;
+  SubtaskPath path;                   // +0x8
 };
 
 struct TowerModifier {
   ~TowerModifier();                   // 0x87d534
   bool Matches(int slot) const;
+  bool SubtaskEnabled(const bool &v, int slot, const SubtaskPath &path) const;  // 0x87dfac
 
   int pad0;
   StatChange cost;                  // +0x4
@@ -49,7 +63,20 @@ struct TowerModifier {
   StatChange weaponTargetingArc;    // +0xac
   StatChange aircraftSpeed;         // +0xb4
   StatChange projectileSpeed;       // +0xbc
-  char padc4[0x70];
+  StatChange towerDuration;         // +0xc4
+  StatChange removeStatusChance;    // +0xcc
+  StatChange sacrificeScale;        // +0xd4
+  StatChange angleVariation;        // +0xdc
+  StatChange timerFireTime;         // +0xe4
+  StatChange costScale;             // +0xec
+  StatChange cooldownScale;         // +0xf4
+  StatChange cashPerPopScale;       // +0xfc
+  StatChange collectableMoney;      // +0x104
+  StatChange collectableHealth;     // +0x10c
+  StatChange totalAmmo;             // +0x114
+  StatChange interestMultiplier;    // +0x11c
+  StatChange numLoops;              // +0x124
+  StatChange animationLoops;        // +0x12c
   int selfTargetMode;                 // +0x134, 0 = no change
   OptionalBool canTargetCamo;         // +0x138
   OptionalBool canPopAllBloons;       // +0x13a
@@ -57,8 +84,9 @@ struct TowerModifier {
   char pad144[8];
   unsigned upgradeMask;               // +0x14c
   unsigned long slotMask;             // +0x150
-  char pad158[0x38];
-  std::vector<SubtaskChange> subtaskChanges;  // +0x190
+  char pad158[0x20];
+  std::vector<SubtaskChange> enabledSubtasks;   // +0x178
+  std::vector<SubtaskChange> disabledSubtasks;  // +0x190
   const Tower *tower;                 // +0x1a8, null = any tower
 };
 
@@ -82,10 +110,24 @@ public:
   float WeaponTargetingArc(const float &v) const;
   float AircraftSpeed(const float &v) const;
   float ProjectileSpeed(const float &v) const;
-  float TimerDelay(float v) const;                 // 0x880a48
-  float TimerRepeats(float v) const;               // 0x8810e8
-  float StatusChance(float v) const;               // 0x8807cc
   float CashPerPop(const float &v) const;
+  float TowerDuration(float v) const;
+  float RemoveStatusChance(float v) const;
+  float SacrificeScale(float v) const;
+  float AngleVariation(float v) const;
+  float TimerFireTime(float v) const;
+  float CollectableMoney(float v) const;
+  float CollectableHealth(float v) const;
+  float TotalAmmo(float v) const;
+  float InterestMultiplier(float v) const;
+  float CostScale(float v) const;
+  float CooldownScale(float v) const;
+  float CashPerPopScale(float v) const;
+  float NumLoops(float v) const;
+  int AnimationLoops(float v) const;
+  bool SubtaskEnabled(const bool &v, int slot, const SubtaskPath &path) const;
+  bool EnablesSubtasks() const;
+  bool DisablesSubtasks() const;
   float PoppingPower(const float &v, int slot) const;
   float MaxTargets(const float &v, int slot) const;
   float Damage(const float &v) const;

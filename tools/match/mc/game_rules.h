@@ -87,10 +87,13 @@ public:
   char pad10[4];
   float speedBonusScale;       // +0x14
   float speedMultiplier;       // +0x18
-  char pad1c[0x44];
+  char pad1c[0x3c];
+  float moabHealth, moabHealthBonus;  // +0x58, multipliers for MOAB-class bloons, not for bosses
   float moabSpeed;             // +0x60, for MOAB-class bloons
   float roundEndCashBoost;     // +0x64
-  char pad68[0x60];
+  char pad68[8];
+  float extraPierce;           // +0x70
+  char pad74[0x54];
   std::map<unsigned, float> bloonHealth;                            // +0xc8
   std::map<TowerId, float> priceMultipliers;                        // +0xe0
   std::vector<std::string> unlockedUpgrades;                        // +0xf8

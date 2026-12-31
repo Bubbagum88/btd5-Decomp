@@ -2,6 +2,7 @@
 // Subscribe's signature, are in the binary; other names are ours.
 #pragma once
 #include "mc_min.h"
+#include "vec2.h"
 #include <typeinfo>
 
 class IEvent {
@@ -58,7 +59,19 @@ public:
 };
 class CBloonPoppedEvent : public CBaseBloonEvent {
 public:
-  CBloonPoppedEvent(CBloon *b) : CBaseBloonEvent(b) {}
+  CBloonPoppedEvent(CBloon *b, CBloon *n, bool w) : CBaseBloonEvent(b), next(n), whole(w) {}
+  CBloon *next;               // +0x10, first of what came out
+  bool whole;                 // +0x18, nothing came out by rule
+};
+class CBloonEscapedEvent : public CBaseBloonEvent {
+public:
+  CBloonEscapedEvent(CBloon *b, bool l) : CBaseBloonEvent(b), leaked(l) {}
+  bool leaked;                // +0x10, else taken away
+};
+class CBloonUpgradedEvent : public CBaseBloonEvent {
+public:
+  CBloonUpgradedEvent(CBloon *b, CBloon *n) : CBaseBloonEvent(b), next(n) {}
+  CBloon *next;               // +0x10, what it became
 };
 class CBloonDamagedEvent : public CBaseBloonEvent {
 public:
@@ -66,9 +79,9 @@ public:
   bool unshielded;            // +0x10
   float damage;               // +0x14
 };
-class CBloonSpawnedEvent : public IEvent {
+class CBloonSpawnedEvent : public CBaseBloonEvent {
 public:
-  CBloon *bloon;
+  CBloonSpawnedEvent(CBloon *b) : CBaseBloonEvent(b) {}
 };
 class CTowerRemovedEvent : public IEvent {
 public:
@@ -77,4 +90,12 @@ public:
 class CBloonLeftStoreEvent : public CBaseBloonEvent {
 public:
   CBloonLeftStoreEvent(CBloon *b) : CBaseBloonEvent(b) {}
+};
+class CRoundEndedEvent : public IEvent {
+};
+class CBloonSparkEvent : public CBaseBloonEvent {
+public:
+  CBloonSparkEvent(CBloon *b, Vec2 p, float a) : CBaseBloonEvent(b), at(p), angle(a) {}
+  Vec2 at;                    // +0x10
+  float angle;                // +0x18
 };

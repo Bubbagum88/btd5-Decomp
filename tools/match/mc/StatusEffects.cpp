@@ -134,7 +134,7 @@ void CMultiLayerDamageEffect::OnApply() {
   if (bloon && bloon->health >= 0) expired = true;
 }
 CStatusEffect *CMultiLayerDamageEffect::Clone() const {
-  CStatusEffect *e = new CMultiLayerDamageEffect(flag34);
+  CStatusEffect *e = new CMultiLayerDamageEffect(killsAll);
   e->SetLayers(layers);
   e->layersLeft = layersLeft;
   e->SetTower(tower);

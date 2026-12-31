@@ -5,6 +5,7 @@
 #include <deque>
 #include "bezier_curve.h"
 #include "bloon.h"
+#include "bloon_manager.h"
 #include "events.h"
 #include "targeting_filter.h"
 #include "tower_modifiers.h"
@@ -39,16 +40,22 @@ public:
   char pad8[0x40];
   CBaseTower *tower;                  // +0x48
   int slot;                           // +0x50, 0 = the tower's main weapon
-  char pad54[8];
+  char pad54[4];
+  int type;                           // +0x58
   float activeTime;                   // +0x5c
   char pad60[0x58];
   CBloon *target;                     // +0xb8
   char padc0[0xc];
   bool hasTarget;                     // +0xcc
-  char padcd[0xaf];
+  char padcd[0xf];
+  bool ownTargetMode;                 // +0xdc
+  int targetMode;                     // +0xe0
+  char pade4[0x40];
+  int beesOut;                        // +0x124
+  char pad128[0x54];
   float targetRange;                  // +0x17c
   char pad180[0x14];
-  float unknown194;
+  float pierceLeft;                   // +0x194, below 1, for the next shot
   float damageLeft;                   // +0x198, below 1, for the next hit
   float shotsLeft;                    // +0x19c, below 1, for the next shot
   CWeaponDefinition *def;              // +0x1a0
@@ -71,17 +78,6 @@ public:
   CBloonTargetingFilter filter;       // +0x10
 };
 
-class CBloonManager {
-public:
-  // The best target of the tower's mode.
-  CBloon *GetTarget(const Vec2 at, float range);                                   // 0x708000
-  void GetBloonsInRange(const Vec2 at, float range, std::vector<CBloon *> &out);  // 0x708278
-
-  char pad0[0x30];
-  const CTargetingFilter *filter;     // +0x30, for the two above
-  CBloonTargetingFilter noFilter;     // +0x38
-};
-
 class CBaseTower : public CBasePositionableObject {
 public:
   virtual void vf48();
@@ -91,6 +87,9 @@ public:
   virtual void AddPops(int pops);     // 0x8795e8
   CWeaponSlot *GetSlot(CWeapon *weapon) const;               // 0x879fa0
   int IndexOf(CWeaponSlot *slot) const;                      // 0x879f6c
+  int GetSide() const { return side; }
+  Vec2 GetAim() const { return aim; }
+  float GetWeaponRange() const;       // 0x87b2a4, the longest
   void AddUser();                     // 0x878760, counts who points to the tower
   void RemoveUser();                  // 0x878770
   unsigned NextRandom();              // 0x87c06c
@@ -101,7 +100,9 @@ public:
   char pade8[0x20];
   std::vector<CBaseTower *> made;     // +0x108, by this tower
   int popCount;                       // +0x120
-  char pad124[0x24];
+  char pad124[0xc];
+  CBaseTower *carrier;                // +0x130, the tower this one belongs to
+  char pad138[0x10];
   CCompoundSprite *sprite;            // +0x148
   char pad150[0x1b];
   bool removed;                       // +0x16b
@@ -111,6 +112,12 @@ public:
   float range;                        // +0x1d4
   char pad1d8[8];
   std::vector<CWeaponSlot *> weapons; // +0x1e0
+  char pad1f8[4];
+  int targetMode;                     // +0x1fc
+  char pad200[0x1c];
+  Vec2 aim;                           // +0x21c, where the player points
+  char pad224[0xc4];
+  int side;                           // +0x2e8
 };
 inline float CWeapon::GetTargetRange() const { return tower->modifiers.TargetRange(targetRange, slot); }
 
@@ -240,7 +247,7 @@ public:
 
 class CMultiLayerDamageEffect : public CStatusEffect {
 public:
-  CMultiLayerDamageEffect(bool f) : CStatusEffect(1000), flag34(f) { SetLayers(1000); }
+  CMultiLayerDamageEffect(bool f) : CStatusEffect(1000), killsAll(f) { SetLayers(1000); }
   virtual CStatusEffect *Clone() const;
   virtual unsigned GetFlag() const { return kMultiLayerDamage; }
   virtual void OnApply();
@@ -248,7 +255,7 @@ public:
   virtual void Update(const float &dt) {}
   virtual void Draw() {}
 
-  bool flag34;
+  bool killsAll;              // +0x34, nothing comes out when the damage is enough for all layers
 };
 
 class CNapalmStatusEffect : public CStatusEffect, public CCompoundSprite {

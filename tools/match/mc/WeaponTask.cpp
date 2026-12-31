@@ -7,15 +7,15 @@
 // MATCH 0xa42b84 _ZN11CWeaponTaskD0Ev
 // MATCH 0xa42ba8 _ZN11CWeaponTask5SetUpEPS_
 // MATCH 0xa42c38 _ZNK11CWeaponTask13CanTargetCamoEv
-#include "weapon_task.h"
+#include "movement.h"
 
 CWeaponTask::CWeaponTask()
-    : weapon(0), tower(0), done(false), kind(0), unknown11c(2), systems(0), pattern(0), canTargetCamo(false) {}
+    : weapon(0), tower(0), done(false), kind(0), unknown11c(2), systems(0), movement(0), canTargetCamo(false) {}
 
 CWeaponTask::CWeaponTask(const CWeaponTask &o)
     : weapon(0), tower(0), done(o.done), enabled(o.enabled), kind(o.kind), unknown11c(o.unknown11c),
       source(o.source), unknown138(o.unknown138), 
-      systems(o.systems), pattern(o.pattern), modifiers(o.modifiers),
+      systems(o.systems), movement(o.movement), modifiers(o.modifiers),
       canTargetCamo(o.canTargetCamo) {
   SetWeapon(o.weapon);
   SetTower(o.tower);
@@ -31,9 +31,9 @@ void CWeaponTask::SetTower(CBaseTower *t) {
 
 CWeaponTask::~CWeaponTask() {
   if (tower) tower->RemoveUser();
-  if (pattern) {
-    delete pattern;
-    pattern = 0;
+  if (movement) {
+    delete movement;
+    movement = 0;
   }
 }
 
