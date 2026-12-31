@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x777e08 _GLOBAL__sub_I_DebugLines.cpp
 // MATCH 0x777f68 _ZN11CDebugLinesC2ERK4Vec2RKj
 // MATCH 0x778018 _ZN11CDebugLinesD2Ev
 // MATCH 0x778058 _ZN11CDebugLinesD0Ev
@@ -6,7 +7,6 @@
 // MATCH 0x7781c8 _ZN11CDebugLines8AddPointERK4Vec2RKj
 // MATCH 0x7782f0 _ZN11CDebugLines5ClearEv
 // MATCH 0x778304 _ZN11CDebugLines4DrawEb
-// MATCH 0x777e08 _GLOBAL__sub_I_DebugLines.cpp
 // Lines between points.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
@@ -53,7 +53,7 @@ void CDebugLines::Draw(bool withChildren) {
     }
     if (vertices) {
       UpdateMatrix(false);
-      if (CVertexBatch *batch = CRenderBatches::Instance()->Get(this)) batch->Add(vertices, count, this);
+      if (IRenderBatch *batch = CRenderManager::Instance()->Get(this)) batch->Add(vertices, count, this);
       if (withChildren) CBasePositionableObject::DrawChildren();
     }
   }

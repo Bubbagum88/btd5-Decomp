@@ -1,7 +1,6 @@
 // BTD5
-// MATCH 0x836264 _ZNSt6__ndk13setIPvNS_4lessIS1_EENS_9allocatorIS1_EEED2Ev
-// MATCH 0x836f38 _ZNSt6__ndk16__treeIPvNS_4lessIS1_EENS_9allocatorIS1_EEE7destroyEPNS_11__tree_nodeIS1_S1_EE
 // MATCH 0x8360dc _GLOBAL__sub_I_Sprite.cpp
+// MATCH 0x836264 _ZNSt6__ndk13setIPvNS_4lessIS1_EENS_9allocatorIS1_EEED2Ev
 // MATCH 0x83637c _ZN7CSprite9SetSpriteEP11SSpriteInfob
 // MATCH 0x836544 _ZN7CSpriteD2Ev
 // MATCH 0x836574 _ZN7CSpriteD0Ev
@@ -20,6 +19,7 @@
 // MATCH 0x836c4c _ZN7CSprite4DrawEb
 // MATCH 0x836ed4 _ZN7CSprite9HasSpriteEv
 // MATCH 0x836efc _ZN7CSprite14UpdateVerticesEv
+// MATCH 0x836f38 _ZNSt6__ndk16__treeIPvNS_4lessIS1_EENS_9allocatorIS1_EEE7destroyEPNS_11__tree_nodeIS1_S1_EE
 // A picture from a texture.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
@@ -61,7 +61,7 @@ void CSprite::MakeStatic() {
   isStatic = true;
   if (changed) UpdateVertices();
   MakeMatrix();
-  CVertexBatch::Transform(vertices, count, this);
+  IRenderBatch::Transform(vertices, count, this);
 }
 
 CSprite::~CSprite() { Release(); }
@@ -236,7 +236,7 @@ void CSprite::Draw(bool withChildren) {
     if (changed) UpdateVertices();
     if (!isStatic) UpdateMatrix(false);
     CBasePositionableObject *p = parent;
-    if (CVertexBatch *batch = CRenderBatches::Instance()->Get(this)) {
+    if (IRenderBatch *batch = CRenderManager::Instance()->Get(this)) {
       TextureVertex *first = batch->Append(vertices, count);
       if (!product.IsWhite()) {
         for (unsigned i = 0; i < count; ++i) {
@@ -247,9 +247,9 @@ void CSprite::Draw(bool withChildren) {
         }
       }
       if (isStatic) {
-        if (p) CVertexBatch::Transform(first, count, p);
+        if (p) IRenderBatch::Transform(first, count, p);
       } else {
-        CVertexBatch::Transform(first, count, this);
+        IRenderBatch::Transform(first, count, this);
       }
     }
     if (withChildren) CBasePositionableObject::DrawChildren();
@@ -258,7 +258,7 @@ void CSprite::Draw(bool withChildren) {
 
 bool CSprite::HasSprite() {
   SSpriteInfo *i = info;
-  if (i) i->texture->Load(false);
+  if (i) BindTexture(i->texture, 0);
   return i != 0;
 }
 

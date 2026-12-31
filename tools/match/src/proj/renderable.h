@@ -5,15 +5,12 @@
 #include "colour.h"
 #include "positionable.h"
 #include "render_batches.h"
+#include "render_system.h"
+#include "texture.h"
 
 // FNV-1a hash of a string.
 size_t HashString(const char *s, unsigned basis, unsigned prime);  // 0x83d424
 
-struct CTexture {
-  void Load(bool now);                 // 0x82993c
-  char pad0[0x18];
-  std::string name;
-};
 struct SPlainVec2 {
   float x, y;
 };

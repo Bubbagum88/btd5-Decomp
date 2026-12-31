@@ -1,10 +1,10 @@
 // BTD5
+// MATCH 0x777764 _GLOBAL__sub_I_DebugCircle.cpp
 // MATCH 0x777964 _ZN12CDebugCircleD2Ev
 // MATCH 0x777994 _ZN12CDebugCircleD0Ev
 // MATCH 0x7779cc _ZN12CDebugCircle4MakeEv
 // MATCH 0x777abc _ZN12CDebugCircle4MakeEf
 // MATCH 0x777bb8 _ZN12CDebugCircle4DrawEb
-// MATCH 0x777764 _GLOBAL__sub_I_DebugCircle.cpp
 // A filled circle, or a slice of one.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
@@ -60,7 +60,7 @@ void CDebugCircle::Draw(bool withChildren) {
       Make(degrees);
     }
     UpdateMatrix(false);
-    if (CVertexBatch *batch = CRenderBatches::Instance()->Get(this)) batch->Add(vertices, count, this);
+    if (IRenderBatch *batch = CRenderManager::Instance()->Get(this)) batch->Add(vertices, count, this);
     if (withChildren) CBasePositionableObject::DrawChildren();
   }
 }

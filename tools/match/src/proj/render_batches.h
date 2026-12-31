@@ -1,7 +1,9 @@
-// Collects what is drawn alike, to draw it in one go. Names are ours.
+// Collects what is drawn alike, to draw it in one go. Names are ours, except of the functions and types in error messages.
 #pragma once
 #include "colour.h"
 #include "positionable.h"
+#include "render_batch.h"
+#include "render_queue.h"
 #include <string.h>
 
 // A corner of a shape without a texture.
@@ -19,41 +21,39 @@ struct TextureVertex {
   float u, v;
 };
 
-// `data` with room for at least `needed` bytes. The room doubles.
-void *GrowBuffer(void *data, size_t needed, size_t &room);  // 0x826154
+class CTexture;
 
-class CVertexBatch {
-public:
-  template <class V>
-  V *Append(V *const &v, const unsigned &n) {
-    size_t room = capacity * sizeof(V);
-    unsigned all = n + count;
-    data = GrowBuffer(data, all * sizeof(V), room);
-    capacity = room / sizeof(V);
-    V *first = (V *)data + count;
-    count = all;
-    memcpy(first, v, n * sizeof(V));
-    return first;
-  }
-  template <class V>
-  static void Transform(V *first, const unsigned &n, CBasePositionableObject *owner) {
-    for (unsigned i = 0; i < n; ++i) {
-      owner->GetMatrix().TransformInto((const Vec2 &)first[i], (Vec2 &)first[i]);
-    }
-  }
-  template <class V>
-  void Add(V *const &v, const unsigned &n, CBasePositionableObject *owner) {
-    Transform(Append(v, n), n, owner);
-  }
-private:
-  char pad0[0x18];
-  void *data;                      // +0x18
-  char pad20[0xc];
-  unsigned count, capacity;        // +0x2c
+// The data of BIND_TEXTURE.
+struct STextureSlot {
+  STextureSlot(CTexture *texture_, int slot_) : texture(texture_), slot(slot_) {}
+  CTexture *texture;
+  int slot;
 };
 
-class CRenderBatches {
+// What a batch is drawn with.
+struct SRenderState {
+  SRenderState() : textureCount(0) { memset(textures, 0, sizeof textures); }
+  size_t shader;                                     // hash of its name
+  CTexture *textures[8];
+  size_t textureCount;
+};
+
+class CRenderManager {
 public:
-  static CRenderBatches *Instance();                 // 0x826e4c
-  CVertexBatch *Get(CBasePositionableObject *o);     // 0x826f98, by its kind and texture
+  CRenderManager() : current(0), shader(0), onlyShader(0), collects(true) { memset(textures, 0, sizeof textures); }
+  static CRenderManager *Instance();                 // 0x826e4c
+  void Submit(const SRenderCommand &command);        // 0x826e9c, after the open batch
+  void Flush();                                      // 0x826ef8
+  void Reset();                                      // 0x826f3c
+  IRenderBatch *Get(CBasePositionableObject *o);     // 0x826f98, the batch for its kind and texture
+  IRenderBatch *Get(eRenderMode mode, eRenderPrimitive primitive, const SVertexElement *format, const SRenderState &state);   // 0x827190
+  bool SetState(const SRenderState &state);          // 0x8272e4
+  bool Collects() const { return collects; }
+
+private:
+  IRenderBatch *current;
+  size_t shader;
+  size_t onlyShader;                                 // +0x10, not 0: shaders of the state are ignored
+  CTexture *textures[8];                             // +0x18
+  bool collects;                                     // +0x58, false: draw commands go straight to the queue
 };
