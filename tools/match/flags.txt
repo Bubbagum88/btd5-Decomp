@@ -1,6 +1,8 @@
 # BTD5 (Android 4.8). Compiler and headers: NDK r25b, clang 14.0.6 (r450784d), from .comment and
 # .note.android.ident. {R25} is replaced by BTD5_NDK (android-ndk-r25b), {BOOST} by MC_BOOST,
 # {JSON_SPIRIT} by MC_JSON_SPIRIT, {TICPP} by MC_TICPP, {UTF8} by MC_UTF8 (utfcpp 2.3.4), {JSONCPP} by MC_JSONCPP (jsoncpp 1.7.7): the same library versions as Monkey City.
+# {JPEG} by BTD5_JPEG (jpeglib.h, jmorecfg.h, jerror.h of libjpeg 9a, and its jconfig.txt as jconfig.h) and {PNG} by BTD5_PNG (png.h, pngconf.h
+# of libpng 1.6.17, and its scripts/pnglibconf.h.prebuilt as pnglibconf.h).
 # Each flag below is backed by a matched function, see btd5/docs/matching.md.
 --target=aarch64-none-linux-android21
 -isystem {BOOST}
@@ -8,6 +10,8 @@
 -isystem {TICPP}
 -isystem {UTF8}
 -isystem {JSONCPP}
+-isystem {JPEG}
+-isystem {PNG}
 -DTIXML_USE_TICPP
 -DNDEBUG
 -O3

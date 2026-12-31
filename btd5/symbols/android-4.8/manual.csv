@@ -584,8 +584,6 @@ addr,name,level
 0x847cd4,CTextureLoader::OnThreadEnd,documented
 0x847d38,CTextureLoader::AddListener,documented
 0x847dd0,CTextureLoader::RemoveListener,documented
-0x8482a8,__cxx_global_array_dtor,documented
-0x8483cc,__cxx_global_array_dtor.25,documented
 0x361844,__clang_call_terminate,documented
 0x362c14,SSpriteInfo::~SSpriteInfo,documented
 0x851468,void ticpp::Base::FromString<int>,documented

@@ -1,6 +1,4 @@
 // BTD5
-// MATCH 0x8482a8 __cxx_global_array_dtor
-// MATCH 0x8483cc __cxx_global_array_dtor.25
 // MATCH 0x361a34 _ZN5boost16exception_detail10clone_implINS0_10bad_alloc_EED1Ev
 // MATCH 0x361a7c _ZN5boost16exception_detail10bad_alloc_D2Ev
 // MATCH 0x361ac4 _ZN5boost16exception_detail10bad_alloc_D0Ev
@@ -90,6 +88,7 @@
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
 #include "../constants/pixel_formats.h"
+#include "picture_readers.h"
 #include "texture_loader.h"
 #include <cstdlib>
 #include "assert_reporter.h"
@@ -103,12 +102,6 @@ public:
   static void SetThreadID(THREAD_ID id);  // 0x76ec9c
 };
 void ForgetThread();  // 0x76ed34, the id of this thread
-
-// Each gives the pixels, null if the file cannot be read.
-uint8_t *LoadPNGTexture(CBaseFileIO *files, const char *path, CFilePolicy &policy, int *width, int *height);  // 0x89f9b0
-uint8_t *LoadPVRTexture(const char *path, int *width, int *height, int *state, unsigned *size);              // 0x849868
-uint8_t *LoadJPGTexture(CBaseFileIO *files, const std::string &path, CFilePolicy &policy, int *width, int *height, unsigned *size);  // 0x848c98
-uint8_t *LoadJPNGTexture(CBaseFileIO *files, const std::string &path, int *width, int *height, unsigned *size);  // 0x848770
 
 // The original has an object with an empty destructor in LoadTexture (its landing pad is left). What it was is not known.
 struct SNothing {
@@ -192,11 +185,11 @@ bool CTextureLoader::LoadTexture(CTexture *texture, CFilePolicy &policy) {
     unsigned size = 0;
     switch (type) {
     case FORMAT_PNG:
-      pixels = LoadPNGTexture(files, path.c_str(), policy, &width, &height);
+      pixels = load_png(files, path.c_str(), policy, &width, &height);
       size = width * height * 4;
       break;
     case FORMAT_PVR: pixels = LoadPVRTexture(path.c_str(), &width, &height, &state, &size); break;
-    case FORMAT_JPG: pixels = LoadJPGTexture(files, path, policy, &width, &height, &size); break;
+    case FORMAT_JPG: pixels = LoadJPEGTexture(files, path, policy, &width, &height, &size); break;
     case FORMAT_JPNG: pixels = LoadJPNGTexture(files, path, &width, &height, &size); break;
     case FORMAT_EMPTY: break;
     default:
