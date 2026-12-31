@@ -110,6 +110,10 @@ The placement overlay's check is 0xacab98. Positions and sizes are in cells, 4×
 
 The city buildings are 3×3, 4×4, 7×7 or 3×7 cells, so two of them can't share a tile.
 
+Also in 0xacab98: the position must be on the map in pixels (`0 <= x < 3840`, `0 <= y < 3328`; a cell is 16 px),
+and a flag at overlay +0x341 skips the tile-count rule. A fence turns to the side, of those its definition
+allows, that is closest to the pointer inside its cell (0xac83c0; a tie keeps the first in up, right, down, left).
+
 ## A new city
 
 Level 1, 0 XP, **1000 cash**, 0 Bloontonium (0x7e6ac8). It owns the 3×3 village (see
