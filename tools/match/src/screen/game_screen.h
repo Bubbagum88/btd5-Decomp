@@ -434,7 +434,7 @@ public:
     char pad0[8];
     std::string icon;  // +0x8
     std::string avatar;  // +0x20, name is a guess
-    char pad38[0x3c - 0x38];
+    unsigned cost;     // +0x38
     unsigned rank;     // +0x3c, the player needs for it
     char pad40[0x78 - 0x40];
     std::vector<unsigned> upgradeRanks[2];  // +0x78, by path
@@ -580,7 +580,8 @@ public:
   class CFontManager *fonts;                  // +0x28
   CFileSystem *files;                 // +0x30
   CBaseScreen *screens;               // +0x38
-  char pad40[0x58 - 0x40];
+  char pad40[0x50 - 0x40];
+  class CTransitions *sequencer;      // +0x50
   struct SPlatformInfo *platform;     // +0x58, name is ours
   CSocial *social;                    // +0x60
   class CDebugXml *debug;             // +0x68
@@ -972,25 +973,29 @@ public:
   char pad388[0x400 - 0x388];
   unsigned gamesSinceAdvert;                     // +0x400, name is a guess
   bool unknown404;
-  int beginnerPlayed, intermediatePlayed;        // +0x408, maps with a medal; not traced
+  long challengeTime;                            // +0x408, when the next daily challenges come
   int challengesWon;                             // +0x410
-  // By CGameData::difficulty; names are guesses.
+  // By CGameData::difficulty; names are guesses. Four daily challenge slots of 0x14 bytes.
   bool wonNormal;                 // +0x414
-  char pad415[0xb];
+  int challengeSeedEasy;          // +0x418
+  bool challengeLockedEasy;       // +0x41c
   int wonNormalThisWeek;          // +0x420
-  char pad424[4];
+  unsigned challengeSpinsEasy;    // +0x424
   bool wonHard;                 // +0x428
-  char pad429[0xb];
+  int challengeSeedMedium;
+  bool challengeLockedMedium;
   int wonHardThisWeek;          // +0x434
-  char pad438[4];
+  unsigned challengeSpinsMedium;
   bool wonExtreme;                 // +0x43c
-  char pad43d[0xb];
+  int challengeSeedHard;
+  bool challengeLockedHard;
   int wonExtremeThisWeek;          // +0x448
-  char pad44c[4];
-  bool wonWeekly;                 // +0x450
-  char pad451[0xb];
+  unsigned challengeSpinsHard;
+  bool wonWeekly;                 // +0x450, the fourth slot (impoppable)
+  int challengeSeedImpoppable;
+  bool challengeLockedImpoppable;
   int wonWeeklyThisWeek;          // +0x45c
-  char pad460[4];
+  unsigned challengeSpinsImpoppable;
   char pad464;
   bool huntMovedShown;                           // +0x465, name is a guess
   char pad466[0x4f0 - 0x466];
@@ -1094,6 +1099,12 @@ struct CMusic {
   float speed;                                   // +0x54
 };
 
+class C_GameSFXManager {
+public:
+  static C_GameSFXManager *Instance();           // 0x433664
+  void Play(int sound);                          // 0x4337fc
+  int Find(std::string name);                    // 0x4342a4
+};
 class CSound {
 public:
   static CSound *Get();                          // 0x433664
@@ -1145,6 +1156,7 @@ public:
   void Set(int id, int curve, int unknown3, int unknown4, float from, float to, float seconds, bool unknown5);  // 0x862a00
   void Restart(int id);                          // 0x86239c
   void Pause(int id);                            // 0x862300
+  void SetRepeat(int id, bool on);               // 0x8623c8, name is a guess
   void Resume(int id);                           // 0x862348
   void DeleteTransition(int id);                 // 0x862b68
   int State(int id) {

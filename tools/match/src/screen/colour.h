@@ -2,9 +2,11 @@
 #pragma once
 class CColour {
 public:
+  CColour();                                     // 0x879af4
   CColour(int r, int g, int b, int a);           // 0x879afc
   CColour(const CColour &o);                     // 0x879b24
   ~CColour();                                    // 0x879b7c
+  CColour(const struct SFloatColour &c);         // 0x879b30
   CColour &operator=(const CColour &o) {
     r = o.r;
     g = o.g;
