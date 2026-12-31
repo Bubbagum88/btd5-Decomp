@@ -38,11 +38,11 @@ bool EncodeBase64(const std::string &data, std::string &text);           // 0x81
 template <class T> void FillMessage(SNKFileClientBlackboard *blackboard, T &message, std::string &data) {
   message.filename = blackboard->file;
   if (!Compress(blackboard->data, message.data)) {
-    blackboard->error = NKError(4, "Failed to compress file data");
+    blackboard->error = NKError(kNKError_BadData, "Failed to compress file data");
     return;
   }
   if (!EncodeBase64(message.data, message.data)) {
-    blackboard->error = NKError(4, "Failed to b64 encode file data");
+    blackboard->error = NKError(kNKError_BadData, "Failed to b64 encode file data");
     return;
   }
   message.options.isPublic = blackboard->permissions == kPublicFile;
@@ -91,7 +91,7 @@ void BA_UploadFile::HandleMessage() {
   if (!file) throw std::runtime_error("Unable to open file for caching uploaded data");
   SFileIOResult result = file->WriteBytesWithResult((uint8_t *)&blackboard->data[0], blackboard->data.size(), IFile::SYNC);
   if (result.error != 0) {
-    blackboard->error = NKError(10, result.message, "Failed to write uploaded file data");
+    blackboard->error = NKError(kNKError_File, result.message, "Failed to write uploaded file data");
     CTracking::Get()->Send(CTrackingEvent("NKNetworkingError").Add("type", kHttpFileWrite).Add("info", blackboard->error.GetText()).Add("url", path), true, 5, 2);
     status = kFailure;
   } else {

@@ -8,9 +8,9 @@
 #include "boss_manager.h"
 
 // Settings that the server sends for this version of the app.
-class CSkuSettings {
+class NKSKUSettings {
 public:
-  static CSkuSettings *Get();                       // 0x80b760
+  static NKSKUSettings *Get();                       // 0x80b760
   json_spirit::mValue GetValue(const std::string &name, bool inherit);  // 0x80b774
 };
 struct CBossUpdatedEvent : IEvent {};               // in the binary

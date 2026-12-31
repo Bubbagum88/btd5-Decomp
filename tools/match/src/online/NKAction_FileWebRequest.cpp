@@ -4,7 +4,7 @@
 // NEAR  0x7edd04 _ZN17BA_FileWebRequest5BeginEPN13BehaviourTree11IBlackboardE
 // MATCH 0x7ee404 _ZN6NKJSON6ToTextI16NKMessageRequestEEKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEERKT_
 // MATCH 0x7ee500 _ZN16NKMessageRequestD2Ev
-// MATCH 0x7ee584 _ZN7NKErrorC2ERKiRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEESA_SA_i
+// MATCH 0x7ee584 _ZN7NKErrorC2ERK8eNKErrorRKNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEESB_SB_i
 // MATCH 0x7ee63c _ZN7NKErroraSEOS_
 // MATCH 0x7ee6f8 _ZN17BA_FileWebRequest8RememberERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERK11SFileAnswerS8_
 // MATCH 0x7ee7d4 _ZN17BA_FileWebRequest9OnSuccessERK12SHttpRequest
@@ -74,17 +74,17 @@ void BA_FileWebRequest::Begin(IBlackboard *b) {
     message.auth.appID = blackboard->appID;
     message.auth.skuID = blackboard->skuID;
     AddData(message.data);
-    if (blackboard->error.type == 0) {
+    if (blackboard->error.type == kNKError_None) {
       message.nonce = NKSignature::MakeNonce(NKManager::Get()->GetStartTime(), GetBootTime());
       message.sig = NKSignature::Sign(message.auth.session, blackboard->secret, message.data, message.nonce);
       data = NKJSON::ToText(message);
     }
   }
-  if (blackboard->error.type == 0) {
+  if (blackboard->error.type == kNKError_None) {
     int id = NKEndpoints::Send(GetUrl(), headers, data, GetUserAgent(), GetMethod(), this, blackboard->timeouts);
-    if (id == 0) blackboard->error = NKError(1, "Sending a message gave an invalid request ID");
+    if (id == 0) blackboard->error = NKError(kNKError_Internal, "Sending a message gave an invalid request ID");
   }
-  if (blackboard->error.type != 0) {
+  if (blackboard->error.type != kNKError_None) {
     status = kFailure;
     blackboard->client->Run(blackboard->tree.lock(), blackboard);
   }
@@ -104,13 +104,13 @@ void BA_FileWebRequest::Remember(const std::string &path, const SFileAnswer &ans
 // 0x7ee7d4
 void BA_FileWebRequest::OnSuccess(const SHttpRequest &request) {
   if (status != kRunning) {
-    blackboard->error = NKError(1, "Invalid task state");
+    blackboard->error = NKError(kNKError_Internal, "Invalid task state");
     status = kFailure;
     blackboard->client->Run(blackboard->tree.lock(), blackboard);
     return;
   }
   if (request.userAgent != GetUserAgent()) {
-    blackboard->error = NKError(1, "Request callback key didn't match");
+    blackboard->error = NKError(kNKError_Internal, "Request callback key didn't match");
     status = kFailure;
     blackboard->client->Run(blackboard->tree.lock(), blackboard);
     return;
@@ -121,11 +121,11 @@ void BA_FileWebRequest::OnSuccess(const SHttpRequest &request) {
     if (status != kFailure) HandleMessage();
   } catch (const std::runtime_error &problem) {
     CTracking::Get()->Send(CTrackingEvent("NKNetworkingError").Add("type", kHttpParse).Add("info", std::string(problem.what())).Add("url", request.url), true, 5, 2);
-    blackboard->error = NKError(4, problem.what());
+    blackboard->error = NKError(kNKError_BadData, problem.what());
     status = kFailure;
   } catch (const std::exception &problem) {
     CTracking::Get()->Send(CTrackingEvent("NKNetworkingError").Add("type", kHttpParse).Add("info", std::string(problem.what())).Add("url", request.url), true, 5, 2);
-    blackboard->error = NKError(4, problem.what());
+    blackboard->error = NKError(kNKError_BadData, problem.what());
     status = kFailure;
   }
   blackboard->client->Run(blackboard->tree.lock(), blackboard);
@@ -157,14 +157,14 @@ SFileAnswer BA_FileWebRequest::ReadAnswer(const SHttpRequest &request) {
       } else {
         CTracking::Get()->Send(CTrackingEvent("NKNetworkingError").Add("type", kHttpParse).Add("info", request.url).Add("url", request.url), true, 5, 2);
       }
-      blackboard->error = NKError(4, "");
+      blackboard->error = NKError(kNKError_BadData, "");
       if (!response.error.type.empty()) blackboard->error.name = response.error.type;
       if (!response.error.details.reason.empty()) blackboard->error.message = response.error.details.reason;
       if (!response.error.details.fix.empty()) blackboard->error.fix = response.error.details.fix;
       status = kFailure;
     } else if (!NKSignature::Verify("", blackboard->secret, response.data, response.sig)) {
       CTracking::Get()->Send(CTrackingEvent("NKNetworkingError").Add("type", kHttpSecurity).Add("info", std::string("Invalid Payload")).Add("url", request.url), true, 5, 2);
-      blackboard->error = NKError(5, "Signatures don't match");
+      blackboard->error = NKError(kNKError_BadServerSignature, "Signatures don't match");
       status = kFailure;
     } else if (!IsPacked()) {
       answer.storage.success = true;
@@ -185,15 +185,15 @@ SFileAnswer BA_FileWebRequest::ReadAnswer(const SHttpRequest &request) {
 // 0x7f0c24
 void BA_FileWebRequest::OnFailure(const SHttpRequest &request) {
   if (status != kRunning) {
-    blackboard->error = NKError(1, "Invalid task state");
+    blackboard->error = NKError(kNKError_Internal, "Invalid task state");
     status = kFailure;
     blackboard->client->Run(blackboard->tree.lock(), blackboard);
     return;
   }
   status = kFailure;
-  blackboard->error = NKError(2, request.GetErrorText(), "", "", request.status);
+  blackboard->error = NKError(kNKError_NoAnswer, request.GetErrorText(), "", "", request.status);
   if (request.status >= 500) {
-    blackboard->error.type = 3;
+    blackboard->error.type = kNKError_Refused;
     bool reported = false;
     try {
       std::string body = request.GetBody();
@@ -213,7 +213,7 @@ void BA_FileWebRequest::OnFailure(const SHttpRequest &request) {
       CTracking::Get()->Send(CTrackingEvent("NKNetworkingError").Add("type", kHttpLink).Add("info", StringHelper::Format("%d", request.status)).Add("url", request.url), true, 5, 2);
   } else if (request.status == 403) {
     // The server has no such file: an empty one goes on.
-    blackboard->error = NKError(0, "");
+    blackboard->error = NKError(kNKError_None, "");
     blackboard->answer.storage.filename = blackboard->file;
     blackboard->answer.storage.data = "";
     blackboard->answer.storage.success = false;
@@ -237,7 +237,7 @@ void BA_FileWebRequest::OnFailure(const SHttpRequest &request) {
     if (status != kFailure) HandleMessage();
   } catch (const std::exception &problem) {
     CTracking::Get()->Send(CTrackingEvent("NKNetworkingError").Add("type", kHttpParse).Add("info", std::string(problem.what())).Add("url", request.url), true, 5, 2);
-    blackboard->error = NKError(4, problem.what());
+    blackboard->error = NKError(kNKError_BadData, problem.what());
     status = kFailure;
   }
   blackboard->client->Run(blackboard->tree.lock(), blackboard);

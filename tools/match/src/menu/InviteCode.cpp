@@ -13,12 +13,12 @@
 // MATCH 0x7066e0 _ZThn128_N19InviteCodeInterface2OnEP15InviteCodeEventPb
 // MATCH 0x7066e8 _ZN19InviteCodeInterface3vf3Ev
 // MATCH 0x7066ec _ZN19InviteCodeInterface11GetPlayerIdEv
-// MATCH 0x7067f8 _ZN19InviteCodeInterface7GetGameENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x7067f8 _ZN19InviteCodeInterface16GetPlayerDetailsENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x7068f8 _ZN19InviteCodeInterface7GetNameEv
 // MATCH 0x706904 _ZN19InviteCodeInterface13GetInviteCodeEv
 // MATCH 0x706910 _ZN19InviteCodeInterface11IsConnectedEv
-// MATCH 0x706918 _ZN19InviteCodeInterface5LeaveEv
-// MATCH 0x70691c _ZN19InviteCodeInterface3vf6Ev
+// MATCH 0x706918 _ZN19InviteCodeInterface10DisconnectEv
+// MATCH 0x70691c _ZN19InviteCodeInterface10ClosePanelEv
 // MATCH 0x706920 _ZN21CPrivateGameInterface3vf8Ev
 // MATCH 0x706928 _ZN21CPrivateGameInterface10IsPlayerIdENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x706ad4 _ZN21CPrivateGameInterface4vf13Ev
@@ -30,7 +30,7 @@
 // MATCH 0x706c34 _ZN9CObserverI15InviteCodeEventE2OnEPS0_
 // MATCH 0x706c38 _ZN21CPrivateGameInterfaceD2Ev
 // MATCH 0x706d04 _ZN21CPrivateGameInterfaceD0Ev
-// MATCH 0x706d08 _ZNSt6__ndk112__deque_baseI14SAvailableGameNS_9allocatorIS1_EEE5clearEv
+// MATCH 0x706d08 _ZNSt6__ndk112__deque_baseI19SPrivateGameReqDataNS_9allocatorIS1_EEE5clearEv
 // MATCH 0x706e6c _ZN15InviteCodeEventD0Ev
 // MATCH 0x706e70 _ZN9CObserverI15InviteCodeEventED2Ev
 // MATCH 0x706eac _ZN9CObserverI15InviteCodeEventED0Ev
@@ -103,9 +103,9 @@ void InviteCodeInterface::vf3() {}
 
 std::string InviteCodeInterface::GetPlayerId() { return GetCodePrefix() + GetInviteCode(); }
 
-SAvailableGame InviteCodeInterface::GetGame(std::string id) {
+SPrivateGameReqData InviteCodeInterface::GetPlayerDetails(std::string id) {
   std::string inviteCode = id.substr(GetCodePrefix().size());  // not used
-  SAvailableGame game;
+  SPrivateGameReqData game;
   game.service = GetKind();
   game.code = id;
   game.name = "Player";

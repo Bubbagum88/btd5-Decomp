@@ -475,7 +475,7 @@ def main():
                             print('  %s %-40s | %s' % (mark, l, r))
                     continue
                 for name, tgt in refs:
-                    e = check(name if not name.startswith('.') else os.path.basename(src) + name, tgt, sym)
+                    e = check(name if not name.startswith('.') else src + name, tgt, sym)
                     if e and e not in errs:
                         errs.append(e)
                 if sizes.get(addr, n) != n:

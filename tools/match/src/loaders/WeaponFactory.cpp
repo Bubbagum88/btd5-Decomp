@@ -644,7 +644,7 @@ void CWeaponFactory::ReadTask(const json_spirit::mObject &object, WeaponTaskNode
       if (reader.TryRead(hits, "TasksToProcessOnCollision")) {
         reader.SetArray(hits);
         for (size_t i = 0; i < hits.size(); ++i) {
-          unsigned subtask = hits[i].get_int();
+          int subtask = hits[i].get_int();
           t->subtasks.push_back(subtask);
         }
         reader.SetObject(object);
@@ -652,7 +652,7 @@ void CWeaponFactory::ReadTask(const json_spirit::mObject &object, WeaponTaskNode
       if (reader.TryRead(ends, "TasksToProcessOnTerminate")) {
         reader.SetArray(ends);
         for (size_t i = 0; i < ends.size(); ++i) {
-          unsigned subtask = ends[i].get_int();
+          int subtask = ends[i].get_int();
           t->endSubtasks.push_back(subtask);
         }
         reader.SetObject(object);

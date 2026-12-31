@@ -170,7 +170,7 @@ void BA_DownloadFile::HandleMessage() {
       std::string problem = StringHelper::Format("Got cache file up to date for file %s, but file does not exist locally", blackboard->file.c_str());
       REPORT(0xfe, problem.c_str());
       blackboard->client->Forget(path);
-      blackboard->error = NKError(4, problem);
+      blackboard->error = NKError(kNKError_BadData, problem);
       status = kFailure;
     }
   } else {
@@ -192,7 +192,7 @@ void BA_DownloadFile::HandleMessage() {
       if (remember) Remember(path, blackboard->answer, FileChecksum(data));
       status = kSuccess;
     } else {
-      blackboard->error = NKError(10, result.message, "Failed to write downloaded file data");
+      blackboard->error = NKError(kNKError_File, result.message, "Failed to write downloaded file data");
       CTracking::Get()->Send(CTrackingEvent("NKNetworkingError").Add("type", kHttpFileWrite).Add("info", blackboard->error.GetText()).Add("url", path), true, 5, 2);
       status = kFailure;
     }
@@ -229,7 +229,7 @@ void BA_FileClientCallback::Begin(IBlackboard *b) {
   case kFileCheck: task = "check conflicts for"; break;
   }
   if (m_Callback) {
-    const NKError *error = blackboard->error.type != 0 ? &blackboard->error : NULL;
+    const NKError *error = blackboard->error.type != kNKError_None ? &blackboard->error : NULL;
     m_Callback(blackboard->answer.storage.success, blackboard->folder, blackboard->file + blackboard->appendix, error);
   }
   status = kSuccess;
