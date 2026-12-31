@@ -8,7 +8,7 @@
 // MATCH 0x4002d0 _ZN13CBloonManager13FindStrongestERK4Vec2f
 // MATCH 0x40069c _ZN13CBloonManager17FindFirstOnScreenEv
 // MATCH 0x4008a4 _ZN13CBloonManager11FindClosestE4Vec2f
-// NEAR  0x400bf4 _ZN13CBloonManager16GetBloonsInRangeE4Vec2fRNSt6__ndk16vectorIP6CBloonNS1_9allocatorIS4_EEEE
+// NEAR  0x400bf4 _ZN13CBloonManager16GetBloonsInRangeE4Vec2RNSt6__ndk16vectorIP6CBloonNS1_9allocatorIS4_EEEEf
 // MATCH 0x401164 _Z9IsFurtherRK6CBloonS1_
 // MATCH 0x4011b4 _ZN13CBloonManager21FindStrongestOnScreenEv
 // MATCH 0x401340 _Z10IsStrongerRK6CBloonS1_
@@ -265,7 +265,7 @@ CBloon *CBloonManager::FindClosest(const Vec2 at, float range) {
   return best;
 }
 
-void CBloonManager::GetBloonsInRange(const Vec2 at, float range, std::vector<CBloon *> &out) {
+void CBloonManager::GetBloonsInRange(const Vec2 at, std::vector<CBloon *> &out, float range) {
   GET_CELLS(int, at.x, at.y, range);
   CBloon *b = 0;
   unsigned n = bigByDistance.size();

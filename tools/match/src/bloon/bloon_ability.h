@@ -4,11 +4,11 @@
 #include "status_effect.h"
 #include "events.h"
 
-inline float Positive(float v) { return v > 0 ? v : 0; }
+inline float Positive(float v) { return std::max(0.f, v); }
 
 class CBloonAbility {
 public:
-  CBloonAbility(CGameSystemPointers *systems, CBloon *bloon, unsigned type);  // 0x8fb5cc
+  CBloonAbility(CGameSystemPointers *systems, CBloon *bloon, unsigned type);  // 0x5339f0
   virtual ~CBloonAbility();
   virtual void Update(const float &dt) = 0;
   virtual void DrawTowers() = 0;
@@ -22,11 +22,11 @@ public:
 class CSpawnBloonAbility : public CBloonAbility {
 public:
   CSpawnBloonAbility(CGameSystemPointers *systems, CBloon *bloon, unsigned type, int count,
-                     std::vector<unsigned> types);  // 0x8ff538
+                     std::vector<unsigned> types);  // 0x539f44
   virtual ~CSpawnBloonAbility();
   virtual void Update(const float &dt);
   virtual void DrawTowers() {}
-  void Spawn();                // 0x8ff7d4
+  void Spawn();                // 0x53a144
 
   float health;                // +0x1c, when it was made
   float maxHealth;             // +0x20
@@ -47,17 +47,17 @@ class CStunTowersAbility : public CBloonAbility, public CObserver<CTowerRemovedE
                            public CObserver<CTowerSoldEvent> {
 public:
   CStunTowersAbility(CGameSystemPointers *systems, CBloon *bloon, unsigned type, int count,
-                     std::vector<float> delays);  // 0x8ff990
+                     std::vector<float> delays);  // 0x53b8dc
   virtual ~CStunTowersAbility();
   virtual void Update(const float &dt);
   virtual void DrawTowers();
   virtual void Draw();
   virtual void On(CTowerRemovedEvent *event, bool *stop);
   virtual void On(CTowerSoldEvent *event, bool *stop);
-  void UpdateStunned(const float &dt);  // 0x900104
-  void UpdateShots(const float &dt);    // 0x900294
-  void Shoot();                         // 0x9003e8
-  void Stun(CBaseTower *tower);         // 0x9006b8
+  void UpdateStunned(const float &dt);  // 0x53be58
+  void UpdateShots(const float &dt);    // 0x53bfbc
+  void Shoot();                         // 0x53c104
+  void Stun(CBaseTower *tower);         // 0x53c3cc
 
   struct Shot {
     Shot() : left(1), tower(0) {}
@@ -77,16 +77,16 @@ public:
 class CSlowTowersAbility : public CBloonAbility, public CObserver<CTowerRemovedEvent> {
 public:
   CSlowTowersAbility(CGameSystemPointers *systems, CBloon *bloon, unsigned type, int count,
-                     std::vector<float> scales, std::vector<int> radii);  // 0x8fe3c0
+                     std::vector<float> scales, std::vector<int> radii);  // 0x538678
   virtual ~CSlowTowersAbility();
   virtual void Update(const float &dt);
   virtual void DrawTowers();
   virtual void Draw();
   virtual void On(CTowerRemovedEvent *event, bool *stop);
-  void UpdateLevel();                   // 0x8feb80
-  void UpdateSlowed(const float &dt);   // 0x8fec74
-  void Pulse();                         // 0x8fedcc
-  void Slow(CBaseTower *tower);         // 0x8ff024
+  void UpdateLevel();                   // 0x538d2c
+  void UpdateSlowed(const float &dt);   // 0x538e24
+  void Pulse();                         // 0x538f4c
+  void Slow(CBaseTower *tower);         // 0x53912c
 
   std::unique_ptr<CCompoundSprite> sprite;  // +0x30
   float health;                // +0x38, when it was made
@@ -116,18 +116,18 @@ class CShieldAbility : public CBloonAbility, public CObserver<CBloonDamagedEvent
                        public CObserver<CBloonSparkEvent> {
 public:
   CShieldAbility(CGameSystemPointers *systems, CBloon *bloon, unsigned type, int count,
-                 std::vector<float> shares);  // 0x8fb5f4
+                 std::vector<float> shares);  // 0x534ed0
   virtual ~CShieldAbility();
   virtual void Update(const float &dt);
   virtual void DrawTowers();
   virtual void Draw();
   virtual void On(CBloonDamagedEvent *event, bool *stop);
   virtual void On(CBloonSparkEvent *event, bool *stop);
-  void UpdateLevel();                       // 0x8fd508
+  void UpdateLevel();                       // 0x536c00
   void ShowArmour(float part);
-  void QueuePieces();                       // 0x8fd708
-  void UpdatePieces(const float &dt);       // 0x8fd93c
-  void UpdateStart(const float &dt);        // 0x8fdb30
+  void QueuePieces();                       // 0x536dec
+  void UpdatePieces(const float &dt);       // 0x5371b0
+  void UpdateStart(const float &dt);        // 0x537370
 
   CCompoundSprite *armour;     // +0x40, frames from none to a full shield
   std::vector<CCompoundSprite *> pieces;  // +0x48, a quarter each
@@ -159,5 +159,4 @@ inline void End(const AffectedTower &t) {
   effect->UseMatrixOf(0);
   delete effect;
 }
-void PlaySound(int id);                      // 0x768c0c
-float BossHealth(int round, unsigned type);  // 0x70f23c
+void PlaySound(int id);                      // 0x433794

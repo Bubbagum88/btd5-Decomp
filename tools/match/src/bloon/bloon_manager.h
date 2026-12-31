@@ -112,7 +112,7 @@ public:
   CBloon *FindClosest(const Vec2 at, float range);     // 0x708000
   CBloon *FindFirstOnScreen();                         // 0x707df0
   CBloon *FindStrongestOnScreen();                     // 0x708848
-  void GetBloonsInRange(const Vec2 at, float range, std::vector<CBloon *> &out);  // 0x400bf4
+  void GetBloonsInRange(const Vec2 at, std::vector<CBloon *> &out, float range);  // 0x400bf4
   void Draw(unsigned layers);                  // 0x708d48
   void DrawEffects();                              // 0x708da0
   void Collide(CProjectile *shot);                 // 0x70a474

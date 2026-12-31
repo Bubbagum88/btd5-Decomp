@@ -15,6 +15,8 @@ extern template int Clamp<int>(const int &, const int &, const int &);
 #include <boost/random/linear_congruential.hpp>
 #include <string>
 
+typedef int int32;             // as the original's log texts have it
+
 void ReportTamper(const std::string &what);  // 0xb7de28
 
 // Anti-tamper value: two copies, each XORed with one of 16 keys picked with

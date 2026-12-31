@@ -100,6 +100,13 @@ struct BattleMode {
   char pad1d4[0x1c];
   Opponent opponent;           // +0x1f0
 };
+// The boss of the event that is played. The name is ours.
+struct SBossSetup {
+  char pad0[0x58];
+  float health;                // +0x58
+  int unknown5c;
+  int level;                   // +0x60
+};
 struct CGameSystemPointers {
   char pad0[8];
   CTextureManager *textures;   // +0x8
@@ -117,17 +124,21 @@ struct CGameSystemPointers {
   class CTowerManager *towers; // +0xf0
   CRoundManager *rounds;       // +0xf8
   class CPathManager *paths;   // +0x100
-  char pad108[0x48];
+  char pad108[0x38];
+  class CWeaponFactory *weapons;  // +0x140
+  char pad148[8];
   class CBloonFactory *bloonTypes;  // +0x150
   class CRoundFactory *roundFactory;  // +0x158
   char pad160[8];
   class CSpecialtyFactory *specialties;  // +0x168
-  char pad170[0x10];
+  char pad170[8];
+  class CBloonAbilityFactory *abilityTypes;  // +0x178
   class CGameProfile *profile;  // +0x180
   class CBattleState *state;   // +0x188
   const CGameRules *rules;     // +0x190
   char pad198[0x38];
   BloonAbilityList *abilities; // +0x1d0
+  const SBossSetup *boss;      // +0x1d8
 };
 
 class CStatusEffect;
@@ -203,8 +214,8 @@ public:
     return !state.frozen && state.canBeHit;
   }
   bool IsInPlay() const { return !popped && CanBeHit(); }
+  bool IsUndergroundNonMOAB() const;
   bool IsHidden() const;
-  bool IsUnderBridge() const;
   void SetCash(const CTowerStats &m);
 
   void ApplyStatus(CStatusEffect *effect, const bool &force);

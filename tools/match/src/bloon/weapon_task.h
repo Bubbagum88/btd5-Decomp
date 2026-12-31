@@ -1,6 +1,7 @@
 // What weapons do: a weapon has a tree of tasks, and firing makes copies of them. Class names are
 // in the binary, member names are ours.
 #pragma once
+#include "base_factory.h"
 #include "path.h"
 #include "map.h"
 #include "status_effect.h"
