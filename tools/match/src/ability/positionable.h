@@ -3,6 +3,10 @@
 #include "mc_min.h"
 #include "vec2.h"
 
+struct Vec3 {
+  float x, y, z;
+};
+
 class CBasePositionableObject {
 public:
   CBasePositionableObject();                // 0xb6fdbc
@@ -55,6 +59,7 @@ public:
   virtual void vf47();
 
   Vec2 GetWorldPosition() const;            // 0x888134
+  struct Vec3 GetTotalPosition() const;     // 0x361010, with the positions of its parents
   // Recomputes this object's matrix and its children's before the next use.
   void SetVisible(bool v) { visible = v; }
   const struct Matrix &GetMatrix() const;   // 0x75bfcc

@@ -130,7 +130,9 @@ struct CGameSystemPointers {        // CGameSystemPointers
   char pad28[8];
   void *unknown30;             // +0x30, the napalm, stun and daze effects get it
   class CScreenManager *screens;  // +0x38
-  char pad40[0x38];
+  char pad40[0x10];
+  class CTransitions *transitions;  // +0x50
+  char pad58[0x20];
   void *net;                   // +0x78, sends messages to the other player
   char pad80[0x48];
   CEventManager *events;       // +0xc8
