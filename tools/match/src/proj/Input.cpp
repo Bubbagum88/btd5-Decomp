@@ -1,6 +1,6 @@
 // BTD5
 // MATCH 0x7aef14 _ZN6CInputC2Ev
-// MATCH 0x7af008 _ZN6CInput5ResetEv
+// NEAR  0x7af008 _ZN6CInput5ResetEv
 // MATCH 0x7af2d0 _ZNK6CInput7IsTouchEjj
 // MATCH 0x7af3cc _ZN6CInput11AddListenerEP14IInputListener
 // MATCH 0x7afd58 _ZNK6CInput8HasMouseEv
@@ -27,20 +27,36 @@
 // MATCH 0x7afe84 _ZN6CInput9Unknown11Ev
 // MATCH 0x7afe88 _ZN6CInput9Unknown12Ev
 // MATCH 0x7afe8c _ZN6CInput9Unknown13Ev
+// MATCH 0x7aedd8 _GLOBAL__sub_I_Input.cpp
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
 #include "input.h"
 
 double GetTime();                          // 0x77c5a0, in seconds
 
 bool CInput::reportsEnd;                   // 0xbe7fa8
 
-CInput::CInput() {
-  memset(keys, 0, sizeof keys);
+inline STouch::STouch() { id = 0; state = 0; for (int i = 0; i < 4; i++) times[i] = 0; handle = 0; force = 1; kind = 0; }
+
+CInput::CInput() : keys() {
   controller = IGameController::Create();
   Reset();
 }
 
 void CInput::Reset() {
-  for (int i = 0; i < TOUCHES; i++) touches[i].Clear();
+  for (int i = 0; i < TOUCHES; i++) {
+    if (touches[i].kind == MOUSE) {
+      touches[i].state = IS_UP;
+      touches[i].positions[AT_START] = Vec2(0, 0);
+      touches[i].positions[AT_MOVE] = Vec2(0, 0);
+      touches[i].positions[AT_END] = Vec2(0, 0);
+      touches[i].kind = MOUSE;
+    } else {
+      memset(touches + i, 0, sizeof(STouch));
+      touches[i].id = -1;
+      touches[i].kind = 0;
+    }
+  }
   memset(keys, 0, sizeof keys);
   idleTime = 0;
   for (Listeners::iterator i = listeners.begin(); i != listeners.end(); ++i) (*i)->OnReset();

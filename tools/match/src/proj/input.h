@@ -10,20 +10,7 @@ enum ETouchMoment { AT_START, AT_MOVE, AT_HOVER, AT_END };
 enum { TOUCHES = 6, CHARACTERS = 256, KEYS = 275, MOUSE = 1 };
 
 struct STouch {
-  STouch() : id(0), state(0), force(1), kind(0), handle(0) { memset(times, 0, sizeof times); }
-  void Clear() {
-    if (kind != MOUSE) {
-      memset(this, 0, sizeof *this);
-      id = -1;
-      kind = 0;
-    } else {
-      state = IS_UP;
-      positions[AT_START] = Vec2(0, 0);
-      positions[AT_MOVE] = Vec2(0, 0);
-      positions[AT_END] = Vec2(0, 0);
-      kind = MOUSE;
-    }
-  }
+  STouch();
   int id;
   unsigned state;                 // EButtonState
   Vec2 positions[4];              // +0x8, by ETouchMoment

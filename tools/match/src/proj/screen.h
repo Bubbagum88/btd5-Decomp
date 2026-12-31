@@ -1,6 +1,7 @@
 // The screen and the scale of the game on it. Class name is in the binary, member names are ours.
 #pragma once
 #include <string>
+#include "vec2.h"
 
 class CScreen {
 public:
@@ -14,7 +15,7 @@ public:
   int unknown10;
   float unknown14, unknown18, unknown1c, unknown20;
   float unknown24;
-  int unknown28;
+  float unknown28;
   float unknown2c;
   float scale;                  // +0x30, pixels of the screen per pixel of the game
   float unknown34, unknown38;

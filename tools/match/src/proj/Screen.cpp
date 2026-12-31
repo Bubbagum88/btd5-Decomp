@@ -1,6 +1,9 @@
 // BTD5
 // MATCH 0x7a4e2c _ZN7CScreen8InstanceEv
 // MATCH 0x7a4dd4 _Z16GetPlatformNamesPvRNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES7_
+// MATCH 0x7a4c98 _GLOBAL__sub_I_Screen.cpp
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
 #include "screen.h"
 
 static CScreen *screen;                    // 0xbe7bf0
