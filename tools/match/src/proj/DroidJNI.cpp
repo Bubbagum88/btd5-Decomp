@@ -42,6 +42,8 @@
 // MATCH 0x7834cc _Z30MainActivity_nativeDeepLinkURIP7_JNIEnvP8_jobjectP8_jstring
 // MATCH 0x7836c0 _Z31MainActivity_nativeInputKeyDownP7_JNIEnvP8_jobjectii
 // MATCH 0x7837f8 _Z29MainActivity_nativeInputKeyUpP7_JNIEnvP8_jobjectii
+// NEAR  0x7825e4 _Z23MainActivity_nativeTickP7_JNIEnvP8_jobject
+// (same calls and logic; the cancelled-touch block and some registers sit differently)
 // Platform/Droid/DroidJNI.cpp: the calls into Java, loading and registration. MainActivity's other native methods are
 // only declared.
 #include <android/asset_manager_jni.h>
@@ -71,11 +73,17 @@ __attribute__((visibility("default"))) extern bool largeScreenLayout;  // 0xbe87
 __attribute__((visibility("default"))) extern bool tabletLayout;       // 0xbe87af
 
 // One change of a finger, kept until the next frame.
+// A plain pair, so that a change is copied as a block.
+struct STouchPoint {
+  float x, y;
+};
+
 struct STouchEvent {
   enum eType { kStarted, kHeld, kEnded, kCancelled };
-  STouchEvent(const Vec2 &position, int id, bool held, int type) : position(position), id(id), held(held), type(type) {}
-  Vec2 position;
-  int id;
+  STouchEvent() : position(), id(0), held(false), type(kCancelled) {}
+  STouchEvent(const Vec2 &position, int id, bool held, int type) : position{position.x, position.y}, id(id), held(held), type(type) {}
+  STouchPoint position;
+  unsigned id;
   bool held;
   int type;
 };
@@ -507,4 +515,79 @@ void MainActivity_nativeInputKeyUp(JNIEnv *, jobject, jint keyCode, jint charact
     NKAssertReporter::Instance().Report("Platform/Droid/DroidJNI.cpp", __PRETTY_FUNCTION__, 0x31f,
                                         "Unrecognised Character Pressed %08X", character);
   }
+}
+
+void MainActivity_nativeTick(JNIEnv *, jobject) {
+  if (!app) {
+    boost::unique_lock<boost::mutex> lock(touchMutex);
+    touches = std::deque<STouchEvent>();
+    return;
+  }
+  if (!deepLink.empty()) {
+    app->OnDeepLink(deepLink);
+    deepLink = "";
+  }
+  // What each finger did since the last frame, one change for each. The key is the finger's number plus one.
+  std::map<int, STouchEvent> changes;
+  bool dispatch = true;
+  {
+    boost::unique_lock<boost::mutex> lock(touchMutex);
+    while (!touches.empty()) {
+      STouchEvent event = touches.front();
+      touches.pop_front();
+      if (event.type == STouchEvent::kCancelled) {
+        while (!touches.empty()) touches.pop_front();
+        changes.clear();
+        dispatch = false;
+        break;
+      }
+      int id = event.id + 1;
+      std::map<int, STouchEvent>::iterator found = changes.find(id);
+      if (found == changes.end()) {
+        changes[id] = event;
+      } else {
+        switch (event.type) {
+          case STouchEvent::kEnded:
+            if (found->second.type == STouchEvent::kHeld)
+              found->second = event;
+            else if (found->second.type == STouchEvent::kStarted)
+              changes.erase(found);
+            break;
+          case STouchEvent::kHeld:
+            if (found->second.type == STouchEvent::kHeld) found->second = event;
+            break;
+          case STouchEvent::kStarted:
+            if (found->second.type == STouchEvent::kEnded) changes.erase(found);
+            break;
+          default:
+            NKAssertReporter::Instance().Report("Platform/Droid/DroidJNI.cpp", __PRETTY_FUNCTION__, 0x215,
+                                                "Unhandled new touch (%d) action: %d.", id, event.type);
+        }
+      }
+    }
+  }
+  if (dispatch) {
+    for (std::map<int, STouchEvent>::iterator it = changes.begin(); it != changes.end(); ++it) {
+      STouchEvent &touch = it->second;
+      switch (touch.type) {
+        case STouchEvent::kStarted:
+          app->input->TouchDown(Vec2(touch.position.x, touch.position.y), 0, (void *)(size_t)(touch.id + 1), 1.0f, 0);
+          break;
+        case STouchEvent::kHeld:
+          app->input->TouchMove(Vec2(touch.position.x, touch.position.y), 0, (void *)(size_t)(touch.id + 1), 1.0f, touch.held);
+          break;
+        case STouchEvent::kEnded:
+          app->input->TouchUp(Vec2(touch.position.x, touch.position.y), 0, (void *)(size_t)(touch.id + 1), 0);
+          break;
+        default:
+          NKAssertReporter::Instance().Report("Platform/Droid/DroidJNI.cpp", __PRETTY_FUNCTION__, 0x240,
+                                              "Unhandled touch action: %d.", touch.type);
+      }
+    }
+  } else {
+    app->input->Reset();
+  }
+  app->BeginFrame();
+  app->Update();
+  app->EndFrame();
 }

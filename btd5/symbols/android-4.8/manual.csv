@@ -1239,7 +1239,7 @@ addr,name,level
 0x75b8f4,CScreenSystems::CScreenSystems,documented
 0x75b91c,CScreenSystems::operator=,documented
 0x392728,CApp::Unknown14,documented
-0x39272c,CApp::Unknown21,documented
+0x39272c,CApp::OnDeepLink,documented
 0x392734,CApp::Unknown23,documented
 0x39273c,CApp::Unknown24,documented
 0x392744,CApp::DownloadMissingDLC,documented
@@ -6403,7 +6403,7 @@ addr,name,level
 0x783994,JNI_OnLoad,ported
 0x783a74,JNI_OnUnload,ported
 0x781c5c,MainActivity_nativeUnload,named
-0x7825e4,MainActivity_nativeTick,named
+0x7825e4,MainActivity_nativeTick,documented
 0x781c84,IsLargeScreen,ported
 0x781e38,GetGameScale,documented
 0x78241c,MainActivity_nativeSurfaceCreated,ported

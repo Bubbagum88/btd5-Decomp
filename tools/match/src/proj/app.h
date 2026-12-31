@@ -74,7 +74,7 @@ public:
   virtual void Unknown18();                        // 0x750b84
   virtual void OnBack();                           // 0x74f268
   virtual void OnRefresh();                        // 0x74f278
-  virtual int Unknown21() { return 0; }
+  virtual int OnDeepLink(const std::string &uri) { return 0; }
   virtual void CheckJailbreak();                   // 0x750184
   virtual int Unknown23() { return 0; }
   virtual int Unknown24() { return 0; }
