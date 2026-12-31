@@ -179,3 +179,19 @@ and closes; "no" and the close button only close.
 - Rewards start one after another, each when the one before it is done (`0x5fd358`).
 - `Init` (`0x5f95f0`), the functions that add the rewards (`0x5face8`, `0x5fc348`, `0x5ff440`, `0x6001a0`), the button
   handler (`0x5fd980`) and the reward's picture and text (`0x5fe874`, `0x5ff028`) are not matched yet.
+
+## Specialty buildings pop-up (CSpecialtiesScreen, 0x488 bytes)
+
+Source: `tools/match/src/menu/SpecialtiesScreen.cpp`. Init 0x6cb51c, CreateItems 0x6cbe50, OnButton 0x6cd0f8 and the refresh
+after money changes (0x6cdcfc) aren't written.
+
+- Two decks of cards: one card per building (+0x420) and the tier cards of the chosen one (+0x428). The Monkey Money button
+  is at +0x478.
+- Opening it pauses the main menu (MainMenuScreen slot 26); closing resumes it (slot 27).
+- A tap on the middle building card (0x6cdf54): nothing for the card named "SpecialtyLand.json" or a busy card. Else the card
+  is turned away, tier cards 0 to 3 are filled from the building's data (0x519428) and spread, and the text under them is the
+  last entry of the building's list of texts.
+- A tap on a tier card goes back to the buildings.
+- A drag that ends while the deck still moves sets a flag that eats the next tap (+0x481).
+- The help box (texts 90 and 91, picture "specialty_pop_up_icon") is shown once, when the screen first reaches state 6, and
+  the profile is saved as having seen it (0x6cce44).
