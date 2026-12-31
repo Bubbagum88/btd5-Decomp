@@ -42,7 +42,6 @@ private:
   void RemoveObservers();                                                  // 0xbaf354
   bool Deliver(IEvent *event, bool mayWait);                               // 0xbaf5e8, true if it's gone
   void AddObservers() {
-    if (added.empty()) return;
     for (std::vector<NewObserver>::iterator i = added.begin(); i != added.end(); ++i) Subscribe(i->observer, i->type);
     added.clear();
   }
