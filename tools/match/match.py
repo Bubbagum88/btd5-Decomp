@@ -66,6 +66,7 @@ TICPP = os.environ.get('MC_TICPP', TOOLS + 'ticpp')
 UTF8 = os.environ.get('MC_UTF8', TOOLS + 'utf8')
 JSONCPP = os.environ.get('MC_JSONCPP', TOOLS + 'jsoncpp')
 JPEG = os.environ.get('BTD5_JPEG', TOOLS + 'jpeg')
+HASHLIB = os.environ.get('BTD5_HASHLIB', TOOLS + 'hashlib')
 PNG = os.environ.get('BTD5_PNG', TOOLS + 'png')
 JSON_SPIRIT = os.environ.get('MC_JSON_SPIRIT', TOOLS + 'json_spirit')
 
@@ -75,7 +76,7 @@ def read_flags(name):
     for line in open(os.path.join(HERE, name)):
         line = line.split('#', 1)[0].strip()
         if line:
-            out += line.replace('{NDK}', NDK).replace('{R25}', R25).replace('{BOOST}', BOOST).replace('{JSON_SPIRIT}', JSON_SPIRIT).replace('{TICPP}', TICPP).replace('{UTF8}', UTF8).replace('{JSONCPP}', JSONCPP).replace('{JPEG}', JPEG).replace('{PNG}', PNG).split()
+            out += line.replace('{NDK}', NDK).replace('{R25}', R25).replace('{BOOST}', BOOST).replace('{JSON_SPIRIT}', JSON_SPIRIT).replace('{TICPP}', TICPP).replace('{UTF8}', UTF8).replace('{JSONCPP}', JSONCPP).replace('{JPEG}', JPEG).replace('{HASHLIB}', HASHLIB).replace('{PNG}', PNG).split()
     return out
 
 
