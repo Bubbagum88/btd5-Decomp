@@ -29,12 +29,15 @@
 // MATCH 0x79084c _Z37DroidStore_updateSubscriptionCallbackP7_JNIEnvP8_jobjectP13_jobjectArrayi
 // MATCH 0x79020c _ZN15DroidStoreOrderD2Ev
 // MATCH 0x792c38 _ZN15DroidStoreOrderC2ERKS_
+// MATCH 0x78fa44 _Z23DroidStore_itemCallbackP7_JNIEnvP8_jobjectP13_jobjectArray
 // MATCH 0x7935cc _ZN7_JNIEnv9NewObjectEP7_jclassP10_jmethodIDz
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
 #include "string_helper.h"
 #include "assert_reporter.h"
+#include <algorithm>
+#include <cctype>
 #include <map>
 #include "analytics.h"
 #include "app.h"
@@ -402,6 +405,34 @@ void DroidStoreInterface::UpdateTransactionCallback(const std::vector<DroidStore
 }
 
 const std::string GetStringField(JNIEnv *env, jobject object, jfieldID field);  // 0x781b60, const: it is copied
+
+
+void DroidStore_itemCallback(JNIEnv *env, jobject thiz, jobjectArray products) {
+  int count = env->GetArrayLength(products);
+  jclass type = env->FindClass("com/ninjakiwi/Store$Product");
+  jfieldID id = env->GetFieldID(type, "ID", "Ljava/lang/String;");
+  jfieldID name = env->GetFieldID(type, "Name", "Ljava/lang/String;");
+  jfieldID description = env->GetFieldID(type, "Description", "Ljava/lang/String;");
+  jfieldID price = env->GetFieldID(type, "Price", "Ljava/lang/String;");
+  jfieldID currency = env->GetFieldID(type, "CurrencyCode", "Ljava/lang/String;");
+  for (int i = 0; i < count; ++i) {
+    jobject object = env->GetObjectArrayElement(products, i);
+    const std::string productId = GetStringField(env, object, id);
+    SProductDefinition *product = gInterface->GetProduct(productId);
+    if (product) {
+      product->unknown18 = GetStringField(env, object, name);
+      product->unknown30 = GetStringField(env, object, description);
+      product->price = GetStringField(env, object, price);
+      product->unknown60 = GetStringField(env, object, currency);
+      product->unknown78 = product->price;
+      product->unknown78.erase(std::remove_if(product->unknown78.begin(), product->unknown78.end(), std::not1(std::ptr_fun(::isdigit))),
+                               product->unknown78.end());
+    } else {
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x5b, "Products on the store that are not in-game. We don't have a way to determine if they are consumable or not.");
+    }
+  }
+  gInterface->Unknown38();
+}
 
 void DroidStore_updateTransactionCallback(JNIEnv *env, jobject thiz, jobjectArray orders, jint result, bool restored) {
   int count = env->GetArrayLength(orders);

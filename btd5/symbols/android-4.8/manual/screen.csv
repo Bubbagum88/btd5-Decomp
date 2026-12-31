@@ -335,6 +335,9 @@ addr,name,level
 0x641378,CDailyChallengeSelectDifficulty::UpdateFixedStep,documented
 0x641380,CDailyChallengeSelectDifficulty::Uninit,documented
 0x64172c,CDailyChallengeSelectDifficulty::Open,documented
+0x699268,COdysseyConfirmationScreen::COdysseyConfirmationScreen,documented
+0x699bd8,COdysseyConfirmationScreen::UpdateFixedStep,documented
+0x699c30,COdysseyConfirmationScreen::OnButton,documented
 0x69cf7c,COdysseyPathSelectionScreen::UpdateFixedStep,documented
 0x69d430,COdysseyPathSelectionScreen::OnButton,documented
 0x69a94c,COdysseyPathSelectionScreen::~COdysseyPathSelectionScreen,documented

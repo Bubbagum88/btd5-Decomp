@@ -2056,3 +2056,4 @@ addr,name,level
 0x79084c,DroidStore_updateSubscriptionCallback,ported
 0x79020c,DroidStoreOrder::~DroidStoreOrder,ported
 0x792c38,DroidStoreOrder::DroidStoreOrder_copy,ported
+0x78fa44,DroidStore_itemCallback,ported
