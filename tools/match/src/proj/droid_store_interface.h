@@ -35,6 +35,8 @@ public:
   void TransactionCancelled(bool failed);                             // 0x790fe0, name is ours
   void UpdateSubscriptionCallback(const std::vector<DroidStoreOrder> &orders);  // 0x790c38
   bool ValidatePayload(const DroidStoreOrder &order, std::string &payload);     // 0x7911c4
+  void UpdateTransactionCallback(const std::vector<DroidStoreOrder> &orders, bool restored);  // 0x790278
+  void CompletePurchase(const DroidStoreOrder &order, bool restored);            // 0x791e2c, name is ours
   void SetLicenseKey(const std::string &key) { licenseKey = key; }
 
   int store;                // +0xe8, an eStore

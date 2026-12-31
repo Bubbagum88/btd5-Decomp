@@ -20,6 +20,11 @@
 // MATCH 0x794e28 _ZN21CIAPSubscriptionEventD2Ev
 // MATCH 0x794e64 _ZN21CIAPSubscriptionEventD0Ev
 // MATCH 0x794ea0 _ZN21CIAPSubscriptionEvent7CanWaitEv
+// NEAR 0x790278 _ZN19DroidStoreInterface25UpdateTransactionCallbackERKNSt6__ndk16vectorI15DroidStoreOrderNS0_9allocatorIS2_EEEEb
+// SYM 0x791e2c _ZN19DroidStoreInterface16CompletePurchaseERK15DroidStoreOrderb
+// MATCH 0x791cf0 _ZN19IAPCompletePurchaseC2ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_iS8_S8_S8_
+// MATCH 0x794cfc _ZN19IAPCompletePurchaseD2Ev
+// MATCH 0x794d8c _ZN19IAPCompletePurchaseD0Ev
 // MATCH 0x7935cc _ZN7_JNIEnv9NewObjectEP7_jclassP10_jmethodIDz
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
@@ -27,6 +32,7 @@
 #include "string_helper.h"
 #include "assert_reporter.h"
 #include <map>
+#include "analytics.h"
 #include "app.h"
 #include "droid_store_interface.h"
 #include "events.h"
@@ -47,6 +53,17 @@ public:
   std::string unknown8;
   long unknown20;
   std::map<std::string, long> active;  // +0x28
+};
+
+// A product was paid for.
+class IAPCompletePurchase : public IEvent {
+public:
+  IAPCompletePurchase(const std::string &id, const std::string &payload, int kind, const std::string &fullPrice,
+                      const std::string &unknown60, const std::string &price)
+      : fullPrice(fullPrice), kind(kind), unknown28(unknown60), price(price), id(id), payload(payload) {}
+  std::string fullPrice;                 // +8
+  int kind;                              // +0x20
+  std::string unknown28, price, id, payload;
 };
 
 static inline void Fail(CStoreInterface *store, std::string why) { store->Unknown40(why); }
@@ -337,4 +354,45 @@ void DroidStoreInterface::UpdateSubscriptionCallback(const std::vector<DroidStor
     }
   }
   app->events->Post(new CIAPSubscriptionEvent(active));
+}
+
+// NEAR: only the order of the landing pads differs.
+void DroidStoreInterface::UpdateTransactionCallback(const std::vector<DroidStoreOrder> &orders, bool restored) {
+  for (unsigned i = 0; i < orders.size(); ++i) {
+    std::string payload = "";
+    bool valid = ValidatePayload(orders[i], payload);
+    bool signatureValid = ValidateSignature(orders[i]);
+    std::map<std::string, std::string> values;
+    values.insert(std::pair<std::string, std::string>("ID", orders[i].product));
+    DGAnalytics::Get()->Purchase("Purchase Complete", values, SPrice(0, ""), 0, 2);
+    switch (orders[i].state) {
+      case 0: {
+        SProductDefinition *product = GetProduct(orders[i].product);
+        app->events->Post(new IAPCompletePurchase(product->id, payload, product->kind, product->fullPrice,
+                                                  product->unknown60, product->price));
+      }
+      case 1:
+        if (valid && signatureValid) {
+          CompletePurchase(orders[i], orders[i].state == 1);
+        } else {
+          NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x110, "Malformed Product request");
+          Unknown30();
+          Failed(this, "Cancelled");
+        }
+        break;
+      case 2:
+        Failed(this, "Cancelled");
+        break;
+      case 4:
+        Failed(this, "Pending");
+        break;
+      default:
+        NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x125, "Unknown purchase state (%d) received for order product %s", orders[i].state,
+                                            orders[i].product.c_str());
+        break;
+    }
+  }
+  if (orders.size() == 0) Failed(this, "Cancelled");
+  if (store == kAmazon) ConsumeOrders(orders);
+  if (store != kAmazon && restored) Unknown48();
 }
