@@ -8,10 +8,10 @@
 
 // A purchase as the Java side hands it over.
 struct DroidStoreOrder {
-  std::string product;                  // +0
+  std::string product;                  // +0, the names of the Java fields
   int state;                            // +0x18
-  std::string json, signature, token;   // +0x20, +0x38, +0x50
-  bool unknown68;
+  std::string payload, signature, token;   // +0x20, +0x38, +0x50
+  bool acknowledged;
 };
 static_assert(sizeof(DroidStoreOrder) == 0x70, "size read from the order loops");
 
