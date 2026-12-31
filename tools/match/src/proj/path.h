@@ -14,7 +14,7 @@ struct SGraphLink {
 };
 
 struct SGraphNode {
-  SGraphNode() {}
+  SGraphNode() : flags(0) {}
   SGraphNode(const SGraphNode &o);
   std::vector<Vec2> points;
   std::vector<float> lengths;  // +0x18, up to each point

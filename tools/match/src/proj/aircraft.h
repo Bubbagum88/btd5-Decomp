@@ -41,7 +41,7 @@ public:
   CBloon *FindPrey() const;           // 0x4b2e7c
   void MakeCurves();                  // 0x4b2f34, to the prey and back
   void Fly(float dt);                 // 0x4b3268
-  void DrawTower();                   // 0x4b3b4c
+  void Draw();                   // 0x4b3b4c
   float GetPathLength() const;        // 0x4b3ba0
   void FlyAlong(const SGraphNode &line);  // 0x4b3bb4
   void FlyAround(Vec2 at);            // 0x4b3cb8
@@ -53,6 +53,7 @@ public:
   void Turn(float dt);                // 0x4b47ac
   void SetHome(Vec2 at);              // 0x4b4ba8
   Vec2 GetHome() const { return home; }
+  float GetAlong() const { return along; }
   void MoveInside(Vec2 to);
 
   int mode;                           // +0x2f8

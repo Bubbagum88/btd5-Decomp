@@ -12,6 +12,7 @@ typedef Vec2 CVec2;
 
 struct PlaceRect {
   PlaceRect(float x_, float y_, float w, float h) : x(x_), y(y_), width(w), height(h) {}
+  bool Contains(const Vec2 &p) const { return p.x > x && p.x < x + width && p.y > y && p.y < y + height; }
   float x, y, width, height;
 };
 struct SRay {

@@ -11,7 +11,6 @@
 // MATCH 0x532f54 _ZN9CObserverI16CRoundEndedEventED2Ev
 // MATCH 0x532f90 _ZN9CObserverI16CRoundEndedEventED0Ev
 // MATCH 0x532fcc _ZN9CObserverI16CRoundEndedEventE2OnEPS0_Pb
-// MATCH 0x5600dc _ZN11CWeaponTask7SetTimeEf
 // MATCH 0x573634 _ZN11CProjectile12SetDirectionE4Vec2
 // MATCH 0x573688 _ZNK11CProjectile12GetDirectionEv
 // MATCH 0x573694 _ZN11CProjectile9GetTargetEv

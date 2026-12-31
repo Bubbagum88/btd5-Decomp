@@ -3,10 +3,12 @@
 #pragma once
 #include "bloon.h"
 #include "events.h"
+#include "geometry.h"
 #include "positionable.h"
 #include "sprite.h"
 #include "targeting_filter.h"
 #include <map>
+#include <boost/random/linear_congruential.hpp>
 #include <string>
 #include <vector>
 
@@ -79,16 +81,9 @@ public:
 
 class CPath;
 class CBaseTower;
-class CAircraftManager {
-public:
-  virtual ~CAircraftManager();
-  CPath *MakePath();                               // 0x3fd208
-  std::vector<CBaseTower *> objects;  // +0x8
-};
-class CTowerManager {
-public:
-  CBaseTower *Find(int id);                        // 0x440a60
-};
+class CAircraftManager;
+class CTowerManager;
+class CTowerFactory;
 // Ground that something stands on, or is about to.
 class CMapMaskModifier {
 public:
@@ -110,14 +105,25 @@ public:
   Vec2 KeepInside(const Vec2 &at) const;           // 0x456b70
   void AddModifier(CMapMaskModifier *m);           // 0x4563a0
   void RemoveModifier(CMapMaskModifier *m);        // 0x4574cc
+  bool IsOutside(const Vec2 &at, float radius) const;  // 0x4569b4
 };
 
+class CInput {
+public:
+  bool Has(unsigned finger, unsigned what) const;  // 0x7af2d0
+  Vec2 GetPoint(unsigned finger, unsigned which) const;  // 0x7af2e8, at most 5 fingers
+  bool unknown7afd58() const;                      // +0x54 is 1
+};
 struct SBattleMode {
   char pad0[0x80];
   int kind;                    // +0x80
+  char pad84[0x124];
+  int side;                    // +0x1a8, of this player
 };
 struct BattleSystems {
-  char pad0[0x38];
+  char pad0[0x18];
+  CInput *input;               // +0x18
+  char pad20[0x18];
   CScreenManager *screens;     // +0x38
   char pad40[0x88];
   CEventManager *events;       // +0xc8
@@ -127,7 +133,8 @@ struct BattleSystems {
   CTowerManager *towers;       // +0xf0
   char padf8[0x10];
   CAircraftManager *aircraft;  // +0x108
-  char pad110[0x30];
+  char pad110[0x28];
+  CTowerFactory *towerTypes;   // +0x138
   CWeaponFactory *weapons[2];  // +0x140, one for each side
   char pad150[0x38];
   SBattleMode *mode;           // +0x188
@@ -223,8 +230,11 @@ public:
 
   void Start();                                    // 0x4b74f4
   void Finish();                                   // 0x4b6e84
-  void DrawTower();                                // 0x4b8f20
+  void Draw();                                // 0x4b8f20
   void ShowRange(bool show);                       // 0x4b793c
+  void AddMade(CBaseTower *t);                     // 0x4b9238
+  void SetSystems(BattleSystems *s);               // 0x4b7840
+  PlaceRect GetPlace() const;                      // 0x4b9190
   void RemoveMade(CBaseTower *t);                  // 0x4b934c
   Vec2 GetMuzzle() const;                          // 0x4b7cec
   unsigned NextRandom();                           // 0x4b98c4
@@ -238,16 +248,20 @@ public:
   float GetWidth() const { return modifiers.PlacementSize(width); }
   float GetHeight() const { return modifiers.PlacementSize(height); }
 
-  char pade8[8];
+  unsigned seed;              // +0xe8, of `random`
+  char padec[4];
   BattleSystems *systems;     // +0xf0
   char padf8[4];
   int users;                  // +0xfc
   int towerId;                // +0x100
-  char pad104[0x10];
+  char pad104[4];
+  unsigned long type;         // +0x108
+  char pad110[4];
   bool active;                // +0x114
   std::vector<CBaseTower *> made;  // +0x118, aircraft that it sent out
   int pops;                   // +0x130
-  char pad134[3];
+  bool unknown134;            // +0x134
+  char pad135[2];
   bool unknown137;            // +0x137, off while a Chinook carries it
   char pad138[8];
   CBaseTower *spotter;        // +0x140, what an aircraft came from
@@ -266,12 +280,15 @@ public:
   bool canTargetCamo;         // +0x218
   bool turns;                 // +0x219, points where it flies or shoots
   Vec2 aim;                   // +0x21c, where the player points
-  char pad224[0xd0];
+  char pad224[0xc4];
+  boost::random::minstd_rand random;    // +0x2e8
+  char pad2ec[8];
   int GetSide() const { return side; }
   int side;                   // +0x2f4
 };
 class CWeapon {
 public:
+  void StartReload();         // 0x531730
   char pad0[0x5c];
   int type;                   // +0x5c
   char pad60[0x60];

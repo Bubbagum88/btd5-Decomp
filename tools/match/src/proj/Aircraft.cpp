@@ -24,7 +24,7 @@
 // MATCH 0x4b31e4 _ZN9CAircraft9OnRemovedEv
 // MATCH 0x4b3240 _ZN9CAircraft6UpdateERKf
 // MATCH 0x4b3268 _ZN9CAircraft3FlyEf
-// MATCH 0x4b3b4c _ZN9CAircraft9DrawTowerEv
+// MATCH 0x4b3b4c _ZN9CAircraft4DrawEv
 // MATCH 0x4b3ba0 _ZNK9CAircraft13GetPathLengthEv
 // MATCH 0x4b3bb4 _ZN9CAircraft8FlyAlongERK10SGraphNode
 // MATCH 0x4b3cb8 _ZN9CAircraft9FlyAroundE4Vec2
@@ -64,8 +64,7 @@
 #include "../constants/empty_string.h"
 #include "../constants/easing_names.h"
 #include "../constants/effect_names.h"
-#include "aircraft.h"
-#include "path.h"
+#include "tower_manager.h"
 
 CAircraft::CAircraft()
     : mode(0), modeBefore(0), unknown300(false), graph(0), path(0), kind(0), onPath(true), along(0), leaves(false),
@@ -296,12 +295,12 @@ void CAircraft::Fly(float dt) {
   }
 }
 
-void CAircraft::DrawTower() {
+void CAircraft::Draw() {
   if (!path && !homing) {
     if (top) top->Draw(1);
     if (bottom) bottom->Draw(1);
   }
-  CBaseTower::DrawTower();
+  CBaseTower::Draw();
 }
 
 float CAircraft::GetPathLength() const { return path ? path->Length() : 0; }
