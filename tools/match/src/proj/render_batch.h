@@ -31,6 +31,15 @@ public:
     memcpy(first, v, n * sizeof(V));
     return first;
   }
+  template <class V>
+  void AppendCopy(const V *v, unsigned n) {
+    size_t room = capacity * sizeof(V);
+    unsigned all = n + count;
+    vertices = GrowBuffer(vertices, all * sizeof(V), room);
+    capacity = room / sizeof(V);
+    memcpy((V *)vertices + count, v, n * sizeof(V));
+    count = all;
+  }
   template <class V, class T>
   static void Transform(V *first, const unsigned &n, T *owner) {
     for (unsigned i = 0; i < n; ++i) {

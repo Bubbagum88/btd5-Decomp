@@ -42,7 +42,8 @@ public:
   void *pixels;                       // +0x58
   int unknown60;
   int state;                          // +0x64
-  int unknown68, unknown6c;
+  int unknown68;
+  ETextureQuality quality;            // +0x6c
   bool unknown70, unknown71, unknown72;
   int unknown74, unknown78, unknown7c;
   CTexture *shared;                   // +0x80

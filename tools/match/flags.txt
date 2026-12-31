@@ -1,11 +1,12 @@
 # BTD5 (Android 4.8). Compiler and headers: NDK r25b, clang 14.0.6 (r450784d), from .comment and
 # .note.android.ident. {R25} is replaced by BTD5_NDK (android-ndk-r25b), {BOOST} by MC_BOOST,
-# {JSON_SPIRIT} by MC_JSON_SPIRIT, {TICPP} by MC_TICPP: the same library versions as Monkey City.
+# {JSON_SPIRIT} by MC_JSON_SPIRIT, {TICPP} by MC_TICPP, {UTF8} by MC_UTF8 (utfcpp 2.3.4): the same library versions as Monkey City.
 # Each flag below is backed by a matched function, see btd5/docs/matching.md.
 --target=aarch64-none-linux-android21
 -isystem {BOOST}
 -isystem {JSON_SPIRIT}
 -isystem {TICPP}
+-isystem {UTF8}
 -DTIXML_USE_TICPP
 -DNDEBUG
 -O3

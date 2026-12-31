@@ -18,6 +18,11 @@ struct SFontCharacter {
   float xadvance;                     // +0x1c
   Vec2 corners[4];                    // +0x20, in the picture, from 0 to 1
   std::map<unsigned, float> kerning;  // +0x40, by the character before it
+
+  float GetKerning(unsigned previous) const {
+    std::map<unsigned, float>::const_iterator i = kerning.find(previous);
+    return i != kerning.end() ? i->second : 0.0f;
+  }
 };
 
 struct SFontDefinition {
@@ -40,6 +45,7 @@ public:
   void SetUnknown40(const bool &u) { unknown40 = u; }
   void SetScale(const float &s) { scale = s; }
   void SetUnknown48(const float &u) { unknown48 = u; }
+  bool IsSdf() const { return GetDefinition()->sdf; }
   float GetLineHeight() const;                    // 0x79ce08
   bool HasCharacter(unsigned id) const;           // 0x79cf0c
 

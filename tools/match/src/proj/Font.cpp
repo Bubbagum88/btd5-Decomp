@@ -34,7 +34,7 @@ boost::shared_ptr<const SFontDefinition> CFont::GetDefinition() const { return d
 
 float CFont::GetLineHeight() const {
   boost::shared_ptr<const SFontDefinition> font = definition.lock();
-  if (font) return CTextureManager::GetSpriteScale((ETextureQuality)font->pages[0]->unknown6c) * (font->lineHeight * scale);
+  if (font) return CTextureManager::GetSpriteScale(font->pages[0]->quality) * (font->lineHeight * scale);
   return 0;
 }
 

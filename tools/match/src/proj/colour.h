@@ -24,6 +24,7 @@ struct CColour {
   CColour(const CColour &o);             // 0x879b24
   CColour(const struct SFloatColour &c);  // 0x879b30
   ~CColour();                            // 0x879b7c
+  struct SFloatColour ToFloat() const;   // 0x844b90
   UColour colour;
 };
 
@@ -41,3 +42,5 @@ struct SFloatColour {
   bool IsWhite() const { return r == 1 && g == 1 && b == 1 && a == 1; }
   float r, g, b, a;
 };
+
+inline SFloatColour CColour::ToFloat() const { return SFloatColour(*this); }
