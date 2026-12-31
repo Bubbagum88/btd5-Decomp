@@ -40,8 +40,8 @@ AABoundingBox2D ctor x2, Set, GetScaled (dynamic_cast + assert path, SLP
 vectorised), Contains; Economy::AddCash, SpendCash (event dispatch, tail
 call); Math::ClampFloat, RoundHalfUp, DegreesFromDir; Collision::CircleCircle (fmadd).
 
-The compiler is the NDK r25b's own clang (`BTD5_NDK`, from dl.google.com), with its libc++, Boost 1.63.0 and
-json_spirit 4.06.
+The compiler is the NDK r25b's own clang (`BTD5_NDK`, from dl.google.com), with its libc++, Boost 1.63.0,
+json_spirit 4.06 and utf8cpp 2.3 (`BTD5_UTF8`, a folder with `utf8.h`; PyPI's libsass 0.13.7 source has it in `libsass/src`).
 
 ## File layout
 - .text is in link order. Each file is: destructors of its constant arrays, `_GLOBAL__sub_I_<file>`, then its

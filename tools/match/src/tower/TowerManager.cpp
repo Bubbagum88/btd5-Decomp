@@ -147,7 +147,7 @@ bool CTowerManager::IsAt(Vec2 at, CBaseTower *t, float &distance, float scale, f
 bool CTowerManager::Overlap(const CBaseTower *a, const CBaseTower *b) {
   bool aRound = a->isRound, bRound = b->isRound;
   if (aRound && bRound) {
-    if (CirclesTouch(a->GetPosition(), a->GetPlacementRadius(), b->GetPosition(), b->GetPlacementRadius())) return true;
+    if (CirclesOverlap(a->GetPosition(), a->GetPlacementRadius(), b->GetPosition(), b->GetPlacementRadius())) return true;
   } else if (aRound) {
     AABoundingBox2D box(b->GetPlace());
     BoundingCircle2D circle(a->GetX(), a->GetY(), a->GetPlacementRadius());

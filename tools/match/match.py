@@ -19,7 +19,7 @@ name` marks a function that computes the same thing but is not byte-equal yet; i
 is listed and does not count.
 
 Usage:  match.py [--game btd5|mc] [--so lib.so] [--cc clang++] [--diff] [--syms] [src.cpp ...]
-Env:    BTD5_SO, BTD5_NDK (android-ndk-r25b), MATCH_CC; MC_SO, MC_NDK (android-ndk-r13b),
+Env:    BTD5_SO, BTD5_NDK (android-ndk-r25b), BTD5_UTF8 (utf8cpp 2.3), MATCH_CC; MC_SO, MC_NDK (android-ndk-r13b),
         MC_BOOST (unpacked boost_1_63_0), MC_JSON_SPIRIT (dir with
         json_spirit_value.h 4.06), MC_TICPP (dir with ticpp.h 2009, after
         ticpp_mc.py), MC_CC

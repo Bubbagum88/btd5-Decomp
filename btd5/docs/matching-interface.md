@@ -1,7 +1,7 @@
 # Matching notes: the in-battle interface
 
-Sources: `tools/match/src/hud/` (Android 4.8). 616 functions exact, 15 `NEAR`. Files: screen, button and scroller
-bases, tower placement, target reticule, tower shops for phones and tablets, upgrade panel, ability and special agent
+Sources: `tools/match/src/hud/` (Android 4.8). 679 functions exact with the start-up code (276 KB), 16 `NEAR`. Files: screen, button and scroller
+bases, the base of the game's screens, text on the screen, tower placement, target reticule, tower shops for phones and tablets, upgrade panel, ability and special agent
 bar, cash/lives/round display, borders, map props. A debug build that wants its own screens needs these classes.
 
 ## Rules found while matching
@@ -37,7 +37,28 @@ bar, cash/lives/round display, borders, map props. A debug build that wants its 
 ### Lists (`DynamicScroller.cpp`)
 - Tap: moved less than 20. Drag: more than 10. Fling: speed over 200, goes on to the offset after 0.25 s more, in 1 s.
 
+### Base of the game's screens (`BloonsBaseScreen.cpp`)
+- It has the helpers that all menus use: buttons, sprites and texts by their place on the screen, the pop-up boxes, the
+  currency buttons. A new menu in a debug build only needs `Init` and these helpers.
+### Text (`TextObject.cpp`)
+- A letter is as wide as (kerning with the letter before + advance) x font scale x quality scale + spacing.x. A tab counts
+  as `tabWidth` spaces where the letters are placed. The line breaker replaces tabs by spaces first, so there it counts as 1.
+- A line breaks before the last space or after the last break letter. A single word that is too wide breaks where it stands.
+  Spaces around the break are dropped. With `isOneLine` the text is cut and an end text (three dots) is added.
+- `FitWidth` first makes the text smaller. Below the smallest scale it wraps instead, if the text has a space.
+- A text that is not valid UTF-8 is logged and replaced; it does not stop the game.
+
 ## Source patterns that decide the bytes
+- `utf8::advance(i, 1, end)` is inlined where `utf8::next(i, end)` stays a call.
+- Order of `float a = X, b = Y;` before a loop: it only changes registers. Try all orders, 24 variants found an exact one.
+- `p.x += q.x; p.y += q.y` on two floats and `p += q` on a vector give another order of the loads.
+- `if (a == b) {x} ` and `if (a != b) {} else {x}` give `csel eq` and `csel ne`.
+- `if (isOne && !end.empty()) w += f(); if (sum + w > max) { if (isOne) ... }`: the compiler copies the compare into both
+  arms by itself. Two written compares do not give the same code.
+- Static objects of a file are laid out by size, then in the order in which the compiler reaches them. A wrong offset to a
+  guard variable means that a constant belongs further down in the file, or that a counter is not `static`.
+- A class whose fields are copied as 4 bytes and then as groups of 4, 4, 4, 2, 1 floats has a written `operator=`.
+- Masked diffs hide offsets of virtual functions: `SetScale(Vec2)` and `SetScale(float, float)` look the same in them.
 - `Vec2(0, sprite->halfSize.y)` and `Vec2(0, sprite->GetHalfHeight())` differ: the by-value getter reads the member before
   later calls, and it keeps the null check of a pointer that is converted to its second base in the same argument list.
 - A pad that starts in the middle of a function = a local variable was declared there, even a `float margin = 8.75f` whose
@@ -55,4 +76,4 @@ bar, cash/lives/round display, borders, map props. A debug build that wants its 
 ## Not exact
 Order of instructions or layout of the clean-up code only, checked by hand against the disassembly:
 0x5f1974, 0x756d94, 0x75df60, 0x75e260, 0x75e5c0, 0x5274ac, 0x7977a0, 0x798840, 0x72bc0c, 0x72f90c, 0x731978, 0x7328c4,
-0x733460, 0x7334e0, 0x735e20.
+0x733460, 0x7334e0, 0x735e20, 0x842b14.
