@@ -197,10 +197,11 @@ struct SGameModeScreenPacket : public IScreenData {
 };
 struct SConfirmationScreenData : public IScreenData {
   SConfirmationScreenData(IButtonDelegate *d, std::string a, std::string b)
-      : delegate(d), text(b), title(a), unknown40(0), unknown48(0), unknown50(0) {}
+      : delegate(d), text(b), title(a), unknown40(0) {}
+  explicit SConfirmationScreenData(IButtonDelegate *d) : delegate(d), unknown40(0) {}
   virtual ~SConfirmationScreenData() {}
   IButtonDelegate *delegate;
   std::string text, title;                         // +0x10, which is which is a guess
-  void *unknown40, *unknown48;
-  int unknown50;
+  int unknown40;                                   // +0x40
+  Vec2 unknown44, unknown4c;                       // +0x44, offsets of the two buttons? a guess
 };

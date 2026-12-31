@@ -1,4 +1,5 @@
 // Where the player picks one of the three paths of an odyssey and sees how far they are
+// NEAR 0x69cf7c _ZN27COdysseyPathSelectionScreen15UpdateFixedStepERKf
 // (COdysseyPathSelectionScreen, its name is in the binary; member names are ours). Init isn't written yet.
 // NEAR  0x69a824 _ZN27COdysseyPathSelectionScreenC2EP19CGameSystemPointers
 // MATCH 0x69a94c _ZN27COdysseyPathSelectionScreenD2Ev
@@ -29,14 +30,25 @@ public:
 // The panel about the tapped map.
 class COdysseyInfoPanel : public CBasePositionableObject {
 public:
+  bool IsBusy();                                   // 0x501f9c, the names are guesses
+  void SetShown(bool on);                          // 0x5025e4
+  void SetLocked(bool on);                         // 0x502648
+  bool IsMoving();                                 // 0x502624
+  void Hide();                                     // 0x5005e4
+  void Fill();                                     // 0x500730
+  void Show();                                     // 0x501fb4
   void DrawOverlay();                              // 0x502634, name is a guess
   void UpdateTouches(const STimeStep &step);       // 0x501d68
 };
 class COdysseyResultsPanel : public CBasePositionableObject {
 public:
   void Collect(const STimeStep &step);             // 0x5076a8, the step isn't used
+  void Begin();                                    // 0x50776c
+  char padc8[0x145 - 0xc8];
+  bool started, done;                              // +0x145, Begin sets the first
 };
 struct SOdysseyState {
+  void SetPath(int path);                          // 0x427cc0, on COdysseyManager
   int rankRequired;
   int state;                                       // +0x4, above 0 = an odyssey is under way
 };
@@ -56,16 +68,17 @@ public:
   virtual ~COdysseyPathSelectionScreen();          // 0x69a94c
   virtual void Uninit();                           // 0x69ce28
   virtual void vf10();                             // 0x69e6fc, the back key
+  virtual void UpdateFixedStep(const float &dt);   // 0x69cf7c
   virtual void vf18(const STimeStep &step);        // 0x69ceb4
   virtual void vf19();                             // 0x69aae0, draws
   virtual void OnButton(CBaseButton *button, const SButtonEvent &event);  // 0x69d430
   virtual void On(CPressedMapEvent *event, bool *stop);
 
   COdysseyContinueData continueData;               // +0x208
-  CBasePositionableObject *path;                   // +0x220, the list of maps
+  CBuildingName *title;                            // +0x220, the sign at the top
   bool unknown228;
   int unknown22c;
-  bool busy, unknown231;                           // +0x230
+  bool busy, shownUnderWay;                        // +0x230
   CSpriteButton *back, *start, *restart;           // +0x238
   CSpriteButton *left, *right;                     // +0x250
   COdysseyInfoPanel *info;                         // +0x260
@@ -73,15 +86,16 @@ public:
   boost::shared_ptr<CFont> font;                   // +0x270
   int selected;                                    // +0x280
   SOdysseyState *odyssey;                          // +0x288
-  int unknown290, unknown294;                      // +0x290
+  bool finished, collecting, collected, refresh;   // +0x290, names are guesses
+  int wanted;                                      // +0x294, the path tapped, -1 = none
   float unknown298;                                // +0x298
 };
 
 COdysseyPathSelectionScreen::COdysseyPathSelectionScreen(CGameSystemPointers *systems)
-    : CBloonsBaseScreen("OdysseyPathScreen", systems), path(NULL), unknown228(false), unknown22c(0), busy(false),
-      unknown231(false), back(NULL), start(NULL),
+    : CBloonsBaseScreen("OdysseyPathScreen", systems), title(NULL), unknown228(false), unknown22c(0), busy(false),
+      shownUnderWay(false), back(NULL), start(NULL),
       restart(NULL), left(NULL), right(NULL), info(NULL), results(NULL), selected(-1), odyssey(reinterpret_cast<SOdysseyState *>(systems->hunt)),
-      unknown290(0), unknown294(-1), unknown298(0) {}
+      finished(false), collecting(false), collected(false), refresh(false), wanted(-1), unknown298(0) {}
 
 COdysseyPathSelectionScreen::~COdysseyPathSelectionScreen() {}
 
@@ -94,7 +108,7 @@ void COdysseyPathSelectionScreen::vf19() {
   if (start) start->Draw(1);
   if (restart) restart->Draw(1);
   if (back) back->Draw(1);
-  if (path) path->Draw(1);
+  if (title) title->Draw(1);
   if (left) left->Draw(1);
   if (right) right->Draw(1);
 }
@@ -108,7 +122,7 @@ template <class T> static inline void Delete(T *&object) {
 
 void COdysseyPathSelectionScreen::Uninit() {
   CBaseScreen::Uninit();
-  Delete(path);
+  Delete(title);
   Delete(left);
   Delete(info);
   Delete(back);
@@ -127,6 +141,59 @@ void COdysseyPathSelectionScreen::vf18(const STimeStep &step) {
   if (left) left->UpdateTouches(step.seconds);
   if (info) info->UpdateTouches(step);
   if (results) results->Collect(step);
+}
+
+void COdysseyPathSelectionScreen::UpdateFixedStep(const float &dt) {
+  CBaseScreen::UpdateFixedStep(dt);
+  if (!info) return;
+  if (!systems->profile->HasSeen(name)) {
+    systems->profile->SetViewedScreenHelp(name, true);
+    systems->profile->SaveTo(files, true, true);
+    SConfirmationScreenData data(this);
+    data.title = systems->loc->GetText(321, 0);
+    data.text = systems->loc->GetText(322, 0);
+    data.unknown40 = 1;
+    data.unknown44 = Vec2(0, 70);
+    data.unknown4c = Vec2(0, -40);
+    Add(GetScreenForParadigm("ConfirmationScreen", CScreen::Instance()->device, systems), &data, -7, 0);
+  }
+  if (!shownUnderWay && !screens->Find("LoadingScreen")) {
+    shownUnderWay = true;
+    title->SetName(loc->GetText(291, 0));
+    title->SetColour(CColour::kWhite, 0);
+    title->Show();
+    info->Show();
+  }
+  if (wanted != -1 && wanted != selected && !info->IsBusy()) {
+    selected = wanted;
+    if (odyssey->state <= 0) odyssey->SetPath(wanted);
+    info->Hide();
+    info->Fill();
+    info->Show();
+  }
+  if (refresh) {
+    refresh = false;
+    info->SetShown(true);
+    info->SetLocked(true);
+  }
+  if (finished && !collected && !info->IsMoving()) {
+    if (collecting) {
+      collected = true;
+      results->Begin();
+    } else if (!info->IsBusy()) {
+      info->SetShown(false);
+      collecting = true;
+    }
+  }
+  if (collected && results && results->done) info->SetLocked(false);
+  if (title) title->Update(dt);
+  if (back) back->Update(dt);
+  if (start) start->Update(dt);
+  if (restart) restart->Update(dt);
+  if (left) left->Update(dt);
+  if (right) right->Update(dt);
+  if (info) info->Update(dt);
+  if (results) results->Update(dt);
 }
 
 void COdysseyPathSelectionScreen::vf10() {
