@@ -20,6 +20,9 @@
 // MATCH 0x445dc0 _ZNSt6__ndk16vectorINS_4pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE6STrackEENS5_IS9_EEE21__push_back_slow_pathIS9_EEvOT_
 // MATCH 0x446014 _ZNSt6__ndk16vectorI7CColourNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
 // MATCH 0x446184 _ZNSt6__ndk114__split_bufferI7CColourRNS_9allocatorIS1_EEED2Ev
+// MATCH 0x39fec0 _ZNSt6__ndk19allocatorINS_4pairINS_12basic_stringIcNS_11char_traitsIcEENS0_IcEEEE6STrackEEE7destroyEPS8_
+// MATCH 0x418dd8 _ZNSt6__ndk16vectorI6STrackNS_9allocatorIS1_EEED2Ev
+// MATCH 0x4194dc _ZNSt6__ndk113__vector_baseI6STrackNS_9allocatorIS1_EEE5clearEv
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
