@@ -1,6 +1,8 @@
 // The start of a battle: the map, the rules, the player's state and the interface. ResetGame, HandleEvent and the
 // events are in the binary, the other names are ours.
 // MATCH 0x58a18c _GLOBAL__sub_I_GameScreenStart.cpp
+// MATCH 0xad7b28 _ZN11CGameScreen9SetupGameERK17SGameScreenPacketb
+// MATCH 0xad892c _ZN11CGameScreen12RestartRoundEv
 // MATCH 0xad8b54 _ZN11CGameScreen7LoadMapENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEibb
 // NEAR  0xad8f08 _ZN11CGameScreen14SetupGameRulesERK17SGameScreenPacket
 // NEAR  0xad93cc _ZN11CGameScreen11MakeProfileEv
@@ -9,9 +11,9 @@
 // MATCH 0xad80e4 _ZN11CGameScreen9ResetGameEv
 // MATCH 0xad98d4 _ZN11CGameScreen6UninitEv
 // NEAR  0xae1c4c _ZN11CGameScreen11HandleEventEP16CRoundEndedEventRb
+// MATCH 0xae19f4 _ZN11CGameScreen9ShowSmokeEP10CBaseTower
 // MATCH 0xada2c8 _Z14StartCityMusicv
 // MATCH 0xada138 _Z10ReportPopsP10CAnalyticsPK13CBloonFactoryPKi
-// MATCH 0xadcbf4 _Z9MakeRulesR16CGameRuleFactoryRKNSt6__ndk13mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEN11json_spirit10Value_implINS9_10Config_mapIS8_EEEENS1_4lessIS8_EENS6_INS1_4pairIKS8_SD_EEEEEERS8_
 // MATCH 0xae34a4 _ZN11CGameScreen11HandleEventEP18CRoundStartedEventRb
 // MATCH 0xae3968 _ZN11CGameScreen11HandleEventEP17CBloonPoppedEventRb
 #include <boost/none.hpp>
@@ -37,6 +39,7 @@
 #include "file_system.h"
 #include "game_screen.h"
 #include "game_rule_factory.h"
+#include "game_setup_factory.h"
 #include "knowledge.h"
 #include "factories.h"
 #include "math_helper.h"
@@ -45,10 +48,15 @@
 #include "logger.h"
 #include "events.h"
 
+class CRound {
+public:
+  void Reset();                                    // 0x8439b4
+};
 class RoundManager {
 public:
   void SetRound(int round);                        // 0x767ac0
   void Begin(bool startListeners);                 // 0x767e3c
+  void AddName(const std::string &name);           // 0x767c14
   bool HasBloon(int bloon) const;                  // 0x76891c
   bool HasRegen() const;                           // 0x768930
   bool HasCamo() const;                            // 0x768944
@@ -164,20 +172,33 @@ void CGameScreen::LoadMap(std::string name, int unknown, bool resumed, bool reve
   if (map->Load(name, mode, mapOffset, reverse)) systems->SetMap(map);
 }
 
-CGameRules *MakeRules(CGameRuleFactory &factory, const json_spirit::mObject &rules, std::string &name) {
-  SGameRulesInfo *info = factory.GetInfo(rules, name);
-  return info ? factory.Instantiate(info) : 0;
+void CGameScreen::SetupGame(const SGameScreenPacket &packet, bool resumed) {
+  if (setup) { delete setup; setup = 0; }
+  CGameSetupFactory factory;
+  factory.SetSystems(systems, factory.textures, *reinterpret_cast<void **>(&factory.json));
+  for (size_t i = 0; i < packet.modeFiles.size(); ++i) factory.base = factory.GetInfo(packet.modeFiles[i]);
+  setup = factory.Make(packet.rules, "ADDITIONAL");
+  for (size_t i = 0; i < setup->roundFiles.size(); ++i) Rounds()->AddName(setup->roundFiles[i]);
+  if (!resumed) {
+    for (size_t i = 0; i < setup->towers.size(); ++i) {
+      const STowerSetup &from = setup->towers[i];
+      systems->towerTypes->side = 0;
+      CBaseTower *t = systems->towerTypes->Make(from.type + ".tower");
+      t->MoveTo(CVec2(from.position[0], from.position[1]) + mapOffset);
+      t->unknown125 = false;
+      for (int n = 0; n < from.upgrades[0]; ++n) systems->towers->Upgrade(t, 0, false);
+      for (int n = 0; n < from.upgrades[1]; ++n) systems->towers->Upgrade(t, 1, false);
+      t->SetShadow(CColour(0, 0, 0, 0x40));
+      systems->towers->Add(t);
+    }
+  }
 }
 
 void CGameScreen::SetupGameRules(const SGameScreenPacket &packet) {
   CGameRuleFactory factory;
   factory.SetSystems(systems, factory.textures, *reinterpret_cast<void **>(&factory.json));
   for (size_t i = 0; i < packet.modeFiles.size(); ++i) factory.base = factory.GetInfo(packet.modeFiles[i]);
-  {
-    json_spirit::mObject changes = packet.rules;
-    std::string name("ADDITIONAL");
-    rules = MakeRules(factory, changes, name);
-  }
+  rules = factory.Make(packet.rules, "ADDITIONAL");
   CMonkeyKnowledgeFactory *knowledge = reinterpret_cast<CMonkeyKnowledgeFactory *>(systems->knowledge);
   for (boost::unordered_map<eMonkeyKnowledgeType, SMonkeyKnowledgeInfo>::iterator i = knowledge->infos.begin(); i != knowledge->infos.end(); ++i) {
     SMonkeyKnowledgeInfo &info = i->second;
@@ -405,6 +426,20 @@ void CGameScreen::HandleEvent(CBloonPoppedEvent *event, bool &stop) {
   }
 }
 
+// The next round starts one earlier than the one that was reached.
+void CGameScreen::RestartRound() {
+  CBaseScreen *hud = screens->Find("GameHudScreen");
+  if (hud) hud->Close(hud);
+  if (Rounds()->spawner) Rounds()->spawner->Reset();
+  Rounds()->spawner = 0;
+  profile->startRound = MAX(0, profile->startRound.Get() - 1);
+  Rounds()->Begin(false);
+  Rounds()->SetRound(MAX(0, profile->startRound.Get()));
+  OpenHud(packet);
+  StartMusic();
+  leftWithoutTowers = false;
+}
+
 void StartCityMusic();
 void CGameScreen::Uninit() {
   Logger::Get().Log("Game/Screens/Generic/Game/GameScreen.cpp", __PRETTY_FUNCTION__, 0x2ae, "TRACING: Uninit Game Screen");
@@ -439,8 +474,8 @@ void CGameScreen::Uninit() {
     for (size_t i = 0; i < unknown6e8.size(); ++i) {
       if (unknown6e8[i]) { delete unknown6e8[i]; unknown6e8.at(i) = 0; }
     }
-    unknown6e8.clear();
   }
+  unknown6e8.clear();
   Unknownb88cd0(1);
   systems->mode = 0;
   systems->track = 0;
@@ -450,6 +485,12 @@ void StartCityMusic() {
   CMusic::Get()->volume = 1;
   CMusic::Get()->Play("MCity_Map.mp3");
   C_GameSFXManager::Get()->SetUnknown(1, true);
+}
+
+void CGameScreen::ShowSmoke(CBaseTower *t) {
+  CCompoundSprite *smoke = new CCompoundSprite(t->GetPosition(), textures->GetCompoundSprite("Assets/JSON/WeaponSprites/", "black_smoke.json", true), 0);
+  smoke->timeline->GoTo(smoke->timeline->length - .0001f);
+  objects.push_back(smoke);
 }
 
 void CGameScreen::HandleEvent(CRoundEndedEvent *event, bool &stop) {

@@ -99,6 +99,8 @@ public:
   virtual void Uninit();              // 0xad98d4
   void ShowSmoke(CBaseTower *t);      // 0xae19f4
   void SendSpeed(bool on) { systems->events->Send(new CFastForwardUpdated(on, wasFast, packet.gameMode != 1)); }
+  void SetupGame(const SGameScreenPacket &packet, bool resumed);  // 0xad7b28
+  void RestartRound();                // 0xad892c, a guess
   void ResetGame();                   // 0xad80e4
   void LoadMap(std::string name, int unknown, bool resumed, bool reversed);  // 0xad8b54
   void SetupGameRules(const SGameScreenPacket &packet);  // 0xad8f08
@@ -145,7 +147,7 @@ public:
   int pad6e0;
   unsigned bossType;                  // +0x6e4
   std::vector<CBasePositionableObject *> unknown6e8;
-  std::vector<CBasePositionableObject *> objects;  // +0x700
+  std::vector<CCompoundSprite *> objects;  // +0x700, effects that play once
   std::vector<class CParticleEmitter *> emitters;  // +0x718
   CBasePositionableObject *unknown730, *unknown738;
   char pad740[0x18];
