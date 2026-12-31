@@ -127,7 +127,7 @@ struct CGameSystemPointers {        // CGameSystemPointers
   class CTouchInput *touch;    // +0x18
   struct FrameCounter { char pad[0xfc]; int frame; } *display;  // +0x20
   class CFontManager *fonts;   // +0x28
-  void *unknown30;             // +0x30, the napalm, stun and daze effects get it
+  class CFileSystem *files;    // +0x30
   class CScreenManager *screens;  // +0x38
   char pad40[0x10];
   class CTransitions *transitions;  // +0x50
@@ -150,14 +150,14 @@ struct CGameSystemPointers {        // CGameSystemPointers
   CBloonFactory *bloonTypes;   // +0x150
   char pad158[0x28];
   class CPlayerProfile *profile;  // +0x180
-  struct BattleMode *mode;     // +0x188
+  union { struct BattleMode *mode; class CGameData *game; };  // +0x188, the numbers of the running game
   const CGameRules *rules;     // +0x190
   class CMap *map;             // +0x198
   char pad1a0[0x10];
   class CGameScreen *screen;   // +0x1b0
   char pad1b8[0x18];
   class BloonAbilityList *bossAbilities;  // +0x1d0
-  const SBossSetup *boss;      // +0x1d8
+  union { const SBossSetup *boss; class CBossManager *bosses; };  // +0x1d8
 };
 
 class CStatusEffect;

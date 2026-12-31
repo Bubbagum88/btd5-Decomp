@@ -116,7 +116,7 @@ public:
     fightButton->SetEnabled(canFight);
     fightButton->SetDisabled(!canFight);
   }
-  CBossManager *Bosses() const { return (CBossManager *)systems->boss; }
+  CBossManager *Bosses() const { return systems->bosses; }
   bool UpdateTime();                               // 0x60d968
   void ShowMapName(std::string map);               // 0x60da88
   void BuildGamePacket();                          // 0x60e4c4

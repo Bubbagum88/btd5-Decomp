@@ -273,7 +273,7 @@ struct Colour {
 void CBossFightPopUp::ShowMapName(std::string map) {
   std::vector<Colour> colours;
   json_spirit::mArray list;
-  CJSONWrapper json((CFileSystem *)systems->unknown30);
+  CJSONWrapper json(systems->files);
   json_spirit::mObject tracks = json.ReadObject("Assets/JSON/tracklist.json", false);
   JSON_PropertyReader reader;
   reader.SetObject(tracks);

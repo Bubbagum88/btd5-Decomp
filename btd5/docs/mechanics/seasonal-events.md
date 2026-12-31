@@ -19,3 +19,17 @@ missing there uses the entry `default`.
 - Time between two tries: 2 hours, or `cooldown_ms` (0x4088e4), counted from profile +0x5a8.
 - The event and the day do not change while a game runs. A new day clears the reached round and that waiting time.
 - The rules above are exact code. The names of the profile's fields are ours, after their use.
+
+## Mix 'n' Match (`btd5_mixnmatch`, `CMixNMatchManager`)
+- Needs the event's `rankUnlock` (`GetEvent` 0x41b19c). Cycle number = time since the start / `refreshHours`, rounded down.
+- The map of cycle `c` (`SetDataFromEvent` 0x41bf60): make the list of maps, then take entry `first % size`, where `first` is
+  the first number of `CRandomNumberGenerator` (mt11213b) with the 32-bit seed `hash(event id) + (c + 1) * 100 + start`.
+  `start` is the event's start in milliseconds, low 32 bits. The hash (0x83d450) is `h = h * 33 ^ byte`, from 0.
+- The list of maps: every name in the event's `mapPool` is a track list (from the settings' `mapSelectors`, which this event
+  reads from `bossData`, or a built-in one, 0x70a0c4). Doubles are taken out, the first one stays. An empty list
+  becomes `*all_maps`. Then all of `mapBlacklist` goes; if nothing is left it is `*all_maps` again, then `monkey_lane`.
+- The game (`BuildGamePacket` 0x41d784) is always Medium: difficulty 1, mode 8, with the mode files `Default/Default.mode`,
+  `Difficulty/Medium.mode` and `special_missions/mix_n_match.mode`. It does not use this event's rank or time again.
+- Prizes: `rewardAmount` names for each cycle, drawn by `PopulateCycleRewardsHelper` 0x70aa1c (not matched yet). Without
+  one: `monkeyMoney_100`. An event shorter than `refreshHours` loads nothing.
+- To test a map of this event, only the packet above is needed; `GetInfo` 0x41b504 gives the map and prizes of any cycle.

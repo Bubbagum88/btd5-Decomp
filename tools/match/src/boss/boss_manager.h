@@ -14,6 +14,8 @@ struct CGameRewardData {                            // in the binary
   CGameRewardData();                                // 0x4ac070
   static CGameRewardData ReadFromJSON(const json_spirit::mObject &json, CGameSystemPointers *systems, bool combine);  // 0x4ac09c
   void Give(CPlayerProfile *profile, CGameSystemPointers *systems) const;  // 0x4aca20
+  int CountAgents() const;                          // 0x4ae3e8
+  int CountOthers() const;                          // 0x4ae464
   static const uint64 GetProAgentIfUnlocked(uint64 agent, CGameSystemPointers &systems);  // 0x4acc40
   unsigned monkeyMoney, tokens, unused8, unusedC;       // names after the calls in Give, the last two not traced
   int item;                                         // +0x10, -1 when none

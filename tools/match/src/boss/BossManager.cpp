@@ -94,7 +94,7 @@ void CBossManager::NextAttack() {
   systems->profile->bossTries = 0;
   systems->profile->bossAttack = index;
   systems->profile->bossStarted = 0;
-  systems->events->Dispatch(new CBossUpdatedEvent);
+  systems->events->Send(new CBossUpdatedEvent);
   systems->profile->Save(systems->files, true, true);
   SetupAttack(dynamic_cast<BossEvent *>(CSpecialEvents::Get()->FindById(eventId)));
 }
@@ -116,7 +116,7 @@ void CBossManager::SetEvent(bool load, std::string id) {
 void CBossManager::SetupAttack(const BossEvent *event) {
   map = GetMapNameForAttackIndex(index);
   boss = event->GetBoss(index);
-  bossType = systems->bloonTypes->names.Find(0, boss);
+  bossType = systems->bloonTypes->Find(0, boss);
   attack = GetAttackDataForEventAttackIndex(index);
   if (attack.health == 0) attack.health = GetDefaultHealthForBossType(bossType);
   duration = event->secondsAvailable * 1000;
@@ -288,7 +288,7 @@ void CBossManager::SetupSKUData() {
       reader.TryRead(attackSelectors, "attackSelectors");
       reader.TryRead(rewardSelectors, "rewardSelectors");
     }
-  } catch (const std::exception &e) {
+  } catch (const JSON_PropertyException &e) {
     LOG(0x241, "JSON Error : CBossManager : %s", e.what());
   }
   if (mapSelectors.empty() || attackSelectors.empty() || rewardSelectors.empty()) {

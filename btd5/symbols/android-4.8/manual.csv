@@ -1353,3 +1353,30 @@ addr,name,level
 0x409864,CBloonvasionDayChangedEvent::~CBloonvasionDayChangedEvent,documented
 0x40a2e8,void JSON_PropertyReader::ReadValue<unsigned long>,documented
 0x40a434,bool GetValueFromObject<unsigned long>,documented
+0x41a43c,CMixNMatchManager::CMixNMatchManager,documented
+0x41a4b4,CMixNMatchManager::~CMixNMatchManager,documented
+0x41a610,CMixNMatchManager::~CMixNMatchManager,documented
+0x41a628,CMixNMatchManager::Update,documented
+0x41a9b0,CMixNMatchManager::SetupSKUData,documented
+0x41b100,CMixNMatchManager::SetupBuiltInTrackLists,documented
+0x41b19c,CMixNMatchManager::GetEvent,documented
+0x41b344,CMixNMatchManager::GetCurrentEvent,documented
+0x41b3f4,CMixNMatchManager::GetTimeText,documented
+0x41b504,CMixNMatchManager::GetInfo,documented
+0x41b6bc,CMixNMatchManager::GetInfoAt,documented
+0x41ba78,CMixNMatchManager::GetMap,documented
+0x41bbf4,CMixNMatchManager::GetRewards,documented
+0x41bd58,SMixNMatchInfo::~SMixNMatchInfo,documented
+0x41bda4,CMixNMatchManager::GetEventId,documented
+0x41be14,CMixNMatchManager::UpdateCycle,documented
+0x41be9c,CMixNMatchManager::SetEvent,documented
+0x41bf60,CMixNMatchManager::SetDataFromEvent,documented
+0x41ca6c,int Remove<std::basic_string<char; std::char_traits<char>; std::allocator<char> > >,documented
+0x41cc34,CMixNMatchManager::GetRewardDataJSONFromString,documented
+0x41cdbc,CMixNMatchManager::GetRewardList,documented
+0x41d034,CMixNMatchManager::SetupRewards,documented
+0x41d4fc,CMixNMatchManager::GetRewardsOfGame,documented
+0x41d784,CMixNMatchManager::BuildGamePacket,documented
+0x41dba4,SGameScreenPacket::SGameScreenPacket,documented
+0x41dec4,SGameScreenPacket::~SGameScreenPacket,documented
+0x41e07c,SGameScreenPacket::~SGameScreenPacket,documented

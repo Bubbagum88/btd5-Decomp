@@ -116,9 +116,9 @@ void CBloonvasionManager::Update() {
       }
     }
     if (changed)
-      systems->events->Dispatch(new CBloonvasionEventChangedEvent(last, running));
+      systems->events->Send(new CBloonvasionEventChangedEvent(last, running));
     else if (before != today)
-      systems->events->Dispatch(new CBloonvasionDayChangedEvent(before, today));
+      systems->events->Send(new CBloonvasionDayChangedEvent(before, today));
   } else {
     active = false;
   }
@@ -267,7 +267,7 @@ void CBloonvasionManager::SetupSKUData() {
       reader.TryRead(cooldown, "cooldown_ms");
       reader.TryRead(prizeRounds, "prize_rounds");
     }
-  } catch (const std::exception &e) {
+  } catch (const JSON_PropertyException &e) {
     LOG(0x187, "JSON Error : CBloonvasionManager : %s", e.what());
   }
   if (rewardSelectors.empty()) {
