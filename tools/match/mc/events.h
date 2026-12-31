@@ -5,26 +5,16 @@
 #include "vec2.h"
 #include <typeinfo>
 
-class IEvent {
-public:
-  virtual ~IEvent() {}
-  virtual int vf2() { return 0; }
-};
+#include "event_base.h"
 
-class CEventManager;
-class IObserver {
-public:
-  virtual ~IObserver() {}
-  virtual void Receive(IEvent *event, bool *stop) = 0;
-  virtual void ManagerGone() = 0;
-};
-
+#ifndef MC_EVENT_MANAGER  // event_manager.h has the members
 class CEventManager {
 public:
   void Subscribe(IObserver *observer, const std::type_info &type);    // 0xbaec6c
   void Unsubscribe(IObserver *observer, const std::type_info &type);  // 0xbaf03c
   void Send(IEvent *event);                                           // 0xbaf478
 };
+#endif
 
 template <class T> class CObserver : public IObserver {
 public:
