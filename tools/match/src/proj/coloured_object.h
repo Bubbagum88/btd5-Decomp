@@ -71,7 +71,7 @@ class CColouredQuad : public CRenderableColouredObject {
 public:
   enum { ALL = 4 };
   CColouredQuad(Vec2 at, Vec2 size);                // 0x762194
-  virtual ~CColouredQuad() {}
+  virtual ~CColouredQuad() { ; }
   virtual void UpdateVertices() { SetVerts(); }
   virtual void Draw(bool withChildren);             // 0x76259c
   void SetColour(const CColour &c, int corner);     // 0x76231c

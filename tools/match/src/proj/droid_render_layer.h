@@ -36,6 +36,7 @@ extern bool supportsAnySize;         // 0xc00470
 class DroidRenderLayer : public GLRenderLayer {
 public:
   DroidRenderLayer() : pixelScale(0, 0), windowSize(0, 0) {}
+  virtual ~DroidRenderLayer();                                                // 0x787f54
   virtual void Unknown2();                                                    // 0x787f70
   virtual void Destroy();                                                     // 0x788000
   virtual void Create(SRenderSystems *systems, SGraphicsContext *context);    // 0x788054

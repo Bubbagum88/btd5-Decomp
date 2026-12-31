@@ -16,7 +16,7 @@ void StopSharing();  // 0x77cadc
 std::string GetDeviceModel();  // 0x77cae0
 int64_t GetBootTime();  // 0x77cc7c
 std::string GetSystemVersion();  // 0x77ccf8
-void ShowMessageBox(const std::string &title, const std::string &text);  // 0x77cea0
+void ShowMessageBox(std::string text, std::string title);  // 0x77cea0
 std::string GetUniqueID();  // 0x77cf80
 std::string GetLanguageCode();  // 0x77d170
 void SetScreenCanTimeout(bool can);  // 0x77d2e4
@@ -24,6 +24,6 @@ int GetPlatform();  // 0x77d368, 0x30 on Android
 void SetThreadName(const char *name);  // 0x77d370
 std::string GetProxyHost();  // 0x77d388
 int GetProxyPort();  // 0x77d390
-int GetCount1(const std::vector<std::string> &v);  // 0x77d398
-int GetCount2(const std::vector<std::string> &v);  // 0x77d3b4
-int GetCount3(const std::vector<std::string> &v);  // 0x77d3d0
+int GetCount1(std::vector<std::string> v);  // 0x77d398
+int GetCount2(std::vector<std::string> v);  // 0x77d3b4
+int GetCount3(std::vector<std::string> v, void *unused);  // 0x77d3d0

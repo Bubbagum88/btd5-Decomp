@@ -20,10 +20,14 @@ public:
 
 class CEventManager {
 public:
+  CEventManager();                                                    // 0x7990a4
+  void Update();                                                      // 0x799d8c
   void Subscribe(IObserver *observer, const std::type_info &type);    // 0x799164
   void Unsubscribe(IObserver *observer, const std::type_info &type);  // 0x7995fc
   void Post(IEvent *event);                                           // 0x799ca4, sent by the next Update
   void Send(IEvent *event);                                           // 0x799920
+
+  char data[0xe0];                                                    // see bloon/event_manager.h
 };
 
 int LogProblem(int level, const char *text, const char *file, const char *function, int line);  // 0x752920

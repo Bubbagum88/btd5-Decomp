@@ -20,9 +20,13 @@
 // MATCH 0x770ef8 _ZN11DGAnalytics12SetSessionIDEi
 // MATCH 0x7711e0 _ZN14CTrackingEventC2ENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x7712a8 _ZN14CTrackingEventD2Ev
+// MATCH 0x76fbd4 __cxx_global_array_dtor
+// MATCH 0x76fcf8 _GLOBAL__sub_I_DGAnalytics.cpp
 #include <boost/system/error_code.hpp>
-#include "../constants/link_error.h"
 #include "../constants/log_channels.h"
+#include "../constants/empty_string.h"
+#include "../constants/link_error.h"
+#include "../constants/link_names.h"
 #include <cstdarg>
 #include <cstdio>
 #include "analytics.h"

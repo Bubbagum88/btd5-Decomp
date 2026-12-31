@@ -1,7 +1,6 @@
 // BTD5
 // MATCH 0x78ba64 __cxx_global_array_dtor
 // MATCH 0x362064 _ZN5boost6detail12shared_countD2Ev
-// MATCH 0x36397c _ZN12StringHelper6FormatIPKcEENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_T_
 // MATCH 0x78bb88 _GLOBAL__sub_I_DroidSoundManager.cpp
 // MATCH 0x78bce8 _ZN17DroidSoundManagerC2EP11CBaseFileIO
 // MATCH 0x78bd74 _ZN17DroidSoundManagerD2Ev
@@ -43,6 +42,7 @@
 // MATCH 0x78da7c _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEP12CLoadedSoundEENS_19__map_value_compareIS7_SA_NS_4lessIS7_EELb1EEENS5_ISA_EEE12__find_equalIS7_EERPNS_16__tree_node_baseIPvEERPNS_15__tree_end_nodeISL_EERKT_
 // MATCH 0x78db90 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPN13CSoundManager7s_SoundEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE12__find_equalIS7_EERPNS_16__tree_node_baseIPvEERPNS_15__tree_end_nodeISM_EERKT_
 // MATCH 0x78dca4 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEPN13CSoundManager7s_SoundEEENS_19__map_value_compareIS7_SB_NS_4lessIS7_EELb1EEENS5_ISB_EEE4findIS7_EENS_15__tree_iteratorISB_PNS_11__tree_nodeISB_PvEElEERKT_
+// MATCH 0x36397c _ZN12StringHelper6FormatIPKcEENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_T_
 //
 // Sounds on Android, with OpenSL ES: one player gets the mix of all sounds. The classes, s_Sound, CCallbackContext and
 // Load, CreateEngine, CreateBufferQueueAudioPlayer, WakeMasterAudioPlayer, DestroyAudioPlayer, BufferQueueCallback,
@@ -50,63 +50,12 @@
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
-#include "audio_stream.h"
-#include "sound_context.h"
+#include "droid_sound_manager.h"
 #include <boost/shared_ptr.hpp>
 #include <string.h>
 #include "assert_reporter.h"
 #include "events.h"
 #include "string_helper.h"
-
-class DroidSoundManager : public CSoundManager {
-public:
-  explicit DroidSoundManager(CBaseFileIO *files);                                       // 0x78bce8
-  virtual ~DroidSoundManager();                                                         // 0x78bd74
-  virtual void Update();                                                                // 0x78c654
-  virtual bool Load();                                                                  // 0x78be70
-  virtual void Unload();                                                                // 0x78c46c
-  virtual CSoundManager::s_Sound *LoadSound(const std::string &name, const std::string &path);  // 0x78c898
-  virtual bool UnloadSound(const std::string &name);
-  virtual bool UnloadSound(CSoundManager::s_Sound *sound);
-  virtual void Play(uint32 id);                                                         // 0x78d514
-  virtual void Stop(uint32 id);                                                         // 0x78d704
-  virtual void Rewind(uint32 id);                                                       // 0x78d764
-  virtual bool IsPlaying(uint32 id);                                                    // 0x78d7c4
-  virtual void SetVolume(uint32 id, f32 volume);                                        // 0x78d854
-  virtual void PauseAll();                                                              // 0x78d824
-  virtual void ResumeAll();                                                             // 0x78d83c
-  virtual void Wake();                                                             // 0x78c880
-  virtual void Sleep();                                                             // 0x78c884
-
-private:
-  static const uint32 SAMPLES = 0x200;
-  static const uint32 SAMPLE_RATE = SL_SAMPLINGRATE_22_05;
-
-  bool CreateEngine();                                                                  // 0x78bf38
-  CAudioPlayer *CreateBufferQueueAudioPlayer();                                         // 0x78c0dc
-  void WakeMasterAudioPlayer();                                                         // 0x78c35c
-  void DestroyAudioPlayer(CAudioPlayer *player);
-  static void OnBufferQueue(SLAndroidSimpleBufferQueueItf queue, void *context);        // 0x78c6d0
-  void BufferQueueCallback(SLAndroidSimpleBufferQueueItf queue, CCallbackContext *context);  // 0x78c6dc
-  void DeleteOpaque(CSoundManager::s_Sound *sound);                                     // 0x78cf9c
-  CLoadedSound *Find(uint32 id) {
-    std::map<uint32, CLoadedSound *>::iterator it = byId.find(id);
-    return it == byId.end() ? 0 : it->second;
-  }
-
-  uint32 lastId;                              // +0x70
-  CAudioPlayer *m_pMasterBqAudioPlayer;       // +0x78
-  tAudioRingBuffer samples;                   // +0x80
-  int16 *buffer;                              // +0x20090
-  CAudioStream *stream;                       // +0x20098
-  bool stopped;                               // +0x200a0
-  std::map<std::string, CLoadedSound *> byName;  // +0x200a8
-  std::vector<CLoadedSound *> unloading;      // +0x200c0
-  std::map<uint32, CLoadedSound *> byId;      // +0x200d8
-  SLObjectItf engineObject;                   // +0x200f0
-  SLEngineItf engine;                         // +0x200f8
-  SLObjectItf outputMix;                      // +0x20100
-};
 
 DroidSoundManager::DroidSoundManager(CBaseFileIO *files)
     : CSoundManager(files), lastId(0), m_pMasterBqAudioPlayer(0), buffer(0), stream(0), stopped(false) {}

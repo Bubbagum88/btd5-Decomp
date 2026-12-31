@@ -5,6 +5,7 @@
 // MATCH 0x7788c0 _ZN19CDebugOutlineCircleD2Ev
 // MATCH 0x7788f0 _ZN19CDebugOutlineCircleD0Ev
 // MATCH 0x778928 _ZN19CDebugOutlineCircle4DrawEb
+// MATCH 0x778754 _ZN19CDebugOutlineCircleC2ERK4Vec2RKfRKj
 // The outline of a circle.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
@@ -14,8 +15,8 @@
 
 CDebugOutlineCircle::CDebugOutlineCircle(const Vec2 &at, const float &r, const unsigned &c) {
   MoveTo(at);
-  count = 20;
   radius = r;
+  count = 20;
   colour = c;
   kind = 3;
   Make();

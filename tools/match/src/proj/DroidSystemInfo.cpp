@@ -15,7 +15,7 @@
 // MATCH 0x77cae0 _Z14GetDeviceModelv
 // MATCH 0x77cc7c _Z11GetBootTimev
 // MATCH 0x77ccf8 _Z16GetSystemVersionv
-// MATCH 0x77cea0 _Z14ShowMessageBoxRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES7_
+// MATCH 0x77cea0 _Z14ShowMessageBoxNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES5_
 // MATCH 0x77cf80 _Z11GetUniqueIDv
 // MATCH 0x77d170 _Z15GetLanguageCodev
 // MATCH 0x77d2e4 _Z19SetScreenCanTimeoutb
@@ -23,9 +23,9 @@
 // MATCH 0x77d370 _Z13SetThreadNamePKc
 // MATCH 0x77d388 _Z12GetProxyHostv
 // MATCH 0x77d390 _Z12GetProxyPortv
-// MATCH 0x77d398 _Z9GetCount1RKNSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEE
-// MATCH 0x77d3b4 _Z9GetCount2RKNSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEE
-// MATCH 0x77d3d0 _Z9GetCount3RKNSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEE
+// MATCH 0x77d398 _Z9GetCount1NSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEE
+// MATCH 0x77d3b4 _Z9GetCount2NSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEE
+// MATCH 0x77d3d0 _Z9GetCount3NSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEEPv
 #include <pthread.h>
 #include <sys/system_properties.h>
 #include <time.h>
@@ -135,12 +135,12 @@ std::string GetSystemVersion() {
   return CSystemInfo::version;
 }
 
-void ShowMessageBox(const std::string &title, const std::string &text) {
+void ShowMessageBox(std::string text, std::string title) {
   JNIEnv *env = GetJNIEnv();
   jobject activity = GetActivity();
   if (!env || !activity) return;
   jmethodID method = env->GetMethodID(env->GetObjectClass(activity), "showMessageBox", "(Ljava/lang/String;Ljava/lang/String;)V");
-  env->CallVoidMethod(activity, method, env->NewStringUTF(title.c_str()), env->NewStringUTF(text.c_str()));
+  env->CallVoidMethod(activity, method, env->NewStringUTF(text.c_str()), env->NewStringUTF(title.c_str()));
 }
 
 std::string GetUniqueID() {
@@ -183,6 +183,6 @@ int GetPlatform() { return 0x30; }
 void SetThreadName(const char *name) { pthread_setname_np(pthread_self(), name); }
 std::string GetProxyHost() { return ""; }
 int GetProxyPort() { return -1; }
-int GetCount1(const std::vector<std::string> &v) { return v.size(); }
-int GetCount2(const std::vector<std::string> &v) { return v.size(); }
-int GetCount3(const std::vector<std::string> &v) { return v.size(); }
+int GetCount1(std::vector<std::string> v) { return v.size(); }
+int GetCount2(std::vector<std::string> v) { return v.size(); }
+int GetCount3(std::vector<std::string> v, void *unused) { return v.size(); }

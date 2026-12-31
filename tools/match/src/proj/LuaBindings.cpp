@@ -21,7 +21,7 @@
 // MATCH 0x87e1c8 _ZL17transitions_pauseP9lua_State
 // MATCH 0x87e224 _ZL17transitions_resetP9lua_State
 // MATCH 0x87e280 _ZL18transitions_resumeP9lua_State
-// NEAR  0x87e584 _ZL14ui_make_buttonP9lua_State
+// MATCH 0x87e584 _ZL14ui_make_buttonP9lua_State
 // MATCH 0x87eb4c _ZL34ui_make_button_with_compoundspriteP9lua_State
 // MATCH 0x87efc8 _ZL16ui_make_compoundP9lua_State
 // MATCH 0x87f37c _ZL19ui_make_quad_buttonP9lua_State
@@ -42,7 +42,6 @@
 // MATCH 0x87ce34 _ZL15SearchLibrariesP9lua_State
 // MATCH 0x880d5c _ZL7ConvertI23CBasePositionableObjectEPS0_Pv
 // MATCH 0x37f310 _ZNSt6__ndk13mapINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEN11json_spirit10Value_implINS7_10Config_mapIS6_EEEENS_4lessIS6_EENS4_INS_4pairIKS6_SB_EEEEEC2ERKSI_
-// MATCH 0x4c96b0 _ZNK23CBasePositionableObject17GetTotalPosition2Ev
 // MATCH 0x87c214 _Z16OpenLuaLibrariesP9lua_State
 // MATCH 0x87c360 _ZL17luaopen_animationP9lua_State
 // MATCH 0x87c558 _ZL19luaopen_transitionsP9lua_State
@@ -76,6 +75,7 @@
 // MATCH 0x880bac _ZL19ui_refresh_verticesP9lua_State
 // MATCH 0x880d7c _ZL15window_get_sizeP9lua_State
 // MATCH 0x880dc0 _ZL19window_get_top_leftP9lua_State
+// MATCH 0x4c96b0 _ZNK23CBasePositionableObject17GetTotalPosition2Ev
 // The functions that the game gives its Lua scripts. Their Lua names are the binary's, the C++ names are ours.
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"
@@ -441,7 +441,7 @@ static int ui_make_button(lua_State *lua) {
   int callback = CheckCallback(lua, 5);
   CInput *input = systems->input;
   CTextureManager *textures = systems->textures;
-  CSpriteButton *button = new CSpriteButton(at, input, name, textures->GetSpriteInfoPtr(texture, sprite), true);
+  CSpriteButton *button = new CSpriteButton(input, name, at, textures->GetSpriteInfoPtr(texture, sprite), true);
   button->AddDelegate(SButtonDelegate(1, SButtonEvent::CLICKED, scene->delegate));
   scene->root->AddChild(button);
   scene->buttons.push_back(button);
@@ -460,7 +460,7 @@ static int ui_make_button_with_compoundsprite(lua_State *lua) {
   luaL_argcheck(lua, lua_iscfunction(lua, 4) || lua_isnil(lua, 4), 4, "not nil or function");
   int callback = CheckCallback(lua, 4);
   CInput *input = systems->input;
-  CCompoundSpriteButton *button = new CCompoundSpriteButton(at, input, name, sprite->def, true);
+  CCompoundSpriteButton *button = new CCompoundSpriteButton(input, name, at, sprite->def, true);
   button->AddDelegate(SButtonDelegate(1, SButtonEvent::CLICKED, scene->delegate));
   scene->root->AddChild(button);
   scene->buttons.push_back(button);
@@ -505,7 +505,7 @@ static int ui_make_quad_button(lua_State *lua) {
   luaL_argcheck(lua, lua_isfunction(lua, 4) || lua_isnil(lua, 4), 4, "not nil or function");
   int callback = CheckCallback(lua, 4);
   CInput *input = systems->input;
-  CColouredButton *button = new CColouredButton(at, size, input, name, false);
+  CColouredButton *button = new CColouredButton(input, name, at, size, false);
   button->AddDelegate(SButtonDelegate(1, SButtonEvent::CLICKED, scene->delegate));
   scene->root->AddChild(button);
   scene->buttons.push_back(button);

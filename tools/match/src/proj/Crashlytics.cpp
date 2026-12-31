@@ -56,12 +56,17 @@
 // MATCH 0x771d28 _ZN23DGAnalytics_Crashlytics3LogERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x771f50 _ZN23DGAnalytics_Crashlytics9SetUserIDERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x772178 _ZN23DGAnalytics_Crashlytics8SetValueERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_
+// MATCH 0x771804 __cxx_global_array_dtor
+// MATCH 0x771928 _GLOBAL__sub_I_Crashlytics.cpp
+// MATCH 0x771a80 _ZN23DGAnalytics_CrashlyticsD2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "analytics_crashlytics.h"
 #include "crashlytics.h"
 
 DGAnalytics_Crashlytics::DGAnalytics_Crashlytics() { started = false; }
+
+DGAnalytics_Crashlytics::~DGAnalytics_Crashlytics() {}
 
 void DGAnalytics_Crashlytics::Start(const std::string &key, const SAnalyticsConfig &config) {
   this->key = key;
