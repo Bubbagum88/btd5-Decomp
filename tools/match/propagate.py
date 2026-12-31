@@ -15,6 +15,7 @@ import csv
 import glob
 import os
 import re
+import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 import match
@@ -24,12 +25,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--game', choices=sorted(match.GAMES), default='btd5')
     ap.add_argument('-n', action='store_true', help='print only, change nothing')
+    ap.add_argument('--branches', action='store_true', help='also leave out what any fetched branch already has')
     ap.add_argument('-v', action='store_true')
     ap.add_argument('srcs', nargs='*')
     a = ap.parse_args()
     g = match.GAMES[a.game]
     match.MAC_BUILT = a.game == 'mc'
-    cc = os.environ.get(*g['cc']).replace('{NDK}', match.NDK)
+    cc = os.environ.get(*g['cc']).replace('{NDK}', match.NDK).replace('{R25}', match.R25)
     flags = match.read_flags(g['flags'])
     img = match.Image(os.environ.get(*g['so']))
     srcdir = os.path.join(match.HERE, g['src'])
@@ -41,6 +43,15 @@ def main():
         for addr, sym in re.findall(r'^// (?:MATCH|NEAR|SYM)\s+(0x\w+) (\S+)', open(f).read(), re.M):
             at.setdefault(int(addr, 16), sym)
             where.setdefault(sym, int(addr, 16))
+
+    if a.branches:
+        # what other branches have already: `git fetch` first
+        git = lambda *x: subprocess.run(['git', '-C', match.HERE] + list(x), capture_output=True, text=True).stdout
+        for b in git('for-each-ref', '--format=%(refname)', 'refs/remotes').split():
+            for addr, sym in re.findall(r'^// (?:MATCH|NEAR|SYM)\s+(0x\w+) (\S+)',
+                                        git('grep', '-hE', '^// (MATCH|NEAR|SYM) ', b, '--', g['src']), re.M):
+                at.setdefault(int(addr, 16), sym)
+                where.setdefault(sym, int(addr, 16))
 
     def build(f):
         obj = os.path.join(match.tempfile.gettempdir(), 'prop_%d_%s.o' % (os.getpid(), os.path.basename(f)))
