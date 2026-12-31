@@ -2,7 +2,6 @@
 // SYM 0x15bc120 g_terrainStatics
 // SYM 0x15bc0e0 g_neighbours
 // MATCH 0x862028 _Z11DirectionOfRK10TileOffset
-// MATCH 0x862128 _ZN10TileOffsetC1Eii
 // MATCH 0x8615c8 _Z14GroundFromNameRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
 // MATCH 0x861ac4 _Z22SpecialTerrainFromNameRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
 // MATCH 0x861cd4 _Z19SpecialItemFromNameRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
@@ -51,7 +50,6 @@ unsigned SpecialItemFromName(const std::string &name) {
 
 // The way to a tile next to this one.
 struct TileOffset {
-  TileOffset(int x, int y);
   bool operator==(const TileOffset &o) const { return x == o.x && y == o.y; }
   int x, y;
 };
@@ -62,5 +60,3 @@ int DirectionOf(const TileOffset &offset) {
     if (offset == g_neighbours[i]) return i;
   return 0;
 }
-
-TileOffset::TileOffset(int x, int y) : x(x), y(y) {}

@@ -17,6 +17,7 @@
 #define FILE_NAME "Utilities/JSON/JSON_PropertyReader/JSON_Read.h"
 #include "json_read.h"
 #include "json_archive.h"
+#include "bloon.h"
 #include "definition_factory.h"
 
 enum eMonkeyKnowledgeBountyType { kBountyNone };
@@ -74,7 +75,7 @@ void CMonkeyKnowledgeBountyFactory::Load(const std::string &file) {
       reader.SetObject(object);
       std::string id;
       reader.Read(id, "_ID");
-      eMonkeyKnowledgeBountyType type = (eMonkeyKnowledgeBountyType)Find(0, id);
+      eMonkeyKnowledgeBountyType type = (eMonkeyKnowledgeBountyType)CFlagStringConvertor::Find(0, id);
       SMonkeyKnowledgeBountyInfo &info = infos[type];
       info.type = type;
       reader.Read(info.requiredLevel, "requiredLevel");
