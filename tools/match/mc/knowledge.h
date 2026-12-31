@@ -2,17 +2,7 @@
 #pragma once
 #include "tower_manager.h"
 #include "round_bonus.h"
-
-// Things that a file defines, by a number for each. In the binary.
-template <class Type, class Info> class CDefinitionFactory {
-public:
-  CDefinitionFactory() : systems(0) {}
-  virtual ~CDefinitionFactory() {}
-  virtual void Load(const std::string &file) = 0;
-
-  BattleSystems *systems;
-  boost::unordered_map<Type, Info> infos;  // +0x10
-};
+#include "definition_factory.h"
 
 enum eMonkeyKnowledgeType { kKnowledgeNone };
 

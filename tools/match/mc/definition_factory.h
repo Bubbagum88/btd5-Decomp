@@ -1,0 +1,14 @@
+// Things that a file defines, by a number for each. The class name is in the binary.
+#pragma once
+#include <boost/unordered_map.hpp>
+#include "bloon.h"
+
+template <class Type, class Info> class CDefinitionFactory {
+public:
+  CDefinitionFactory(BattleSystems *s = 0) : systems(s) {}
+  virtual ~CDefinitionFactory() {}
+  virtual void Load(const std::string &file) = 0;
+
+  BattleSystems *systems;
+  boost::unordered_map<Type, Info> infos;  // +0x10
+};
