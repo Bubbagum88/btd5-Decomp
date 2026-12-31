@@ -247,7 +247,8 @@ struct STowerInfo {
   std::string icon;                                // +0x8
   char pad20[0x1c];
   unsigned unlockLevel;                            // +0x3c, of the player
-  char pad40[8];
+  unsigned popsNeeded;                             // +0x40, pops until the tower comes in a parcel, name is a guess
+  char pad44[4];
   std::vector<int> costs[2];                       // +0x48, of the upgrades
   std::vector<SUpgradeLevel> levels[2];            // +0x78, that the upgrades need
   char pada8[0x90];
@@ -270,9 +271,9 @@ public:
 class CTowerFactory : public CTowerFactoryBase, public CFlagStringConvertor {
 public:
   STowerInfo *GetInfoByType(unsigned long type);   // 0x390d24
-  void StartCaching();                             // 0x3dd7c8, in a thread of its own
   std::string GetFile(unsigned long type);         // 0x3de6a4
-  std::string GetName(unsigned long type) const;   // 0x3de878, the name of the type in the files, "INVALID" if there is none
+  std::string GetDescription(unsigned long type);  // 0x3dec08
+  void StartCaching();                             // 0x3dd7c8, in a thread of its own
   CBaseTower *Make(std::string file, int player);  // 0x3e2730
   std::string GetUpgradeDescriptionKey(unsigned long type, const UpgradeChoice &u) const;  // 0x3dfda0, of the language file
   std::string GetUpgradeDescription(unsigned long type, const UpgradeChoice &u) const;     // 0x3df8fc, in the player's language
@@ -401,6 +402,9 @@ struct STrackProgress {
 class CPlayerProfile {
 public:
   int GetInputMode() const;                        // 0x4a7d88, 1 = two buttons confirm, 2 = mouse
+  void UnlockTower(const unsigned long &tower);    // 0x4a5f68
+  unsigned long GetTowerPops(const unsigned long &tower) const;  // 0x4a6b2c
+  void UnlockLevel4(const unsigned long &tower);   // 0x4a6064
   int ToggleInputMode();                           // 0x4a7d24, the new one
   bool TakeFreeTower(unsigned long type);          // 0x4a5c1c
   int CountFreeTowers(const unsigned long &type);  // 0x4757d8
