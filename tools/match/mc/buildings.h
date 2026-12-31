@@ -126,7 +126,8 @@ struct Building {
   signed char level;             // +0x2b
   struct { unsigned char path : 4, tier : 4; } research;  // +0x2c
   unsigned char built : 1, damaged : 1, improving : 1, researching : 1, upgrading : 1,
-      abducted : 1;              // +0x2d, improving = a resource upgrade runs, abducted = Monkeys from Space
+      abducted : 1;              // +0x2d
+  unsigned number;               // +0x30, for its timers in saved files; improving = a resource upgrade runs, abducted = Monkeys from Space
 };
 
 class CBuildingTimer {
@@ -216,6 +217,11 @@ public:
   float zoom, extraZoom;                               // +0x1c
 };
 
+struct SpanTimer {
+  char pad0[8];
+  unsigned long end, start;      // +0x8, seconds
+};
+
 struct CityState : CTileGrid {
   int CountFinishedTimers() const;                     // 0x713e14
   std::vector<Building *> FindBuildings(BuildingId id) const;                 // 0x713568
@@ -251,7 +257,11 @@ struct CityState : CTileGrid {
   std::vector<boost::shared_ptr<CityObject> > stackedObjects;    // +0x188, walls
   char pad1a0[0x18];
   std::vector<TimerEntry> timers;                      // +0x1b8
-  char pad1d0[0x38];
+  char pad1d0[0x18];
+  struct SpanTimer *shieldTimer;                       // +0x1e8, which is which is a guess
+  char pad1f0[8];
+  struct SpanTimer *boostTimer;                        // +0x1f8
+  char pad200[8];
   class CCityCamera *camera;                           // +0x208
   char pad210[0x28];
   class CTileSprites *sprites;                         // +0x238

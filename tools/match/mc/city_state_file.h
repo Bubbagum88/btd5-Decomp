@@ -4,41 +4,36 @@
 #include <vector>
 #include <boost/unordered_map.hpp>
 #include "file_system.h"
+#include "buildings.h"
 #include "mvm_tile.h"
 
-class CityState;
+struct CityState;
 
-struct SavedTile { unsigned word; };
 struct SavedBuilding {
-  int id;
-  short position;
-  unsigned char direction, flags7;
-  int time;                               // +0x8
+  unsigned number;
+  unsigned short cell;                    // +0x4, x + y * width
+  unsigned char turn, level;              // +0x6
+  BuildingId id;                          // +0x8
 };
-struct SavedJob {
-  int id;
-  short a;
-  unsigned char b, c;
-};
-struct SavedTimer {
-  int id;
-  short a;
-  unsigned char b, c;
-  int d;                                  // +0x8
-};
-struct SavedAircraftTimer : SavedTimer {
-  unsigned char low, high;                // +0xc
+struct SavedCollection { unsigned building; unsigned lastCollected; };
+struct SavedTimer { unsigned building; unsigned start, end; };
+struct SavedResearch {
+  unsigned building, start, end;
+  unsigned char path, tier;               // +0xc
 };
 
 class CProfile_CityState {
 public:
   void Fill(const CityState &city);       // 0x7ec724
-  std::vector<SavedTile> tiles;
+  std::vector<int> tiles;                 // ids of the captured tiles
   std::vector<SavedBuilding> buildings;   // +0x18
-  std::vector<SavedJob> jobs;             // +0x30
-  std::vector<SavedTimer> timers[4];      // +0x48
-  std::vector<SavedAircraftTimer> aircraft;  // +0xa8
-  int times[4];                           // +0xc0
+  std::vector<SavedCollection> collections;  // +0x30
+  std::vector<SavedTimer> constructions;  // +0x48
+  std::vector<SavedTimer> improvements;   // +0x60
+  std::vector<SavedTimer> repairs;        // +0x78
+  std::vector<SavedTimer> upgrades;       // +0x90
+  std::vector<SavedResearch> research;    // +0xa8
+  unsigned timerStart, timerEnd, timer2Start, timer2End;   // +0xc0
   boost::unordered_map<unsigned, CAttackData> attacks;  // +0xd0
 };
 
