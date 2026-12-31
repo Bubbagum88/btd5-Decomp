@@ -11,6 +11,10 @@
 namespace Transport {
 
 struct Error {
+  Error() : failed(false), message("") {}
+  Error(bool failed, const char *message) : failed(failed), message(message) {}
+  Error(bool failed, const std::string &message) : failed(failed), message(message) {}
+
   bool failed;                                      // +0x0
   std::string message;                              // +0x8
 };
@@ -78,28 +82,6 @@ private:
 };
 
 namespace Method {
-class TCP_BoostAsio : public Interface {
-public:
-  TCP_BoostAsio(Shared **shared);                   // 0x86571c
-  virtual ~TCP_BoostAsio();
-  virtual tConnectionHandle CreateHandle();
-  virtual void Connect(tConnectionHandle handle, const SNetworkHost &host, tConnectCallback callback);
-  virtual void DeleteConnection(const Connection &connection);
-  virtual tConnectionHandle Listen(const SNetworkHost &host, tListenCallback listened, tAcceptCallback accepted);
-  virtual void DeleteListener(const Listener &listener);
-  virtual void Read(const Connection &connection, tPacketReceiveBuffer &buffer, tReadCallback callback);
-  virtual void Write(const Connection &connection, tSendBuffer &packets, tWriteCallback callback);
-  virtual Timer StartTimer(double seconds, const tTimerCallback &callback);
-  virtual void StopTimer(Timer &timer);
-  virtual bool IsRunning(const Timer &timer);
-  virtual void Run();
-  virtual void Stop();
-  virtual std::string GetStats(const Connection &connection);
-  virtual std::string GetStats(const Listener &listener);
-
-  Shared **shared;                                  // +0x8
-  boost::mutex mutex;                               // +0x10
-};
 class UDP_BoostAsio : public Interface {
 public:
   UDP_BoostAsio(Shared **shared);                   // 0x870dc8

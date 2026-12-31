@@ -77,6 +77,21 @@ public:
     mutex.unlock();
     return room;
   }
+  // Stops when it is full.
+  bool Write(const T *values, size_t count) {
+    mutex.lock();
+    bool room = true;
+    for (size_t i = 0; i < count && room; ++i) {
+      size_t end = Next(last);
+      room = end != first;
+      if (room) {
+        data[last] = values[i];
+        last = end;
+      }
+    }
+    mutex.unlock();
+    return room;
+  }
   SReadResult WriteChecked(const T &value) {
     SReadResult result;
     mutex.lock();
