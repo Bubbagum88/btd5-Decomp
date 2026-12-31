@@ -56,6 +56,7 @@ public:
   int GetUpgradePrice(const Tower &tower, unsigned pathA, unsigned pathB, unsigned base) const;
   int GetTowerPrice(const Tower &tower, const TowerDefinition &def) const;
   float GetSpeedMultiplier() const;
+  float GetCashMultiplier() const;                                 // 0x859688
   float BloonHealthMultiplier(unsigned bloon, int round) const;
   void AddTowerCostModifier(TowerId id, float scale);
   void AddRoundEndCashBoost(float v);

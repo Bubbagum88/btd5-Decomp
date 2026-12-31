@@ -14,7 +14,14 @@ struct OptionalBool {
   bool present, value;
 };
 
+// Subtasks that a modifier turns on or off.
+struct SubtaskChange {
+  char pad0[0x10];
+  std::vector<int> subtasks;
+};
+
 struct TowerModifier {
+  ~TowerModifier();                   // 0x87d534
   bool Matches(int slot) const;
 
   int pad0;
@@ -46,10 +53,12 @@ struct TowerModifier {
   int selfTargetMode;                 // +0x134, 0 = no change
   OptionalBool canTargetCamo;         // +0x138
   OptionalBool canPopAllBloons;       // +0x13a
-  char pad13c[0x10];
+  StatChange range;                   // +0x13c, of the tower
+  char pad144[8];
   unsigned upgradeMask;               // +0x14c
   unsigned long slotMask;             // +0x150
-  char pad158[0x50];
+  char pad158[0x38];
+  std::vector<SubtaskChange> subtaskChanges;  // +0x190
   const Tower *tower;                 // +0x1a8, null = any tower
 };
 
@@ -73,6 +82,9 @@ public:
   float WeaponTargetingArc(const float &v) const;
   float AircraftSpeed(const float &v) const;
   float ProjectileSpeed(const float &v) const;
+  float TimerDelay(float v) const;                 // 0x880a48
+  float TimerRepeats(float v) const;               // 0x8810e8
+  float StatusChance(float v) const;               // 0x8807cc
   float CashPerPop(const float &v) const;
   float PoppingPower(const float &v, int slot) const;
   float MaxTargets(const float &v, int slot) const;
@@ -83,6 +95,10 @@ public:
   int SelfTargetMode(const int &mode) const;
   bool CanTargetCamo(const bool &v) const;
   bool CanPopAllBloons(const bool &v) const;
+  float Range(const float &v) const;  // 0x880608
+
+  TowerModifiers();                   // 0x87e230
 
   std::vector<std::vector<TowerModifier> > lists;
+  void *unknown18;
 };

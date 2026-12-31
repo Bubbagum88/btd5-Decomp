@@ -48,7 +48,7 @@ public:
   virtual void sprite64();
   virtual void sprite65();
   virtual void sprite66();
-  virtual void sprite67();
+  virtual SSpriteInfo *GetSprite();
   virtual void sprite68();
   virtual void sprite69();
   virtual void sprite70();
@@ -68,6 +68,8 @@ public:
   virtual ~CCompoundSprite();
   virtual void Draw(int pass);
   virtual void Update(const float &dt);
+  void SetTime(const float &time);                                              // 0xb75e24
+  CSprite *GetPart(const int &id) const;                                        // 0xb75e38
   void SetSprite(SCompoundSpriteDef *def, const bool &play, const bool &loop);  // 0xb748e0
 
   char pad138[0x10];
@@ -75,5 +77,9 @@ public:
   char pad160[0x18];
   CSpriteTimeline *timeline;      // +0x178
   // Pointers or something else of 8 bytes: seen in how the thunks of CBeeSting address their fields.
-  void *unknown180, *unknown188, *unknown190, *unknown198, *unknown1a0;
+  SCompoundSpriteDef *def;        // +0x180
+  int unknown188;
+  Vec2 topLeft, bottomRight;      // +0x18c
+  int unknown19c;
+  void *unknown1a0;
 };

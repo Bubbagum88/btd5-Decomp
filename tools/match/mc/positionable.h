@@ -17,7 +17,7 @@ public:
   virtual void vf9();
   virtual void vf10();
   virtual void MoveTo(Vec2 to);             // 0x65c688
-  virtual void vf12();
+  virtual void MoveTo(float x, float y);
   virtual void vf13();
   virtual void vf14();
   virtual void vf15();
@@ -26,11 +26,11 @@ public:
   virtual void vf18();
   virtual void vf19();
   virtual void vf20();
-  virtual void vf21();
+  virtual void SetScale(float x, float y);
   virtual void SetScale(Vec2 s);            // 0x65c71c
   virtual void vf23();
   virtual void vf24();
-  virtual void vf25();
+  virtual void SetAngle(float degrees);     // 0x65c734
   virtual void vf26();
   virtual void vf27();
   virtual void vf28();
@@ -57,6 +57,7 @@ public:
   Vec2 GetWorldPosition() const;            // 0x888134
   // Recomputes this object's matrix and its children's before the next use.
   void MarkMoved();                         // 0xb7010c
+  void AddChild(CBasePositionableObject *child);     // 0xb70474
   void UseMatrixOf(CBasePositionableObject *other);  // 0xb70508
   void SetPosition(float x_, float y_) {
     x = x_;
@@ -71,7 +72,11 @@ public:
 private:
   char pad19[7];
   CBasePositionableObject *parent;          // +0x20
-  char pad28[0x88];
+  char pad28[0x78];
+public:
+  int id;                    // +0xa0
+private:
+  char pada4[0xc];
 public:
   float x, y;                // +0xb0
   float padb8;

@@ -15,8 +15,8 @@ CContestedTerritoryStatusEffect::CContestedTerritoryStatusEffect(float s, float 
 void CContestedTerritoryStatusEffect::OnApply() {
   bloon->health = bloon->health * health;
   if (bloon->GetTypeFlag() < 0x1000) return;
-  std::map<int, SSpriteInfo *> sprites;
-  for (std::map<int, SSpriteInfo *>::const_iterator i = bloon->def->damageSprites.begin();
+  std::map<int, CCompoundSprite *> sprites;
+  for (std::map<int, CCompoundSprite *>::const_iterator i = bloon->def->damageSprites.begin();
        i != bloon->def->damageSprites.end(); ++i)
     sprites[(int)(i->first * health)] = i->second;
   bloon->SetDamageSprites(sprites);

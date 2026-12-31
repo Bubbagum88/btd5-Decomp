@@ -1,0 +1,18 @@
+// Turns a weapon of the tower on or off.
+// MATCH 0xa38404 _ZN21CEnableWeaponSlotTaskC2Ev
+// MATCH 0xa38440 _ZN21CEnableWeaponSlotTaskD2Ev
+// MATCH 0xa38444 _ZN21CEnableWeaponSlotTaskD0Ev
+// MATCH 0xa38468 _ZNK21CEnableWeaponSlotTask5CloneEv
+// MATCH 0xa384e8 _ZN21CEnableWeaponSlotTask4FireEP6CBloon4Vec2S2_
+#include "weapon_task.h"
+
+CEnableWeaponSlotTask::CEnableWeaponSlotTask() : enable(true), slot(0) {}
+
+CEnableWeaponSlotTask::~CEnableWeaponSlotTask() {}
+
+CWeaponTask *CEnableWeaponSlotTask::Clone() const { return new CEnableWeaponSlotTask(*this); }
+
+void CEnableWeaponSlotTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+  if (tower && slot < tower->weapons.size()) tower->weapons[slot]->SetEnabled(enable);
+  Finish();
+}

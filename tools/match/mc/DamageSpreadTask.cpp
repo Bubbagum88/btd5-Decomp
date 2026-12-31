@@ -1,0 +1,70 @@
+// Damage that is shared by the bloons in range, the ones with the most RBE first. What pops goes
+// on to the layer below.
+// MATCH 0xa3607c _ZN17CDamageSpreadTaskC2Ev
+// MATCH 0xa360c4 _ZNK17CDamageSpreadTask5CloneEv
+// MATCH 0xa36134 _ZN17CDamageSpreadTask4FireEP6CBloon4Vec2S2_
+// MATCH 0xa36574 _ZL13HasMoreLayersP6CBloonS0_
+// MATCH 0xa365e4 _ZN17CDamageSpreadTask6SpreadERNSt6__ndk16vectorIP6CBloonNS0_9allocatorIS3_EEEE
+// MATCH 0xa36944 _ZN17CDamageSpreadTask6UpdateERKf
+// MATCH 0xa36948 _ZN17CDamageSpreadTask4DrawEv
+// MATCH 0xa3694c _ZN17CDamageSpreadTaskD0Ev
+#include <algorithm>
+#include "weapon_task.h"
+
+CDamageSpreadTask::CDamageSpreadTask() : radius(0), unknown190(0), damageTypes(0), damage(0), bossScale(1) {}
+
+CWeaponTask *CDamageSpreadTask::Clone() const { return new CDamageSpreadTask(*this); }
+
+static bool HasMoreLayers(CBloon *a, CBloon *b) {
+  if (a->GetRBE() == b->GetRBE()) return a->distance > b->distance;
+  return (unsigned)a->GetRBE() > (unsigned)b->GetRBE();
+}
+
+void CDamageSpreadTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+  MoveTo(at);
+  CBloonManager *bloons = systems->bloons;
+  CBloonTargetingFilter filter = systems->weapons->Find(source.type.type, source.type.level)->filter;
+  if (!CanTargetCamo()) filter.Add(1, FilterRule(kFilterStatus, 0x400, 1));
+  bloons->filter = &filter;
+  std::vector<CBloon *> targets;
+  bloons->GetBloonsInRange(at, radius, targets);
+  bloons->filter = &bloons->noFilter;
+  std::sort(targets.begin(), targets.end(), HasMoreLayers);
+  Spread(targets);
+  Finish();
+}
+
+void CDamageSpreadTask::Spread(std::vector<CBloon *> &bloons) {
+  bool again;
+  do {
+    again = false;
+    for (unsigned i = 0; i < bloons.size() && damage; ++i) {
+      CBloon *b = bloons[i];
+      if (!b) continue;
+      if (b->popped) {
+        if (b->GetTypeFlag() == 2) continue;
+        if (b->def->children.empty()) continue;
+        if (!b->CanBeHit()) continue;
+        const BloonDefinition *def = systems->bloonTypes->Get(b->def->children[0]);
+        float health = def->health * systems->rules->BloonHealthMultiplier(def->type, systems->rounds->round.Get());
+        float d = health < damage ? health : damage;
+        b->TakeDamage(d, damageTypes, false);
+        b->ApplyStatus(new CMultiLayerDamageEffect(true), false);
+        damage = damage - d;
+        again = true;
+      } else {
+        if (!b->CanBeHit()) continue;
+        float d = b->health < damage ? b->health : damage;
+        if (b->boss) d = b->health < damage * bossScale ? b->health : damage * bossScale;
+        b->TakeDamage(d, damageTypes, false);
+        if (b->boss && d == damage * bossScale) d = damage;
+        damage = damage - d;
+        if (b->popped && tower) tower->AddPops(1);
+        again = true;
+      }
+    }
+  } while (again);
+}
+
+void CDamageSpreadTask::Update(const float &dt) {}
+void CDamageSpreadTask::Draw() {}

@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-30: 711 functions (204.0 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-30: 943 functions (247.8 KB) match byte for byte, and 5,671
 library functions are identified. Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
 
@@ -58,6 +58,9 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `SkipBattle.cpp`, `TileReward.cpp`, `SpecialItems.cpp` | skipping a battle, paying the reward, the items of chests and their bonuses |
 | `JsonReader.cpp` | `JSON_PropertyReader`: values by name or index, with adjustments put on top |
 | `StatusEffect.cpp`, `StatusEffects.cpp`, `BeeSting.cpp`, `NapalmStatusEffect.cpp`, `StunStatusEffect.cpp`, `DazeStatusEffect.cpp`, `ContestedTerritoryStatusEffect.cpp`, `CrippleMOABEffect.cpp`, `DamageMultiplierStatusEffect.cpp`, `GlueStatusEffect.cpp`, `IceStatusEffect.cpp`, `ModifySpeedStatusEffect.cpp`, `MoveOnCurveStatusEffect.cpp`, `MoveToPathStatusEffect.cpp` | what a shot leaves on a bloon ([status-effects.md](status-effects.md)) |
+| `RegenStatusEffect.cpp`, `ShredBloon.cpp`, `VacStatusEffect.cpp`, `WeaponStatusEffect.cpp`, `ViralFrostStatusEffect.cpp` | regrow, Bloonchipper, vacuum, effects that fire weapons, viral frost |
+| `Path.cpp`, `SparseGraph.cpp` | the track as a graph, positions on it |
+| `WeaponTask.cpp`, `ApplyDamageTask.cpp`, `MultiFireTask.cpp`, `AreaOfEffectTask.cpp`, `DamageSpreadTask.cpp`, `RayIntersectionTask.cpp`, `ApplyStatusEffectTask.cpp`, `TimerFireTask.cpp`, `RandomFireTask.cpp`, `TargetingFilter.cpp`, `Line.cpp` and the other `*Task.cpp` | what a shot does ([weapon-tasks.md](weapon-tasks.md)) |
 | `MathHelper.cpp`, `BezierCurve.cpp`, `WorldPosition.cpp` | the game's math functions, curves, positions of nested objects |
 | `Obfuscated.cpp`, `Fnv.cpp` | the anti-tamper values, the name hash |
 
@@ -77,6 +80,12 @@ Same logic, not the same bytes yet (`NEAR`):
 | `CContestedTerritoryStatusEffect::OnApply` 0x901264 | 7, two stack slots are swapped |
 | `CBezierCurve::GetPoint` 0xb1c664, `Build` 0xb1c6f4 | 2 and 8, order of instructions |
 | `ReportEvent::Add` 0x8a8b30, 0x8a8d7c | about 40, order in which temporary strings are destroyed |
+| `CRegenStatusEffect::Update` 0x905c18, `CPath::Find` 0x90b558 | 1 each |
+| `CViralFrostStatusEffect::Fire` 0x908764, `CAreaOfEffectTask::Fire` 0xa303f8 | 3 and 4 |
+| `CRandomFireTask::RandomOffset` 0xa3e958 | 8, when one float is turned into an integer |
+| `CBloon::Update` 0x77a148, `ApplyStatus` 0x779d08, `MoveAlongPath` 0x77a3e8, `TakeDamage` 0x77a6d0 | 5, 27, 73 and 254 |
+| `CBloonTargetingFilter::Get` 0x76cac8 | 23 |
+| `CBloonSpawnedEventWeaponTask::On` 0xa30f14 (thunk) | 52, how `this` is adjusted |
 
 Seen on the way:
 - `CountBuiltBuildings` 0x715648 has a bug. In its second list (city state +0x128) it compares
@@ -197,6 +206,15 @@ What usually decided the last differing words:
 - **Temporaries for `const float &`** get stack slots in order of creation. Named locals change the order.
 - **`std::vector<T> &v = member;`** computes the member's address before the loop.
 - **Empty destructors** written out of line are a 4-byte jump to the base's.
+- **Clamps.** `t < 0 ? 0 : t` gives `fmax`, `t > 0 ? t : 0` gives `fmaxnm`.
+- **`empty()`** compares begin with end, `size() > 0` end with begin.
+- **Fields copied together** (`ldr q`) are a nested struct in the original.
+- **Setters.** `slot->SetEnabled(on)` loads the object before the value, a plain assignment the value first.
+- **`push_back`** of an object of the exact type tests with `b.eq`, of a converted value with `b.hs`.
+- **`new` in a ternary** keeps the null check after it, in `if`/`else` it disappears.
+- **Vtable address without the GOT**: the class has only inline functions and its vtable is in this unit.
+- **A 4-byte destructor** that exists on its own was written out of line; an inline one leaves none.
+- **Local copies** (`Vec2 from = a;`) stop the compiler from merging float operations into vectors.
 - When a few words are left, generate variants: compiling 1,000 small sources takes about
   half a minute, and the ones that match show which choice mattered.
 

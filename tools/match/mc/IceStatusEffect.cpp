@@ -14,12 +14,6 @@
 #include <boost/system/error_code.hpp>
 #include "status_effect.h"
 
-CIceStatusEffect::CIceStatusEffect(CTextureManager *t, float d, int n)
-    : CStatusEffect(n), CSprite(0, 0, 0, 0), textures(t), regrow(false) {
-  duration = d;
-  left = d;
-}
-
 void CIceStatusEffect::OnApply() {
   stopsBloon = true;
   wasImmune = bloon->damageImmunity & 1;

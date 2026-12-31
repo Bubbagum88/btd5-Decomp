@@ -26,6 +26,7 @@
 // MATCH 0x87fd38 _ZNK14TowerModifiers14SelfTargetModeERKi
 // MATCH 0x87fe08 _ZNK14TowerModifiers13CanTargetCamoERKb
 // MATCH 0x87ff20 _ZNK14TowerModifiers15CanPopAllBloonsERKb
+// MATCH 0x880608 _ZNK14TowerModifiers5RangeERKf
 #include "tower_modifiers.h"
 #include "tower.h"
 
@@ -200,4 +201,8 @@ bool TowerModifiers::CanPopAllBloons(const bool &v) const {
   bool r = v;
   ForEach(lists, [&](const TowerModifier &m) { r = CanPopAllBloonsOf(m, r, slot); });
   return r;
+}
+
+float TowerModifiers::Range(const float &v) const {
+  return Fold<float>(lists, v, 0, Change<&TowerModifier::range>);
 }

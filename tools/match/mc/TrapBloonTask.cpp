@@ -1,0 +1,18 @@
+// The Bloon Trap takes a whole bloon: the tower gets its RBE as pops.
+// MATCH 0xa42144 _ZN14CTrapBloonTaskC2Ev
+// MATCH 0xa42178 _ZN14CTrapBloonTask4FireEP6CBloon4Vec2S2_
+#include "weapon_task.h"
+
+CTrapBloonTask::CTrapBloonTask() : traps(false) {}
+
+CWeaponTask *CTrapBloonTask::Clone() const { return new CTrapBloonTask(*this); }
+
+void CTrapBloonTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
+  if (bloon && tower && traps) {
+    tower->AddPops(bloon->GetRBE());
+    bloon->state.frozen = true;
+    bloon->givesCash = false;
+    bloon->TakeDamage((unsigned)bloon->GetRBE() * 2000.0f, 8, true);
+  }
+  Finish();
+}
