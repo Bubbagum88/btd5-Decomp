@@ -53,6 +53,8 @@ protected:
 // Takes the values of one container after the other: by name (Field) or in their order (Load of an element).
 class JSONInArchive : public JSONArchive {
 public:
+  static const bool kReading = true;
+  template <class T> JSONInArchive &Item(T &v) { return Load(v); }  // a value without a name
   void SetText(const std::string &text);  // 0xbcd590
   unsigned Size() const;                  // 0xbcd8a0, of the inner container
   bool IsElement();                       // 0xbcd970, whether the next value has no name; forgets it
@@ -217,6 +219,8 @@ template <class T> JSONInArchive &JSONInArchive::Field(const NamedValue<T> &v) {
 // Builds the containers from the inside out.
 class JSONOutArchive : public JSONArchive {
 public:
+  static const bool kReading = false;
+  template <class T> JSONOutArchive &Item(const T &v) { return Save(v); }  // a value without a name
   template <class T> void Field(const NamedValue<T> &v) {
     names.push(v.name);
     named = true;
