@@ -34,6 +34,7 @@ struct SAvailableGame {
   int service;                                     // +0x30, EInviteService
   bool unknown34;
 };
+// CPrivateGameInterface in the binary, src/menu/ has the whole class.
 class CInviteService {
 public:
   virtual ~CInviteService();

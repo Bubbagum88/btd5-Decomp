@@ -7,22 +7,36 @@ extern const CColour kColourPlayer;                 // 0xb851f4, these three nam
 extern const CColour kColourOff;                   // 0xb85204
 extern const CColour kColourButton;                // 0xb8521c
 
-class CGameMusicManager {
+class CGameSystemPointers;
+class C_GameMusicManager {
 public:
-  static CGameMusicManager *Instance();            // 0x415970
+  static C_GameMusicManager *Instance();            // 0x415970
+  void Setup(CGameSystemPointers *systems);        // 0x415aa4
   void SetOn(bool on);                             // 0x415b5c, also in the profile
+  void Play(std::string file);                     // 0x415f10
   bool IsOn() const { return isOn; }
   char pad0[0x10];
   bool isOn;                                       // +0x10
 };
-class CGameSoundManager {
+class C_GameSFXManager {
 public:
-  static CGameSoundManager *Instance();            // 0x433664
+  static C_GameSFXManager *Instance();            // 0x433664
+  void Setup(CGameSystemPointers *systems);        // 0x4336a0
   void SetOn(bool on);                             // 0x4336c4, also in the profile
+  void Play(int sound);                            // 0x4337fc
+  void SetGroup(int group, bool unknown);          // 0x4339fc
+  int Find(std::string name);                      // 0x4342a4
   bool IsOn() const { return isOn; }
   bool isOn;
 };
 // The main menu, that moves away while a pop-up is open.
+// Name is a guess.
+class CTipManager {
+public:
+  static CTipManager *Instance();                  // 0x416b44
+  void Setup(CGameSystemPointers *systems);        // 0x416ba4
+  void Load();                                     // 0x416bb4
+};
 class CMenuUnderPopup : public CBaseScreen {
 public:
   virtual void menu25();
