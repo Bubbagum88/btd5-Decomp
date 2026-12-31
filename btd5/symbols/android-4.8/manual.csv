@@ -6202,3 +6202,4 @@ addr,name,level
 0x50772c,COdysseyResultsPanel::Draw,documented
 0x509a50,COdysseyRewardItem::Appear,documented
 0x509a7c,COdysseyRewardItem::Hide,documented
+0x69ce28,COdysseyPathSelectionScreen::Uninit,documented
