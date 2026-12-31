@@ -1,7 +1,6 @@
 # Shop screens, tower info and hall of fame (matching notes)
 
-Sources are in `tools/match/src/shop/` and `src/hud/`. All functions are exact except the four under "Not exact" and the three
-are not written.
+Sources are in `tools/match/src/shop/` and `src/hud/`. All functions are exact except those under "Not exact".
 
 | File | Class | Exact |
 | --- | --- | --- |
@@ -28,12 +27,20 @@ are not written.
   store state is 4. The setting `settings.disabledStoreProducts` hides products. Cash costs Monkey Money and gives 10,000
   cash; lives give 200 lives.
 
+- Money and token pages: the products are `Premiums` in `ScreenDefinitions/MainMenu/PremiumShop.json`, by `ProductType`
+  (`MonkeyMoney` or `Token`). A block named after the store (`gplay`) can replace `BackupPrice`. The amount shown is the
+  total times multiplier 101 (money) or 111 (tokens); with 101 at 2 or more a line of text 421 is added. A sale of kind 113
+  lists product types, which then use the product `<Type>Sale` and show the old price struck through. A product without
+  `ActiveIfNoSKU` shows only when the server's `disabledStoreProducts` setting was read. With more than four products only
+  those flagged at +0x3b0 get a place.
+
 ## Not exact
 - 0x66ab70 `OnMiddle` and 0x66b284 `OnScores` (leaderboards): order of instructions, about 1,000 variants tried.
 - 0x4e3a60 `CDeck::OnButton`: order of instructions.
 - 0x6be910 `CShopPopUp::ShowBuyPopup`: one stack slot number (2 words).
 - 0x6b73b0 `CShopPopUp::CreateCashDisplay`: written and behaves the same as far as read, 12 bytes short (stack slots).
-- Not written yet: 0x6b8ccc (the Monkey Money page) and 0x6bc02c (the tokens page).
+- 0x6b8ccc `CShopPopUp::CreateMonkeyMoneyDisplay` and 0x6bc02c `CShopPopUp::CreateTokenDisplay`: written, the same calls,
+  152 and 156 bytes short. Behaviour is read from the code, not tested.
 - Cash costs 500 Monkey Money and lives 300.
 
 ## Source hints that gave exact code
