@@ -195,3 +195,5 @@ addr,name,level
 0x6b73b0,CShopPopUp::CreateCashDisplay,documented
 0x6b8ccc,CShopPopUp::CreateMonkeyMoneyDisplay,documented
 0x6bc02c,CShopPopUp::CreateTokenDisplay,documented
+0x4d33ac,SChallenge::~SChallenge,documented
+0x4eae94,CMainButton::vf21,documented

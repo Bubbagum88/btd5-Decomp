@@ -30,6 +30,12 @@
 // MATCH 0x61a9f4 _ZN25CAchievementScoreDelegate7score10Ev
 // MATCH 0x61a9f8 _ZN25CAchievementScoreDelegate7score11Ev
 // MATCH 0x64c314 _ZN25CAchievementScoreDelegate12OnChallengesEv
+// MATCH 0x61a9d4 _ZN25CAchievementScoreDelegate10OnLoggedInEv
+// MATCH 0x61a9d8 _ZN25CAchievementScoreDelegate11OnLoggedOutEv
+// MATCH 0x61a9dc _ZN25CAchievementScoreDelegate9OnFriendsERKNSt6__ndk16vectorINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEENS5_IS7_EEEE6SScore
+// MATCH 0x61a9e0 _ZN25CAchievementScoreDelegate9OnFriendsERKNSt6__ndk16vectorINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEENS5_IS7_EEEE20SAchievementProgress
+// MATCH 0x61a9e4 _ZN25CAchievementScoreDelegate11OnNoFriendsEv
+// MATCH 0x61a9fc _ZN25CAchievementScoreDelegate8OnScoresERKNSt6__ndk16vectorI6SScoreNS0_9allocatorIS2_EEEE
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
