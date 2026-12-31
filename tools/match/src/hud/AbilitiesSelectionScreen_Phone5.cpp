@@ -50,6 +50,12 @@
 // MATCH 0x7179f0 _ZThn592_N32CAbilitiesSelectionScreen_Phone5D0Ev
 // MATCH 0x7127f0 _ZNSt6__ndk16__treeINS_12__value_typeIjNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEEENS_19__map_value_compareIjS8_NS_4lessIjEELb1EEENS5_IS8_EEE7destroyEPNS_11__tree_nodeIS8_PvEE
 // MATCH 0x71283c _ZNSt6__ndk16__treeINS_12__value_typeIm10SAgentIconEENS_19__map_value_compareImS3_NS_4lessImEELb1EEENS_9allocatorIS3_EEE7destroyEPNS_11__tree_nodeIS3_PvEE
+// MATCH 0x363be0 _ZN24CDynamicScrollerDelegate11OnDoubleTapEP16CDynamicScrolleri
+// MATCH 0x363be4 _ZN24CDynamicScrollerDelegate7OnTouchEP16CDynamicScrolleri
+// MATCH 0x363be8 _ZN24CDynamicScrollerDelegate5OnKeyEP16CDynamicScrolleri
+// MATCH 0x363bec _ZN24CDynamicScrollerDelegate6OnHoldEP16CDynamicScrolleri
+// MATCH 0x363bf0 _ZN24CDynamicScrollerDelegate8OnMiddleEP16CDynamicScrolleri
+// MATCH 0x6c5434 _ZN23SSpecialAgentScreenDataD0Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

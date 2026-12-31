@@ -35,6 +35,9 @@
 // MATCH 0x725e00 _ZThn552_N27CTowerSelectionScreen_PhoneD0Ev
 // MATCH 0x725e1c _ZThn568_N27CTowerSelectionScreen_PhoneD1Ev
 // MATCH 0x725e24 _ZThn568_N27CTowerSelectionScreen_PhoneD0Ev
+// MATCH 0x363bf4 _ZN24CDynamicScrollerDelegate5OnTapEP16CDynamicScrolleri
+// MATCH 0x363bf8 _ZN24CDynamicScrollerDelegate9OnDragOutEP16CDynamicScrolleri
+// MATCH 0x6d7a74 _ZN20STowerInfoScreenDataD0Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

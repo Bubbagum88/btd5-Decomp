@@ -25,6 +25,17 @@
 // MATCH 0x64c2a4 _ZN22CFriendSelectionScreen5OnTapEP16CDynamicScrolleri
 // MATCH 0x64c2dc _ZThn1024_N22CFriendSelectionScreen5OnTapEP16CDynamicScrolleri
 // MATCH 0x64c314 _ZN25CAchievementScoreDelegate7score12Ev
+// MATCH 0x61a9d4 _ZN25CAchievementScoreDelegate6score2Ev
+// MATCH 0x61a9d8 _ZN25CAchievementScoreDelegate6score3Ev
+// MATCH 0x61a9dc _ZN25CAchievementScoreDelegate6score4Ev
+// MATCH 0x61a9e0 _ZN25CAchievementScoreDelegate6score5Ev
+// MATCH 0x61a9e4 _ZN25CAchievementScoreDelegate6score6Ev
+// MATCH 0x61a9e8 _ZN25CAchievementScoreDelegate6score7Ev
+// MATCH 0x61a9ec _ZN25CAchievementScoreDelegate6score8Ev
+// MATCH 0x61a9f0 _ZN25CAchievementScoreDelegate6score9Ev
+// MATCH 0x61a9f4 _ZN25CAchievementScoreDelegate7score10Ev
+// MATCH 0x61a9f8 _ZN25CAchievementScoreDelegate7score11Ev
+// MATCH 0x61a9fc _ZN25CAchievementScoreDelegate7score13Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

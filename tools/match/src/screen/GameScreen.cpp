@@ -477,6 +477,25 @@
 // MATCH 0x5cc0a8 _ZN8SAddressD2Ev
 // NEAR  0x5c7e88 _ZN11CGameScreen14ReportProgressEv
 // NEAR  0x5ca8bc _ZN11CGameScreen13ProcessPopUpsEv
+// MATCH 0x4d8c3c _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType39EEE7ReceiveEP6IEventPb
+// MATCH 0x4d8c7c _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType39EEE11ManagerGoneEv
+// MATCH 0x4d8c84 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType39EEE2OnEPS2_
+// MATCH 0x4d8cd4 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType38EEE7ReceiveEP6IEventPb
+// MATCH 0x4d8d14 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType38EEE11ManagerGoneEv
+// MATCH 0x4d8d1c _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType38EEE2OnEPS2_
+// MATCH 0x4d8d6c _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType39EEED2Ev
+// MATCH 0x4d8da8 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType39EEED0Ev
+// MATCH 0x4d8de4 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType39EEE2OnEPS2_Pb
+// MATCH 0x4d8e74 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType38EEED2Ev
+// MATCH 0x4d8eb0 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType38EEED0Ev
+// MATCH 0x4d8eec _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType38EEE2OnEPS2_Pb
+// MATCH 0x4e26bc _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType40EEE7ReceiveEP6IEventPb
+// MATCH 0x4e26fc _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType40EEE11ManagerGoneEv
+// MATCH 0x4e2704 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType40EEE2OnEPS2_
+// MATCH 0x4e279c _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType40EEED2Ev
+// MATCH 0x4e27d8 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType40EEED0Ev
+// MATCH 0x4e2814 _ZN9CObserverI17CGameNetworkEventIL17eNetworkEventType40EEE2OnEPS2_Pb
+// MATCH 0x5ced88 _ZThn552_N11CGameScreen2OnEP16CRoundEndedEventPb
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

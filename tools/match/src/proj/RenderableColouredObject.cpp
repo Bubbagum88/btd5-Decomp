@@ -8,6 +8,7 @@
 // MATCH 0x82b10c _ZN25CRenderableColouredObject8SetVertsEv
 // MATCH 0x82ae18 _ZN25CRenderableColouredObjectC2Ev
 // MATCH 0x82afb4 _ZN25CRenderableColouredObject7HitTestE4Vec2S0_
+// MATCH 0x82ae9c _ZN25CRenderableColouredObjectD1Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"

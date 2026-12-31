@@ -30,6 +30,8 @@
 // MATCH 0x75884c _ZN11CBaseButton10UpdateAreaEv
 // MATCH 0x758850 _ZNSt6__ndk16__treeINS_12__value_typeIjP12SButtonTouchEENS_19__map_value_compareIjS4_NS_4lessIjEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
 // NEAR  0x756d94 _ZN11CBaseButtonD2Ev
+// MATCH 0x50f30c _ZN11CBaseButton6OnOverEv
+// MATCH 0x50f310 _ZN11CBaseButton5OnOutEv
 #include <boost/system/error_code.hpp>
 #include <algorithm>
 #include "../constants/log_channels.h"

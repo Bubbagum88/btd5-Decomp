@@ -96,6 +96,7 @@
 // MATCH 0x706ef4 _ZN5boost15throw_exceptionINS_17bad_function_callEEEvRKT_
 // MATCH 0x70705c _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_17bad_function_callEEEED1Ev
 // MATCH 0x7070a0 _ZN5boost16exception_detail19error_info_injectorINS_17bad_function_callEED2Ev
+// MATCH 0x7bb0a8 _ZN27CLegacyNetConnectionManager19IConnectionDelegate18ConnectionAcceptedEmNS_17eConnectionStatusEi
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include <boost/function.hpp>

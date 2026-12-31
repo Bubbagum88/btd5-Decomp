@@ -8,6 +8,8 @@
 // MATCH 0x82e8dc _ZN15ScriptingSystemC2ER13IBasePointers
 // MATCH 0x82eaf0 _ZN15ScriptingSystemD2Ev
 // MATCH 0x82ebc4 _ZN15ScriptingSystem9RunScriptERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x59e43c _ZN13ActiveUiSceneD2Ev
+// MATCH 0x59e47c _ZN13ActiveUiSceneD0Ev
 // Runs the game's Lua scripts.
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"

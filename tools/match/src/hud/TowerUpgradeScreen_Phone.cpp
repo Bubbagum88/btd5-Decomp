@@ -76,6 +76,10 @@
 // MATCH 0x737ff4 _ZThn584_N25CTowerUpgradeScreen_PhoneD0Ev
 // MATCH 0x738010 _ZN15CTowerSoldEventD0Ev
 // MATCH 0x738014 _ZN17SAircraftPathDataD0Ev
+// MATCH 0x5b7418 _ZN17ITransitionLoader7IsReadyEv
+// MATCH 0x5b7420 _ZN17ITransitionLoader7loader4Ev
+// MATCH 0x5b7424 _ZN17ITransitionLoader7loader5Ev
+// MATCH 0x6bfc9c _ZN23CStoreInterfaceDelegate17PurchasesRestoredEv
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"
 #include "../constants/log_channels.h"

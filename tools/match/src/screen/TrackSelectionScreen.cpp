@@ -86,6 +86,7 @@
 // MATCH 0x6f597c _ZN9CObserverI29CollectibleRewardIndexUpdatedED0Ev
 // MATCH 0x6f59b8 _ZN9CObserverI29CollectibleRewardIndexUpdatedE2OnEPS0_Pb
 // MATCH 0x6f59c4 _ZNSt6__ndk16vectorI6EMedalNS_9allocatorIS1_EEE6assignIPS1_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsIS8_E9referenceEEE5valueEvE4typeES8_S8_
+// MATCH 0x6f5434 _ZN9CObserverI29CollectibleRewardIndexUpdatedE2OnEPS0_
 #include "../constants/log_channels.h"
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"
