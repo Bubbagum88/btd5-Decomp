@@ -33,7 +33,7 @@ void BuildTowerPool(const CityScreen &screen, BattleSetup &setup) {
   BuildingId farm = GetSpecialBuildingId(kBananaFarm);
   for (unsigned i = 0; i < city.buildings.size(); ++i) {
     const Building &b = *city.buildings[i];
-    const BuildingDefinition *def = b.def;
+    const CBuildingDefinition *def = b.def;
     if (def->category == 0 || (b.id == farm && hasMADB)) {
       if (!b.built) continue;
       TowerId type = def->kind;

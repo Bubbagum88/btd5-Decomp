@@ -91,8 +91,6 @@ log_channels pixel_formats empty_string easing_names building_kinds terrain_name
     0x299384 0x31a7b0
 building_kinds log_channels terrain_names territory_colours empty_string pixel_formats easing_names link_error link_names attack_bonuses timer_kinds game_constants
     0x29f110
-building_kinds log_channels terrain_names
-    0x2a2db8
 building_kinds log_channels terrain_names easing_names pixel_formats empty_string attack_bonuses territory_colours link_error link_names
     0x2ad7cc
 building_kinds log_channels terrain_names easing_names empty_string territory_colours pixel_formats link_error link_names attack_bonuses timer_kinds tutorial_names game_constants

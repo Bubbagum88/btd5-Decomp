@@ -22,7 +22,7 @@ int CCityManager::CountBuiltBuildings(BuildingId id) const {
 }
 
 int CCityManager::MaxAllowed(BuildingId id, int cityLevel) const {
-  const BuildingDefinition *def = definitions->Find(id);
+  const CBuildingDefinition *def = definitions->Find(id);
   if (def->maxCount.Get() < 0) return def->maxCount.Get();
   if (cityLevel < def->minLevel.Get()) return 0;
   if (cityLevel >= 35 && (GetSpecialBuildingId(8) == id || GetSpecialBuildingId(7) == id)) return -1;
@@ -66,7 +66,7 @@ int CCityManager::GetCashCapacity() const {
 unsigned CCityManager::GetBuildBlockers(const BuildingId &id) const {
   unsigned char out = 0;
   CCity &city = systems->profile->CurrentCity();
-  const BuildingDefinition *def = definitions->Find(id);
+  const CBuildingDefinition *def = definitions->Find(id);
   int level = city.level.Get();
   if (def->cash.Get() > city.cash.Get()) out |= kNeedsCash;
   if (def->bloonstones.Get() > systems->profile->bloonstones.Get()) out |= kNeedsBloonstones;
