@@ -6202,3 +6202,13 @@ addr,name,level
 0x6475dc,CEveryplayPopup::IsDone,documented
 0x6475e4,CEveryplayPopup::Show,documented
 0x6475fc,CEveryplayPopup::Update,documented
+0x6a7f64,CPresentPopUp::CPresentPopUp,documented
+0x6a8030,CPresentPopUp::~CPresentPopUp,documented
+0x6a803c,CPresentPopUp::~CPresentPopUp,documented
+0x6a8074,CPresentPopUp::Init,documented
+0x6a92e4,CPresentPopUp::UpdateInput,documented
+0x6a92f4,CPresentPopUp::Update,documented
+0x6a9a88,CPresentPopUp::Uninit,documented
+0x6a9ad4,CPresentPopUp::OnBack,documented
+0x6a9b20,CPresentPopUp::OnButton,documented
+0x6a9b7c,CPresentPopUp::SetState,documented

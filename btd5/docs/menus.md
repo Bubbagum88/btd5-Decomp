@@ -86,3 +86,16 @@ All derive from `CPopupScreenBase` (`src/coop/popup.h`) and pass every button on
   0x6475fc: a touch hides and stops a busy overlay. Once it is not busy and Show was called, it first unloads the listed
   textures, prepares and opens the overlay and clears the input; on later updates it loads the textures again, and when all
   are in (state 3) it marks itself done and resumes the music.
+
+## Parcel pop-up (`CPresentPopUp`, 0x6a7f64-0x6a9c20)
+
+The pop-up for the tower that is earned by pops (type flag 0x800000). `tools/match/src/menu/PresentPopUp.cpp`.
+
+- `have` = the profile's pops of that tower (`CPlayerProfile::GetTowerPops` 0x4a6b2c), `need` = the tower info's +0x40.
+- While `need > have` it shows a tag: "N to go" (N = `need - have`; text 0x3c for 1, else text 0x3b with the number
+  formatted), scaled to 0.6 of the tag's width, turned 5 degrees.
+- Once `have >= need` it shows the parcel. When the pop-up has opened, the parcel plays to its end; touches are ignored
+  from then until the last fade is over.
+- At 1.2 s (`>= 1.199999`) of the parcel's animation: a white flash of 0.3 s, then two upgrade thumbs grow in, then the
+  tower. The tower is unlocked at that moment (`UnlockTower`), `CTowerUnlockedEvent` is sent, the profile is saved and
+  the event "OpenParcel" is reported with the tower's name.

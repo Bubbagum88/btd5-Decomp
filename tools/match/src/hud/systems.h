@@ -243,7 +243,8 @@ struct STowerInfo {
   std::string icon;                                // +0x8
   char pad20[0x1c];
   unsigned unlockLevel;                            // +0x3c, of the player
-  char pad40[8];
+  unsigned popsNeeded;                             // +0x40, pops until the tower comes in a parcel, name is a guess
+  char pad44[4];
   std::vector<int> costs[2];                       // +0x48, of the upgrades
   std::vector<SUpgradeLevel> levels[2];            // +0x78, that the upgrades need
   char pada8[0x90];
@@ -372,6 +373,7 @@ class CPlayerProfile {
 public:
   int GetInputMode() const;                        // 0x4a7d88, 1 = two buttons confirm, 2 = mouse
   void UnlockTower(const unsigned long &tower);    // 0x4a5f68
+  unsigned long GetTowerPops(const unsigned long &tower) const;  // 0x4a6b2c
   void UnlockLevel4(const unsigned long &tower);   // 0x4a6064
   int ToggleInputMode();                           // 0x4a7d24, the new one
   bool TakeFreeTower(unsigned long type);          // 0x4a5c1c
