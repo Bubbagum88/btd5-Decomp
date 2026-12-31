@@ -10,7 +10,7 @@ public:
   virtual void Draw(int pass);
   virtual void Update(const float &dt);
   virtual void vf4();
-  virtual void vf5();
+  virtual bool Contains(float x, float y, float scale);  // slot 5
   virtual void vf6();
   virtual void vf7();
   virtual void vf8();

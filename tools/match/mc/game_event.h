@@ -34,6 +34,8 @@ public:
   virtual void v8(); virtual void v9(); virtual void v10(); virtual void v11();
   virtual void v12(); virtual void v13(); virtual void v14(); virtual void v15();
   virtual int EventsActive();   // +0x80, special events count only if not 0
+  char pad8[0x114];
+  int version;                  // +0x11c, of the game
 };
 
 class CFileSystem;

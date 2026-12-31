@@ -12,6 +12,7 @@
 // MATCH 0xa35e68 _ZN16CCreateTowerTask6FireAtERK4Vec2
 // MATCH 0xa35fa8 _ZNK16CCreateTowerTask5CloneEv
 // MATCH 0x4efb88 _GLOBAL__sub_I_CreateTowerTask.cpp
+#include "game_profile.h"
 #include <boost/system/error_code.hpp>
 #include "constants/pixel_formats.h"
 #include "constants/log_channels.h"
@@ -42,7 +43,7 @@ void CCreateTowerTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
   float x = at.x + direction.x, y = at.y + direction.y;
   BattleSystems *s = systems;
   if (playerPlaces) {
-    BattleMode *mode = s->mode;
+    CGameProfile *mode = s->mode;
     Vec2 to(x, y);
     mode->placed.push_back(to);
     CTowerSelectionScreen *screen;

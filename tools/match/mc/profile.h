@@ -116,6 +116,7 @@ struct Profile {
   int GetKnowledgeRank(unsigned kind) const;
   int RankForPoints(int points) const;
   void AddBloonstones(const long &n);
+  int GetInputKind() const;       // 0x7fea08, 0 = fingers, 1 = with buttons, 2 = mouse; meanings guessed
   void Save(bool now);            // 0x7fe564
   unsigned GetStoredBuildingCount(unsigned id) const;
   char pad0[0x80];
