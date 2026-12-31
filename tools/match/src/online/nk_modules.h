@@ -6,7 +6,7 @@
 
 namespace NKJSON {
 // 0x802a64, 0x8045d4, 0x804b34, 0x805cb0, 0x807044
-template <class T> std::string ToText(const T &message) {
+template <class T> const std::string ToText(const T &message) {
   json_spirit::mObject object;
   Write(message, object);
   return json_spirit::write_string(json_spirit::mValue(object), 0, 0);
@@ -15,7 +15,7 @@ template <class T> std::string ToText(const T &message) {
 
 namespace NKJSONCPP {
 // 0x81e040
-template <class T> std::string ToText(const T &message) {
+template <class T> const std::string ToText(const T &message) {
   Json::Value object;
   Write(message, object);
   Json::FastWriter writer;

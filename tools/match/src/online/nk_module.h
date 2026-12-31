@@ -8,6 +8,7 @@
 #include <vector>
 #include <boost/function.hpp>
 #include <boost/shared_ptr.hpp>
+#include "../ability/string_helper.h"
 #include "nk_endpoints.h"
 #include "nk_messages.h"
 
@@ -36,7 +37,11 @@ public:
 
 struct NKError {
   NKError();  // 0x7f2b0c
-  NKError(int t, const std::string &n, const std::string &m, const std::string &f = "", int c = -1) : type(t), name(n), message(m), fix(f), code(c) {}
+  NKError(const int &t, const std::string &m, const std::string &n = "", const std::string &f = "", int c = -1) : type(t), name(n), message(m), fix(f), code(c) {}
+
+  inline std::string GetText() const {
+    return StringHelper::Format("Code: %d\nType: %s\nReason: %s\nFix: %s", type, name.c_str(), message.c_str(), fix.c_str());
+  }
 
   int type;             // 2 = no answer, 3 = refused, 8 = wrong signature
   std::string name;     // +0x8

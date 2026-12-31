@@ -3,19 +3,23 @@
 #include <stdint.h>
 #include <time.h>
 #include <string>
+#include "behaviour_tree.h"
 #include "nk_cross_promo.h"
 #include "nk_file_client.h"
 #include "nk_modules.h"
 
+// Checksums under the messages.
 class NKSignature {
 public:
-  bool Verify(const std::string &secret, const std::string &data, const std::string &signature);  // 0x819dc4
+  static const std::string MakeNonce(long startTime, long bootTime);  // 0x81999c
+  static const std::string Sign(const std::string &session, const std::string &secret, const std::string &data, const std::string &nonce);        // 0x819c54
+  static bool Verify(const std::string &session, const std::string &secret, const std::string &data, const std::string &signature);  // 0x819dc4
 };
 class NKSKUSettings {
 public:
   typedef boost::function<void(bool)> LoadCallback;
   NKSKUSettings();              // 0x810310
-  NKSignature *GetSignature();  // 0x8103a0
+  const SNKSession &GetSession();  // 0x8103a0
   int GetEnvironment();         // 0x8103f0
   void Load(const int &appID, const int &skuID, const std::string &secret, void *unknown, int environment, LoadCallback callback);  // 0x8103fc
 private:
@@ -35,14 +39,10 @@ struct NKModules {
   void *unknown50;
 };
 
-struct SNKErrorBlackboard {
-  virtual ~SNKErrorBlackboard() {}
-  NKError error;  // +0x8
-};
 struct SNKManagerBlackboard : SNKErrorBlackboard {
-  std::string unknown60;
-  void *unknown78;
-  std::string unknown80;
+  std::string cachedEtag;  // +0x60
+  bool cached;             // +0x78
+  std::string etag;        // +0x80
   std::string unknown98;
 };
 
@@ -67,8 +67,10 @@ public:
   int64_t GetLocalTime();            // 0x7f6bbc
   bool IsTimeSynced();               // 0x7f6ce8
   int64_t GetTime();                 // 0x7f6cf0
+  time_t GetStartTime() { return startTime; }
 
-  bool IsSigned(const std::string &data, const std::string &signature) { return GetSettings()->GetSignature()->Verify(GetSecret(), data, signature); }
+  SNKManagerBlackboard *GetBlackboard() { return blackboard; }
+  bool IsSigned(const std::string &data, const std::string &signature) { return NKSignature::Verify(GetSettings()->GetSession().token, GetSecret(), data, signature); }
 
 private:
   void RequestTime();                                                     // 0x7f6a54

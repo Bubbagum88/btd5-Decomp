@@ -10,6 +10,12 @@
 #include <json_spirit_value.h>
 #include "json_wrapper.h"
 
+struct SNKSession {
+  SNKSession();  // 0x810304
+  std::string token;
+  long expires;
+};
+
 struct NKRequestAuth {
   std::string session;  // +0x0
   std::string device;   // +0x18
@@ -127,8 +133,16 @@ struct NKMessageResponseFileStorage {
   std::string url;                // +0x38
   std::string etag;               // +0x50
   NKEndpointFileOptions options;  // +0x68
+  uint64_t unknown70;
 };
-struct NKMessageResponseFile { NKMessageResponseFileStorage storage; };
+struct NKMessageResponseFile {
+  NKMessageResponseFileStorage storage;
+  // Written out in the source: the compiler keeps the moves of the strings apart (0x7ee7d4).
+  NKMessageResponseFile() {}
+  NKMessageResponseFile(const NKMessageResponseFile &) = default;
+  NKMessageResponseFile &operator=(const NKMessageResponseFile &) = default;
+  NKMessageResponseFile &operator=(NKMessageResponseFile &&) = default;
+};
 
 struct NKRequestPushRegister {
   std::string accessToken;                 // +0x0

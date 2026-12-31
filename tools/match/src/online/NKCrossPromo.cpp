@@ -32,6 +32,7 @@
 #include "../constants/pixel_formats.h"
 #include <algorithm>
 #include <boost/bind.hpp>
+#include "../ability/string_helper.h"
 #include "../bloon/json_reader.h"
 #include "../net/assert_reporter.h"
 #include "nk_manager.h"

@@ -1,5 +1,7 @@
 // StringHelper is in the binary (in an error text of Format).
 #pragma once
+#ifndef STRING_HELPER
+#define STRING_HELPER
 #include <string>
 #include <boost/format.hpp>
 
@@ -25,3 +27,4 @@ private:
   template <class T> static boost::format &Fill(boost::format &f, T value) { return f % value; }
   template <class T, class... U> static boost::format &Fill(boost::format &f, T value, U... rest) { return Fill(f % value, rest...); }
 };
+#endif

@@ -43,8 +43,8 @@ const std::string ApiServer(int environment) {
   return "";
 }
 
-std::string CacheFolder() { return "com.ninjakiwi.link/"; }  // 0x7e1684
-std::string StorageLoad() { return "/storage/load"; }  // 0x7e16b0
+const std::string CacheFolder() { return "com.ninjakiwi.link/"; }  // 0x7e1684
+const std::string StorageLoad() { return "/storage/load"; }  // 0x7e16b0
 
 // 0x7e16d8
 const std::string StaticDocuments(int environment) {
@@ -83,14 +83,14 @@ const std::string StaticDocument(int environment, int priority, const std::strin
   return server + slash + a + slash + b + slash + c;
 }
 
-std::string StorageSave() { return "/storage/save"; }                       // 0x7e1c70
-std::string StorageSaveCloud() { return "/storage/save/cloud"; }            // 0x7e1c98
-std::string StorageSaveBuffer() { return "/storage/save/buffer"; }          // 0x7e1cc4
-std::string StorageLoadCloud() { return "/storage/load/cloud"; }            // 0x7e1cf0
-std::string UserLinkGoogleplayIds() { return "/user/link/googleplay/ids"; }  // 0x7e1d1c
-std::string PushRegister() { return "/push/register"; }                     // 0x7e1d60
-std::string PaymentVerifyAndroid() { return "/payment/verify/android"; }    // 0x7e1d88
-std::string UtilityTime() { return "/utility/time"; }                       // 0x7e1dcc
+const std::string StorageSave() { return "/storage/save"; }                       // 0x7e1c70
+const std::string StorageSaveCloud() { return "/storage/save/cloud"; }            // 0x7e1c98
+const std::string StorageSaveBuffer() { return "/storage/save/buffer"; }          // 0x7e1cc4
+const std::string StorageLoadCloud() { return "/storage/load/cloud"; }            // 0x7e1cf0
+const std::string UserLinkGoogleplayIds() { return "/user/link/googleplay/ids"; }  // 0x7e1d1c
+const std::string PushRegister() { return "/push/register"; }                     // 0x7e1d60
+const std::string PaymentVerifyAndroid() { return "/payment/verify/android"; }    // 0x7e1d88
+const std::string UtilityTime() { return "/utility/time"; }                       // 0x7e1dcc
 
 // 0x7e1df4
 Endpoint UtilityTimeServer() {

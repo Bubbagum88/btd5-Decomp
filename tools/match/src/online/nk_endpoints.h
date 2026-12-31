@@ -18,19 +18,19 @@ struct Endpoint {
 
 void SetHttpClient(IHttpClient *client);              // 0x7e1564
 const std::string ApiServer(int environment);         // 0x7e1570
-std::string CacheFolder();                            // 0x7e1684
-std::string StorageLoad();                            // 0x7e16b0
+const std::string CacheFolder();                            // 0x7e1684
+const std::string StorageLoad();                            // 0x7e16b0
 const std::string StaticDocuments(int environment);   // 0x7e16d8
 const std::string StaticDocument(int environment, const std::string &a, const std::string &b, const std::string &c);                // 0x7e17c4
 const std::string StaticDocument(int environment, int priority, const std::string &a, const std::string &b, const std::string &c);  // 0x7e17dc
-std::string StorageSave();              // 0x7e1c70
-std::string StorageSaveCloud();         // 0x7e1c98
-std::string StorageSaveBuffer();        // 0x7e1cc4
-std::string StorageLoadCloud();         // 0x7e1cf0
-std::string UserLinkGoogleplayIds();    // 0x7e1d1c
-std::string PushRegister();             // 0x7e1d60
-std::string PaymentVerifyAndroid();     // 0x7e1d88
-std::string UtilityTime();              // 0x7e1dcc
+const std::string StorageSave();              // 0x7e1c70
+const std::string StorageSaveCloud();         // 0x7e1c98
+const std::string StorageSaveBuffer();        // 0x7e1cc4
+const std::string StorageLoadCloud();         // 0x7e1cf0
+const std::string UserLinkGoogleplayIds();    // 0x7e1d1c
+const std::string PushRegister();             // 0x7e1d60
+const std::string PaymentVerifyAndroid();     // 0x7e1d88
+const std::string UtilityTime();              // 0x7e1dcc
 Endpoint UtilityTimeServer();           // 0x7e1df4
 int Send(const std::string &url, const std::map<std::string, std::string> &headers, const std::string &data, const std::string &userAgent,
          HTTP_METHOD method, IHttpCallback *callback, SHttpTimeoutOptions timeouts);  // 0x7e1eb0

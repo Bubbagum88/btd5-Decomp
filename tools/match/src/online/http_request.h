@@ -12,12 +12,13 @@ struct SHttpTimeoutOptions {
   long slowBytes;  // +0x10, 1024: fewer bytes a second ..
   long slowTime;   // +0x18, 10: .. for this many seconds is an error
 };
-enum HTTP_METHOD { kHttpGet, kHttpPost };
+enum HTTP_METHOD { kHttpGet, kHttpPost, kHttpHead };
 
 struct SHttpRequest {
   SHttpRequest();                    // 0x7a56fc
-  std::string GetBody() const;       // 0x7a5760
+  const std::string GetBody() const;       // 0x7a5760
   std::string GetErrorText() const;  // 0x7a6a18
+  std::string GetHeadersText() const;  // 0x7a5864
   int GetID() const { return id; }
 
   std::string unknown0;

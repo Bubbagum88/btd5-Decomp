@@ -34,5 +34,6 @@ public:
 class CTracking {
 public:
   static CTracking *Get();                                                                  // 0x770200
+  std::string GetUnlinkedUser();                                                            // 0x770e68
   void Send(const CTrackingEvent &event, bool purchase, int level, int services);       // 0x770b28
 };
