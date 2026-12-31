@@ -33,6 +33,7 @@ class CSocial;
 class CBaseScreen;
 struct SPlatformInfo {
   char pad0[0x2c];
+  bool HasShop() const { return hasShop; }
   bool hasShop;                       // +0x2c, false also doubles what a bloon hunt pays; name is a guess
   char pad2d[0x78 - 0x2d];
   std::vector<struct SProductDefinition> waiting;  // +0x78, bought and not shown yet; name is a guess
@@ -534,6 +535,7 @@ public:
 };
 class CEffectList {
 public:
+  void Load(int kind);                // 0x4100c0, fills the daily quests from the profile; name is a guess
   void SetKind(int kind);             // 0x410a44, not traced
   void Clear();                       // 0x410a9c
   bool IsAnyBought();                // 0x410eac, name is a guess
@@ -1063,6 +1065,7 @@ public:
   STextureSheet *GetTexture(const std::string &name);  // the same one
   STextureSheet *AddTexture(const std::string &folder, const std::string &name, const eTextureType &type, bool unknown);  // 0x84aac8
   SSpriteInfo *GetSpriteInfoPtr(const std::string &texture, const std::string &sprite);  // 0x84f148
+  bool HasSprite(const std::string &sheet, const std::string &name);  // 0x84f9f4, name is a guess
   SCompoundSpriteDef *GetCompoundSprite(const std::string &folder, const std::string &file, bool keep);  // 0x84ffd4
 };
 class CTransitions {
@@ -1221,7 +1224,7 @@ public:
   class CTextureManager *textures;  // +0x8
   char pad10[0x18 - 0x10];
   class CTouchInput *touch;         // +0x18
-  char pad20[0x28 - 0x20];
+  void *app;                        // +0x20, name is a guess
   class CFontManager *fonts;        // +0x28
   CFileSystem *files;               // +0x30
   CBaseScreen *screens;             // +0x38, the one this is on
@@ -1267,6 +1270,8 @@ class CTrackSelectData : public IScreenData {
 public:
   CTrackSelectData(std::string track, std::vector<int> unknown2, bool unknown3, bool unknown4, bool unknown5, bool unknown6,
                    bool unknown7, bool unknown8, bool unknown9);  // 0x5b702c
+  CTrackSelectData()
+      : unknown38(0), unknown3c(false), unknown3d(false), unknown3e(false), unknown3f(false), unknown40(false), unknown41(false) {}
   std::string track;                           // +0x8
   std::vector<int> unlocked;                   // +0x20
   int unknown38;
@@ -1497,6 +1502,10 @@ struct SInGameBordersData : public IScreenData {
 // Name not known.
 class CGameRewardData {
 public:
+  CGameRewardData();                   // 0x4ac070
+  unsigned monkeyMoney, tokens, multiplier, multiplierHours;
+  int specialItem;                     // +0x10
+  std::map<unsigned long, unsigned> agents, towers;  // +0x18, how many of each type
   static unsigned long GetProAgentIfUnlocked(void *unknown, CGameSystemPointers *systems);  // 0x4acc40, in the binary
 };
 class CTimedEffect {

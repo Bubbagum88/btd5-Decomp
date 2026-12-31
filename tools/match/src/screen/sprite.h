@@ -51,7 +51,8 @@ public:
   virtual void SetY(float y);                    // slot 14
   V(15)
   virtual void DrawParts(int layer);             // slot 16, name is a guess
-  V(17) V(18) V(19) V(20) V(21)
+  V(17) V(18) V(19) V(20)
+  virtual void SetScale(Vec2 by);                // slot 21
   virtual void SetScale(float x, float y);       // slot 22
   virtual void SetScaleX(float x);               // slot 23
   V(24)
@@ -175,6 +176,7 @@ class CTextObject : public CBasePositionableObject {
 public:
   CTextObject(const Vec2 &at, const boost::shared_ptr<CFont> &font, const std::string &text);  // 0x840e28
   CTextObject(const boost::shared_ptr<CFont> &font, const std::string &text);  // 0x84119c
+  void SetFont(const boost::shared_ptr<CFont> &font);  // 0x8410a8, in the binary
   virtual ~CTextObject();
 #define V(n) virtual void text##n();
   V(48) V(49) V(50) V(51) V(52) V(53) V(54) V(55)

@@ -96,6 +96,7 @@
 #include "../constants/link_names.h"
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 #include "main_menu.h"
+#include "../profile/store_items.h"
 #include "json_wrapper.h"
 #include "track_list.h"
 #include "analytics.h"
@@ -166,7 +167,7 @@ void CMainMenuScreen::Init(IScreenData *data) {
   }
   if (!shown && systems->profile->rank >= 30) unknown77cadc();
   AfterTransition();
-  systems->unknown128->SetKind(1);
+  systems->unknown128->Load(1);
 }
 
 std::string CMainMenuScreen::GetMenuSheet() {
@@ -471,6 +472,190 @@ bool CMainMenuScreen::CheckMinimumVersion() {
   return false;
 }
 
+void CMainMenuScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
+  const std::string &name = button->name;
+  if (name == "MonkeyMoney" && systems->platform->HasShop()) {
+    ShowNotEnoughMoney(this, this, 0, true);
+  } else if (name == "Tokens" && systems->platform->HasShop()) {
+    ShowNotEnoughTokens(this, this, 0);
+  } else if (name == "OfferButton") {
+    switch (offerKind) {
+      case 150: {
+        CTrackSelectData *tracks = new CTrackSelectData;
+        tracks->unknown3e = true;
+        STransitionScreenData data;
+        data.data = tracks;
+        data.screen = GetScreenForParadigm("TrackSelectionScreen", CScreen::Instance()->device, systems);
+        screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+        break;
+      }
+      case 151: {
+        CTrackSelectData *tracks = new CTrackSelectData;
+        tracks->unknown3f = true;
+        STransitionScreenData data;
+        data.data = tracks;
+        data.screen = GetScreenForParadigm("TrackSelectionScreen", CScreen::Instance()->device, systems);
+        screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+        break;
+      }
+      case 152: {
+        CTrackSelectData *tracks = new CTrackSelectData;
+        tracks->unknown40 = true;
+        STransitionScreenData data;
+        data.data = tracks;
+        data.screen = GetScreenForParadigm("TrackSelectionScreen", CScreen::Instance()->device, systems);
+        screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+        break;
+      }
+      case 153: {
+        CTrackSelectData *tracks = new CTrackSelectData;
+        tracks->unknown41 = true;
+        STransitionScreenData data;
+        data.data = tracks;
+        data.screen = GetScreenForParadigm("TrackSelectionScreen", CScreen::Instance()->device, systems);
+        screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+        break;
+      }
+      case 203: OpenUrl(GetMonkeyCityUrl()); break;
+      case 206: OpenUrl(GetBloonsTD6Url()); break;
+      default: {
+        int times = CMultipliers::Get()->Find(101);
+        if (times >= 2) {
+          int title = times == 2 ? 166 : 169;
+          std::string text = systems->loc->GetText(167, 0);
+          bool noShop = !systems->platform->HasShop();
+          if (noShop) text = systems->loc->GetText(168, 0);
+          if (times > 2) {
+            if (systems->platform->HasShop()) {
+              text = StringHelper::Format(systems->loc->GetText(171, 0), times);
+            } else {
+              text = StringHelper::Format(systems->loc->GetText(170, 0), times);
+            }
+          }
+          SBuyPopupData data(this, true, title, 2, "", 0, text.c_str(), noShop);
+          Add(GetScreenForParadigm("BuyPopup", CScreen::Instance()->device, systems), &data, -1, 0);
+          touch->Reset();
+        } else if (CMultipliers::Get()->Find(113) > 0) {
+          SMultiplier *offer = CMultipliers::Get()->FindSale(113);
+          if (offer) {
+            std::vector<std::string> products = offer->products;
+            bool found = false;
+            for (std::vector<std::string>::iterator i = products.begin(); i != products.end(); ++i) {
+              if (systems->skins->Load(*i)) {
+                found = true;
+                break;
+              }
+            }
+            if (found) {
+              CBaseScreen *screen = GetScreenForParadigm("UpgradeShop", CScreen::Instance()->device, systems);
+              if (screen) Add(screen, 0, -1, 0);
+            } else {
+              SShopPopUpData data;
+              data.titleColour = CColour::kMoney;
+              Add(GetScreenForParadigm("ShopPopUp", CScreen::Instance()->device, systems), &data, -1, 0);
+            }
+          }
+        } else {
+          SMultiplier *offer = CMultipliers::Get()->FindSale(112);
+          if (offer) {
+            CBaseScreen *screen = GetScreenForParadigm("SpecialAgentScreen", CScreen::Instance()->device, systems);
+            if (screen) Add(screen, 0, -1, 0);
+          }
+        }
+      }
+    }
+    touch->Reset();
+  } else if (name == "BuyYes") {
+    buying = true;
+  } else if (name == "ShutDown") {
+    vf10();
+  } else if (name == "GenericConfirmYes") {
+    QuitApp(app);
+  } else if (name == "GenericConfirmNo") {
+    leaving = false;
+  } else if (debugButton && debugButton == button) {
+    CFrontendDebug *debug = dynamic_cast<CFrontendDebug *>(screens->Find("FrontendDebug"));
+    if (debug) debug->isOpen ^= 1;
+  } else if (debugDown && debugDown == button) {
+    CFrontendDebug *debug = dynamic_cast<CFrontendDebug *>(screens->Find("FrontendDebug"));
+    if (debug) {
+      debug->Scroll(-1);
+      touch->Reset();
+    }
+  } else if (debugUp && debugUp == button) {
+    CFrontendDebug *debug = dynamic_cast<CFrontendDebug *>(screens->Find("FrontendDebug"));
+    if (debug) {
+      debug->Scroll(1);
+      touch->Reset();
+    }
+  } else if (name.find("go_to_skin_for_") == 0) {
+    CInfoBoxPopUp *info = dynamic_cast<CInfoBoxPopUp *>(screens->Find("InfoBoxPopUp"));
+    info->Close();
+    std::string tower = ReplaceAll(name, "go_to_skin_for_", "");
+    SProjectileSkinInfo *skin = systems->skins->GetSkinForTower(tower);
+    if (skin) {
+      CBaseScreen *screen = GetScreenForParadigm("UpgradeShop", CScreen::Instance()->device, systems);
+      if (screen) {
+        SUpgradeShopScreenPacket *packet = new SUpgradeShopScreenPacket;
+        packet->product = skin->product;
+        Add(screen, packet, -1, 0);
+      }
+    }
+  } else if (name == "GotoSaveDataScreen") {
+    CInfoBoxPopUp *info = dynamic_cast<CInfoBoxPopUp *>(screens->Find("InfoBoxPopUp"));
+    info->Close();
+    Add(GetScreenForParadigm("SaveDataScreen", CScreen::Instance()->device, systems), 0, -1, 0);
+  }
+}
+
+void CMainMenuScreen::OnBuilding(CCompoundSpriteButton *building) {
+  const std::string &name = building->name;
+  if (name == "Chest") {
+    SDailyRewardPopupData data;
+    data.opened = false;
+    if (!building->IsDisabled()) {
+      CGameRewardData reward = static_cast<CChest *>(building)->Open();
+      systems->profile->SaveTo(files, true, true);
+      data.reward = reward;
+    }
+    data.opened = !building->IsDisabled();
+    Add(new CDailyRewardPopup(systems), &data, -1, 0);
+  } else if (name == "SpecialtiesScreen" || name == "TowerInfoScreen" || name == "UpgradeShop" || name == "SettingsScreen" ||
+             name == "MonkeyLabScreen" || name == "SpecialAgentScreen" || name == "HallOfFameScreen") {
+    CBaseScreen *screen = GetScreenForParadigm(name, CScreen::Instance()->device, systems);
+    if (screen) Add(screen, 0, -1, 0);
+  } else if (name == "GameSelectionScreen") {
+    CBaseScreen *screen = GetScreenForParadigm(name, CScreen::Instance()->device, systems);
+    if (screen) {
+      Add(screen, 0, -1, 0);
+      active = false;
+    }
+  } else if (name == "MoreGames") {
+    CNewsBuilding *news = dynamic_cast<CNewsBuilding *>(building);
+    if (news) {
+      CMoreGamesData *data = news->CreateData();
+      if (news->HasAction() && news->GetAction() == kBossEvent) {
+        SBossFightPopUpData *boss = new SBossFightPopUpData(news->GetActionValue(), true);
+        CBaseScreen *screen = GetScreenForParadigm("BossFightPopUp", CScreen::Instance()->device, systems);
+        if (screen) Add(screen, boss, -1, 0);
+      } else if (news->HasAction() && news->GetAction() == kNewsEvent && data && data->url == "UpgradeShop") {
+        CBaseScreen *screen = GetScreenForParadigm("UpgradeShop", CScreen::Instance()->device, systems);
+        if (screen) Add(screen, 0, -1, 0);
+      } else {
+        CBaseScreen *screen = GetScreenForParadigm(name, CScreen::Instance()->device, systems);
+        if (data && screen) Add(screen, data, -1, 0);
+      }
+    }
+  } else if (name != "") {
+    CBaseScreen *screen = GetScreenForParadigm(name, CScreen::Instance()->device, systems);
+    if (screen) {
+      STransitionScreenData data;
+      data.screen = screen;
+      screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+    }
+  }
+}
+
 CCompoundSpriteButton *CMainMenuScreen::CreateBuilding(const std::string &file, const std::string &kind, const std::string &name) {
   std::string folder = GetLayoutFolder();
   std::string layout = file;
@@ -520,6 +705,108 @@ void CMainMenuScreen::DrawBeside(CBasePositionableObject *object, float by) {
   object->SetX(object->GetOwnPosition().x + by);
   object->Draw(1);
   object->SetX(x);
+}
+
+void CMainMenuScreen::CreateOfferButton() {
+  offerHolder = new CBasePositionableObject;
+  std::string folder = "Assets/JSON/ScreenDefinitions/MainMenu/";
+  offerGlow = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite(folder, "offer_rotating_glow_compoundsprite.json", true), 0);
+  offerGlow->timeline->Loop(false);
+  offerButton = new CSpriteButton(touch, "OfferButton", Vec2(0, 0), textures->GetSpriteInfoPtr(GetMenuSheet(), "yellow_sticker_icon_large"), true);
+  offerButton->AddAction(SButtonAction(15, 8, this));
+  offerButton->SetDisabled(true);
+  offerTexts = new CBasePositionableObject;
+  boost::shared_ptr<CFont> font = fonts->Get("oetztype_22_grey_stroke");
+  offerText = new CTextObject(Vec2(0, 0), font, loc->GetText(421, 0));
+  offerText->SetParent(offerTexts);
+  offerText->SetColour(CColour::kOffer, 0);
+  offerText->SetScale(Vec2(0.8f, 0.8f));
+  offerText->Layout();
+  offerClock = new CTextObject(Vec2(0, 10), font, "");
+  offerClock->SetParent(offerTexts);
+  offerClock->SetScale(Vec2(0.8f, 0.8f));
+  offerClock->visible = false;
+  offerHolder->visible = false;
+  offerGlow->SetParent(offerHolder);
+  static_cast<CSprite *>(offerButton)->SetParent(offerHolder);
+  offerTexts->SetParent(offerHolder);
+  offerTransition = sequencer->Create(0, true);
+  sequencer->AddStep(offerTransition, 0, 0, 1, 0.2f, 0);
+  sequencer->AddStep(offerTransition, 0, 1, 1, 0.2f, 6);
+  sequencer->Pause(offerTransition);
+}
+
+bool CMainMenuScreen::IsBought(SMultiplier *offer) {
+  if (offer && offer->kind == 113) {
+    std::vector<std::string> products = offer->products;
+    std::vector<std::string> bought = systems->profile->GetPremiumUpgrades();
+    for (std::vector<std::string>::iterator i = bought.begin(); i != bought.end(); ++i) {
+      std::string name = kStoreItemNames[SProduct::Find(*i)->type];
+      ::Remove<std::string>(products, name, true);
+    }
+    if (products.empty()) return true;
+  }
+  return false;
+}
+
+bool CMainMenuScreen::ShowOffer(SMultiplier *offer) {
+  Delete(offerIcon);
+  offerHolder->visible = false;
+  offerButton->SetDisabled(true);
+  offerScale = 1;
+  offerKind = 0;
+  if (offer) {
+    offerKind = offer->kind;
+    if ((!systems->platform->HasShop() && offer->kind == 113) || IsBought(offer) || offer->IsOff()) return false;
+    boost::shared_ptr<CFont> font = fonts->Get("oetztype_22_grey_stroke");
+    boost::shared_ptr<CFont> large = fonts->Get("oetztype_30_black_stroke");
+    std::string text = !offer->text.empty() ? loc->GetText(offer->text, 0) : loc->GetText(421, 0);
+    offerText->SetFont(font);
+    offerText->SetText(text);
+    offerText->SetColour(offer->colour, 0);
+    static_cast<CSprite *>(offerButton)->SetAlpha(offer->hidden ? 0.f : 1.f, 4);
+    offerEnd = offer->end;
+    offerClock->SetFont(font);
+    offerClock->SetVisible(offerEnd != 0);
+    bool found = true;
+    SSpriteInfo *info = 0;
+    if (textures->HasSprite(GetMenuSheet(), offer->icon)) {
+      info = textures->GetSpriteInfoPtr(GetMenuSheet(), offer->icon);
+    } else if (textures->HasSprite("shared_sheet", offer->icon)) {
+      info = textures->GetSpriteInfoPtr("shared_sheet", offer->icon);
+    } else if (textures->HasSprite("newshared", offer->icon)) {
+      info = textures->GetSpriteInfoPtr("newshared", offer->icon);
+    } else {
+      found = false;
+    }
+    if (found) {
+      offerIcon = new CSprite(Vec2(0, 0), info, false);
+      offerIcon->SetParent(offerButton);
+    } else {
+      SCompoundSpriteDef *def = textures->GetCompoundSprite("Assets/JSON/", offer->icon, true);
+      if (def) {
+        CCompoundSprite *icon = new CCompoundSprite(Vec2(0, 0), def, 0);
+        offerIcon = icon;
+        icon->SetParent(offerButton);
+        if (icon->timeline) icon->timeline->Loop(false);
+      }
+    }
+    if (offer->kind == 101) {
+      std::string times = StringHelper::Format("x%d", (int)offer->factor);
+      CTextObject *number = new CTextObject(Vec2(10, 10), large, "");
+      number->SetText(times);
+      number->SetColour(CColour::kRed, 0);
+      number->SetParent(offerButton);
+    }
+    bool on = true;
+    offerGlow->visible = on;
+    offerHolder->visible = on;
+    offerButton->SetDisabled(!on);
+    sequencer->Restart(offerTransition);
+    sequencer->Resume(offerTransition);
+    return true;
+  }
+  return false;
 }
 
 void CMainMenuScreen::vf10() {

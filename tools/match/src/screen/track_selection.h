@@ -268,9 +268,12 @@ struct SInfoBoxPopUpData : public IScreenData {
   SInfoBoxPopUpData();                             // 0x674788
   virtual ~SInfoBoxPopUpData();                    // 0x59a354
   int titleId;                                     // +0x8, of texts
-  void *pad10[(0x40 - 0x10) / 8];
+  CColour titleColour;                             // +0xc
+  std::string titleFont, button;                   // +0x10, "oetztype_44" and "Close"
   int textId;                                      // +0x40
-  void *pad48[(0x90 - 0x48) / 8];
+  CColour textColour;                              // +0x44, white
+  bool unknown48;
+  void *pad50[(0x90 - 0x50) / 8];
   CSprite *picture;                                // +0x90
   void *pad98[(0xb8 - 0x98) / 8];
   Vec2 textAt;                                     // +0xb8, name is a guess

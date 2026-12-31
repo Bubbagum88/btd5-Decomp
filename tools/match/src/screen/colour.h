@@ -15,6 +15,7 @@ public:
   // From 0xb851e8; the names are ours, the values are what the start-up code sets.
   static const CColour kText;                    // 0xb851e8, not traced
   static const CColour kMoney;                   // 0xb851f0, 94 214 0
+  static const CColour kOffer;                   // 0xb851f4, not traced
   static const CColour kBlue;                    // 0xb85208, 72 185 255
   static const CColour kGreen;                   // 0xb85210, 94 214 0
   static const CColour kRed;                     // 0xb85214, 233 0 0

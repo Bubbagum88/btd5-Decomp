@@ -18,6 +18,7 @@ public:
 
 // Something that multiplies what the player gets, or an event, for the yellow offer button. 101 = Monkey Money.
 struct SMultiplier {
+  bool IsOff() const { return kind == 101 && factor < 2; }  // name is a guess
   int unknown0;
   int kind;                                        // +0x4
   float factor;                                    // +0x8
@@ -25,7 +26,7 @@ struct SMultiplier {
   std::string text;                                // +0x28
   CColour colour;                                  // +0x40
   char pad44[0x60 - 0x44];
-  int unknown60;                                   // +0x60, 0 = the button stands up straight; name is a guess
+  bool hidden;                                     // +0x60, the button's picture isn't drawn; name is a guess
   unsigned long end;                               // +0x68, server time
   std::vector<std::string> products;               // +0x70
 };
@@ -34,7 +35,7 @@ public:
   static CMultipliers *Get();                      // 0x435530
   float Find(int kind);                            // 0x43594c
   std::vector<SMultiplier *> GetAll();             // 0x4381f4, name is a guess
-  SMultiplier *FindSale();                         // 0x43809c, name is a guess
+  SMultiplier *FindSale(int kind);                 // 0x43809c, name is a guess
   void Refresh();                                  // 0x435a70
   char pad0[0x18];
   bool changed;                                    // +0x18, name is a guess
@@ -69,7 +70,12 @@ public:
 };
 class CNewsBuilding : public CCompoundSpriteButton {
 public:
+  virtual ~CNewsBuilding();
   CNewsBuilding(CTouchInput *input, const std::string &name, bool unknown, SCompoundSpriteDef *def, CGameSystemPointers *systems);  // 0x4fb68c
+  struct CMoreGamesData *CreateData();                       // 0x4fc760, for the screen it opens; the names of these are guesses
+  bool HasAction();                                // 0x4fcff0
+  std::string GetAction();                         // 0x4fd0b8, "btd5_boss", "btd5_news", ...
+  std::string GetActionValue();                    // 0x4fd0d4
   char pad2b0[0x348 - 0x2b0];
 };
 class CSpecialtyBuilding : public CCompoundSpriteButton {
@@ -80,6 +86,7 @@ public:
 class CChest : public CCompoundSpriteButton {
 public:
   CChest(SCompoundSpriteDef *def, CGameSystemPointers *systems, CTextureManager **textures, float x, float y);  // 0x4d4a24, not traced
+  CGameRewardData Open();                          // 0x4d5880, name is a guess
   char pad2b0[0x308 - 0x2b0];
 };
 class CFrontendDebug : public CBaseScreen {
@@ -122,6 +129,54 @@ struct CMoreGamesData : public IScreenData {
   std::string unknowna0, unknownb8, unknownd0, unknowne8;
   void *unknown100, *unknown108;
 };
+
+// The menu tells the map screen which list to open first.
+struct SShopPopUpData : public SInfoBoxPopUpData {
+  SShopPopUpData() : unknown110(0), unknown114(true) {}
+  int unknown110;
+  bool unknown114;
+};
+struct SUpgradeShopScreenPacket : public IScreenData {
+  std::string product;                             // +0x8, name is a guess
+};
+struct SDailyRewardPopupData : public IScreenData {
+  CGameRewardData reward;                          // +0x8
+  bool opened;                                     // +0x50, name is a guess
+};
+class CDailyRewardPopup : public CPopupScreenBase {
+public:
+  CDailyRewardPopup(CGameSystemPointers *systems);  // 0x644594
+  virtual ~CDailyRewardPopup();
+  virtual void OnButton(CBaseButton *button, const SButtonEvent &event);
+  char pad400[0x4b0 - sizeof(CPopupScreenBase)];
+};
+extern const char *const kNewsEvent;               // 0xb00fb8, "btd5_news"
+extern const char *const kBossEvent;               // 0xb00fd0, "btd5_boss"
+class CInfoBoxPopUp : public CPopupScreenBase {
+public:
+  virtual ~CInfoBoxPopUp();
+  void Close();                                    // 0x67498c, name is a guess
+};
+void QuitApp(void *app);                           // 0x74efc4, name is a guess
+void OpenUrl(std::string url);                     // 0x77c64c, name is a guess
+std::string GetMonkeyCityUrl();                    // 0x384030
+std::string GetBloonsTD6Url();                     // 0x384020
+std::string ReplaceAll(const std::string &text, const std::string &from, const std::string &to);  // 0x83c254
+
+// Takes out what is `value`: every one or the first. The same as in event/timed_event_helper.h.
+template <class T> int Remove(std::vector<T> &from, T value, bool all) {  // 0x421aa0
+  int removed = 0;
+  for (typename std::vector<T>::iterator i = from.begin(); i != from.end();) {
+    if (*i == value) {
+      i = from.erase(i);
+      ++removed;
+      if (!all) break;
+    } else {
+      ++i;
+    }
+  }
+  return removed;
+}
 
 class CMenuTask;
 boost::shared_ptr<CMenuTask> GetMenuTask(CGameSystemPointers *systems);  // 0x3a1810, name is a guess
