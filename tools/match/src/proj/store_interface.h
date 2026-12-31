@@ -1,6 +1,7 @@
 // Buying with real money: the list of products, the state of the store and who is told about purchases.
 // CStoreInterface, SProductDefinition, BuyProduct, _IsOnline and _GetGenericIDFromPlatformID are in the binary,
-// the other names are ours.
+// RefreshPurchases, CheckSubscriptions and the four pure functions are named in the Android store. There the product
+// type is called SProductInfo; the destructor symbol says SProductDefinition. The other names are ours.
 #pragma once
 #include <string>
 #include <vector>
@@ -32,14 +33,14 @@ class CStoreInterface {
 public:
   CStoreInterface(CApp *app);  // 0x83a8b8
   virtual ~CStoreInterface() = 0;  // 0x83a9dc
-  virtual void Unknown2() {}       // 0x83bfc4
+  virtual void RefreshPurchases() {}       // 0x83bfc4
   virtual bool Unknown3() { return false; }  // 0x794cf4
-  virtual void Unknown4() {}       // 0x83bfc8
+  virtual void CheckSubscriptions() {}       // 0x83bfc8
   virtual bool Unknown5() { return false; }  // 0x83bfcc
-  virtual void _SetName() = 0;
-  virtual void _SetProducts() = 0;
-  virtual bool _BuyProduct(SProductDefinition *product, const std::string &item) = 0;
-  virtual void _SetReady() = 0;
+  virtual void _InitStoreInterface() = 0;
+  virtual void _UpdateProductData() = 0;
+  virtual bool _BuyProduct(const SProductDefinition &product, const std::string &item) = 0;
+  virtual void _RestorePurchases() = 0;
   virtual bool _IsOnline();                                               // 0x83bf08
   virtual std::string _GetGenericIDFromPlatformID(std::string &platformId);  // 0x83bf60
 
@@ -50,7 +51,7 @@ public:
   SProductDefinition *GetProduct(const std::string &id);                  // 0x83afb8
   void OnProductPurchased(const std::string &platformId);                 // 0x83b768
   void ProductPurchased(std::string platformId);                          // 0x83b7c0
-  void SetReady();                                                        // 0x83b898
+  void RestorePurchases();                                                        // 0x83b898
   void AddDelegate(IStoreDelegate *delegate);                             // 0x83b8a4
   void RemoveDelegate(IStoreDelegate *delegate);                          // 0x83ba1c
   void PurchaseStarted();                                                 // 0x83bab8

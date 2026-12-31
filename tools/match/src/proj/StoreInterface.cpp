@@ -15,7 +15,7 @@
 // MATCH 0x83b6a4 _ZNSt6__ndk14pairINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES6_EC2IRA19_KcRKS6_Lb0EEEOT_OT0_
 // MATCH 0x83b768 _ZN15CStoreInterface18OnProductPurchasedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x83b7c0 _ZN15CStoreInterface16ProductPurchasedENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x83b898 _ZN15CStoreInterface8SetReadyEv
+// MATCH 0x83b898 _ZN15CStoreInterface16RestorePurchasesEv
 // MATCH 0x83b8a4 _ZN15CStoreInterface11AddDelegateEP14IStoreDelegate
 // MATCH 0x83ba1c _ZN15CStoreInterface14RemoveDelegateEP14IStoreDelegate
 // MATCH 0x83bab8 _ZN15CStoreInterface15PurchaseStartedEv
@@ -27,8 +27,8 @@
 // MATCH 0x83be80 _ZN15CStoreInterface9Unknown30Ev
 // MATCH 0x83bf08 _ZN15CStoreInterface9_IsOnlineEv
 // MATCH 0x83bf60 _ZN15CStoreInterface27_GetGenericIDFromPlatformIDERNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
-// MATCH 0x83bfc4 _ZN15CStoreInterface8Unknown2Ev
-// MATCH 0x83bfc8 _ZN15CStoreInterface8Unknown4Ev
+// MATCH 0x83bfc4 _ZN15CStoreInterface16RefreshPurchasesEv
+// MATCH 0x83bfc8 _ZN15CStoreInterface18CheckSubscriptionsEv
 // MATCH 0x83bfcc _ZN15CStoreInterface8Unknown5Ev
 // MATCH 0x83bfd4 _ZNSt6__ndk16vectorI18SProductDefinitionNS_9allocatorIS1_EEE6assignIPS1_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsIS8_E9referenceEEE5valueEvE4typeES8_S8_
 // MATCH 0x839e98 __cxx_global_array_dtor
@@ -58,7 +58,7 @@ CStoreInterface::~CStoreInterface() {}
 
 void CStoreInterface::SetName(std::string name) {
   this->name = name;
-  _SetName();
+  _InitStoreInterface();
 }
 
 int CStoreInterface::GetState() {
@@ -72,7 +72,7 @@ int CStoreInterface::GetState() {
 
 void CStoreInterface::SetProducts(const std::vector<SProductDefinition> &list) {
   if (list.size() != 0) products = list;
-  _SetProducts();
+  _UpdateProductData();
 }
 
 bool CStoreInterface::BuyProduct(const std::string &id, const std::string &screen, const std::string &item) {
@@ -90,7 +90,7 @@ bool CStoreInterface::BuyProduct(const std::string &id, const std::string &scree
   values.insert(std::pair<std::string, std::string>("ID", id));
   values.insert(std::pair<std::string, std::string>("Originating Screen", screen));
   DGAnalytics::Get()->Purchase("Purchase Started", values, SPrice(0, ""), 0, 2);
-  return _BuyProduct(product, item);
+  return _BuyProduct(*product, item);
 }
 
 // The product with this id or this platform id, compared without case.
@@ -120,7 +120,7 @@ void CStoreInterface::ProductPurchased(std::string platformId) {
   }
 }
 
-void CStoreInterface::SetReady() { _SetReady(); }
+void CStoreInterface::RestorePurchases() { _RestorePurchases(); }
 
 void CStoreInterface::AddDelegate(IStoreDelegate *delegate) {
   boost::unique_lock<boost::recursive_mutex> lock(mutex);
