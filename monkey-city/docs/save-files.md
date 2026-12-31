@@ -63,6 +63,23 @@ a number to `CAttackData`), then the times of the city's two span timers (shield
 signed-in user, the file is deleted and the profile starts again, unless flag 0x20 of the user is set. A new profile gets its city
 from `Assets/JSON/City/Default_City.save`.
 
+### A battle that was left: `Game.save`
+
+Read by `CGameProfile::Load` 0x7efdd4 (`tools/match/mc/GameProfileLoad.cpp`; close, not exact). Same wrapping as `Profile.data`. Keys:
+
+- `Misc`: `TimePlayed`, `Version` {`Major`, `Minor`, `Revision`}.
+- `Level`: `MissionID`, `MissionLocId`, `Level`, `Mode` (`Standard`, `Apopolypse`, `Deflation`, `Sandbox` = 0 to 3), `Difficulty`
+  (`Trivial`, `Easy`, `Medium`, `Hard`, `VeryHard` = 0 to 4), `GameType` (`Standard`, `Random`, `Special` = 0 to 2).
+- `Player`: `Health`, `Money`, `CurrentRound`, `FastTrackEnabled`, `ReverseEnabled`, `Inventory` [{`Type`, `Amount`}].
+- `Towers`, one object each:
+  - all: `Type`, `Position`, `PopCount`, `Target`, `UpgradePathA`, `UpgradePathB`, `TargetPosition`, `MoneySpent`, `CanUpgradeInMenu`,
+    `CanBeSold`, `TowerColour`, `Age`, `TowerHasLimitedTime`, `TowerLimitedTimeRemaining`, `WeaponCooldowns`, `EnabledWeaponSlots`;
+  - by type: `AceFlightPath`, `AceFlightPathDistanceTravelled`, `BirdCount`, `BankedMoney`, `TempleBonusDamage`, `HeliFlightMode`,
+    `HeliPosition`, `HeliTargetPosition`, `HeliPatrolPointB`, `HeliTargetPatrolState`, `BushPersists`,
+    `RoundsSinceLastCreeperShot`, `Creepers` [{`Persists`, `Angle`, `Position`}].
+
+Bloons and projectiles aren't saved, so a battle goes on at the start of a round.
+
 ### Settings
 
 Written and read by `SettingsFiles.cpp`: `sound.settings`, `cmp.settings` (`SeenCMP`) and

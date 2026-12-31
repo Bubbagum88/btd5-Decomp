@@ -10,7 +10,7 @@
 // MATCH 0xadcadc _ZN11CGameScreen3vf7Ev
 // MATCH 0xadd05c _ZN11CGameScreen4DrawEv
 // MATCH 0xadd3b8 _ZN11CGameScreen5InputERKf
-// MATCH 0xadd3bc _ZN11CGameScreen4StepEv
+// MATCH 0xadd3bc _ZN11CGameScreen11ProcessGameEv
 // MATCH 0xaddfd8 _ZN11CGameScreen9SpawnBossEv
 // MATCH 0xade53c _ZN11CGameScreen3WinEv
 // MATCH 0xade614 _ZN11CGameScreen10StartRoundEb
@@ -271,7 +271,7 @@ void CGameScreen::Draw() {
 
 void CGameScreen::Input(const float &dt) {}
 
-void CGameScreen::Step() {
+void CGameScreen::ProcessGame() {
   GameTime tick;
   const float &dt = tick.dt;
   tick.dt = stepTime;
@@ -518,7 +518,7 @@ void CGameScreen::Update(const float &dt) {
   systems->unknown128->Update(dt);
   while (timeLeft >= stepTime) {
     if (!packet.unknowna8 && gamePaused) break;
-    Step();
+    ProcessGame();
     timeLeft -= stepTime;
   }
   if (timeLeft < .001f) timeLeft = 0;

@@ -59,6 +59,9 @@ The tiers are in the round theme: `StartsAt` +0x1ac + 0x18·k, normal multiplier
 +0x1c0 + 0x18·k. The `CashStarve` theme writes its multiplier without `StartsAt` and `Multiplier` children, so the parser
 (0x8443fc) keeps the standard values: that theme pays the same as the others.
 
+Dreadbloon pays `max(1, (20 - level / 2) / 10)`, and 1.5 below boss round 10; other bosses pay 1. Nothing in Sandbox or when the
+rules forbid earning. More of the battle itself: [battle-screen.md](battle-screen.md).
+
 ## Fast forward
 
 Screen +0x618 is the game speed and fast forward sets it to 4.0. 0xae34a4 applies it again when flag +0x61c is set, and

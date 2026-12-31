@@ -29,7 +29,7 @@ void COverclockTowerTask::Fire(CBloon *bloon, CVec2 from, CVec2 direction) {
   CBaseScreen *target = CreateScreen("TowerTargetScreen", GameSettings::Get()->unknown40, systems);
   if (!picked) {
     STowerTargetScreenData data(tower, this);
-    screen->Open(target, data, 0, -1);
+    screen->Open(target, &data, 0, -1);
   }
 }
 

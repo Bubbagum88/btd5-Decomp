@@ -223,7 +223,7 @@ public:
   void Unpause();                     // 0xadc978
   bool HasPopup();                    // 0xadc4cc
   FloatRect GetArea(const int &side) const;  // 0xadc944, the player's half in a live battle
-  void Step();                        // 0xadd3bc, one 60th of a second
+  void ProcessGame();                        // 0xadd3bc, one 60th of a second
   void SpawnBoss();                   // 0xaddfd8, a guess
   void Win();                         // 0xade53c
   void SendTick();                    // 0xade72c, to the other player

@@ -27,7 +27,8 @@ CRedeployTowerTask::CRedeployTowerTask() {}
 void CRedeployTowerTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
   CBaseScreen *game = systems->screens->Find("GameScreen");
   CBaseScreen *screen = CreateScreen("InGameTowerSelectionScreen", GameSettings::Get()->unknown40, systems);
-  game->Open(screen, SInGameTowerSelectionData(tower, weapon), 0, -1);
+  SInGameTowerSelectionData data(tower, weapon);
+  game->Open(screen, &data, 0, -1);
 }
 
 void CRedeployTowerTask::Update(const float &dt) { Finish(); }
