@@ -28,6 +28,7 @@
 // MATCH 0x63c970 _ZNSt6__ndk16vectorI11SWheelEntryNS_9allocatorIS1_EEE6insertINS_11__wrap_iterIPS1_EEEENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsISA_E9referenceEEE5valueES8_E4typeENS6_IPKS1_EESA_SA_
 // MATCH 0x63cd04 _ZN21CDailyChallengeScreen12CreatePacketEv
 // MATCH 0x63d344 _ZN21CDailyChallengeScreen7IsCheapEmPKN13CTowerFactory4InfoE
+// MATCH 0x63d588 _ZN21CDailyChallengeScreen13BouncePreviewEv
 // MATCH 0x63d6e0 _ZN9CObserverI19CMonkeyMoneyUpdatedE7ReceiveEP6IEventPb
 // MATCH 0x63d720 _ZN9CObserverI19CMonkeyMoneyUpdatedE11ManagerGoneEv
 // MATCH 0x63d728 _ZN9CObserverI19CMonkeyMoneyUpdatedE2OnEPS0_
@@ -82,7 +83,7 @@ public:
   void Open();                                     // 0x63a730, the names from here on are guesses
   void Shake();                                    // 0x63a998, the wheel
   void PickMap();                                  // 0x638930
-  void StartConfetti();                            // 0x63d588
+  void BouncePreview();                            // 0x63d588, its picture
   void CreatePacket();                             // 0x63cd04
   void LoadWheel();                                // 0x6380a0
   void FillWheel();                                // 0x638fe8
@@ -271,7 +272,7 @@ void CDailyChallengeScreen::Shake() {
   systems->sequencer->AddStep(transition, -1, 0.5f, 0.075f, 3);
   systems->sequencer->AddStep(transition, 0.5f, -0.5f, 0.05f, 3);
   systems->sequencer->AddStep(transition, -0.5f, 0, 0.025f, 1);
-  StartConfetti();
+  BouncePreview();
 }
 
 static const char *const kDifficultyNames[] = {"Easy", "Medium", "Hard", "Impoppable"};  // at 0xb22010
@@ -541,6 +542,17 @@ void CDailyChallengeScreen::PickMap() {
     preview->visible = false;
     preview->SetParent(root);
   }
+}
+
+void CDailyChallengeScreen::BouncePreview() {
+  transition2 = systems->sequencer->Create(0, 0, 0.2f, 0, 0, true);
+  systems->sequencer->AddStep(transition2, 0, 1, 0.05f, 2);
+  systems->sequencer->AddStep(transition2, 1, -1, 0.1f, 3);
+  systems->sequencer->AddStep(transition2, -1, 0.5f, 0.075f, 3);
+  systems->sequencer->AddStep(transition2, 0.5f, -0.5f, 0.05f, 3);
+  systems->sequencer->AddStep(transition2, -0.5f, 0.25f, 0.0375f, 3);
+  systems->sequencer->AddStep(transition2, 0.25f, -0.25f, 0.025f, 3);
+  systems->sequencer->AddStep(transition2, -0.25f, 0, 0.0125f, 1);
 }
 
 void CDailyChallengeScreen::UpdateFixedStep(const float &dt) {
