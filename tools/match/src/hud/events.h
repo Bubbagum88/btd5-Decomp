@@ -165,5 +165,10 @@ public:
 };
 class CDisconnectGameEvent : public IEvent {};
 // What the other player of a battle did. src/screen/ has the numbers.
-enum eNetworkEventType { NETWORK_EVENT_14 = 14 };
-template <eNetworkEventType T> class CGameNetworkEvent : public IEvent {};
+enum eNetworkEventType { NETWORK_EVENT_1 = 1, NETWORK_EVENT_14 = 14 };
+struct SNetworkEventData;
+template <eNetworkEventType T> class CGameNetworkEvent : public IEvent {
+public:
+  int type;                    // +0x8
+  SNetworkEventData *data;     // +0x10
+};

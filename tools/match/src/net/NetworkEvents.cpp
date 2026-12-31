@@ -181,18 +181,6 @@
 #define LOG(line, ...) Logger::Get().Log(SOURCE, __PRETTY_FUNCTION__, line, __VA_ARGS__)
 
 namespace LegacyNet {
-class CGameEventNetworkMessage : public CNetworkMessage {
-public:
-  CGameEventNetworkMessage(const std::string &p) {
-    CNetworkMessage::Write("GE", p);
-  }
-  virtual bool Decode(const CNetworkMessage &message) {
-    data = message.data;
-    std::string kind;
-    return Read(kind) && kind == "GE" && Read(payload);
-  }
-  std::string payload;                              // +0x40
-};
 // A message of a kind, from the bytes of any message.
 template <class T> struct CReceived {
   CReceived(const CNetworkMessage &raw) : message("") { valid = message.Decode(raw); }

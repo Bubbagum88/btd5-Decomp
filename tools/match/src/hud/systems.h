@@ -351,7 +351,9 @@ public:
   bool noPreferred;                                // +0x188, guessed from its use
   char pad189[0x1f];
   int side;                                        // +0x1a8, of a co-op game
-  char pad1ac[0xc8];
+  char pad1ac[4];
+  std::string playerNames[2];                      // +0x1b0, of a co-op game, the own one first
+  char pad1e0[0x94];
   float shopOffset;                                // +0x274, how far the tower shop is scrolled
   float agentsOffset, abilitiesOffset;             // +0x278, and the two lists of the ability bar
 };
@@ -370,6 +372,10 @@ public:
   bool HasAllUpgrades(const unsigned long &type) const;      // 0x4a5ed8, bought
   void Save(class CFileSystem *files, bool unknown1, bool unknown2);  // 0x48ab5c
   struct STrackProgress *GetTrack(std::string track);  // 0x4a6598, or 0, name is a guess
+  std::vector<std::string> &GetSpecialtyList();    // 0x4a7864
+  int GetSpecialtyLevel(const std::string &name);  // 0x4a762c
+  std::vector<std::string> &GetPremiumUpgrades();  // 0x4a7934
+  const float &GetLabValue(const std::string &name);  // 0x4756a4
   void SetUnlocking(unsigned long v) { unlocking = v; }
 
   char pad0[0x28];
@@ -378,9 +384,13 @@ public:
   unsigned long unlocking;                         // +0x1a8, the tower whose upgrades the player is buying
   char pad1b0[0x78];
   unsigned long money, tokens;                     // +0x228
-  char pad238[0x70];
+  char pad238[0x60];
+  unsigned long unknown298;                        // goes to the other player of a co-op game
+  char pad2a0[8];
   bool showsTips;                                  // +0x2a8, a guess
-  char pad2a9[0x44f];
+  char pad2a9[0x57];
+  std::vector<std::string> labs;                   // +0x300, name is a guess
+  char pad318[0x3e0];
   bool usesLevels;                                 // +0x6f8, the shop and the upgrades need levels and cash, a guess
   bool freeTowers;                                 // +0x6f9, everything costs nothing
 };

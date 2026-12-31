@@ -49,8 +49,31 @@ public:
   bool failed, unknown39;                           // +0x38
 };
 
+namespace LegacyNet {
+// An event of the game.
+class CGameEventNetworkMessage : public CNetworkMessage {
+public:
+  CGameEventNetworkMessage(const std::string &p) {
+    CNetworkMessage::Write("GE", p);
+  }
+  virtual bool Decode(const CNetworkMessage &message) {
+    data = message.data;
+    std::string kind;
+    return Read(kind) && kind == "GE" && Read(payload);
+  }
+  std::string payload;                              // +0x40
+};
+}
+
+class CLegacyNetConnectionManager {
+public:
+  class IConnectionDelegate;
+};
+
 // The queue that sends them.
 class CLegacyNetworkQueue {
 public:
   void Send(const CNetworkMessage &message);        // 0x7cb2e8
+  void Disconnect(bool unknown);                    // 0x7cb2ac, name is a guess
+  CLegacyNetConnectionManager::IConnectionDelegate *GetLegacyConnectionDelegate();  // 0x7cb374, in the binary
 };

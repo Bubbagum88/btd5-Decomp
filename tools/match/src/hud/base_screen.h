@@ -4,6 +4,7 @@
 #include <boost/shared_ptr.hpp>
 #include <boost/make_shared.hpp>
 #include <list>
+#include <map>
 #include <memory>
 #include <sstream>
 #include <string>
@@ -22,7 +23,7 @@ public:
   CTextureManager *textures;                       // +0x8 of a screen
   void *unknown10;
   class CInput *input;                             // +0x18
-  void *unknown20;
+  class CDeviceInfo *deviceInfo;                    // +0x20, the class name is a guess
   class CFontManager *fonts;                       // +0x28
   class CFileSystem *files;                        // +0x30
   CScreenManager *screens;                         // +0x38
@@ -30,10 +31,14 @@ public:
   class CTransitions *transitions;                    // +0x50
   class CStoreInterface *store;                    // +0x58
   void *unknown60, *unknown68, *unknown70;
-  class CConnection *connection;                   // +0x78
+  union {
+    class CConnection *connection;                 // +0x78
+    class CLegacyNetworkQueue *queue;              // its real class
+  };
   void *unknown80;
   std::shared_ptr<void> unknown88;
-  void *unknown98, *unknowna0, *unknowna8;
+  void *unknown98, *unknowna0;
+  std::map<int, class CInviteService *> *inviteServices;  // +0xa8, by EInviteService, the names are guesses
   void *unknownb0;                                 // the only one that isn't copied
   class CLoc *loc;                                 // +0xb8
   void *unknownc0, *unknownc8, *unknownd0, *unknownd8;
@@ -89,7 +94,7 @@ public:
   virtual void OnResize();                         // 0x75d6e4
   virtual void OnBack();                           // 0x75d724
   virtual void OnRefresh();                        // 0x75d778
-  virtual void screen12() {}
+  virtual void OnChildScreen(const std::string &name, bool opens) {}  // names are a guess
   virtual void screen13() {}
   virtual void screen14() {}
   virtual void UpdateOpening(const float &dt);     // 0x75e19c

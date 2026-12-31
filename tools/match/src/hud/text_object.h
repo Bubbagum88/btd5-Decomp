@@ -18,6 +18,7 @@ public:
   SText *Find(unsigned short id, const SLanguage *language) const;       // 0x7d5a1c
   std::string GetText(const std::string &key, const SLanguage *language) const;  // 0x7d56e8
   std::string GetText(unsigned id, const SLanguage *language);  // 0x7d5b10, 0 = the one chosen
+  const SLanguage *GetLanguage(std::string code, bool unknown);  // 0x7d3b1c, name is a guess
 };
 
 // One line of it.
