@@ -434,7 +434,7 @@ public:
     char pad0[8];
     std::string icon;  // +0x8
     std::string avatar;  // +0x20, name is a guess
-    char pad38[0x3c - 0x38];
+    unsigned cost;     // +0x38
     unsigned rank;     // +0x3c, the player needs for it
     char pad40[0x78 - 0x40];
     std::vector<unsigned> upgradeRanks[2];  // +0x78, by path

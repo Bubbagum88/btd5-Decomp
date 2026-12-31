@@ -22,3 +22,20 @@
 ## Profile slots
 Four of 0x14 bytes from `+0x414` (easy, medium, hard, impoppable): completed (bool), seed (`+4`),
 locked (bool, `+8`), week count (`+0xc`), spins (`+0x10`). The names are guesses.
+
+## Wheel (`0x638fe8`)
+Tower types are bits 1 to 23. Left out: `0x80000` and `0x100000` always, `0x800000` until it has been seen, and
+`0x200` and `0x800000` when the map's flag is off.
+
+Four lists are built: towers whose price times the game's price modifier is at most 650 (`0x63d344`; `0x80` and `0x100`
+never count), a camo list, a lead list, and every tower. The picks use the spin's random numbers, one from each list in
+that order, redrawn until it differs from the earlier picks. The fourth pick is also redrawn when it is `0x2000` or
+`0x4000` and the camo or lead pick is one of those two.
+
+- Camo list: `2, 8, 0x20, 0x200, 0x400, 0x1000, 0x2000, 0x8000, 0x10000, 0x20000, 0x40000, 0x200000, 0x800000`.
+- Lead list: `8, 0x10, 0x40, 0x80, 0x100, 0x200, 0x400, 0x800, 0x1000, 0x2000, 0x8000, 0x10000, 0x20000, 0x40000,
+  0x200000, 0x400000, 0x800000`.
+
+## Game setup (`0x63cd04`)
+Loads `Default/Default.mode`, `Maps/<map>.mode`, `Difficulty/<difficulty>.mode` and
+`Modes/Challenge<difficulty>.mode`, in that order.

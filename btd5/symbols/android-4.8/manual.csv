@@ -6168,3 +6168,6 @@ addr,name,level
 0x63b570,CDailyChallengeScreen::CloseMenu,documented
 0x63bfa0,CDailyChallengeScreen::Play,documented
 0x638930,CDailyChallengeScreen::PickMap,documented
+0x638fe8,CDailyChallengeScreen::FillWheel,documented
+0x63d344,CDailyChallengeScreen::IsCheap,documented
+0x63cd04,CDailyChallengeScreen::CreatePacket,documented

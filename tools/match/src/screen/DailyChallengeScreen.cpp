@@ -2,6 +2,7 @@
 // or a new one is bought with Monkey Money.
 // NEAR 0x63c738 _ZN21CDailyChallengeScreen2OnEP19CMonkeyMoneyUpdatedPb
 // NEAR 0x6359c4 _ZN21CDailyChallengeScreen4InitEP11IScreenData
+// NEAR 0x638fe8 _ZN21CDailyChallengeScreen9FillWheelEv
 // MATCH 0x635370 _ZN21CDailyChallengeScreenC2EP19CGameSystemPointers
 // MATCH 0x635564 _ZNSt6__ndk16vectorI11SWheelEntryNS_9allocatorIS1_EEED2Ev
 // MATCH 0x6355e0 _ZN21CDailyChallengeScreenD2Ev
@@ -25,6 +26,7 @@
 // MATCH 0x63c968 _ZThn504_N21CDailyChallengeScreen2OnEP19CMonkeyMoneyUpdatedPb
 // MATCH 0x63c970 _ZNSt6__ndk16vectorI11SWheelEntryNS_9allocatorIS1_EEE6insertINS_11__wrap_iterIPS1_EEEENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsISA_E9referenceEEE5valueES8_E4typeENS6_IPKS1_EESA_SA_
 // MATCH 0x63cd04 _ZN21CDailyChallengeScreen12CreatePacketEv
+// MATCH 0x63d344 _ZN21CDailyChallengeScreen7IsCheapEmPKN13CTowerFactory4InfoE
 // MATCH 0x63d6e0 _ZN9CObserverI19CMonkeyMoneyUpdatedE7ReceiveEP6IEventPb
 // MATCH 0x63d720 _ZN9CObserverI19CMonkeyMoneyUpdatedE11ManagerGoneEv
 // MATCH 0x63d728 _ZN9CObserverI19CMonkeyMoneyUpdatedE2OnEPS0_
@@ -46,6 +48,7 @@
 #include <boost/random/linear_congruential.hpp>
 #include "main_menu.h"
 
+std::string ToLower(const std::string &s);  // 0x83c6a8
 void SetScissor(float x, float y, float width, float height);  // 0x8299ac, names are guesses
 void ClearScissor();                                           // 0x829a50
 
@@ -75,9 +78,10 @@ public:
   void Open();                                     // 0x63a730, the names from here on are guesses
   void Shake();                                    // 0x63a998, the wheel
   void PickMap();                                  // 0x638930
-  void FillWheel();                                // 0x638fe8
   void StartConfetti();                            // 0x63d588
   void CreatePacket();                             // 0x63cd04
+  void FillWheel();                                // 0x638fe8
+  bool IsCheap(unsigned long type, const CTowerFactory::Info *info);  // 0x63d344
   void CloseMenu(int how);                         // 0x63b570
   void Play();                                     // 0x63bfa0
 
@@ -105,7 +109,7 @@ public:
   CCompoundSprite *spin, *wheel, *ring;            // +0x328
   CSprite *moneyIcon;                              // +0x340
   CSprite *preview;                                // +0x348, the map's picture
-  CCompoundSprite *unknown350, *unknown358, *unknown360, *unknown368;  // +0x350
+  CSprite *icons[4];                               // +0x350, of the cheap, camo, lead and other tower
   SGameScreenPacket *packet;                        // +0x370
   int transition, transition2;                     // +0x378
   CMainButton::SStyle style;                       // +0x380
@@ -129,7 +133,7 @@ CDailyChallengeScreen::CDailyChallengeScreen(CGameSystemPointers *systems)
     : CBloonsBaseScreen("DailyChallengeScreen", systems), day(0), done(false), mapFlag(false), state(0), timer(0),
       iconShown(false), spins(0), respinCost(150), thumbSize(0, 0), root(0), wheelBack(0), door(0), question(0), spin(0), wheel(0), ring(0),
       moneyIcon(0), preview(0), packet(0), transition(-1), transition2(-1) {
-  unknown350 = unknown358 = unknown360 = unknown368 = 0;
+  for (int i = 0; i < 4; i++) icons[i] = 0;
   homeButton = 0;
   startButton = buyButton = 0;
   text = 0;
@@ -157,10 +161,10 @@ void CDailyChallengeScreen::Uninit() {
   Delete(homeButton);
   Delete(title);
   Delete(text);
-  Delete(unknown350);
-  Delete(unknown358);
-  Delete(unknown360);
-  Delete(unknown368);
+  Delete(icons[0]);
+  Delete(icons[1]);
+  Delete(icons[2]);
+  Delete(icons[3]);
   Delete(vines[0]);
   Delete(leaves[0]);
   Delete(vines[1]);
@@ -178,10 +182,10 @@ void CDailyChallengeScreen::vf18(const STimeStep &step) {
 
 void CDailyChallengeScreen::vf19() {
   if (wheelBack) wheelBack->Draw(1);
-  if (unknown350) unknown350->Draw(1);
-  if (unknown358) unknown358->Draw(1);
-  if (unknown360) unknown360->Draw(1);
-  if (unknown368) unknown368->Draw(1);
+  if (icons[0]) icons[0]->Draw(1);
+  if (icons[1]) icons[1]->Draw(1);
+  if (icons[2]) icons[2]->Draw(1);
+  if (icons[3]) icons[3]->Draw(1);
   if (door) door->Draw(1);
   if (question) question->Draw(1);
   if (preview) {
@@ -330,6 +334,58 @@ void CDailyChallengeScreen::CreatePacket() {
   packet->reverse = false;
   packet->fastTrack = false;
   packet->mastery = false;
+}
+
+bool CDailyChallengeScreen::IsCheap(unsigned long type, const CTowerFactory::Info *info) {
+  if (type == 0x80 || type == 0x100) return false;
+  CGameRuleFactory factory;
+  factory.SetSystems(systems);
+  for (size_t i = 0; packet->modes.size() > i; i++) factory.base = factory.GetInfo(packet->modes[i]);
+  CGameRules *rules = factory.Make(packet->modes.back(), 0);
+  float price = rules->priceModifier * info->cost;
+  delete rules;
+  return price <= 650;
+}
+
+static const unsigned long kSpecialTower = 0x800000;  // at 0x251280, only offered once it has been seen
+
+void CDailyChallengeScreen::FillWheel() {
+  CreatePacket();
+  std::vector<unsigned long> cheap, camo, lead, other;
+  for (int i = 1; i < 24; i++) {
+    unsigned long type = 1 << i;
+    const CTowerFactory::Info *info = systems->towerFactory->GetInfoByType(type);
+    if (type == 0x80000 || type == 0x100000) continue;
+    if (type == kSpecialTower && !systems->profile->HasSeenTower(kSpecialTower)) continue;
+    if (!mapFlag && (type == 0x200 || type == 0x800000)) continue;
+    if (IsCheap(type, info)) cheap.push_back(type);
+    if (type == 2 || type == 8 || type == 0x20 || type == 0x200 || type == 0x400 || type == 0x1000 || type == 0x2000 ||
+        type == 0x8000 || type == 0x10000 || type == 0x20000 || type == 0x40000 || type == 0x200000 || type == 0x800000)
+      camo.push_back(type);
+    if (type == 8 || type == 0x10 || type == 0x40 || type == 0x80 || type == 0x100 || type == 0x200 || type == 0x400 ||
+        type == 0x800 || type == 0x1000 || type == 0x2000 || type == 0x8000 || type == 0x10000 || type == 0x20000 ||
+        type == 0x40000 || type == 0x200000 || type == 0x400000 || type == 0x800000)
+      lead.push_back(type);
+    other.push_back(type);
+  }
+  towers[0] = cheap[rng() % cheap.size()];
+  do towers[1] = camo[rng() % camo.size()];
+  while (towers[1] == towers[0]);
+  do towers[2] = lead[rng() % lead.size()];
+  while (towers[2] == towers[0] || towers[2] == towers[1]);
+  do towers[3] = other[rng() % other.size()];
+  while (((towers[3] == 0x4000 || towers[3] == 0x2000) &&
+          (towers[1] == 0x2000 || towers[1] == 0x4000 || towers[2] == 0x2000 || towers[2] == 0x4000)) ||
+         towers[3] == towers[0] || towers[3] == towers[1] || towers[3] == towers[2]);
+  for (int i = 0; i < 4; i++) {
+    std::string name = systems->towerFactory->names.Name(0, towers[i]);
+    Vec2 at(CScreen::Instance()->GetWidth() / 2 + 110, CScreen::Instance()->GetHeight() / 2);
+    float x = i & 1 ? 25 : -25, y = i > 1 ? 25 : -25;
+    std::string quest = StringHelper::Format("daily_quests_%s", ToLower(name).c_str());
+    icons[i] = new CSprite(Vec2(x + at.x, y + at.y), systems->textures->GetSpriteInfoPtr("quest_icons", quest), false);
+    icons[i]->SetScale(Vec2(2, 2));
+    icons[i]->SetParent(root);
+  }
 }
 
 void CDailyChallengeScreen::Play() {
