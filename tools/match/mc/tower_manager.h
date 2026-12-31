@@ -24,6 +24,7 @@ public:
   void GetInRange(Vec2 at, float radius, std::vector<CBaseTower *> &out) const;       // 0x76f278
   void GetInArea(Vec2 at, float width, float height, std::vector<CBaseTower *> &out) const;  // 0x76f180
   CBaseTower *GetAt(Vec2 at, bool unknown) const;  // 0x76d4f8
+  bool IsTaken(const CBaseTower *t) const;         // 0x76d900, its place overlaps another tower
 
 
   char pad8[0x88];

@@ -10,7 +10,7 @@ class CBaseTower;
 
 struct FloatRect {
   FloatRect() {}
-  FloatRect(float l, float r, float t, float b) : left(l), right(r), top(t), bottom(b) {}
+  FloatRect(const float &l, const float &r, const float &t, const float &b) : left(l), right(r), top(t), bottom(b) {}
   float left, right, top, bottom;
 };
 bool IsInRect(const Vec2 &p, const FloatRect &rect);                 // 0xb73720

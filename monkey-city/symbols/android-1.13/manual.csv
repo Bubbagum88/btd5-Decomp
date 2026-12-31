@@ -1044,7 +1044,7 @@ addr,name,level
 0x77a66c,CBloon::SetCash,decompiled
 0x77ab54,CBloon::WasHitBy,decompiled
 0x77abc0,CBloon::SetProperties,decompiled
-0x880608,TowerModifiers::Range,decompiled
+0x880608,TowerModifiers::Footprint,decompiled
 0xa2d29c,CApplyStatusEffectTask::CApplyStatusEffectTask,decompiled
 0xa2d338,CApplyStatusEffectTask::Fire,decompiled
 0xa2dc20,CApplyStatusEffectTask::~CApplyStatusEffectTask,decompiled

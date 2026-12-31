@@ -1,7 +1,7 @@
 // What weapons do: a weapon has a tree of tasks, and firing makes copies of them. Class names are
 // in the binary, member names are ours.
 #pragma once
-#include "map_mask.h"
+#include "map.h"
 #include "status_effect.h"
 #include <boost/random/linear_congruential.hpp>
 #include <boost/shared_ptr.hpp>
@@ -319,12 +319,6 @@ public:
   short sound;                        // +0x1d0
 };
 
-class CMap {
-public:
-  void AddModifier(CMapMaskModifier *m);           // 0x7b9e6c
-  bool Fits(CBaseTower *t, void *unknown);         // 0x7b9e80, where it is
-  void RemoveModifier(CMapMaskModifier *m);        // 0x7bab48
-};
 class CChangeTerrainTask : public CWeaponTask,
                            public CObserver<CTowerRemovedEvent>,
                            public CObserver<CTowerSpawnedEvent> {

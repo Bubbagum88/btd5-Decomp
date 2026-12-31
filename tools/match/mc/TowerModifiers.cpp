@@ -26,7 +26,7 @@
 // MATCH 0x87fd38 _ZNK14TowerModifiers14SelfTargetModeERKi
 // MATCH 0x87fe08 _ZNK14TowerModifiers13CanTargetCamoERKb
 // MATCH 0x87ff20 _ZNK14TowerModifiers15CanPopAllBloonsERKb
-// MATCH 0x880608 _ZNK14TowerModifiers5RangeERKf
+// MATCH 0x880608 _ZNK14TowerModifiers9FootprintERKf
 // MATCH 0x8806f8 _ZNK14TowerModifiers13TowerDurationEf
 // MATCH 0x8807cc _ZNK14TowerModifiers18RemoveStatusChanceEf
 // MATCH 0x8808a0 _ZNK14TowerModifiers14SacrificeScaleEf
@@ -221,7 +221,7 @@ bool TowerModifiers::CanPopAllBloons(const bool &v) const {
   return r;
 }
 
-float TowerModifiers::Range(const float &v) const {
+float TowerModifiers::Footprint(const float &v) const {
   return Fold<float>(lists, v, 0, Change<&TowerModifier::range>);
 }
 

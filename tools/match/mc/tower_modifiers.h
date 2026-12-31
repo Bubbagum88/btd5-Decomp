@@ -146,7 +146,7 @@ public:
   int SelfTargetMode(const int &mode) const;
   bool CanTargetCamo(const bool &v) const;
   bool CanPopAllBloons(const bool &v) const;
-  float Range(const float &v) const;  // 0x880608
+  float Footprint(const float &v) const;  // 0x880608
 
   void Prepare();                     // 0x8813b4, empty
   TowerModifiers();                   // 0x87e230

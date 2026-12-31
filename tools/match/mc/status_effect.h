@@ -175,6 +175,14 @@ struct CColour {
   int unknown4;
 };
 
+struct PlaceRect {
+  float x, y, width, height;
+};
+// Where a tower can stand.
+struct TowerGround {
+  char land;
+  char track;                         // on the track only
+};
 class CBaseTower : public CBasePositionableObject {
 public:
   virtual void vf48();
@@ -192,6 +200,9 @@ public:
   Vec2 GetAim() const { return aim; }
   Vec2 GetTrackPlace() const { return trackPlace; }
   bool CanTargetCamo() const { return modifiers.CanTargetCamo(canTargetCamo); }
+  PlaceRect GetPlace() const;         // 0x87bbb0
+  float GetRadius() const { return modifiers.Footprint(radius); }
+  TowerGround GetGround() const { return ground; }
   float GetWeaponRange() const;       // 0x87b2a4, the longest
   void AddMade(CBaseTower *t);        // 0x87bc5c
   void SetSystems(BattleSystems *s);  // 0x879b84
@@ -243,9 +254,13 @@ public:
   char pad194[4];
   TowerModifiers modifiers;           // +0x198
   bool changed;                       // +0x1b8, its numbers have to be worked out again
-  char pad1b9[0x1b];
-  float range;                        // +0x1d4
-  char pad1d8[8];
+  bool inWater;                       // +0x1b9, it can stand in water
+  TowerGround ground;                 // +0x1ba
+  bool ignoredByOthers;               // +0x1bc, they can stand where it is
+  char pad1bd[0x13];
+  bool isRound;                       // +0x1d0, else its place is width by height
+  float radius;                       // +0x1d4, of its place
+  float width, height;                // +0x1d8
   std::vector<CWeaponSlot *> weapons; // +0x1e0
   bool isPreview;                     // +0x1f8
   int targetMode;                     // +0x1fc
