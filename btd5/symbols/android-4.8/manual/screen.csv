@@ -365,3 +365,5 @@ addr,name,level
 0x5026e0,COdysseyInfoPanel::PlaceSigns,documented
 0x6093d4,CBloonvasionScreen::Play,named
 0x606d08,CBloonvasionScreen::FillDay,named
+0x608680,CBloonvasionScreen::AddRewardIcons,named
+0x60908c,CBloonvasionScreen::MakeItem,named
