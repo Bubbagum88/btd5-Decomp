@@ -258,11 +258,13 @@ public:
   virtual ~CTowerFactoryBase();
   virtual void vf2();
   virtual STowerInfo *Load(std::string file);      // slot 3
+  virtual void LoadAll();                          // slot 4
   char pad8[0x78];
 };
 class CTowerFactory : public CTowerFactoryBase, public CFlagStringConvertor {
 public:
   STowerInfo *GetInfoByType(unsigned long type);   // 0x390d24
+  void StartCaching();                             // 0x3dd7c8, in a thread of its own
   std::string GetFile(unsigned long type);         // 0x3de6a4
   CBaseTower *Make(std::string file, int player);  // 0x3e2730
   std::string GetUpgradeDescriptionKey(unsigned long type, const UpgradeChoice &u) const;  // 0x3dfda0, of the language file
@@ -507,6 +509,15 @@ public:
 };
 class CWeaponFactory : public CWeaponFactoryBase, public CFlagStringConvertor {};
 
+// Any of the factories.
+class CBaseFactory {
+public:
+  virtual ~CBaseFactory();
+  virtual void vf2();
+  virtual void vf3();
+  virtual void LoadAll();                          // slot 4
+};
+
 class CGameSystemPointers {
 public:
   void *unknown0;
@@ -515,7 +526,7 @@ public:
   class CInput *input;         // +0x18
   void *unknown20;
   class CFontManager *fonts;   // +0x28
-  void *unknown30;
+  class CBaseFileIO *files;    // +0x30
   class CScreenManager *screens;  // +0x38
   char pad40[0x10];
   class CTransitions *transitions;  // +0x50
@@ -541,7 +552,11 @@ public:
   char pad118[0x20];
   CTowerFactory *towerFactory; // +0x138
   CWeaponFactory *weaponFactory;  // +0x140
-  char pad148[0x38];
+  char pad148[8];
+  CBaseFactory *bloonFactory;  // +0x150
+  char pad158[0x10];
+  CBaseFactory *buildings;     // +0x168, of the specialties, name is ours
+  char pad170[0x10];
   CPlayerProfile *profile;     // +0x180
   CGameData *mode;             // +0x188
   CGameRules *rules;           // +0x190

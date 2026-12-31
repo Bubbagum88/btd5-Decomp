@@ -1,5 +1,5 @@
 // The settings: music, sounds, cloud save, control scheme, language and the version. The class name and the texts are in the
-// binary, the other names are ours. The class name CGameMusicManager is a guess too.
+// binary, the other names are ours. The class name C_GameMusicManager is a guess too.
 // MATCH 0x6b1c04 _GLOBAL__sub_I_SettingsScreen.cpp
 // MATCH 0x6b278c _ZN15CSettingsScreenC2EP19CGameSystemPointers
 // MATCH 0x6b2838 _ZN5boost6detail18sp_counted_impl_pdIPNS_2io18basic_altstringbufIcNSt6__ndk111char_traitsIcEENS4_9allocatorIcEEEENS2_22basic_oaltstringstreamIcS6_S8_E5No_OpEED0Ev
@@ -110,12 +110,12 @@ void CSettingsScreen::Init(IScreenData *data) {
   music = new CToggleButton(input, this, "Audio", textures->GetSpriteInfoPtr("newshared", "newshared_button"),
                             textures->GetSpriteInfoPtr("shared_sheet", "music"),
                             textures->GetSpriteInfoPtr("shared_sheet", "stroke"), true, Vec2(0, 0), Vec2(0, 0));
-  music->SetOn(CGameMusicManager::Instance()->IsOn());
+  music->SetOn(C_GameMusicManager::Instance()->IsOn());
   AddRow(music, unknown228);
   sounds = new CToggleButton(input, this, "SFX", textures->GetSpriteInfoPtr("newshared", "newshared_button"),
                              textures->GetSpriteInfoPtr("shared_sheet", "sound"),
                              textures->GetSpriteInfoPtr("shared_sheet", "stroke"), true, Vec2(0, 0), Vec2(0, 0));
-  sounds->SetOn(CGameSoundManager::Instance()->IsOn());
+  sounds->SetOn(C_GameSFXManager::Instance()->IsOn());
   AddRow(sounds, unknown228);
   cloud = CreateButton("Cloud", "newshared_button", "cloud", "", Vec2(0, 0));
   if (systems->recorder->IsAvailable()) {
@@ -215,13 +215,13 @@ void CSettingsScreen::OnBack() {
 
 void CSettingsScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
   if (button->name == "Audio") {
-    bool on = !CGameMusicManager::Instance()->IsOn();
+    bool on = !C_GameMusicManager::Instance()->IsOn();
     music->SetOn(on);
-    CGameMusicManager::Instance()->SetOn(on);
+    C_GameMusicManager::Instance()->SetOn(on);
   } else if (button->name == "SFX") {
-    bool on = !CGameSoundManager::Instance()->IsOn();
+    bool on = !C_GameSFXManager::Instance()->IsOn();
     sounds->SetOn(on);
-    CGameSoundManager::Instance()->SetOn(on);
+    C_GameSFXManager::Instance()->SetOn(on);
   } else if (button->name == "Cloud" && systems->cloudSave->IsUsable()) {
     HideAllButtons(std::bind1st(std::mem_fun(&CSettingsScreen::ShowSaveData), this));
   } else if (button->name == "Control") {
