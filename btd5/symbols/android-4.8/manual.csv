@@ -6215,3 +6215,5 @@ addr,name,level
 0x4de5fc,CDailyQuestInfoPanel::Claim,documented
 0x4dc6f8,CDailyQuestInfoPanel::Fill,documented
 0x4dcefc,CDailyQuestInfoPanel::Layout,documented
+0x4dda98,CDailyQuestInfoPanel::CreateRewardIcon,documented
+0x4de098,CDailyQuestInfoPanel::AddSparkle,documented

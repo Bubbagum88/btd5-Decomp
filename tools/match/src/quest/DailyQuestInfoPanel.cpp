@@ -6,11 +6,16 @@
 // MATCH 0x4dd43c _ZN20CDailyQuestInfoPanel7AnimateEfbf
 // MATCH 0x4dd578 _ZN20CDailyQuestInfoPanel8SetScaleEfb
 // MATCH 0x4dd5b4 _ZN20CDailyQuestInfoPanel6UpdateERKf
+// MATCH 0x4dda98 _ZN20CDailyQuestInfoPanel16CreateRewardIconENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES6_S6_
+// MATCH 0x4de098 _ZN20CDailyQuestInfoPanel10AddSparkleEP23CBasePositionableObject
 // MATCH 0x4de32c _ZN20CDailyQuestInfoPanelD2Ev
 // MATCH 0x4de4cc _ZN20CDailyQuestInfoPanelD0Ev
 // MATCH 0x4de4e4 _ZN20CDailyQuestInfoPanel16OnDeleteChildrenEv
 // MATCH 0x4de5fc _ZN20CDailyQuestInfoPanel5ClaimEv
+// MATCH 0x4de6a0 _ZNSt6__ndk16vectorIP16CParticleEmitterNS_9allocatorIS2_EEE6insertENS_11__wrap_iterIPKS2_EERS7_
 #include "daily_quest_panel.h"
+
+#define REPORT(line, ...) NKAssertReporter::Instance().Report("Game/Objects/UI/DailyQuestInfoPanel.cpp", __PRETTY_FUNCTION__, line, __VA_ARGS__)
 
 void CDailyQuestInfoPanel::SetScale(float s, bool canMirror) {
   CBasePositionableObject::SetScale(s, canMirror);
@@ -192,9 +197,9 @@ void CDailyQuestInfoPanel::Update(const float &dt) {
 }
 
 CDailyQuestInfoPanel::~CDailyQuestInfoPanel() {
-  if (owned) {
-    delete owned;
-    owned = 0;
+  if (sparkle) {
+    delete sparkle;
+    sparkle = 0;
   }
   systems->transitions->DeleteTransition(pulse);
   systems->transitions->DeleteTransition(fade);
@@ -216,4 +221,49 @@ void CDailyQuestInfoPanel::Claim() {
   systems->quests->GiveReward(quest);
   claiming = true;
   for (size_t i = 0; rewards.size() + 1 > i; ++i) transitions->Resume(bounce[i]);
+}
+
+CBasePositionableObject *CDailyQuestInfoPanel::CreateRewardIcon(std::string icon, std::string amount, std::string prefix) {
+  CSprite *sprite = new CSprite(0, 0, systems->textures->GetSpriteInfoPtr("daily_quests", "daily_quests_prize"), false);
+  SSpriteInfo *info = systems->textures->GetSpriteInfoPtr("quest_icons", icon.c_str());
+  if (info) {
+    CSprite *picture = new CSprite(0, 0, info, false);
+    picture->SetParent(sprite);
+  } else {
+    REPORT(0x1f2, "Couldnt find the icon for the daily quest reward (%s)!!", icon.c_str());
+  }
+  if (amount != "") {
+    float x = 16;
+    if (prefix != "") {
+      SSpriteInfo *unit = systems->textures->GetSpriteInfoPtr("quest_icons", prefix.c_str());
+      if (unit) {
+        CSprite *mark = new CSprite(16, 2, unit, false);
+        mark->SetParent(sprite);
+        x = 26;
+      } else {
+        REPORT(0x206, "Couldnt find the icon prefix for the daily quest reward (%s)!!", prefix.c_str());
+      }
+    }
+    CTextObject *text = new CTextObject(Vec2(x, 0), smallFont, amount.c_str());
+    text->SetParent(sprite);
+    text->SetAnchor(1);
+  }
+  sprite->SetScale(Vec2(0, 0));
+  return sprite;
+}
+
+void CDailyQuestInfoPanel::AddSparkle(CBasePositionableObject *on) {
+  SSpriteInfo *info = systems->textures->GetSpriteInfoPtr("shared_sheet", "sparkle_shared");
+  if (info) {
+    if (!sparkle) sparkle = new PARTICLES::CFadeWithGrav;
+    CParticleEmitter *emitter = new CParticleEmitter(Vec2(0, 0), info, 0);
+    emitter->SetOwner(on);
+    emitter->SetCount(18);
+    emitter->SetAngle(-90, 360);
+    emitter->SetLife(0.4f, 0.005f);
+    emitter->SetUnknown78(35, 0);
+    emitter->Add(sparkle);
+    emitter->SetEnds(false, 0);
+    emitters.insert(emitters.begin(), emitter);
+  }
 }

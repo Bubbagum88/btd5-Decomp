@@ -92,9 +92,8 @@ struct NKError {
 extern NKFileClient fileClient;  // 0xbf90e0
 // As in nk_manager.h, which cannot be included here either.
 class NKManager;
-// Alignment 1 gives the game's adrp+add before the load; why the game has it is not known.
-typedef NKManager *tManagerPtr __attribute__((aligned(1)));
-extern __attribute__((visibility("hidden"))) tManagerPtr gManager;  // 0xbf9e20
+// The linker turns this load through the global offset table into the adrp+add the game has.
+extern __attribute__((visibility("default"))) NKManager *gManager;  // 0xbf9e20
 class NKManager {
 public:
   NKManager();  // 0x7f6700

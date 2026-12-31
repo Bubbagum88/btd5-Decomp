@@ -47,10 +47,58 @@ public:
   std::string GetQuestDisplayName(CDailyQuest *quest);  // 0x4112dc
   std::string GetQuestDescription(CDailyQuest *quest);  // 0x41154c
 };
+// The parts of screen/particles.h used here; its sprite header clashes with the interface's.
+float ToRadians(const float &degrees);             // 0x821eec
+namespace PARTICLES {
+class CParticleModifier {
+public:
+  virtual ~CParticleModifier() {}
+  virtual void vf2() {}
+};
+class CFadeWithGrav : public CParticleModifier {
+public:
+  virtual void vf2();
+  Vec2 gravity;
+};
+}
 class CParticleEmitter {
 public:
+  CParticleEmitter(const Vec2 &position, SSpriteInfo *sprite, void *unknown);  // 0x81fc08
   ~CParticleEmitter();                             // 0x81fda4
   void Update(const double &dt);                   // 0x81ff28
+  void SetOwner(CBasePositionableObject *s) { owner = s; }
+  void SetCount(int n) { count = n; }
+  void SetAngle(const float &degrees, const float &spread) {
+    angle = ToRadians(degrees);
+    angleSpread = ToRadians(spread);
+    unknownd0 = true;
+  }
+  void SetLife(const float &v, const float &spread) { life = v; lifeSpread = spread; }
+  void SetUnknown78(const float &v, const float &spread) { unknown78 = v; unknown7c = spread; }
+  inline void Add(PARTICLES::CParticleModifier *m) { modifiers.push_back(m); }
+  void SetEnds(bool on, float seconds) {
+    ends = on;
+    duration = seconds;
+  }
+
+private:
+  char pad0[0x10];
+  bool ends;                                       // +0x10
+  float duration;                                  // +0x14
+  char pad18[0x14];
+  int count;                                       // +0x2c
+  char pad30[0x10];
+  std::vector<PARTICLES::CParticleModifier *> modifiers;  // +0x40
+  char pad58[0x18];
+  float life, lifeSpread;                          // +0x70
+  float unknown78, unknown7c;
+  char pad80[0x38];
+  float angle, angleSpread;                        // +0xb8
+  char padc0[0x10];
+  bool unknownd0;                                  // +0xd0
+  char padd1[0x17];
+  CBasePositionableObject *owner;                  // +0xe8
+  char padf0[8];
 };
 class CGameSystemPointers {
 public:
@@ -72,6 +120,9 @@ public:
   using CBasePositionableObject::SetScale;
 
   void Claim();                                    // 0x4de5fc
+  void AddSparkle(CBasePositionableObject *on);    // 0x4de098
+  // An icon from the quest icons, with its amount and the amount's own icon.
+  CBasePositionableObject *CreateRewardIcon(std::string icon, std::string amount, std::string prefix);  // 0x4dda98
   void ShowTime();                                 // 0x4dd2b4
 
 private:
@@ -96,7 +147,7 @@ private:
   char unknown160[8];
   CBasePositionableObject *button;                 // +0x168
   float barWidth;                                  // +0x170
-  CBasePositionableObject *owned;                  // +0x178
+  PARTICLES::CFadeWithGrav *sparkle;               // +0x178
   std::vector<CParticleEmitter *> emitters;        // +0x180
   std::vector<CBasePositionableObject *> rewards;  // +0x198
   float claimTime;                                 // +0x1b0
