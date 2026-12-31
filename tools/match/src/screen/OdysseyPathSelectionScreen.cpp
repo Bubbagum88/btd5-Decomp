@@ -1,5 +1,6 @@
 // Where the player picks one of the three paths of an odyssey and sees how far they are
 // NEAR 0x69cf7c _ZN27COdysseyPathSelectionScreen15UpdateFixedStepERKf
+// NEAR 0x69d430 _ZN27COdysseyPathSelectionScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // (COdysseyPathSelectionScreen, its name is in the binary; member names are ours). Init isn't written yet.
 // NEAR  0x69a824 _ZN27COdysseyPathSelectionScreenC2EP19CGameSystemPointers
 // MATCH 0x69a94c _ZN27COdysseyPathSelectionScreenD2Ev
@@ -11,6 +12,7 @@
 // MATCH 0x69aae0 _ZN27COdysseyPathSelectionScreen4vf19Ev
 // MATCH 0x69ce28 _ZN27COdysseyPathSelectionScreen6UninitEv
 // NEAR  0x69ceb4 _ZN27COdysseyPathSelectionScreen4vf18ERK9STimeStep
+// MATCH 0x69e6f4 _ZThn392_N27COdysseyPathSelectionScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x69e6fc _ZN27COdysseyPathSelectionScreen4vf10Ev
 // MATCH 0x69e8f0 _ZN9CObserverI16CPressedMapEventE7ReceiveEP6IEventPb
 // MATCH 0x69e930 _ZN9CObserverI16CPressedMapEventE11ManagerGoneEv
@@ -20,6 +22,7 @@
 // MATCH 0x69ea68 _ZN9CObserverI16CPressedMapEventE2OnEPS0_Pb
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 #include "track_selection.h"
+#include "analytics.h"
 
 struct SButtonEvent;
 class COdysseyPathDisplay;
@@ -37,7 +40,10 @@ public:
   void Hide();                                     // 0x5005e4
   void Fill();                                     // 0x500730
   void Show();                                     // 0x501fb4
+  void Refill();                                   // 0x50236c
   void DrawOverlay();                              // 0x502634, name is a guess
+  char padc8[0x250 - 0xc8];
+  bool scrolled;                                   // +0x250, the name is a guess
   void UpdateTouches(const STimeStep &step);       // 0x501d68
 };
 class COdysseyResultsPanel : public CBasePositionableObject {
@@ -73,6 +79,19 @@ public:
   virtual void vf19();                             // 0x69aae0, draws
   virtual void OnButton(CBaseButton *button, const SButtonEvent &event);  // 0x69d430
   virtual void On(CPressedMapEvent *event, bool *stop);
+  void ContinueRun();                              // 0x69dd84, these four names are guesses
+  void StartRun();                                 // 0x69ded8
+  void ResetRun();                                 // 0x69e12c
+  void NewRun();                                   // 0x69e2c8
+  void Choose(int path) {
+    if (path < 0)
+      path = 2;
+    else if (path > 2)
+      path = 0;
+    ++changes;
+    wanted = path;
+    info->Refill();
+  }
 
   COdysseyContinueData continueData;               // +0x208
   CBuildingName *title;                            // +0x220, the sign at the top
@@ -88,14 +107,14 @@ public:
   SOdysseyState *odyssey;                          // +0x288
   bool finished, collecting, collected, refresh;   // +0x290, names are guesses
   int wanted;                                      // +0x294, the path tapped, -1 = none
-  float unknown298;                                // +0x298
+  int changes;                                     // +0x298, how often another path was picked
 };
 
 COdysseyPathSelectionScreen::COdysseyPathSelectionScreen(CGameSystemPointers *systems)
     : CBloonsBaseScreen("OdysseyPathScreen", systems), title(NULL), unknown228(false), unknown22c(0), busy(false),
       shownUnderWay(false), back(NULL), start(NULL),
       restart(NULL), left(NULL), right(NULL), info(NULL), results(NULL), selected(-1), odyssey(reinterpret_cast<SOdysseyState *>(systems->hunt)),
-      finished(false), collecting(false), collected(false), refresh(false), wanted(-1), unknown298(0) {}
+      finished(false), collecting(false), collected(false), refresh(false), wanted(-1), changes(0) {}
 
 COdysseyPathSelectionScreen::~COdysseyPathSelectionScreen() {}
 
@@ -204,4 +223,54 @@ void COdysseyPathSelectionScreen::vf10() {
   if (screens->FindBelow("LoadingScreen")) return;
   SButtonEvent event;
   OnButton(back, event);
+}
+
+void COdysseyPathSelectionScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
+  const std::string &name = button->name;
+  if (name == "Home") {
+    if (odyssey->state <= 0 && info) {
+      CTracking *tracking = CTracking::Get();
+      CTrackingEvent report("OdysseySelection");
+      tracking->Send(report << "Started" << "false" << "PathChange" << changes << "PathScroll" << info->scrolled, true, 0, 2);
+    }
+    STransitionScreenData data;
+    data.screen = GetScreenForParadigm("MainMenuScreen", CScreen::Instance()->device, systems);
+    screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+  } else if (name == "Back") {
+    STransitionScreenData data;
+    data.screen = GetScreenForParadigm("MainMenuScreen", CScreen::Instance()->device, systems);
+    screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+  } else if (name == "Next") {
+    if (!info->IsBusy()) Choose(selected + 1);
+  } else if (name == "Prev") {
+    if (!info->IsBusy()) Choose(selected - 1);
+  } else if (name == "Continue") {
+    if (odyssey->state > 0)
+      ContinueRun();
+    else
+      StartRun();
+  } else if (name == "Reset") {
+    std::string message("");
+    message = systems->loc->GetText(324, 0);
+    SConfirmationScreenData data(this);
+    data.title = systems->loc->GetText(323, 0);
+    data.text = message.c_str();
+    data.unknown40 = 0;
+    data.x44 = 0;
+    data.y44 = 10;
+    data.x4c = 0;
+    data.y4c = -20;
+    Add(GetScreenForParadigm("ConfirmationScreen", CScreen::Instance()->device, systems), &data, -7, 0);
+  } else if (name == "ConfirmOk") {
+    if (!info) {
+      STransitionScreenData data;
+      data.screen = GetScreenForParadigm("MainMenuScreen", CScreen::Instance()->device, systems);
+      screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+    }
+  } else if (name == "ConfirmYes") {
+    if (odyssey->state > 0)
+      ResetRun();
+    else
+      NewRun();
+  }
 }
