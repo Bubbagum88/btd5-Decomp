@@ -25,12 +25,19 @@
 // MATCH 0x791cf0 _ZN19IAPCompletePurchaseC2ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_iS8_S8_S8_
 // MATCH 0x794cfc _ZN19IAPCompletePurchaseD2Ev
 // MATCH 0x794d8c _ZN19IAPCompletePurchaseD0Ev
+// MATCH 0x78fe14 _Z36DroidStore_updateTransactionCallbackP7_JNIEnvP8_jobjectP13_jobjectArrayib
+// MATCH 0x79084c _Z37DroidStore_updateSubscriptionCallbackP7_JNIEnvP8_jobjectP13_jobjectArrayi
+// MATCH 0x79020c _ZN15DroidStoreOrderD2Ev
+// MATCH 0x792c38 _ZN15DroidStoreOrderC2ERKS_
+// MATCH 0x78fa44 _Z23DroidStore_itemCallbackP7_JNIEnvP8_jobjectP13_jobjectArray
 // MATCH 0x7935cc _ZN7_JNIEnv9NewObjectEP7_jclassP10_jmethodIDz
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
 #include "string_helper.h"
 #include "assert_reporter.h"
+#include <algorithm>
+#include <cctype>
 #include <map>
 #include "analytics.h"
 #include "app.h"
@@ -79,7 +86,7 @@ static inline void Fail(CStoreInterface *store, std::string why) { store->Unknow
 #define STORE_FILE "Platform/Droid/IAP/DroidStoreInterface.cpp"
 
 void DroidStore_itemCallback(JNIEnv *env, jobject thiz, jobjectArray products);
-void DroidStore_updateTransactionCallback(JNIEnv *env, jobject thiz, jobjectArray orders, jint result, jboolean restored);
+void DroidStore_updateTransactionCallback(JNIEnv *env, jobject thiz, jobjectArray orders, jint result, bool restored);
 void DroidStore_updateSubscriptionCallback(JNIEnv *env, jobject thiz, jobjectArray orders, jint result);
 void DroidStore_initCallback(JNIEnv *env, jobject thiz, bool ready);
 void DroidStore_cancelTransactionCallback(JNIEnv *env, jobject thiz, bool failed);
@@ -262,11 +269,11 @@ void DroidStoreInterface::TestValidation() {
   DroidStoreOrder order;
   order.product = product;
   order.state = 0;
-  order.json = "{\"orderId\":\"4153479769294683808\",\"packageName\":\"" + name + "\",\"productId\":\"" + product +
+  order.payload = "{\"orderId\":\"4153479769294683808\",\"packageName\":\"" + name + "\",\"productId\":\"" + product +
                BINARY_TEXT(0x242e00);
   order.signature = BINARY_TEXT(0x2368f9);
   order.token = BINARY_TEXT(0x20fd70);
-  order.unknown68 = true;
+  order.acknowledged = true;
   restoring = ValidateSignature(order);
 }
 
@@ -311,7 +318,7 @@ bool DroidStoreInterface::ValidateSignature(const DroidStoreOrder &order) {
   JNIEnv *env = GetJNIEnv();
   if (env && gStore && gVerifyPayload) {
     ScopedLocalRef<jstring> key(env->NewStringUTF(licenseKey.c_str()));
-    ScopedLocalRef<jstring> json(env->NewStringUTF(order.json.c_str()));
+    ScopedLocalRef<jstring> json(env->NewStringUTF(order.payload.c_str()));
     ScopedLocalRef<jstring> signature(env->NewStringUTF(order.signature.c_str()));
     return env->CallIntMethod(gStore, gVerifyPayload, key.object, json.object, signature.object) != 0;
   }
@@ -395,4 +402,82 @@ void DroidStoreInterface::UpdateTransactionCallback(const std::vector<DroidStore
   if (orders.size() == 0) Failed(this, "Cancelled");
   if (store == kAmazon) ConsumeOrders(orders);
   if (store != kAmazon && restored) Unknown48();
+}
+
+const std::string GetStringField(JNIEnv *env, jobject object, jfieldID field);  // 0x781b60, const: it is copied
+
+
+void DroidStore_itemCallback(JNIEnv *env, jobject thiz, jobjectArray products) {
+  int count = env->GetArrayLength(products);
+  jclass type = env->FindClass("com/ninjakiwi/Store$Product");
+  jfieldID id = env->GetFieldID(type, "ID", "Ljava/lang/String;");
+  jfieldID name = env->GetFieldID(type, "Name", "Ljava/lang/String;");
+  jfieldID description = env->GetFieldID(type, "Description", "Ljava/lang/String;");
+  jfieldID price = env->GetFieldID(type, "Price", "Ljava/lang/String;");
+  jfieldID currency = env->GetFieldID(type, "CurrencyCode", "Ljava/lang/String;");
+  for (int i = 0; i < count; ++i) {
+    jobject object = env->GetObjectArrayElement(products, i);
+    const std::string productId = GetStringField(env, object, id);
+    SProductDefinition *product = gInterface->GetProduct(productId);
+    if (product) {
+      product->unknown18 = GetStringField(env, object, name);
+      product->unknown30 = GetStringField(env, object, description);
+      product->price = GetStringField(env, object, price);
+      product->unknown60 = GetStringField(env, object, currency);
+      product->unknown78 = product->price;
+      product->unknown78.erase(std::remove_if(product->unknown78.begin(), product->unknown78.end(), std::not1(std::ptr_fun(::isdigit))),
+                               product->unknown78.end());
+    } else {
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x5b, "Products on the store that are not in-game. We don't have a way to determine if they are consumable or not.");
+    }
+  }
+  gInterface->Unknown38();
+}
+
+void DroidStore_updateTransactionCallback(JNIEnv *env, jobject thiz, jobjectArray orders, jint result, bool restored) {
+  int count = env->GetArrayLength(orders);
+  jclass type = env->FindClass("com/ninjakiwi/Store$Order");
+  jfieldID productId = env->GetFieldID(type, "sProductID", "Ljava/lang/String;");
+  jfieldID purchaseState = env->GetFieldID(type, "nPurchaseState", "I");
+  jfieldID payload = env->GetFieldID(type, "sPayload", "Ljava/lang/String;");
+  jfieldID signature = env->GetFieldID(type, "sSig", "Ljava/lang/String;");
+  jfieldID token = env->GetFieldID(type, "sToken", "Ljava/lang/String;");
+  jfieldID acknowledged = env->GetFieldID(type, "bIsAcknowledged", "Z");
+  std::vector<DroidStoreOrder> list;
+  for (int i = 0; i < count; ++i) {
+    jobject object = env->GetObjectArrayElement(orders, i);
+    DroidStoreOrder order;
+    order.product = GetStringField(env, object, productId);
+    order.state = result ? 2 : env->GetIntField(object, purchaseState);
+    order.payload = GetStringField(env, object, payload);
+    order.signature = GetStringField(env, object, signature);
+    order.token = GetStringField(env, object, token);
+    order.acknowledged = env->GetBooleanField(object, acknowledged) != 0;
+    list.push_back(order);
+  }
+  gInterface->UpdateTransactionCallback(list, restored);
+}
+
+void DroidStore_updateSubscriptionCallback(JNIEnv *env, jobject thiz, jobjectArray orders, jint result) {
+  int count = env->GetArrayLength(orders);
+  jclass type = env->FindClass("com/ninjakiwi/Store$Order");
+  jfieldID productId = env->GetFieldID(type, "sProductID", "Ljava/lang/String;");
+  jfieldID purchaseState = env->GetFieldID(type, "nPurchaseState", "I");
+  jfieldID payload = env->GetFieldID(type, "sPayload", "Ljava/lang/String;");
+  jfieldID signature = env->GetFieldID(type, "sSig", "Ljava/lang/String;");
+  jfieldID token = env->GetFieldID(type, "sToken", "Ljava/lang/String;");
+  jfieldID acknowledged = env->GetFieldID(type, "bIsAcknowledged", "Z");
+  std::vector<DroidStoreOrder> list;
+  for (int i = 0; i < count; ++i) {
+    jobject object = env->GetObjectArrayElement(orders, i);
+    DroidStoreOrder order;
+    order.product = GetStringField(env, object, productId);
+    order.state = result ? 2 : env->GetIntField(object, purchaseState);
+    order.payload = GetStringField(env, object, payload);
+    order.signature = GetStringField(env, object, signature);
+    order.token = GetStringField(env, object, token);
+    order.acknowledged = env->GetBooleanField(object, acknowledged) != 0;
+    list.push_back(order);
+  }
+  gInterface->UpdateSubscriptionCallback(list);
 }
