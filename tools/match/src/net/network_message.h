@@ -7,7 +7,7 @@ static unsigned long s_messageCount;
 
 class CNetworkMessage {
 public:
-  CNetworkMessage() : id(0), written(0), read(0), unknown30(0), failed(false), unknown39(false) { id = ++s_messageCount; }
+  CNetworkMessage() : id(0), written(0), read(0), time(0), failed(false), unknown39(false) { id = ++s_messageCount; }
   virtual ~CNetworkMessage() {}
   // Takes the bytes of another message and reads them.
   virtual bool Decode(const CNetworkMessage &message) { return true; }
@@ -23,6 +23,12 @@ public:
   void Write(const std::string &a, const std::string &b) {
     Write(a);
     Write(b);
+  }
+  // A number, as it is in memory.
+  template <class T> void Write(const T &value) {
+    data.resize(data.size() + sizeof(T));
+    memcpy(&data[written], &value, sizeof(T));
+    written += sizeof(T);
   }
   bool Read(std::string &text) {
     if (failed) return false;
@@ -41,16 +47,29 @@ public:
     read = end;
     return true;
   }
+  template <class T> bool Read(T &value) {
+    if (failed) return false;
+    unsigned end = read + sizeof(T);
+    if (end > data.size()) {
+      failed = true;
+      return false;
+    }
+    memcpy(&value, &data[read], sizeof(T));
+    read = end;
+    return true;
+  }
 
   std::vector<char> data;                           // +0x8
   unsigned long id;                                 // +0x20
   unsigned written, read;                           // +0x28, where the next one goes and comes from
-  unsigned long unknown30;
+  unsigned long time;                               // +0x30, when it came in, in ms
   bool failed, unknown39;                           // +0x38
 };
 
-// The queue that sends them.
+// The queue that sends them (legacy_queue.h has the whole class).
+#ifndef LEGACY_QUEUE_H
 class CLegacyNetworkQueue {
 public:
   void Send(const CNetworkMessage &message);        // 0x7cb2e8
 };
+#endif
