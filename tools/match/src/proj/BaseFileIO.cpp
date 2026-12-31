@@ -53,11 +53,11 @@ struct StringHelper {
 class CZipManager {
 public:
   static CZipManager &Instance();                                                         // 0x88413c
-  CZipArchive *Find(const std::string &path);                                             // 0x8841f8
-  CZipArchive *Open(const std::string &path, int unknown, eFileOpenMode mode);            // 0x884228
+  C_ZipArchive *Find(const std::string &path);                                             // 0x8841f8
+  C_ZipArchive *Open(const std::string &path, int unknown, eFileOpenMode mode);            // 0x884228
 };
 
-class CZipArchive {
+class C_ZipArchive {
 public:
   bool Contains(const std::string &path);                                                 // 0x884e10
   IFile *Open(const std::string &path, std::string &problem, const char *password);       // 0x884ecc
@@ -93,7 +93,7 @@ void CBaseFileIO::SetFolder(eFileFolder folder, const std::string &path) {
   if (folders.find(folder) == folders.end()) folders.insert(std::make_pair(folder, path + "/"));
 }
 
-CZipArchive *CBaseFileIO::OpenArchive(const std::string &path, int unknown, eFileOpenMode mode) {
+C_ZipArchive *CBaseFileIO::OpenArchive(const std::string &path, int unknown, eFileOpenMode mode) {
   if (mode == OPEN_APPEND || mode == OPEN_WRITE) {
     size_t at = path.find_last_of("\\/");
     if (at != std::string::npos) {
@@ -130,7 +130,7 @@ IFile *CBaseFileIO::OpenFile(const std::string &path, const CFilePolicy &policy,
 }
 
 IFile *CBaseFileIO::OpenFromArchive(const std::string &path, const std::string &archive, std::string &problem) {
-  CZipArchive *zip = CZipManager::Instance().Find(archive);
+  C_ZipArchive *zip = CZipManager::Instance().Find(archive);
   if (zip) {
     IFile *file = zip->Open(path, problem, archivePassword.c_str());
     if (file) return file;
@@ -156,7 +156,7 @@ IFile *CBaseFileIO::OpenPath(const std::string &path, eFileOpenMode mode, std::s
 }
 
 inline bool CBaseFileIO::ArchiveContains(const std::string &archive, const std::string &path) {
-  CZipArchive *zip = CZipManager::Instance().Find(archive);
+  C_ZipArchive *zip = CZipManager::Instance().Find(archive);
   return zip && zip->Contains(path);
 }
 

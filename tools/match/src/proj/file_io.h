@@ -91,7 +91,7 @@ private:
 enum eFileOpenMode { OPEN_READ = 1, OPEN_WRITE = 2, OPEN_APPEND = 4 };
 
 struct CFilePlatformData;
-class CZipArchive;
+class C_ZipArchive;
 
 class CBaseFileIO {
 public:
@@ -141,7 +141,7 @@ public:
   std::string GetPath(eFileFolder folder, const std::string &name) const;                         // 0x758e84
   std::string GetFolder(eFileFolder folder) const;                                                // 0x758f5c
   void SetFolder(eFileFolder folder, const std::string &path);                                    // 0x758fb0
-  CZipArchive *OpenArchive(const std::string &path, int unknown, eFileOpenMode mode);             // 0x759228
+  C_ZipArchive *OpenArchive(const std::string &path, int unknown, eFileOpenMode mode);             // 0x759228
   IFile *OpenFile(const std::string &path, const CFilePolicy &policy, eFileOpenMode mode);        // 0x75934c
   IFile *OpenFromArchive(const std::string &path, const std::string &archive, std::string &problem);  // 0x75967c
   IFile *OpenPath(const std::string &path, eFileOpenMode mode, std::string &problem);             // 0x7597a4

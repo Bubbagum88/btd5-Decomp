@@ -111,6 +111,8 @@ def mac_env():
 
 
 def compile_src(cc, flags, src, obj):
+    if src.endswith('.c'):  # Libraries written in C: calls then have no noundef marks, which allows more tail calls.
+        flags = [f for f in flags if not f.startswith('-std=')] + ['-x', 'c']
     cmd = [cc] + flags + ['-c', src, '-o', obj]
     r = subprocess.run(cmd, capture_output=True, text=True, env=mac_env())
     if r.returncode:
