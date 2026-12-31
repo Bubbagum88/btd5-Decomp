@@ -8,8 +8,9 @@
 
 bool AssertFailed(int a, const char *message, const char *file, const char *function, int line);  // 0x752920
 
-enum eReadState { kReadNothing = 0, kReadEmpty = 1, kReadPartial = 2, kReadAll = 3 };
-// What a read did, with the numbers before and after it.
+enum eReadState { kReadNothing = 0, kReadEmpty = 1, kReadPartial = 2, kWriteFull = 2, kReadAll = 3, kWriteDone = 3 };
+enum eTake { kEmpty = 0, kKeep = 1 };
+// What a read or a write did, with the numbers before and after it.
 struct SReadResult {
   SReadResult() : state(kReadNothing), lengthBefore(0), lengthAfter(0), positionBefore(0), positionAfter(0) {}
 
@@ -20,6 +21,7 @@ struct SReadResult {
 
 template <typename T, size_t uCapacity> class CRingBuffer {
 public:
+  CRingBuffer() : last(0), first(0), next(0) {}
   // How much is in it.
   size_t GetLength() {
     mutex.lock();
@@ -60,29 +62,55 @@ public:
   SReadResult ReadChecked(T &value) {
     SReadResult result;
     mutex.lock();
-    size_t lengthBefore = Length();
-    size_t positionBefore = Position();
-    eReadState state = kReadEmpty;
-    if (next != last) {
-      value = data[next];
-      next = Next(next);
-      state = kReadAll;
+    result = Take(value, next, kKeep);
+    mutex.unlock();
+    return result;
+  }
+  bool Write(const T &value) {
+    mutex.lock();
+    size_t end = Next(last);
+    bool room = end != first;
+    if (room) {
+      data[last] = value;
+      last = end;
     }
-    result.state = state;
-    result.lengthBefore = lengthBefore;
+    mutex.unlock();
+    return room;
+  }
+  SReadResult WriteChecked(const T &value) {
+    SReadResult result;
+    mutex.lock();
+    result.lengthBefore = Length();
+    result.positionBefore = Position();
+    size_t end = Next(last);
+    if (end == first) {
+      result.state = kWriteFull;
+    } else {
+      data[last] = value;
+      last = end;
+      result.state = kWriteDone;
+    }
     result.lengthAfter = Length();
-    result.positionBefore = positionBefore;
     result.positionAfter = Position();
+    mutex.unlock();
+    return result;
+  }
+  // Takes the oldest one out.
+  SReadResult Pop(T &value) {
+    SReadResult result;
+    mutex.lock();
+    result = Take(value, first, kEmpty);
+    if (Next(next) == first) next = first;
     mutex.unlock();
     return result;
   }
   // Drops the oldest bytes. Returns how many there were to drop.
   size_t Discard(size_t count) {
-    mutex.lock();
     size_t i = 0;
-    for (; i < count && first != last; ++i) {
-      data[first] = T();
-      first = Next(first);
+    T value;
+    mutex.lock();
+    for (; i < count; ++i) {
+      if (Take(value, first, kEmpty).state == kReadEmpty) break;
       if (Next(next) == first) next = first;
     }
     mutex.unlock();
@@ -120,6 +148,23 @@ public:
   }
 
 private:
+  // Reads the one at an index and moves the index on.
+  SReadResult Take(T &value, size_t &index, eTake take) {
+    SReadResult result;
+    result.lengthBefore = Length();
+    result.positionBefore = Position();
+    if (index == last) {
+      result.state = kReadEmpty;
+    } else {
+      value = data[index];
+      if (take == kEmpty) data[index] = T();
+      index = Next(index);
+      result.state = kReadAll;
+    }
+    result.lengthAfter = Length();
+    result.positionAfter = Position();
+    return result;
+  }
   static size_t Next(size_t index) { return index + 1 == uCapacity + 1 ? 0 : index + 1; }
   size_t Length() const { return first <= last ? last - first : last - first + uCapacity + 1; }
   size_t Position() const { return first <= next ? next - first : next - first + uCapacity + 1; }

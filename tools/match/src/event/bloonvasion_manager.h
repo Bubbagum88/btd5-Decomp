@@ -46,7 +46,7 @@ public:
 
   CGameSystemPointers *systems;
   int64_t secondsPerDay;                            // +0x8
-  uint64_t cooldown;                                // +0x10, milliseconds between two tries
+  int64_t cooldown;                                 // +0x10, milliseconds between two tries
   std::vector<int> prizeRounds;                     // +0x18
   std::vector<std::string> prizes;                  // +0x30, of the last game when the app was closed before they were given
   long prizesPaid, prizesRounds;                    // +0x48

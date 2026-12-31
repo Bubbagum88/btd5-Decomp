@@ -244,7 +244,7 @@ tConnectionHandle CNetMgrImpl::Connect(const eRealtimeProtocol protocol, SNetwor
     const std::string standard = "ip-{}-{}-{}-{}.souparea.com";
     std::string pattern = standard;
     {
-      const json_spirit::mValue settings = CSkuSettings::Get()->GetValue("settings", false);
+      json_spirit::mValue settings = CSkuSettings::Get()->GetValue("settings", false);
       try {
         JSON_PropertyReader reader;
         reader.SetObject(settings.get_obj());
@@ -498,7 +498,7 @@ uint32_t CNetMgrImpl::CConnection::Receive() {
           CNetworkMessage message;
           while (NKMulti::V1::DecodeNextMessage(buffer, sizeof(buffer), buffered, message)) {
             message.time = GetTime() * 1000.0;
-            message.id = ++s_messageCount;
+            message.id = CNetworkMessage::NextId();
             if (delegate) {
               delegate->OnMessage(handle, message);
               ++messages;
@@ -704,7 +704,7 @@ void CNetMgrImpl::CConnection::Connect(tConnectionHandle, const boost::asio::ip:
   bool custom = true;
   float timeout = 5.0f;
   {
-    const json_spirit::mValue settings = CSkuSettings::Get()->GetValue("settings", false);
+    json_spirit::mValue settings = CSkuSettings::Get()->GetValue("settings", false);
     try {
       JSON_PropertyReader reader;
       reader.SetObject(settings.get_obj());

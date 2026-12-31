@@ -199,16 +199,43 @@ recursive mutex). A packet that isn't complete yet puts the read position back a
 
 | Kind | Bits | After the flags byte | Packed by |
 |---|---|---|---|
-| Handshake | 0 | version byte 2, u16 length, session (at most 0x200 bytes), then sequence and acknowledged unless bit 0x10 is set (a new session) | 0x809980 |
-| Reconnect | 1 | u32 sequence, u32 acknowledged | 0x809c2c |
+| Handshake | 0 | version byte 2, u16 length, session (at most 0x200 bytes), then sequence and acknowledged unless bit 0x10 is set (coming back after a lost connection) | 0x809980 |
+| Hang up | 1 | u32 sequence, u32 acknowledged | 0x809c2c |
 | Message | 2 | sequence and acknowledged unless bit 0x10 is set (unreliable), u16 length (1 to 0x8000), the data | 0x809e64, 0x809fbc |
 | Acknowledge | 3 | u32 acknowledged | 0x809d4c |
 
 Numbers are little endian. There is no end mark and no checksum in V2.
 
+## Connections of the newer network code (`CConnection` 0x76bb30-0x76d280, `CDeliveryQueue` 0x77a5e4-0x77bd10)
+
+Only V2 has a handshake. A KIWI or V1 connection sends as soon as something waits.
+
+| State | Name in the binary | Left when |
+|---|---|---|
+| 0 | Created | V2: at once, a server goes to 1, a client to 2 and sends its handshake |
+| 1 | WaitClientHandshake | handshake came: normal one to 3 and answer, one with bit 0x10 to 4 |
+| 2 | WaitServerHandshake | handshake came: 5. The handshake is sent again after 1 s |
+| 3 | WaitHandshakeAck | a message or an acknowledge came: 5. The handshake is sent again after 1 s |
+| 4 | WaitAdopt | the manager gives it the delivery queue of the lost connection (`Adopt` 0x76cf18): 3 and answer |
+| 5 | Active | |
+| 6 | WaitHangupAck | an acknowledge with the number of the hang-up came: 8. The hang-up is sent again after 1 s |
+| 7 | WaitSendHangupAck | |
+| 8 | HungUp | |
+| 9 | HungUpSaturated | set when the send ring (1024 packets) is full |
+
+* States 6 to 9 count as hung up. A client whose connection broke goes back to 2 with bit 0x10 set (`SendReconnectHandshake` 0x76c018),
+  only after a first handshake worked.
+* Numbers count bytes: a message's number is the number before it plus its length. The first one is `rand()`.
+* A sent message stays in the queue (1024 entries) until a number at or above its own is acknowledged. If nothing is acknowledged for
+  0.5 s (0x77b9bc), all of them are sent again.
+* A message whose number is not above the last one received is dropped and only acknowledged again. One that comes too early waits in a
+  second queue of 1024 until the ones before it are there (0x77b1f8).
+* Every message carries the last number received. An acknowledge of its own goes out only if nothing else waits (0x76c4a8).
+* A connection without numbers (unreliable) sends each message once and takes them in any order.
+
 ## Open
 
 * Type 41 (type only; the ally slider drops a pending entry) and the remaining field meanings.
 * `SSendingPlayerInfo` +0x50 and +0x54 (0 in the sender read here) and the names of the user fields behind +0x40..+0x48.
-* The newer connection code (`CConnectionManager`). Which of the two runs is a flag (0xbe87a1).
+* The manager of the newer connections (`CConnectionManager`). Which of the two runs is a flag (0xbe87a1).
 * What happens on the receiving side for a build the host rejects (+0x18 false).

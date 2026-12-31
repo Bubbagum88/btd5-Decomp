@@ -1335,7 +1335,7 @@ addr,name,level
 0x407e14,CBloonvasionManager::GetAllowedTowersForCurrentEvent,documented
 0x408098,CBloonvasionManager::GetRewardDataJSONFromString,documented
 0x408220,CBloonvasionManager::SetupSKUData,documented
-0x4085dc,bool JSON_PropertyReader::TryReadValue<unsigned long>,documented
+0x4085dc,bool JSON_PropertyReader::TryReadValue<long>,documented
 0x408794,CBloonvasionManager::GetSecondsLeft,documented
 0x4088b4,CBloonvasionManager::GetSecondsLeftToday,documented
 0x4088e4,CBloonvasionManager::GetSecondsToNextTry,documented
@@ -1351,8 +1351,8 @@ addr,name,level
 0x4097d0,CBloonvasionEventChangedEvent::~CBloonvasionEventChangedEvent,documented
 0x409810,CBloonvasionEventChangedEvent::~CBloonvasionEventChangedEvent,documented
 0x409864,CBloonvasionDayChangedEvent::~CBloonvasionDayChangedEvent,documented
-0x40a2e8,void JSON_PropertyReader::ReadValue<unsigned long>,documented
-0x40a434,bool GetValueFromObject<unsigned long>,documented
+0x40a2e8,void JSON_PropertyReader::ReadValue<long>,documented
+0x40a434,bool GetValueFromObject<long>,documented
 0x41a43c,CMixNMatchManager::CMixNMatchManager,documented
 0x41a4b4,CMixNMatchManager::~CMixNMatchManager,documented
 0x41a610,CMixNMatchManager::~CMixNMatchManager,documented
@@ -1951,7 +1951,47 @@ addr,name,level
 0x808c48,NKMulti::V1::Encode,documented
 0x808f24,NKMulti::V2::Read,documented
 0x809980,NKMulti::V2::EncodeHandshake,documented
-0x809c2c,NKMulti::V2::EncodeReconnect,documented
+0x809c2c,NKMulti::V2::EncodeHangUp,documented
 0x809d4c,NKMulti::V2::EncodeAcknowledge,documented
 0x809e64,NKMulti::V2::EncodeMessage,documented
 0x809fbc,NKMulti::V2::EncodeUnreliable,documented
+0x76bb30,CConnection::CConnection,documented
+0x76bd5c,CConnection::SetState,documented
+0x76bdf4,CConnection::SendHandshake,documented
+0x76bfc0,CRingBuffer<std::vector<unsigned char; std::allocator<unsigned char> >; 1024ul>::~CRingBuffer,documented
+0x76c018,CConnection::SendReconnectHandshake,documented
+0x76c0a0,CConnection::GetState,documented
+0x76c0b0,CConnection::SendHangUp,documented
+0x76c1b0,CConnection::IsReliable,documented
+0x76c1c0,CConnection::IsHungUp,documented
+0x76c1dc,CConnection::IsServer,documented
+0x76c1ec,CConnection::GetProtocol,documented
+0x76c1fc,CConnection::FlushSend,documented
+0x76cdac,NKMulti::V2::SPacket::~SPacket,documented
+0x76cdec,CConnection::Send,documented
+0x76cdfc,CConnection::Update,documented
+0x76ce8c,CConnection::HasOutgoing,documented
+0x76ceb8,CConnection::HangUp,documented
+0x76cf18,CConnection::Adopt,documented
+0x76d034,GetStateName,documented
+0x76d1b4,CDeliveryQueue::~CDeliveryQueue,documented
+0x77a5e4,CDeliveryQueue::CDeliveryQueue,documented
+0x77a7e8,CRingBuffer<CDeliveryQueue::SEntry; 1024ul>::~CRingBuffer,documented
+0x77a848,CDeliveryQueue::Send,documented
+0x77a9bc,CRingBuffer<CDeliveryQueue::SEntry; 1024ul>::WriteChecked,documented
+0x77aadc,CDeliveryQueue::GetNext,documented
+0x77ac84,CRingBuffer<CDeliveryQueue::SEntry; 1024ul>::ReadChecked,documented
+0x77adcc,CRingBuffer<CDeliveryQueue::SEntry; 1024ul>::Discard,documented
+0x77aee8,CDeliveryQueue::DropAcknowledged,documented
+0x77b064,CDeliveryQueue::Receive,documented
+0x77b45c,CDeliveryQueue::GetSent,documented
+0x77b530,CDeliveryQueue::TakeAcknowledge,documented
+0x77b620,CDeliveryQueue::GetWaiting,documented
+0x77b740,CDeliveryQueue::GetReceivedSequence,documented
+0x77b814,CDeliveryQueue::SetReceivedSequence,documented
+0x77b8e8,CDeliveryQueue::Acknowledge,documented
+0x77b9bc,CDeliveryQueue::Update,documented
+0x77bac4,CDeliveryQueue::HasOutgoing,documented
+0x77bbc0,CRingBuffer<CDeliveryQueue::SEntry; 1024ul>::Take,documented
+0x808d9c,NKMulti::V2::Read,documented
+0x808f9c,NKMulti::V2::Read,documented

@@ -8,11 +8,11 @@
 // MATCH 0x808b90 _ZN11CRingBufferIhLm65535EE7DiscardEm
 // MATCH 0x808c48 _ZN7NKMulti2V16EncodeERNSt6__ndk16vectorIhNS1_9allocatorIhEEEERK15CNetworkMessage
 // MATCH 0x808f24 _ZN7NKMulti2V24ReadERjR11CRingBufferIhLm65535EE
-// NEAR  0x808d9c _ZN7NKMulti2V24ReadERtR11CRingBufferIhLm65535EE
-// NEAR  0x808f9c _ZN7NKMulti2V24ReadERNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEjR11CRingBufferIhLm65535EE
+// MATCH 0x808d9c _ZN7NKMulti2V24ReadERtR11CRingBufferIhLm65535EE
+// MATCH 0x808f9c _ZN7NKMulti2V24ReadERNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEjR11CRingBufferIhLm65535EE
 // NEAR  0x8090e4 _ZN7NKMulti2V216DecodeNextPacketERNS0_7SPacketER11CRingBufferIhLm65535EE
 // MATCH 0x809980 _ZN7NKMulti2V215EncodeHandshakeERNSt6__ndk16vectorIhNS1_9allocatorIhEEEERKNS1_12basic_stringIcNS1_11char_traitsIcEENS3_IcEEEEjjj
-// MATCH 0x809c2c _ZN7NKMulti2V215EncodeReconnectERNSt6__ndk16vectorIhNS1_9allocatorIhEEEEjj
+// MATCH 0x809c2c _ZN7NKMulti2V212EncodeHangUpERNSt6__ndk16vectorIhNS1_9allocatorIhEEEEjj
 // MATCH 0x809d4c _ZN7NKMulti2V217EncodeAcknowledgeERNSt6__ndk16vectorIhNS1_9allocatorIhEEEEj
 // MATCH 0x809e64 _ZN7NKMulti2V213EncodeMessageERNSt6__ndk16vectorIhNS1_9allocatorIhEEEEjjRK15CNetworkMessage
 // MATCH 0x809fbc _ZN7NKMulti2V216EncodeUnreliableERNSt6__ndk16vectorIhNS1_9allocatorIhEEEERK15CNetworkMessage
@@ -201,7 +201,7 @@ SReadResult Read(uint32_t &value, tPacketReceiveBuffer &buffer) {
 }
 SReadResult Read(std::string &text, uint32_t length, tPacketReceiveBuffer &buffer) {
   SReadResult result;
-  text.assign(length, '\0');
+  text.resize(length, 0);
   for (size_t i = 0; i < length; ++i) {
     uint8_t value;
     result = buffer.ReadChecked(value);
@@ -235,8 +235,8 @@ bool DecodeNextPacket(SPacket &packet, tPacketReceiveBuffer &buffer) {
     return false;
   }
   bool reliable = true;
-  bool fresh = false;
-  int type = kReconnect;
+  bool reconnect = false;
+  int type = kHangUp;
   switch (flags & 3) {
     case kHandshake: {
       uint8_t version;
@@ -260,16 +260,16 @@ bool DecodeNextPacket(SPacket &packet, tPacketReceiveBuffer &buffer) {
       result = Read(session, length, buffer);
       STOP_UNLESS_READ(result, kReadEmpty)
       type = kHandshake;
-      fresh = flags >> 4 & 1;
+      reconnect = flags >> 4 & 1;
       break;
     }
-    case kReconnect: break;
+    case kHangUp: break;
     case kMessage: type = kMessage; reliable = (flags & 0x10) == 0; break;
     case kAcknowledge: type = kAcknowledge; break;
     default: return false;
   }
   uint32_t sequence = 0, acknowledged = 0;
-  if (type == kAcknowledge || (reliable && !fresh)) {
+  if (type == kAcknowledge || (reliable && !reconnect)) {
     if (type != kAcknowledge) {
       SReadResult result = Read(sequence, buffer);
       STOP_UNLESS_READ(result, kReadPartial)
@@ -305,15 +305,15 @@ bool DecodeNextPacket(SPacket &packet, tPacketReceiveBuffer &buffer) {
   }
   packet.type = type;
   packet.session = session;
-  packet.fresh = fresh;
+  packet.reconnect = reconnect;
   packet.reliable = reliable;
   packet.sequence = sequence;
   packet.acknowledged = acknowledged;
   return true;
 }
-void EncodeHandshake(std::vector<unsigned char> &packet, const std::string &session, unsigned fresh, uint32_t sequence, uint32_t acknowledged) {
+void EncodeHandshake(std::vector<unsigned char> &packet, const std::string &session, unsigned reconnect, uint32_t sequence, uint32_t acknowledged) {
   uint16_t length = session.length();
-  if (fresh == 1) {
+  if (reconnect == 1) {
     packet.resize(length + 9ul);
     uint8_t *to = &packet[0];
     memcpy(to, kStart, sizeof(kStart));
@@ -335,11 +335,11 @@ void EncodeHandshake(std::vector<unsigned char> &packet, const std::string &sess
     *(uint32_t *)(to + 4) = acknowledged;
   }
 }
-void EncodeReconnect(std::vector<unsigned char> &packet, uint32_t sequence, uint32_t acknowledged) {
+void EncodeHangUp(std::vector<unsigned char> &packet, uint32_t sequence, uint32_t acknowledged) {
   packet.resize(14);
   uint8_t *to = &packet[0];
   memcpy(to, kStart, sizeof(kStart));
-  to[5] = kReconnect;
+  to[5] = kHangUp;
   *(uint32_t *)(to + 6) = sequence;
   *(uint32_t *)(to + 10) = acknowledged;
 }

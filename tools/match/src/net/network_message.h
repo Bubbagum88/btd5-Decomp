@@ -3,11 +3,14 @@
 #include <string>
 #include <vector>
 
-static unsigned long s_messageCount;
-
 class CNetworkMessage {
 public:
-  CNetworkMessage() : id(0), written(0), read(0), time(0), failed(false), unknown39(false) { id = ++s_messageCount; }
+  CNetworkMessage() : id(0), written(0), read(0), time(0), failed(false), unknown39(false) { id = NextId(); }
+  unsigned GetSize() const { return data.size(); }
+  static unsigned long NextId() {
+    static unsigned long count = 0;                 // 0xb84258, one for the whole game
+    return ++count;
+  }
   virtual ~CNetworkMessage() {}
   // Takes the bytes of another message and reads them.
   virtual bool Decode(const CNetworkMessage &message) { return true; }
