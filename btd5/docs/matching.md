@@ -26,7 +26,7 @@ See `tools/match/flags.txt`.
 |---|---|
 | `-O3` | GetScaled 0x745b2c: return blocks are tail-duplicated (3-insn epilogue copied into each path). -O2 shares one epilogue. |
 | `-fno-strict-aliasing` | AABoundingBox2D(const CRect&) 0x745ae0: every load stays after the previous store, vptr store first. With TBAA clang hoists all loads. |
-| `-fvisibility=hidden` + hidden declarations | vtables and typeinfo of classes from other TUs are `adrp+add`, never GOT loads. `-fvisibility=hidden` alone still uses the GOT for undeclared-here typeinfo, so the build must hide declarations too (e.g. `#pragma GCC visibility push(hidden)` in a common header, or `-fvisibility` plus attributes). Assumption: the exact mechanism is unknown; the pragma reproduces it. |
+| `-fvisibility=hidden` | Own vtables are `adrp+add`. Vtables and typeinfo of classes from other files go through the GOT; LLD 14 relaxes the pairs that sit next to each other to `adrp+add`, and the ones that do not still load from the GOT (CReturnToSenderMovement::Start 0x592694, CGoToTargetMovement::Clone 0x58f470). So declarations are not hidden, and there is no `#pragma GCC visibility push(hidden)`. |
 | `-fomit-frame-pointer` | Non-leaf functions save `x30` without `x29` (`stp x30, x19`). |
 | `-ffp-contract=on` (clang 14 default) | Collision::CircleCircle 0x70c380 uses `fmadd` inside one expression. |
 | `-fPIC`, `-ffunction-sections` | Standard NDK flags; no counter-evidence. |

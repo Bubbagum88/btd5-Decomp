@@ -7,6 +7,12 @@
 // MATCH 0x58f4fc _ZN19CGoToTargetMovement5OnHitEP6CBloon
 // MATCH 0x58f6f8 _ZN19CGoToTargetMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
 // MATCH 0x58f750 _ZN19CGoToTargetMovement6UpdateERKf
+// MATCH 0x58fd54 _GLOBAL__sub_I_GoToTargetMovement.cpp
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/empty_string.h"
+#include "../constants/pixel_formats.h"
+#include "../constants/easing_names.h"
 #include "movement.h"
 
 CGoToTargetMovement::CGoToTargetMovement()

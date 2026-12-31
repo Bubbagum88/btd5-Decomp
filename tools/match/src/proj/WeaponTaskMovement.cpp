@@ -6,6 +6,16 @@
 // MATCH 0x5953b8 _ZN19CWeaponTaskMovement10LoseTargetEv
 // MATCH 0x5953bc _ZN19CWeaponTaskMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
 // MATCH 0x5953c4 _ZN19CWeaponTaskMovement6UpdateERKf
+// MATCH 0x595cfc _GLOBAL__sub_I_WeaponTaskMovement.cpp
+#include <boost/system/error_code.hpp>
+#include "../constants/pixel_formats.h"
+#include "../constants/log_channels.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
+#include "../constants/social_urls.h"
+#include "../constants/sound_names.h"
+#include "../constants/link_error.h"
+#include "../constants/link_names.h"
 #include "movement.h"
 
 CWeaponTaskMovement::CWeaponTaskMovement(const int &t) : task(0), type(t) {}

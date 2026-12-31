@@ -38,6 +38,12 @@
 // MATCH 0x58be24 _ZN12CBeeMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
 // MATCH 0x58bfc4 _ZN12CBeeMovement6UpdateERKf
 // MATCH 0x58c1c4 _ZN12CBeeMovement9GetTargetEv
+// MATCH 0x58c6a0 _GLOBAL__sub_I_BeeMovement.cpp
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/pixel_formats.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
 #include "movement.h"
 
 CBeeMovement::CBeeMovement()

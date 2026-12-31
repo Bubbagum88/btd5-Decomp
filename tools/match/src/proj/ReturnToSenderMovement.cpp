@@ -1,22 +1,4 @@
 // BTD5
-// MATCH 0x451098 _ZN9CObserverI17CBloonPoppedEventE7ReceiveEP6IEventPb
-// MATCH 0x4510d8 _ZN9CObserverI17CBloonPoppedEventE11ManagerGoneEv
-// MATCH 0x4510e0 _ZN9CObserverI17CBloonPoppedEventE2OnEPS0_
-// MATCH 0x4510e4 _ZN9CObserverI17CBloonPoppedEventED2Ev
-// MATCH 0x451120 _ZN9CObserverI17CBloonPoppedEventED0Ev
-// MATCH 0x45115c _ZN9CObserverI17CBloonPoppedEventE2OnEPS0_Pb
-// MATCH 0x4b4c0c _ZN9CObserverI18CBloonEscapedEventE7ReceiveEP6IEventPb
-// MATCH 0x4b4c4c _ZN9CObserverI18CBloonEscapedEventE11ManagerGoneEv
-// MATCH 0x4b4c54 _ZN9CObserverI18CBloonEscapedEventE2OnEPS0_
-// MATCH 0x4b4ca4 _ZN9CObserverI19CBloonUpgradedEventED2Ev
-// MATCH 0x4b4ce0 _ZN9CObserverI19CBloonUpgradedEventED0Ev
-// MATCH 0x4b4d1c _ZN9CObserverI19CBloonUpgradedEventE7ReceiveEP6IEventPb
-// MATCH 0x4b4d5c _ZN9CObserverI19CBloonUpgradedEventE11ManagerGoneEv
-// MATCH 0x4b4d64 _ZN9CObserverI19CBloonUpgradedEventE2OnEPS0_Pb
-// MATCH 0x4b4d70 _ZN9CObserverI19CBloonUpgradedEventE2OnEPS0_
-// MATCH 0x4b4d74 _ZN9CObserverI18CBloonEscapedEventED2Ev
-// MATCH 0x4b4db0 _ZN9CObserverI18CBloonEscapedEventED0Ev
-// MATCH 0x4b4dec _ZN9CObserverI18CBloonEscapedEventE2OnEPS0_Pb
 // MATCH 0x5923ac _ZN23CReturnToSenderMovementC2Ev
 // MATCH 0x592418 _ZN23CReturnToSenderMovementD2Ev
 // MATCH 0x5924b0 _ZThn24_N23CReturnToSenderMovementD1Ev
@@ -39,6 +21,12 @@
 // MATCH 0x5928bc _ZN23CReturnToSenderMovement6ReturnEv
 // MATCH 0x5929b8 _ZN23CReturnToSenderMovement6UpdateERKf
 // MATCH 0x592c7c _ZN23CReturnToSenderMovement9GetTargetEv
+// MATCH 0x593158 _GLOBAL__sub_I_ReturnToSenderMovement.cpp
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/empty_string.h"
+#include "../constants/pixel_formats.h"
+#include "../constants/easing_names.h"
 #include "movement.h"
 
 CReturnToSenderMovement::CReturnToSenderMovement()

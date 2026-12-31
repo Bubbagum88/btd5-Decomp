@@ -10,6 +10,13 @@
 // MATCH 0x59061c _ZN20CMotionCurveMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
 // MATCH 0x590744 _ZN20CMotionCurveMovement6UpdateERKf
 // MATCH 0x590964 _ZNSt6__ndk16vectorI12CBezierCurveNS_9allocatorIS1_EEE18__construct_at_endIPS1_EENS_9enable_ifIXsr27__is_cpp17_forward_iteratorIT_EE5valueEvE4typeES8_S8_m
+// MATCH 0x590ff8 _GLOBAL__sub_I_MotionCurveMovement.cpp
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/pixel_formats.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
+#include "../constants/social_urls.h"
 #include "movement.h"
 
 

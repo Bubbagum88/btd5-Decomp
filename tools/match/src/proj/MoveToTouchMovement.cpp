@@ -5,6 +5,12 @@
 // MATCH 0x591780 _ZNK20CMoveToTouchMovement5CloneEv
 // MATCH 0x5917c0 _ZN20CMoveToTouchMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
 // MATCH 0x591884 _ZN20CMoveToTouchMovement6UpdateERKf
+// MATCH 0x591e60 _GLOBAL__sub_I_MoveToTouchMovement.cpp
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/pixel_formats.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
 #include "movement.h"
 
 CMoveToTouchMovement::CMoveToTouchMovement()

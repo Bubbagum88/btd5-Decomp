@@ -5,6 +5,12 @@
 // MATCH 0x5936f8 _ZNK26CRotateAroundTowerMovement5CloneEv
 // MATCH 0x593738 _ZN26CRotateAroundTowerMovement5StartEP11CWeaponTaskP6CBloonR4Vec2S5_
 // MATCH 0x5937a4 _ZN26CRotateAroundTowerMovement6UpdateERKf
+// MATCH 0x593d5c _GLOBAL__sub_I_RotateAroundTowerMovement.cpp
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/pixel_formats.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
 #include "movement.h"
 
 Vec2 FromAngle(float degrees, float length);       // 0x879e34
