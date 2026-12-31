@@ -6159,3 +6159,10 @@ addr,name,level
 0x6dc050,CTrackCard::~CTrackCard,documented
 0x6dc090,CTrackCard::~CTrackCard,documented
 0x6dc0d8,CTrackCard::Update,documented
+0x3a9a20,CSocialLeaderboard::CSocialLeaderboard,documented
+0x3a9b94,CSocialLeaderboard::~CSocialLeaderboard,documented
+0x3a9c20,CSocialLeaderboard::~CSocialLeaderboard,documented
+0x3aa208,CSocialLeaderboard::ParseMapsJSON,documented
+0x3aa824,CSocialLeaderboard::ClearScores,documented
+0x3aa87c,CSocialLeaderboard::HttpComplete,documented
+0x3aabb0,CSocialLeaderboard::HttpFailed,documented
