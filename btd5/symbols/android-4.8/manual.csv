@@ -4275,8 +4275,6 @@ addr,name,level
 0x3927a0,CBloonsTD5Game::PurchaseCancelled,documented
 0x3927a4,CBloonsTD5Game::RestoreFailed,documented
 0x3927a8,CBloonsTD5Game::Unknown9,documented
-0x392744,CApp::DownloadMissingDLC,documented
-0x392774,CApp::SetRequiredDLCState,documented
 0x384acc,CBloonsTD5Game::Setup,documented
 0x38e544,CBloonsTD5Game::SetupLanguage,documented
 0x38ea8c,CBloonsTD5Game::SettingsLoaded,documented
