@@ -113,6 +113,7 @@ public:
   void AddMade();                                  // 0x7042a8
   CPath *MakePath();                               // 0x704454
 };
+struct STowerInfo;                                 // game_rules.h
 // Makes the towers. Only the parts that its users need are here, the loaders have the whole class.
 class CTowerFactoryBase {
 public:
@@ -122,4 +123,7 @@ public:
 class CTowerFactory : public CTowerFactoryBase, public CFlagStringConvertor {
 public:
   CBaseTower *Make(std::string file, int player);  // 0x3e2730
+  STowerInfo *GetInfoByType(unsigned long type);   // 0x390d24
+  unsigned long GetProVersion(unsigned long type);  // 0x3df134
+  bool HasProVersion(unsigned long type);          // 0x3def70
 };

@@ -67,6 +67,7 @@ public:
   Vec2 GetWorldPosition() const;            // 0x888134
   struct Vec3 GetTotalPosition() const;     // 0x361010, with the positions of its parents
   // Recomputes this object's matrix and its children's before the next use.
+  float GetScaledWidth() const { return halfSize.x * scale.x; }
   float GetScaledHeight() const { return halfSize.y * scale.y; }
   void SetVisible(bool v) { visible = v; }
   const struct Matrix &GetMatrix() const;   // 0x75bfcc

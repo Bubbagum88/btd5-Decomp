@@ -63,9 +63,9 @@ public:
 class CColouredQuad : public CRenderableColouredObject {
 public:
   CColouredQuad(Vec2 at, Vec2 size);           // 0x762194
-  void SetColour(const CColour &c, int corner);  // 0x76231c
+  void SetColour(const CRGBA &c, int corner);  // 0x76231c
 
-  CColour colours[5];                          // +0x20
+  CRGBA colours[5];                          // +0x20
 };
 
 std::string ToLower(const std::string &s);     // 0x83c6a8
