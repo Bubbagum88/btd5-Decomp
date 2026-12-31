@@ -36,6 +36,8 @@ struct Tower {
 struct TowerDefinition {
   char pad0[0x38];
   ObfuscatedUInt cost;         // +0x38
+  char pad48[8];
+  std::vector<ObfuscatedInt> upgradeCost[2];  // +0x50, one list per path
 };
 
 struct UpgradeLevel {

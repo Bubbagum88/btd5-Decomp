@@ -1,5 +1,6 @@
 // Makes the path modifiers of a track from its JSON.
 // MATCH 0x90cfcc _ZN20CPathModifierFactoryC2Ev
+// MATCH 0x90d65c _ZN20CPathModifierFactoryD2Ev
 // MATCH 0x90d0d8 _ZN20CPathModifierFactory27CreatePatternedPathModifierERKNSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEEb
 // MATCH 0x90d664 _ZNK20CPathModifierFactory6CreateERKNSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEEb
 // MATCH 0x90d8f8 _ZN22CPatternedPathModifierD2Ev
@@ -10,6 +11,7 @@
 #include "path_manager.h"
 
 CPathModifierFactory::CPathModifierFactory() { creators["pattern"] = CreatePatternedPathModifier; }
+CPathModifierFactory::~CPathModifierFactory() {}
 
 IPathModifier *const CPathModifierFactory::Create(const json_spirit::mObject &object, bool reversed) const {
   json_spirit::mObject::const_iterator type = object.find("type");

@@ -10,6 +10,10 @@ struct StatChange {
   StatChange() {}
   StatChange(float s, float a) : scale(s), add(a) {}
   float Apply(float v) const { return v * scale + add; }
+  void Set(const StatChange &o) {
+    scale = o.scale;
+    add = o.add;
+  }
   float scale, add;
 };
 struct OptionalBool {
@@ -35,12 +39,28 @@ struct SubtaskChange {
   SubtaskPath path;                   // +0x8
 };
 
+// Both OptionalBools of a modifier.
+struct ModifierFlags {
+  char changesCamo, camo, changesPopAll, popAll;
+};
+
 struct TowerModifier {
   TowerModifier();                    // 0x87d4a0
   TowerModifier &operator=(const TowerModifier &o);  // 0x6f06ec
   ~TowerModifier();                   // 0x87d534
   bool Matches(int slot) const;
   bool SubtaskEnabled(const bool &v, int slot, const SubtaskPath &path) const;  // 0x87dfac
+  // What the modifier makes of a value.
+  float Cost(const float &v) const;                 // 0x87dcb0
+  float TargetRange(const float &v, int slot) const;  // 0x87dd18
+  float FireDelay(const float &v) const;            // 0x87dd8c
+  float Cooldown(const float &v, int slot) const;   // 0x87ddf4
+  float AbilityCooldown(const float &v) const;      // 0x87de68
+  float PoppingPower(const float &v, int slot) const;  // 0x87ded0
+  float CashPerPop(const float &v) const;           // 0x87df44
+  ModifierFlags GetFlags() const { return reinterpret_cast<const ModifierFlags &>(canTargetCamo); }
+  const ModifierFlags &Flags() const { return reinterpret_cast<const ModifierFlags &>(canTargetCamo); }
+  ModifierFlags &Flags() { return reinterpret_cast<ModifierFlags &>(canTargetCamo); }
 
   int pad0;
   StatChange cost;                  // +0x4
@@ -89,7 +109,9 @@ struct TowerModifier {
   unsigned upgradeMask;               // +0x14c
   unsigned long slotMask;             // +0x150
   class CCompoundSprite *sprite;      // +0x158, on the tower
-  unsigned long unknown160[3];
+  class CCompoundSprite *base;        // +0x160, below the tower
+  unsigned long slotsOn;              // +0x168, bit per weapon slot
+  unsigned long slotsOff;             // +0x170
   std::vector<SubtaskChange> enabledSubtasks;   // +0x178
   std::vector<SubtaskChange> disabledSubtasks;  // +0x190
   const Tower *tower;                 // +0x1a8, null = any tower
@@ -146,11 +168,15 @@ public:
   int SelfTargetMode(const int &mode) const;
   bool CanTargetCamo(const bool &v) const;
   bool CanPopAllBloons(const bool &v) const;
-  float Range(const float &v) const;  // 0x880608
+  float Footprint(const float &v) const;  // 0x880608
 
+  // The last list and modifier that has one wins.
+  class CCompoundSprite *GetSprite(class CCompoundSprite *s) const;  // 0x880038
+  class CCompoundSprite *GetBase(class CCompoundSprite *s) const;    // 0x880110, drawn below the tower
+  bool SkipsFirstFrame(const bool &v) const;         // 0x8801e8
   void Prepare();                     // 0x8813b4, empty
   TowerModifiers();                   // 0x87e230
 
   std::vector<std::vector<TowerModifier> > lists;
-  void *unknown18;
+  class CBaseTower *tower;            // +0x18
 };

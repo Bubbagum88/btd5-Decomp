@@ -75,14 +75,17 @@ public:
 };
 class CTowerRemovedEvent : public IEvent {
 public:
+  CTowerRemovedEvent(CBaseTower *t) : tower(t) {}
   CBaseTower *tower;
 };
 class CTowerSpawnedEvent : public IEvent {
 public:
+  CTowerSpawnedEvent(CBaseTower *t) : tower(t) {}
   CBaseTower *tower;
 };
 class CTowerUpgradedEvent : public IEvent {
 public:
+  CTowerUpgradedEvent(CBaseTower *t) : tower(t) {}
   CBaseTower *tower;
 };
 class CTowerMovedEvent : public IEvent {
@@ -102,6 +105,22 @@ public:
 class CBloonLeftStoreEvent : public CBaseBloonEvent {
 public:
   CBloonLeftStoreEvent(CBloon *b) : CBaseBloonEvent(b) {}
+};
+// Shows a hint. What the numbers mean isn't traced.
+class CPopupEvent : public IEvent {
+public:
+  CPopupEvent(int k) : kind(k) {}
+  int kind;                   // +0x8
+};
+class CTipPopupEvent : public CPopupEvent {
+public:
+  CTipPopupEvent(int k, int t) : CPopupEvent(k), tip(t) {}
+  int tip;                    // +0xc
+};
+class CLostGameEvent : public IEvent {
+public:
+  CLostGameEvent(int a, int b, int c, int d, int e) : unknown8(a), unknownc(b), unknown10(c), unknown14(d), unknown18(e) {}
+  int unknown8, unknownc, unknown10, unknown14, unknown18;
 };
 class CRoundStartedEvent;     // game_event.h has the members
 class CRoundEndedEvent : public IEvent {

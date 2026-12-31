@@ -39,8 +39,8 @@ public:
   virtual void vf31();
   virtual void vf32();
   virtual const Vec2 &GetPosition() const;
-  virtual void vf34();
-  virtual void vf35();
+  virtual const float &GetX() const;
+  virtual const float &GetY() const;
   virtual void vf36();
   virtual void vf37();
   virtual void vf38();

@@ -39,7 +39,7 @@ void CVacStatusEffect::OnApply() {
   }
   offset = bloon->GetPosition() - tower->GetPosition();
   offset.Normalise();
-  float k = 2 * tower->modifiers.Range(tower->range);
+  float k = 2 * tower->modifiers.Footprint(tower->radius);
   offset = Vec2(k * offset.x, k * offset.y);
   CObserver<CBloonPoppedEvent>::Observe(tower->systems->events);
   CObserver<CTowerRemovedEvent>::Observe(tower->systems->events);

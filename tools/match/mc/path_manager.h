@@ -80,6 +80,7 @@ private:
 class CPathModifierFactory {
 public:
   CPathModifierFactory();                                                              // 0x90cfcc
+  ~CPathModifierFactory();                                                             // 0x90d65c
   IPathModifier *const Create(const json_spirit::mObject &object, bool reversed) const;  // 0x90d664
   static IPathModifier *const CreatePatternedPathModifier(const json_spirit::mObject &object, bool reversed);  // 0x90d0d8
 

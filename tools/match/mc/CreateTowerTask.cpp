@@ -49,7 +49,7 @@ void CCreateTowerTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
     made->MoveTo(Vec2(x, y));
     made->SetShadow(CColour(0, 0, 0, 64));
     made->side = tower->side;
-    if (!made->made.empty()) systems->placed->AddMade();
+    if (!made->made.empty()) systems->aircraft->AddMade();
     made->PlaceMade();
     if (!made->made.empty()) {
       std::vector<CBaseTower *> &children = made->made;
@@ -76,7 +76,7 @@ void CCreateTowerTask::Fire(CBloon *bloon, Vec2 at, Vec2 direction) {
     if (systems->track->unknown580) made->unknown125 = false;
     if (hasDuration) made->duration = duration;
     Observe(systems->events);
-    towers->Add(made);
+    towers->AddLater(made);
     towers->changed = true;
     CWeaponFactory *weapons = systems->weapons;
     std::vector<CWeaponTask *> tasks;
