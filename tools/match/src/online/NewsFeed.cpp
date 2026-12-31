@@ -4,6 +4,8 @@
 // MATCH 0x3a4b10 _ZN5boost11unique_lockINS_5mutexEED2Ev
 // MATCH 0x3a5220 _ZN9CNewsFeed20AddEventDataFromJSONENSt6__ndk13mapINS0_12basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEN11json_spirit10Value_implINS8_10Config_mapIS7_EEEENS0_4lessIS7_EENS5_INS0_4pairIKS7_SC_EEEEEES7_S7_
 // MATCH 0x3a5f24 _ZN9CNewsFeed7AddItemEP9SNewsItemRNSt6__ndk14listIS1_NS2_9allocatorIS1_EEEE
+// NEAR  0x3a682c _ZN9CNewsFeed14GetTexturePathERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x3a694c _ZN9CNewsFeed9LoadImageEP10SNewsImageRKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEE
 // MATCH 0x3a6bf8 _ZL7IsNewerP9SNewsItemS0_
 // MATCH 0x3a6c40 _ZN9CNewsFeed7GetNewsEv
 // MATCH 0x3a73c0 _ZN5boost6system12system_errorD0Ev
@@ -29,12 +31,21 @@
 // MATCH 0x3a88ec _ZN5boost10lock_errorD0Ev
 // MATCH 0x3a8928 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEEC1ERKS5_NS5_9clone_tagE
 // MATCH 0x3a8a2c _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_10lock_errorEEEEC1ERKS5_
+// NEAR  0x3a8b10 _ZN5boost9algorithm6detail20transform_range_copyINSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_NS1_9to_lowerFIcEEEET_RKT0_T1_
 // MATCH 0x3a8c9c _ZNSt6__ndk14listIP9SNewsItemNS_9allocatorIS2_EEE6__sortIPFbS2_S2_EEENS_15__list_iteratorIS2_PvEESB_SB_mRT_
 // MATCH 0x3a8ec0 _ZNSt6__ndk14listIP9SNewsItemNS_9allocatorIS2_EEE6insertINS_21__list_const_iteratorIS2_PvEEEENS_15__list_iteratorIS2_S8_EES9_T_SC_PNS_9enable_ifIXsr25__is_cpp17_input_iteratorISC_EE5valueEvE4typeE
 #include "news_feed.h"
-#include "../net/assert_reporter.h"
+#include "../proj/assert_reporter.h"
+#include "../proj/renderable.h"
+#include <boost/algorithm/string/case_conv.hpp>
+
+std::string ReplaceAll(const std::string &s, const std::string &from, const std::string &to);  // 0x83c254
+std::string GetQualityName(const eTextureSize &quality);                                        // 0x8460b8
 
 #define SOURCE "Game/NewsFeed.cpp"
+#define REPORT(line, ...) NKAssertReporter::Instance().Report(SOURCE, __PRETTY_FUNCTION__, line, __VA_ARGS__)
+
+static const Vec2 imageSize(164, 52);
 
 bool CNewsFeed::AddEventDataFromJSON(json_spirit::mObject object, std::string event, std::string type) {
   SNewsItem *item = new SNewsItem;
@@ -76,4 +87,24 @@ tNewsItemList CNewsFeed::GetNews() {
   tNewsItemList all;
   all = news;
   return all;
+}
+
+std::string CNewsFeed::GetTexturePath(const std::string &path) {
+  std::string res = boost::to_lower_copy(GetQualityName(CTextureManager::GetQuality()));
+  return ReplaceAll(path, "{{RES}}", res);
+}
+
+void CNewsFeed::LoadImage(SNewsImage *image, const std::string &folder) {
+  image->texture = textures->GetTexture(image->name);
+  if (!image->texture) {
+    if (textures->FindSize(folder, image->name, (eTextureType)0, *(CFilePolicy *)((char *)files + 0x20)))
+      image->texture = textures->AddTexture(folder, image->name, (eTextureType)0, false);
+  }
+  if (image->texture) {
+    image->frame = new SSpriteInfo(CreateSpriteInfo(1, 1, imageSize.x - 2, imageSize.y - 2, Vec2(1, 1), Vec2(0, 0), Vec2(0, 0),
+                                                    imageSize.x, imageSize.y));
+    image->frame->texture = image->texture;
+  } else {
+    image->frame = NULL;
+  }
 }
