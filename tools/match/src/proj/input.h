@@ -44,6 +44,12 @@ public:
   virtual float GetValue(unsigned button) = 0;
   virtual int GetState(unsigned button) = 0;
   static IGameController *Create();                                  // 0x7afe90
+  void SetEvents(class CEventManager *e) { events = e; }
+
+protected:
+  bool unknown8;
+  int unknownc;
+  class CEventManager *events;                                       // +0x10
 };
 
 class CInput {
@@ -78,6 +84,8 @@ public:
   bool IsHeld(unsigned touch, float force, float seconds) const;     // 0x7afd68
 
   static bool reportsEnd;                                            // 0xbe7fa8
+  IGameController *GetController() const { return controller; }
+
 private:
   typedef std::list<IInputListener *> Listeners;
   int FindTouch(void *handle) const {

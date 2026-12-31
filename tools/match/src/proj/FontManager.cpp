@@ -1,7 +1,6 @@
 // BTD5
 // MATCH 0x79d02c __cxx_global_array_dtor
 // MATCH 0x79d150 __cxx_global_array_dtor.23
-// MATCH 0x363b6c _ZN5boost10shared_ptrI5CFontED2Ev
 // MATCH 0x79d920 _ZN5boost10shared_ptrI13IFontImporterED2Ev
 // MATCH 0x79d980 _ZN5boost10shared_ptrI16CXmlFontImporterED2Ev
 // MATCH 0x79f608 _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEN5boost10shared_ptrIK15SFontDefinitionEEEENS_19__map_value_compareIS7_SD_NS_4lessIS7_EELb1EEENS5_ISD_EEE7destroyEPNS_11__tree_nodeISD_PvEE

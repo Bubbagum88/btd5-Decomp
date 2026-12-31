@@ -42,7 +42,6 @@
 // MATCH 0x87ce34 _ZL15SearchLibrariesP9lua_State
 // MATCH 0x880d5c _ZL7ConvertI23CBasePositionableObjectEPS0_Pv
 // MATCH 0x37f310 _ZNSt6__ndk13mapINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEN11json_spirit10Value_implINS7_10Config_mapIS6_EEEENS_4lessIS6_EENS4_INS_4pairIKS6_SB_EEEEEC2ERKSI_
-// MATCH 0x4c96b0 _ZNK23CBasePositionableObject17GetTotalPosition2Ev
 // MATCH 0x87c214 _Z16OpenLuaLibrariesP9lua_State
 // MATCH 0x87c360 _ZL17luaopen_animationP9lua_State
 // MATCH 0x87c558 _ZL19luaopen_transitionsP9lua_State

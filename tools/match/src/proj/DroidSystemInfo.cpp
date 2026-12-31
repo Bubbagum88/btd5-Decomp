@@ -23,9 +23,9 @@
 // MATCH 0x77d370 _Z13SetThreadNamePKc
 // MATCH 0x77d388 _Z12GetProxyHostv
 // MATCH 0x77d390 _Z12GetProxyPortv
-// MATCH 0x77d398 _Z9GetCount1RKNSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEE
-// MATCH 0x77d3b4 _Z9GetCount2RKNSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEE
-// MATCH 0x77d3d0 _Z9GetCount3RKNSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEE
+// MATCH 0x77d398 _Z9GetCount1NSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEE
+// MATCH 0x77d3b4 _Z9GetCount2NSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEE
+// MATCH 0x77d3d0 _Z9GetCount3NSt6__ndk16vectorINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEEEPv
 #include <pthread.h>
 #include <sys/system_properties.h>
 #include <time.h>
@@ -183,6 +183,6 @@ int GetPlatform() { return 0x30; }
 void SetThreadName(const char *name) { pthread_setname_np(pthread_self(), name); }
 std::string GetProxyHost() { return ""; }
 int GetProxyPort() { return -1; }
-int GetCount1(const std::vector<std::string> &v) { return v.size(); }
-int GetCount2(const std::vector<std::string> &v) { return v.size(); }
-int GetCount3(const std::vector<std::string> &v) { return v.size(); }
+int GetCount1(std::vector<std::string> v) { return v.size(); }
+int GetCount2(std::vector<std::string> v) { return v.size(); }
+int GetCount3(std::vector<std::string> v, void *unused) { return v.size(); }

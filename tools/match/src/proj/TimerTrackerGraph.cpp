@@ -1,6 +1,5 @@
 // BTD5
 // MATCH 0x85b53c __cxx_global_array_dtor
-// MATCH 0x42fcac _ZNSt6__ndk16__treeINS_12__value_typeINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEjEENS_19__map_value_compareIS7_S8_NS_4lessIS7_EELb1EEENS5_IS8_EEE7destroyEPNS_11__tree_nodeIS8_PvEE
 // MATCH 0x85b660 _GLOBAL__sub_I_TimerTrackerGraph.cpp
 // MATCH 0x85b7c0 _ZN18CTimerTrackerGraphC2ERKN5boost10shared_ptrI13CTimerTrackerEE
 // MATCH 0x85b898 _ZN18CTimerTrackerGraphD2Ev

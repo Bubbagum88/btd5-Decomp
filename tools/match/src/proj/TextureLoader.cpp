@@ -1,14 +1,7 @@
 // BTD5
 // MATCH 0x8463bc __cxx_global_array_dtor
 // MATCH 0x8464e0 __cxx_global_array_dtor.25
-// MATCH 0x3e74d4 _ZN5boost23enable_shared_from_thisINS_6detail16thread_data_baseEED2Ev
 // MATCH 0x3a4b10 _ZN5boost11unique_lockINS_5mutexEED2Ev
-// MATCH 0x3e4114 _ZN5boost10shared_ptrINS_6detail16thread_data_baseEED2Ev
-// MATCH 0x3e7160 _ZN5boost6detail16thread_data_baseC2Ev
-// MATCH 0x3e72f8 _ZN5boost6detail16thread_data_base25notify_all_at_thread_exitEPNS_18condition_variableEPNS_5mutexE
-// MATCH 0x3e7400 _ZN5boost18condition_variableC2Ev
-// MATCH 0x3e7498 _ZN5boost18condition_variableD2Ev
-// MATCH 0x3e772c _ZN5boost21thread_resource_errorC2Ev
 // MATCH 0x846604 _GLOBAL__sub_I_TextureLoader.cpp
 // MATCH 0x846884 _ZN14CTextureLoaderC2EP11CBaseFileIO
 // MATCH 0x846984 _ZN5boost10shared_ptrINS_6threadEED2Ev

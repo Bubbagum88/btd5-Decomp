@@ -10,7 +10,6 @@
 // MATCH 0x363bd8 _ZN11CBaseScreen8screen14Ev
 // MATCH 0x363bdc _ZN11CBaseScreen8DrawLastEv
 // MATCH 0x36e19c _ZN11CBaseScreen11UpdateInputERKf
-// MATCH 0x59b320 _ZN11CBaseScreen4DrawEv
 // MATCH 0x82dca8 _ZN14CScreenManagerD2Ev
 // MATCH 0x82dcc4 _ZThn344_N14CScreenManagerD1Ev
 // MATCH 0x82dcdc _ZN14CScreenManagerD0Ev

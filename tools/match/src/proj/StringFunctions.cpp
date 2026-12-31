@@ -1,6 +1,4 @@
 // BTD5
-// MATCH 0x37739c _ZN12StringHelper6FormatIjEENSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES7_T_
-// MATCH 0x4ae1c0 _ZN12StringHelper6FormatIjPKcEENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_T_T0_
 // MATCH 0x83c254 _Z7ReplaceRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEES7_S7_
 // MATCH 0x83c58c _Z9IsNewlinej
 // MATCH 0x83c598 _Z5IsTabj

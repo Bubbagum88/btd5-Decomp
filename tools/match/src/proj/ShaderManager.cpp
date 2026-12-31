@@ -1,12 +1,5 @@
 // BTD5
 // MATCH 0x82f424 __cxx_global_array_dtor.49
-// MATCH 0x3655dc _ZN5boost15throw_exceptionINS_2io17bad_format_stringEEEvRKT_
-// MATCH 0x366cb0 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_2io17bad_format_stringEEEEC1ERKS6_
-// MATCH 0x36745c _ZN5boost15throw_exceptionINS_2io12too_few_argsEEEvRKT_
-// MATCH 0x367a54 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_2io12too_few_argsEEEEC1ERKS6_
-// MATCH 0x367d54 _ZN5boost15throw_exceptionINS_2io13too_many_argsEEEvRKT_
-// MATCH 0x368b40 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_2io13too_many_argsEEEEC1ERKS6_
-// MATCH 0x369028 _ZN5boost16base_from_memberINS_10shared_ptrINS_2io18basic_altstringbufIcNSt6__ndk111char_traitsIcEENS4_9allocatorIcEEEEEELi0EED2Ev
 // MATCH 0x82ef50 __cxx_global_array_dtor
 // MATCH 0x82f074 __cxx_global_array_dtor.23
 // MATCH 0x82f198 __cxx_global_array_dtor.45
