@@ -203,7 +203,12 @@ void generate_draw_vertices(const boost::shared_ptr<CFont> &font, const Vec2 &at
       left = -left;
       break;
     default:
-      NKAssertReporter::Instance().Report("Graphics/Font/TextObject.cpp", __PRETTY_FUNCTION__, 0x87,
+      NKAssertReporter::Instance().Report("Graphics/Font/TextObject.cpp",
+                                          "void generate_draw_vertices(const boost::shared_ptr<CFont> &, const CVec2 &, const "
+                                          "SPRITE_ALIGNMENT, const STextLine &, const CVec2 &, const int32, const f32, "
+                                          "STexturedVertex *const, uint32 &, const bool, "
+                                          "std::vector<CTextObject::SCharRenderInfo> &)",
+                                          0x87,
                                           "Unhandled horizontal alignment '%d'", alignment);
   }
   fromX += lineAt.x;
