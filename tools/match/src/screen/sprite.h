@@ -30,7 +30,8 @@ public:
   virtual void SetDepth(float z);                // slot 23
   V(24)
   virtual void SetAngle(float a);                // slot 25
-  V(26) V(27) V(28) V(29) V(30)
+  virtual void SetSize(Vec2 size);               // slot 26
+  V(27) V(28) V(29) V(30)
   virtual void SetAnchor(int h, int v);          // slot 31
 #undef V
   void SetParent(CBasePositionableObject *o);    // 0x75c390

@@ -26,6 +26,7 @@ template <> inline CTrackingEvent &CTrackingEvent::Add(const std::string &key, u
 class CTracking {
 public:
   static CTracking *Get();                                                                  // 0x770200
+  void Flush();                                                                             // 0x770868, name is a guess
   void Begin(std::string name, const std::map<std::string, std::string> &values);  // 0x7709dc, name is a guess
   void Log(std::string name, const std::map<std::string, std::string> &values);  // 0x770a50
   void Log(const std::string &name, const std::string &value);                            // 0x770ac4

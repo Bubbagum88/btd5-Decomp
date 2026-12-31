@@ -38,6 +38,7 @@ public:
   void Subscribe(IObserver *observer, const std::type_info &type);    // 0x799164
   void Unsubscribe(IObserver *observer, const std::type_info &type);  // 0x7995fc
   void Dispatch(IEvent *event);                                       // 0x799920
+  void Update();                                                      // 0x799d8c, name is a guess
 };
 
 template <class T> class CObserver : public IObserver {
