@@ -114,6 +114,7 @@ public:
   bool announced;                     // +0xf1, as a manual weapon
   int mostAmmo;                       // +0xf4, below 0 = no limit
   int ammo;                           // +0xf8
+  bool IsOutOfAmmo() const { return mostAmmo > 0 && ammo == 0; }
   CCompoundSprite *sprite;            // +0x100
   bool animatesParts;                 // +0x108
   bool playing;                       // +0x109

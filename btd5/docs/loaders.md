@@ -138,3 +138,29 @@ Rules are in `mechanics/placement.md` and `mechanics/terrain.md`; the matched so
   crucible users in `CrucibleRangeCheck` and is refused at `CrucibleLimit`. Partly on water is refused.
 - `LoadDefinition` 0x457020 catches a wrong path name and falls back to the first path.
 - NEAR: `IsOutside` 0x4569b4 and a circle test of `CCircleMapMaskModifier` (0x555b3c), registers only.
+
+## Saved battle (`CGameProfile`, 0x45e948-0x472fb4)
+
+`CGameProfile` holds the state of the battle outside the map: cash, lives, round, free towers, event battles. `Save` (0x465c08)
+writes it with the towers as JSON to `Game.save`, `Odyssey.save` (type 4) or `Bloonvasion.save` (type 6). Source:
+`tools/match/src/loaders/GameProfile.cpp`. Keys come from the code; fields without a key have made-up names.
+
+| Offset | Key | Offset | Key |
+|---|---|---|---|
+| +0x30, +0x48 | MissionId, MissionLocId | +0xf1, +0xf2 | FastTrackEnabled, ReverseEnabled |
+| +0x60 | Level | +0xf3, +0xf4, +0xf8 | ClassicEnabled, Mastery, MasteryLevel |
+| +0x78 | GameType | +0x100, +0x118, +0x11c | CollectibleEventID, Reward, StartDay |
+| +0x80 | Mode (4 = none) | +0x120 to +0x160 | BloonHunt event: ID, Type, Round, Index, MMAward, MMRange, AgentAward, RespawnTime, Rules |
+| +0x84 | Difficulty (4 = none) | +0x178 | UsedBloonScrambler |
+| +0x88 | AllowedTowers | +0x180, +0x188 | Preferred Monkey event, its reward conditions met |
+| +0x90, +0x98 | Health, Money | +0x190 | Monkey Team event |
+| +0xa0 | CurrentRound | +0x198, +0x1a0 | The Crucible event, MixNMatch event |
+
+- Game types: 0 Standard, 1 Random, 2 Special, 3 Challenge, 4 Odyssey, 5 Boss, 6 Bloonvasion, 7 The Crucible, 8 MixNMatch.
+- +0x7c is the map's difficulty from `tracklist.json` (5 = not known).
+- Tower fields: +0x135 CanBeSold, +0x137 CanUpgradeInMenu, +0x18c Age, +0x2ee IsInCrucible.
+- `BirdCount` is the number of weapons with a limit on ammo and none left. Banked money, bushes and creepers are saved from the
+  first weapon of types 0x6b, 0xa2/0xa3 and 0xa4.
+- `GetUsableTower`: a multiplier (+0x70 of the round's rules) above 0.5 turns towers into their Pro version. Otherwise a Pro
+  tower falls back to the normal one while its XP is below the first upgrade level.
+- A save that takes longer than 5 s sends a "slowSave" analytics event.

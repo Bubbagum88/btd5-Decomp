@@ -1,5 +1,6 @@
 // The list of systems that the game screen hands to everything it makes. The class name is in the binary, members are ours.
 #pragma once
+#include <string>
 
 class CTextureManager;
 class CBloonManager;
@@ -10,18 +11,28 @@ class CFileSystem;
 class CTowerFactory;
 class CBloonFactory;
 class CTowerUnlocks;
-class CTowerInventory;
+class CGameProfile;
+class CMap;
 
 struct RewardSettings {
   char pad0[0x2c];
   bool normalRewards;          // +0x2c, without it the rewards are doubled
 };
 
+// Names are ours.
+struct SAppInfo {
+  char pad0[0x11c];
+  int version;                 // +0x11c, 10000 * major + 100 * minor + patch
+  std::string versionName;
+};
+
 class CGameSystemPointers {
 public:
   char pad0[8];
   CTextureManager *textures;   // +0x8
-  char pad10[0x20];
+  char pad10[0x10];
+  SAppInfo *app;               // +0x20
+  char pad28[8];
   CFileSystem *files;          // +0x30
   char pad38[0x20];
   RewardSettings *settings;      // +0x58
@@ -37,6 +48,7 @@ public:
   CBloonFactory *bloonFactory; // +0x150
   char pad158[0x28];
   CTowerUnlocks *unlocks;      // +0x180
-  CTowerInventory *inventory;  // +0x188
+  CGameProfile *gameProfile;  // +0x188
   CGameRules *rules;           // +0x190
+  CMap *map;                   // +0x198
 };
