@@ -156,6 +156,8 @@ public:
     if (parent && !parent->IsSeen()) return false;
     return visible;
   }
+  const Vec2 &GetScale() const { return scale; }
+  void SetAnchorAt(const Vec2 &v) { anchorAt = v; }
   void SetPosition(float x, float y) {
     position.x = x;
     position.y = y;
@@ -176,9 +178,10 @@ public:
   Vec2 size;                 // +0x3c
   Vec2 halfSize;             // +0x44
 protected:
-  Vec2 unknown4c;
-private:
+  Vec2 anchorAt;              // +0x4c, for anchors of kind 5
+protected:
   Matrix matrix;             // +0x54
+public:
   bool moved;                // +0x94
   bool alwaysMoves;          // +0x95
 protected:

@@ -1,9 +1,6 @@
 // BTD5
 // MATCH 0x836264 _ZNSt6__ndk13setIPvNS_4lessIS1_EENS_9allocatorIS1_EEED2Ev
 // MATCH 0x836f38 _ZNSt6__ndk16__treeIPvNS_4lessIS1_EENS_9allocatorIS1_EEE7destroyEPNS_11__tree_nodeIS1_S1_EE
-// MATCH 0x36a0b4 _ZNK23CBasePositionableObject6IsSeenEv
-// MATCH 0x36cb44 _ZN24CRenderableTextureObject7HitTestE4Vec2f
-// MATCH 0x36cdb4 _ZN7CSprite9GetSpriteEv
 // MATCH 0x8360dc _GLOBAL__sub_I_Sprite.cpp
 // MATCH 0x83637c _ZN7CSprite9SetSpriteEP11SSpriteInfob
 // MATCH 0x836544 _ZN7CSpriteD2Ev

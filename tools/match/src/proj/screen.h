@@ -1,9 +1,27 @@
 // The screen and the scale of the game on it. Class name is in the binary, member names are ours.
 #pragma once
+#include <string>
 
 class CScreen {
 public:
+  CScreen()
+      : unknown0(480), unknown4(320), unknown8(480), unknownc(320), unknown14(16.0f / 9), unknown18(4.0f / 3), unknown1c(1.43f),
+        unknown20(4.0f / 3), unknown24(7), unknown28(0), unknown2c(1), scale(1), unknown34(1), unknown38(1), unknown3c(0),
+        unknown4c(512), unknown50(0), unknown54(0), unknown58(0), unknown5c(0), unknown60(false) {}
   static CScreen *Instance();   // 0x7a4e2c
-  char pad0[0x30];
+
+  int unknown0, unknown4, unknown8, unknownc;
+  int unknown10;
+  float unknown14, unknown18, unknown1c, unknown20;
+  float unknown24;
+  int unknown28;
+  float unknown2c;
   float scale;                  // +0x30, pixels of the screen per pixel of the game
+  float unknown34, unknown38;
+  int unknown3c;
+  int unknown40[3];
+  int unknown4c;
+  int unknown50, unknown54;
+  int unknown58, unknown5c;
+  bool unknown60;
 };

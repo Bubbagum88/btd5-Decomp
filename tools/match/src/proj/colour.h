@@ -29,6 +29,7 @@ struct CColour {
 
 struct SFloatColour {
   SFloatColour() : r(1), g(1), b(1), a(1) {}
+  SFloatColour(const CColour &c) : r(c.colour.r / 255.0f), g(c.colour.g / 255.0f), b(c.colour.b / 255.0f), a(c.colour.a / 255.0f) {}
   SFloatColour operator*(const SFloatColour &o) const {
     SFloatColour c;
     c.r = r * o.r;

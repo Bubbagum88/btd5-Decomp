@@ -32,7 +32,7 @@
 int CBasePositionableObject::matrixCount = 0;
 
 CBasePositionableObject::CBasePositionableObject()
-    : visible(true), unknown19(false), parent(0), unknown38(false), size(0, 0), halfSize(0, 0), unknown4c(0, 0),
+    : visible(true), unknown19(false), parent(0), unknown38(false), size(0, 0), halfSize(0, 0), anchorAt(0, 0),
       matrix(true), moved(true), alwaysMoves(false), anchor(0), anchorY(0), id(0), kind(9), onDelete(0),
       position(0, 0, 0), angle(0), scale(1, 1) {}
 

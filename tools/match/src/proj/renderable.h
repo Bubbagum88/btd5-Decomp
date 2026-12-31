@@ -11,6 +11,8 @@ size_t HashString(const char *s, unsigned basis, unsigned prime);  // 0x83d424
 
 struct CTexture {
   void Load(bool now);                 // 0x82993c
+  char pad0[0x18];
+  std::string name;
 };
 struct SPlainVec2 {
   float x, y;
@@ -100,8 +102,8 @@ protected:
   unsigned count;            // +0xcc
   TextureVertex *vertices;   // +0xd0
   Vec2 offset;               // +0xd8, of the vertices, by the anchors
-  bool snaps;                // +0xe0, to whole pixels
 public:
+  bool snaps;                // +0xe0, to whole pixels
   CTexture *texture;         // +0xe8
 protected:
   size_t shader;             // +0xf0, hash of its name

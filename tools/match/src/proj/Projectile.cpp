@@ -1,5 +1,4 @@
 // BTD5
-// MATCH 0x36c170 _ZNSt6__ndk127__tree_balance_after_insertIPNS_16__tree_node_baseIPvEEEEvT_S5_
 // MATCH 0x3bb038 _ZNSt6__ndk16__treeINS_12__value_typeIifEENS_19__map_value_compareIiS2_NS_4lessIiEELb1EEENS_9allocatorIS2_EEE14__assign_multiINS_21__tree_const_iteratorIS2_PNS_11__tree_nodeIS2_PvEElEEEEvT_SH_
 // MATCH 0x3fab20 _ZNSt6__ndk16vectorI10FilterRuleNS_9allocatorIS1_EEE6assignIPS1_EENS_9enable_ifIXaasr27__is_cpp17_forward_iteratorIT_EE5valuesr16is_constructibleIS1_NS_15iterator_traitsIS8_E9referenceEEE5valueEvE4typeES8_S8_
 // MATCH 0x4b99b0 _ZN9CObserverI18CTowerRemovedEventED2Ev
@@ -201,7 +200,7 @@ void CProjectile::Fire(CBloon *bloon, Vec2 at, Vec2 dir) {
       s = static_cast<CCompoundSprite *>(sprite);
       for (unsigned i = 0; i < s->parts.size(); ++i) {
         if (s->parts[i]->spriteKind == 2) {
-          CSpriteTimeline *t = static_cast<CCompoundSprite *>(s->parts[i])->timeline;
+          CAnimationSystem *t = static_cast<CCompoundSprite *>(s->parts[i])->timeline;
           if (t) t->Loop(false);
         }
       }

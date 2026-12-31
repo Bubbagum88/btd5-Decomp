@@ -9,6 +9,7 @@
 -DTIXML_USE_TICPP
 -DNDEBUG
 -O3
+-g                         # the Cortex-A53 nop of CInput::Update 0x7afb38 (at 0x7afc20) starts its block: a debug value comes before
 -fPIC
 -ffunction-sections
 -fdata-sections
