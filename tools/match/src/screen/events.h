@@ -8,7 +8,7 @@
 struct Vec2 {
   Vec2() {}
   Vec2(float a, float b) : x(a), y(b) {}
-  template <class T> Vec2(const T &a, const T &b) : x(a), y(b) {}
+  template <class T, class U> Vec2(const T &a, const U &b) : x(a), y(b) {}
   Vec2(const Vec2 &o) = default;
   Vec2 &operator=(const Vec2 &o) {
     x = o.x;
@@ -16,7 +16,7 @@ struct Vec2 {
     return *this;
   }
   Vec2 operator*(float k) const { return Vec2(x * k, y * k); }
-  Vec2 operator+(const Vec2 &o) const { return Vec2(x + o.x, y + o.y); }
+  Vec2 operator+(Vec2 o) const { return Vec2(x + o.x, y + o.y); }
   Vec2 operator+(float k) const { return Vec2(x + k, y + k); }
   float x, y;
 };

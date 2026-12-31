@@ -1325,7 +1325,6 @@ public:
 // The same for a co-op game.
 class SCoopTrackSelectData : public IScreenData {
 public:
-  virtual ~SCoopTrackSelectData();
   bool waiting;                                // +0x8, name is a guess
 };
 class CGameHudScreen_Phone : public CBaseScreen {

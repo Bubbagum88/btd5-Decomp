@@ -54,6 +54,7 @@ public:
   V(17) V(18) V(19) V(20)
   virtual void SetScale(Vec2 by);                // slot 21
   virtual void SetScale(float x, float y);       // slot 22
+  void ScaleTo(const float &k) { SetScale(k, k); }  // inline in the game, name is a guess
   virtual void SetScaleX(float x);               // slot 23
   V(24)
   virtual void SetAngle(float a);                // slot 25

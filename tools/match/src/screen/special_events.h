@@ -56,8 +56,8 @@ class CLoc;
 class CBTD5SpecialEvents : public CSpecialEvents {
 public:
   // The types of events, from 0xb00fc0.
-  static const char *kCollectible, *kBloonvasion, *kBoss, *kBloonHunt, *kLeaderboard, *kPreferredMonkey;
-  static const char *kPreferredMonkey2, *kMonkeyTeam, *kTheCrucible, *kMixNMatch;  // the first one's text is not known
+  static const char *const kCollectible, *const kBloonvasion, *const kBoss, *const kBloonHunt, *const kLeaderboard, *const kPreferredMonkey;
+  static const char *const kPreferredMonkey2, *const kMonkeyTeam, *const kTheCrucible, *const kMixNMatch;  // the first one's text is not known
 
   // Collect things from popped bloons; the maps can change by day.
   struct CollectibleEvent : SpecialEvent {

@@ -535,13 +535,13 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
   cogs = new CCompoundSprite(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2),
          textures->GetCompoundSprite(folder, "rotating_cog_layout.json", true), 0);
   packName = new CBuildingName(mapNameFont, sequencer, 0);
-  packName->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2 - 114.f));
+  packName->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2) + Vec2(0.0f, -114.0f));
   packName->HideLetters();
   bestRound = new CTextObject(Vec2(0, 0), font36, "");
-  bestRound->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2 + 120.f));
+  bestRound->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2) + Vec2(0.0f, 120.0f));
   bestRound->SetColour(CColour::kText, 0);
   bestDifficulty = new CTextObject(Vec2(0, 0), font36, "");
-  bestDifficulty->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2 + 140.f));
+  bestDifficulty->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2) + Vec2(0.0f, 140.0f));
   bestDifficulty->SetColour(CColour::kText, 0);
   moneyBar = CreateMoneyBar(this, systems->platform->hasShop, "MonkeyMoney", true);
   stats = new CStatsPanel(systems, this);
@@ -592,9 +592,10 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
   }
   CreateScroller();
 
+  float margin = 5;  // a local starts here and lives to the end; which one is not known
   homeButton = new CSpriteButton(touch, "Home", Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "newshared_back"), true);
   homeButton->AddAction(SButtonAction(15, 8, this));
-  homeButton->SetPosition(Vec2(homeButton->halfWidth + 5, homeButton->halfHeight + 5));
+  homeButton->SetPosition(Vec2(homeButton->halfWidth, homeButton->halfHeight) + Vec2(5, 5));
   selected = 0;
   previousButton = new CSpriteButton(touch, "PrevMission", Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "newshared_blue_arrow"), false);
   previousButton->SetParent(scroller);
@@ -612,13 +613,14 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
   nextButton->SetScaleX(-1);
   if (!coop) {
     int packs = profile->masteryPacks;
-    Vec2 size = Vec2(items[0]->animation->GetScaledWidth(), items[0]->animation->GetScaledHeight()) * 0.5f;
+    float halfWidth = items[0]->animation->GetScaledWidth() * 0.5f;
+    float halfHeight = items[0]->animation->GetScaledHeight() * 0.5f;
     masteryHolder = new CPoppingObject(systems, 0, 6, 1, 0.2f);
-    masteryHolder->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2 - (int)(size.x + 45),
-                                    CScreen::Instance()->GetHeight() / 2 - (int)(size.y * 1.11)));
+    masteryHolder->SetPosition(Vec2(CScreen::Instance()->GetWidth() / 2 - (int)(halfWidth + 45),
+                                    CScreen::Instance()->GetHeight() / 2 - (int)(halfHeight * 1.11)));
     masteryButton = CreateButton("MasteryToggle", "newshared_button", "", "", Vec2(0, 0));
     masteryButton->SetLocked(1, packs == 0);
-    masteryButton->SetScale(0.7f, 0.7f);
+    masteryButton->ScaleTo(0.7f);
     masteryHolder->AddChild(masteryButton);
     light = new CSprite(Vec2(20, -6), textures->GetSpriteInfoPtr("newshared", "newshared_button_light"), false);
     CSprite *lightOff = new CSprite(Vec2(14, -16), textures->GetSpriteInfoPtr("newshared", "newshared_lightOFF_small"), false);
@@ -640,7 +642,7 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
       running->FindRunning(CBTD5SpecialEvents::kCollectible, CServerTime::Get()->Now()));
   if (collectible && (collectible->canShowInCoop || !coop)) {
     hasTimers = true;
-    collectibleButton = new CSpriteButton(touch, "CollectibleEvent", Vec2(GetEventButtonX(), y - 20), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
+    collectibleButton = new CSpriteButton(touch, "CollectibleEvent", Vec2(GetEventButtonX(), y - 20.0f), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
     collectibleButton->AddAction(SButtonAction(1, 8, this));
     collectibleButton->unknownec = true;
     collectibleButton->unknowned = true;
@@ -658,7 +660,8 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     text->Layout();
     SetScaleTo(text, 0.9f);
     float height = collectibleButton->GetScaledHeight();
-    if (text->GetScaledHeight() > (float)(height * 0.85)) {
+    float textHeight = text->GetScaledHeight();
+    if (textHeight > (float)(height * 0.85)) {
       text->SetWrap(70, true);
       text->Layout();
       if (text->GetScaledWidth() > 50) SetScaleTo(text, 50 / text->GetScaledWidth());
@@ -667,17 +670,17 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     Vec2 iconAt(17 - collectibleButton->GetHalfScaledWidth(), -3);
     collectible5c0->SetParent(collectibleButton);
     collectible5c0->SetPosition(iconAt);
-    float clockX = 26 - collectibleButton->GetHalfScaledWidth();
+    Vec2 clockAt(26 - collectibleButton->GetHalfScaledWidth(), 20.0f);
     CSprite *clock = new CSprite(Vec2(0, 0) + collectible5c0->GetScaledWidth(), textures->GetSpriteInfoPtr("shared_sheet", "stopwatch_icon"), false);
     clock->SetParent(collectibleButton);
-    clock->SetPosition(Vec2(clockX, 20));
+    clock->SetPosition(clockAt);
     clock->SetLayer(1);
     clock->visible = false;
     SetScaleTo(clock, 0.75f);
-    clockX += clock->GetScaledWidth();
+    clockAt = clockAt + Vec2(clock->GetScaledWidth(), 2);
     collectibleTimer = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), "");
     collectibleTimer->SetParent(collectibleButton);
-    collectibleTimer->SetPosition(Vec2(clockX, 22));
+    collectibleTimer->SetPosition(clockAt);
     collectibleTimer->SetLayer(1);
     collectibleTimer->visible = false;
     SetScaleTo(collectibleTimer, 0.8f);
@@ -690,10 +693,11 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     sequencer->Pause(transition5e8);
     float delay = unlocked.empty() ? 0 : 0.3f;
     if (unknown2e8 > 0) {
-      Vec2 size = dynamic_cast<CMapSelectItem *>(scroller->GetItem(0))->animation->GetScaledSize();
-      Vec2 at = Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2) + Vec2(size.x * 0.5f, size.y * -0.5f);
+      CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(0));
+      Vec2 size = item->animation->GetScaledSize();
+float x = CScreen::Instance()->GetWidth() / 2; float hx = size.x * 0.5f; x += hx;float ay = CScreen::Instance()->GetHeight() / 2; float hy = size.y * -0.5f; ay += hy;
       collectible5d0 = new CBasePositionableObject;
-      collectible5d0->SetPosition(at);
+      collectible5d0->SetPosition(Vec2(x, ay));
       collectible5d8 = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/ScreenDefinitions/MapSelectScreen/",
                                                                                "unlock_rotating_glow_compoundsprite.json", true), 0);
       static_cast<CCompoundSprite *>(collectible5d8)->timeline->Loop(false);
@@ -701,9 +705,9 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
       SetScaleTo(collectible5d8, 0.65f);
       collectible5e0 = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr(collectible->texture, collectible->uiIcon), false);
       collectible5e0->SetParent(collectible5d0);
-      path.p1 = at;
-      path.p2 = at + Vec2(10, -30);
-      path.p3 = at + Vec2(30, -10);
+      path.p1 = Vec2(x, ay);
+      path.p2 = Vec2(x, ay) + Vec2(10, -30);
+      path.p3 = Vec2(x, ay) + Vec2(30, -10);
       path.p4 = iconAt + collectibleButton->GetPosition();
       collectible5d0->visible = false;
       transition2ec = sequencer->Create(0, true);
@@ -738,11 +742,12 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     }
   }
 
-  if (bosses->GetEvent() && !coop) {
+  CBTD5SpecialEvents::BossEvent *bossEvent = bosses->GetEvent();
+  if (bossEvent && !coop) {
     hasTimers = true;
     std::string name = bosses->name;
     int type = systems->bloonFactory->names.Find(0, name);
-    bossButton = new CSpriteButton(touch, "BossEvent", Vec2(GetEventButtonX(), y - 20), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
+    bossButton = new CSpriteButton(touch, "BossEvent", Vec2(GetEventButtonX(), y - 20.0f), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
     bossButton->AddAction(SButtonAction(1, 8, this));
     bossButton->unknownec = true;
     bossButton->unknowned = true;
@@ -756,10 +761,10 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     bossIcon = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("map_select", icon), false);
     float x = bossIcon->GetHalfScaledWidth() - bossButton->GetHalfScaledWidth() + 2;
     bossIcon->SetParent(bossButton);
-    bossIcon->SetPosition(Vec2(x, 0));
+    bossIcon->SetPosition(Vec2(x, 0.0f));
     bossTick = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("map_select", icon), false);
     bossTick->SetParent(bossButton);
-    bossTick->SetPosition(Vec2(x, 0));
+    bossTick->SetPosition(Vec2(x, 0.0f));
     bossTick->visible = false;
     bossText = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), loc->GetText(0xbba, 0));
     bossText->SetParent(bossButton);
@@ -771,22 +776,23 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     SetScaleTo(bossText, 0.9f);
     bossText->Layout();
     float height = bossButton->GetScaledHeight();
-    if (bossText->GetScaledHeight() > (float)(height * 0.85)) {
+    float textHeight = bossText->GetScaledHeight();
+    if (textHeight > (float)(height * 0.85)) {
       bossText->SetWrap(70, true);
       bossText->Layout();
       if (bossText->GetScaledWidth() > 50) SetScaleTo(bossText, 50 / bossText->GetScaledWidth());
     }
-    float clockX = 26 - bossButton->GetHalfScaledWidth();
+    Vec2 clockAt(26 - bossButton->GetHalfScaledWidth(), 20.0f);
     boss650 = new CSprite(Vec2(0, 0) + bossIcon->GetScaledWidth(), textures->GetSpriteInfoPtr("shared_sheet", "stopwatch_icon"), false);
     boss650->SetParent(bossButton);
-    boss650->SetPosition(Vec2(clockX, 20));
+    boss650->SetPosition(clockAt);
     boss650->SetLayer(1);
     boss650->visible = false;
     SetScaleTo(boss650, 0.75f);
-    clockX += boss650->GetScaledWidth();
+    clockAt = clockAt + Vec2(boss650->GetScaledWidth(), 2);
     boss648 = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), "");
     boss648->SetParent(bossButton);
-    boss648->SetPosition(Vec2(clockX, 22));
+    boss648->SetPosition(clockAt);
     boss648->SetLayer(1);
     boss648->visible = false;
     SetScaleTo(boss648, 0.8f);
@@ -811,7 +817,7 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
   if (hunt && !coop && profile->rank >= hunt->rankUnlock) {
     hasTimers = true;
     std::string icon = StringHelper::Format("collection_%s", hunt->bloonType.c_str());
-    huntButton = new CSpriteButton(touch, "BloonHuntEvent", Vec2(GetEventButtonX(), y - 20), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
+    huntButton = new CSpriteButton(touch, "BloonHuntEvent", Vec2(GetEventButtonX(), y - 20.0f), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
     huntButton->AddAction(SButtonAction(1, 8, this));
     huntButton->unknownec = true;
     huntButton->unknowned = true;
@@ -822,9 +828,9 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("bloonhunt_sheet", icon.c_str()), false);
     float x = 17 - huntButton->GetHalfScaledWidth();
     picture->SetParent(huntButton);
-    picture->SetPosition(Vec2(x, -3));
+    picture->SetPosition(Vec2(x, -3.0f));
     SetScaleTo(picture, 0.75f);
-    huntSprite->SetPosition(Vec2(x, -3));
+    huntSprite->SetPosition(Vec2(x, -3.0f));
     CTextObject *text = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), loc->GetText(0xbce, 0));
     text->SetParent(huntButton);
     text->SetPosition(Vec2(-10, 0));
@@ -832,10 +838,11 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     text->SetWrap(55, true);
     text->SetColour(CColour::kGold, 0);
     if (unknown31c) {
-      Vec2 size = dynamic_cast<CMapSelectItem *>(scroller->GetItem(0))->animation->GetScaledSize();
-      Vec2 at = Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2) + Vec2(size.x * 0.5f, size.y * -0.5f);
+      CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(0));
+      Vec2 size = item->animation->GetScaledSize();
+float x = CScreen::Instance()->GetWidth() / 2; float hx = size.x * 0.5f; x += hx;float ay = CScreen::Instance()->GetHeight() / 2; float hy = size.y * -0.5f; ay += hy;
       hunt678 = new CBasePositionableObject;
-      hunt678->SetPosition(at);
+      hunt678->SetPosition(Vec2(x, ay));
       hunt680 = new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/ScreenDefinitions/MapSelectScreen/",
                                                                                "unlock_rotating_glow_compoundsprite.json", true), 0);
       static_cast<CCompoundSprite *>(hunt680)->timeline->Loop(false);
@@ -843,8 +850,8 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
       SetScaleTo(hunt680, 0.65f);
       hunt688 = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("bloonhunt_sheet", icon.c_str()), false);
       hunt688->SetParent(hunt678);
-      hunt678->visible = false;
       float delay = unlocked.empty() ? 0 : 0.3f;
+      hunt678->visible = false;
       transition6a0 = sequencer->Create(0, true);
       sequencer->AddStep(transition6a0, 0, 0, delay, 0);
       sequencer->AddStep(transition6a0, 0, 0, 1, 0);
@@ -859,17 +866,17 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
       sequencer->Restart(transition6a0);
       sequencer->Pause(transition6a0);
     }
-    float clockX = 26 - huntButton->GetHalfScaledWidth();
+    Vec2 clockAt(26 - huntButton->GetHalfScaledWidth(), 20.0f);
     hunt698 = new CSprite(Vec2(0, 0) + picture->GetScaledWidth(), textures->GetSpriteInfoPtr("shared_sheet", "stopwatch_icon"), false);
     hunt698->SetParent(huntButton);
-    hunt698->SetPosition(Vec2(clockX, 20));
+    hunt698->SetPosition(clockAt);
     hunt698->SetLayer(1);
     hunt698->visible = false;
     SetScaleTo(hunt698, 0.75f);
-    clockX += hunt698->GetScaledWidth();
+    clockAt = clockAt + Vec2(hunt698->GetScaledWidth(), 2);
     huntTimer = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), "");
     huntTimer->SetParent(huntButton);
-    huntTimer->SetPosition(Vec2(clockX, 22));
+    huntTimer->SetPosition(clockAt);
     huntTimer->SetLayer(1);
     huntTimer->visible = false;
     SetScaleTo(huntTimer, 0.8f);
@@ -877,7 +884,7 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
 
   if (preferredEvent && !coop) {
     hasTimers = true;
-    preferredButton = new CSpriteButton(touch, "PreferredMonkeyEvent", Vec2(GetEventButtonX(), y - 20), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
+    preferredButton = new CSpriteButton(touch, "PreferredMonkeyEvent", Vec2(GetEventButtonX(), y - 20.0f), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
     preferredButton->AddAction(SButtonAction(1, 8, this));
     preferredButton->unknownec = true;
     preferredButton->unknowned = true;
@@ -888,7 +895,7 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "preferred_monkey_icon"), false);
     float x = 17 - preferredButton->GetHalfScaledWidth();
     picture->SetParent(preferredButton);
-    picture->SetPosition(Vec2(x, -3));
+    picture->SetPosition(Vec2(x, -3.0f));
     SetScaleTo(picture, 0.65f);
     preferredSprite->SetPosition(picture->GetPosition());
     CTextObject *text = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), loc->GetText(0xbd6, 0));
@@ -897,24 +904,24 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     SetScaleTo(text, 0.7f);
     text->SetWrap(54 / text->scale.x, true);
     text->SetColour(CColour::kGold, 0);
-    float clockX = 26 - preferredButton->GetHalfScaledWidth();
+    Vec2 clockAt(26 - preferredButton->GetHalfScaledWidth(), 20.0f);
     preferred6c0 = new CSprite(Vec2(0, 0) + picture->GetScaledWidth(), textures->GetSpriteInfoPtr("shared_sheet", "stopwatch_icon"), false);
     preferred6c0->SetParent(preferredButton);
-    preferred6c0->SetPosition(Vec2(clockX, 20));
+    preferred6c0->SetPosition(clockAt);
     preferred6c0->SetLayer(1);
     preferred6c0->visible = false;
     SetScaleTo(preferred6c0, 0.75f);
-    clockX += preferred6c0->GetScaledWidth();
+    clockAt = clockAt + Vec2(preferred6c0->GetScaledWidth(), 2);
     preferredTimer = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), "");
     preferredTimer->SetParent(preferredButton);
-    preferredTimer->SetPosition(Vec2(clockX, 22));
+    preferredTimer->SetPosition(clockAt);
     preferredTimer->SetLayer(1);
     preferredTimer->visible = false;
     SetScaleTo(preferredTimer, 0.8f);
   }
   if (teamEvent && !coop) {
     hasTimers = true;
-    teamButton = new CSpriteButton(touch, "MonkeyTeamEvent", Vec2(GetEventButtonX(), y - 20), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
+    teamButton = new CSpriteButton(touch, "MonkeyTeamEvent", Vec2(GetEventButtonX(), y - 20.0f), textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), false);
     teamButton->AddAction(SButtonAction(1, 8, this));
     teamButton->unknownec = true;
     teamButton->unknowned = true;
@@ -925,7 +932,7 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "challenge_monkey_icon"), false);
     float x = 17 - teamButton->GetHalfScaledWidth();
     picture->SetParent(teamButton);
-    picture->SetPosition(Vec2(x, -3));
+    picture->SetPosition(Vec2(x, -3.0f));
     SetScaleTo(picture, 0.65f);
     teamSprite->SetPosition(picture->GetPosition());
     CTextObject *text = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), loc->GetText(0xbdd, 0));
@@ -934,17 +941,17 @@ void CTrackSelectionScreen::Init(IScreenData *data) {
     SetScaleTo(text, 0.7f);
     text->SetWrap(54 / text->scale.x, true);
     text->SetColour(CColour::kGold, 0);
-    float clockX = 26 - teamButton->GetHalfScaledWidth();
+    Vec2 clockAt(26 - teamButton->GetHalfScaledWidth(), 20.0f);
     team740 = new CSprite(Vec2(0, 0) + picture->GetScaledWidth(), textures->GetSpriteInfoPtr("shared_sheet", "stopwatch_icon"), false);
     team740->SetParent(teamButton);
-    team740->SetPosition(Vec2(clockX, 20));
+    team740->SetPosition(clockAt);
     team740->SetLayer(1);
     team740->visible = false;
     SetScaleTo(team740, 0.75f);
-    clockX += team740->GetScaledWidth();
+    clockAt = clockAt + Vec2(team740->GetScaledWidth(), 2);
     teamTimer = new CTextObject(Vec2(0, 0), fonts->Get("oetztype_20_black_stroke"), "");
     teamTimer->SetParent(teamButton);
-    teamTimer->SetPosition(Vec2(clockX, 22));
+    teamTimer->SetPosition(clockAt);
     teamTimer->SetLayer(1);
     teamTimer->visible = false;
     SetScaleTo(teamTimer, 0.8f);
