@@ -212,7 +212,7 @@ quests and the cloud code.
 - **Mastery**: the rank shown is the mastery level (+0x4f0) + 8 (0x4a5ecc).
 - **Specialty upgrades** can only be turned on while the subscription is there (0x4a7660).
 - **Daily challenges** start again when their time (+0x408) has passed (`CheckDailyChallenges` 0x4a805c): done, locked, spins and seeds go
-  to 0. The count of the week goes to 0 as well once midnight after the next Sunday (from that time, local) has passed.
+  to 0. The count of the week goes to 0 as well from the start of the Sunday after that time (local).
 - **Collectible event** ("btd5_collectible"): a map gives its things if it is on the day's list and isn't in the list of finished ones
   (`CanCollectOnMap` 0x4a8928). The day is the calendar's with `usesDailyMaps`, otherwise the count of finished maps (+0x500).
   Finishing one (0x4a8c38) starts a wait of `GetRefreshTime(difficulty)` seconds without daily maps, `StartCollectibleTimer` 0x4a8f20 sets

@@ -80,7 +80,8 @@ void CBossManager::Update() {
   }
   if (event) {
     bool over = active && systems->profile->bossStarted && now > systems->profile->nextBossTime + duration;
-    if (over) NextAttack();    if (ready && running != "" && !active) {
+    if (over) NextAttack();
+    if (ready && running != "" && !active) {
       SetEvent(true, running);
       active = true;
     }

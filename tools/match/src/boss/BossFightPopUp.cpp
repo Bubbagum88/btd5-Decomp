@@ -231,7 +231,7 @@ void CBossFightPopUp::DisplayRewards(float y) {
     STowerInfo *info = systems->towerTypes->GetInfoByType(agent);
     if (info) {
       int count = i->second;
-      std::string icon = info->menuIcon;
+      std::string icon = info->avatar;
       if (icon != "")
         AddReward("special_agent_hut_avatars_icons", icon, count, "x%d", ToFloats(kItemColour), 2);
       else
