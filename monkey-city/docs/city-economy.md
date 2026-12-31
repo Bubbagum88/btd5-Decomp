@@ -26,20 +26,46 @@ Which tiles may be attacked: [tile-attacks.md](tile-attacks.md).
 
 ## Building definition fields
 
-Loader 0x6c4ebc, offsets into the definition (obfuscated ints):
+Loader 0x6c4ebc (`BuildingDefinitionFactory.cpp` in `tools/match/mc`, an exact match), offsets into the definition. "needed" means
+that a missing key ends the load of the file. A second building with the same `_ID` is skipped.
 
-| Offset | Key | Default |
+| Offset | Key | Without the key |
 |---|---|---|
-| +0x60 | `monkeyMoneyCost` | 0 (assumed) |
-| +0x70 | `bloonstoneCost` | 0 (assumed) |
-| +0xb0 | `timeToBuild`, minutes | 0 (assumed) |
-| +0xc0 | `mob_minTownLevelAdjusted` | 1 |
+| +0x00 / +0x08 | `_ID`, as a hash and as text | needed |
+| +0x20 | `populationType`, the tower type | 1 (no tower) |
+| +0x28 | `mob_SpawnMonkey` | empty |
+| +0x40, +0x5c, +0x58 | `mob_SpawnAircraft`, a JSON text with `Aircraft`, `Speed`, `UseParticles` | empty, 1, false |
+| +0x60 | `monkeyMoneyCost` | needed |
+| +0x70 | `bloonstoneCost` | 0 |
+| +0x80 | `productId`. With it, a building isn't in the list of buildings to buy (factory +0x40) | empty |
+| +0x98 | `requiredEvent` | empty |
+| +0xb0 | `timeToBuild`, minutes | needed |
+| +0xc0 | `mob_minTownLevelAdjusted` | needed |
 | +0xd0 | `mob_numAtMinLevel` | -1 |
 | +0xe0 | `levelsPerBuild` | 0 |
-| +0xf0 | `powerUsed` | 0 (assumed) |
-| +0x100 | `xpGivenForBuilding` | 0 (assumed) |
-| +0x1a0 | `requiresMission` (index in the 15-name table at 0x15bc398, 0x861ac4) | empty |
-| +0x1b8 | category: 0 Tower, 1 Upgrade, 2 Special, 3 PVP, 4 Resource, 5 Decorations | |
+| +0xf0 | `powerUsed` | needed |
+| +0x100 | `xpGivenForBuilding` | needed |
+| +0x110 | `mob_inGameTowerCount` | 0 |
+| +0x120 | `mob_footprint`, "WxH" in cells | needed |
+| +0x128 | `requiresTerrain`, then `requiresTerrainProperty`, in one list | needed; empty |
+| +0x140 | `disallowTerrain` | needed |
+| +0x158 | `requiresBuilding` | empty |
+| +0x170 | `upgrades`: the towers whose upgrades are researched here | needed |
+| +0x188 | `buildingUpgrades` | empty |
+| +0x1a0 | `requiresMission` (index in the 15-name table at 0x15bc398, 0x861ac4; unknown names are dropped) | empty |
+| +0x1b8 | `buildingCategory`: 0 Tower, 1 Upgrade, 2 Special, 3 PVP, 4 Resource, 5 Decorations; anything else 2 | needed |
+| +0x1bc | `buildingDisplayCategory`, the same names | needed |
+| +0x1c0 | `decorationCategory`: 0 Path, 1 Decor, 2 Fence, 3 Buildings, 4 Monkeys | -1 |
+| +0x1c8 | made here: `building_<_ID>_l%02i`, the picture by level | |
+| +0x1e0 / +0x208 | `mob_soundEffect` / `particleEmitter` | empty |
+| +0x1f8 | `canBuild` | true |
+| +0x1f9, +0x1fa | `canStore`, `isPath` | false |
+| +0x1fc | `forcedConfiguration` | -1 |
+| +0x200 to +0x205 | `forceNoFlip`, `isFence`, `isWall`, `canBeStackedOn`, `canStackOn`, `hasRiverConfig` | false |
+| +0x206 | `orientations`, bits (0x8f71a8) | 0 |
+| +0x220 | `priority` | false |
+
+Decorations (category 5) are not in the list of buildings to buy either.
 
 ## How many: 0x7157b0
 

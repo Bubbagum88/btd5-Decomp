@@ -1,4 +1,5 @@
 // Reads the buildings of the city.
+// MATCH 0x65ea68 _ZN12StringHelper6FormatIPKcEENSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEES9_T_
 // MATCH 0x6c4ebc _ZN26CBuildingDefinitionFactory4LoadERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x6c4e20 _ZN26CBuildingDefinitionFactoryC1EP13BattleSystems
 // MATCH 0x6c8e6c _ZN19CBuildingDefinitionaSERKS_
