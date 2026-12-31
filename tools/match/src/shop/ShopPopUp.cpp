@@ -12,6 +12,8 @@
 // MATCH 0x6b6944 _ZThn1048_N10CShopPopUpD0Ev
 // MATCH 0x6b6960 _ZThn1056_N10CShopPopUpD0Ev
 // MATCH 0x6b697c _ZThn1064_N10CShopPopUpD0Ev
+// MATCH 0x6b6998 _ZN10CShopPopUp10LoadAssetsEv
+// MATCH 0x6b6bbc _ZN10CShopPopUp4InitEP11IScreenData
 // MATCH 0x6be21c _ZN10CShopPopUp4DrawEv
 // MATCH 0x6be324 _ZN10CShopPopUp11UpdateInputERKf
 // MATCH 0x6be328 _ZN10CShopPopUp6UpdateERKf
@@ -50,11 +52,24 @@
 #include "../constants/easing_names.h"
 #include "../constants/social_urls.h"
 #include "../constants/sound_names.h"
+#include "../bloon/json_reader.h"
 #include "../hud/assert_reporter.h"
+#include "../hud/font.h"
+#include "../hud/info_box_pop_up.h"
 #include "../hud/screen.h"
 #include "../hud/systems.h"
 #include "shop_pop_up.h"
 
+template <> bool JSON_PropertyReader::TryReadValue(json_spirit::mArray &out, const std::string &name);  // 0x36a1a4
+
+// nk_sku_settings.h has the whole class.
+class NKSKUSettings {
+public:
+  static NKSKUSettings *Get();                     // 0x80b760
+  json_spirit::mValue GetValue(const std::string &name, bool useCache);  // 0x80b774
+};
+
+extern const CColour kColourPlayer;                // 0xb851f4, the name is a guess
 void PlaySound(int id);                            // 0x433794
 std::string FormatNumber(int number, const std::string &separator);  // 0x83d148
 
@@ -169,4 +184,73 @@ void CShopPopUp::OnChildScreen(const std::string &name, bool opens) {
     if (popup) popup->ClosePopup();
     ShowAllButtons();
   }
+}
+
+void CShopPopUp::LoadAssets() {
+  CInfoBoxPopUp::LoadAssets();
+  StartUsingAsset(CAssetBag::FONT, "oetztype_30");
+  StartUsingAsset(CAssetBag::FONT, "oetztype_30_black_stroke");
+  StartUsingAsset(CAssetBag::FONT, "oetztype_36");
+  StartUsingAsset(CAssetBag::TEXTURE, "pile_of_cash");
+  StartUsingAsset(CAssetBag::TEXTURE, "pile_of_tokens");
+  StartUsingAsset(CAssetBag::TEXTURE, "premium_store_building");
+}
+
+void CShopPopUp::Init(IScreenData *d) {
+  unknown468 = fonts->GetFont("oetztype_30");
+  unknown478 = fonts->GetFont("oetztype_30_black_stroke");
+  SShopPopUpData *data = static_cast<SShopPopUpData *>(d);
+  unknown448 = data->unknown114;
+  data->closeButton = "ShopPopupClose";
+  switch (data->kind) {
+  case 0:
+    data->title = 197;
+    store->AddDelegate(this);
+    break;
+  case 1:
+    data->title = 199;
+    store->AddDelegate(this);
+    break;
+  case 2:
+    data->title = 201;
+    data->colour = kColourPlayer;
+    break;
+  }
+  CInfoBoxPopUp::Init(data);
+  unknown488.clear();
+  unknown449 = false;
+  json_spirit::mArray disabled;
+  try {
+    json_spirit::mValue settings = NKSKUSettings::Get()->GetValue("settings", true);
+    if (settings.type() == json_spirit::obj_type) {
+      JSON_PropertyReader reader;
+      reader.SetObject(settings.get_obj());
+      if (reader.TryRead(disabled, "disabledStoreProducts")) {
+        unknown449 = true;
+        reader.SetArray(disabled);
+        for (unsigned i = 0; i < disabled.size(); ++i) {
+          std::string product;
+          reader.ReadElement(product, i);
+          unknown488.push_back(product.c_str());
+        }
+      }
+    }
+  } catch (std::exception &e) {
+    NKAssertReporter::Instance().Report("Game/Screens/Generic/Menu/ShopPopUp.cpp", "virtual void CShopPopUp::Init(IScreenData *)",
+                                        174, "%s", e.what());
+  }
+  CBaseScreen *game = screens->Find("GameScreen");
+  if (game) reinterpret_cast<SPausedScreen *>(game)->isPaused = true;
+  switch (data->kind) {
+  case 2:
+    CreateCashDisplay();
+    break;
+  case 1:
+    CreateTokenDisplay();
+    break;
+  case 0:
+    CreateMonkeyMoneyDisplay();
+    break;
+  }
+  Layout();
 }

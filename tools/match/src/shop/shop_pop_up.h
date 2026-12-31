@@ -69,6 +69,7 @@ public:
 
   void CreateMonkeyMoneyDisplay();                 // 0x6b8ccc
   void CreateTokenDisplay();                       // 0x6bc02c
+  void CreateCashDisplay();                        // 0x6b73b0, name is a guess
   void Buy();                                      // 0x6beca0, name is a guess
   boost::shared_ptr<CFont> GetFont() { return font; }
 

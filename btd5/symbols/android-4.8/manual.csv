@@ -6413,3 +6413,5 @@ addr,name,level
 0x6bfca0,CShopPopUpButton::~CShopPopUpButton,documented
 0x6bfd8c,CShopPopUpButton::~CShopPopUpButton,documented
 0x67494c,CInfoBoxPopUp::~CInfoBoxPopUp,documented
+0x6b6998,CShopPopUp::LoadAssets,documented
+0x6b6bbc,CShopPopUp::Init,documented
