@@ -263,19 +263,19 @@ void CGameProfile::AdvanceClock(const float &dt) {
 }
 
 // Which event battle is on. The class names are ours.
-class CPreferredMonkeyEvents {
+class CPreferredMonkeyManager {
 public:
   CPreferredMonkeyInfo GetInfo(int cycle, std::string id);                        // 0x42e420
 };
-class CTheCrucibleEvents {
+class CTheCrucibleManager {
 public:
   CTheCrucibleInfo GetInfo(int cycle, std::string id);                            // 0x43b1f0
 };
-class CMixNMatchEvents {
+class CMixNMatchManager {
 public:
   CMixNMatchInfo GetInfo(int cycle, std::string id);                              // 0x41b504
 };
-class CMonkeyTeamEvents {
+class CMonkeyTeamManager {
 public:
   CMonkeyTeamInfo GetInfo(int cycle, std::string id);                             // 0x4208c8
 };

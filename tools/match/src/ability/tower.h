@@ -1,6 +1,7 @@
 // CBaseTower, CWeapon and what they hold, in BTD5. Class names are in the binary, member names are
 // ours. Offsets from the constructors 0x4b67e8 and 0x530b38 and from the functions that use them.
 #pragma once
+#include "colour.h"
 #include <list>
 #include <map>
 #include <string>
@@ -163,19 +164,6 @@ public:
   int index;                          // +0x14
 };
 
-struct CColour {
-  CColour(unsigned char r, unsigned char g, unsigned char b, unsigned char a);
-  explicit CColour(unsigned rgba);
-  CColour(const CColour &o);
-  ~CColour();
-  operator unsigned() const { return value; }
-  union {
-    unsigned value;
-    struct {
-      unsigned char r, g, b, a;
-    };
-  };
-};
 
 // Where a tower can stand.
 struct TowerGround {
@@ -224,9 +212,9 @@ public:
   void MoveMade(Vec2 to);             // 0x4b7894
   void TurnMade(float degrees);       // 0x4b78ec
   void ShowRange(bool on);            // 0x4b793c
-  void SetRangeColour(CColour c);       // 0x4b7944
+  void SetRangeColour(CRGBA c);       // 0x4b7944
   void SetDuration(float t) { duration = t; }
-  void SetColour(CColour c) { colour = c; }
+  void SetColour(CRGBA c) { colour = c; }
   void SetSprite(CCompoundSprite *s);          // 0x4b79f8
   void SetAim(Vec2 at);               // 0x4b7b64, turns to it
   void SetTrackPlace(Vec2 at);        // 0x4b7c4c
@@ -263,6 +251,11 @@ public:
   float GetHeight() const { return modifiers.GetPlacementWidth(height); }
   bool CanGo() const { return unknown135 && !unknown136; }
   CBaseTower *GetBase();
+  void SetNeedsWater(bool on) {
+    needsWater = on;
+    if (!made.empty())
+      for (size_t i = 0; i < made.size(); ++i) made[i]->needsWater = on;
+  }
   void MarkChanged() {
     changed = true;
     unsigned n = made.size();
@@ -288,8 +281,8 @@ public:
   bool unknown148;
   CBasePositionableObject *timer;     // +0x150, while it is being built
   CCompoundSprite *sprite;            // +0x158
-  CColour colour;                     // +0x160
-  CColour rangeColour;                // +0x164
+  CRGBA colour;                     // +0x160
+  CRGBA rangeColour;                // +0x164
   ShownRange shownRange;              // +0x168
   bool playing;                       // +0x170, its animation
   bool skipsFirstFrame;               // +0x171
@@ -342,7 +335,7 @@ public:
   boost::random::minstd_rand random; // +0x2e8, of NextRandom
   bool aimChanged;                    // +0x2ec, not sent yet
   bool highlighted;                   // +0x2ed, drawn larger
-  bool needsWater;                    // +0x2ee, cleared when its modifier is gone
+  bool needsWater;                    // +0x2ee, also set for a tower on a plinth of The Crucible; cleared when its modifier is gone
   float highlightScale;               // +0x2f0
   int player;                         // +0x2f4
 };

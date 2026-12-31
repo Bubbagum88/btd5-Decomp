@@ -56,8 +56,8 @@ public:
   class CGameScreen *screen;   // +0x1b0
   char pad1b8[0x30];
   // They know which event battle is on. Names are ours.
-  class CTheCrucibleEvents *theCrucible;  // +0x1e8
-  class CMixNMatchEvents *mixNMatch;      // +0x1f0
-  class CPreferredMonkeyEvents *preferredMonkey;  // +0x1f8
-  class CMonkeyTeamEvents *monkeyTeam;    // +0x200
+  class CTheCrucibleManager *theCrucible;  // +0x1e8
+  class CMixNMatchManager *mixNMatch;      // +0x1f0
+  class CPreferredMonkeyManager *preferredMonkey;  // +0x1f8
+  class CMonkeyTeamManager *monkeyTeam;    // +0x200
 };

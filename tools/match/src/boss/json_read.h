@@ -1,8 +1,8 @@
 // The templates of JSON_PropertyReader (JSON_Read.h in the original). FILE_NAME is the path of that file as each source saw it.
 #pragma once
 #include <sstream>
-#include "json_reader.h"
-#include "logger.h"
+#include "../ability/json_reader.h"
+#include "../ability/logger.h"
 
 template <class T> bool GetValueFromObject(const json_spirit::mObject *const object, T &out, std::string name) {
   if (object) {

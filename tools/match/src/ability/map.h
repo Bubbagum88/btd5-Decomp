@@ -15,6 +15,7 @@ public:
   bool Load(const std::string &name, const Vec2 &offset);  // 0x90e708
   void Unknown90f04c();
   void ShowTower(std::string sprite, unsigned long tower);  // 0x55f17c, its picture in the sprite
+  void Start(std::string sprite);           // 0x55f378, its animation
   void Hide(std::string sprite);            // 0x55f484
 
   char pad8[0x28];

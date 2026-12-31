@@ -103,7 +103,7 @@ void CTowerStatModifier::OnAdded(CBaseTower *t) {
       display = s;
       for (std::vector<CSprite *>::iterator i = s->parts.begin(); i != s->parts.end(); ++i) {
         if ((*i)->kind == 2 && static_cast<CCompoundSprite *>(*i)->timeline)
-          static_cast<CCompoundSprite *>(*i)->timeline->Play(false);
+          static_cast<CCompoundSprite *>(*i)->timeline->Loop(false);
       }
     }
     if (baseDisplay) baseDisplay = new CCompoundSprite(Vec2(0, 0), baseDisplay->def, 0);

@@ -17,7 +17,7 @@
 // MATCH 0x40ccbc _ZN12CBossManager12OnBossBeatenEv
 // MATCH 0x40cd9c _ZNK12CBossManager9IsWaitingEv
 // MATCH 0x40ce08 _ZN12CBossManager24GetTextColourForBossTypeEi
-// MATCH 0x40cee8 _ZN12CBossManager20GetDefaultTextColourEv
+// MATCH 0x40cee8 _ZN12CBossManager20GetDefaultTextColourEi
 // MATCH 0x40cf00 _ZN12CBossManager23GetTimeIntoCurrentEventEv
 // MATCH 0x40cfe0 _ZN12CBossManager12SetupSKUDataEv
 // MATCH 0x40d8e4 _ZN17CBossUpdatedEventD0Ev
@@ -34,7 +34,8 @@
 #include <ctime>
 #define SOURCE "Game/Managers/BossManager.cpp"
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
-#include "boss_manager.h"
+#include "systems.h"
+#include "../ability/colour.h"
 
 extern const char *const kBossEvent __attribute__((visibility("default")));  // "btd5_boss"
 unsigned long ReadDifficulty(const std::string &name, int &out);             // 0x45eb6c
@@ -44,6 +45,14 @@ unsigned long ReadDifficulty(const std::string &name, int &out);             // 
 CBossManager::CBossManager()
     : systems(0), active(false), oneBoss(true), unusedA(false), unusedB(true), ready(false), eventId(""), map(""), boss(""),
       index(0), unusedD0(0), duration(14400000) {}
+inline std::string CBossManager::GetMapNameForAttackIndex(uint32 index) const {
+  if (maps.size() == 0) {
+    PROBLEM(0x195, "GetMapNameForAttackIndex : NO map data found!");
+    return "monkey_lane";
+  }
+  if (index >= maps.size()) index %= maps.size();
+  return maps[(int)index];
+}
 void CBossManager::Update() {
   if (systems->profile->rank < 25) {
     if (eventId != "") {
@@ -85,7 +94,7 @@ void CBossManager::NextAttack() {
   systems->profile->bossTries = 0;
   systems->profile->bossAttack = index;
   systems->profile->bossStarted = 0;
-  systems->events->Dispatch(new CBossUpdatedEvent);
+  systems->events->Send(new CBossUpdatedEvent);
   systems->profile->Save(systems->files, true, true);
   SetupAttack(dynamic_cast<BossEvent *>(CSpecialEvents::Get()->FindById(eventId)));
 }
@@ -107,7 +116,7 @@ void CBossManager::SetEvent(bool load, std::string id) {
 void CBossManager::SetupAttack(const BossEvent *event) {
   map = GetMapNameForAttackIndex(index);
   boss = event->GetBoss(index);
-  bossType = systems->bloonTypes->names.Find(0, boss);
+  bossType = systems->bloonTypes->Find(0, boss);
   attack = GetAttackDataForEventAttackIndex(index);
   if (attack.health == 0) attack.health = GetDefaultHealthForBossType(bossType);
   duration = event->secondsAvailable * 1000;
@@ -258,7 +267,7 @@ CRGBA CBossManager::GetTextColourForBossType(int32 type) {
   LOG(0x1f7, "Invalid boss type passed to GetTextColourForBossType");
   return CRGBA(0xff, 0xff, 0xff, 0xff);
 }
-CRGBA CBossManager::GetDefaultTextColour() { return CRGBA(0xaa, 0xf0, 0x16, 0xff); }
+CRGBA CBossManager::GetDefaultTextColour(int32) { return CRGBA(0xaa, 0xf0, 0x16, 0xff); }
 uint64_t CBossManager::GetTimeIntoCurrentEvent() {
   BossEvent *event = dynamic_cast<BossEvent *>(CSpecialEvents::Get()->FindById(eventId));
   if (!event) {
@@ -268,7 +277,7 @@ uint64_t CBossManager::GetTimeIntoCurrentEvent() {
   return (ServerClock::Get()->Now() - event->start) / 1000;
 }
 void CBossManager::SetupSKUData() {
-  json_spirit::mValue settings = CSkuSettings::Get()->GetValue("settings", true);
+  const json_spirit::mValue settings = CSkuSettings::Get()->GetValue("settings", true);
   if (settings.type() == json_spirit::obj_type) try {
     JSON_PropertyReader reader;
     reader.SetObject(settings.get_obj());
@@ -279,7 +288,7 @@ void CBossManager::SetupSKUData() {
       reader.TryRead(attackSelectors, "attackSelectors");
       reader.TryRead(rewardSelectors, "rewardSelectors");
     }
-  } catch (const std::exception &e) {
+  } catch (const JSON_PropertyException &e) {
     LOG(0x241, "JSON Error : CBossManager : %s", e.what());
   }
   if (mapSelectors.empty() || attackSelectors.empty() || rewardSelectors.empty()) {

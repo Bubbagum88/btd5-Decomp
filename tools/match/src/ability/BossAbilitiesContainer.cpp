@@ -176,28 +176,28 @@ CBasePositionableObject *CBossAbilitiesContainer::AddPrice(CSpriteButton *button
     chillPrice2->UseMatrixOf(button);
     chillPrice2->SetScale(0.8f, 0.8f);
     chillPrice2->MoveTo(10, 5);
-    chillPrice2->SetColour(CColour(255, 234, 0, 255), 0);
+    chillPrice2->SetColour(CRGBA(255, 234, 0, 255), 0);
     pop->Wrap(chillPrice2);
   } else if (button == bane) {
     banePrice2 = new CTextObject(Vec2(0, 0), font, StringHelper::Format("10"));
     banePrice2->UseMatrixOf(button);
     banePrice2->SetScale(0.8f, 0.8f);
     banePrice2->MoveTo(10, 5);
-    banePrice2->SetColour(CColour(255, 234, 0, 255), 0);
+    banePrice2->SetColour(CRGBA(255, 234, 0, 255), 0);
     pop->Wrap(banePrice2);
   } else if (button == blast) {
     blastPrice2 = new CTextObject(Vec2(0, 0), font, StringHelper::Format("10"));
     blastPrice2->UseMatrixOf(button);
     blastPrice2->SetScale(0.8f, 0.8f);
     blastPrice2->MoveTo(10, 5);
-    blastPrice2->SetColour(CColour(255, 234, 0, 255), 0);
+    blastPrice2->SetColour(CRGBA(255, 234, 0, 255), 0);
     pop->Wrap(blastPrice2);
   } else if (button == weaken) {
     weakenPrice2 = new CTextObject(Vec2(0, 0), font, StringHelper::Format("10"));
     weakenPrice2->UseMatrixOf(button);
     weakenPrice2->SetScale(0.8f, 0.8f);
     weakenPrice2->MoveTo(10, 5);
-    weakenPrice2->SetColour(CColour(255, 234, 0, 255), 0);
+    weakenPrice2->SetColour(CRGBA(255, 234, 0, 255), 0);
     pop->Wrap(weakenPrice2);
   }
   return price;
