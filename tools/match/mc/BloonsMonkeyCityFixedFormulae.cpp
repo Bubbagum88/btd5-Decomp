@@ -6,8 +6,8 @@
 // MATCH 0x681d18 _ZN12CITY_FORMULA8EvenHalfEj
 // MATCH 0x681d98 _ZN12StringHelper6FormatIjEENSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEES7_T_
 // MATCH 0x6821a4 _ZN12CITY_FORMULA11BattleWorthEibjPiS0_S0_
-// NEAR  0x682350 _ZN12CITY_FORMULA20CalculateEventRewardERKN14CSpecialEvents12SpecialEventEP7Profile
-// MATCH 0x682850 _ZN12CITY_FORMULA15GiveEventRewardERKN14CSpecialEvents12SpecialEventEP7Profile
+// NEAR  0x682350 _ZN12CITY_FORMULA20CalculateEventRewardERKN14CSpecialEvents12SpecialEventEP14CPlayerProfile
+// MATCH 0x682850 _ZN12CITY_FORMULA15GiveEventRewardERKN14CSpecialEvents12SpecialEventEP14CPlayerProfile
 // MATCH 0x682cf8 _ZN12CITY_FORMULA17MonkeyTeamsRewardERK12BattleTowersRK13BattleSystems
 // MATCH 0x6815d8 _ZN12CITY_FORMULA18BloonstoneSkipCostERKl
 // MATCH 0x6816f8 _ZN12CITY_FORMULA17BloonstonesToCashERKi
@@ -63,7 +63,6 @@ extern ObfuscatedInt g_maxExtraDifficulty;
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-typedef Profile CPlayerProfile;   // the real name
 // A member of the binary's library that starts with zeros and two factors of 1; what it is isn't traced.
 struct Unknown0xbd3b50 {
   Unknown0xbd3b50();

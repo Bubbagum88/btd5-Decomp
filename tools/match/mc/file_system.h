@@ -27,4 +27,8 @@ public:
   bool Exists(const std::string &path, const CFilePolicy &policy) const;      // 0xb6d5fc
   char pad0[0x20];
   CFilePolicy policy;                       // +0x20
+  char pad21[0x37];
+  CFilePolicy userPolicy;                   // +0x58
+  char pad59[0x37];
+  CFilePolicy otherUserPolicy;              // +0x90
 };

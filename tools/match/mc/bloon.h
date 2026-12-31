@@ -129,7 +129,7 @@ struct BattleSystems {
   CBloonAbilityFactory *abilityTypes;  // +0x190
   struct CSpecialItemManager *items; // +0x198
   char pad1a0[8];
-  struct Profile *profile;    // +0x1a8
+  struct CPlayerProfile *profile;    // +0x1a8
   class CGameProfile *mode;    // +0x1b0
   const CGameRules *rules;     // +0x1b8
   class CMap *map;             // +0x1c0

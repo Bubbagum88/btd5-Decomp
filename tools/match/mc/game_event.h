@@ -22,7 +22,7 @@ class CRoundGeneratorV2;
 class RoundManager;
 struct BattleTerrains;
 struct CSpecialItemManager;
-struct Profile;
+class CPlayerProfile;
 
 class SoundPlayer;
 
@@ -68,7 +68,12 @@ struct GameSystems : SystemsHead, AssetSystems {
   char pad100[0x18];
   CCityManager *cityManager;    // +0x118
   char pad120[0x10];
-  struct { char pad0[0x38]; bool offline; } *online130;  // +0x130, what the flag means isn't traced
+  struct {
+    char pad0[0x38];
+    struct Flags { unsigned char offline, b, c, d; };
+    Flags GetFlags() const { return flags; }
+    Flags flags;
+  } *online130;  // +0x130, what the flag means isn't traced
   BattleTerrains *terrains;     // +0x138
   CMVMManager *mvm;             // +0x140
   ContestedManager *contested;  // +0x148
@@ -78,7 +83,7 @@ struct GameSystems : SystemsHead, AssetSystems {
   char pad190[8];
   CSpecialItemManager *modifiers;     // +0x198
   CRoundGeneratorV2 *generator; // +0x1a0
-  Profile *profile;             // +0x1a8
+  CPlayerProfile *profile;             // +0x1a8
   char pad1b0[0x60];
   CBloonBeaconManager *beacons; // +0x210
 };
@@ -116,6 +121,14 @@ public:
 class CBloonstonesUpdated : public GameEvent {
 public:
   virtual ~CBloonstonesUpdated() {}
+};
+class CEventCurrencyUpdated : public GameEvent {
+public:
+  virtual ~CEventCurrencyUpdated() {}
+};
+class CShowBloonstoneEventRewardPanel : public GameEvent {
+public:
+  virtual ~CShowBloonstoneEventRewardPanel() {}
 };
 class CMoneyUpdatedEvent : public GameEvent {
 public:

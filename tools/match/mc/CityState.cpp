@@ -3,7 +3,7 @@
 // MATCH 0x7eaa84 _ZN22CActiveWallTypeUpdatedD0Ev
 // MATCH 0x7e6218 _ZN5CCityC1Ev
 // MATCH 0x7e6ac8 _ZN5CCity5ResetEv
-// MATCH 0x7e7088 _ZN5CCity10SetProfileEPvP7Profile
+// MATCH 0x7e7088 _ZN5CCity10SetProfileEPvP14CPlayerProfile
 // MATCH 0x7e7104 _ZN5CCity15LoadRankGatewayEPv
 // MATCH 0x7e7f98 _ZN5CCity10AddTowerXPEmf
 // MATCH 0x7e88cc _ZN5CCity8AddQuestERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
@@ -41,13 +41,14 @@
 #include "profile.h"
 
 CCity::CCity()
-    : systems(0), profile(0), unknown10(0), level(1), xpDebt(0), cash(1000, "City Cash"), bloontonium(0, "Bloontonium"),
+    : systems(0), profile(0), unknown10(0), unknown14(0), level(1), xpDebt(0), cash(1000, "City Cash"), bloontonium(0, "Bloontonium"),
       honor(0, "Honour"), bloonResearch(-1), items(0), mvmTile(0, 0), unknown2d8(0), unknown2e0(-1) {
   Reset();
 }
 
 void CCity::Reset() {
   unknown10 = 0;
+  unknown14 = 0;
   tiles.clear();
   level = ObfuscatedUInt(1);
   xp.floor = 0;
@@ -69,11 +70,11 @@ void CCity::Reset() {
   mvmStarted = false;
   openBattle = OpenBattle();
   unknown2a8 = false;
-  unknown2b0 = 0;
-  unknown2b8 = 0;
+  unknown2b0.v.a = 0;
+  unknown2b0.v.b = 0;
 }
 
-void CCity::SetProfile(void *files, Profile *owner) {
+void CCity::SetProfile(void *files, CPlayerProfile *owner) {
   if (files) {
     profile = owner;
     LoadRankGateway(files);
