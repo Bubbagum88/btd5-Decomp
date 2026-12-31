@@ -73,3 +73,11 @@ Before anything is downloaded the game reads `Assets/JSON/NewsFeed/localfeed_and
 An item's picture (0x3a5594) is the file named after the last `/` of the address. It is taken from the cache folder if it
 is there, else from the game's own `Assets/Textures/<quality>/`, else downloaded if the address starts with `http://` or
 `https://`.
+
+The server's news (0x3a42dc) is JSON with `count`, `hash` and `items`; nothing is added when `count` is 0, and `hash` is
+not used. Each item has `title`, `content`, `image-content` (optional), `app_id`, `link`, `image`, `id` and `version`;
+one whose `version` is below the lowest the game asks for is skipped. `id` is the item's news number.
+
+News for events (0x3a4b3c) is rebuilt from the running special events: each running `btd5_news` event adds an item from
+its metadata, each running `btd5_boss` event one from its `newsData`. The highest number in the event list then counts
+as seen.

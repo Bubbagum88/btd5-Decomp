@@ -5,6 +5,7 @@
 #include <vector>
 #include <boost/thread/mutex.hpp>
 #include "../loaders/json_reader.h"
+#include <json/json.h>
 #include "../proj/texture_manager.h"
 #include "../proj/file_io.h"
 #include "../proj/zip_archive.h"
@@ -32,7 +33,10 @@ struct SNewsImage {
 struct NKError;
 class CNewsFeed {
 public:
+  CNewsFeed(CBaseFileIO *files, CTextureManager *textures);      // 0x3a3dcc
+  ~CNewsFeed();                                                  // 0x3a3ea4
   void LoadLocal(CBaseFileIO *unused, const int &version);        // 0x3a3fcc, name is a guess
+  void LoadEvents();                                              // 0x3a4b3c, name is a guess
   void ParseJSONIntoList(std::string text, tNewsItemList &list);   // 0x3a42dc
   void UnloadImages();                                             // 0x3a7144, name is a guess
   tNewsItemList GetNewEvents();                                    // 0x3a6ae4, name is a guess
@@ -51,7 +55,8 @@ private:
   CTextureManager *textures;                                      // +0x30
   tNewsItemList news;                                              // +0x38
   tNewsItemList events;                                            // +0x50
-  char pad68[0x1c];
+  std::vector<void *> unknown68;                                   // +0x68
+  bool unknown80;
   int downloading;                                                 // +0x84
   int minVersion;                                                  // +0x88
   int lastSeen;                                                    // +0x8c
