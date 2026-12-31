@@ -4,8 +4,8 @@
 // MATCH 0x845fe4 _ZN8CTextureD2Ev
 // MATCH 0x846034 _ZN8CTextureD0Ev
 // MATCH 0x846098 _ZN8CTexture8SetStateEi
-// MATCH 0x8460b8 _Z14GetQualityNameRK15ETextureQuality
-// MATCH 0x846174 _Z13GetFormatNameRK14ETextureFormat
+// MATCH 0x8460b8 _Z14GetQualityNameRK12eTextureSize
+// MATCH 0x846174 _Z13GetFormatNameRK12eTextureType
 // MATCH 0x846224 _Z9GetFormatRKNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEE
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"
@@ -15,8 +15,8 @@
 #include <cstdlib>
 
 CTexture::CTexture()
-    : unknown10(0), name(""), unknown48(0), unknown50(0), pixels(0), unknown60(3), state(0), unknown68(0), unknown70(false),
-      unknown72(false), unknown74(0), unknown78(1), unknown7c(1), shared(0) {}
+    : unknown10(0), name(""), type(FORMAT_PNG), loading(0), unknown50(0), pixels(0), unknown60(3), state(0), unknown68(0), keepsPixels(false),
+      premultiply(false), wraps(0), unknown78(1), format(1), shared(0) {}
 
 CTexture::~CTexture() {
   if (pixels) {
@@ -30,7 +30,7 @@ void CTexture::SetState(int s) {
   if (state == 0 && shared) state = shared->state;
 }
 
-std::string GetQualityName(const ETextureQuality &quality) {
+std::string GetQualityName(const eTextureSize &quality) {
   switch (quality) {
   case QUALITY_LOW: return "Low";
   case QUALITY_HIGH: return "High";
@@ -40,7 +40,7 @@ std::string GetQualityName(const ETextureQuality &quality) {
   }
 }
 
-std::string GetFormatName(const ETextureFormat &format) {
+std::string GetFormatName(const eTextureType &format) {
   switch (format) {
   case FORMAT_PNG: return "png";
   case FORMAT_PVR: return "pvr";
@@ -51,7 +51,7 @@ std::string GetFormatName(const ETextureFormat &format) {
   }
 }
 
-ETextureFormat GetFormat(const std::string &name) {
+eTextureType GetFormat(const std::string &name) {
   if (name == "png") return FORMAT_PNG;
   if (name == "pvr") return FORMAT_PVR;
   if (name == "jpg") return FORMAT_JPG;

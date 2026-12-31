@@ -2,12 +2,12 @@
 #pragma once
 #include <string>
 
-enum ETextureQuality { QUALITY_NONE, QUALITY_LOW, QUALITY_HIGH, QUALITY_TABLET, QUALITY_ULTRA };
-enum ETextureFormat { FORMAT_PNG, FORMAT_PVR, FORMAT_JPG, FORMAT_JPNG, FORMAT_EMPTY };
+enum eTextureSize { QUALITY_NONE, QUALITY_LOW, QUALITY_HIGH, QUALITY_TABLET, QUALITY_ULTRA };
+enum eTextureType { FORMAT_PNG, FORMAT_PVR, FORMAT_JPG, FORMAT_JPNG, FORMAT_EMPTY };
 
-std::string GetQualityName(const ETextureQuality &quality);   // 0x8460b8
-std::string GetFormatName(const ETextureFormat &format);      // 0x846174
-ETextureFormat GetFormat(const std::string &name);            // 0x846224
+std::string GetQualityName(const eTextureSize &quality);   // 0x8460b8
+std::string GetFormatName(const eTextureType &format);      // 0x846174
+eTextureType GetFormat(const std::string &name);            // 0x846224
 
 // Something loaded while it is used.
 class CCounted {
@@ -33,18 +33,25 @@ class CTexture : public CCounted {
 public:
   CTexture();                         // 0x845f88
   virtual ~CTexture();                // 0x845fe4
+  void SetPremultiply(bool b) { premultiply = b; }
+  void SetName(std::string n) { name = n; }
+  void SetPath(std::string p) { path = p; }
   void SetState(int state);           // 0x846098, a texture without a state of its own takes the one of `shared`
 
   void *unknown10;
   std::string name;                   // +0x18
-  std::string unknown30;
-  size_t unknown48, unknown50;
+  std::string path;                   // +0x30
+  eTextureType type;                  // +0x48
+  int loading;                        // +0x4c, 1: waits, 2: loaded, 3: at the card, 4: failed, 5: removed
+  size_t unknown50;
   void *pixels;                       // +0x58
   int unknown60;
   int state;                          // +0x64
   int unknown68;
-  ETextureQuality quality;            // +0x6c
-  bool unknown70, unknown71, unknown72;
-  int unknown74, unknown78, unknown7c;
+  eTextureSize quality;            // +0x6c
+  bool keepsPixels, unknown71;        // +0x70
+  bool premultiply;                   // +0x72
+  int wraps;                          // +0x74
+  int unknown78, format;              // +0x78
   CTexture *shared;                   // +0x80
 };

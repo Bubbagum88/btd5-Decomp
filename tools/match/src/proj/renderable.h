@@ -42,6 +42,12 @@ struct SSpriteInfo {
   int uses;                            // +0xd8
 };
 
+// A part of a texture. `scale` is for all sizes in pixels, a `frame` of 0 is as large as the part.
+SSpriteInfo CreateSpriteInfo(float left, float top, float sizeX, float sizeY, Vec2 scale, Vec2 anchor, Vec2 frame, unsigned width,
+                             unsigned height);  // 0x837870
+SSpriteInfo FlipX(SSpriteInfo info);            // 0x8387b8
+SSpriteInfo FlipY(SSpriteInfo info);            // 0x838844
+
 class CRenderableTextureObject : public CBasePositionableObject {
 public:
   CRenderableTextureObject();                      // 0x82b73c

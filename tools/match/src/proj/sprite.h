@@ -2,18 +2,10 @@
 #pragma once
 #include <string>
 #include <vector>
+#include "texture_manager.h"
 #include "animation_system.h"
 #include "positionable.h"
 #include "renderable.h"
-
-struct SCompoundSprite;
-
-class CTextureManager {
-public:
-  SSpriteInfo *GetSpriteInfoPtr(const std::string &texture, const std::string &sprite);
-  // Loads a sprite made of parts from a JSON file.
-  SCompoundSprite *GetCompoundSprite(const std::string &folder, const std::string &file, bool keep);
-};
 
 // Corners of a sprite, for its colours.
 enum ECorner { TOP_LEFT, TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT, ALL_CORNERS };  // which is which is a guess
@@ -97,13 +89,15 @@ public:
 };
 // A sprite made of parts, as loaded.
 struct SCompoundSprite {
+  SCompoundSprite() : timeline(0), texture(0), anchorX(0), anchorY(0), uses(0) {}
   std::vector<CStageObject *> parts;
   CAnimationSystem *timeline;     // +0x18
   CTexture *texture;
   std::string name;               // +0x28
-  char pad40[0x18];
+  std::string folder;             // +0x40
   Vec2 anchorAt;                  // +0x58
   int anchorX, anchorY;           // +0x60
+  int uses;                       // +0x68
 };
 
 class CCompoundSprite : public CSprite {

@@ -6,7 +6,7 @@
 Rewrites ticpp.h in place (once). What the game shows of its version:
 - GetAttribute throws "Attribute '<name>' does not exist" (0x847414), not a fixed text.
 - the exceptions hold __LINE__: 188 in FromString, 770 in IterateFirst (seen in BTD5 0x7d7668), 1653 in GetText,
-  1786 in GetAttribute.
+  1786 in GetAttribute, 1753 in the one that returns the value (BTD5 0x7d46e8).
 - they also hold __FILE__, the developer's path; it's read from the game's binary.
 """
 import os, re, sys
@@ -24,6 +24,20 @@ NEW = """				if ( throwIfNotFound )
 					TICPPTHROW( error );
 				}
 				else
+"""
+OLD_VALUE = """				if ( throwIfNotFound )
+				{
+					TICPPTHROW( "Attribute does not exist" );
+				}
+			}
+"""
+NEW_VALUE = """				if ( throwIfNotFound )
+				{
+					const std::string error( std::string( "Attribute '" ) + name + std::string( "' does not exist" ) );
+#line 1753
+					TICPPTHROW( error );
+				}
+			}
 """
 TEXT = """				if ( throwIfNotFound )
 				{
@@ -44,7 +58,7 @@ def main():
     text = open(path, encoding='latin-1').read().replace('\r\n', '\n')
     if text.startswith('#line'):
         return
-    for old, new in ((OLD, NEW), (TEXT, TEXT.replace('\t\t\t\t\tTICPP', '#line 1653\n\t\t\t\t\tTICPP')),
+    for old, new in ((OLD, NEW), (OLD_VALUE, NEW_VALUE), (TEXT, TEXT.replace('\t\t\t\t\tTICPP', '#line 1653\n\t\t\t\t\tTICPP')),
                      (FROM, '#line 188\n' + FROM), (ITERATE, '#line 770\n' + ITERATE)):
         if text.count(old) != 1:
             sys.exit('unexpected ticpp.h: is it the 2009 version?')

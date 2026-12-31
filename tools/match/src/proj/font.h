@@ -6,6 +6,7 @@
 #include <map>
 #include <string>
 #include <vector>
+#include "texture_manager.h"
 #include "file_io.h"
 #include "colour.h"
 #include "texture.h"
@@ -68,15 +69,6 @@ struct SLocalisedFontInfo {
   bool unknown35, unknown36;
   CColour colour;     // +0x38
   float unknown3c;
-};
-
-class CTextureManager {
-public:
-  static float GetSpriteScale(ETextureQuality quality);  // 0x84ec78
-  static ETextureQuality GetQuality();                   // 0x84fc9c
-  CTexture *AddTexture(const std::string &folder, const std::string &name, const ETextureFormat &format, int unknown);  // 0x84aac8
-  bool IsLoaded(const std::string &name);                // 0x84e398
-  int GetUses(const std::string &name);                  // 0x84e3b8
 };
 
 // Reads a font file. Class name is ours, CXmlFontImporter's is not.

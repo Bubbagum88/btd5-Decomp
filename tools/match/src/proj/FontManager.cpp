@@ -156,7 +156,7 @@ std::string CFontManager::GetTextureName(const std::string &name) const { return
 
 inline IFile *OpenFontFile(CBaseFileIO *files, int quality, const std::string &folder, const std::string &name) {
   while (quality > 0) {
-    std::string path = folder + GetQualityName((ETextureQuality &)quality) + "/" + name + ".fnt";
+    std::string path = folder + GetQualityName((eTextureSize &)quality) + "/" + name + ".fnt";
     if (files->FileExists(path, files->assets)) return files->OpenFile(path, files->assets, OPEN_READ);
     quality--;
   }
