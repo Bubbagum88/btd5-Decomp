@@ -11,15 +11,19 @@ public:
 class CFile {
 public:
   virtual ~CFile();
-  virtual void v10();
+  virtual void Close(int unknown);          // +0x10
   virtual void v18();
   virtual void v20();
   virtual void v28();
   virtual void v30();
   virtual void ReadAll(std::string &text);  // +0x38
+  virtual void v40();
+  virtual void Read(void *to, int bytes);   // +0x48
 };
 
 class CFileSystem {
 public:
   CFile *Open(const std::string &path, const CFilePolicy &policy, int mode);  // 0xb6ce90
+  char pad0[0x20];
+  CFilePolicy policy;                       // +0x20
 };

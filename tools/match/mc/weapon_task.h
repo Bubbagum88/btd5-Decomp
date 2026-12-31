@@ -1,6 +1,7 @@
 // What weapons do: a weapon has a tree of tasks, and firing makes copies of them. Class names are
 // in the binary, member names are ours.
 #pragma once
+#include "map_mask.h"
 #include "status_effect.h"
 #include <boost/random/linear_congruential.hpp>
 #include <boost/shared_ptr.hpp>
@@ -318,24 +319,6 @@ public:
   short sound;                        // +0x1d0
 };
 
-// Ice, contraptions and other things that let towers stand where they couldn't.
-class CMapMaskModifier {
-public:
-  virtual ~CMapMaskModifier();
-  char pad8[0x10];
-  std::vector<CBaseTower *> towers;   // +0x18, on it
-  char pad30[8];
-};
-class CCircleMapMaskModifier : public CMapMaskModifier {
-public:
-  CCircleMapMaskModifier(const Vec2 &at, float radius, int terrain);
-  virtual ~CCircleMapMaskModifier();
-};
-class CAreaMapMaskModifier : public CMapMaskModifier {
-public:
-  CAreaMapMaskModifier(const Vec2 &at, const Vec2 &size, int terrain);
-  virtual ~CAreaMapMaskModifier();
-};
 class CMap {
 public:
   void AddModifier(CMapMaskModifier *m);           // 0x7b9e6c
