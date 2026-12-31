@@ -3,7 +3,7 @@
 // MATCH 0x7157b0 _ZNK12CCityManager10MaxAllowedEji
 // MATCH 0x715928 _ZNK12CCityManager14CountBuildingsEj
 // MATCH 0x71a9d0 _ZN12CCityManager16CountBananaBarnsEv
-// MATCH 0x718f34 _ZN12CCityManager12AddPowerUsedERK8Building
+// MATCH 0x718f34 _ZN12CCityManager12AddPowerUsedERK13CBuildingData
 // MATCH 0x721e70 _ZNK12CCityManager15GetCashCapacityEv
 // MATCH 0x715364 _ZNK12CCityManager16GetBuildBlockersERKj
 #include "buildings.h"
@@ -12,7 +12,7 @@
 // The original tests `built` on buildings[i] in the second loop, not on resources[i].
 int CCityManager::CountBuiltBuildings(BuildingId id) const {
   int n = 0;
-  if (boost::shared_ptr<CityState> s = state.lock()) {
+  if (boost::shared_ptr<MonkeyCityWorld> s = state.lock()) {
     for (size_t i = 0; i < s->buildings.size(); ++i)
       if (s->buildings[i]->id == id) n += s->buildings[i]->built;
     for (size_t i = 0; i < s->resources.size(); ++i)
@@ -32,7 +32,7 @@ int CCityManager::MaxAllowed(BuildingId id, int cityLevel) const {
 }
 
 int CCityManager::CountBuildings(BuildingId id) const {
-  const CityState *s = State();
+  const MonkeyCityWorld *s = State();
   int n = 0;
   for (size_t i = 0; i < s->buildings.size(); ++i)
     if (s->buildings[i]->id == id) ++n;
@@ -44,20 +44,20 @@ int CCityManager::CountBuildings(BuildingId id) const {
 static const unsigned long kBananaBarn = 1ul << 63;
 
 void CCityManager::CountBananaBarns() {
-  const CityState *s = State();
+  const MonkeyCityWorld *s = State();
   int n = 0;
   for (size_t i = 0; i < s->buildings.size(); ++i) {
-    const Building &b = *s->buildings[i];
+    const CBuildingData &b = *s->buildings[i];
     if (b.built && !b.damaged && b.def->kind == kBananaBarn) ++n;
   }
   for (size_t i = 0; i < s->resources.size(); ++i) {
-    const Building &b = *s->resources[i];
+    const CBuildingData &b = *s->resources[i];
     if (b.built && !b.damaged && b.def->kind == kBananaBarn) ++n;
   }
   bananaBarns.Set(n);
 }
 
-void CCityManager::AddPowerUsed(const Building &b) { powerUsed.Set(b.def->power.Get() + powerUsed.Get()); }
+void CCityManager::AddPowerUsed(const CBuildingData &b) { powerUsed.Set(b.def->power.Get() + powerUsed.Get()); }
 
 int CCityManager::GetCashCapacity() const {
   return cashCapacity.Get() + systems->modifiers->Get("CityCashCapacity", std::string());

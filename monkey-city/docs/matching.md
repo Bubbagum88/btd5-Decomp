@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-31: 5,367 game functions (1,446.3 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-31: 5,385 game functions (1,452.8 KB) match byte for byte, and 5,671
 library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
 apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
@@ -73,7 +73,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `GameProfileLoad.cpp`, `BinaryHeap.cpp` | reading `Game.save`; the queue of popups |
 | `Observers.cpp`, `SharedData.cpp` | templates only: the listener of each event type, `boost::make_shared` for each kind of data |
 | `GameProfile.cpp`, `TowerPlacementScreen.cpp` | a battle's state, placing towers |
-| `CityState.cpp`, `ObjectCells.cpp`, `CityCamera.cpp`, `CityView.cpp`, `PlaceOnMap.cpp` | a city's state and cells, path pictures, tiles in view, fog, taking a building off the map |
+| `MonkeyCityWorld.cpp`, `ObjectCells.cpp`, `CityCamera.cpp`, `CityView.cpp`, `PlaceOnMap.cpp`, `BuildingTimers.cpp`, `BuildingGraphicStore.cpp` | a city's state and cells, path pictures, tiles in view, fog, taking a building off the map |
 | `CityManagerMain.cpp`, `CityManagerTiles.cpp`, `CityManagerBuildings.cpp`, `CityManagerLoad.cpp`, `CityManagerPlace.cpp`, `CityManagerCounts.cpp`, `CityManagerTileCounts.cpp`, `CityManagerItems.cpp` | `CCityManager`: loading of a city, attacks on it, placing, removing and upgrading of buildings, the counts behind quests, limits and research |
 | `BattleRewards.cpp`, `CityBuilder.cpp` | what a battle pays ([rewards.md](rewards.md)); the buildings of a new city and of a saved one ([city-economy.md](city-economy.md)) |
 | `GameRuleFactory.cpp`, `GameSetupFactory.cpp`, `RoundFactory.cpp`, `KnowledgeFactory.cpp`, `TowerModifierReader.cpp` | rules, setup and rounds of a game mode ([battle-files.md](battle-files.md)); Monkey Knowledge and tower modifiers ([knowledge.md](knowledge.md)) |
@@ -130,6 +130,9 @@ Same logic, not the same bytes yet (`NEAR`):
 | `CGameScreen::IsLoaded` 0xae55dc | 4, `ccmp` instead of two branches |
 | `CGameProfile::Load` 0x7efdd4, `SetupGameRules` 0xad8f08, `MakeProfile` 0xad93cc | order of blocks and stack slots |
 | `CTowerFactory::Instantiate` 0x6e7d80 | same instructions, 24 bytes longer: copies between registers and the order of blocks |
+| `create_building` 0x8ec278 | same blocks and calls, 36 bytes shorter of 4,836: the registers of the manager and the picture store, and where the clean-up code sits |
+| `SetUpObject` 0x8ed8f8 | 17 instructions shorter of 297: how the four lake sides of a Port are tested |
+| `CBuildingGraphicStore::Get` 0x78de4c | 1: the empty result is stored with one `stp` instead of two `str` |
 
 Seen on the way:
 - `CountBuiltBuildings` 0x715648 has a bug. In its second list (city state +0x128) it compares
@@ -425,6 +428,14 @@ What usually decided the last differing words:
 - **`delete` macros** take their argument three times, so `SAFE_DELETE(v[i--])` counts three.
 - **One vtable offset too few in a destructor:** a base class has one more virtual function than declared.
 - **`extern` through the GOT** needs default visibility; type info is hidden once the class has only inline virtual functions.
+- **Arguments in registers hide their order:** floats and integers use separate registers, so only the order within each kind
+  is known. What is loaded before the first call in the argument list tells the rest (`SpawnMonkeys` 0x8edf58).
+- **A chain of field stores in another order** changes which register each parameter gets: the parameter that is used last gets
+  the lowest register. Read the wanted order from the registers, then try orders (10 stores took about 60 tries).
+- **Two byte stores but one 16-bit load** of the same pair: the pair is two `signed char`, read through a bit-field view.
+- **`x <= a + n` instead of `x < a + n + 1`** lets the compiler reduce the loop's first test to the sign of `n`.
+- **A copy of a `shared_ptr` followed by its release** where a move would do: the result went to a named local first.
+- **A flag kept as `or` of two `cset`s outside the loop:** `bool large = w > 1 || h > 1;` declared inside the loop body.
 - **Observer base:** `HandleEvent(T *, bool &)` calls `HandleEvent(T *)`, both virtual with a body. `Observers.cpp` has all event types.
 
 ## Start-up code

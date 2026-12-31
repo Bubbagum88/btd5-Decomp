@@ -12,7 +12,7 @@ struct CityScreen {
   char pad0[0x158];
   GameSystems *systems;             // +0x158
   char pad160[0xd0];
-  CityState *city;                  // +0x230
+  MonkeyCityWorld *city;                  // +0x230
 };
 struct BattleSetup {
   char pad0[0xb8];
@@ -27,12 +27,12 @@ extern ObfuscatedUInt g_redHotSpikes;  // 0x1656d40, 10
 void BuildTowerPool(const CityScreen &screen, BattleSetup &setup) {
   setup.pool.Clear();
   setup.blockedTowers.clear();
-  const CityState &city = *screen.city;
-  const Building *madb = city.FindBuildingById(GetSpecialBuildingId(kMicroAgriculture));
+  const MonkeyCityWorld &city = *screen.city;
+  const CBuildingData *madb = city.FindBuildingById(GetSpecialBuildingId(kMicroAgriculture));
   bool hasMADB = madb && madb->built;
   BuildingId farm = GetSpecialBuildingId(kBananaFarm);
   for (unsigned i = 0; i < city.buildings.size(); ++i) {
-    const Building &b = *city.buildings[i];
+    const CBuildingData &b = *city.buildings[i];
     const CBuildingDefinition *def = b.def;
     if (def->category == 0 || (b.id == farm && hasMADB)) {
       if (!b.built) continue;

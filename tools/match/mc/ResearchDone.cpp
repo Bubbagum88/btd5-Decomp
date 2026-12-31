@@ -1,23 +1,23 @@
 // What happens when a tower upgrade has been researched. CTowerUpgradeComplete is in the binary,
 // other names are ours.
-// MATCH 0x77d248 _Z21CompleteTowerResearchR11GameSystemsP8Building
-// MATCH 0x77e3c4 _ZN9CityState11RemoveTimerEPK8Building
+// MATCH 0x77d248 _Z21CompleteTowerResearchR11GameSystemsP13CBuildingData
+// MATCH 0x77e3c4 _ZN15MonkeyCityWorld11RemoveTimerEPK13CBuildingData
 #include "buildings.h"
 #include "profile.h"
 
 class CTowerUpgradeComplete : public IEvent {
 public:
-  CTowerUpgradeComplete(unsigned long t, int p, int i, int x, Building *b, bool v)
+  CTowerUpgradeComplete(unsigned long t, int p, int i, int x, CBuildingData *b, bool v)
       : tower(t), path(p), tier(i), xp(x), building(b), flag(v) {}
   virtual ~CTowerUpgradeComplete() {}
   unsigned long tower;
   int path, tier;               // +0x10
   int xp;                       // +0x18
-  Building *building;           // +0x20
+  CBuildingData *building;           // +0x20
   bool flag;                    // +0x28
 };
 
-void CityState::RemoveTimer(const Building *b) {
+void MonkeyCityWorld::RemoveTimer(const CBuildingData *b) {
   for (unsigned i = 0; i < timers.size(); ++i)
     if (timers[i].timer->building == b) {
       timers.erase(timers.begin() + i);
@@ -26,7 +26,7 @@ void CityState::RemoveTimer(const Building *b) {
 }
 
 // Raises the level of the research building, and for a 4th upgrade that of the tower's own building.
-void CompleteTowerResearch(GameSystems &systems, Building *b) {
+void CompleteTowerResearch(GameSystems &systems, CBuildingData *b) {
   unsigned long now = g_clock.Seconds();
   const CTowerBuildingUpgradeDefinition *tower = systems.cityManager->FindTower(b->def->GetTowerName(0));
   if (!tower) return;

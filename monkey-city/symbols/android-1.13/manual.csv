@@ -549,7 +549,7 @@ addr,name,level
 0x8430a0,std::map<unsigned long; Obfuscated<unsigned int>; std::less<unsigned long>>::operator[],decompiled
 0x843648,std::unique_ptr<...>,decompiled
 0x7f4bb0,std::unique_ptr<...>,decompiled
-0x77e3c4,CityState::RemoveTimer,decompiled
+0x77e3c4,MonkeyCityWorld::RemoveTimer,decompiled
 0x71cac0,CCityManager::FindMission,decompiled
 0x7ea1fc,CCityProfile::StartMVMBattle,decompiled
 0x857f04,CRulesWriter::CRulesWriter,decompiled
@@ -2271,7 +2271,7 @@ addr,name,level
 0x71ba30,CCityManager::ForgetBuilding,decompiled
 0x719cd8,CCityManager::FindResourceUpgrade,decompiled
 0x719d48,CResourceEvent::CResourceEvent,decompiled
-0x71b6d8,CityState::RemoveBuilding,decompiled
+0x71b6d8,MonkeyCityWorld::RemoveBuilding,decompiled
 0x722038,RefreshBuildingGraphic::~RefreshBuildingGraphic,decompiled
 0x72203c,CResourceEvent::~CResourceEvent,decompiled
 0x722090,CResourceEvent::~CResourceEvent,decompiled
@@ -2406,17 +2406,17 @@ addr,name,level
 0x7208d8,CCityManager::CashLoss,decompiled
 0x7211d8,CCityManager::FindBloonResearch,decompiled
 0x72126c,CCityManager::BloonResearchDue,decompiled
-0x713e14,CityState::CountFinishedTimers,decompiled
+0x713e14,MonkeyCityWorld::CountFinishedTimers,decompiled
 0x7134b0,CompleteUnfinished,decompiled
-0x713568,CityState::FindBuildings,decompiled
-0x71375c,CityState::FindBuilding,decompiled
+0x713568,MonkeyCityWorld::FindBuildings,decompiled
+0x71375c,MonkeyCityWorld::FindBuilding,decompiled
 0x713f74,CBuildingDefinition::ResearchLevel,decompiled
 0x714128,CCityManager::FindTower,decompiled
-0x77ee44,CityState::RemoveCollectionTimer,decompiled
-0x77f074,CityState::FindCollectionTimer,decompiled
+0x77ee44,MonkeyCityWorld::RemoveCollectionTimer,decompiled
+0x77f074,MonkeyCityWorld::FindCollectionTimer,decompiled
 0x8ee168,NeighbourTiles,decompiled
-0x8eed6c,std::vector<boost::shared_ptr<CityObject>>::erase,decompiled
-0x8eeeb0,std::remove_if (CityObject pointers; IsObject),decompiled
+0x8eed6c,std::vector<boost::shared_ptr<BuildingObject>>::erase,decompiled
+0x8eeeb0,std::remove_if (BuildingObject pointers; IsObject),decompiled
 0x8f511c,RejoinPaths,decompiled
 0x8f3eb8,TurnFromIndex,decompiled
 0x8f488c,FindObjectOf,decompiled
@@ -2457,18 +2457,18 @@ addr,name,level
 0x7ea834,std::map<std::string; float>::__find_equal,decompiled
 0x7ea958,std::map<std::string; float>::__construct_node,decompiled
 0x7eace0,std::vector<QuestProgress>::__push_back_slow_path<QuestProgress>,decompiled
-0x7eaf50,std::vector<GridPoint>::__push_back_slow_path<GridPoint>,decompiled
+0x7eaf50,std::vector<CVec2i>::__push_back_slow_path<CVec2i>,decompiled
 0x7eaa88,MaskedCopy<unsigned long>::Prepare,decompiled
 0x7eb0b4,std::vector<Obfuscated<unsigned long>>::__push_back_slow_path<Obfuscated<unsigned long>>,decompiled
 0x7eb260,Obfuscated<unsigned long>::Obfuscated,decompiled
 0x8a8ab8,CCollectionTimer::Draw,decompiled
-0x8f3304,CityState::TileInView,decompiled
-0x8f33c0,CityState::MiddleTile,decompiled
-0x8f33fc,CityState::TileOnScreen,decompiled
-0x8f3480,CityState::ScreenPosition,decompiled
-0x8f34ec,CityState::ScreenPosition,decompiled
-0x8f36cc,CityState::FadeBuildings,decompiled
-0x8f3820,CityState::FadeResources,decompiled
+0x8f3304,MonkeyCityWorld::TileInView,decompiled
+0x8f33c0,MonkeyCityWorld::MiddleTile,decompiled
+0x8f33fc,MonkeyCityWorld::TileOnScreen,decompiled
+0x8f3480,MonkeyCityWorld::ScreenPosition,decompiled
+0x8f34ec,MonkeyCityWorld::ScreenPosition,decompiled
+0x8f36cc,MonkeyCityWorld::FadeBuildings,decompiled
+0x8f3820,MonkeyCityWorld::FadeResources,decompiled
 0x7ea5c0,CCityLeveledUp::~CCityLeveledUp,decompiled
 0x7ea5c4,CRankUpdated::~CRankUpdated,decompiled
 0x7eaa78,CCityCashUpdated::~CCityCashUpdated,decompiled
@@ -2770,8 +2770,8 @@ addr,name,level
 0x82898c,JSONInArchive::Read<DefenseProgress>,decompiled
 0x82b814,JSONInArchive::Load<DefenseProgress>,decompiled
 0x82b9a8,DefenseProgress::Serialize<JSONInArchive>,decompiled
-0x82bb5c,JSONInArchive::Read<GridPoint>,decompiled
-0x82c454,JSONInArchive::Load<GridPoint>,decompiled
+0x82bb5c,JSONInArchive::Read<CVec2i>,decompiled
+0x82c454,JSONInArchive::Load<CVec2i>,decompiled
 0x829284,JSONInArchive::Read<OpenBattle>,decompiled
 0x82c5f0,JSONInArchive::Load<OpenBattle>,decompiled
 0x82c784,OpenBattle::Serialize<JSONInArchive>,decompiled
@@ -2982,7 +2982,7 @@ addr,name,level
 0x832f78,JSONOutArchive::Save<unsigned long; std::vector<int>>,decompiled
 0x833318,JSONOutArchive::Save<DefenseProgress>,decompiled
 0x8335e4,DefenseProgress::Serialize<JSONOutArchive>,decompiled
-0x8337e4,JSONOutArchive::Save<GridPoint>,decompiled
+0x8337e4,JSONOutArchive::Save<CVec2i>,decompiled
 0x833ab4,JSONOutArchive::Save<OpenBattle>,decompiled
 0x833d80,OpenBattle::Serialize<JSONOutArchive>,decompiled
 0x833ed0,JSONOutArchive::Save<BattleMatch>,decompiled
@@ -5493,3 +5493,23 @@ addr,name,level
 0xa5bc9c,CAttackContext::operator=,decompiled
 0x9c2cfc,TileReward::operator=,decompiled
 0x7efdd4,CGameProfile::Load,documented
+0x786240,CBuildingData::CBuildingData,decompiled
+0x77f904,AddBuildingTimer,decompiled
+0x77f180,AddCollectionTimer,decompiled
+0x8a6bfc,CCollectionTimer::CCollectionTimer,named
+0x78de4c,CBuildingGraphicStore::Get,decompiled
+0x78a514,CBuildingGraphicStore::WallFrame,decompiled
+0x78e65c,CBuildingGraphicStore::TurnFrame,decompiled
+0x78e574,CBuildingGraphicStore::GetBadge,decompiled
+0x78e62c,CBuildingGraphicStore::GetBadgeAnchor,decompiled
+0x78efc8,CBuildingGraphicStore::SetFarmProgress,named
+0x78dcac,CBuildingGraphicStore::SetClock,named
+0x8ed8f8,SetUpObject,documented
+0x8edf58,SpawnMonkeys,documented
+0xb1c2ec,RestartSpawner,named
+0x872e90,CTileSprites::Ground,named
+0x8f5458,MonkeyCityWorld::UpdateGraphic,named
+0x15a43d0,g_nextBuildingNumber,named
+0x1558380,g_wallPictures,named
+0x15a67d0,g_turnFrames,named
+0xf80e30,kPortFrames,named

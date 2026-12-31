@@ -50,7 +50,7 @@ struct OpenBattle {
 struct DefenseProgress {
   template <class A> void Serialize(A &a, A &);
   DefenseProgress() : tile(0, 0) {}
-  GridPoint tile;
+  CVec2i tile;
   unsigned roundReached, totalRounds;
 };
 
@@ -81,7 +81,7 @@ public:
   bool SpendBloontonium(unsigned amount);                       // 0x7ea004
   void SetWallType(const std::string &type);                    // 0x7ea18c
   void AddTerrainChange(unsigned tile, unsigned change);                           // 0x7ea21c
-  void StartMVMBattle(GridPoint tile, int round, int rounds);   // 0x7ea1fc
+  void StartMVMBattle(CVec2i tile, int round, int rounds);   // 0x7ea1fc
   bool AddXP(const float &amount, const std::string &reason);
   float XPForLevel(unsigned l) const { return l < levelXP.size() ? levelXP[l].Get() : 1e37f; }
   void AddCash(unsigned long amount);

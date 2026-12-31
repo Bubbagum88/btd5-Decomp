@@ -151,6 +151,33 @@ used power, and nothing adds it back (0x718f34 is only called from 0x8ec278). Us
 too low by `powerUsed` until the city is loaded again. Read from the code, not checked in the game, and not
 in the simulator.
 
+### What `create_building` 0x8ec278 does
+
+It is the one function that puts a building on the map: a new one, one from a saved city, and one that is moved
+(then it gets the existing record and only the map part runs). From `Game/Objects/ObjectFactory.cpp`.
+
+1. **Record** (`CBuildingData` constructor 0x786240, each gets the next number of a global counter). A new building
+   starts now and ends `timeToBuild * 60` seconds later; it is built at once only if that time is 0. A saved one keeps
+   its flags (built, damaged, upgrade running, research running) and times, with one repair: if its start is more
+   than 432,000 s (5 days) after the device's clock, the start becomes now, the end keeps its distance to the start,
+   and a `brokenBuildingTime` report is sent.
+2. The record goes to the list of decorations (category 5) or of buildings, its power is counted (0x718f34), and if it
+   is built its effects are added (0x719050).
+3. **Timers:** `AddBuildingTimer` 0x77f904 (build, upgrade and research) and `AddCollectionTimer` 0x77f180, which gets
+   the `Value` of the building's resource upgrade tier as limit (0 without one). Both are called for every building.
+4. **Map:** every cell of the footprint gets an object with flags from the definition (road, large, path, fence,
+   stackable, wall). The last cell holds the picture, taken from the picture store by type, level and path shape
+   (0x78de4c). A stackable building goes below what is in the cell, others on top. Paths are joined again (0x8f511c),
+   and the tiles around get new corner pictures unless it is a wall.
+5. **Pictures that depend on the surroundings** (`SetUpObject` 0x8ed8f8): a wall by its 4 neighbours (table 0x1558380),
+   a river building by the river tile's shape, a turned building by its direction, and a Port by the coast or lake
+   side it faces.
+6. A definition with `spawnMonkey` gets a walker (0x8edf58) with interval `rand() % 30 + 60` and duration
+   `rand() % 20 + 100` (*units not traced; they look like seconds*). These two `rand()` calls are the only random
+   numbers of placing; they use the C library's generator, not the game's seeded ones.
+
+None of this changes cash, power capacity or XP beyond what the section above lists.
+
 ## Resource upgrades
 
 Start (0x9dc004 → 0x77fc50): the panel needs `level >= tierN_RequiredLevel` (0x9dc3e0), then spends

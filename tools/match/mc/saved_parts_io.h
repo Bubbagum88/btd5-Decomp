@@ -33,7 +33,7 @@ template <class A> void OpenBattle::Serialize(A &a, A &) {
 }
 
 template <class A> void DefenseProgress::Serialize(A &a, A &) {
-  a.Field(NamedValue<GridPoint>("TileIndex", tile));
+  a.Field(NamedValue<CVec2i>("TileIndex", tile));
   a.Field(NamedValue<unsigned>("RoundReached", roundReached));
   a.Field(NamedValue<unsigned>("TotalRounds", totalRounds));
 }

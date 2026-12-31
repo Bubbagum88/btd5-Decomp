@@ -5,7 +5,7 @@
 // MATCH 0x8a7834 _ZN16CCollectionTimer7CollectEv
 // MATCH 0x8a79dc _ZNK16CCollectionTimer10GetPendingERKm
 // MATCH 0x8a7c88 _ZN16CCollectionTimer12SetRemainderEi
-// MATCH 0x8a808c _ZL9GetIncomeRKmP8BuildingiRiS3_ibi
+// MATCH 0x8a808c _ZL9GetIncomeRKmP13CBuildingDataiRiS3_ibi
 // NEAR 0x8a8b30 _ZN11ReportEvent3AddERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEm
 // NEAR 0x8a8d7c _ZN11ReportEvent3AddERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi
 // MATCH 0x8a856c _ZN16CCollectionTimer6UpdateERKfb
@@ -65,7 +65,7 @@ public:
 
 // Income at time now. The number of farms is passed in but not used, so the compiler
 // removed that parameter. noinline stands in for its other callers, which are not here yet.
-static __attribute__((noinline)) void GetIncome(const unsigned long &now, Building *building, int kind, int &produced, int &unused,
+static __attribute__((noinline)) void GetIncome(const unsigned long &now, CBuildingData *building, int kind, int &produced, int &unused,
                       int cityLevel, bool eventsActive, int /*bananaBarns*/) {
   long last = building->lastCollected;
   long elapsed = now - last;
@@ -118,7 +118,7 @@ bool CCollectionTimer::Collect() {
     case kFactory: {
       CCityProfile &city = systems->profile->CurrentCity();
       int free = systems->cityManager->bloontoniumCapacity.Get() - (int)city.bloontonium.Get();
-      Building *b = building;
+      CBuildingData *b = building;
       b->lastCollected = g_clock.Seconds();
       if (free < amount) {
         if (free <= 0) return false;
@@ -171,7 +171,7 @@ bool CCollectionTimer::CollectCash(int amount) {
 
 // Moves the last collection back, so that the given amount is waiting again.
 void CCollectionTimer::SetRemainder(int amount) {
-  Building *b = building;
+  CBuildingData *b = building;
   unsigned long now = g_clock.Seconds();
   CSpecialEvents::SpecialEvent *active = SpecialEventManager::Get()->FindActive(kBountifulHarvest, ServerClock::Get()->Now());
   MultiplierPrefabEvent *e = dynamic_cast<MultiplierPrefabEvent *>(active);

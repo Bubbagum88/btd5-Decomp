@@ -45,11 +45,11 @@ extern int analyticsThrottle;     // 0x15b65f8
 class CBloonBeaconManager {
 public:
   bool IsActive() const { return active; }
-  GridPoint GetTile() const { return tile; }
+  CVec2i GetTile() const { return tile; }
   char pad0[0x1c];
   bool active;                          // +0x1c
   char pad20[0x18];
-  GridPoint tile;                       // +0x38
+  CVec2i tile;                       // +0x38
 };
 
 void CPlayerProfile::WriteJSON(JSONOutArchive &a, JSONOutArchive &) {
