@@ -22,7 +22,7 @@ bloon of the list is made: not the first, not after the last. If several are due
 ## Blastapopoulos: stuns towers
 - Shoots every `delays[level]` seconds, and at once when a tower is sold.
 - Targets are the most valuable towers: 1 below boss level 5, 2 below 10, else 3.
-- The shot arrives after 1 s and stuns for 5 s. The stun multiplies fire delay and cooldown by 100,000. A tower that is
+- The shot flies along a Bezier curve (`CBossStunProjectile` 0x45b13c), arrives after 1 s and stuns for 5 s. The stun multiplies fire delay and cooldown by 100,000. A tower that is
   stunned already gets the full 5 s again.
 - Towers made by the target are stunned too.
 

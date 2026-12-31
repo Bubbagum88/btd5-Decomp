@@ -57,7 +57,7 @@ public:
   CSprite(float x, float y, SSpriteInfo *info, bool centre);
   CSprite(Vec2 at, SSpriteInfo *info, bool centre);  // the same function, its parameters aren't known
   virtual ~CSprite();
-  virtual void Draw(int pass);
+  virtual void Draw(bool pass);
   virtual void sprite48();
   virtual void sprite49();
   virtual void sprite50();
@@ -99,7 +99,7 @@ class CCompoundSprite : public CSprite {
 public:
   CCompoundSprite(const Vec2 &at, SCompoundSpriteDef *def, void *unknown);
   virtual ~CCompoundSprite();
-  virtual void Draw(int pass);
+  virtual void Draw(bool pass);
   virtual void Update(const float &dt);
   void SetTime(const float &time);                                              // 0xb75e24
   CSprite *GetPart(const int &id) const;                                        // 0xb75e38

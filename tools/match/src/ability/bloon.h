@@ -126,7 +126,8 @@ struct CGameSystemPointers {        // CGameSystemPointers
   CTextureManager *textures;   // +0x8
   char pad10[8];
   class CTouchInput *touch;    // +0x18
-  char pad20[0x10];
+  struct FrameCounter { char pad[0xfc]; int frame; } *display;  // +0x20
+  char pad28[8];
   void *unknown30;             // +0x30, the napalm, stun and daze effects get it
   class CScreenManager *screens;  // +0x38
   char pad40[0x38];

@@ -7,14 +7,14 @@ class CBasePositionableObject {
 public:
   CBasePositionableObject();                // 0xb6fdbc
   virtual ~CBasePositionableObject();       // 0xb6fe94
-  virtual void Draw(int pass);
+  virtual void Draw(bool pass);
   virtual void Update(const float &dt);
   virtual void vf4();
   virtual void vf5();
   virtual void vf6();
   virtual void vf7();
   virtual void vf8();
-  virtual void vf9();
+  virtual void DeleteChildren();
   virtual void vf10();
   virtual void MoveTo(Vec2 to);             // 0x65c688
   virtual void MoveTo(float x, float y);
@@ -57,6 +57,7 @@ public:
   Vec2 GetWorldPosition() const;            // 0x888134
   // Recomputes this object's matrix and its children's before the next use.
   void SetVisible(bool v) { visible = v; }
+  const struct Matrix &GetMatrix() const;   // 0x75bfcc
   void MarkMoved();                         // 0xb7010c
   void AddChild(CBasePositionableObject *child);     // 0xb70474
   void UseMatrixOf(CBasePositionableObject *other);  // 0xb70508
@@ -72,7 +73,9 @@ public:
   bool visible;              // +0x18
 private:
   char pad19[7];
+public:
   CBasePositionableObject *parent;          // +0x20
+private:
   char pad28[0x14];
 public:
   Vec2 size;                 // +0x3c

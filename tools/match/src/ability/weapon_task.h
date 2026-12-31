@@ -668,7 +668,7 @@ class CThickLines : public CBasePositionableObject {
 public:
   CThickLines(const Vec2 &at, const CColour &colour);  // 0xc8e8b0
   virtual ~CThickLines();                              // 0xc8eaac
-  virtual void Draw(int pass);                         // 0xc8f844
+  virtual void Draw(bool pass);                         // 0xc8f844
   virtual void lines48();
   virtual void lines49();
   virtual void lines50();

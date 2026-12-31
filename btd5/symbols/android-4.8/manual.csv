@@ -1044,3 +1044,75 @@ addr,name,level
 0x539118,CSlowTowersAbility::Draw,named
 0x53912c,CSlowTowersAbility::Slow,named
 0x5393c4,CSlowTowersAbility::On,named
+0x392e64,CBaseFactory<SWeaponInfo; CWeapon>::CBaseFactory,documented
+0x392f70,CBaseFactory<SWeaponInfo; CWeapon>::~CBaseFactory,documented
+0x392fe8,CBaseFactory<SWeaponInfo; CWeapon>::~CBaseFactory,documented
+0x392fec,CBaseFactory<SWeaponInfo; CWeapon>::GetInfo,documented
+0x3930e8,CBaseFactory<SWeaponInfo; CWeapon>::GetInfo,documented
+0x393250,CBaseFactory<SWeaponInfo; CWeapon>::ReadAll,documented
+0x393590,SFactoryData<SWeaponInfo>::~SFactoryData,documented
+0x393680,SWeaponInfo::~SWeaponInfo,documented
+0x3946c0,CBaseFactory<SBloonInfo; CBloon>::CBaseFactory,documented
+0x39480c,CBaseFactory<SBloonInfo; CBloon>::~CBaseFactory,documented
+0x394884,CBaseFactory<SBloonInfo; CBloon>::~CBaseFactory,documented
+0x394888,CBaseFactory<SBloonInfo; CBloon>::GetInfo,documented
+0x394984,CBaseFactory<SBloonInfo; CBloon>::GetInfo,documented
+0x394aec,CBaseFactory<SBloonInfo; CBloon>::ReadAll,documented
+0x394e2c,SFactoryData<SBloonInfo>::~SFactoryData,documented
+0x396d10,CBaseFactory<CSpecialtyInfo; CSpecialtyInfo>::CBaseFactory,documented
+0x396e5c,CBaseFactory<CSpecialtyInfo; CSpecialtyInfo>::~CBaseFactory,documented
+0x396ed4,CBaseFactory<CSpecialtyInfo; CSpecialtyInfo>::~CBaseFactory,documented
+0x396ed8,CBaseFactory<CSpecialtyInfo; CSpecialtyInfo>::GetInfo,documented
+0x396fd4,CBaseFactory<CSpecialtyInfo; CSpecialtyInfo>::GetInfo,documented
+0x39713c,CBaseFactory<CSpecialtyInfo; CSpecialtyInfo>::ReadAll,documented
+0x39747c,SFactoryData<CSpecialtyInfo>::~SFactoryData,documented
+0x39756c,CSpecialtyInfo::~CSpecialtyInfo,documented
+0x397694,SSpecialtyLevel::~SSpecialtyLevel,documented
+0x3982e4,CBaseFactory<SLabInfo; SLabInfo>::CBaseFactory,documented
+0x398430,CBaseFactory<SLabInfo; SLabInfo>::~CBaseFactory,documented
+0x3984a8,CBaseFactory<SLabInfo; SLabInfo>::~CBaseFactory,documented
+0x3984ac,CBaseFactory<SLabInfo; SLabInfo>::GetInfo,documented
+0x3985a8,CBaseFactory<SLabInfo; SLabInfo>::GetInfo,documented
+0x398710,CBaseFactory<SLabInfo; SLabInfo>::ReadAll,documented
+0x398a50,SFactoryData<SLabInfo>::~SFactoryData,documented
+0x398b40,SLabInfo::~SLabInfo,documented
+0x399610,CBaseFactory<SBloonAbilityInfo; SBloonAbilityInfo>::CBaseFactory,documented
+0x39975c,CBaseFactory<SBloonAbilityInfo; SBloonAbilityInfo>::~CBaseFactory,documented
+0x3997d4,CBaseFactory<SBloonAbilityInfo; SBloonAbilityInfo>::~CBaseFactory,documented
+0x3997d8,CBaseFactory<SBloonAbilityInfo; SBloonAbilityInfo>::GetInfo,documented
+0x3998d4,CBaseFactory<SBloonAbilityInfo; SBloonAbilityInfo>::GetInfo,documented
+0x399a3c,CBaseFactory<SBloonAbilityInfo; SBloonAbilityInfo>::ReadAll,documented
+0x399d7c,SFactoryData<SBloonAbilityInfo>::~SFactoryData,documented
+0x399e6c,SBloonAbilityInfo::~SBloonAbilityInfo,documented
+0x459530,CBossIntroEmitter::CBossIntroEmitter,documented
+0x459560,CBossIntroEmitter::~CBossIntroEmitter,documented
+0x459564,CBossIntroEmitter::~CBossIntroEmitter,documented
+0x45957c,CBossIntroEmitter::Update,documented
+0x4595ec,CBossIntroEmitter::Emit,documented
+0x45d910,CBossTrailParticle::CBossTrailParticle,documented
+0x45d9f0,CBossTrailParticle::CBossTrailParticle,documented
+0x45dae4,CBossTrailParticle::~CBossTrailParticle,documented
+0x45db24,CBossTrailParticle::~CBossTrailParticle,documented
+0x45db6c,CBossTrailParticle::Update,documented
+0x45dc60,CBossTrailParticle::Reset,documented
+0x45dca0,CBossTrailParticle::SetAlpha,documented
+0x45dcbc,CBossTrailParticle::Draw,documented
+0x45c6b8,CBossTrailEmitter::CBossTrailEmitter,documented
+0x45c74c,CBossTrailEmitter::~CBossTrailEmitter,documented
+0x45c928,CBossTrailEmitter::~CBossTrailEmitter,documented
+0x45c940,CBossTrailEmitter::Update,documented
+0x45c9a8,CBossTrailEmitter::UpdateParticles,documented
+0x45cb24,CBossTrailEmitter::Draw,documented
+0x45cb80,CBossTrailEmitter::Emit,documented
+0x45b13c,CBossStunProjectile::CBossStunProjectile,documented
+0x45b8b4,CBossTrailEmitter::AddSprite,documented
+0x45b9c4,CBossStunProjectile::~CBossStunProjectile,documented
+0x45ba3c,CBossStunProjectile::~CBossStunProjectile,documented
+0x45babc,CBossStunProjectile::Update,documented
+0x45bc4c,CBossStunProjectile::Draw,documented
+0x45bc50,CBossStunProjectile::IsDone,documented
+0x45a1a8,CBossShieldEmitter::CBossShieldEmitter,documented
+0x45a204,CBossShieldEmitter::~CBossShieldEmitter,documented
+0x45a208,CBossShieldEmitter::~CBossShieldEmitter,documented
+0x45a220,CBossShieldEmitter::Update,documented
+0x45a2e0,CBossShieldEmitter::Emit,documented
