@@ -29,6 +29,13 @@ public:
 void AfterTransition();                            // 0x6a5e30, empty
 inline Vec2 RoundToInteger(const Vec2 &v) { return Vec2(RoundToInteger(v.x), RoundToInteger(v.y)); }
 
+// Hands a scale to its children instead of taking it itself.
+class CTransitionGroup : public CBasePositionableObject {
+public:
+  CTransitionGroup();                              // 0x52a02c
+  virtual ~CTransitionGroup();                     // the whole class is in src/transition/TransitionGroup.cpp
+};
+
 // Buttons with a sprite and text.
 class CMainButton : public CSpriteButton {
 public:
@@ -38,9 +45,10 @@ public:
     CColour colour;                                // +0x10
     Vec2 textAt, unknown14;                        // +0x14
     std::string sheet, iconSheet;                  // +0x28
-    float unknown58;
+    int unknown58;
     int unknown5c, unknown60;
   };
+  virtual ~CMainButton();                          // 0x4ea9f0
   CMainButton(CInput *input, IButtonDelegate *delegate, const std::string &name, std::string text, SSpriteInfo *info,
               SSpriteInfo *icon, SStyle style);    // 0x4ea304
   CSprite *AddSprite(SSpriteInfo *info, int unknown2, int unknown3, Vec2 at);  // 0x4eabe0
@@ -49,6 +57,7 @@ public:
   void SetLockSprite(int kind, SSpriteInfo *info, Vec2 at);  // 0x4eaaf4, name is a guess, shown while that kind is locked
   void SetIcon(SSpriteInfo *info);                 // 0x4eae9c, name is a guess
   void SetLooksEnabled(bool on);                   // 0x4ead30, name is a guess
+  virtual void vf21() {}                           // 0x4eae94, not traced
   char pad23d[0x2d8 - 0x23d];
   bool looksEnabled;                               // +0x2d8, name is a guess
   char pad2d9[7];
@@ -73,7 +82,8 @@ public:
   virtual void Draw();                             // 0x6a5bf4
   virtual void popup25();
   virtual void popup26();
-  virtual void popup27();
+  virtual CMainButton *CreateButtonIn(CBasePositionableObject *parent, std::string name, std::string sheet, std::string icon,
+                                      std::string text, Vec2 at);  // slot 27, name is a guess
   virtual CMainButton *CreateButton(std::string name, std::string sheet, std::string icon, std::string text, Vec2 at);  // 0x6a1678
   virtual void popup29();
   virtual CMainButton *CreateModeButton(std::string name, std::string icon, std::string unknown3, std::string text, Vec2 at);  // 0x6a1b3c, name is a guess
@@ -89,12 +99,14 @@ public:
   void AddCloseButton(int kind, std::string name);  // 0x6a3394
   CTextObject *SetTitle(unsigned text);            // 0x6a2768
   CTextObject *SetTitle(std::string text);                 // 0x6a27d4
+  void ChangeTitle(unsigned text);                 // 0x6a29c4, name is a guess
   CTextObject *AddText(std::string text, CColour colour);  // 0x6a2b08, name is a guess
-  void AddOnTop(CBasePositionableObject *object, void *unknown2, bool unknown3, bool unknown4);  // 0x6a2c28, name is a guess
+  void AddOnTop(CBasePositionableObject *object, void *unknown2, bool unknown3, int row);  // 0x6a2c28, name is a guess
   void AddCorner(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
                  unsigned flips);                  // 0x6a2d84, name is a guess
-  void AddCornerBehind(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
-                       unsigned flips);            // 0x6a3084, name is a guess, the difference to AddCorner isn't traced
+  CSprite *AddCornerBehind(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
+                           unsigned flips);        // 0x6a3084, name is a guess, the difference to AddCorner isn't traced
+  CSpriteButton *AddHelpButton(IButtonDelegate *delegate, std::string name);  // 0x6a37c8, name is a guess
   void AddRow(CBasePositionableObject *object, void *unknown);  // 0x6a1528, name is a guess
   void SetRow(int row, int unknown2, int unknown3, float unknown4);  // 0x6a3f20, name is a guess
   void Layout();                                   // 0x6a43ac, name is a guess
@@ -102,10 +114,13 @@ public:
   void RemoveObject(CBasePositionableObject *object);            // 0x6a3ffc, name is a guess
 
   int unknown1f8;
-  bool unknown1fc, unknown1fd, unknown1fe;
-  char pad1ff[0x210 - 0x1ff];
+  bool unknown1fc, unknown1fd;
+  bool unknown1fe;
+  bool waitsForHelp;                               // +0x1ff, a guess
+  char pad200[0x210 - 0x200];
   CBasePositionableObject *content;                // +0x210, name is a guess
-  char pad218[0x228 - 0x218];
+  void *unknown218;
+  CBasePositionableObject *bottom;                 // +0x220, name is a guess
   CBasePositionableObject *unknown228;
   // Not char arrays: what lies here decides how the thunks of the screens find their members.
   void *unknown230[4];
@@ -119,7 +134,8 @@ public:
   std::vector<void *> unknown288;
   void *unknown2a0;
   int popupState;                                  // +0x2a8, 2 = open
-  char pad2ac[0x2be - 0x2ac];
+  char pad2ac[0x2bd - 0x2ac];
+  bool isDirty;                                    // +0x2bd, name is a guess, something was added
   bool closing;                                    // +0x2be, name is a guess
   char pad2bf[0x2c8 - 0x2bf];
   boost::shared_ptr<CFont> smallFont;              // +0x2c8, name is a guess
@@ -129,7 +145,9 @@ public:
   CMainButton *closeButton;                        // +0x340
   CColour titleColour;                             // +0x348, name is a guess
   Vec2 unknown34c;
-  char pad354[0x364 - 0x354];
+  float textWidth, textScale;                      // +0x354, of AddText, these three are guesses
+  int textAlign;                                   // +0x35c
+  char pad360[4];
   SLayout layout;                                  // +0x364
   CMainButton::SStyle style;                       // +0x378
   boost::function1<void, int> onHidden;            // +0x3e0, name is a guess

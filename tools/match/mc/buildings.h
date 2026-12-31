@@ -41,7 +41,7 @@ struct CBuildingDefinition {
   int RequirementCount() const;                 // 0x787520
   std::string GetRequirement(int i) const;      // 0x78753c
   bool AllowsTile(const CTile *tile) const;     // 0x786c44
-  bool HasTerrain(const CTile *tile, CTileGrid *const &grid) const;  // 0x786f60, stands on or near a terrain of the list; false for an empty list
+  bool HasTerrain(const CTile *tile, boost::shared_ptr<struct MonkeyCityWorld> grid) const;  // 0x786f60, stands on or near a terrain of the list; false for an empty list
   int TowerNameCount() const;                   // 0x7873f4
   std::string GetTowerName(int i) const;        // 0x787410
   int TerrainCount() const;                     // 0x78764c

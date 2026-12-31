@@ -17,6 +17,7 @@
 // MATCH 0xa34cc8 _ZN16CCollectableTask8ShowGainEv
 // MATCH 0xa352fc _ZN15CGiveLivesEventD0Ev
 // MATCH 0x4eba58 _GLOBAL__sub_I_CollectableTask.cpp
+// MATCH 0x8ec0a8 _ZN15CGiveMoneyEventD0Ev
 #include <boost/system/error_code.hpp>
 #include "game_profile.h"
 #include "constants/pixel_formats.h"

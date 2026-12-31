@@ -13,7 +13,10 @@ struct CVec2i {
     return *this;
   }
   CVec2i operator+(const CVec2i &o) const { return CVec2i(x + o.x, y + o.y); }
+  CVec2i operator-(const CVec2i &o) const { return CVec2i(x - o.x, y - o.y); }
   CVec2i operator*(float f) const { return CVec2i(x * f, y * f); }
+  CVec2i operator/(float f) const { return CVec2i(x / f, y / f); }
+  int LengthSquared() const { return x * x + y * y; }
   bool operator==(const CVec2i &o) const { return x == o.x && y == o.y; }
   template <class A> void Serialize(A &a, A &) { a.Item(x).Item(y); }
   int x, y;

@@ -29,6 +29,9 @@
 // MATCH 0x770a0c _ZNSt6__ndk127__insertion_sort_incompleteIR9WorthMorePP10CBaseTowerEEbT0_S6_T_
 // MATCH 0x76fe14 _ZNSt6__ndk16vectorI11TowerToComeNS_9allocatorIS1_EEE21__push_back_slow_pathIS1_EEvOT_
 // MATCH 0x76ff70 _ZNSt6__ndk16vectorIP10CBaseTowerNS_9allocatorIS2_EEE6assignIPS2_EENS_9enable_ifIXaasr21__is_forward_iteratorIT_EE5valuesr16is_constructibleIS2_NS_15iterator_traitsIS9_E9referenceEEE5valueEvE4typeES9_S9_
+// MATCH 0x76fe00 _ZN18CTowerSpawnedEventD0Ev
+// MATCH 0x76fe08 _ZN18CTowerRemovedEventD0Ev
+// MATCH 0x76fe10 _ZN19CTowerUpgradedEventD0Ev
 #include "game_profile.h"
 #include "math_helper.h"
 #include "status_effect.h"

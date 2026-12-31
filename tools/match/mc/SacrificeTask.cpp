@@ -10,6 +10,7 @@
 // NEAR  0xa40a04 _ZN14CSacrificeTask13EnableWeaponsEv
 // MATCH 0xa40db4 _ZN14CSacrificeTask6UpdateERKf
 // MATCH 0x5121a4 _GLOBAL__sub_I_SacrificeTask.cpp
+// MATCH 0x8ebf70 _ZN28CTowerAddedManualWeaponEventD0Ev
 #include <boost/system/error_code.hpp>
 #include "constants/pixel_formats.h"
 #include "constants/log_channels.h"

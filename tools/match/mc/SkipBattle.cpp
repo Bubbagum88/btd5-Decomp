@@ -8,6 +8,10 @@
 // MATCH 0xa7fe18 _ZN5boost6detail18sp_counted_impl_pdIP14SAttackResultsNS0_13sp_ms_deleterIS2_EEED2Ev
 // MATCH 0xa7fe5c _ZN5boost6detail18sp_counted_impl_pdIP14SAttackResultsNS0_13sp_ms_deleterIS2_EEED0Ev
 // MATCH 0xa7fea0 _ZN5boost6detail18sp_counted_impl_pdIP14SAttackResultsNS0_13sp_ms_deleterIS2_EEE7disposeEv
+// MATCH 0x6a9450 _ZN15CPanelInitEventD2Ev
+// MATCH 0x6a94d4 _ZN15CPanelInitEventD0Ev
+// MATCH 0xa7fed4 _ZN5boost6detail18sp_counted_impl_pdIP14SAttackResultsNS0_13sp_ms_deleterIS2_EEE11get_deleterERKSt9type_info
+// MATCH 0xa7fef0 _ZN5boost6detail18sp_counted_impl_pdIP14SAttackResultsNS0_13sp_ms_deleterIS2_EEE19get_untyped_deleterEv
 // SYM 0x1cc040 _Znwm
 // SYM 0x1ccf00 _ZdlPv
 #include <stdlib.h>

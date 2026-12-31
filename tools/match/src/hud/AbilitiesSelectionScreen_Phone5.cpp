@@ -331,7 +331,7 @@ void CAbilitiesSelectionScreen_Phone5::ShowInfo() {
   SInfoBoxPopUpData data;
   data.title = 92;
   data.text = 93;
-  data.unknown90 = 0;
+  data.icon = 0;
   Add(CreateScreen("InfoBoxPopUp", CScreen::Instance()->device, systems), &data, -1, 0);
   input->Reset();
 }

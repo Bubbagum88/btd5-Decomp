@@ -1,7 +1,7 @@
 # Byte-matching Monkey City (Android 1.13 libnative.so)
 
 A one-to-one decomp of Monkey City is possible with the exact original compiler
-and headers. Status 2026-12-31: 5,385 game functions (1,452.8 KB) match byte for byte, and 5,671
+and headers. Status 2026-12-31: 5,915 game functions (1,501 KB) match byte for byte, and 5,671
 library functions are identified. Another 3,566 functions (3.65 MB) are start-up code that also matches; it is counted
 apart because it is mostly name lists ([below](#start-up-code)). Tool: `tools/match/` (shared with BTD5, see
 [`btd5/docs/matching.md`](../../btd5/docs/matching.md)).
@@ -73,7 +73,7 @@ and the Boost 1.63.0 headers. The file name `BloonsMonkeyCityFixedFormulae.cpp`,
 | `GameProfileLoad.cpp`, `BinaryHeap.cpp` | reading `Game.save`; the queue of popups |
 | `Observers.cpp`, `SharedData.cpp` | templates only: the listener of each event type, `boost::make_shared` for each kind of data |
 | `GameProfile.cpp`, `TowerPlacementScreen.cpp` | a battle's state, placing towers |
-| `MonkeyCityWorld.cpp`, `ObjectCells.cpp`, `CityCamera.cpp`, `CityView.cpp`, `PlaceOnMap.cpp`, `BuildingTimers.cpp`, `BuildingGraphicStore.cpp` | a city's state and cells, path pictures, tiles in view, fog, taking a building off the map |
+| `MonkeyCityWorld.cpp`, `ObjectCells.cpp`, `CityCamera.cpp`, `CityView.cpp`, `PlaceOnMap.cpp`, `BuildingTimers.cpp`, `BuildingGraphicStore.cpp`, `TileBuildingOverlay.cpp` | a city's state and cells, path pictures, tiles in view, fog, taking a building off the map |
 | `CityManagerMain.cpp`, `CityManagerTiles.cpp`, `CityManagerBuildings.cpp`, `CityManagerLoad.cpp`, `CityManagerPlace.cpp`, `CityManagerCounts.cpp`, `CityManagerTileCounts.cpp`, `CityManagerItems.cpp` | `CCityManager`: loading of a city, attacks on it, placing, removing and upgrading of buildings, the counts behind quests, limits and research |
 | `BattleRewards.cpp`, `CityBuilder.cpp` | what a battle pays ([rewards.md](rewards.md)); the buildings of a new city and of a saved one ([city-economy.md](city-economy.md)) |
 | `GameRuleFactory.cpp`, `GameSetupFactory.cpp`, `RoundFactory.cpp`, `KnowledgeFactory.cpp`, `TowerModifierReader.cpp` | rules, setup and rounds of a game mode ([battle-files.md](battle-files.md)); Monkey Knowledge and tower modifiers ([knowledge.md](knowledge.md)) |
@@ -93,6 +93,11 @@ Same logic, not the same bytes yet (`NEAR`):
 
 | Function | Words that differ |
 |---|---|
+| `CPlayerTaskManager::StartQuests` 0x757fd8 | 429 of 587, registers and when temporary strings are freed |
+| `CPlayerTaskManager::IsPossible` 0x758e18 | 22 words, two stack slots are swapped |
+| `CAircraftManager::Steer` 0x7042f4 | 52 of 88, the loop and the rectangle test are laid out differently |
+| `CBasePositionableObject::Draw` 0xb7000c | 9 of 22, the compiler puts the tail call after the return |
+| `CBasePositionableObject::SetParent` 0xb70340 | the original tests the bool with a separate `and` |
 | `CRoundGeneratorV2::GenerateRound` 0x84b2f8 | 51 of 2,257, order of instructions and choice of registers in 4 places |
 | `CRoundGeneratorV2::ParseGeneratorXML` 0x8443fc | 2 of 2,710, one swapped pair before the call of `std::sort` |
 | `SetupTileBattle` 0xa67370 | same steps and frame; in the first half some values are in other registers or on the stack, the second half is identical |
@@ -133,6 +138,8 @@ Same logic, not the same bytes yet (`NEAR`):
 | `create_building` 0x8ec278 | same blocks and calls, 36 bytes shorter of 4,836: the registers of the manager and the picture store, and where the clean-up code sits |
 | `SetUpObject` 0x8ed8f8 | 17 instructions shorter of 297: how the four lake sides of a Port are tested |
 | `CBuildingGraphicStore::Get` 0x78de4c | 1: the empty result is stored with one `stp` instead of two `str` |
+| `ClosestSide` 0xac83c0 | 86 words; the original masks half the cell size to 16 bits before it makes it a float |
+| `CTileBuildingOverlay::IsBlocked` 0xacad58 | 8 words: the flag of `moving` is made two instructions earlier |
 
 Seen on the way:
 - `CountBuiltBuildings` 0x715648 has a bug. In its second list (city state +0x128) it compares
@@ -454,6 +461,9 @@ texture formats, easing curves, terrains, special items, building kinds, sounds,
 `tools/match/propagate.py --game mc [files]` follows the calls of functions that match and adds the templates and small functions they
 call, when the object has them with the same code. The address comes from the call, so same-sized copies can't be mixed up.
 The first run over all sources added 311 functions. Run it after every new source, then the full `match.py`.
+
+`tools/match/vtprop.py` does the same for virtual functions and thunks, which nothing calls directly: it pairs the slots of each object's
+vtables with `vtables.csv`. Its first run added about 400 functions. Run it from `tools/match/` with the same environment.
 
 ## Library code
 `tools/match/libfind.py` compiles nothing itself: it takes object files, masks the

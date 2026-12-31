@@ -56,6 +56,8 @@ inline const CFlagStringConvertor::tCategory *CFlagStringConvertor::GetCategoryP
   return &i->second;
 }
 
+// A file that calls it out of line in one place defines FLAG_NAME_DECL_ONLY.
+#ifndef FLAG_NAME_DECL_ONLY
 inline std::string CFlagStringConvertor::Name(unsigned category, unsigned long value) const {
   const tCategory *c = GetCategoryPtr(category);
   if (!c) return "";
@@ -72,6 +74,7 @@ inline std::string CFlagStringConvertor::Name(unsigned category, unsigned long v
   if (i < 0 || (size_t)i >= c->names.size()) return "INVALID";
   return c->names[i];
 }
+#endif
 
 // Only FlagStringConvertor.cpp sees the body: the readers of the game call Find, they don't have it inlined.
 #ifdef FLAG_FIND_BODY

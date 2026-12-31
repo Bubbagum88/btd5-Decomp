@@ -58,7 +58,8 @@ struct GameSystems : SystemsHead, AssetSystems {
   RoundManager *rounds;         // +0xf8
   char pad100[0x18];
   CCityManager *cityManager;    // +0x118
-  char pad120[0x10];
+  class CPlayerTaskManager *questManager;  // +0x120
+  char pad128[8];
   struct {
     char pad0[0x38];
     struct Flags { unsigned char offline, b, c, d; };

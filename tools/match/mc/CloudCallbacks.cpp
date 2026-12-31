@@ -5,6 +5,10 @@
 // MATCH 0x6b3750 _ZN22UploadConflictCallbackclERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERK6NKFileS8_N5boost8functionIFviEEE
 // MATCH 0x6b3620 _ZN22ProfileUploadCompletedC2ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEbPK7NKError
 // MATCH 0x6b389c _ZN23ProfileUploadConflictedC2ERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_N5boost8functionIFviEEE
+// MATCH 0x6b485c _ZN22ProfileUploadCompletedD2Ev
+// MATCH 0x6b48d0 _ZN22ProfileUploadCompletedD0Ev
+// MATCH 0x6b4940 _ZN23ProfileUploadConflictedD2Ev
+// MATCH 0x6b49c4 _ZN23ProfileUploadConflictedD0Ev
 #include <boost/function.hpp>
 #include "cloud.h"
 

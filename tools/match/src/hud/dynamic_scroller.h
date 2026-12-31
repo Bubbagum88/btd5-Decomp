@@ -53,6 +53,7 @@ public:
   CBaseScrollerItem *Insert(CBaseScrollerItem *item, unsigned at);  // 0x796c94
   const std::vector<CBaseScrollerItem *> &GetItems() const { return items; }
   int GetCount() const { return items.size(); }
+  void Clear() { items.clear(); }                  // without deleting them
   CBaseScrollerItem *GetItem(int i) const;         // 0x7971a0, past the end it starts again
   void Remove(CBaseScrollerItem *item);            // 0x7971e0
   void Delete(int i);                              // 0x7972b0
@@ -71,6 +72,8 @@ public:
     holdForce = force;
     holdTime = time;
   }
+  bool IsDragged() const { return dragging; }
+  int GetMiddle() const { return middle; }
   void SetEnabled(bool on);                        // 0x797a90
   void SetCanScroll(bool on);                      // 0x797a98
   void StopAnimation();                            // 0x798830
