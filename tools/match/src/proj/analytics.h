@@ -39,14 +39,15 @@ template <class T> CTrackingEvent &CTrackingEvent::Add(const std::string &key, T
 }
 
 struct SAnalyticsConfig {
-  long unknown0;
+  int unknown0;
+  int build;
   std::string version;  // +0x8
 };
 
 // One analytics service.
 class IAnalytics {
 public:
-  IAnalytics() { started = false; }
+  IAnalytics() {}
   virtual ~IAnalytics() {}
   virtual void Start(const std::string &key, const SAnalyticsConfig &config) { this->key = key; }
   virtual void Log(const std::string &text) {}
@@ -66,12 +67,12 @@ public:
   virtual void Unknown78() {}
   virtual void Unknown80() {}
   virtual bool Accepts(unsigned services) { return services >> 1 & 1; }
-  virtual void Unknown90(int value) { unknownc = value; }
+  virtual void SetDoNotTrack(int value) { doNotTrack = value; }
 
   std::string GetKey() const { return key; }
 
   bool started;     // +0x8
-  int unknownc;
+  int doNotTrack;
   std::string key;  // +0x10
 };
 

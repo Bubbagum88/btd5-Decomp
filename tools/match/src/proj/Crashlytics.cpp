@@ -39,7 +39,7 @@
 // MATCH 0x7723fc _ZN10IAnalytics9Unknown78Ev
 // MATCH 0x772400 _ZN10IAnalytics9Unknown80Ev
 // MATCH 0x772404 _ZN10IAnalytics7AcceptsEj
-// MATCH 0x77240c _ZN10IAnalytics9Unknown90Ei
+// MATCH 0x77240c _ZN10IAnalytics13SetDoNotTrackEi
 // MATCH 0x772434 _ZN10IAnalyticsD0Ev
 // MATCH 0x772464 _ZN10IAnalytics3LogERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x772468 _ZN10IAnalytics9SetUserIDERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
@@ -61,7 +61,7 @@
 #include "analytics_crashlytics.h"
 #include "crashlytics.h"
 
-DGAnalytics_Crashlytics::DGAnalytics_Crashlytics() {}
+DGAnalytics_Crashlytics::DGAnalytics_Crashlytics() { started = false; }
 
 void DGAnalytics_Crashlytics::Start(const std::string &key, const SAnalyticsConfig &config) {
   this->key = key;

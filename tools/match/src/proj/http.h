@@ -27,7 +27,7 @@ struct SHttpRequest {
   std::string GetHeaders() const;       // 0x7a5864
 
   std::string userAgent;                // +0x0
-  std::string unknown18;                // +0x18
+  std::string tag;                      // +0x18
   std::string url;                      // +0x30
   eMethod method;                       // +0x48
   eContentType contentType;             // +0x4c
