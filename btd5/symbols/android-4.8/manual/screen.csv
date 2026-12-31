@@ -351,3 +351,7 @@ addr,name,level
 0x69ea2c,CObserver<CPressedMapEvent>::~CObserver,documented
 0x69ea68,CObserver<CPressedMapEvent>::On,documented
 0x6006e8,COdysseyContinueData::~COdysseyContinueData,documented
+0x69dd84,COdysseyPathSelectionScreen::ContinueRun,documented
+0x69e12c,COdysseyPathSelectionScreen::ResetRun,documented
+0x69e2c8,COdysseyPathSelectionScreen::NewRun,documented
+0x69ded8,COdysseyPathSelectionScreen::StartRun,named
