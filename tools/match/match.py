@@ -43,11 +43,13 @@ for t in (277, 278, 284, 285, 286, 299, 312):   # ADD/LDSTn_ABS_LO12_NC, LD64_GO
     MASKS[t] = 0x003FFC00
 for t in (282, 283):                 # JUMP26, CALL26
     MASKS[t] = 0x03FFFFFF
+MASKS[273] = 0x00FFFFE0             # LD_PREL_LO19
 for t in (280,):                     # CONDBR19
     MASKS[t] = 0x00FFFFE0
 for t in (279,):                     # TSTBR14
     MASKS[t] = 0x0007FFE0
 GOT_LO12 = 312
+MASKS[GOT_LO12] = 0xFFFFFC00        # LLD turns this ldr into an add if the symbol is in the library; resolve() checks that
 
 
 TOOLS = '/home/claude/tools/'
@@ -127,6 +129,26 @@ class Image:
             self.plt[sec['.plt']['addr'] + 32 + 16 * i] = self.dyn[sym]['name']
         for off, typ, sym, add in self._relas(sec['.rela.dyn']):
             self.got[off] = add if typ == 1027 else self.dyn[sym]['name']
+        self.patched = self._undo_erratum_843419(sec['.text'])
+
+    def _undo_erratum_843419(self, text):
+        """LLD (--fix-cortex-a53-843419) moves a load that follows an adrp at the end of a page into a block of its own
+        and leaves a branch there. Put the load back, as the compiler wrote it. Returns the addresses."""
+        d = self.elf.data = bytearray(self.elf.data)
+        base = text['offset'] - text['addr']
+        word = lambda a: struct.unpack_from('<I', d, a + base)[0] if text['addr'] <= a < text['addr'] + text['size'] else 0
+        to = lambda a: a + 4 * sext(word(a) & 0x3FFFFFF, 26) if word(a) >> 26 == 5 else None
+        out = []
+        for page in range(text['addr'] & ~0xFFF, text['addr'] + text['size'], 0x1000):
+            for adrp in (page + 0xFF8, page + 0xFFC):
+                if word(adrp) & 0x9F000000 != 0x90000000:
+                    continue
+                for a in (adrp + 8, adrp + 12):
+                    t = to(a)
+                    if t is not None and to(t + 4) == a + 4:
+                        struct.pack_into('<I', d, a + base, word(t))
+                        out.append(a)
+        return out
 
     def _relas(self, s):
         for i in range(s['size'] // 24):
@@ -149,6 +171,14 @@ def sext(v, bits):
     return v - (1 << bits) if v >> (bits - 1) else v
 
 
+def got_slot(relocs, sym, add, orig, page, img):
+    """The addresses that the loads from a symbol's GOT slot and the adds that replace some of them agree on"""
+    ws = [struct.unpack_from('<I', orig, i)[0] for i, r in relocs.items() if r == (GOT_LO12, sym, add)]
+    loads = [{img.got.get(p + (w >> 10 & 0xFFF) * 8) for p in page} for w in ws if w >> 22 == 0x3E5]
+    adds = [{p + (w >> 10 & 0xFFF) for p in page} for w in ws if w >> 22 == 0x244]
+    return set.intersection(*loads, *adds) - {None} if loads and adds else set()
+
+
 def resolve(relocs, orig, addr, img):
     """Yield (offset, type, symidx, addend, target) as linked in the original.
     target is an address, or a name for PLT calls and imported GOT slots."""
@@ -161,18 +191,29 @@ def resolve(relocs, orig, addr, img):
             pages.setdefault((sym, add), []).append((i, w & 31, ((addr + i) & ~0xFFF) + (imm << 12)))
     for i, (t, sym, add) in sorted(relocs.items()):
         w = word(i)
-        if t in (282, 283):
+        if t == 273:
+            yield i, t, sym, add, addr + i + sext((word(i) >> 5 & 0x7FFFF) << 2, 21)
+        elif t in (282, 283):
             tgt = addr + i + 4 * sext(w & 0x3FFFFFF, 26)
             yield i, t, sym, add, img.plt.get(tgt, tgt)
         elif t in (277, 278, 284, 285, 286, 299, GOT_LO12):
             page = {p for _, _, p in pages.get((sym, add), ())}
-            if len(page) > 1:    # a GOT load that LLD relaxed next to one it kept: take the adrp before this use
+            if t == GOT_LO12 and len(page) == 2 and w >> 22 in (0x3E5, 0x244):
+                # LLD turned only some loads of this symbol's GOT slot into adds: both kinds must give the same address
+                both = got_slot(relocs, sym, add, orig, page, img)
+                if len(both) == 1:
+                    yield i, t, sym, add, both.pop()
+                    continue
+            if len(page) > 1:    # else take the last adrp into this register before the use
                 page = {p for _, p in [(j, p) for j, rd, p in pages[sym, add] if j < i and rd == w >> 5 & 31][-1:]}
             if len(page) != 1:
                 yield i, t, sym, add, None
                 continue
             imm = w >> 10 & 0xFFF
             is_load = (w >> 24 & 0x3B) == 0x39
+            if t == GOT_LO12 and w >> 22 not in (0x3E5, 0x244):      # ldr x, add x
+                yield i, t, sym, add, None
+                continue
             tgt = next(iter(page)) + imm * ((ACCESS.get(t, 8) if t != 277 else 1) if is_load else 1)
             if t == GOT_LO12 and is_load:
                 tgt = img.got.get(tgt)

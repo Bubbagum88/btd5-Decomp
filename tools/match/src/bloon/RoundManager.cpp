@@ -18,6 +18,7 @@
 // MATCH 0x432164 _ZN11CRoundBonusD0Ev
 // MATCH 0x432168 _ZN18CRoundStartedEventD0Ev
 // MATCH 0x43216c _ZNSt6__ndk16__treeINS_12__value_typeIjP11CRoundBonusEENS_19__map_value_compareIjS4_NS_4lessIjEELb1EEENS_9allocatorIS4_EEE7destroyEPNS_11__tree_nodeIS4_PvEE
+// MATCH 0x36c790 _ZNSt6__ndk113__vector_baseINS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEENS4_IS6_EEED2Ev
 #include <boost/system/error_code.hpp>
 #include "../constants/pixel_formats.h"
 #include "../constants/log_channels.h"
