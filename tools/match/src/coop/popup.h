@@ -1,0 +1,145 @@
+// The pop-ups with buttons that the co-op screens are made of. The class names are in the binary, the other names are ours.
+#pragma once
+#include <boost/function.hpp>
+#include <boost/shared_ptr.hpp>
+#include <string>
+#include "../hud/bloons_screen.h"
+#include "../hud/button.h"
+#include "../hud/input.h"
+#include "../hud/math_helper.h"
+#include "../hud/sprite.h"
+#include "../hud/sprite_button.h"
+#include "../hud/screen.h"
+#include "../hud/systems.h"
+#include "../hud/text_object.h"
+
+class CDeviceInfo {
+public:
+#define V(n) virtual void vf##n();
+  V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15)
+#undef V
+  virtual int GetConnection();                     // slot 16, 0 = none, names are a guess
+  std::string GetVersion() const { return version; }
+  char pad8[0x106 - 8];
+  bool isFullScreen;                               // +0x106, name is a guess
+  char pad107[0x120 - 0x107];
+  std::string version;                             // +0x120, name is a guess
+};
+void AfterTransition();                            // 0x6a5e30, empty
+inline Vec2 RoundToInteger(const Vec2 &v) { return Vec2(RoundToInteger(v.x), RoundToInteger(v.y)); }
+
+// Buttons with a sprite and text.
+class CMainButton : public CSpriteButton {
+public:
+  struct SStyle {
+    SStyle();                                      // 0x4ea7d8
+    boost::shared_ptr<CFont> font;
+    CColour colour;                                // +0x10
+    Vec2 textAt, unknown14;                        // +0x14
+    std::string sheet, iconSheet;                  // +0x28
+    float unknown58;
+    int unknown5c, unknown60;
+  };
+  CMainButton(CInput *input, IButtonDelegate *delegate, const std::string &name, std::string text, SSpriteInfo *info,
+              SSpriteInfo *icon, SStyle style);    // 0x4ea304
+  CSprite *AddSprite(SSpriteInfo *info, int unknown2, int unknown3, Vec2 at);  // 0x4eabe0
+  CTextObject *AddText(boost::shared_ptr<CFont> font, std::string text, Vec2 at, CColour colour);  // 0x4eac78
+  void SetLocked(int unknown, bool locked);        // 0x4eadb4
+  void SetLockSprite(int kind, SSpriteInfo *info, Vec2 at);  // 0x4eaaf4, name is a guess, shown while that kind is locked
+  void SetIcon(SSpriteInfo *info);                 // 0x4eae9c, name is a guess
+  void SetLooksEnabled(bool on);                   // 0x4ead30, name is a guess
+  char pad23d[0x2d8 - 0x23d];
+  bool looksEnabled;                               // +0x2d8, name is a guess
+  char pad2d9[7];
+};
+
+// A check box.
+class CToggleButton : public CSpriteButton {
+public:
+  CToggleButton(CInput *input, IButtonDelegate *delegate, const std::string &name, SSpriteInfo *info, SSpriteInfo *icon,
+                SSpriteInfo *onIcon, bool on, const Vec2 &at, const Vec2 &unknown);  // 0x51e5f8
+  virtual ~CToggleButton();                        // 0x51e76c
+  virtual void SetAnchor(int place);               // 0x51e9e4
+  virtual void OnDeleteChildren();                 // 0x51e84c
+  bool IsOn() const;                               // 0x51e974
+  void SetOn(bool on);                             // 0x51e998
+  char pad240[0x290 - 0x240];
+};
+
+class CPopupScreenBase : public CBloonsBaseScreen, public IButtonDelegate {
+public:
+  // How the buttons stand and look. Only what the menus set is known.
+  struct SLayout {
+    Vec2 at, cell;                                 // +0x364
+    int columns;                                   // +0x374
+  };
+  CPopupScreenBase(const std::string &name, CGameSystemPointers *s);  // 0x69f604
+  virtual ~CPopupScreenBase();                     // 0x69f808
+  virtual void LoadAssets();                       // 0x69fb80, loads what it shows
+  virtual void Init(IScreenData *data);            // 0x69fc44
+  virtual void Uninit();                           // 0x6a4f9c
+  virtual void Show();                             // 0x6a4480
+  virtual void OnRefresh();                        // 0x6a5e50
+  virtual void Update(const float &dt);            // 0x6a5154
+  virtual void UpdateInput(const float &dt);       // 0x6a5080
+  virtual void Draw();                             // 0x6a5bf4
+  virtual void popup25();
+  virtual void popup26();
+  virtual void popup27();
+  virtual CMainButton *CreateButton(std::string name, std::string sheet, std::string icon, std::string text, Vec2 at);  // 0x6a1678
+  virtual void popup29();
+  virtual CMainButton *CreateModeButton(std::string name, std::string icon, std::string unknown3, std::string text, Vec2 at);  // 0x6a1b3c, name is a guess
+  virtual CToggleButton *CreateToggle(CBasePositionableObject *row, std::string name, std::string sprite, std::string icon, std::string onIcon,
+                                      std::string text, bool on, Vec2 at, Vec2 unknown);  // 0x6a1cdc, name is a guess
+  virtual void popup32();
+  virtual void SetState(int state);                // 0x6a5ccc
+
+  void ClosePopup();                               // 0x6a4850, this and the next three are in the binary
+  void HidePopup();                                // 0x6a4a38
+  void ShowAllButtons();                           // 0x6a4e8c
+  void HideAllButtons(boost::function1<void, int> then);  // 0x6a4ca0
+  void AddCloseButton(int kind, std::string name);  // 0x6a3394
+  CTextObject *SetTitle(unsigned text);            // 0x6a2768
+  CTextObject *SetTitle(std::string text);                 // 0x6a27d4
+  CTextObject *AddText(std::string text, CColour colour);  // 0x6a2b08, name is a guess
+  void AddOnTop(CBasePositionableObject *object, void *unknown2, bool unknown3, bool unknown4);  // 0x6a2c28, name is a guess
+  void AddCorner(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
+                 unsigned flips);                  // 0x6a2d84, name is a guess
+  void AddRow(CBasePositionableObject *object, void *unknown);  // 0x6a1528, name is a guess
+  void SetRow(int row, int unknown2, int unknown3, float unknown4);  // 0x6a3f20, name is a guess
+  void Layout();                                   // 0x6a43ac, name is a guess
+  void LayoutRow(SLayout layout, CBasePositionableObject *row);  // 0x6a40e8, name is a guess
+  void RemoveObject(CBasePositionableObject *object);            // 0x6a3ffc, name is a guess
+
+  int unknown1f8;
+  bool unknown1fc, unknown1fd;
+  char pad1fe[0x210 - 0x1fe];
+  CBasePositionableObject *content;                // +0x210, name is a guess
+  char pad218[0x228 - 0x218];
+  CBasePositionableObject *unknown228;
+  // Not char arrays: what lies here decides how the thunks of the screens find their members.
+  void *unknown230[4];
+  void *unknown250;                                // Update waits for it
+  std::vector<int> fades;                          // +0x258, transitions, one for each object, name is a guess
+  struct SRow {
+    int unknown0;
+    std::vector<CBasePositionableObject *> objects;
+  };
+  std::vector<SRow> rows;                          // +0x270, name is a guess
+  std::vector<void *> unknown288;
+  void *unknown2a0;
+  int popupState;                                  // +0x2a8, 2 = open
+  char pad2ac[0x2be - 0x2ac];
+  bool closing;                                    // +0x2be, name is a guess
+  char pad2bf[0x2c8 - 0x2bf];
+  boost::shared_ptr<CFont> smallFont;              // +0x2c8, name is a guess
+  boost::shared_ptr<CFont> bigFont;                // +0x2d8, name is a guess
+  boost::shared_ptr<CFont> cardFont;               // +0x2e8, name is a guess
+  char pad2f8[0x340 - 0x2f8];
+  CMainButton *closeButton;                        // +0x340
+  CColour titleColour;                             // +0x348, name is a guess
+  char pad34c[0x364 - 0x34c];
+  SLayout layout;                                  // +0x364
+  CMainButton::SStyle style;                       // +0x378
+  boost::function1<void, int> onHidden;            // +0x3e0, name is a guess
+};

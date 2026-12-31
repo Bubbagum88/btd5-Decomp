@@ -6,7 +6,7 @@
 #include <vector>
 #include "string_helper.h"
 
-bool Problem(int level, const char *text, const char *file, const char *function, int line);  // 0xb66724
+bool Problem(int level, const char *text, const char *file, const char *function, int line);  // 0x752920
 #define FLAG_FILE "$BUILD/FlagStringConvertor.h"  // see BUILD in match.py
 
 class CFlagStringConvertor {
@@ -61,13 +61,13 @@ inline std::string CFlagStringConvertor::Name(unsigned category, unsigned long v
   if (!c) return "";
   int i = -1;
   switch (c->kind) {
-  case kNumbers: i = value; break;
   case kFlags:
     while (value) {
-      value >>= 1;
       ++i;
+      value >>= 1;
     }
     break;
+  case kNumbers: i = value; break;
   }
   if (i < 0 || (size_t)i >= c->names.size()) return "INVALID";
   return c->names[i];

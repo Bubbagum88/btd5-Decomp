@@ -288,13 +288,24 @@ Manual (ability) weapons use the AbilityCooldown modifier (vtable +0x48) instead
 * `CWeapon::Update` (0x531474) returns at once for a manual weapon (or a `StartsOnCooldown` one, +0x16c)
   while no round is running (`[systems+0xf8]+0x34`). Cooldown uses `AbilityCooldown` (stack vtable
   +0x48). At the end of cooldown, and in idle, a manual weapon never calls `TryEngage`: it waits.
-* Activation `CWeapon::ActivateAbility` (0x5f0d24), reached from the ability button bar
-  (`CBossAbilitiesContainer::OnButton` 0x4c93f8, `CBossAbilitiesContainer::vf48` in the generated
-  names, through 0x725c60): returns 0 unless state == 2 (idle), the weapon has a target (+0xc0) or
-  `RequiresTargetToFire` (+0xee) is off, and the round is running. Then `TryEngage(target)` (vf 0x70, its
-  result ignored) and returns 1; the bar then refreshes its buttons. The weapon fires from its next
-  `Update` (wind-up against `FireDelayTime`). The bar keeps one weapon per button (+0x220..+0x238); how
-  it picks which tower's weapon is not traced.
+* **Which weapons the ability bar offers.** `CBaseTower::RefreshWeapons` (0x4b7448) announces every manual
+  weapon that sits in a slot, active or not (0x531308 checks only `ManuallyFired`), and `CManualWeaponManager`
+  keeps the local player's in one set per weapon type (+0x5c). The bar (0x70fb10 phone, 0x715e34 wide phone)
+  then makes a button for a type only if `IsWeaponActive(stack, slot.active, k)` (`CModifierStack::vf27`) is
+  true for the **first** weapon of its set; sets are ordered by address. The tower's own ability icons
+  (0x7328c4) and the double-press shortcut on a tower (0x5af2ac) test every weapon by itself. So an ability whose
+  slot is not active, such as Shadow Double without Ninja Academy IV, can't be used.
+* **Pressing a bar button** (0x4bffc8) takes the first weapon of the set with state 2 (idle), calls
+  `TryEngage(0)` (vf 0x70, result ignored) and tells the partner. It does not test the slot again, and neither
+  does the wind-up in `Update`. So with one tower that has the ability and one that has the same weapon in an
+  inactive slot, the button can fire the inactive one, or be missing, depending on which weapon's address is
+  lower. The weapon fires from its next `Update` (wind-up against `FireDelayTime`).
+  The wide-phone bar (0x716e04) ignores the press unless a round is running and the button's idle count is not 0.
+  `TryEngage` uses the target the weapon already has: with none, a weapon that needs one stays idle.
+* `CWeapon::ActivateAbility` (0x5f0d24), reached through `CBossAbilitiesContainer::OnButton` (0x4c93f8) and
+  0x725c60, is only for the four **boss battle** weapons (chill, bane, blast, weaken; +0x220..+0x238). It
+  returns 0 unless state == 2, the weapon has a target (+0xc0) or `RequiresTargetToFire` (+0xee) is off, and the
+  round is running. (Until 2026-12-31 this page took it for the ordinary ability bar.)
 * `CWeapon::Clone` (0x532b90) copies state and timer from the template, then a `StartsOnCooldown` weapon is
   put into cooldown (state 1, timer 0). The constructor leaves state 2. So an ability bought with an upgrade
   starts its first cooldown, which only runs during rounds.
