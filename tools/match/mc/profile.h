@@ -141,6 +141,7 @@ struct DayNames {
 
 class CFile;
 class JSONInArchive;
+class JSONOutArchive;
 class CProfileControl;
 class CPlayerProfile {
 public:
@@ -155,6 +156,7 @@ public:
     if (cities.size() == 0) return 0;
     return CurrentCity().level.Get();
   }
+  void WriteJSON(JSONOutArchive &a, JSONOutArchive &);  // 0x804aa0
   void ReadJSON(JSONInArchive &a, JSONInArchive &);  // 0x80b03c
   void SetSystems(GameSystems *systems);            // 0x7fd90c
   void AddCity();                                   // 0x7fd930

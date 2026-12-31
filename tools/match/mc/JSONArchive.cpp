@@ -1,6 +1,6 @@
 // Reading and writing named JSON values. All names are ours.
-// MATCH 0xbcd2a4 _ZN13JSONInArchive5ClearEv
-// MATCH 0xbcd3ac _ZNK13JSONInArchive4TextEv
+// MATCH 0xbcd2a4 _ZN11JSONArchive5ClearEv
+// MATCH 0xbcd3ac _ZNK11JSONArchive4TextEv
 // MATCH 0xbcd590 _ZN13JSONInArchive7SetTextERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0xbcd8a0 _ZNK13JSONInArchive4SizeEv
 // MATCH 0xbcd970 _ZN13JSONInArchive9IsElementEv
@@ -69,13 +69,13 @@ bool read_string(const std::string &text, Value &value);                        
 std::string write_string(const Value &value, unsigned options, unsigned precision = 0);  // 0xcc8598
 }
 
-void JSONInArchive::Clear() {
+void JSONArchive::Clear() {
   while (!elements.empty()) elements.pop();
   while (!containers.empty()) containers.pop();
   while (!indexes.empty()) indexes.pop();
 }
 
-std::string JSONInArchive::Text() const {
+std::string JSONArchive::Text() const {
   return json_spirit::write_string(json_spirit::Value(*boost::get<json_spirit::Object>(&containers.top())), 4);
 }
 
