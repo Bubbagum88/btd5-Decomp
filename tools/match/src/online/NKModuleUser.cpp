@@ -1,0 +1,40 @@
+// Links a Google Play account to the account of the online service. File and method names chosen, class name from the binary.
+// MATCH 0x805628 _GLOBAL__sub_I_NKModuleUser.cpp
+// MATCH 0x805a94 _ZN12NKModuleUser17LinkGoogleplayIdsERK30NKRequestUserLinkGoogleplayIdsN5boost9function2IvPK7NKError31NKResponseUserLinkGoogleplayIdsEE
+// MATCH 0x805cb0 _ZN6NKJSON6ToTextI30NKRequestUserLinkGoogleplayIdsEEKNSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEERKT_
+// MATCH 0x805dac _ZN12NKModuleUser21OnGoogleplayIdsLinkedEPK7NKError17NKMessageResponse14RequestContext
+// MATCH 0x805ebc _ZN5boost11make_sharedINS_9function2IvPK7NKError31NKResponseUserLinkGoogleplayIdsEEJRS6_EEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
+// MATCH 0x805ff8 _ZN5boost10shared_ptrINS_9function2IvPK7NKError31NKResponseUserLinkGoogleplayIdsEEED2Ev
+// MATCH 0x806058 _ZN6NKJSON5ParseI31NKResponseUserLinkGoogleplayIdsEEbRT_RKNSt6__ndk112basic_stringIcNS4_11char_traitsIcEENS4_9allocatorIcEEEE
+// MATCH 0x8061c4 _ZN5boost6detail8function15functor_managerINS_3_bi6bind_tIvNS_4_mfi3mf3Iv12NKModuleUserPK7NKError17NKMessageResponse14RequestContextEENS3_5list4INS3_5valueIPS7_EENS_3argILi1EEENSI_ILi2EEENSI_ILi3EEEEEEEE6manageERKNS1_15function_bufferERSP_NS1_30functor_manager_operation_typeE
+// MATCH 0x806274 _ZN5boost6detail8function26void_function_obj_invoker3INS_3_bi6bind_tIvNS_4_mfi3mf3Iv12NKModuleUserPK7NKError17NKMessageResponse14RequestContextEENS3_5list4INS3_5valueIPS7_EENS_3argILi1EEENSI_ILi2EEENSI_ILi3EEEEEEEvSA_SB_SC_E6invokeERNS1_15function_bufferESA_SB_SC_
+// MATCH 0x8062ac _ZN5boost3_bi5list4INS0_5valueIP12NKModuleUserEENS_3argILi1EEENS6_ILi2EEENS6_ILi3EEEEclINS_4_mfi3mf3IvS3_PK7NKError17NKMessageResponse14RequestContextEENS0_7rrlist3ISG_SH_SI_EEEEvNS0_4typeIvEERT_RT0_i
+// MATCH 0x806504 _ZNK5boost4_mfi3mf3Iv12NKModuleUserPK7NKError17NKMessageResponse14RequestContextEclEPS2_S5_S6_S7_
+// MATCH 0x806620 _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError31NKResponseUserLinkGoogleplayIdsEENS0_13sp_ms_deleterIS7_EEED2Ev
+// MATCH 0x806678 _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError31NKResponseUserLinkGoogleplayIdsEENS0_13sp_ms_deleterIS7_EEED0Ev
+// MATCH 0x8066cc _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError31NKResponseUserLinkGoogleplayIdsEENS0_13sp_ms_deleterIS7_EEE7disposeEv
+// MATCH 0x806718 _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError31NKResponseUserLinkGoogleplayIdsEENS0_13sp_ms_deleterIS7_EEE11get_deleterERKSt9type_info
+// MATCH 0x806734 _ZN5boost6detail18sp_counted_impl_pdIPNS_9function2IvPK7NKError31NKResponseUserLinkGoogleplayIdsEENS0_13sp_ms_deleterIS7_EEE19get_untyped_deleterEv
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/empty_string.h"
+#include "../constants/link_names.h"
+#include "nk_modules.h"
+
+std::string kAvatarUrl = "http://ninjakiwifiles.com/link/avatars/";
+
+// 0x805a94
+void NKModuleUser::LinkGoogleplayIds(const NKRequestUserLinkGoogleplayIds &request, LinkCallback callback) {
+  Request(NKEndpoints::UserLinkGoogleplayIds(), NKJSON::ToText(request), kHttpPost, boost::bind(&NKModuleUser::OnGoogleplayIdsLinked, this, _1, _2, _3),
+          boost::make_shared<LinkCallback>(callback));
+}
+
+// 0x805dac
+void NKModuleUser::OnGoogleplayIdsLinked(const NKError *error, NKMessageResponse response, RequestContext context) {
+  NKResponseUserLinkGoogleplayIds answer;
+  NKJSON::Parse(answer, response.data);
+  if (context.user && !context.user->empty()) {
+    boost::shared_ptr<LinkCallback> callback = boost::static_pointer_cast<LinkCallback>(context.user);
+    (*callback)(error, answer);
+  }
+}

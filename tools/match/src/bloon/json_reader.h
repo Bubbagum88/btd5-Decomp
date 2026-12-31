@@ -1,0 +1,144 @@
+// Reads named values from a json_spirit object. JSON_PropertyReader is in the binary,
+// member and method names are ours.
+#pragma once
+#include <sstream>
+#include <stdexcept>
+#include <string>
+#define JSON_SPIRIT_MVALUE_ENABLED
+#include <json_spirit_value.h>
+#include "flag_string_convertor.h"
+
+class JSON_PropertyException : public std::runtime_error {
+public:
+  JSON_PropertyException(const char *name, const char *what)
+      : std::runtime_error(std::string("Error reading property \"") + name + "\" " + what), property(name) {}
+  std::string property;  // +0x10
+};
+
+class JSON_IncompatibleTypeException : public JSON_PropertyException {
+public:
+  JSON_IncompatibleTypeException(const char *name, const char *what)
+      : JSON_PropertyException(
+            name, (std::string("Type mismatch: attempted to read property using incompatible type - ") + what).c_str()) {}
+};
+
+namespace json_spirit {
+bool read_string(const std::string &text, mValue &value);  // 0xcbad48
+std::string write_string(const mValue &value, unsigned options = 0, unsigned precision = 0);  // 0xcc87e8
+}
+
+class JSON_PropertyReader {
+public:
+  JSON_PropertyReader();                               // 0xbd3b50
+  void Reset();                                        // 0xbd3b68
+  void SetObject(const json_spirit::mObject &o) { Reset(); object = &o; }
+  void SetArray(json_spirit::mArray &a) { Reset(); array = &a; }
+  template <class T> void ReadElement(T &out, int index) { ReadElementValue(out, index); }
+
+  template <class T> void Read(T &out, std::string name) { ReadValue(out, name); }
+  void Read(json_spirit::mArray &out, std::string name) { ReadValue(out, name); }
+  void Read(float &out, std::string name);             // 0xbd40ec
+  void Read(unsigned &out, std::string name);          // 0xbd4250
+  template <class T> void Read(std::vector<T> &out, std::string name) {
+    json_spirit::mArray all;
+    ReadValue(all, name);
+    out.clear();
+    try {
+      for (unsigned i = 0; i < all.size(); ++i) out.push_back(all[i].get_value<T>());
+    } catch (std::runtime_error &) {
+      throw JSON_IncompatibleTypeException(name.c_str(), "");
+    }
+  }
+  template <class T> void ReadElement(std::vector<T> &out, int index) {
+    json_spirit::mArray all;
+    ReadElementValue(all, index);
+    try {
+      for (unsigned i = 0; i < all.size(); ++i) out.push_back(all[i].get_value<T>());
+    } catch (std::runtime_error &) {
+      std::stringstream at;
+      at << index;
+      throw JSON_IncompatibleTypeException(at.str().c_str(), "");
+    }
+  }
+  void ReadElement(json_spirit::mArray &out, int index) { ReadElementValue(out, index); }
+  void ReadElement(float &out, int index);             // 0xbd420c
+  void ReadElement(unsigned &out, int index);          // 0xbd4368
+
+  // Names from a table in place of the numbers: one, or a list whose flags are combined. With adjustments, what is in `out` stays.
+  void Read(unsigned long &out, std::string name, const CFlagStringConvertor &names, unsigned category);  // 0x3ba95c
+  void Read(unsigned &out, std::string name, const CFlagStringConvertor &names, unsigned category) {
+    unsigned long v = out;
+    Read(v, name, names, category);
+    out = v;
+  }
+  bool TryRead(unsigned &out, std::string name, const CFlagStringConvertor &names, unsigned category);  // 0x7b3a84
+  bool TryRead(unsigned long &out, const std::string &name, const CFlagStringConvertor &names, unsigned category);  // 0xbd3e30
+  static json_spirit::Value_type TypeIn(const json_spirit::mObject *in, const std::string &name) {
+    if (in) {
+      json_spirit::mObject::const_iterator i = in->find(name);
+      if (i != in->end()) return i->second.type();
+    }
+    return json_spirit::null_type;
+  }
+  json_spirit::Value_type GetType(const std::string &name) const {
+    json_spirit::Value_type type = TypeIn(object, name);
+    if (type == json_spirit::null_type) type = TypeIn(adjustments, name);
+    return type;
+  }
+  static bool IsIn(const json_spirit::mObject *in, const std::string &name) {
+    return in && in->find(name) != in->end();
+  }
+  bool HasElement(int index) const {
+    if (index < 0) return false;
+    if (array && index >= (int)array->size()) return false;
+    if (arrayAdjustments && index > (int)arrayAdjustments->size()) return false;  // > is right
+    return true;
+  }
+  template <class T> bool TryReadElement(T &out, int index) {
+    if (HasElement(index)) {
+      try {
+        ReadElement(out, index);
+        return true;
+      } catch (JSON_PropertyException e) {
+      }
+    }
+    return false;
+  }
+  bool Has(const std::string &name) const { return IsIn(object, name) || IsIn(adjustments, name); }
+  // Leaves out alone when there is no such value or it has another type.
+  template <class T> bool TryRead(T &out, std::string name) { return TryReadValue(out, name); }
+  template <class T> bool TryReadValue(T &out, const std::string &name) {
+    bool old = optional;
+    if (Has(name)) {
+      bool ok;
+      try {
+        optional = false;
+        Read(out, name);
+        ok = true;
+      } catch (JSON_IncompatibleTypeException e) {
+        ok = false;
+      } catch (JSON_PropertyException e) {
+        ok = false;
+      }
+      optional = old;
+      return ok;
+    }
+    return false;
+  }
+
+  const json_spirit::mObject *object;  // +0x0
+  json_spirit::mObject *adjustments;  // +0x8, added to the values in object
+  json_spirit::mArray *array;      // +0x10
+  json_spirit::mArray *arrayAdjustments;  // +0x18
+  bool optional;                   // +0x20
+  float adjustmentScale, propertyScale;  // +0x24
+
+  // Defined in json_read.h.
+  template <class T> void ReadValue(T &out, std::string name);
+  template <class T> void ReadElementValue(T &out, int index);
+private:
+  template <class T> void Adjust(T &out, const T &by) { out += by; }
+  void Adjust(bool &out, const bool &by) { out |= by; }
+  void Adjust(json_spirit::mArray &out, const json_spirit::mArray &by);  // 0xbd43a4
+  void Adjust(json_spirit::mObject &out, const json_spirit::mObject &by);  // 0xbd4464
+};

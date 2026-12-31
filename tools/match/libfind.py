@@ -5,8 +5,8 @@ image and name them (std only).
 A function is found when its bytes equal the image's at a function start from
 functions.csv with the same size, relocated fields masked (see match.py), its
 constants agree, and it is not ambiguous: either one address fits, or an already
-found function refers to it at that address. Names spread that way until nothing
-changes. Functions under MIN_WORDS unmasked words are only named by reference.
+found function refers to it at that address, or the functions it calls rule out the
+other addresses. Names spread that way until nothing changes. Functions under MIN_WORDS unmasked words are only named by reference.
 
 Usage: libfind.py --game mc [--out names.csv] name=dir-or-object [...]
        (objects are the .o files below a directory, e.g. an unpacked .a)
@@ -55,6 +55,23 @@ def load_objects(args):
     return out
 
 
+COMMON = {0xd503201f, 0xd65f03c0, 0}
+
+
+def find_gaps(img, words_at):
+    """{word: [addresses]} of the code that functions.csv doesn't list (C code built without unwind tables)"""
+    out = collections.defaultdict(list)
+    text = next(s for s in img.elf.sections if s['name'] == '.text')
+    at, end = text['addr'], text['addr'] + text['size']
+    for addr in sorted(words_at) + [end]:
+        if addr > at:
+            for i, w in enumerate(struct.unpack('<%dI' % ((addr - at) // 4), img.read(at, (addr - at) // 4 * 4))):
+                out[w].append(at + 4 * i)
+        if addr in words_at:
+            at = max(at, addr + 4 * len(words_at[addr]))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--game', choices=sorted(match.GAMES), default='mc')
@@ -72,13 +89,22 @@ def main():
             addr, size = int(f[0], 16), int(f[1])
             by_size[size].append(addr)
             words_at[addr] = struct.unpack('<%dI' % (size // 4), img.read(addr, size // 4 * 4))
+    gaps = find_gaps(img, words_at)
+    text = next(s for s in img.elf.sections if s['name'] == '.text')
+    text0, text1 = text['addr'], text['addr'] + text['size']
     funcs = load_objects(a.libs)
 
     cands = []                        # per object function: {addr: refs}
     for lib, name, size, words, masks, obj, rel, local in funcs:
         c = {}
-        for addr in by_size.get(size, ()):
-            w = words_at[addr]
+        k = next((k for k, m in enumerate(masks) if m == 0xFFFFFFFF and words[k] not in COMMON), None)
+        unlisted = [x - 4 * k for x in gaps.get(words[k], ())] if k is not None else []
+        if k is None and name in img.exports and img.exports[name] not in words_at:
+            unlisted = [img.exports[name]]
+        for addr in by_size.get(size, []) + unlisted:
+            w = words_at.get(addr)
+            if w is None or len(w) != len(words):
+                w = struct.unpack('<%dI' % len(words), img.read(addr, 4 * len(words)))
             if w[0] & masks[0] != words[0] or any(x & m != y for x, m, y in zip(w, masks, words)):
                 continue
             refs, errs = match.check_refs(obj, obj.syms, rel, img.read(addr, size), addr, img)
@@ -89,7 +115,7 @@ def main():
         cands.append(c)
 
     found, wrong = {}, set()
-    by_name = {s: v for s, v in img.exports.items() if v in words_at}   # exported names are certain
+    by_name = dict(img.exports)   # exported names are certain
 
     def accept(i, addr):
         lib, name, size = funcs[i][:3]
@@ -97,7 +123,7 @@ def main():
         if not funcs[i][7]:
             by_name[name] = addr
         for sym, tgt in cands[i][addr]:
-            if isinstance(tgt, int) and tgt in words_at and not sym.startswith('.'):
+            if isinstance(tgt, int) and (tgt in words_at or text0 <= tgt < text1) and not sym.startswith('.'):
                 if by_name.setdefault(sym, tgt) != tgt:
                     wrong.add(sym)
 
@@ -108,6 +134,11 @@ def main():
             if i in done or not cands[i]:
                 continue
             at = by_name.get(name) if not local else None
+            # The functions it calls may be known already: that tells equal instances apart.
+            for addr in [x for x in cands[i] if len(cands[i]) > 1 and x != at]:
+                if any(isinstance(t, int) and not y.startswith('.') and by_name.get(y, t) != t
+                       for y, t in cands[i][addr]):
+                    del cands[i][addr]
             if at is not None:
                 if at in cands[i] and at not in found:
                     accept(i, at)
