@@ -109,3 +109,9 @@ The pop-up for the tower that is earned by pops (type flag 0x800000). `tools/mat
 - The picture is a button. It opens the link and, with a promotion number, reports a "clicked" cross-promotion event
   ("more_games_screen", app, SKU, number).
 - While it is shown the main menu is paused (slots 26 and 27 of the main menu; what they do isn't traced).
+
+## Promo pop-up (`CPromoScreen`, 0x6ab858-0x6ace80)
+
+`tools/match/src/menu/PromoScreen.cpp` (touches, pausing the main menu and the buttons; the constructor, `Init` and the
+update aren't written yet). The "yes" button reports a "clicked" cross-promotion event ("promo_screen"), opens the link
+and closes; "no" and the close button only close.
