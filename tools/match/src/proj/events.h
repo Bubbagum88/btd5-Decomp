@@ -76,3 +76,9 @@ class CRoundEndedEvent : public IEvent {
 public:
   int round;                   // +0x8
 };
+class CBloonSparkEvent : public CBaseBloonEvent {
+public:
+  CBloonSparkEvent(CBloon *b, Vec2 p, float a) : CBaseBloonEvent(b), at(p), angle(a) {}
+  Vec2 at;                     // +0x10
+  float angle;                 // +0x18, degrees
+};

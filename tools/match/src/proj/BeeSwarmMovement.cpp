@@ -1,4 +1,5 @@
 // BTD5
+// MATCH 0x3c639c _ZN16CTargetingFilterD2Ev
 // MATCH 0x58cbec _ZN17CBeeSwarmMovementC2Ev
 // MATCH 0x58cc54 _ZN17CBeeSwarmMovementD2Ev
 // MATCH 0x58ccec _ZThn24_N17CBeeSwarmMovementD1Ev

@@ -57,3 +57,4 @@ inline Vec2 operator*(const float &k, const Vec2 &v) { return Vec2(k * v.x, k * 
 
 // The point of the line through `a` and `b` closest to `p`, between the two with `clamp`.
 Vec2 ClosestOnLine(const Vec2 &a, const Vec2 &b, const Vec2 &p, bool clamp);
+Vec2 FromAngle(float degrees, float length);  // 0x879e34

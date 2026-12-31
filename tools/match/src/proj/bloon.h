@@ -12,7 +12,7 @@ public:
   CBeeTarget();                                    // 0x53e9e0
   char pad30[8];
 };
-enum { kCamo = 0x400, kBeeTarget = 0x10000, kBeeSting = 0x20000 };
+enum { kIce = 1, kCamo = 0x400, kBeeTarget = 0x10000, kBeeSting = 0x20000 };
 class CProjectile;
 struct BloonState {
   bool frozen;                 // no movement and no effects
@@ -34,7 +34,11 @@ public:
 
   char padc8[0x100];
   int id;                      // +0x1c8
-  char pad1cc[0xb0];
+  struct Ancestors {
+    int ids[16];
+    unsigned used;             // +0x20c
+  } ancestors;                 // +0x1cc
+  char pad210[0x6c];
   unsigned statusFlags;        // +0x27c
   unsigned statusImmunity;     // +0x280
   unsigned damageImmunity;     // +0x284
