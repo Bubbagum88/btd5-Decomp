@@ -118,6 +118,7 @@ public:
   virtual ~CAircraftManager();                     // 0x70449c, not defined here: it keeps the table out
   virtual void Add(CBaseTower *t);                 // 0x704228
   virtual void AddPassive(CBaseTower *t);          // 0x704268
+  virtual void Steer();                            // 0x7042f4, towards the finger
   void AddMade();                                  // 0x7042a8
   CPath *MakePath();                               // 0x704454
 
