@@ -6233,3 +6233,15 @@ addr,name,level
 0x6035c4,CBloonHuntInfoScreen::LoadAssets,documented
 0x604be0,CBaseScreen::OnChildScreen,documented
 0x604be4,CBaseScreen::screen13,documented
+0x644594,CDailyRewardPopup::CDailyRewardPopup,documented
+0x6446b8,CDailyRewardPopup::~CDailyRewardPopup,documented
+0x6447d0,CDailyRewardPopup::~CDailyRewardPopup,documented
+0x644804,CDailyRewardPopup::LoadAssets,documented
+0x646254,CDailyRewardPopup::UpdateTitle,documented
+0x646678,CDailyRewardPopup::UpdateInput,documented
+0x64667c,CDailyRewardPopup::Update,documented
+0x646840,CDailyRewardPopup::Show,documented
+0x646894,CDailyRewardPopup::OnBack,documented
+0x6468d0,CDailyRewardPopup::OnButton,documented
+0x646980,CDailyRewardPopup::OnChildScreen,documented
+0x64698c,CCheckAchievementsEvent::~CCheckAchievementsEvent,documented

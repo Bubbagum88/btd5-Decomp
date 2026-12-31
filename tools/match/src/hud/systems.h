@@ -404,7 +404,10 @@ public:
   bool showsTips;                                  // +0x2a8, a guess
   char pad2a9[0x57];
   std::vector<std::string> labs;                   // +0x300, name is a guess
-  char pad318[0xe8];
+  long nextDailyReward;                            // +0x318, in seconds of the server's clock, name is a guess
+  char pad320[4];
+  int dailyRewardDays;                             // +0x324, days in a row, name is a guess
+  char pad328[0xd8];
   int coopGames;                                   // +0x400, won and lost, name is a guess
   char pad404[0x2f4];
   bool usesLevels;                                 // +0x6f8, the shop and the upgrades need levels and cash, a guess

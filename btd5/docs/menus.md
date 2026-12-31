@@ -120,3 +120,14 @@ and closes; "no" and the close button only close.
 
 `tools/match/src/menu/BloonHuntInfoScreen.cpp` (`Init` 0x603690 isn't written yet). Loads the sheets
 "bloonhunt_sheet" and "map_select"; the back button does nothing.
+
+## Daily reward pop-up (`CDailyRewardPopup`, `src/menu/DailyRewardPopup.cpp`)
+- Profile: `+0x318` is when the next daily reward is due, in seconds of the server's clock. `+0x324` is the count of days.
+- The server's clock in milliseconds is at `0xbd88c8`.
+- The title is the reward's text when a new reward is being given. Otherwise it is text `0x34` with the time left
+  (`CLoc::FormatTime` of due time minus now, never below 0), rewritten every frame (`0x646254`).
+- The names under the boxes: today's is text `0x37` when a new reward is given and `0x38` when not. The later boxes are
+  text `0x35` with the day number, `count + i` (`0x646518`).
+- While the reward's transition runs, its value scales today's box. When it ends, it is paused and the check mark is shown.
+- A new reward sends `CCheckAchievementsEvent` when the pop-up shows (`0x646840`).
+- `Init` (`0x644a40`), which builds the five boxes, is not matched yet.
