@@ -17,7 +17,7 @@
 // MATCH 0x654d20 _ZN20CGameModeAddonScreen8OpenShopEi
 // MATCH 0x654ddc _ZN20CGameModeAddonScreen16OpenBuyFastTrackEi
 // MATCH 0x65528c _ZThn392_N20CGameModeAddonScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
-// MATCH 0x655294 _ZN20CGameModeAddonScreen4vf18Ev
+// MATCH 0x655294 _ZN20CGameModeAddonScreen4vf18ERK9STimeStep
 // MATCH 0x655298 _ZN20CGameModeAddonScreen4vf10Ev
 // MATCH 0x65537c _ZN20CGameModeAddonScreen12FinishPacketEiibb
 // MATCH 0x6556ac _ZN20CGameModeAddonScreen8OpenCoopEi
@@ -73,7 +73,7 @@ public:
   virtual void vf10();                             // 0x655298, the back key
   virtual void OnChildClosed(const std::string &name, bool unknown);  // 0x655bcc
   virtual void UpdateFixedStep(const float &dt);   // 0x65403c
-  virtual void vf18();                             // 0x655294
+  virtual void vf18(const STimeStep &step);                             // 0x655294
   virtual CMainButton *CreateButton(std::string name, std::string sheet, std::string icon, std::string text, Vec2 at);  // 0x650618
   virtual CMainButton *CreateModeButton(std::string name, std::string icon, std::string unknown3, std::string text, Vec2 at);  // 0x6503c4
   virtual void OnButton(CBaseButton *button, const SButtonEvent &event);  // 0x654040
@@ -558,7 +558,7 @@ void CGameModeAddonScreen::OpenConfirmation(int) {
   Add(GetScreenForParadigm("ConfirmationScreen", CScreen::Instance()->device, systems), &data, -1, 0);
 }
 
-void CGameModeAddonScreen::vf18() { CPopupScreenBase::vf18(); }
+void CGameModeAddonScreen::vf18(const STimeStep &step) { CPopupScreenBase::vf18(step); }
 
 void CGameModeAddonScreen::vf10() {
   CBaseScreen::vf10();

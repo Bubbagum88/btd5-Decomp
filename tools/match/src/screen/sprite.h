@@ -11,6 +11,21 @@ struct SSpriteInfo {
   float width, height;                           // +0x28
 };
 struct SCompoundSpriteDef;
+// A texture that is loaded while something uses it. Names are ours.
+struct STextureSheet {
+  static void Load(const std::string &name);     // 0x829728
+  static void Unload(const std::string &name);   // 0x8298d4
+  void Release() {
+    users = users == 0x7fffffff ? users : users > 0 ? users - 1 : 0;
+  }
+  char pad0[8];
+  int users;                                     // +0x8
+  char padc[0x18 - 0xc];
+  std::string name;                              // +0x18
+  char pad30[0x4c - 0x30];
+  int state;                                     // +0x4c, 3 = loaded
+};
+struct SFloatColour { float r, g, b, a; };
 
 class CBasePositionableObject {
 public:
@@ -19,7 +34,10 @@ public:
 #define V(n) virtual void vf##n();
   virtual void Draw(int layer);                  // slot 2
   virtual void Update(const float &dt);          // slot 3
-  V(4) V(5) V(6) V(7) V(8) V(9) V(10)
+  virtual void UpdateAll(const float &dt);       // slot 4, with what stands on it
+  V(5) V(6) V(7) V(8)
+  virtual void DeleteChildren();                 // slot 9
+  V(10)
   virtual void SetPosition(Vec2 at);             // slot 11
   virtual void SetPosition(float x, float y);    // slot 12
   virtual void SetX(float x);                    // slot 13
@@ -32,31 +50,56 @@ public:
   V(24)
   virtual void SetAngle(float a);                // slot 25
   virtual void SetSize(Vec2 size);               // slot 26
-  V(27) V(28)
+  virtual void SetWidth(float width);            // slot 27
+  V(28)
   virtual void SetLayer(int layer);              // slot 29, name is a guess
   V(30)
   virtual void SetAnchor(int h, int v);          // slot 31
+  V(32)
+  virtual const Vec2 &GetPosition() const;       // slot 33
+  V(34) V(35) V(36) V(37)
+  virtual float GetScaledWidth() const;          // slot 38
+  virtual float GetScaledHeight() const;         // slot 39
+  V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47)
 #undef V
+  float GetHalfScaledWidth() const { return halfWidth * scale.x; }
   void SetParent(CBasePositionableObject *o);    // 0x75c390
   void AddChild(CBasePositionableObject *o);     // 0x75c304
   char pad8[0x18 - 0x8];
   bool visible;                                  // +0x18
   char pad19[0x44 - 0x19];
   float halfWidth, halfHeight;                   // +0x44
-  char pad4c[0xc8 - 0x4c];
+  char pad4c[0xc0 - 0x4c];
+  Vec2 scale;                                    // +0xc0
 };
 class CSprite : public CBasePositionableObject {
 public:
   CSprite(Vec2 at, SSpriteInfo *info, bool centre);  // 0x83626c
   virtual ~CSprite();
 #define V(n) virtual void sprite##n();
-  V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39) V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47)
   V(48) V(49) V(50) V(51) V(52) V(53) V(54) V(55) V(56) V(57) V(58)
 #undef V
   virtual void SetColour(const CColour &c, int channels);  // slot 59, what the number means isn't traced
+#define V(n) virtual void sprite##n();
+  V(60) V(61) V(62)
+  virtual void SetAlpha(float alpha, int channels);  // slot 63
+  virtual void SetAlpha(unsigned char alpha, int channels);  // slot 64
+  V(65) V(66)
+  virtual SSpriteInfo *GetSpriteInfo();          // slot 67, name is a guess
+#undef V
+  void SetSprite(SSpriteInfo *info, bool force);  // 0x83637c
+  void UpdateTint();                             // 0x83690c
+  void SetOwnColour(const SFloatColour &c) {
+    ownColour = c;
+    UpdateTint();
+  }
   char padc8[0xd0 - 0xc8];
   bool isMoving;                                 // +0xd0, name is a guess
-  char padd1[0x138 - 0xd1];
+  char padd1[0xe8 - 0xd1];
+  STextureSheet *sheet;                          // +0xe8
+  char padf0[0x104 - 0xf0];
+  SFloatColour ownColour;                        // +0x104
+  char pad114[0x138 - 0x114];
 };
 // Clock of an animated sprite.
 struct CSpriteTimeline {
@@ -114,7 +157,6 @@ public:
   CTextObject(const boost::shared_ptr<CFont> &font, const std::string &text);  // 0x84119c
   virtual ~CTextObject();
 #define V(n) virtual void text##n();
-  V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39) V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47)
   V(48) V(49) V(50) V(51) V(52) V(53) V(54) V(55)
   virtual void SetAlpha(float alpha);            // slot 56
   virtual void SetColour(const CColour &c, int unknown);

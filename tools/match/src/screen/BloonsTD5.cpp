@@ -579,8 +579,6 @@ public:
 // What shows the distance between two fingers.
 class CRuler : public CBasePositionableObject {
 public:
-  virtual void vf32();
-  virtual const Vec2 &GetPosition() const;  // slot 33
   void Restart();                         // 0x82cce8, name is a guess
 };
 class CBaseScreen { public: virtual ~CBaseScreen(); };

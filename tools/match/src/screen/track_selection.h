@@ -1,0 +1,232 @@
+// What stands on the track selection. The class names are in the binary, most member names are ours.
+#pragma once
+#include "menu.h"
+
+struct Vec3 {
+  Vec3() {}
+  Vec3(float a, float b, float c) : x(a), y(b), z(c) {}
+  float x, y, z;
+};
+class CDynamicScroller;
+
+class CBaseScrollerItem : public CBasePositionableObject {
+public:
+  virtual ~CBaseScrollerItem();
+  virtual void UpdateTouch(const float &dt, const Vec2 &at);  // slot 48
+  char key;                                        // +0xc8
+  bool hasKey;
+  float pixels;                                    // +0xcc, from the middle of the list
+  float offset;                                    // +0xd0, the same in entries
+  int index;                                       // +0xd4
+  CDynamicScroller *scroller;                      // +0xd8
+  bool isShown, isTouched, shrinks, isShrunk;      // +0xe0
+  float shrunkScale;                               // +0xe4
+};
+class CDynamicScrollerDelegate {
+public:
+  virtual void OnMiddle(CDynamicScroller *scroller, int item) {}
+  virtual void OnTap(CDynamicScroller *scroller, int item) {}
+  virtual void OnDoubleTap(CDynamicScroller *scroller, int item) {}
+  virtual void OnDragOut(CDynamicScroller *scroller, int item) {}
+  virtual void OnTouch(CDynamicScroller *scroller, int item) {}
+  virtual void OnKey(CDynamicScroller *scroller, int item) {}
+  virtual void OnHold(CDynamicScroller *scroller, int item) {}
+};
+class IScrollerOrder {
+public:
+  virtual void Sort(const std::vector<CBaseScrollerItem *> &items, std::vector<unsigned> &order) = 0;
+  virtual ~IScrollerOrder() {}
+};
+class CDynamicScroller : public CBasePositionableObject {
+public:
+  CDynamicScroller(CGameSystemPointers *systems, Vec2 at, Vec2 size);  // 0x796580
+  virtual ~CDynamicScroller();
+  virtual bool IsItemShown(int item);              // slot 48
+  virtual void Place();
+  virtual void UpdateInput(const float &dt);       // slot 50
+  CBaseScrollerItem *GetItem(int i) const;         // 0x7971a0
+  template <class T> T *GetItem(int i) const { return dynamic_cast<T *>(GetItem(i)); }
+  int GetCount() const { return items.size(); }
+  void ScrollTo(float offset);                     // 0x797944
+  void SetEnabled(bool on);                        // 0x797a90
+  void AddDelegate(CDynamicScrollerDelegate *d);   // 0x7969d0
+  void Add(CBaseScrollerItem *item);               // 0x796b38
+  CBaseScrollerItem *Insert(CBaseScrollerItem *item, unsigned at);  // 0x796c94
+  void Remove(CBaseScrollerItem *item);            // 0x7971e0
+  void SetLimit(int limit, Vec2 margin);           // 0x797818
+  void SetOrder(IScrollerOrder *o);                // 0x797910
+
+  char padc8[0xf8 - 0xc8];
+  std::vector<CBaseScrollerItem *> items;          // +0xf8
+  char pad110[0x13c - 0x110];
+  float pixels, offset;                            // +0x13c
+  char pad144[0x158 - 0x144];
+  bool touched, dragging, snaps;                   // +0x158
+  char pad15b[0x175 - 0x15b];
+  bool animating;                                  // +0x175
+  char pad176[0x188 - 0x176];
+  int middle, middleBefore;                        // +0x188
+};
+
+class CSpriteButton : public CBaseButton, public CSprite {
+public:
+  virtual void Draw(int layer);                    // slot 20
+  virtual void Update(const float &dt);            // slot 21
+  CSpriteButton(CTouchInput *input, const std::string &name, Vec2 at, SSpriteInfo *info, bool scales);  // 0x8371f8
+  virtual ~CSpriteButton();
+};
+class CSpriteButtonExtra : public CSpriteButton {
+public:
+  virtual ~CSpriteButtonExtra();
+  void SetText(const std::string &s);              // 0x51aa80
+  void PlaceInCorner();                            // 0x51ac5c
+};
+class CPoppingObject : public CBasePositionableObject {
+public:
+  CPoppingObject(CGameSystemPointers *s, int state, int in, int out, float seconds);  // 0x50c21c
+  virtual ~CPoppingObject();
+  virtual void Show();                             // slot 48
+  virtual void AddStep(float from, float to, float seconds, int curve);
+  virtual void Hide();
+  virtual void SetState(int state);
+  char padc8[0x100 - 0xc8];
+};
+// The sign with the name of the pack of maps, the same as on the towers' buildings.
+class CBuildingName : public CTextObject {
+public:
+  CBuildingName(CGameSystemPointers *s, Vec2 at, SSpriteInfo *info, const boost::shared_ptr<CFont> &font, const std::string &text);  // 0x4cd734, not traced
+  virtual ~CBuildingName();
+  void Hide();                                     // 0x4cdb44
+  void Show();                                     // 0x4ce044
+  void SetName(const std::string &name);           // 0x4ce2ac
+  bool IsHidden();                                 // 0x4cd8f0, names are guesses from here on
+  bool IsShown();                                  // 0x4cd92c
+  void Stop();                                     // 0x4cda90
+  void FadeOut();                                  // 0x4cdae4
+  void FadeIn();                                   // 0x4ce57c
+  char pad1a8[0x1e8 - 0x1a8];
+  std::vector<int> transitions;                    // +0x1e8
+};
+struct SRect { float left, right, top, bottom; };
+// The panel with the medals.
+class CStatsPanel {
+public:
+  virtual ~CStatsPanel();
+  void SetCounts(bool unknown);                    // 0x51b910, names are guesses
+  void SetMastery(bool on);                        // 0x51b93c
+  void SetOpen(bool on);                           // 0x51e238
+  void Draw();                                     // 0x51e2d4
+  SRect GetArea();                                 // 0x51e2f0
+  void Update(const float &dt);                    // 0x51dd3c
+  void UpdateInput(const float &dt);               // 0x51dc58
+  char pad8[0x260 - 0x8];
+  bool open;                                       // +0x260
+};
+
+// A map or an event in the list.
+struct STrackInfo {
+  STrackInfo(const std::string &thumb, const std::string &preview, const std::string &track, const std::string &button,
+             const std::string &name, Vec3 colour, int pack, int index, int rank, int difficulty);  // 0x6da86c
+  STrackInfo(const STrackInfo &o);                 // 0x4ed994
+  ~STrackInfo();                                   // 0x4ee6dc
+  std::string thumb, preview, track;
+  std::string button;                              // +0x48, of an event's own entry
+  std::string name;                                // +0x60
+  std::string packName;                            // +0x78
+  SSpriteInfo *icon;                               // +0x90
+  Vec3 colour;                                     // +0x98
+  int pack, index;                                 // +0xa4
+  int requirement;                                 // +0xac
+  int unknownb0;
+  std::vector<std::string> towers;                 // +0xb8, that have to be unlocked
+  int rank;                                        // +0xd0
+};
+class CMapSelectItem : public CBaseScrollerItem {
+public:
+  CMapSelectItem(CGameSystemPointers *systems, STrackInfo info);  // 0x4eb8d8
+  virtual ~CMapSelectItem();
+  void SetMastery(int on);                         // 0x4edbc8, names are guesses
+  void CreateCollectible();                        // 0x4edd54
+  void SetLocked(CGameSystemPointers *systems, bool locked, int requirement);  // 0x4eedbc, not traced
+  void Rock(float by);                             // 0x4ef3f0
+  void SetUnlockText(std::string text);            // 0x4ef180
+  void AddMedal(int medal);                        // 0x4ef688
+  void UpdateMarks();                              // 0x4ef85c
+  bool IsUnlocking();                              // 0x4ef878
+  void OnLockedTap();                              // 0x4f0504
+  bool IsNew();                                    // 0x4f050c
+  void PlayUnlock();                               // 0x4f052c
+  void SetCollectible(bool on);                    // 0x4f05b8
+  void SetHunt(bool on);                           // 0x4f0660
+  void SetPreferredMonkey(const SPreferredMonkeyInfo *info);  // 0x4f06c8
+  void SetCrucible(const SCrucibleInfo *info, bool done);     // 0x4f1644
+  void SetMixNMatch(const SMixNMatchInfo *info, bool done);   // 0x4f1c9c
+  void SetMonkeyTeam(const SMonkeyTeamInfo *info);            // 0x4f22f4
+
+  STrackInfo GetInfo() const { return info; }
+  const STrackInfo &GetInfoRef() const { return info; }
+  const std::string &GetTrack() const { return info.track; }
+  const std::string &GetButton() const { return info.button; }
+  const Vec3 &GetColour() const { return colour; }
+  SSpriteInfo *GetIcon() const { return info.icon; }
+  bool IsUnlockingNow() const { return unlocking; }
+  int GetPack() const { return info.pack; }
+  int GetIndex() const { return info.index; }
+  std::string GetBloonvasionId() const { return bloonvasionId; }
+  std::string GetCrucibleId() const { return crucibleId; }
+  std::string GetMixNMatchId() const { return mixNMatchId; }
+
+  float darkness;                                  // +0xe8
+  char padec[0x240 - 0xec];
+  CCompoundSprite *animation;                      // +0x240
+  char pad248[0x250 - 0x248];
+  CSprite *unknown250;                             // +0x250
+  CSprite *medalBar;                               // +0x258, name is a guess
+  char pad260[0x348 - 0x260];
+  CBasePositionable *glowPoint;                    // +0x348, name is a guess
+  STrackInfo info;                                 // +0x350
+  std::string unlockText;                          // +0x428
+  Vec3 colour;                                     // +0x440
+  char pad44c[2];
+  bool unlocking;                                  // +0x44e, name is a guess
+  bool touched;                                    // +0x44f
+  bool isCollectible, isHunt;                      // +0x450
+  std::string bloonvasionId, crucibleId, mixNMatchId;  // +0x458
+  char pad4a0[0x4b8 - 0x4a0];
+};
+
+struct SBuildingInfo {
+  char pad0[0x48];
+  std::string sheet;                               // +0x48
+};
+class CBuildingFactory {
+public:
+#define V(n) virtual void vf##n();
+  V(0) V(1) V(2)
+#undef V
+  virtual SBuildingInfo *GetInfo(std::string file);  // slot 3
+};
+struct SInfoBoxPopUpData : public IScreenData {
+  SInfoBoxPopUpData();                             // 0x674788
+  virtual ~SInfoBoxPopUpData();                    // 0x59a354
+  void *pad8[(0x90 - 0x8) / 8];
+  CSprite *picture;                                // +0x90
+  void *pad98[(0xb8 - 0x98) / 8];
+  Vec3 textAt;                                     // +0xb8, name is a guess
+  std::string title, text;                         // +0xc8
+  std::vector<std::string> sheets;                 // +0xf8
+};
+class CBloonvasionScreen : public CBloonsBaseScreen {
+public:
+  CBloonvasionScreen(CGameSystemPointers *s);      // 0x605cd0
+  char pad190[0x490 - 0x188];
+};
+struct NKAssertReporter {
+  static NKAssertReporter *Instance();             // 0x7d90b8
+  void Report(const char *file, const char *function, int line, const char *format, ...);  // 0x7d9204
+};
+std::string ToLower(const std::string &s);         // 0x83c6a8
+float Abs(const float &v);                         // 0x821d74
+double Clamp(const double &v, const double &low, const double &high);  // 0x821ea4
+float Clampf(const float &v, const float &low, const float &high);      // 0x821dcc
+int Clamp(const int &v, const int &low, const int &high);              // 0x821f90

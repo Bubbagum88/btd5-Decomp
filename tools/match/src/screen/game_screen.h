@@ -288,7 +288,7 @@ class CWeapon;
 class CWeaponTask : public CBasePositionableObject {
 public:
 #define V(n) virtual void vf##n();
-  V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39) V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47) V(48) V(49) V(50)
+  V(48) V(49) V(50)
 #undef V
   virtual void Fire(CBloon *bloon, Vec2 at, Vec2 direction);  // slot 51
   void SetWeapon(CWeapon *w);                  // 0x5867d0
@@ -590,7 +590,8 @@ public:
   CModifierFactory *upgradeFactory;   // +0x148
   CBloonFactory *bloonFactory;        // +0x150
   RoundSeed *roundFactory;            // +0x158
-  char pad160[0x170 - 0x160];
+  char pad160[0x168 - 0x160];
+  class CBuildingFactory *buildings;  // +0x168, name is ours
   CLabFactory *labs;                  // +0x170
   char pad178[0x180 - 0x178];
   CPlayerProfile *profile;            // +0x180
@@ -713,21 +714,34 @@ class CTheCrucibleManager {
 public:
   void ApplyPlinthBoost(CBaseTower *tower, CBaseTower *hero);  // 0x43cf48
   SCrucibleInfo GetInfo(int index, std::string id);         // 0x43b1f0
+  SCrucibleInfo GetRunning(uint64_t time, std::string id);  // 0x43b3a4, name is a guess
+  void Update(const float &dt);                             // 0x43a744
   SEventRewards OnWon();                                     // 0x43c8a4
 };
 class CMixNMatchManager {
 public:
   SMixNMatchInfo GetInfo(int index, std::string id);        // 0x41b504
+  SMixNMatchInfo GetRunning(uint64_t time, std::string id);  // 0x41b6bc, name is a guess
+  void Update(const float &dt);                             // 0x41a628
+  void *FindRunning(std::string id);                        // 0x41b19c, name is a guess
   SEventRewards OnWon();                                     // 0x41d4fc
 };
 class CBloonvasionManager {
 public:
   void OnPlayed();                                          // 0x40971c, name is a guess
+  void Update(const float &dt);                             // 0x405f54
 };
 class CBossManager {
 public:
-  char pad0[0x60];
+  bool IsWaiting() const;                                   // 0x40cd9c, the next attack hasn't started
+  CColour GetTextColour(int type);                          // 0x40cee8, name is a guess
+  void Update(const float &dt, const struct STimeStep &step);  // 0x40b290, not traced
+  char pad0[0x40];
+  std::string name;                                         // +0x40
+  char pad58[8];
   int level;                                                // +0x60, name is a guess
+  char pad64[0xc8 - 0x64];
+  int type;                                                 // +0xc8
   std::string GetId();                                      // 0x40bb84
   void OnWon();                                             // 0x40ccbc
 };
@@ -739,10 +753,16 @@ public:
 class CPreferredMonkeyManager {
 public:
   SPreferredMonkeyInfo GetInfo(int index, std::string id);  // 0x42e420
+  SPreferredMonkeyInfo GetPreferredMonkeyInfo(uint64_t time, std::string id);  // 0x42e600, this name is in the binary, 0 = now
+  void Update(const float &dt);                             // 0x42d138
+  bool IsRunning(const std::string &id);                    // 0x42d7f8, name is a guess
 };
 class CMonkeyTeamManager {
 public:
   SMonkeyTeamInfo GetInfo(int index, std::string id);       // 0x4208c8
+  SMonkeyTeamInfo GetMonkeyTeamInfo(uint64_t time, std::string id);  // 0x420a54, this name is in the binary
+  void Update(const float &dt);                             // 0x41f68c
+  bool IsRunning(const std::string &id);                    // 0x41fd4c, name is a guess
 };
 
 // The numbers of the running game.
@@ -862,7 +882,8 @@ public:
   bool fastTrackOn, reverseOn, classicOn;        // +0x19e, as they were chosen last
   char pad1a1[0x228 - 0x1a1];
   unsigned long monkeyMoney;                     // +0x228
-  char pad230[0x298 - 0x230];
+  unsigned long tokens;                          // +0x230
+  char pad238[0x298 - 0x238];
   unsigned long unknown298;                      // +0x298, bits
   char pad2a0[0x2a4 - 0x2a0];
   bool hints;                                    // +0x2a4, name is a guess
@@ -873,7 +894,8 @@ public:
   char pad318[0x348 - 0x318];
   unsigned long popped;                          // +0x348
   unsigned long unknown350, unknown358, unknown360, unknown368, unknown370, unknown378, unknown380;
-  char pad388[0x410 - 0x388];
+  char pad388[0x408 - 0x388];
+  int beginnerPlayed, intermediatePlayed;        // +0x408, maps with a medal; not traced
   int challengesWon;                             // +0x410
   // By CGameData::difficulty; names are guesses.
   bool wonNormal;                 // +0x414
@@ -892,10 +914,13 @@ public:
   char pad451[0xb];
   int wonWeeklyThisWeek;          // +0x45c
   char pad460[4];
-  char pad464[0x500 - 0x464];
+  char pad464[0x4f0 - 0x464];
+  int masteryPacks;                              // +0x4f0, how many packs of maps have their mastery mode
+  bool masteryOn;                                // +0x4f4, as it was chosen last
+  char pad4f5[0x500 - 0x4f5];
   int collectDay;                                // +0x500, whose maps give collectibles now
   long nextCollectDay;                           // +0x508, seconds
-  char pad510[0x518 - 0x510];
+  long collectEventEnd;                 // +0x510, seconds
   std::string collectEvent;                      // +0x518
   char pad530[0x570 - 0x530];
   int bossAttempt;                               // +0x570
@@ -918,7 +943,7 @@ public:
   char pad62c[0x648 - 0x62c];
   int huntCount;                                 // +0x648
   char pad64c[4];
-  unsigned long nextHunt;                        // +0x650, seconds
+  long nextHunt;                        // +0x650, seconds
   char pad658[0x670 - 0x658];
   void SetPreferredMonkeyDone(int index) { preferredMonkeyDoneIndex = index; }
   void SetMonkeyTeamDone(int index) { monkeyTeamDoneIndex = index; }
@@ -933,6 +958,12 @@ public:
   void SetFlag(const std::string &name, int value);  // 0x4771ac, name is a guess
   bool SpendMonkeyMoney(int amount, const std::string &what, const std::string &where);  // 0x4a5930, name is a guess
   bool GivesCollectibles(const std::string &track);  // 0x4a8928, name is a guess
+  bool HasHunt(const std::string &track);        // 0x4a9194, name is a guess
+  void UpdateCollectDay();                       // 0x4a90e8, name is a guess
+  bool IsPreferredMonkeyDone(const std::string &id, int index);  // 0x4a8598, name is a guess, and the next three
+  bool IsCrucibleDone(const std::string &id, int index);         // 0x4a866c
+  bool IsMixNMatchDone(const std::string &id, int index);        // 0x4a8740
+  bool IsMonkeyTeamDone(const std::string &id, int index);       // 0x4a8814
   void GiveMonkeyMoney(int amount, bool save);   // 0x4a5898
   const float &GetLabValue(const std::string &name);  // 0x4756a4
   bool HasPremium(const std::string &name);      // 0x476008
@@ -1094,7 +1125,7 @@ public:
   virtual void vf15();
   virtual void vf16();
   virtual void UpdateFixedStep(const float &dt);  // slot 17
-  virtual void vf18();
+  virtual void vf18(const struct STimeStep &step);
   virtual void vf19();
   virtual void vf20();
   virtual void vf21();
@@ -1167,6 +1198,7 @@ public:
   virtual void Init(IScreenData *data);        // 0x598900
   virtual void Uninit();                       // 0x598a94
   virtual void vf14();
+  boost::shared_ptr<void> GetShared178() { return unknown178; }
   CGameSystemPointers *systems;                // +0x158
   std::vector<void *> unknown160;              // +0x160
   boost::shared_ptr<void> unknown178;          // +0x178
@@ -1180,16 +1212,22 @@ public:
 };
 class CBaseButton {
 public:
+  CBaseButton(class CTouchInput *input, const std::string &name, bool scales);  // 0x756bf4
   virtual ~CBaseButton();
 #define V(n) virtual void button##n();
-  V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15)
-#undef V
+  V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10)
+  virtual void UpdateTouches(const float &dt);  // slot 11
+  V(12) V(13) V(14) V(15)
   virtual void SetDisabled(bool off);  // slot 16, name is a guess
-  char pad8[0x80 - 0x8];
+  V(17) V(18) V(19)
+#undef V
+  bool IsDisabled() const { return flags.disabled; }
+  void *pad8[14];
+  struct SFlags { unsigned disabled : 1, unknown1 : 31; } flags;  // +0x78
   std::string name;  // +0x80
-  char pad98[0xec - 0x98];
+  int pad98[21];
   bool unknownec, unknowned;  // +0xec
-  char padee[0x108 - 0xee];
+  void *padf0[3];
 };
 struct SButtonEvent {
   SButtonEvent();                              // 0x756be8
@@ -1271,8 +1309,11 @@ public:
   float scale;                                   // +0x2c
   char pad30[0x40 - 0x30];
   int device;                                    // +0x40
-  char pad44[0x4c - 0x44];
+  int fullWidth;                                 // +0x44, with the parts at the sides that a narrow layout doesn't use
+  char pad48[0x4c - 0x48];
   int minWidth;                                  // +0x4c
+  char pad50[0x60 - 0x50];
+  bool narrow;                                   // +0x60, name is a guess
 };
 struct NamePair { std::string name, value; };
 // What the pop-ups of the game screen are given.
@@ -1453,7 +1494,7 @@ public:
   virtual void vf7();                           // 0x5c4b00
   virtual void vf10();                          // 0x5c3dd0, the back button
   virtual void UpdateFixedStep(const float &dt);  // 0x5ce0a8
-  virtual void vf18();
+  virtual void vf18(const struct STimeStep &step);
   virtual void vf19();                          // 0x5c516c, draws
   bool CanSave();                               // 0x5c04cc
   void StartMusic();                            // 0x5c2988

@@ -24,7 +24,7 @@
 // MATCH 0x65b268 _ZThn392_N15CGameModeScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x65b270 _ZN15CGameModeScreen8SetStateEi
 // MATCH 0x65b2e0 _ZN15CGameModeScreen10ShowAddonsEii
-// MATCH 0x65b438 _ZN15CGameModeScreen4vf18Ev
+// MATCH 0x65b438 _ZN15CGameModeScreen4vf18ERK9STimeStep
 // MATCH 0x65b43c _ZN15CGameModeScreen4vf10Ev
 // MATCH 0x65b494 _ZN15CGameModeScreen11BuildPacketEii
 // NEAR  0x65c440 _ZN15CGameModeScreen15GetExtremeMoneyEi
@@ -48,20 +48,7 @@
 
 #define MENU_FILE "Game/Screens/Generic/Menu/GameModeScreen.cpp"
 
-// An event that the map belongs to, -1 = none.
-struct SMapEvent {
-  SMapEvent() : id(""), cycle(-1) {}
-  std::string id;
-  int cycle;
-};
-// From the track selection.
 static const int kSandboxPrice = 1500;
-struct SGameModeScreenPacket : public IScreenData {
-  std::string track;                               // +0x8
-  bool extreme, coop, mastery;                     // +0x20
-  int masteryLevel;                                // +0x24
-  SMapEvent preferredMonkey, monkeyTeam;           // +0x28
-};
 class CGameModeScreen : public CPopupScreenBase {
 public:
   enum EMode { NORMAL, APOPALYPSE, DEFLATION, SANDBOX };
@@ -73,7 +60,7 @@ public:
   virtual void vf10();                             // 0x65b43c
   virtual void OnChildClosed(const std::string &name, bool unknown);  // 0x65c670
   virtual void UpdateFixedStep(const float &dt);   // 0x65a200
-  virtual void vf18();                             // 0x65b438
+  virtual void vf18(const STimeStep &step);                             // 0x65b438
   virtual void vf19();                             // 0x65a204
   virtual CMainButton *CreateButton(std::string name, std::string sheet, std::string icon, std::string text, Vec2 at);  // 0x656dec
   virtual void SetState(int state);                // 0x65b270
@@ -459,7 +446,7 @@ void CGameModeScreen::ShowAddons(int difficulty, int mode) {
   Add(GetScreenForParadigm("GameModeAddonScreen", CScreen::Instance()->device, systems), &data, -1, 0);
 }
 
-void CGameModeScreen::vf18() { CPopupScreenBase::vf18(); }
+void CGameModeScreen::vf18(const STimeStep &step) { CPopupScreenBase::vf18(step); }
 
 void CGameModeScreen::vf10() {
   CBaseScreen::vf10();

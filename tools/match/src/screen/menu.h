@@ -17,6 +17,13 @@ extern const float kRepeatMoney, kRepeatXP;        // 0x24c5d0, 0.4 and 0.2, for
 class CTouchInput {
 public:
   void Reset();                                    // 0x7af008, name is a guess
+  bool HasMouse() const;                           // 0x7afd58
+  bool IsKey(int key, int state) const;            // 0x7af32c
+  bool IsTouched(int finger, int state) const;     // 0x7af2d0
+  Vec2 GetPosition(int finger, int when) const;    // 0x7af2e8
+  float GetTime(int finger, int when) const;       // 0x7af30c, name is a guess
+  char pad0[0x54];
+  int touches;                                     // +0x54, how many fingers; name is a guess
 };
 struct CServerClock {
   char pad0[0x28];
@@ -49,10 +56,22 @@ const std::string GetMasteryTrackName(const std::string &track);  // 0x6d8778, n
 // Buttons with a sprite and text.
 class CMainButton : public CBaseButton, public CSprite {
 public:
+  struct SStyle {
+    SStyle();                                      // 0x4ea7d8
+    boost::shared_ptr<CFont> font;
+    CColour colour;                                // +0x10
+    Vec2 textAt, unknown1c;                        // +0x14
+    std::string sheet, iconSheet;                  // +0x28
+    void *unknown58;
+    int unknown60;
+  };
+  CMainButton(CTouchInput *input, IButtonDelegate *delegate, const std::string &name, std::string text, SSpriteInfo *info,
+              SSpriteInfo *icon, SStyle style);    // 0x4ea304
   CSprite *AddSprite(SSpriteInfo *info, int unknown2, int unknown3, Vec2 at);  // 0x4eabe0
   CTextObject *AddText(boost::shared_ptr<CFont> font, std::string text, Vec2 at, CColour colour);  // 0x4eac78
   void SetLocked(int unknown, bool locked);        // 0x4eadb4
   void SetLockSprite(int kind, SSpriteInfo *info, Vec2 at);  // 0x4eaaf4, name is a guess, shown while that kind is locked
+  char pad240[0x2e0 - 0x240];
 };
 
 class CPopupScreenBase : public CBloonsBaseScreen, public IButtonDelegate {
@@ -77,7 +96,7 @@ public:
   virtual void vf5();                              // 0x6a4480
   virtual void vf11();                             // 0x6a5e50
   virtual void UpdateFixedStep(const float &dt);   // 0x6a5154
-  virtual void vf18();                             // 0x6a5080
+  virtual void vf18(const STimeStep &step);        // 0x6a5080
   virtual void vf19();                             // 0x6a5bf4, draws
   virtual void popup25();
   virtual void popup26();
@@ -146,4 +165,20 @@ struct SGameModeAddonScreenPacket : public IScreenData {
   SGameScreenPacket *packet;
   bool extreme, coop, mastery;
   int masteryLevel;
+};
+
+// An event that a map belongs to, -1 = none.
+struct SMapEvent {
+  SMapEvent() : id(""), cycle(-1) {}
+  explicit SMapEvent(int c) : cycle(c) {}
+  std::string id;
+  int cycle;
+};
+// From the track selection to the menu with the difficulties.
+struct SGameModeScreenPacket : public IScreenData {
+  SGameModeScreenPacket() : extreme(false), coop(false), mastery(false), masteryLevel(0), preferredMonkey(-1), monkeyTeam(-1) {}
+  std::string track;                               // +0x8
+  bool extreme, coop, mastery;                     // +0x20
+  int masteryLevel;                                // +0x24
+  SMapEvent preferredMonkey, monkeyTeam;           // +0x28
 };
