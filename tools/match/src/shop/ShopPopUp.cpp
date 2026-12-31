@@ -14,6 +14,7 @@
 // MATCH 0x6b697c _ZThn1064_N10CShopPopUpD0Ev
 // MATCH 0x6b6998 _ZN10CShopPopUp10LoadAssetsEv
 // MATCH 0x6b6bbc _ZN10CShopPopUp4InitEP11IScreenData
+// NEAR  0x6b73b0 _ZN10CShopPopUp17CreateCashDisplayEv
 // MATCH 0x6be21c _ZN10CShopPopUp4DrawEv
 // MATCH 0x6be324 _ZN10CShopPopUp11UpdateInputERKf
 // MATCH 0x6be328 _ZN10CShopPopUp6UpdateERKf
@@ -68,6 +69,9 @@
 #include "../hud/info_box_pop_up.h"
 #include "../bloon/string_helper.h"
 #include "../hud/input.h"
+#include "../hud/math_helper.h"
+#include "../hud/sprite.h"
+#include "../hud/text_object.h"
 #include "../hud/menu_data.h"
 #include "../hud/screen.h"
 #include "../hud/systems.h"
@@ -82,6 +86,8 @@ public:
   json_spirit::mValue GetValue(const std::string &name, bool useCache);  // 0x80b774
 };
 
+extern const CColour kColourCode;                  // 0xb85218, name from the co-op screens
+extern const CColour kColourShopPrice;             // 0xb85210, the name is a guess
 extern const CColour kColourCash;                  // 0xb851f8, the name is a guess
 class CPlayerProfileV1 {                           // the whole class is in profile
 public:
@@ -367,4 +373,47 @@ void CShopPopUp::SetState(int state) {
     if (moneyButton) moneyButton->SetDisabled(false);
     break;
   }
+}
+
+// Not exact yet: the two button styles share a stack slot here and not in the original, so it is 12 bytes short.
+void CShopPopUp::CreateCashDisplay() {
+  titleColour = kColourPlayer;
+  layout.at = Vec2(-60, -20);
+  layout.cell = Vec2(220, 100);
+  layout.columns = 2;
+  style.colour = kColourCode;
+  style.textAt = Vec2(40, 0);
+  style.unknown58 = 150;
+  style.unknown5c = 1;
+  style.unknown60 = 4;
+  style.sheet = "newshared";
+  Observe(systems->events);
+  boost::shared_ptr<CFont> priceFont = fonts->GetFont("oetztype_36");
+  if (systems->mode->difficulty != 3) {
+    CShopPopUpButton *lives = new CShopPopUpButton(
+        input, this, "CashLives", textures->GetSpriteInfoPtr("newshared", "newshared_button"),
+        textures->GetSpriteInfoPtr("shared_sheet", "lives_shared"), CMainButton::SStyle(style), "Lives", "Lives",
+        loc->GetText(204, 0).c_str(), "LOC_SHOP_MISC_MoreLives", "", StringHelper::Format(loc->GetText(210, 0), 200),
+        StringHelper::Format(loc->GetText(209, 0), 200), true);
+    CTextObject *count = lives->AddText(priceFont, "200", Vec2(40, 5), kColourCode);
+    count->SetAnchors(1, 3);
+    lives->price = 300;
+    lives->AddText(priceFont, StringHelper::Format("$%lu", lives->price).c_str(),
+                   RoundToInteger(Vec2(0, (int)lives->halfSize.y + 10)), kColourGreen);
+    AddRow(lives, unknown228);
+  }
+  std::string money = FormatNumber(10000, loc->GetText(2, 0));
+  CShopPopUpButton *cash = new CShopPopUpButton(
+      input, this, "CashLives", textures->GetSpriteInfoPtr("newshared", "newshared_button"),
+      textures->GetSpriteInfoPtr("shared_sheet", "money_shared"), CMainButton::SStyle(style), "Cash", "Cash",
+      loc->GetText(206, 0).c_str(), "LOC_SHOP_MISC_GameCash", "", StringHelper::Format(loc->GetText(212, 0), money.c_str()),
+      StringHelper::Format(loc->GetText(211, 0), money.c_str()), true);
+  CTextObject *amount = cash->AddText(priceFont, ("$" + money).c_str(), Vec2(40, 5), kColourCode);
+  amount->SetAnchors(1, 3);
+  cash->price = 500;
+  cash->AddText(priceFont, StringHelper::Format("$%lu", cash->price).c_str(), RoundToInteger(Vec2(0, (int)cash->halfSize.y + 10)),
+                kColourShopPrice);
+  AddRow(cash, unknown228);
+  moneyButton = AddMoneyButton(this, false, "MonkeyMoney", false);
+  Layout();
 }

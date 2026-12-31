@@ -70,7 +70,7 @@ public:
 
   void CreateMonkeyMoneyDisplay();                 // 0x6b8ccc
   void CreateTokenDisplay();                       // 0x6bc02c
-  void CreateCashDisplay();                        // 0x6b73b0, name is a guess
+  void CreateCashDisplay();                        // 0x6b73b0, name is a guess, not exact
   void ShowBuyPopup(int);                          // 0x6be910, this and the next two names are guesses
   void BuyCash();                                  // 0x6beca0
   void BuyLives();                                 // 0x6bef48

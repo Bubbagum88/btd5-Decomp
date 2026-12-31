@@ -1,7 +1,7 @@
 # Shop screens, tower info and hall of fame (matching notes)
 
 Sources are in `tools/match/src/shop/` and `src/hud/`. All functions are exact except the four under "Not exact" and the three
-shop pages listed there as not written.
+are not written.
 
 | File | Class | Exact |
 | --- | --- | --- |
@@ -32,7 +32,9 @@ shop pages listed there as not written.
 - 0x66ab70 `OnMiddle` and 0x66b284 `OnScores` (leaderboards): order of instructions, about 1,000 variants tried.
 - 0x4e3a60 `CDeck::OnButton`: order of instructions.
 - 0x6be910 `CShopPopUp::ShowBuyPopup`: one stack slot number (2 words).
-- Not written yet: the shop pop-up's three pages, 0x6b73b0 (cash and lives), 0x6b8ccc (Monkey Money), 0x6bc02c (tokens).
+- 0x6b73b0 `CShopPopUp::CreateCashDisplay`: written and behaves the same as far as read, 12 bytes short (stack slots).
+- Not written yet: 0x6b8ccc (the Monkey Money page) and 0x6bc02c (the tokens page).
+- Cash costs 500 Monkey Money and lives 300.
 
 ## Source hints that gave exact code
 - `Vec2(const float &, const float &)` makes float temporaries whose lifetime ends are cleanup scopes: every call after one

@@ -45,7 +45,7 @@ public:
     CColour colour;                                // +0x10
     Vec2 textAt, unknown14;                        // +0x14
     std::string sheet, iconSheet;                  // +0x28
-    float unknown58;
+    int unknown58;
     int unknown5c, unknown60;
   };
   virtual ~CMainButton();                          // 0x4ea9f0
