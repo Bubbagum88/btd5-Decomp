@@ -26,6 +26,10 @@
 // MATCH 0x87fd38 _ZNK14TowerModifiers14SelfTargetModeERKi
 // MATCH 0x87fe08 _ZNK14TowerModifiers13CanTargetCamoERKb
 // MATCH 0x87ff20 _ZNK14TowerModifiers15CanPopAllBloonsERKb
+// MATCH 0x880038 _ZNK14TowerModifiers9GetSpriteEP15CCompoundSprite
+// MATCH 0x880110 _ZNK14TowerModifiers7GetBaseEP15CCompoundSprite
+// NEAR  0x8801e8 _ZNK14TowerModifiers15SkipsFirstFrameERKb
+// MATCH 0x8802d4 _ZNK14TowerModifiers11SlotEnabledERKbjPK11CWeaponSlot
 // MATCH 0x880608 _ZNK14TowerModifiers9FootprintERKf
 // MATCH 0x8806f8 _ZNK14TowerModifiers13TowerDurationEf
 // MATCH 0x8807cc _ZNK14TowerModifiers18RemoveStatusChanceEf
@@ -54,6 +58,12 @@
 // MATCH 0x881324 _ZNK14TowerModifiers16DisablesSubtasksEv
 #include "tower_modifiers.h"
 #include "tower.h"
+
+class CWeapon;
+class CWeaponSlot {
+public:
+  CWeapon *GetWeapon() const;  // 0x881dbc
+};
 
 inline bool TowerModifier::Matches(int slot) const {
   if (tower) return (slotMask & 1ul << slot) && (upgradeMask & 1 << (tower->upgradeA * 5 + tower->upgradeB));
@@ -268,6 +278,43 @@ bool TowerModifiers::CanPopAllBloons(const bool &v) const {
   int slot = 0;
   bool r = v;
   ForEach(lists, [&](const TowerModifier &m) { r = CanPopAllBloonsOf(m, r, slot); });
+  return r;
+}
+
+CCompoundSprite *TowerModifiers::GetSprite(CCompoundSprite *s) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) s = m.sprite ? m.sprite : s; });
+  return s;
+}
+CCompoundSprite *TowerModifiers::GetBase(CCompoundSprite *s) const {
+  ForEach(lists, [&](const TowerModifier &m) { if (m.Matches(0)) s = m.base ? m.base : s; });
+  return s;
+}
+static inline bool SkipsFirstFrameOf(const TowerModifier &m, const bool &v) {
+  if (m.Matches(0) && m.sprite) return true;
+  return v;
+}
+bool TowerModifiers::SkipsFirstFrame(const bool &v) const {
+  bool r = v;
+  ForEach(lists, [&](const TowerModifier &m) { r = SkipsFirstFrameOf(m, r); });
+  return r;
+}
+static inline bool SlotEnabledOf(const TowerModifier &m, const bool &v, unsigned index, const CWeaponSlot *slot) {
+  if (m.Matches(0)) {
+    if (!slot) return false;
+    if (!slot->GetWeapon()) return false;
+    if (m.slotsOff & 1 << index) return false;
+    if (m.slotsOn & 1 << index) return true;
+  }
+  return v;
+}
+bool TowerModifiers::SlotEnabled(const bool &v, unsigned index, const CWeaponSlot *slot) const {
+  bool r = v;
+  for (size_t i = 0, n = lists.size(); i < n; ++i) {
+    for (size_t j = 0; j < lists[i].size(); ++j) {
+      const TowerModifier &m = lists[i][j];
+      r = SlotEnabledOf(m, r, index, slot);
+    }
+  }
   return r;
 }
 

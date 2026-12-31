@@ -109,7 +109,9 @@ struct TowerModifier {
   unsigned upgradeMask;               // +0x14c
   unsigned long slotMask;             // +0x150
   class CCompoundSprite *sprite;      // +0x158, on the tower
-  unsigned long unknown160[3];
+  class CCompoundSprite *base;        // +0x160, below the tower
+  unsigned long slotsOn;              // +0x168, bit per weapon slot
+  unsigned long slotsOff;             // +0x170
   std::vector<SubtaskChange> enabledSubtasks;   // +0x178
   std::vector<SubtaskChange> disabledSubtasks;  // +0x190
   const Tower *tower;                 // +0x1a8, null = any tower
@@ -168,9 +170,13 @@ public:
   bool CanPopAllBloons(const bool &v) const;
   float Footprint(const float &v) const;  // 0x880608
 
+  // The last list and modifier that has one wins.
+  class CCompoundSprite *GetSprite(class CCompoundSprite *s) const;  // 0x880038
+  class CCompoundSprite *GetBase(class CCompoundSprite *s) const;    // 0x880110, drawn below the tower
+  bool SkipsFirstFrame(const bool &v) const;         // 0x8801e8
   void Prepare();                     // 0x8813b4, empty
   TowerModifiers();                   // 0x87e230
 
   std::vector<std::vector<TowerModifier> > lists;
-  void *unknown18;
+  class CBaseTower *tower;            // +0x18
 };

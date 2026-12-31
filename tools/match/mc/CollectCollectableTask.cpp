@@ -51,7 +51,7 @@ void CCollectCollectableTask::Update(const float &dt) {
     if (!Pull(dt)) return;
     if (target) {
       target->Collect();
-      if (addsPop) tower->AddPop();
+      if (addsPop) tower->PlayAnimation();
       if (systems->rounds->playing) {
         for (unsigned i = 0; i < enable.size(); ++i) {
           int n = enable[i];

@@ -47,6 +47,12 @@ struct Vec2 {
   }
   float x, y;
 };
+// To -pi to pi.
+inline float WrapAngle(float a) {
+  if (a > 3.1415927f) return Mod(a + 3.1415927f, 6.2831855f) - 3.1415927f;
+  if (a < -3.1415927f) return Mod(a - 3.1415927f, 6.2831855f) + 3.1415927f;
+  return a;
+}
 inline Vec2 operator*(const float &k, const Vec2 &v) { return Vec2(k * v.x, k * v.y); }
 
 // The point of the line through `a` and `b` closest to `p`, between the two with `clamp`.

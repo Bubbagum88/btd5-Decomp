@@ -362,10 +362,10 @@ void CTowerManager::Upgrade(CBaseTower *t, unsigned path, bool paid) {
   }
   systems->events->Send(new CTowerUpgradedEvent(t));
   t->Announce();
-  t->Unknown87976c(false);
+  t->FireHeldWeapons(false);
   for (unsigned i = 0; i < t->made.size(); ++i) {
     t->made[i]->Announce();
-    t->made.at(i)->Unknown87976c(false);
+    t->made.at(i)->FireHeldWeapons(false);
   }
   C_GameSFXManager::Get()->Play(upgradeSound);
   if (t->type == 1ul << 23 && systems->mode && t->side == systems->mode->side &&

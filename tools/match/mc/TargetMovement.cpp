@@ -56,10 +56,10 @@ void CTargetMovement::Start(CWeaponTask *t, CBloon *bloon, Vec2 &at, Vec2 &dir) 
   direction = dir;
   direction.Normalise();
   cutOff = task->modifiers.ProjectileCutOff(cutOff);
-  if (leavesCarrier && task->tower->carrier) {
+  if (leavesCarrier && task->tower->spotter) {
     travelled = -1;
-    from = task->tower->carrier->GetPosition();
-    float r = task->tower->carrier->GetWeaponRange();
+    from = task->tower->spotter->GetPosition();
+    float r = task->tower->spotter->GetWeaponRange();
     rangeSquared = r * r;
   }
   if (task) {
@@ -75,7 +75,7 @@ void CTargetMovement::Start(CWeaponTask *t, CBloon *bloon, Vec2 &at, Vec2 &dir) 
   }
 }
 
-inline float WrapAngle(float a) {
+inline float WrapTurn(float a) {
   while (a < -3.1415927f) a += 6.2831855f;
   while (a > 3.1415927f) a -= 6.2831855f;
   return a;
@@ -90,11 +90,11 @@ void CTargetMovement::Update(const float &dt) {
   if (bloon) {
     float most = ToRadians(turnSpeed * dt);
     Vec2 d = bloon->GetPosition() - task->GetPosition();
-    float turn = WrapAngle(atan2f(d.y, d.x) - direction.Angle());
+    float turn = WrapTurn(atan2f(d.y, d.x) - direction.Angle());
     float t = turn < -most ? -most : turn;
     turn = turn > most ? most : t;
     float a = direction.Angle() + turn;
-    a = WrapAngle(a);
+    a = WrapTurn(a);
     direction.SetAngle(a);
   } else if (endsAlone) {
     task->Finish();

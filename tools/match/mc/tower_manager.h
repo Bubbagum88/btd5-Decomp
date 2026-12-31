@@ -35,6 +35,17 @@ struct TowerToCome {
   CBaseTower *tower;                  // +0x8
 };
 
+// Where towers were aimed since it was last sent.
+struct AimList {
+  struct Aim {
+    Aim(int i, Vec2 o) : id(i), offset(o) {}
+    int id;
+    Vec2 offset;
+  };
+  char pad0[0x18];
+  std::vector<Aim> aims;              // +0x18
+};
+
 class CTowerManager : public ObjectManager<CBaseTower *> {
 public:
   virtual ~CTowerManager();

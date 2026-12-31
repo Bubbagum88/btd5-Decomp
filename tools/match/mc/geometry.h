@@ -3,6 +3,7 @@
 #include "vec2.h"
 
 struct PlaceRect {
+  PlaceRect(float x_, float y_, float w, float h) : x(x_), y(y_), width(w), height(h) {}
   float x, y, width, height;
 };
 class AABoundingBox2D {

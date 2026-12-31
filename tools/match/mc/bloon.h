@@ -107,7 +107,8 @@ struct BattleMode {
   double time;                 // +0x10
   char pad18[0x5c];
   int kind;                    // +0x74
-  char pad78[0x108];
+  char pad78[0x100];
+  bool paused;                 // +0x178
   std::vector<Vec2> placed;    // +0x180, where the player puts towers that a tower makes
   char pad198[0x38];
   int side;                    // +0x1d0, of this player

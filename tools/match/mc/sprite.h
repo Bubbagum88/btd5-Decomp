@@ -38,6 +38,16 @@ struct CSpriteTimeline {
     SetTime(0, false);
     GoTo(length - 0.005f);
   }
+  void Rewind() { SetTime(0, false); }
+  void Stop() {
+    SetTime(0, false);
+    state = 0;
+  }
+  struct Frame {
+    char pad0[8];
+    float end;
+  };
+  const Frame *GetFirstFrame() const;              // 0xb61444, the one that ends first
   bool IsPlaying() const { return state >= 1 && state <= 5; }
   int state;                 // +0x70, 0 = finished
 };

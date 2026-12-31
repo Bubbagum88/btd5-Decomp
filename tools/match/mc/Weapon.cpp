@@ -39,13 +39,13 @@ class CRoundStartedEvent : public IEvent {};
 
 CWeapon::CWeapon(BattleSystems *s)
     : systems(s), automatic(false), tower(0), slot(0), state(kReady), activeTime(0), mostTasks(-1), target(0),
-      direction(0, -1), unknownc8(0), hasTarget(false),
+      direction(0, -1), halfArc(0), hasTarget(false),
       alongTower(false), turnsSprite(true), needsTarget(true), manual(false), runsBetweenRounds(false),
       announced(false), reloadsEachRound(false), mostAmmo(-1), ammo(0), sprite(0), animatesParts(false),
       playing(false), keepsFrame(false), drawnEmpty(true), animatesManual(false), animatesTower(true),
       muzzleAngle(0), aimsItself(false), firesInRounds(false), mostShots(0), shotsOut(0), firesByRounds(false),
       roundsBetween(0), roundsWaited(0), bankSize(0), interest(0), tiers(0), startsCooling(false),
-      fireDelay(0), cooldown(0), goesWhenEmpty(false), unknown189(false), spriteAims(true), unknown18b(false),
+      fireDelay(0), cooldown(0), goesWhenEmpty(false), unknown189(false), spriteAims(true), sharesRanges(false),
       heldModes(0), isBaseWeapon(false), left(), def(0) {}
 
 CWeapon::~CWeapon() {
@@ -393,7 +393,7 @@ CWeapon *CWeapon::Clone() const {
   w->type = type;
   w->activeTime = activeTime;
   w->direction = direction;
-  w->unknownc8 = unknownc8;
+  w->halfArc = halfArc;
   w->unknownd0 = unknownd0;
   w->camo = camo;
   w->targetMode = targetMode;
@@ -436,7 +436,7 @@ CWeapon *CWeapon::Clone() const {
   w->alongTower = alongTower;
   w->startsCooling = startsCooling;
   w->spriteAims = spriteAims;
-  w->unknown18b = unknown18b;
+  w->sharesRanges = sharesRanges;
   w->heldModes = heldModes;
   w->unknown168 = unknown168;
   w->isBaseWeapon = isBaseWeapon;
