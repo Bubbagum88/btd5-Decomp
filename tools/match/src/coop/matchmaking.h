@@ -15,6 +15,12 @@ void NetworkMessageTranslator(CEventManager *events, CNetworkMessage &message); 
 
 // Friends of a service that the player can ask to a game: Game Center, Steam or by a code that they send themselves.
 enum EInviteService { NO_SERVICE, GAME_CENTER, STEAM = 4, INVITE_CODE };
+// A game of a friend that this player can join.
+struct SAvailableGame {
+  std::string name, code;                          // names are a guess
+  int unknown30;
+  bool unknown34;
+};
 class CInviteService {
 public:
   virtual ~CInviteService();
@@ -26,12 +32,13 @@ public:
   virtual std::string GetPlayerId();               // slot 7
   virtual void vf8();
   virtual void vf9();
-  virtual void vf10();
+  virtual SAvailableGame GetGame(std::string id);  // slot 10
   virtual std::string GetName();                   // slot 11, of the player
   virtual std::string GetInviteCode();             // slot 12
   virtual void vf13();
   virtual void vf14();
   virtual int GetKind();                           // slot 15, EInviteService
+  virtual std::string GetCodePrefix();             // slot 16, name is a guess, stands before a code that was typed in
 };
 typedef std::map<int, CInviteService *> InviteServices;
 inline CInviteService *GetInviteService(InviteServices *services, int kind) {
@@ -42,12 +49,14 @@ std::string GetPlayerName(InviteServices *services);  // 0x5c4e30, of the first 
 
 class CLegacyMatchmakingClient_BTD5 {
 public:
-  enum EState { STATE_2 = 2, INVITING = 3, STATE_6 = 6, STATE_7, STATE_9 = 9, CONNECTED = 15, STATE_16 };
+  enum EState { STATE_2 = 2, INVITING = 3, STATE_6 = 6, STATE_7, STATE_8, STATE_9, CONNECTED = 15, STATE_16 };
   CLegacyMatchmakingClient_BTD5(CLegacyNetworkQueue *queue, std::string unknown);  // 0x7b6d78
   virtual ~CLegacyMatchmakingClient_BTD5();
   void Start();                                    // 0x7b7414
+  void FindStranger(unsigned gameTypes, float level);  // 0x7b75dc
   void HostGame(const std::string &playerId);      // 0x7b7a90
   void InvitePlayers(const std::string &playerId, const std::vector<std::string> &ids);  // 0x7b7d10
+  void FindGames(const std::string &playerId, const boost::function1<void, std::vector<std::string> > &then);  // 0x7b81e0
   void JoinGame(const std::string &playerId, const std::string &code);  // 0x7b8484
   void Update(const float &dt);                    // 0x7b8590
   bool IsHost() const;                             // 0x7b8850

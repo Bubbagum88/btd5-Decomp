@@ -8,6 +8,7 @@
 #include "../hud/input.h"
 #include "../hud/math_helper.h"
 #include "../hud/sprite.h"
+#include "../hud/sprite_button.h"
 #include "../hud/screen.h"
 #include "../hud/systems.h"
 #include "../hud/text_object.h"
@@ -31,8 +32,8 @@ public:
     CColour colour;                                // +0x10
     Vec2 textAt, unknown14;                        // +0x14
     std::string sheet, iconSheet;                  // +0x28
-    void *unknown58;
-    int unknown60;
+    float unknown58;
+    int unknown5c, unknown60;
   };
   CMainButton(CInput *input, IButtonDelegate *delegate, const std::string &name, std::string text, SSpriteInfo *info,
               SSpriteInfo *icon, SStyle style);    // 0x4ea304
@@ -42,6 +43,19 @@ public:
   void SetLockSprite(int kind, SSpriteInfo *info, Vec2 at);  // 0x4eaaf4, name is a guess, shown while that kind is locked
   void SetLooksEnabled(bool on);                   // 0x4ead30, name is a guess
   char pad240[0x2e0 - 0x240];
+};
+
+// A check box.
+class CToggleButton : public CSpriteButton {
+public:
+  CToggleButton(CInput *input, IButtonDelegate *delegate, const std::string &name, SSpriteInfo *info, SSpriteInfo *icon,
+                SSpriteInfo *onIcon, bool on, const Vec2 &at, const Vec2 &unknown);  // 0x51e5f8
+  virtual ~CToggleButton();                        // 0x51e76c
+  virtual void SetAnchor(int place);               // 0x51e9e4
+  virtual void OnDeleteChildren();                 // 0x51e84c
+  bool IsOn() const;                               // 0x51e974
+  void SetOn(bool on);                             // 0x51e998
+  char pad240[0x290 - 0x240];
 };
 
 class CPopupScreenBase : public CBloonsBaseScreen, public IButtonDelegate {
@@ -67,7 +81,8 @@ public:
   virtual CMainButton *CreateButton(std::string name, std::string sheet, std::string icon, std::string text, Vec2 at);  // 0x6a1678
   virtual void popup29();
   virtual CMainButton *CreateModeButton(std::string name, std::string icon, std::string unknown3, std::string text, Vec2 at);  // 0x6a1b3c, name is a guess
-  virtual void popup31();
+  virtual CToggleButton *CreateToggle(CBasePositionableObject *row, std::string name, std::string sprite, std::string icon, std::string onIcon,
+                                      std::string text, bool on, Vec2 at, Vec2 unknown);  // 0x6a1cdc, name is a guess
   virtual void popup32();
   virtual void SetState(int state);                // 0x6a5ccc
 
@@ -90,7 +105,7 @@ public:
   char pad1fe[0x210 - 0x1fe];
   CBasePositionableObject *content;                // +0x210, name is a guess
   char pad218[0x228 - 0x218];
-  void *unknown228;
+  CBasePositionableObject *unknown228;
   char pad230[0x2a8 - 0x230];
   int popupState;                                  // +0x2a8, 2 = open
   char pad2ac[0x2be - 0x2ac];

@@ -18,14 +18,15 @@ void SendNetworkEvent(const SNetworkEventData &event, CLegacyNetworkQueue *const
 void SetNetworkEventsEnabled(bool on);             // 0x3b2e3c
 
 struct SSendingPlayerInfo : SNetworkEventData {
-  SSendingPlayerInfo() { type = 1; }
+  SSendingPlayerInfo() : SNetworkEventData(1) {}
   virtual void Read(std::istream &in);
   virtual void Write(std::ostream &out) const;
   std::string name, track;                         // +0x10
   int difficulty;                                  // +0x40
   bool unknown44, unknown45;                       // unknowna2 and unknowna3 of the packet
   unsigned long allowedTowers;                     // +0x48, a bit for each, all if there is no limit
-  int unknown50, unknown54;
+  int unknown50;
+  unsigned gameTypes;                              // +0x54, what a quick match may be, difficulties from bit 0 and maps from bit 16
   unsigned long unlockedTowers;                    // +0x58
   bool unknown60;
   std::vector<std::string> specialties;            // +0x68

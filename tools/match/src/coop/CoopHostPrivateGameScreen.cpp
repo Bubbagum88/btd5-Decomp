@@ -421,6 +421,7 @@ void CCoopHostPrivateGameScreen::ShowButtons(int) {
 
 void CCoopHostPrivateGameScreen::SendPlayerInfo() {
   SSendingPlayerInfo info;
+  info.type = 1;
   info.track = packet->track;
   info.difficulty = packet->difficulty;
   info.unknown44 = packet->unknowna2;
