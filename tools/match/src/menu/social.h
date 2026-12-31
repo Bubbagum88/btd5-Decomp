@@ -14,12 +14,12 @@ struct SPlayer {
   bool unknown48;
 };
 struct SScore {
-  SScore() : score(0), unknown50(0), unknown54(false) {}
+  SScore() : score(0), rank(0), isPlayer(false) {}
   std::string board;
-  long score;                                      // +0x18
-  std::string unknown20, unknown38;
-  int unknown50;                                   // +0x50
-  bool unknown54;                                  // +0x54
+  unsigned long long score;                        // +0x18
+  std::string name, id;                            // +0x20, of the player
+  unsigned rank;                                   // +0x50, 1 = the best, 0 = none
+  bool isPlayer;                                   // +0x54, a guess: the row gets a picture
 };
 struct SAchievementProgress {
   SAchievementProgress() : value(0), steps(-1) {}
@@ -43,7 +43,9 @@ public:
   V(9) V(10)
   virtual void LogIn(bool unknown);                // slot 11, names from here to slot 17 are guesses
   virtual bool IsLoggedIn();                       // slot 12
-  V(13) V(14) V(15)
+  virtual bool CanChallenge();                     // slot 13, names of these three are guesses
+  virtual bool HasFriendScores();                  // slot 14
+  virtual bool HasChallenges();                    // slot 15
   virtual bool HasAchievements();                  // slot 16
   virtual bool HasLeaderboards();                  // slot 17
   virtual SPlayer GetPlayer();                     // slot 18
@@ -51,10 +53,16 @@ public:
   virtual void ShareAchievement(SAchievementProgress a);  // slot 23, name is a guess
   V(24)
   virtual void ShowAchievements();                 // slot 25, those of Google Play
-  V(26) V(27) V(28) V(29) V(30) V(31)
+  V(26)
+  virtual void LoadScores(std::string board, int from, int count, bool friendsOnly);  // slot 27, answered by OnScores
+  V(28)
+  virtual void ShareScore(SScore score);           // slot 29, name is a guess
+  virtual SScore GetPlayerScore();                 // slot 30
+  virtual void ShowLeaderboards();                 // slot 31, those of Google Play, name is a guess
   virtual void LoadChallenges();                   // slot 32, names of these two are guesses
   virtual std::vector<SChallenge> GetChallenges();  // slot 33
-  V(34) V(35)
+  V(34)
+  virtual void LoadFriendsForScore(SScore score);  // slot 35, that can be challenged with it, name is a guess
   virtual void ChallengeWithScore(std::vector<std::string> friends, SScore score, std::string text);  // slot 36
   virtual void LoadFriends(SAchievementProgress a);  // slot 37, that can be challenged with it, name is a guess
   virtual void ChallengeWithAchievement(std::vector<std::string> friends, SAchievementProgress a, std::string text);  // slot 38
@@ -74,11 +82,11 @@ public:
 #define V(n) virtual void score##n() {}
   virtual void OnLoggedIn() {}                     // slot 2, the names are guesses
   virtual void OnLoggedOut() {}                    // slot 3
-  V(4)
+  virtual void OnFriends(const std::vector<std::string> &friends, SScore score) {}  // slot 4
   virtual void OnFriends(const std::vector<std::string> &friends, SAchievementProgress a) {}  // slot 5
   virtual void OnNoFriends() {}                    // slot 6
   V(7) V(8) V(9) V(10) V(11)
   virtual void OnChallenges() {}                   // slot 12
-  V(13)
+  virtual void OnScores(const std::vector<SScore> &scores) {}  // slot 13
 #undef V
 };

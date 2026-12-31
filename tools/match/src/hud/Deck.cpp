@@ -23,6 +23,7 @@
 // MATCH 0x4e4850 _ZN5CDeck9AddArrowsEP15IButtonDelegate
 // MATCH 0x4e4c84 _ZN5CDeck7RefreshEv
 // MATCH 0x4e4db8 _ZN5CDeck15SetCountsClicksEb
+// NEAR  0x4e3a60 _ZN5CDeck7OnArrowEP11CBaseButtonRK12SButtonEvent
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"

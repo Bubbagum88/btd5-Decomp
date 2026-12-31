@@ -437,7 +437,9 @@ public:
   bool showsTips;                                  // +0x2a8, a guess
   char pad2a9[0x57];
   std::vector<std::string> labs;                   // +0x300, name is a guess
-  char pad318[0xe8];
+  char pad318[0x30];
+  unsigned long bloonsPopped;                      // +0x348
+  char pad350[0xb0];
   int coopGames;                                   // +0x400, won and lost, name is a guess
   char pad404[0x2f4];
   bool usesLevels;                                 // +0x6f8, the shop and the upgrades need levels and cash, a guess

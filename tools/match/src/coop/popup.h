@@ -29,6 +29,13 @@ public:
 void AfterTransition();                            // 0x6a5e30, empty
 inline Vec2 RoundToInteger(const Vec2 &v) { return Vec2(RoundToInteger(v.x), RoundToInteger(v.y)); }
 
+// Hands a scale to its children instead of taking it itself.
+class CTransitionGroup : public CBasePositionableObject {
+public:
+  CTransitionGroup();                              // 0x52a02c
+  virtual ~CTransitionGroup();                     // the whole class is in src/transition/TransitionGroup.cpp
+};
+
 // Buttons with a sprite and text.
 class CMainButton : public CSpriteButton {
 public:
@@ -90,8 +97,9 @@ public:
   void AddCloseButton(int kind, std::string name);  // 0x6a3394
   CTextObject *SetTitle(unsigned text);            // 0x6a2768
   CTextObject *SetTitle(std::string text);                 // 0x6a27d4
+  void ChangeTitle(unsigned text);                 // 0x6a29c4, name is a guess
   CTextObject *AddText(std::string text, CColour colour);  // 0x6a2b08, name is a guess
-  void AddOnTop(CBasePositionableObject *object, void *unknown2, bool unknown3, bool unknown4);  // 0x6a2c28, name is a guess
+  void AddOnTop(CBasePositionableObject *object, void *unknown2, bool unknown3, int row);  // 0x6a2c28, name is a guess
   void AddCorner(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
                  unsigned flips);                  // 0x6a2d84, name is a guess
   CSprite *AddCornerBehind(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
@@ -109,7 +117,8 @@ public:
   bool waitsForHelp;                               // +0x1ff, a guess
   char pad200[0x210 - 0x200];
   CBasePositionableObject *content;                // +0x210, name is a guess
-  char pad218[0x228 - 0x218];
+  void *unknown218;
+  CBasePositionableObject *bottom;                 // +0x220, name is a guess
   CBasePositionableObject *unknown228;
   // Not char arrays: what lies here decides how the thunks of the screens find their members.
   void *unknown230[4];
