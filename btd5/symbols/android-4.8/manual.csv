@@ -2128,3 +2128,34 @@ addr,name,level
 0x867744,Transport::Method::TCP_BoostAsio::IsRunning,documented
 0x867764,Transport::Method::TCP_BoostAsio::GetStats,documented
 0x86776c,Transport::Method::TCP_BoostAsio::GetStats,documented
+0x86eff4,Transport::Method::UDP_BoostAsio::_Connect_ReceiveFrom,documented
+0x86f2dc,(anonymous namespace)::Cleanup,documented
+0x86f588,(anonymous namespace)::BufferReceivedData,documented
+0x86f6ac,Transport::Method::UDP_BoostAsio::_Connect_Resolve,documented
+0x86fc24,Transport::Method::UDP_BoostAsio::SResolveData::Release,documented
+0x86fd38,Transport::Method::UDP_BoostAsio::_Listen_ReceiveFrom,documented
+0x8705b4,(anonymous namespace)::Cleanup,documented
+0x8706bc,Transport::Method::UDP_BoostAsio::_Listen_Resolve,documented
+0x870a44,Transport::Method::UDP_BoostAsio::_Write_SendTo,documented
+0x870c6c,Transport::Method::UDP_BoostAsio::_Timer,documented
+0x870dc8,Transport::Method::UDP_BoostAsio::UDP_BoostAsio,documented
+0x870f64,Transport::Method::UDP_BoostAsio::_CheckConnections,documented
+0x8711fc,Transport::Method::UDP_BoostAsio::~UDP_BoostAsio,documented
+0x871310,Transport::Method::UDP_BoostAsio::~UDP_BoostAsio,documented
+0x871328,Transport::Method::UDP_BoostAsio::Run,documented
+0x8713d4,Transport::Method::UDP_BoostAsio::Stop,documented
+0x871414,Transport::Method::UDP_BoostAsio::CreateHandle,documented
+0x8714f8,Transport::Method::UDP_BoostAsio::CreateListenerHandle,documented
+0x8715dc,Transport::Method::UDP_BoostAsio::CreateTimerHandle,documented
+0x8716c0,Transport::Method::UDP_BoostAsio::Connect,documented
+0x871ef4,Transport::Method::UDP_BoostAsio::DeleteConnection,documented
+0x872104,Transport::Method::UDP_BoostAsio::Listen,documented
+0x8728c8,Transport::Method::UDP_BoostAsio::DeleteListener,documented
+0x8729a4,Transport::Method::UDP_BoostAsio::Read,documented
+0x872aa0,Transport::Method::UDP_BoostAsio::Write,documented
+0x872e5c,Transport::Method::UDP_BoostAsio::StartTimer,documented
+0x872ffc,Transport::Method::UDP_BoostAsio::StopTimer,documented
+0x8730bc,Transport::Method::UDP_BoostAsio::IsRunning,documented
+0x8730dc,Transport::Method::UDP_BoostAsio::GetStats,documented
+0x873230,Transport::Method::UDP_BoostAsio::GetStats,documented
+0x86ecf0,Transport::Shared::Get,documented

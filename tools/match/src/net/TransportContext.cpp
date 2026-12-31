@@ -17,6 +17,7 @@
 // MATCH 0x863444 _ZN9Transport7Context3RunEv
 // MATCH 0x863454 _ZN9Transport7Context4StopEv
 #include "transport_tcp.h"
+#include "transport_udp.h"
 
 namespace Transport {
 

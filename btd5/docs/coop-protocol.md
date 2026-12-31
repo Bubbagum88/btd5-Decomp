@@ -256,6 +256,18 @@ A thread of its own ("Network Transport", thread id 5) does everything. Three ti
 ## Transport (`Transport::Context` 0x862ef0)
 
 One context for TCP and one for UDP, both through Boost.Asio and on one `io_service`. V2 packets go through UDP.
+Both sides share the `io_service` and the handle counters (connections, listeners, timers: each counts up from 1). Data behind a handle
+starts with 0xbaadf00d and a reference count, and every callback checks the number first.
+
+TCP (0x86387c-0x867770): sets no-delay and keep-alive on every connection, reads up to 1,024 bytes at a time into the 65,535-byte
+receive buffer. A read of 0 bytes ("Disconnected"), an error or a full buffer ("Receive buffer overflowed") ends the connection. An
+accept that fails closes the listener, unless the process or the system is out of file handles (errors 23, 24).
+
+UDP (0x86eff4-0x873424): an outgoing connection has its own socket and drops packets from any other address. Incoming ones share the
+listener's socket and are told apart by address and port: the first packet from a new address makes a connection, calls the accept
+callback and is then delivered. There is no handshake at this layer. Bytes that don't fit in the receive buffer are lost silently.
+- A check runs every 30 s (0x870f64) and lowers a counter on each connection, any packet sets it back to 2. At 0 the read callback gets
+  "UDP connection timed out". So a silent connection dies after 30 to 60 s.
 
 ## Open
 
