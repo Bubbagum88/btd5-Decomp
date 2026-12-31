@@ -1605,3 +1605,20 @@ addr,name,level
 0x52a04c,CTransitionGroup::~CTransitionGroup,documented
 0x52a050,CTransitionGroup::~CTransitionGroup,documented
 0x52a068,CTransitionGroup::SetScale,documented
+0x38d7d4,CBaseDataList<SProjectileSkinInfo>::BuildFromFolderData,documented
+0x39a9a4,CBaseDataList<SProjectileSkinInfo>::~CBaseDataList,documented
+0x39aacc,CBaseDataList<SProjectileSkinInfo>::~CBaseDataList,documented
+0x39aad0,CBaseDataList<SProjectileSkinInfo>::GetInfo,documented
+0x39ad30,CBaseDataList<SProjectileSkinInfo>::HasInfo,documented
+0x39ae58,CBaseDataList<SProjectileSkinInfo>::GetInfo,documented
+0x39afc0,CBaseDataList<SProjectileSkinInfo>::Rebuild,documented
+0x39b0d8,CBaseDataList<SProjectileSkinInfo>::RebuildCache,documented
+0x39b824,CBaseDataList<SProjectileSkinInfo>::Clear,documented
+0x39baf0,"StringHelper::Format<char const*, char const*>",documented
+0x39c1a4,SProjectileSkinInfo::~SProjectileSkinInfo,documented
+0x3c8014,CProjectileSkinDataList::BuildCombinedSkinData,documented
+0x3c8828,SProjectileSkinInfo::SProjectileSkinInfo,documented
+0x3c8bf8,CProjectileSkinDataList::Create,documented
+0x3c99ec,SpriteName::~SpriteName,documented
+0x3c9a40,CProjectileSkinDataList::GetSkinForTower,documented
+0x3c9b30,CProjectileSkinDataList::~CProjectileSkinDataList,documented

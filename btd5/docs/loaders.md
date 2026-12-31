@@ -64,6 +64,20 @@ d1, d2 are two discounts for tower types (rules +0x158 and +0x168); who sets the
 - NEAR: `LoadSprites` 0x3d8880 and `UpgradeTower` 0x3e08c0 (clean-up code only), `GetActiveTiers` 0x3dbbd0 (one load reads a
   signed instead of an unsigned byte), `CacheWeapons` 0x3ddd68 (one extra null check).
 
+## Lists and skins: `CBaseDataList` 0x39a9a4-0x39c2cc and 0x38d7d4, `CProjectileSkinDataList` 0x3c8014-0x3ca69c (all exact)
+- A list is a JSON array. Each entry is made by `Create` and kept under the value of its name key (`ID` for skins) and in
+  order. A name that comes twice is reported, and the later entry wins; both stay in the ordered list.
+- `RebuildCache` 0x39b0d8 writes the array back to text and takes its MD5. With the same sum as last time nothing is read,
+  unless it is forced.
+- `BuildFromFolderData` 0x38d7d4 adds the files that the folder's `CacheList.json` names (`Files`). A file is skipped when the
+  part of its name before the first dot is in the list already.
+- A skin has `ID`, `DisplayIcon`, `SmallIcon`, `Type`, `Group`, `RequiresSkin`, `RequiresTower`, `MedallionCost`, `Cost`,
+  `Tags`, and two maps `ProjectileMap` and `TowerMap` from a sprite's name to `Prefix`, `Name` and `Location` of the new one.
+  All keys are optional.
+- `BuildCombinedSkinData` 0x3c8014 puts skins together. For a sprite that two skins replace, the later skin only gives `Name`:
+  `Prefix` and `Location` stay those of the first.
+- Skins only change sprites. Nothing in them changes what a tower does.
+
 ## Weapons: `CWeaponFactory` 0x3ec284-0x3fb0d4 (source `tools/match/src/loaders/WeaponFactory.cpp`)
 - `Create` 0x3ec284 reads the weapon, `ReadTasks` 0x3ed89c its task tree and `ReadTask` 0x3ef814 one task of any of the 35
   types (`Type`). All three are exact, so key names, defaults, units and order in the source are the game's.
