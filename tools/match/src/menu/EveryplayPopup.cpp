@@ -98,7 +98,7 @@ void CEveryplayPopup::Update(CGameSystemPointers *systems) {
         CTexture *texture = systems->textures->GetTexture(textures[i]);
         if (texture) {
           if (loading) {
-            loaded = loaded & (*reinterpret_cast<int *>(reinterpret_cast<char *>(texture) + 0x4c) == 3);
+            if (*reinterpret_cast<int *>(reinterpret_cast<char *>(texture) + 0x4c) != 3) loaded = false;
           } else {
             LoadTexture(textures[i]);
             loaded = false;
