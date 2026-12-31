@@ -1,0 +1,170 @@
+// BTD5
+// MATCH 0x7910b4 _Z20CreateStoreInterfaceP4CApp
+// MATCH 0x791118 _ZN19DroidStoreInterfaceD2Ev
+// MATCH 0x7911ac _ZN19DroidStoreInterfaceD0Ev
+// MATCH 0x793230 _ZN19DroidStoreInterface19_InitStoreInterfaceEv
+// MATCH 0x7921a4 _ZN19DroidStoreInterface13ConsumeOrdersERKNSt6__ndk16vectorI15DroidStoreOrderNS0_9allocatorIS2_EEEE
+// MATCH 0x793004 _ZN19DroidStoreInterface17AcknowledgeOrdersERKNSt6__ndk16vectorI15DroidStoreOrderNS0_9allocatorIS2_EEEE
+// MATCH 0x794758 _ZN19DroidStoreInterface17_RestorePurchasesEv
+// MATCH 0x7948d0 _ZN19DroidStoreInterface18CheckSubscriptionsEv
+// MATCH 0x7935cc _ZN7_JNIEnv9NewObjectEP7_jclassP10_jmethodIDz
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/empty_string.h"
+#include "assert_reporter.h"
+#include "droid_store_interface.h"
+#include "java_class.h"
+
+static inline void Fail(CStoreInterface *store, std::string why) { store->Unknown40(why); }
+
+#define STORE_FILE "Platform/Droid/IAP/DroidStoreInterface.cpp"
+
+void DroidStore_itemCallback(JNIEnv *env, jobject thiz, jobjectArray products);
+void DroidStore_updateTransactionCallback(JNIEnv *env, jobject thiz, jobjectArray orders, jint result, jboolean restored);
+void DroidStore_updateSubscriptionCallback(JNIEnv *env, jobject thiz, jobjectArray orders, jint result);
+void DroidStore_initCallback(JNIEnv *env, jobject thiz, jboolean ready);
+void DroidStore_cancelTransactionCallback(JNIEnv *env, jobject thiz, jboolean failed);
+void DroidStore_completeRestoreCallback(JNIEnv *env, jobject thiz);
+
+jobject gStore;
+jmethodID gRequestPurchase;
+jmethodID gRestorePurchases;
+jmethodID gRequestProductInfo;
+jmethodID gConsumeOrders;
+jmethodID gAcknowledgeOrders;
+jmethodID gTerminate;
+jmethodID gVerifyPayload;
+jmethodID gRequestSubscriptions;
+jmethodID gRefreshPurchases;
+DroidStoreInterface *gInterface;
+
+CStoreInterface *CreateStoreInterface(CApp *app) { return new DroidStoreInterface(app); }
+
+DroidStoreInterface::DroidStoreInterface(CApp *app)
+    : CStoreInterface(app), store(kAmazon), type(0), restoring(false), unknown111(false) {}
+
+DroidStoreInterface::~DroidStoreInterface() {
+  if (JNIEnv *env = GetJNIEnv()) {
+    if (gStore) {
+      if (gTerminate) env->CallVoidMethod(gStore, gTerminate);
+      env->DeleteGlobalRef(gStore);
+    }
+  }
+}
+
+void DroidStoreInterface::_InitStoreInterface() {
+  gInterface = this;
+  JNIEnv *env = GetJNIEnv();
+  if (!env) return;
+  jclass found;
+  if (store == kAmazon) {
+    found = env->FindClass("com/ninjakiwi/AmazonStore");
+  } else if (store == kGoogle) {
+    found = env->FindClass("com/ninjakiwi/GoogleStore");
+  } else if (store == kNone) {
+    found = env->FindClass("com/ninjakiwi/NoStore");
+    unknown2c = false;
+  } else {
+    NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x2e2, "Unsupported android store");
+    return;
+  }
+  if (!found) return;
+  type = (jclass)env->NewGlobalRef(found);
+  gRequestProductInfo = env->GetMethodID(type, "requestProductInfo", "([Ljava/lang/String;[Ljava/lang/String;)I");
+  gRequestPurchase = env->GetMethodID(type, "requestPurchase", "(Ljava/lang/String;Ljava/lang/String;ZZ)I");
+  gRestorePurchases = env->GetMethodID(type, "requestRestorePurchases", "()I");
+  gRequestSubscriptions = env->GetMethodID(type, "requestSubscriptions", "()I");
+  gRefreshPurchases = env->GetMethodID(type, "refreshPurchases", "()I");
+  gTerminate = env->GetMethodID(type, "terminate", "()V");
+  if (store == kGoogle) {
+    gConsumeOrders = env->GetMethodID(type, "consumeOrders", "([Ljava/lang/String;)I");
+    gAcknowledgeOrders = env->GetMethodID(type, "acknowledgeOrders", "([Ljava/lang/String;)I");
+    gVerifyPayload = env->GetMethodID(type, "verifyPayload", "(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)I");
+  }
+  if (store == kAmazon) gConsumeOrders = env->GetMethodID(type, "consumeOrders", "([Ljava/lang/String;)I");
+  const JNINativeMethod methods[] = {
+      {"_native_updateTransactionCallback", "([Lcom/ninjakiwi/Store$Order;IZ)V", (void *)DroidStore_updateTransactionCallback},
+      {"_native_itemCallback", "([Lcom/ninjakiwi/Store$Product;)V", (void *)DroidStore_itemCallback},
+      {"_native_initCallback", "(Z)V", (void *)DroidStore_initCallback},
+      {"_native_updateSubscriptionCallback", "([Lcom/ninjakiwi/Store$Order;I)V", (void *)DroidStore_updateSubscriptionCallback},
+      {"_native_cancelTransactionCallback", "(Z)V", (void *)DroidStore_cancelTransactionCallback},
+      {"_native_completeRestoreCallback", "()V", (void *)DroidStore_completeRestoreCallback},
+  };
+  env->RegisterNatives(env->FindClass("com/ninjakiwi/Store"), methods, sizeof(methods) / sizeof(methods[0]));
+  jmethodID constructor = env->GetMethodID(type, "<init>", "(Z)V");
+  gStore = env->NewObject(type, constructor, 0);
+  if (gStore) gStore = env->NewGlobalRef(gStore);
+}
+
+void DroidStoreInterface::ConsumeOrders(const std::vector<DroidStoreOrder> &orders) {
+  if ((unsigned)store < 2) {
+    JNIEnv *env = GetJNIEnv();
+    if (!env || !gStore || !gConsumeOrders) {
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x274,
+                                          "0x96 Error - environment, object or pointer NULL");
+      return;
+    }
+    jobjectArray tokens = env->NewObjectArray(orders.size(), env->FindClass("java/lang/String"), env->NewStringUTF(""));
+    for (unsigned i = 0; i < orders.size(); ++i) {
+      ScopedLocalRef<jstring> token(env->NewStringUTF(orders[i].token.c_str()));
+      env->SetObjectArrayElement(tokens, i, token.object);
+    }
+    int error = env->CallIntMethod(gStore, gConsumeOrders, tokens);
+    if (error)
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x285, "0x98 Error - returned error: %d", error);
+  }
+}
+
+void DroidStoreInterface::AcknowledgeOrders(const std::vector<DroidStoreOrder> &orders) {
+  if (store == kGoogle) {
+    JNIEnv *env = GetJNIEnv();
+    if (!env || !gStore || !gAcknowledgeOrders) {
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x29a,
+                                          "0x96 Error - environment, object or pointer NULL");
+      return;
+    }
+    jobjectArray tokens = env->NewObjectArray(orders.size(), env->FindClass("java/lang/String"), env->NewStringUTF(""));
+    for (unsigned i = 0; i < orders.size(); ++i) {
+      ScopedLocalRef<jstring> token(env->NewStringUTF(orders[i].token.c_str()));
+      env->SetObjectArrayElement(tokens, i, token.object);
+    }
+    int error = env->CallIntMethod(gStore, gAcknowledgeOrders, tokens);
+    if (error)
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x2ab, "0x98 Error - returned error: %d", error);
+  }
+}
+
+void DroidStoreInterface::_RestorePurchases() {
+  PurchaseStarted();
+  JNIEnv *env = GetJNIEnv();
+  if (!env || !gStore || !gRestorePurchases || restoring) {
+    NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x3a9,
+                                        "RestorePurchases cannot be called. env %d, store %d, restore %d", env, gStore,
+                                        gRestorePurchases);
+    Fail(this, "An Error Occurred.");
+  } else {
+    int error = env->CallIntMethod(gStore, gRestorePurchases);
+    if (error) {
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x3b4, "RestorePurchases returned error: %d",
+                                          error);
+      Fail(this, "An Error Occurred.");
+    }
+  }
+}
+
+void DroidStoreInterface::CheckSubscriptions() {
+  JNIEnv *env = GetJNIEnv();
+  if (!env || !gStore || !gRequestSubscriptions) {
+    NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x3bf,
+                                        "CheckSubscriptions cannot be called. env %d, store %d, RequestSubs %d", env,
+                                        gStore, gRequestSubscriptions);
+    Fail(this, "An Error Occurred.");
+  } else {
+    int error = env->CallIntMethod(gStore, gRequestSubscriptions);
+    if (error) {
+      NKAssertReporter::Instance().Report(STORE_FILE, __PRETTY_FUNCTION__, 0x3ca, "CheckSubscriptions returned error: %d",
+                                          error);
+      Fail(this, "An Error Occurred.");
+    }
+  }
+}
