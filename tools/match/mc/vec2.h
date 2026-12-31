@@ -13,6 +13,11 @@ struct Vec2 {
   Vec2 operator+(const Vec2 &o) const { return Vec2(x + o.x, y + o.y); }
   Vec2 operator-(const Vec2 &o) const { return Vec2(x - o.x, y - o.y); }
   Vec2 operator*(const float &k) const { return Vec2(x * k, y * k); }
+  Vec2 &operator+=(const Vec2 &o) {
+    x += o.x;
+    y += o.y;
+    return *this;
+  }
   float Dot(const Vec2 &o) const { return x * o.x + y * o.y; }
   float Length() const { return Sqrt(x * x + y * y); }
   void Normalise() {

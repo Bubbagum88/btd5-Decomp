@@ -11,6 +11,8 @@
 // MATCH 0xa432b8 _ZN12CSparseGraph7AddLinkERK10SGraphLink
 // MATCH 0xa43c50 _ZN10SGraphNodeC2ERKS_
 // MATCH 0xa432c8 _ZN12CSparseGraph7AddLinkERKiS1_S1_i
+// MATCH 0xa434fc _ZN12CSparseGraph7ReverseEv
+// MATCH 0xa43dfc _ZN12CSparseGraph5ClearEv
 #include "path.h"
 #include "logger.h"
 
@@ -92,4 +94,51 @@ void CSparseGraph::AddLink(const int &from, const int &to, const int &flags, con
   link.kind = kind;
   link.length = (nodes[to].points.front() - nodes[from].points.back()).Length();
   links[from].push_back(link);
+}
+
+// Swaps entrances and exits. Links to a node that is linked already are left out.
+void CSparseGraph::Reverse() {
+  std::vector<SGraphNode> newNodes;
+  std::vector<std::vector<SGraphLink> > newLinks;
+  for (unsigned i = 0; i < nodes.size(); ++i) {
+    SGraphNode node = nodes[i];
+    std::reverse(node.points.begin(), node.points.end());
+    node.lengths.clear();
+    float length = 0;
+    for (unsigned j = 0; j < node.points.size(); ++j) {
+      node.lengths.push_back(length);
+      if (j < node.points.size() - 1) length += (node.points[j + 1] - node.points[j]).Length();
+    }
+    if ((node.flags & 3) == 1) {
+      node.flags &= ~3;
+      node.flags |= 2;
+    } else if ((node.flags & 3) == 2) {
+      node.flags &= ~3;
+      node.flags |= 1;
+    }
+    newNodes.push_back(node);
+    newLinks.push_back(std::vector<SGraphLink>());
+  }
+  for (unsigned i = 0; i < links.size(); ++i) {
+    const std::vector<SGraphLink> &from = links[i];
+    for (unsigned j = 0; j < from.size(); ++j) {
+      SGraphLink link = from[j];
+      std::swap(link.from, link.to);
+      bool found = false;
+      for (unsigned k = 0; k < newLinks[link.from].size(); ++k) {
+        if (newLinks[link.from][k].to == link.to) {
+          found = true;
+          break;
+        }
+      }
+      if (!found) newLinks[link.from].push_back(link);
+    }
+  }
+  nodes = newNodes;
+  links = newLinks;
+}
+
+void CSparseGraph::Clear() {
+  nodes.clear();
+  links.clear();
 }

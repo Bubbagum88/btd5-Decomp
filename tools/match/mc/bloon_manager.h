@@ -63,6 +63,8 @@ public:
 };
 struct ScreenSize {
   int width, height;
+  char pad8[0x24];
+  float scale;                 // +0x2c, from the units of the game's files
 };
 ScreenSize &GetScreenSize();                       // 0xbbfe2c
 

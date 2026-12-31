@@ -34,6 +34,9 @@ public:
   void AddLink(const SGraphLink &link);                                          // 0xa432b8
   void AddLink(const int &from, const int &to, const int &flags, const int kind);  // 0xa432c8
 
+  void Reverse();                                                                // 0xa434fc
+  void Clear();                                                                  // 0xa43dfc
+
   unsigned GetNodeCount() const { return nodes.size(); }
 
   std::vector<SGraphNode> nodes;
