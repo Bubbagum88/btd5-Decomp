@@ -914,6 +914,7 @@ struct Progress {
 class CPlayerProfile {
 public:
   bool HasSeenTower(const unsigned long &type);  // 0x48a834, name is a guess
+  int GetTowerCount(const unsigned long &type);  // 0x4757d8, name is a guess
   void SetTowerSeen(const unsigned long &type);  // 0x4a5f68, name is a guess
   void SetAchievementProgress(SAchievementProgress a);  // 0x48a3ec, name is a guess
   bool HasTower(unsigned long type);             // 0x4759b0, name is a guess
@@ -1227,6 +1228,8 @@ public:
   const std::string *Find(const std::string &key, const SLanguage *language) const;  // 0x7d532c, name is a guess
   std::string GetClockText(long seconds) const;  // 0x7d5ecc, its two biggest units; name is a guess
   const SLanguage *GetLanguage(std::string code, bool unknown);  // 0x7d3b1c, name is a guess
+  char pad0[0x28];
+  const SLanguage *current;                      // +0x28, name is a guess
 };
 Vec2 Lerp(const Vec2 &a, const Vec2 &b, float t);  // 0x879b80
 
