@@ -350,21 +350,21 @@ std::vector<std::string> COdysseyManager::GetRewardPictures() const {
     else out.push_back("rewards_easy_mm.json");
     unsigned base = monkeyMoney;
     int money = CMultipliers::Get()->Find(0x65) * base;
-    std::string text = StringHelper::Format("$%d", money);
+    std::string text = StringHelper::Format("$%d", (unsigned)money);
     out.push_back(text);
   }
   if (tokens) {
     if (tokens >= 4) out.push_back("reward_hard_tokens.json");
     else if (tokens >= 2) out.push_back("reward_medium_tokens.json");
     else out.push_back("rewards_easy_tokens.json");
-    std::string text = StringHelper::Format("%d", (int)tokens);
+    std::string text = StringHelper::Format("%d", (unsigned)tokens);
     out.push_back(text);
   }
   if (agents) {
     if (agents >= 5) out.push_back("reward_hard_agents.json");
     else if (agents >= 3) out.push_back("reward_medium_agents.json");
     else out.push_back("rewards_easy_agents.json");
-    std::string text = StringHelper::Format("x%d", (int)agents);
+    std::string text = StringHelper::Format("x%d", (unsigned)agents);
     out.push_back(text);
   }
   return out;
@@ -717,6 +717,6 @@ bool COdysseyManager::IsEndingSoon() const {
 std::string COdysseyManager::GetHoursText() const {
   std::string text = "";
   int seconds = GetTimeLeft() / 1000;
-  text = StringHelper::Format(systems->loc->GetText(0x148), (unsigned)(seconds / 3600 + 1));
+  text = StringHelper::Format(systems->loc->GetText(0x148), (int)(seconds / 3600 + 1));
   return text;
 }

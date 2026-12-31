@@ -41,7 +41,7 @@ public:
   unsigned status, types;                           // +0xd0, 0 = any
   unsigned long tower, agent;                       // +0xd8, 0 = any; the pro version counts too
   unsigned upgrades;                                // +0xe8, one flag for each pair of upgrades that counts
-  std::vector<unsigned> pathA, pathB;               // +0xf0
+  std::vector<int> pathA, pathB;                    // +0xf0
   std::vector<unsigned long> typeList;              // +0x120
 };
 
