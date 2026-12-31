@@ -134,6 +134,8 @@ void BA_FileWebRequest::OnSuccess(const SHttpRequest &request) {
 // 0x7ef768
 SFileAnswer BA_FileWebRequest::ReadAnswer(const SHttpRequest &request) {
   SFileAnswer answer;
+  answer.unmodified = false;
+  answer.storage.success = false;
   answer.storage.filename = blackboard->file;
   answer.storage.url = GetUrl();
   if (request.status == 304) {

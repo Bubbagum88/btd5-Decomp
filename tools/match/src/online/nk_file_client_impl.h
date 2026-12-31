@@ -13,17 +13,14 @@
 #include "json_wrapper.h"
 #include "nk_file_client.h"
 
-enum eNKFileClientFilePermissions { kPrivateFile, kPublicFile };
 enum NKConflictResolutionType { kNotResolved, kKeepServer, kKeepMine };
 typedef boost::function1<void, NKConflictResolutionType> NKConflictResolver_t;
 typedef boost::function4<void, const std::string &, const std::string &, const std::string &, NKConflictResolver_t> NKFileClientConflictCallback_t;
-enum NKResponseRenderOptions { };
 
 const std::string FileChecksum(const std::string &data);  // 0x81a874, MD5 of the data between two texts, twice
 
 // The answer to a request for a file.
 struct SFileAnswer : NKMessageResponseFile {
-  SFileAnswer() : unmodified(false) { storage.success = false; }
   bool unmodified;  // +0x78, the file here is the newest
 };
 enum eFileTask { kFileDownload, kFileUpload, kFileCheck };
@@ -61,32 +58,53 @@ struct SCachedFile {
 };
 
 struct SFileTask {
+  SFileTask() {}
+  SFileTask(boost::shared_ptr<BehaviourTree::Composite> t, boost::shared_ptr<BehaviourTree::IBlackboard> b, eFileTask k) : tree(t), blackboard(b), kind(k) {}
   boost::shared_ptr<BehaviourTree::Composite> tree;
-  boost::shared_ptr<SNKFileClientBlackboard> blackboard;
-  int unknown20;
+  boost::shared_ptr<BehaviourTree::IBlackboard> blackboard;  // +0x10
+  eFileTask kind;                                         // +0x20
 };
 
 struct SFileUpload {
-  std::string path;
-  std::vector<char> data;                    // +0x18
-  eNKFileClientFilePermissions permissions;  // +0x30
-  NKFileClientCallback_t callback;           // +0x38
-  NKFileClientConflictCallback_t conflict;   // +0x58
-  unsigned long unknown78;
-  bool unknown80, unknown81;
+  std::vector<char> data;
+  eNKFileClientFilePermissions permissions;  // +0x18
+  NKFileClientCallback_t callback;           // +0x20
+  NKFileClientConflictCallback_t conflict;   // +0x40
+  uint64_t maximumBuffer;                    // +0x60
+  bool buffered;                             // +0x68
+  bool force;                                // +0x69
 };
 
 class CTextureManager;
 class NKFileClientImpl {
 public:
-  NKFileClientImpl();  // 0x7e2f7c
+  NKFileClientImpl();   // 0x7e2f7c
+  ~NKFileClientImpl();  // 0x7e2fc0
+  bool SetUp(CFileSystem *files, CTextureManager *textures);  // 0x7e58d8
   std::string GetEtag(const std::string &path);      // 0x7e2ff4
   std::string GetChecksum(const std::string &path);  // 0x7e30bc
   bool Forget(const std::string &path);              // 0x7e3184
   const bool Download(const std::string &, NKFileClientCallback_t, SHttpTimeoutOptions, NKResponseRenderOptions, bool);  // 0x7e33f0
+  const bool Download(const std::string &, const std::string &, const std::string &, bool, bool, eNKFileClientFilePermissions, NKFileClientCallback_t, bool);  // 0x7e4884
+  static std::string GetFolder(const std::string &group, std::string owner);  // 0x7e54b0
+  bool IsDownloading(const std::string &file) const;  // 0x7e654c
+  const bool Upload(const std::string &, const std::vector<char> &, eNKFileClientFilePermissions, NKFileClientCallback_t, NKFileClientConflictCallback_t, bool,
+                    bool, uint64_t);  // 0x7e68d0
   void Run(boost::shared_ptr<BehaviourTree::Composite> tree, BehaviourTree::IBlackboard *blackboard);  // 0x7e4320
   void LoadMetaData();        // 0x7e5914
   void SaveCachedFileData();  // 0x7e6018
+
+  void Queue(const std::string &file, const std::vector<char> &data, eNKFileClientFilePermissions permissions, NKFileClientCallback_t callback,
+             NKFileClientConflictCallback_t conflict, bool force, bool buffered, uint64_t maximumBuffer) {
+    SFileUpload &upload = uploads[file];
+    upload.data = data;
+    upload.permissions = permissions;
+    upload.callback = callback;
+    upload.conflict = conflict;
+    upload.maximumBuffer = maximumBuffer;
+    upload.force = force;
+    upload.buffered = buffered;
+  }
 
   CFileSystem *files;
   CTextureManager *textures;

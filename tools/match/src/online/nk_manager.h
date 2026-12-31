@@ -18,9 +18,15 @@ public:
 class NKSKUSettings {
 public:
   typedef boost::function<void(bool)> LoadCallback;
-  NKSKUSettings();              // 0x810310
+  static NKSKUSettings *Get();     // 0x8102a4
+  NKSKUSettings();                 // 0x810310
   const SNKSession &GetSession();  // 0x8103a0
-  int GetEnvironment();         // 0x8103f0
+  const std::string &GetUserID();  // 0x8103ac
+  int GetAppID();                  // 0x8103cc
+  int GetSkuID();                  // 0x8103d8
+  int GetState();                  // 0x8103e4, 1 = the player is known
+  int GetEnvironment();            // 0x8103f0
+  const std::string &GetSecret();  // 0x8104ec
   void Load(const int &appID, const int &skuID, const std::string &secret, void *unknown, int environment, LoadCallback callback);  // 0x8103fc
 private:
   class NKSKUSettingsImpl *impl;

@@ -110,6 +110,26 @@ public:
   bool isPublic, raw, packed;
 };
 
+// Sends a file and saves the same data here.
+class BA_UploadFile : public BA_FileWebRequest {
+public:
+  static BehaviourTree::Action *Create(CFileSystem *files, bool buffered, uint64_t maximumBuffer);  // 0x7f311c
+  BA_UploadFile(CFileSystem *f, bool b, uint64_t m) : files(f), buffered(b), maximumBuffer(m) {}
+  virtual BehaviourTree::Action *Clone() const;
+  virtual void AddHeaders(std::map<std::string, std::string> &headers);
+  virtual void AddData(std::string &data);
+  virtual std::string GetUserAgent();
+  virtual const std::string GetUrl();
+  virtual void HandleMessage();
+  virtual bool IsMessage();
+  virtual bool IsPacked();
+  virtual bool IsSigned();
+
+  CFileSystem *files;      // +0x20
+  bool buffered;           // +0x28, the server collects changes before it writes
+  uint64_t maximumBuffer;  // +0x30, longest time
+};
+
 // Tells the game that the work is done.
 class BA_FileClientCallback : public BehaviourTree::Leaf {
 public:

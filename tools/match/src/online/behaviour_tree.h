@@ -41,6 +41,7 @@ struct ABool {
 
 template <class T> class Conditional : public Leaf {
 public:
+  static Conditional *Create(const T &condition) { return new Conditional(condition); }
   Conditional(const T &c) : condition(c) {}
   virtual void Begin(IBlackboard *blackboard) { status = condition ? kSuccess : kFailure; }
   virtual Action *Clone() const { return new Conditional(*this); }
@@ -51,42 +52,11 @@ public:
 // Several steps.
 class Composite : public Action {
 public:
-  Composite(const eLoop &l) : loop(l) { children = new std::vector<Action *>(); }
-  Composite(const Composite &other) : loop(other.loop) {
-    children = new std::vector<Action *>();
-    for (std::vector<Action *>::iterator it = other.children->begin(); it != other.children->end(); ++it) AddChild(*it ? (*it)->Clone() : NULL);
-  }
-  virtual void Begin(IBlackboard *blackboard) {
-    current = 0;
-    if (children == NULL || children->size() == 0) {
-      status = kFailure;
-      return;
-    }
-    Action *child = (*children)[current];
-    if (child) {
-      child->Begin(blackboard);
-      Evaluate(blackboard);
-    } else {
-      status = kFailure;
-    }
-    if ((status == kSuccess && (loop == kLoopOnSuccess || loop == kLoop)) || (status == kFailure && (loop == kLoopOnFailure || loop == kLoop)))
-      status = kRunning;
-  }
-  virtual void Reset(IBlackboard *blackboard) {
-    if (children && current < children->size() && (*children)[current]) (*children)[current]->Reset(blackboard);
-    current = 0;
-    Action::Reset(blackboard);
-  }
-  virtual void Update(IBlackboard *blackboard, const float &time) {
-    if (status != kRunning) return;
-    Action *child = (*children)[current];
-    if (child->status == kRunning) child->Update(blackboard, time);
-    Evaluate(blackboard);
-    if ((status == kSuccess && (loop == kLoopOnSuccess || loop == kLoop)) || (status == kFailure && (loop == kLoopOnFailure || loop == kLoop))) {
-      Reset(blackboard);
-      Begin(blackboard);
-    }
-  }
+  Composite(const eLoop &l);  // 0x7ea22c
+  Composite(const Composite &other);  // 0x7ea264
+  virtual void Begin(IBlackboard *blackboard);  // 0x7ea480
+  virtual void Reset(IBlackboard *blackboard);  // 0x7ea548
+  virtual void Update(IBlackboard *blackboard, const float &time);  // 0x7ea59c
   virtual ~Composite() {
     if (children) {
       for (std::vector<Action *>::iterator it = children->begin(); it != children->end(); ++it) delete *it;
@@ -94,16 +64,12 @@ public:
       delete children;
     }
   }
-  virtual std::string GetText() const {
-    if (loop == kLoopOnSuccess) return "Loop on success";
-    if (loop == kLoopOnFailure) return "Loop on failure";
-    if (loop == kLoop) return "Looping";
-    return "";
-  }
+  virtual std::string GetText() const;  // 0x7ea3fc
   virtual void Evaluate(IBlackboard *blackboard) = 0;  // +0x38, the status after a step
 
-  void AddChild(Action *child) {
+  inline Composite *AddChild(Action *child) {
     if (children) children->push_back(child);
+    return this;
   }
 
   std::vector<Action *> *children;  // +0x10
@@ -114,54 +80,19 @@ public:
 // All steps, until one fails.
 class Sequence : public Composite {
 public:
-  Sequence(const eLoop &loop = kOnce) : Composite(loop) {}
+  static Sequence *Create(const eLoop &loop = kOnce) { return new Sequence(loop); }
+  Sequence(const eLoop &loop) : Composite(loop) {}
   virtual Action *Clone() const { return new Sequence(*this); }
-  virtual void Evaluate(IBlackboard *blackboard) {
-    Action *child = (*children)[current];
-    switch (child->status) {
-      case kIdle: status = kFailure; break;
-      case kSuccess:
-        if (current == children->size() - 1) {
-          status = kSuccess;
-        } else {
-          child->Reset(blackboard);
-          ++current;
-          (*children)[current]->Begin(blackboard);
-          Evaluate(blackboard);
-        }
-        break;
-      default: status = child->status; break;
-    }
-  }
+  virtual void Evaluate(IBlackboard *blackboard);  // 0x7ea668
 };
 
 // The steps until one works.
 class Selector : public Composite {
 public:
-  Selector(const eLoop &loop = kOnce) : Composite(loop) {}
+  static Selector *Create(const eLoop &loop = kOnce) { return new Selector(loop); }
+  Selector(const eLoop &loop) : Composite(loop) {}
   virtual Action *Clone() const { return new Selector(*this); }
-  virtual void Evaluate(IBlackboard *blackboard) {
-    Action *child = (*children)[current];
-    switch (child->status) {
-      case kIdle: status = kFailure; break;
-      case kFailure:
-        if (current == children->size() - 1) {
-          status = kFailure;
-        } else {
-          child->Reset(blackboard);
-          ++current;
-          child = (*children)[current];
-          if (child) {
-            child->Begin(blackboard);
-            Evaluate(blackboard);
-          } else {
-            status = kFailure;
-          }
-        }
-        break;
-      default: status = child->status; break;
-    }
-  }
+  virtual void Evaluate(IBlackboard *blackboard);  // 0x7ea738
 };
 
 // One step with something added.
@@ -169,22 +100,9 @@ class Decorator : public Action {
 public:
   Decorator(Action *c) : child(c) {}
   Decorator(const Decorator &other) : child(other.child ? other.child->Clone() : NULL) {}
-  virtual void Begin(IBlackboard *blackboard) {
-    if (child) {
-      child->Begin(blackboard);
-      Evaluate(blackboard);
-    } else {
-      status = kFailure;
-    }
-  }
-  virtual void Reset(IBlackboard *blackboard) {
-    if (child) child->Reset(blackboard);
-    Action::Reset(blackboard);
-  }
-  virtual void Update(IBlackboard *blackboard, const float &time) {
-    if (child->status == kRunning) child->Update(blackboard, time);
-    Evaluate(blackboard);
-  }
+  virtual void Begin(IBlackboard *blackboard);  // 0x7ea09c
+  virtual void Reset(IBlackboard *blackboard);  // 0x7ea0f0
+  virtual void Update(IBlackboard *blackboard, const float &time);  // 0x7ea124
   virtual ~Decorator() { delete child; }
   virtual Action *Clone() const { return new Decorator(*this); }
   virtual void Evaluate(IBlackboard *blackboard) { status = child->status; }
@@ -195,20 +113,11 @@ public:
 // Any end of the step becomes this status.
 class ForceState : public Decorator {
 public:
+  static ForceState *Create(Action *child, eStatus state) { return new ForceState(child, state); }
   ForceState(Action *child, eStatus s) : Decorator(child), state(s) {}
   virtual Action *Clone() const { return new ForceState(*this); }
-  virtual std::string GetText() const {
-    switch (state) {
-      case kRunning: return "Running";
-      case kSuccess: return "Success";
-      case kFailure: return "Failure";
-      default: return "";
-    }
-  }
-  virtual void Evaluate(IBlackboard *blackboard) {
-    status = child->status;
-    if (status != kRunning) status = state;
-  }
+  virtual std::string GetText() const;  // 0x7ea190
+  virtual void Evaluate(IBlackboard *blackboard);  // 0x7ea170
 
   eStatus state;  // +0x18
 };

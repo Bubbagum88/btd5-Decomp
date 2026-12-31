@@ -33,7 +33,9 @@ struct NKRequestUtilityTime {};
 struct NKResponseUtilityTimeDate { uint64_t time; };
 struct NKResponseUtilityTime { NKResponseUtilityTimeDate date; };
 
+// What a request starts with; an answer starts empty (NKResponseStorageSaveStorageStorageOptions).
 struct NKStorageOptions {
+  NKStorageOptions() : isPublic(false), compress(false), decode(false), reducedRedundancy(false), expiresIn(0), render("plain"), contentType("application/json"), stephen(false) {}
   bool isPublic;             // +0x0
   bool compress;             // +0x1
   bool decode;               // +0x2
@@ -49,7 +51,16 @@ struct NKRequestStorageSaveStorage {
   std::string data;                            // +0x18
   NKRequestStorageSaveStorageOptions options;  // +0x30
 };
-struct NKResponseStorageSaveStorageStorageOptions : NKStorageOptions {};
+struct NKResponseStorageSaveStorageStorageOptions {
+  bool isPublic;             // +0x0
+  bool compress;             // +0x1
+  bool decode;               // +0x2
+  bool reducedRedundancy;    // +0x3
+  uint64_t expiresIn;        // +0x8
+  std::string render;        // +0x10
+  std::string contentType;   // +0x28
+  bool stephen;              // +0x40, the game's own encryption
+};
 struct NKResponseStorageSaveStorage {
   std::string filename;                                       // +0x0
   std::string data;                                           // +0x18
@@ -138,7 +149,7 @@ struct NKMessageResponseFileStorage {
 struct NKMessageResponseFile {
   NKMessageResponseFileStorage storage;
   // Written out in the source: the compiler keeps the moves of the strings apart (0x7ee7d4).
-  NKMessageResponseFile() {}
+  NKMessageResponseFile() = default;
   NKMessageResponseFile(const NKMessageResponseFile &) = default;
   NKMessageResponseFile &operator=(const NKMessageResponseFile &) = default;
   NKMessageResponseFile &operator=(NKMessageResponseFile &&) = default;

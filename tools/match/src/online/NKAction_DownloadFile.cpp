@@ -77,7 +77,7 @@ std::string BA_DownloadFileHeader::GetUserAgent() { return "NK-pre-load"; }
 // 0x7eb4c4
 const std::string BA_DownloadFileHeader::GetUrl() {
   if (!blackboard->path.empty()) return blackboard->path;
-  if (isPublic && blackboard->permissions == kPrivateFile)
+  if (isPublic && blackboard->permissions == kPublicFile)
     return NKEndpoints::StaticDocument(blackboard->environment, blackboard->group, blackboard->owner, blackboard->file);
   return NKEndpoints::ApiServer(blackboard->environment) + NKEndpoints::StorageLoad();
 }
@@ -113,13 +113,13 @@ void BA_DownloadFileHeader::HandleMessage() {
 }
 
 // 0x7eba8c
-bool BA_DownloadFileHeader::IsMessage() { return !isPublic || blackboard->permissions != kPrivateFile; }
+bool BA_DownloadFileHeader::IsMessage() { return !isPublic || blackboard->permissions != kPublicFile; }
 
 // 0x7ebab0
 bool BA_DownloadFileHeader::IsPacked() { return IsMessage(); }
 
 // 0x7ebabc
-bool BA_DownloadFileHeader::IsSigned() { return !isPublic || blackboard->permissions != kPrivateFile; }
+bool BA_DownloadFileHeader::IsSigned() { return !isPublic || blackboard->permissions != kPublicFile; }
 
 // 0x7ebae0
 HTTP_METHOD BA_DownloadFileHeader::GetMethod() { return IsSigned() ? kHttpPost : kHttpHead; }
@@ -149,12 +149,12 @@ void BA_DownloadFile::AddData(std::string &data) {
 }
 
 // 0x7ec000
-std::string BA_DownloadFile::GetUserAgent() { return isPublic && blackboard->permissions == kPrivateFile ? "NK-load-public" : "NK-load"; }
+std::string BA_DownloadFile::GetUserAgent() { return isPublic && blackboard->permissions == kPublicFile ? "NK-load-public" : "NK-load"; }
 
 // 0x7ec0c0
 const std::string BA_DownloadFile::GetUrl() {
   if (!blackboard->path.empty()) return blackboard->path;
-  if (isPublic && blackboard->permissions == kPrivateFile)
+  if (isPublic && blackboard->permissions == kPublicFile)
     return NKEndpoints::StaticDocument(blackboard->environment, blackboard->group, blackboard->owner, blackboard->file);
   return NKEndpoints::ApiServer(blackboard->environment) + NKEndpoints::StorageLoad();
 }
@@ -200,13 +200,13 @@ void BA_DownloadFile::HandleMessage() {
 }
 
 // 0x7ed078
-bool BA_DownloadFile::IsMessage() { return raw || !isPublic || blackboard->permissions != kPrivateFile; }
+bool BA_DownloadFile::IsMessage() { return raw || !isPublic || blackboard->permissions != kPublicFile; }
 
 // 0x7ed0a4
 bool BA_DownloadFile::IsPacked() { return packed; }
 
 // 0x7ed0ac
-bool BA_DownloadFile::IsSigned() { return !isPublic || blackboard->permissions != kPrivateFile; }
+bool BA_DownloadFile::IsSigned() { return !isPublic || blackboard->permissions != kPublicFile; }
 
 // 0x7ed0d0
 HTTP_METHOD BA_DownloadFile::GetMethod() { return IsSigned() ? kHttpPost : kHttpGet; }
