@@ -1,6 +1,7 @@
 // Reads named values from a json_spirit object. JSON_PropertyReader is in the binary,
 // member and method names are ours.
 #pragma once
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #define JSON_SPIRIT_MVALUE_ENABLED
@@ -48,6 +49,18 @@ public:
       throw JSON_IncompatibleTypeException(name.c_str(), "");
     }
   }
+  template <class T> void ReadElement(std::vector<T> &out, int index) {
+    json_spirit::mArray all;
+    ReadElementValue(all, index);
+    try {
+      for (unsigned i = 0; i < all.size(); ++i) out.push_back(all[i].get_value<T>());
+    } catch (std::runtime_error &) {
+      std::stringstream at;
+      at << index;
+      throw JSON_IncompatibleTypeException(at.str().c_str(), "");
+    }
+  }
+  void ReadElement(json_spirit::mArray &out, int index) { ReadElementValue(out, index); }
   void ReadElement(float &out, int index);             // 0xbd420c
   void ReadElement(unsigned &out, int index);          // 0xbd4368
 

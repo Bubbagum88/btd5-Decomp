@@ -128,6 +128,8 @@ public:
   virtual void ForgetShared();                     // 0x6ec680
 
   CBaseTower *Make(std::string type);              // 0x6efee0
+  void FindSprites(std::vector<SSpriteInfo *> &out, const std::vector<std::string> &names, const char *sheet);  // 0x6e7374
+  void LoadSprites(const json_spirit::mObject &object, STowerInfo *info);  // 0x6e74fc
   STowerInfo *GetDefinition(unsigned long type);   // 0x694c38
   bool ApplyUpgrade(STowerInfo *d, CBaseTower *t, const UpgradeChoice &u, const unsigned &path);  // 0x6ec6fc
   void SetSprite(CBaseTower *t, STowerInfo *d);    // 0x6e8e30, that its upgrades give

@@ -19,7 +19,7 @@
 // MATCH 0x69c4fc _ZN5boost9unordered6detail10table_implINS1_3mapINSt6__ndk19allocatorINS4_4pairIKNS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEP17SBloonAbilityInfoEEEESB_SE_NS_4hashISB_EENS4_8equal_toISB_EEEEEixERSC_
 // MATCH 0x69c8c8 _ZN5boost9unordered6detail5tableINS1_3mapINSt6__ndk19allocatorINS4_4pairIKNS4_12basic_stringIcNS4_11char_traitsIcEENS5_IcEEEEP17SBloonAbilityInfoEEEESB_SE_NS_4hashISB_EENS4_8equal_toISB_EEEEE14create_bucketsEm
 // MATCH 0x687940 _ZN13CTowerFactoryC2Ev
-// MATCH 0x68a330 _ZN14CWeaponFactoryC2Ev
+// NEAR  0x68a330 _ZN14CWeaponFactoryC2Ev
 #include "factories.h"
 
 void *MakeBloonFactory() { return new CBloonFactory; }

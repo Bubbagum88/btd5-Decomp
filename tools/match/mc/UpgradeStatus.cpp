@@ -1,6 +1,6 @@
 // Whether a tower's next upgrade can be bought in a battle. CTowerUpgradeScreen_Tablet and CDebugXml
 // are in the binary, other names are ours.
-// MATCH 0xb57e28 _ZNK26CTowerUpgradeScreen_Tablet9GetStatusEPK5TowerPK17UpgradeDefinitionj
+// MATCH 0xb57e28 _ZNK26CTowerUpgradeScreen_Tablet9GetStatusEPK5TowerPK10STowerInfoj
 #include <set>
 #include <string>
 #include <vector>
@@ -66,11 +66,11 @@ struct BattleScreen {
   char pad4e8[0x1b8];
   BattleWallet *wallet;           // +0x6a0
 };
-int GetNextUpgradePrice(const CGameRules &rules, const Tower &tower, const UpgradeDefinition &def, unsigned path);
+int GetNextUpgradePrice(const CGameRules &rules, const Tower &tower, const STowerInfo &def, unsigned path);
 
 class CTowerUpgradeScreen_Tablet {
 public:
-  UpgradeStatus GetStatus(const Tower *tower, const UpgradeDefinition *def, unsigned path) const;
+  UpgradeStatus GetStatus(const Tower *tower, const STowerInfo *def, unsigned path) const;
   char pad0[0x158];
   BattleSystems *systems;         // +0x158
   char pad160[0x408];
@@ -84,7 +84,7 @@ static inline int LevelOf(const Tower *tower, unsigned path) {
 }
 
 // Two paths; one of them stops at the second upgrade.
-UpgradeStatus CTowerUpgradeScreen_Tablet::GetStatus(const Tower *tower, const UpgradeDefinition *def, unsigned path) const {
+UpgradeStatus CTowerUpgradeScreen_Tablet::GetStatus(const Tower *tower, const STowerInfo *def, unsigned path) const {
   if (!tower || !def || path > 1) return kUpgradeInvalid;
   if (systems->blocks->blocked.count(tower->Id())) return kUpgradeTowerBlocked;
   if (tower->noUpgrades) return kUpgradeMaxed;

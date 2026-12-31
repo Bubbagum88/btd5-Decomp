@@ -6,7 +6,7 @@
 // MATCH 0x85984c _ZNK10CGameRules15GetUpgradePriceERK5Towerjjj
 // MATCH 0x859a08 _ZNK10CGameRules13GetTowerPriceERK5TowerRK10STowerInfo
 // MATCH 0x859bb8 _ZN10CGameRules22AddUpgradeCostModifierEm12CostModifier
-// MATCH 0xb0a810 _Z19GetNextUpgradePriceRK10CGameRulesRK5TowerRK17UpgradeDefinitionj
+// MATCH 0xb0a810 _Z19GetNextUpgradePriceRK10CGameRulesRK5TowerRK10STowerInfoj
 // MATCH 0x859680 _ZNK10CGameRules18GetSpeedMultiplierEv
 // MATCH 0x859cdc _ZN10CGameRules20AddTowerCostModifierEmf
 // MATCH 0x8594e8 _ZNK10CGameRules21BloonHealthMultiplierEji
@@ -66,11 +66,11 @@ int CGameRules::GetTowerPrice(const Tower &tower, const STowerInfo &def) const {
 
 void CGameRules::AddUpgradeCostModifier(TowerId id, CostModifier m) { upgradeModifiers[id].push_back(m); }
 
-int GetNextUpgradePrice(const CGameRules &rules, const Tower &tower, const UpgradeDefinition &def, unsigned path) {
+int GetNextUpgradePrice(const CGameRules &rules, const Tower &tower, const STowerInfo &def, unsigned path) {
   if (path < 2) {
     int level = tower.upgrades[path];
-    if (level < (int)def.cost[path].size()) {
-      unsigned base = def.cost[path][level].Get();
+    if (level < (int)def.upgradeCost[path].size()) {
+      unsigned base = def.upgradeCost[path][level].Get();
       return rules.GetUpgradePrice(tower, path == 0 ? level + 1 : 0, path == 1 ? level + 1 : 0, base);
     }
   }
