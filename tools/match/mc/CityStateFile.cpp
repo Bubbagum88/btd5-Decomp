@@ -33,6 +33,15 @@
 // MATCH 0x7ed2b8 _ZNSt6__ndk16vectorIiNS_9allocatorIiEEE8__appendEm
 // MATCH 0x7ed62c _ZNSt6__ndk16vectorI15SavedCollectionNS_9allocatorIS1_EEE8__appendEm
 // MATCH 0x7ed9a0 _ZNSt6__ndk16vectorI13SavedResearchNS_9allocatorIS1_EEE8__appendEm
+// MATCH 0x743a74 _ZN11MVMOpponentC2ERKS_
+// MATCH 0x7ecd34 _ZNSt6__ndk16vectorI13SavedBuildingNS_9allocatorIS1_EEE7reserveEm
+// MATCH 0x7ee244 _ZN5boost9unordered6detail5tableINS1_3mapINSt6__ndk19allocatorINS4_4pairIKj11CAttackDataEEEEjS8_NS_4hashIjEENS4_8equal_toIjEEEEE6assignERKSG_NS4_17integral_constantIbLb0EEE
+// MATCH 0x7ee388 _ZN5boost9unordered6detail10table_implINS1_3mapINSt6__ndk19allocatorINS4_4pairIKj11CAttackDataEEEEjS8_NS_4hashIjEENS4_8equal_toIjEEEEE14assign_bucketsERKNS1_5tableISF_EE
+// MATCH 0x7ee61c _ZN5boost9unordered6detail11node_holderINSt6__ndk19allocatorINS1_8ptr_nodeINS3_4pairIKj11CAttackDataEEEEEEED2Ev
+// MATCH 0x7ee6ac _ZNSt6__ndk16vectorI13SavedBuildingNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
+// MATCH 0x7ee84c _ZNSt6__ndk16vectorI10SavedTimerNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
+// MATCH 0x7ee9ec _ZNSt6__ndk16vectorI13SavedResearchNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
+// MATCH 0x7eeb48 _ZNSt6__ndk16vectorI15SavedCollectionNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 #include "archive_utilities.h"
 #include "city_state_file.h"
 #include "collection_timer.h"
@@ -53,7 +62,7 @@ void CProfile_CityState::Fill(const CityState &city) {
     if ((*b)->def->isWall) continue;
     SavedBuilding s;
     s.number = (*b)->number;
-    s.cell = city.objects.width * (*b)->cell.y + (*b)->cell.x;
+    s.cell = (*b)->cell.x + city.objects.width * (*b)->cell.y;
     s.turn = TurnToIndex(Unpack((*b)->turn));
     s.level = (*b)->level;
     s.id = (*b)->id;
@@ -63,7 +72,7 @@ void CProfile_CityState::Fill(const CityState &city) {
     if ((*b)->def->isWall) continue;
     SavedBuilding s;
     s.number = (*b)->number;
-    s.cell = city.objects.width * (*b)->cell.y + (*b)->cell.x;
+    s.cell = (*b)->cell.x + city.objects.width * (*b)->cell.y;
     s.turn = TurnToIndex(Unpack((*b)->turn));
     s.level = (*b)->level;
     s.id = (*b)->id;

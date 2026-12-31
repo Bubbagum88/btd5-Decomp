@@ -156,11 +156,11 @@ void CPlayerProfile::WriteJSON(JSONOutArchive &a, JSONOutArchive &) {
   a.Field(NamedValue<std::map<std::string, unsigned long> >("PubSubStamps", messageTimes));
   a.Field(NamedValue<boost::unordered_set<unsigned> >("ProviderLinkAttempts", linkAttempts));
   a.Field(NamedValue<long>("LastAttack", lastAttack));
-  a.Field(NamedValue<std::vector<std::string> >("MatchIDs", matchIds));
-  a.Field(NamedValue<std::vector<std::string> >("PlayerIDs", playerIds));
-  a.Field(NamedValue<std::vector<std::string> >("PlayerNames", playerNames));
-  a.Field(NamedValue<std::vector<long> >("Times", matchTimes));
-  a.Field(NamedValue<std::map<std::string, bool> >("ExtraStrong", extraStrong));
+  a.Field(NamedValue<std::vector<std::string> >("MatchIDs", matches.matchIds));
+  a.Field(NamedValue<std::vector<std::string> >("PlayerIDs", matches.playerIds));
+  a.Field(NamedValue<std::vector<std::string> >("PlayerNames", matches.playerNames));
+  a.Field(NamedValue<std::vector<long> >("Times", matches.times));
+  a.Field(NamedValue<std::map<std::string, bool> >("ExtraStrong", matches.extraStrong));
   a.Field(NamedValue<TerritoryData>("CTData", territory));
   a.Field(NamedValue<std::string>("LastEventMissionCompleted", lastMission));
   a.Field(NamedValue<int>("NumEventActors", actors));
@@ -194,9 +194,9 @@ void CPlayerProfile::WriteJSON(JSONOutArchive &a, JSONOutArchive &) {
     for (int j = 0; j < 4; ++j)
       a.Field(NamedValue<bool>(StringHelper::Format("MK_Card_Unlocked_%d%d", i, j), knowledgeCards[i][j]));
   a.Field(NamedValue<std::vector<ObfuscatedInt> >("WildCards", wildCards));
-  a.Field(NamedValue<ObfuscatedInt>("NormalPacks", packs));
-  a.Field(NamedValue<ObfuscatedInt>("SpecialPacks", ancientPacks));
-  a.Field(NamedValue<ObfuscatedInt>("WildCardPacks", wildCardPacks));
+  a.Field(NamedValue<ObfuscatedInt>("NormalPacks", packs[0]));
+  a.Field(NamedValue<ObfuscatedInt>("SpecialPacks", packs[1]));
+  a.Field(NamedValue<ObfuscatedInt>("WildCardPacks", packs[2]));
   a.Field(NamedValue<unsigned>("NormalPackQualitySeed", packQualitySeed));
   a.Field(NamedValue<unsigned>("SpecialPackQualitySeed", ancientPackQualitySeed));
   a.Field(NamedValue<unsigned>("NormalPackTypeSeed", packTypeSeed));

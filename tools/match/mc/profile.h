@@ -143,6 +143,13 @@ class CFile;
 class JSONInArchive;
 class JSONOutArchive;
 class CProfileControl;
+// Monkey vs Monkey matches: who was attacked and when.
+struct PlayedMatches {
+  std::vector<std::string> matchIds, playerIds, playerNames;
+  std::vector<long> times;        // +0x48
+  std::map<std::string, bool> extraStrong;  // +0x60
+};
+
 class CPlayerProfile {
 public:
   // While one of these is alive, the profile isn't written.
@@ -213,9 +220,8 @@ public:
   long syncClock;
   bool seenAgeGate, acceptedTerms;  // +0x8
   AlienEvent alienEvent;          // +0x10
-  char pad68[8];
-  CProfileControl *control;       // +0x70
-  char pad78[8];
+  bool flags68[2];               // +0x68
+  boost::shared_ptr<CProfileControl> control;   // +0x70
   GameSystems *systems;           // +0x80
   bool synced;                    // +0x88, a guess; false after a change of the user
   std::string id;                 // +0x90
@@ -289,9 +295,7 @@ public:
   std::map<std::string, unsigned long> messageTimes;  // +0x640
   boost::unordered_set<unsigned> linkAttempts;  // +0x658
   long lastAttack;                // +0x688
-  std::vector<std::string> matchIds, playerIds, playerNames;  // +0x690
-  std::vector<long> matchTimes;   // +0x6d8
-  std::map<std::string, bool> extraStrong;  // +0x6f0
+  PlayedMatches matches;          // +0x690
   TerritoryData territory;        // +0x708
   std::string lastMission;        // +0x7b8
   AdTracking ads;                 // +0x7d0
@@ -316,9 +320,7 @@ public:
   std::vector<int> seenKnowledge;  // +0xaf8
   std::vector<ObfuscatedInt> wildCards;  // +0xb10
   bool knowledgeCards[26][4];     // +0xb28
-  ObfuscatedInt packs;            // +0xb90, Monkey Knowledge packs
-  ObfuscatedInt ancientPacks;     // +0xba0
-  ObfuscatedInt wildCardPacks;    // +0xbb0
+  ObfuscatedInt packs[3];         // +0xb90, Monkey Knowledge packs: normal, ancient, wild card
   unsigned packQualitySeed, ancientPackQualitySeed;  // +0xbc0
   unsigned packTypeSeed, ancientPackTypeSeed, wildCardPackSeed, bountySeed;
   ObfuscatedFloat bossHealth;     // +0xbd8, 0 = the normal health of that round

@@ -322,7 +322,7 @@ SRegularPrize GiveEventReward(const BMCSpecialEvents::SpecialEvent &event, CPlay
     case kPrizeTowerBoost: profile->towerBoosts += prize.amount; break;
     case kPrizeCrates: profile->crates += prize.amount; break;
     case kPrizeBonusSpin: profile->bonusSpins += prize.amount; break;
-    case kPrizeMonkeyKnowledge: profile->packs += (unsigned)prize.amount; break;
+    case kPrizeMonkeyKnowledge: profile->packs[0] += (unsigned)prize.amount; break;
   }
   return prize;
 }
