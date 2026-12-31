@@ -1,3 +1,4 @@
+// MATCH 0x4db3c4 _ZN20CDailyQuestInfoPanel13CreateRewardsEv
 // MATCH 0x4dc6f8 _ZN20CDailyQuestInfoPanel4FillEv
 // MATCH 0x4dcefc _ZN20CDailyQuestInfoPanel6LayoutEv
 // MATCH 0x4dd2b4 _ZN20CDailyQuestInfoPanel8ShowTimeEv
@@ -68,6 +69,70 @@ void CDailyQuestInfoPanel::Fill() {
   rewardHolder->RemoveChildren();
   CreateRewards();
   ShowTime();
+}
+
+static inline std::string InlinedName(const CFlagStringConvertor &names, unsigned category, unsigned long value) {
+  const CFlagStringConvertor::tCategory *c = names.GetCategoryPtr(category);
+  if (!c) return "";
+  int i = -1;
+  switch (c->kind) {
+  case CFlagStringConvertor::kFlags:
+    while (value) {
+      ++i;
+      value >>= 1;
+    }
+    break;
+  case CFlagStringConvertor::kNumbers: i = value; break;
+  }
+  if (i < 0 || (size_t)i >= c->names.size()) return "INVALID";
+  return c->names[i];
+}
+
+void CDailyQuestInfoPanel::CreateRewards() {
+  rewards.clear();
+  CGameRewardData prize = quest->reward;
+  int x = 16;
+  if (prize.monkeyMoney) {
+    unsigned money = prize.monkeyMoney;
+    bool booster = systems->profile->HasUpgrade("btd5monkeymoneybooster_sub");
+    bool boosted = systems->profile->HasRewardMultiplier();
+    if (booster || boosted) {
+      int multiplier = systems->profile->GetRewardMultiplier();
+      float scale = booster ? multiplier * 1.5f : multiplier;
+      money = scale * money;
+    }
+    std::string amount = StringHelper::Format("$%d", money);
+    CBasePositionableObject *icon = CreateRewardIcon("daily_quests_money", amount.c_str(), "");
+    icon->SetParent(rewardHolder);
+    icon->MoveTo(16, 0);
+    AddSparkle(icon);
+    rewards.push_back(icon);
+    x = 82;
+  }
+  if (!prize.agents.empty())
+  for (CGameRewardData::Counts::iterator i = prize.agents.begin(); i != prize.agents.end(); ++i) {
+    std::string name = InlinedName(systems->towerFactory->names, 0, i->first);
+    std::string file = StringHelper::Format("daily_quests_%s", ToLower(name.c_str()).c_str());
+    std::string amount = StringHelper::Format("%d", i->second);
+    CBasePositionableObject *icon = CreateRewardIcon(file.c_str(), amount.c_str(), "plus_icon");
+    icon->SetParent(rewardHolder);
+    icon->MoveTo(x, 0);
+    AddSparkle(icon);
+    rewards.push_back(icon);
+    x += 66;
+  }
+  if (!prize.towers.empty())
+  for (CGameRewardData::Counts::iterator i = prize.towers.begin(); i != prize.towers.end(); ++i) {
+    std::string name = InlinedName(systems->towerFactory->names, 0, i->first);
+    std::string file = StringHelper::Format("daily_quests_%s", ToLower(name.c_str()).c_str());
+    std::string amount = StringHelper::Format("%d", i->second);
+    CBasePositionableObject *icon = CreateRewardIcon(file.c_str(), amount.c_str(), "plus_icon");
+    icon->SetParent(rewardHolder);
+    icon->MoveTo(x, 0);
+    AddSparkle(icon);
+    rewards.push_back(icon);
+    x += 66;
+  }
 }
 
 void CDailyQuestInfoPanel::Layout() {
