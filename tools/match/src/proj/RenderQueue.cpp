@@ -28,7 +28,7 @@ CRenderQueue *CRenderQueue::Instance() {
   return queue;
 }
 
-CRenderQueue::CRenderQueue() : written(0), batchesWritten(1) {
+CRenderQueue::CRenderQueue() : written(0), drawn(1) {
   memory[0].reset(new char[FRAME_MEMORY]);
   memory[1].reset(new char[FRAME_MEMORY]);
   allocators[0].reset(new CLinearAllocator(memory[0].get(), FRAME_MEMORY));
@@ -60,21 +60,21 @@ void CRenderQueue::Add(const STextureCommand &command) {
 }
 
 IRenderBatch *CRenderQueue::NewBatch(const SVertexElement *format, int mode, int primitive) {
-  batches[batchesWritten].push_back(new IRenderBatch(format, mode, primitive));
-  return batches[batchesWritten].back();
+  batches[drawn].push_back(new IRenderBatch(format, mode, primitive));
+  return batches[drawn].back();
 }
 
 IRenderBatch *CRenderQueue::NewVBOBatch(const SVertexElement *format, int primitive) {
-  if (++vboUsed >= vboBatches[batchesWritten].size()) vboBatches[batchesWritten].push_back(new CVBORenderBatch(format, primitive));
-  return vboBatches[batchesWritten][vboUsed - 1];
+  if (++vboUsed >= vboBatches[drawn].size()) vboBatches[drawn].push_back(new CVBORenderBatch(format, primitive));
+  return vboBatches[drawn][vboUsed - 1];
 }
 
 void CRenderQueue::Swap() {
   written = 1 - written;
-  batchesWritten = 1 - batchesWritten;
+  drawn = 1 - drawn;
   vboUsed = 0;
-  for (unsigned i = 0; i < vboBatches[batchesWritten].size(); i++) vboBatches[batchesWritten][i]->Clear();
-  for (std::vector<IRenderBatch *>::iterator i = batches[batchesWritten].begin(), end = batches[batchesWritten].end(); i != end; ++i) delete *i;
-  batches[batchesWritten].clear();
+  for (unsigned i = 0; i < vboBatches[drawn].size(); i++) vboBatches[drawn][i]->Clear();
+  for (std::vector<IRenderBatch *>::iterator i = batches[drawn].begin(), end = batches[drawn].end(); i != end; ++i) delete *i;
+  batches[drawn].clear();
   allocators[written]->Reset();
 }

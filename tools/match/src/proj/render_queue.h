@@ -21,12 +21,14 @@ struct SRenderCommand {
   void *data;
 };
 
-enum ETextureCommand { LOAD_TEXTURE, UNLOAD_TEXTURE };
+enum ETextureCommand {
+  LOAD_TEXTURE, UNLOAD_TEXTURE, LOAD_EMPTY_TEXTURE, TELL_TEXTURE_EVENT_5, UPDATE_TEXTURE_PART, CREATE_FRAME_BUFFER, DELETE_FRAME_BUFFER
+};
 struct STextureCommand {
   STextureCommand(int type_, void *data_) : type(type_), data(data_) {}
   STextureCommand(const STextureCommand &o) : type(o.type), data(o.data) {}
   int type;                                 // ETextureCommand
-  void *data;                               // std::string *
+  void *data;                               // a new std::string, STexturePart or SFrameBufferSetup, or the CTexture
 };
 
 class CRenderQueue {
@@ -40,14 +42,27 @@ public:
   IRenderBatch *NewVBOBatch(const SVertexElement *format, int primitive);              // 0x82836c
   void Swap();                                                                         // 0x82852c
 
+  std::deque<SRenderCommand> *GetDrawnCommands() { return &commands[drawn]; }
+  std::vector<STextureCommand> &GetDrawnTextures() { return textures[drawn]; }
+  void ClearUnknown() {
+    SUnknownPair &pair = unknown98[written];
+    pair.a = 0;
+    pair.b = 0;
+  }
+
 private:
+  struct SUnknownPair {
+    SUnknownPair() {}
+    void *a, *b;
+  };
   std::deque<SRenderCommand> commands[2];                                              // +0x8
   std::vector<STextureCommand> textures[2];                                            // +0x68
-  char unknown98[0x20];
+  SUnknownPair unknown98[2];
   std::vector<CVBORenderBatch *> vboBatches[2];                                        // +0xb8
   std::vector<IRenderBatch *> batches[2];                                              // +0xe8
   boost::scoped_array<char> memory[2];                                                 // +0x118
   boost::scoped_ptr<CLinearAllocator> allocators[2];                                   // +0x128
-  unsigned written, batchesWritten;                                                    // +0x138, the frame that is filled
+  unsigned written;                                                                    // +0x138, the frame that is filled
+  unsigned drawn;                                                                      // +0x13c, the frame that is drawn, and whose batches are filled
   unsigned vboUsed;                                                                    // +0x140
 };

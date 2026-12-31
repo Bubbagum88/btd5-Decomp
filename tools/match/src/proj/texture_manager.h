@@ -46,8 +46,9 @@ public:
   typedef boost::unordered_map<std::string, SSpriteInfo *> Sprites;
   typedef boost::unordered_map<std::string, SAnimationInfo *> Animations;
 
+  CTextureLoader *GetLoader() { return loader; }
   CTextureManager(CTextureLoader *loader, CBaseFileIO *files);  // 0x849e94
-  void Process();                                               // 0x84a1a0
+  void Process(const double &time);                             // 0x84a1a0, the time isn't used
   CTexture *AddTexture(const std::string &folder, const std::string &name, const eTextureType &type, bool premultiply);  // 0x84aac8
   CTexture *AddTexture(const std::string &folder, const std::string &name, const std::string &file, const eTextureType &type,
                        bool premultiply, CFilePolicy &policy);  // 0x84da70
@@ -99,7 +100,11 @@ private:
   int textureWidth, textureHeight;                                // +0x108
   Vec2 offset;                                                    // +0x110
   CBaseFileIO *files;                                             // +0x118
+
+public:
   boost::recursive_mutex mutex;                                   // +0x120
+
+private:
   boost::recursive_mutex compoundMutex;                           // +0x148
   bool unknown170;
 };

@@ -76,7 +76,7 @@
 // MATCH 0x7d83ec _ZTv0_n24_NSt6__ndk119basic_istringstreamIcNS_11char_traitsIcEENS_9allocatorIcEEED0Ev
 // MATCH 0x849c14 _GLOBAL__sub_I_TextureManager.cpp
 // MATCH 0x849e94 _ZN15CTextureManagerC2EP14CTextureLoaderP11CBaseFileIO
-// MATCH 0x84a1a0 _ZN15CTextureManager7ProcessEv
+// MATCH 0x84a1a0 _ZN15CTextureManager7ProcessERKd
 // MATCH 0x84a1c8 _ZN15CTextureManager15PrepareTexturesERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEPN5ticpp7ElementE
 // MATCH 0x84a790 _ZNK5ticpp7Element12GetAttributeINSt6__ndk112basic_stringIcNS2_11char_traitsIcEENS2_9allocatorIcEEEEEEvRKS8_PT_b
 // MATCH 0x84aac8 _ZN15CTextureManager10AddTextureERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_RK12eTextureTypeb
@@ -152,7 +152,7 @@ static volatile int unknownC03038;  // 0xc03038
 CTextureManager::CTextureManager(CTextureLoader *loader, CBaseFileIO *files)
     : loader(loader), shared(0), flipX(0), flipY(0), textureWidth(0), textureHeight(0), files(files), unknown170(false) {}
 
-void CTextureManager::Process() {
+void CTextureManager::Process(const double &time) {
   if (loader->HasWork()) loader->Process();
 }
 
