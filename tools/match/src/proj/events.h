@@ -25,7 +25,7 @@ public:
   void Send(IEvent *event);                                           // 0x799920
 };
 
-void LogProblem(int level, const char *text, const char *file, const char *function, int line);  // 0x752920
+int LogProblem(int level, const char *text, const char *file, const char *function, int line);  // 0x752920
 
 template <class T> class CObserver : public IObserver {
 public:

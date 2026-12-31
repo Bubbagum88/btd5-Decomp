@@ -1,5 +1,4 @@
 // BTD5
-// MATCH 0x4302a4 _ZNSt6__ndk113__tree_removeIPNS_16__tree_node_baseIPvEEEEvT_S5_
 // MATCH 0x79d4f4 _ZN12CFontManagerC2EP15CTextureManagerP11CBaseFileIO
 // MATCH 0x79d81c _ZN5boost11make_sharedI16CXmlFontImporterJRP15CTextureManagerEEENS_6detail15sp_if_not_arrayIT_E4typeEDpOT0_
 // MATCH 0x79d9e0 _ZNSt6__ndk16vectorIN5boost10shared_ptrI13IFontImporterEENS_9allocatorIS4_EEED2Ev

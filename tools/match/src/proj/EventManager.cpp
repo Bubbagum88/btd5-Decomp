@@ -1,7 +1,4 @@
 // BTD5
-// MATCH 0x361b8c _ZN5boost16exception_detail20copy_boost_exceptionEPNS_9exceptionEPKS1_
-// MATCH 0x36205c _ZN5boost16exception_detail10clone_baseD2Ev
-// MATCH 0x362060 _ZN5boost16exception_detail10clone_baseD0Ev
 // MATCH 0x3a3cac _ZNK5boost6system12system_error4whatEv
 // MATCH 0x3a73c0 _ZN5boost6system12system_errorD0Ev
 // MATCH 0x3a7544 _ZN5boost16exception_detail10clone_implINS0_19error_info_injectorINS_21thread_resource_errorEEEED1Ev
