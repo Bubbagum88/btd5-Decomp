@@ -9,6 +9,9 @@
 // MATCH 0x759254 _ZN18CPlayerTaskManager3AddEP6CQuest
 // MATCH 0x758904 _ZN18CPlayerTaskManager17CheckAchievementsEv
 // NEAR  0x758e18 _ZNK18CPlayerTaskManager10IsPossibleEPK6CQuest
+// MATCH 0x7599bc _ZN18CPlayerTaskManager10GiveRewardEPK6CQuest
+// MATCH 0x759ba0 _ZN18CPlayerTaskManager4FindENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x759da8 _ZN18CPlayerTaskManager8SetShownEP12CAchievement
 // MATCH 0x757344 _ZN18CPlayerTaskManager11HandleEventEP16CCityLoadedEventRb
 // MATCH 0x757350 _ZN18CPlayerTaskManager11HandleEventEP24CCityPlacedBuildingEventRb
 // MATCH 0x7575e8 _ZN18CPlayerTaskManager11HandleEventEP22CBuildingBuildCompleteRb
@@ -157,17 +160,27 @@ struct CQuest {
   std::string requiredQuest;   // +0x28
   char pad40[0x18];
   std::string requirement;     // +0x58
-  char pad70[0x50];
+  char pad70[0x18];
+  ObfuscatedInt cash;          // +0x88
+  ObfuscatedInt experience;    // +0x98
+  char pada8[0x18];
   std::vector<QuestGoal *> goals;  // +0xc0
   QuestGoal *GetGoal(int i) const { return goals[i]; }
+};
+
+struct AchievementValue {
+  std::string id;
+  long value;                  // +0x18
 };
 
 struct CAchievement {
   ~CAchievement();             // 0x77b244, the class is a guess
   void Update();               // 0x77b2b0
   bool IsComplete();           // 0x77b4e8
-  char pad0[0x30];
+  char pad0[0x10];
+  AchievementValue progress;   // +0x10
   std::string name;            // +0x30
+  AchievementValue Progress() const { return progress; }
   std::string Name() const { return name; }
 };
 
@@ -222,6 +235,9 @@ public:
   void Add(CQuest *q);                             // 0x759254
   void CheckAchievements();                        // 0x758904
   bool IsPossible(const CQuest *q) const;          // 0x758e18
+  void GiveReward(const CQuest *q);                // 0x7599bc
+  CAchievement *Find(std::string name);            // 0x759ba0
+  void SetShown(CAchievement *a);                  // 0x759da8
   void CompleteQuests(bool changedAnyway);         // 0x757988
   void Count(int kind, IEvent *event);             // 0x7573a0
 
@@ -353,6 +369,26 @@ bool CPlayerTaskManager::IsPossible(const CQuest *q) const {
   if (what == "Engineer2SpacesAway") return city->CanReachSpecial(12);
   if (what == "Helipilot2SpacesAway") return city->CanReachSpecial(9);
   return false;
+}
+
+void CPlayerTaskManager::GiveReward(const CQuest *q) {
+  CPlayerProfile *p = systems->profile;
+  CCityProfile &city = p->cities[p->currentCity];
+  city.AddXP(q->experience.Get(), StringHelper::Format(std::string("questComplete_%s"), q->Id().c_str()));
+  city.AddCash(q->cash.Get());
+}
+
+CAchievement *CPlayerTaskManager::Find(std::string name) {
+  for (size_t i = 0; i < achievements.size(); ++i) {
+    if (achievements[i]->Name() == name) return achievements[i];
+  }
+  return 0;
+}
+
+void CPlayerTaskManager::SetShown(CAchievement *a) {
+  systems->profile->SetAchievementViewed(a->Name(), true);
+  systems->profile->SetAchievementValue(a->Progress());
+  systems->profile->Save(0);
 }
 
 void CPlayerTaskManager::Refresh() {

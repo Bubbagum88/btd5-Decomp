@@ -499,15 +499,16 @@ struct SNotificationPopupData : IScreenData {
   float scale;                                     // +0x40
   boost::function<void()> done;                    // +0x48, its type isn't traced
 };
-struct Achievement {
+struct CAchievement {
   std::string GetName() const { return name; }
   char pad0[0x30];
   std::string name;
 };
-class CAchievementManager {
+// The same object as CPlayerTaskManager in PlayerTaskManager.cpp.
+class CPlayerTaskManager {
 public:
-  Achievement *Find(std::string id);               // 0x759ba0
-  void SetShown(Achievement *a);                   // 0x759da8, a guess
+  CAchievement *Find(std::string id);              // 0x759ba0
+  void SetShown(CAchievement *a);                  // 0x759da8, a guess
 };
 class CLoc {
 public:
@@ -685,13 +686,14 @@ void CGameScreen::HandleEvent(CMoneyUpdatedEvent *event, bool &stop) {
 void CGameScreen::HandleEvent(CBlockAutoStartRound *event, bool &stop) { canAutoStart = false; }
 
 void CGameScreen::HandleEvent(CAchievementCompleteEvent *event, bool &stop) {
-  Achievement *a = systems->achievements->Find(event->id);
+  CPlayerTaskManager *tasks = reinterpret_cast<CPlayerTaskManager *>(systems->achievements);
+  CAchievement *a = tasks->Find(event->id);
   SNotificationPopupData data;
   data.title = texts->GetText(0x97b, 0);
   data.text = texts->GetText("LOC_ACHIEVE_" + a->GetName() + "_NAME", 0);
   data.icon = systems->textures->GetSpriteInfoPtr("city_ui", "genericAchievementIcon");
   Open(CreateScreen("NotificationPopup", GameSettings::Get()->unknown40, systems), &data, ScreenChange(0), -10);
-  systems->achievements->SetShown(a);
+  reinterpret_cast<CPlayerTaskManager *>(systems->achievements)->SetShown(a);
 }
 
 // Stuns every bloon for half a second.
