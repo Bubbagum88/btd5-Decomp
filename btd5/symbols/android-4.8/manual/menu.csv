@@ -480,3 +480,14 @@ addr,name,level
 0x6cdabc,CSpecialtiesScreen::UpdateLocks,documented
 0x6cdc48,CSpecialtiesScreen::ToggleUpgrade,documented
 0x6cdcfc,CSpecialtiesScreen::UpdateCards,documented
+0x6cf6f4,CTextInputScreen::CTextInputScreen,documented
+0x6cf870,CTextInputScreen::~CTextInputScreen,documented
+0x6cf988,CTextInputScreen::~CTextInputScreen,documented
+0x6d101c,CTextInputScreen::Uninit,documented
+0x6d1050,CTextInputScreen::Draw,documented
+0x6d1084,CTextInputScreen::UpdateInput,documented
+0x6d1118,CTextInputScreen::Update,documented
+0x6d1764,CTextInputScreen::OnBack,documented
+0x6d1794,CTextInputScreen::OnButton,documented
+0x6d2108,CTextInputScreen::OnBackspace,documented
+0x6d2128,CTextInputScreen::OnPaste,documented
