@@ -115,7 +115,7 @@ void JSON_PropertyReader::Adjust(json_spirit::mArray &out, const json_spirit::mA
   for (unsigned i = 0; i < by.size(); ++i) out.push_back(by[i]);
 }
 
-bool JSON_PropertyReader::TryRead(unsigned long &out, const std::string &name, const CFlagStringConvertor &names,
+bool JSON_PropertyReader::TryRead(unsigned long &out, std::string name, const CFlagStringConvertor &names,
                                   unsigned category) {
   if (Has(name)) {
     bool old = optional;

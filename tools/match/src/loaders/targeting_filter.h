@@ -3,14 +3,14 @@
 #include <vector>
 
 struct FilterRule {
-  FilterRule(unsigned p, unsigned long v, unsigned m) : property(p), mode(m), value(v) {}
-  unsigned property, mode;
+  FilterRule(unsigned p, unsigned long v, unsigned m) : property(p), value(v), mode(m) {}
+  unsigned property;
   unsigned long value;
+  unsigned mode;
 };
 class CTargetingFilter {
 public:
   CTargetingFilter();
-  ~CTargetingFilter() {}
   virtual unsigned long Get(const void *target, int property) const = 0;
   std::vector<FilterRule> excluded;    // +0x8
   std::vector<FilterRule> required;    // +0x20

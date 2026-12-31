@@ -10,6 +10,8 @@
 #include "logger.h"
 
 
+typedef int int32;  // as the log messages show
+
 // What was read. Factories of one kind can share it.
 template <class InfoType> struct SFactoryData {
   typedef std::unordered_map<std::string, InfoType *> Infos;

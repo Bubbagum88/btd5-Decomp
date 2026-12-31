@@ -1,31 +1,22 @@
 // CTowerStatModifier: changes to the numbers of a tower, from buffs, labs and specialty buildings. Class names are in the binary,
 // members follow the JSON files (btd5/docs/mechanics/modifiers.md). The "Match BTD5 tower" thread matches its methods.
 #pragma once
+#include <utility>
 #include <vector>
 #include "targeting_filter.h"
 
 class CSpriteInfo;
 class CBaseTower;
 
-struct StatChange {
-  StatChange() : scale(1.f), add(0.f) {}
-  StatChange(float s, float a) : scale(s), add(a) {}
-  float scale, add;
-};
+typedef std::pair<float, float> StatChange;    // scale, then what is added
 // Where a subtask sits in a weapon: the index in each level of its tasks.
 struct SubtaskPath {
   SubtaskPath() : weapon(0) {}
   unsigned weapon;
   std::vector<unsigned> indices;       // +0x8
 };
-struct SubtaskChange {
-  int slot;
-  SubtaskPath path;                    // +0x8
-};
-struct SlotChange {
-  int slot;
-  bool active;
-};
+typedef std::pair<int, SubtaskPath> SubtaskChange;  // weapon slot, subtask
+typedef std::pair<int, bool> SlotChange;            // weapon slot, active
 
 class CTowerStatModifier {
 public:
@@ -51,8 +42,8 @@ public:
   StatChange aircraftSpeed;            // +0x88
   StatChange projectileSpeed;
   int targetMode;                      // +0x98, 0 = no change
-  bool changesCamo, camo;
-  bool changesPopAll, popAll;
+  std::pair<bool, bool> camo;          // +0x9c, set or not, value
+  std::pair<bool, bool> popAll;
   StatChange width, height;            // +0xa0, of the footprint
   CSpriteInfo *display;                // +0xb0
   CSpriteInfo *baseDisplay;

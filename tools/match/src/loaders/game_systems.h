@@ -6,6 +6,7 @@ class CFileSystem;
 class CTowerFactory;
 class CBloonFactory;
 class CTowerUnlocks;
+class CTowerInventory;
 
 struct GameSettings {
   char pad0[0x2c];
@@ -26,4 +27,5 @@ public:
   CBloonFactory *bloonFactory; // +0x150
   char pad158[0x28];
   CTowerUnlocks *unlocks;      // +0x180
+  CTowerInventory *inventory;  // +0x188
 };
