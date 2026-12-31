@@ -973,25 +973,29 @@ public:
   char pad388[0x400 - 0x388];
   unsigned gamesSinceAdvert;                     // +0x400, name is a guess
   bool unknown404;
-  int beginnerPlayed, intermediatePlayed;        // +0x408, maps with a medal; not traced
+  long challengeTime;                            // +0x408, when the next daily challenges come
   int challengesWon;                             // +0x410
-  // By CGameData::difficulty; names are guesses.
+  // By CGameData::difficulty; names are guesses. Four daily challenge slots of 0x14 bytes.
   bool wonNormal;                 // +0x414
-  char pad415[0xb];
+  int challengeSeedEasy;          // +0x418
+  bool challengeLockedEasy;       // +0x41c
   int wonNormalThisWeek;          // +0x420
-  char pad424[4];
+  unsigned challengeSpinsEasy;    // +0x424
   bool wonHard;                 // +0x428
-  char pad429[0xb];
+  int challengeSeedMedium;
+  bool challengeLockedMedium;
   int wonHardThisWeek;          // +0x434
-  char pad438[4];
+  unsigned challengeSpinsMedium;
   bool wonExtreme;                 // +0x43c
-  char pad43d[0xb];
+  int challengeSeedHard;
+  bool challengeLockedHard;
   int wonExtremeThisWeek;          // +0x448
-  char pad44c[4];
-  bool wonWeekly;                 // +0x450
-  char pad451[0xb];
+  unsigned challengeSpinsHard;
+  bool wonWeekly;                 // +0x450, the fourth slot (impoppable)
+  int challengeSeedImpoppable;
+  bool challengeLockedImpoppable;
   int wonWeeklyThisWeek;          // +0x45c
-  char pad460[4];
+  unsigned challengeSpinsImpoppable;
   char pad464;
   bool huntMovedShown;                           // +0x465, name is a guess
   char pad466[0x4f0 - 0x466];

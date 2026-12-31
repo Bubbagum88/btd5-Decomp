@@ -13,6 +13,8 @@
 // MATCH 0x639b18 _ZN21CDailyChallengeScreen6UninitEv
 // MATCH 0x639d44 _ZN21CDailyChallengeScreen4vf18ERK9STimeStep
 // MATCH 0x639df8 _ZN21CDailyChallengeScreen15UpdateFixedStepERKf
+// MATCH 0x63a730 _ZN21CDailyChallengeScreen4OpenEv
+// MATCH 0x63a998 _ZN21CDailyChallengeScreen5ShakeEv
 // MATCH 0x63aa80 _ZN21CDailyChallengeScreen4vf19Ev
 // MATCH 0x63ad00 _ZN21CDailyChallengeScreen4vf10Ev
 // MATCH 0x63adc8 _ZN21CDailyChallengeScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
@@ -33,6 +35,7 @@
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 #include "menu.h"
 #include "string_helper.h"
+#include <boost/random/linear_congruential.hpp>
 #include "main_menu.h"
 
 void SetScissor(float x, float y, float width, float height);  // 0x8299ac, names are guesses
@@ -62,11 +65,14 @@ public:
   virtual void On(CMonkeyMoneyUpdated *event, bool *stop);      // 0x63c738
 
   void Open();                                     // 0x63a730, the names from here on are guesses
-  void ShowMap();                                  // 0x63a998
+  void Shake();                                    // 0x63a998, the wheel
+  void PickMap();                                  // 0x638930
+  void FillWheel();                                // 0x638fe8
+  void StartConfetti();                            // 0x63d588
   void CloseMenu(int how);                         // 0x63b570
   void Play();                                     // 0x63bfa0
 
-  int seed;                                        // +0x208
+  boost::random::minstd_rand rng;                            // +0x208
   unsigned day;                                    // +0x20c
   bool done;                                       // +0x210
   int difficulty;                                  // +0x214
@@ -79,7 +85,7 @@ public:
   int state;                                       // +0x258
   float timer;                                     // +0x25c
   bool iconShown;                                  // +0x260
-  int unknown264;
+  int spins;
   unsigned respinCost;                             // +0x268
   std::vector<SWheelEntry> entries[5];               // +0x270, probably one per difficulty
   void *unknown2e8;
@@ -111,8 +117,8 @@ template <class T> static void Delete(T *&p) {
 }
 
 CDailyChallengeScreen::CDailyChallengeScreen(CGameSystemPointers *systems)
-    : CBloonsBaseScreen("DailyChallengeScreen", systems), seed(1), day(0), done(false), unknown250(false), state(0), timer(0),
-      iconShown(false), unknown264(0), respinCost(150), unknown2e8(0), root(0), wheelBack(0), door(0), question(0), spin(0), wheel(0), ring(0),
+    : CBloonsBaseScreen("DailyChallengeScreen", systems), day(0), done(false), unknown250(false), state(0), timer(0),
+      iconShown(false), spins(0), respinCost(150), unknown2e8(0), root(0), wheelBack(0), door(0), question(0), spin(0), wheel(0), ring(0),
       moneyIcon(0), unknown348(0), unknown370(0), transition(-1), transition2(-1) {
   unknown350 = unknown358 = unknown360 = unknown368 = 0;
   homeButton = 0;
@@ -199,6 +205,57 @@ void CDailyChallengeScreen::vf10() {
   OnButton(homeButton, event);
 }
 
+void CDailyChallengeScreen::Open() {
+  day = time(0);
+  spins++;
+  rng.seed(day);
+  time_t now = time(0);
+  tm *local = localtime(&now);
+  local->tm_sec = 0;
+  local->tm_min = 0;
+  local->tm_hour = 0;
+  local->tm_mday++;
+  CPlayerProfile *profile = systems->profile;
+  profile->challengeTime = mktime(local);
+  switch (difficulty) {
+  case 0:
+    systems->profile->challengeSeedEasy = day;
+    systems->profile->challengeSpinsEasy = spins;
+    break;
+  case 1:
+    systems->profile->challengeSeedMedium = day;
+    systems->profile->challengeSpinsMedium = spins;
+    break;
+  case 2:
+    systems->profile->challengeSeedHard = day;
+    systems->profile->challengeSpinsHard = spins;
+    break;
+  case 3:
+    systems->profile->challengeSeedImpoppable = day;
+    systems->profile->challengeSpinsImpoppable = spins;
+    break;
+  }
+  systems->profile->SaveTo(files, true, true);
+  startButton->SetText(loc->GetText(0x163, 0));
+  if (moneyIcon) moneyIcon->visible = false;
+  spin->visible = true;
+  spin->timeline->Loop(false);
+  wheel->timeline->Loop(true);
+  C_GameSFXManager::Instance()->Play(C_GameSFXManager::Instance()->Find("CHALLENGE_SPIN"));
+  state = 1;
+  PickMap();
+  FillWheel();
+}
+
+void CDailyChallengeScreen::Shake() {
+  transition = systems->sequencer->Create(0, 1, 0.05f, 2, 0, true);
+  systems->sequencer->AddStep(transition, 1, -1, 0.1f, 3);
+  systems->sequencer->AddStep(transition, -1, 0.5f, 0.075f, 3);
+  systems->sequencer->AddStep(transition, 0.5f, -0.5f, 0.05f, 3);
+  systems->sequencer->AddStep(transition, -0.5f, 0, 0.025f, 1);
+  StartConfetti();
+}
+
 void CDailyChallengeScreen::UpdateFixedStep(const float &dt) {
   CBloonsBaseScreen::UpdateFixedStep(dt);
   if (homeButton) homeButton->Update(dt);
@@ -246,7 +303,7 @@ void CDailyChallengeScreen::UpdateFixedStep(const float &dt) {
       title->SetColour(mapColour, 0);
       C_GameSFXManager::Instance()->Play(C_GameSFXManager::Instance()->Find("CHALLENGE_STOP"));
       C_GameSFXManager::Instance()->Play(C_GameSFXManager::Instance()->Find("CHALLENGE_OPEN"));
-      ShowMap();
+      Shake();
       door->timeline->Play(true);
       state = 2;
       timer = 0;
