@@ -78,6 +78,8 @@ public:
       }
     }
   }
+  void OnRoundEnded(int round, int count);                                            // 0x76f78c
+  bool PaysInterest() const;                                                          // 0x76fd00, a guess
   void LoadSounds();                                                                  // 0x76fab0
   void PlayUpgradeSound();                                                            // 0x76fc28
   void ClearPassive();                                                                // 0x76ddd8

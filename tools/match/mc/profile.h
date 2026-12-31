@@ -322,6 +322,7 @@ public:
   std::vector<int> seenKnowledge;  // +0xaf8
   std::vector<ObfuscatedInt> wildCards;  // +0xb10
   bool knowledgeCards[26][4];     // +0xb28
+  void AddPacks(int kind, int n) { packs[kind] += n; }
   ObfuscatedInt packs[3];         // +0xb90, Monkey Knowledge packs: normal, ancient, wild card
   unsigned packQualitySeed, ancientPackQualitySeed;  // +0xbc0
   unsigned packTypeSeed, ancientPackTypeSeed, wildCardPackSeed, bountySeed;

@@ -275,7 +275,7 @@ bool CGameProfile::Load(bool withTowers) {
               t->worth = spent;
               t->unknown127 = canUpgrade;
               t->unknown125 = canBeSold;
-              t->unknown174 = age;
+              t->roundsLived = age;
               if (limited) t->duration = timeLeft;
               if (colour != CColour(255, 255, 255, 255)) t->SetColour(CColour(colour));
               if ((t->targetMode == 0x80 || t->targetMode == 0x40) && !targetPosition.empty()) {

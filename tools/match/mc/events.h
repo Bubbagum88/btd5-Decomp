@@ -128,6 +128,13 @@ public:
   CTipPopupEvent(int k, int t) : CPopupEvent(k), tip(t) {}
   int tip;                    // +0xc
 };
+struct ContestedMilestone;
+class CCTMilestoneRewardPopupEvent : public CPopupEvent {
+public:
+  CCTMilestoneRewardPopupEvent(const ContestedMilestone *m, const ContestedMilestone *n) : CPopupEvent(7), milestone(m), next(n) {}
+  const ContestedMilestone *milestone;  // +0x10
+  const ContestedMilestone *next;       // null after the last one
+};
 class CLostGameEvent : public IEvent {
 public:
   CLostGameEvent(int a, int b, int c, int d, int e) : unknown8(a), unknownc(b), unknown10(c), unknown14(d), unknown18(e) {}

@@ -55,7 +55,7 @@ void CCreateTowerTask::Fire(CBloon *bloon, CVec2 at, CVec2 direction) {
       hud->OpenTowerSelection();
       screen = dynamic_cast<CTowerSelectionScreen *>(systems->screens->Find("TowerSelectionScreen"));
     }
-    screen->Place(0x200000, "engineer_icon", CVec2(x, y));
+    screen->Place(0x200000, CVec2(x, y), "engineer_icon");
   } else {
     CTowerFactory *factory = s->towerTypes;
     CTowerManager *towers = s->towers;

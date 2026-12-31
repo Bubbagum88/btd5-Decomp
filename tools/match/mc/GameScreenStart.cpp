@@ -7,6 +7,9 @@
 // MATCH 0xad96d8 _ZN11CGameScreen7OpenHudERK17SGameScreenPacket
 // MATCH 0xad979c _ZN11CGameScreen10StartMusicEv
 // MATCH 0xad80e4 _ZN11CGameScreen9ResetGameEv
+// MATCH 0xad98d4 _ZN11CGameScreen6UninitEv
+// NEAR  0xae1c4c _ZN11CGameScreen11HandleEventEP16CRoundEndedEventRb
+// MATCH 0xada2c8 _Z14StartCityMusicv
 // MATCH 0xada138 _Z10ReportPopsP10CAnalyticsPK13CBloonFactoryPKi
 // MATCH 0xadcbf4 _Z9MakeRulesR16CGameRuleFactoryRKNSt6__ndk13mapINS1_12basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEN11json_spirit10Value_implINS9_10Config_mapIS8_EEEENS1_4lessIS8_EENS6_INS1_4pairIKS8_SD_EEEEEERS8_
 // MATCH 0xae34a4 _ZN11CGameScreen11HandleEventEP18CRoundStartedEventRb
@@ -53,13 +56,19 @@ public:
   class CRound *spawner;                           // +0x8
   char pad10[0x40];
   ObfuscatedInt round;                             // +0x50
-  char pad60[8];
+  int spawnCount;                                  // +0x60
+  float duration;
   bool running;                                    // +0x68
 };
+extern const char *const kGameTypeNames[] __attribute__((visibility("hidden")));  // 0x152af98: Standard, Random, Special
+void Unknownb88cd0(int a);
+extern __attribute__((visibility("default"))) const char *const kMilestoneEvent;  // 0x14ea320: "bmc_ct_milestones"
 class CMusic {
 public:
   static CMusic *Get();                            // 0x7402f0
   void Play(std::string name);                     // 0x740a14
+  char pad0[0x54];
+  float volume;                                    // +0x54
 };
 class CBattleGoals {
 public:
@@ -72,7 +81,7 @@ struct SharedRandom {
   unsigned seed;
 };
 extern SharedRandom sharedRandom __attribute__((visibility("default")));
-extern bool shownTips;                            // 0x166f528, a guess
+extern bool leftWithoutTowers;                            // 0x166f528, a guess
 unsigned FlagIndex(unsigned flag);                 // 0xca60b0
 void ResetBattle(BattleSystems *systems);          // 0x6a1a60
 
@@ -89,10 +98,11 @@ public:
   virtual void v13(); virtual void v14(); virtual void v15(); virtual void v16(); virtual void v17();
   virtual SUserData GetUser();                     // slot 18
 };
-class CParticles {
+class CTransitions {
 public:
   void Start(int effect, bool loops, bool unknown3, float a, float b, bool unknown4, bool unknown5, float speed);  // 0xc9590c
   void Stop(int effect);                           // 0xc9521c
+  void DeleteTransition(int effect);               // 0xc95a84
   void Clear(int effect);                          // 0xc95120
 };
 class CAnalytics {
@@ -100,13 +110,6 @@ public:
   void Count(const std::string &what, int count, bool unknown);  // 0x6aabbc
 };
 
-class CFastForwardUpdated : public IEvent {
-public:
-  CFastForwardUpdated(bool a, bool b, bool c) : on(a), wanted(b), allowed(c) {}
-  bool on;                                         // +0x8
-  bool wanted;                                     // +0x9, starts with the next round
-  bool allowed;                                    // +0xa, not in Apopalypse
-};
 struct SGameHudData : public IScreenData {
   SGameHudData(CGameScreen *s, const SGameScreenPacket &p) : screen(s), packet(p) {}
   CGameScreen *screen;
@@ -282,7 +285,7 @@ void CGameScreen::ResetGame() {
   Rounds()->SetRound(0);
   OpenHud(packet);
   StartMusic();
-  shownTips = false;
+  leftWithoutTowers = false;
   over = false;
   profile->paused = false;
   for (unsigned i = 0; i < objects.size(); ++i)
@@ -295,10 +298,10 @@ void CGameScreen::ResetGame() {
     }
     emitters.pop_back();
   }
-  particles->Start(effect, true, false, 0, 1, false, true, Lerp(1.f, 2.f, RandomUnit()));
-  particles->Stop(effect);
-  particles->Clear(effect);
-  popups &= ~1u;
+  transitions->Start(effect, true, false, 0, 1, false, true, Lerp(1.f, 2.f, RandomUnit()));
+  transitions->Stop(effect);
+  transitions->Clear(effect);
+  unknown75c &= ~1u;
   if (!packet.contested && Game()->cityManager->attack.source != 1 && Game()->cityManager->attack.source != 2) {
     ++Game()->profile->battles;
     Game()->profile->Save(0);
@@ -318,7 +321,7 @@ void CGameScreen::HandleEvent(CRoundStartedEvent *event, bool &stop) {
     speed = 4;
     systems->events->Send(new CFastForwardUpdated(true, false, packet.gameMode != 1));
   }
-  popups &= ~1u;
+  unknown75c &= ~1u;
   profile->startRound.Set(Game()->rounds->round.Get());
   livesTimer = systems->rules->loseLivesGracePeriod + systems->rules->loseLivesTimer;
   if (Game()->rounds->round.Get() == systems->rules->targetRound) Game()->goals->OnTargetRound();
@@ -399,5 +402,170 @@ void CGameScreen::HandleEvent(CBloonPoppedEvent *event, bool &stop) {
     systems->events->Send(new CFastForwardUpdated(false, wasFast, packet.gameMode != 1));
     CBaseScreen *hud = screens->Find("GameHudScreen");
     hud->flags |= 0x28;
+  }
+}
+
+void StartCityMusic();
+void CGameScreen::Uninit() {
+  Logger::Get().Log("Game/Screens/Generic/Game/GameScreen.cpp", __PRETTY_FUNCTION__, 0x2ae, "TRACING: Uninit Game Screen");
+  std::map<std::string, std::string> details;
+  // The name and the value are the wrong way round in the original.
+  details.insert(std::pair<std::string, std::string>(StringHelper::Format<unsigned>("%d", Game()->profile->CurrentCity().level.Get()), "Rank"));
+  details.insert(std::pair<std::string, std::string>(packet.track, "Map"));
+  details.insert(std::pair<std::string, std::string>(kGameTypeNames[static_cast<unsigned>(systems->mode->unknown70)], "Game Type"));
+  Reporter::Get()->SendDetails("Play", details);
+  CBloonsBaseScreen::Uninit();
+  ReportPops(Game()->analytics, systems->bloonTypes, profile->counts110);
+  ResetBattle(systems);
+  systems->profile->Save(0);
+  transitions->DeleteTransition(effect);
+  if (frame) { delete frame; frame = 0; }
+  if (map) { delete map; map = 0; }
+  if (rules) { delete rules; rules = 0; }
+  if (setup) { delete setup; setup = 0; }
+  for (unsigned i = 0; i < emitters.size(); ++i) {
+    if (emitters[i]) { delete emitters[i]; emitters[i] = 0; }
+  }
+  emitters.clear();
+  if (unknown730) { delete unknown730; unknown730 = 0; }
+  if (unknown738) { delete unknown738; unknown738 = 0; }
+  if (unknown768) { delete unknown768; unknown768 = 0; }
+  if (bossDeath) { delete bossDeath; bossDeath = 0; }
+  if (unknown6c0) { delete unknown6c0; unknown6c0 = 0; }
+  if (bossDeathSprite) { delete bossDeathSprite; bossDeathSprite = 0; }
+  if (targetMark) { delete targetMark; targetMark = 0; }
+  StartCityMusic();
+  if (unknown6e8.size() > 0) {
+    for (size_t i = 0; i < unknown6e8.size(); ++i) {
+      if (unknown6e8[i]) { delete unknown6e8[i]; unknown6e8.at(i) = 0; }
+    }
+    unknown6e8.clear();
+  }
+  Unknownb88cd0(1);
+  systems->mode = 0;
+  systems->track = 0;
+}
+
+void StartCityMusic() {
+  CMusic::Get()->volume = 1;
+  CMusic::Get()->Play("MCity_Map.mp3");
+  C_GameSFXManager::Get()->SetUnknown(1, true);
+}
+
+void CGameScreen::HandleEvent(CRoundEndedEvent *event, bool &stop) {
+  roundRuns = false;
+  if (over) return;
+  if (packet.gameMode != 1 && !wasFast) {
+    speed = 1;
+    SendSpeed(false);
+  }
+  if (packet.contested) {
+    if (Rounds()->round.Get() == packet.contestedRounds) systems->events->Send(new CTipPopupEvent(9, 0x80000));
+    if (Game()->contested->GetEventName() == kMilestoneEvent) {
+      for (int i = 0; i < (int)Game()->contested->milestones.size(); ++i) {
+        const ContestedMilestone &m = Game()->contested->milestones[i];
+        int round = Rounds()->round.Get();
+        unsigned long &last = systems->profile->CurrentCity().territoryMilestone.second;
+        if (round >= m.round && m.round > (int)last) {
+          last = m.round;
+          if (m.bloonstones > 0) systems->profile->AddBloonstones(m.bloonstones);
+          if (m.cash > 0) systems->profile->CurrentCity().AddCash(m.cash);
+          if (m.bonusSpins > 0) systems->profile->bonusSpins += m.bonusSpins;
+          if (m.redHotSpikes > 0) systems->profile->redHotSpikes += m.redHotSpikes;
+          if (m.towerBoosts > 0) systems->profile->towerBoosts += m.towerBoosts;
+          if (m.crates > 0) systems->profile->crates += m.crates;
+          if (systems->profile->CityLevel() >= 12) {
+            if (m.packs > 0) systems->profile->AddPacks(0, m.packs);
+            if (m.ancientPacks > 0) systems->profile->AddPacks(1, m.ancientPacks);
+            if (m.wildCardPacks > 0) systems->profile->AddPacks(2, m.wildCardPacks);
+          }
+          systems->profile->CurrentCity().territoryReward = i;
+          systems->profile->Save(0);
+          const ContestedMilestone *next = i + 1 < (int)Game()->contested->milestones.size() ? &Game()->contested->milestones[i + 1] : 0;
+          popups.Push(new CCTMilestoneRewardPopupEvent(&m, next));
+          wasFast = false;
+          systems->events->Send(new CFastForwardUpdated(fast, wasFast, packet.gameMode != 1));
+        }
+      }
+    }
+  }
+  int lifespan = systems->rules->towerLifespan;
+  if (lifespan != -1) {
+    std::vector<CBaseTower *> towers = systems->towers->objects;
+    size_t n = towers.size();
+    for (size_t i = 0; i < n; ++i) {
+      CBaseTower *t = towers[i];
+      if (++t->roundsLived >= lifespan) {
+        ShowSmoke(t);
+        t->removed = true;
+      }
+    }
+  }
+  int every = systems->rules->consumeMostExpensiveTowerRounds;
+  if (every != -1 && event->round % every == 0) {
+    std::vector<CBaseTower *> towers = systems->towers->objects;
+    CBaseTower *most = 0;
+    unsigned worth = 0;
+    size_t n = towers.size();
+    for (size_t i = 0; i < n; ++i) {
+      CBaseTower *t = towers[i];
+      std::string name = systems->towerTypes->Name(0, t->type);
+      if (name != "WizardLord" && t->GetWorth() > worth) {
+        worth = t->GetWorth();
+        most = t;
+      }
+    }
+    if (most) {
+      ShowSmoke(most);
+      most->removed = true;
+    } else {
+      leftWithoutTowers = true;
+      systems->events->Send(new CLostGameEvent(6, 1, profile->health.Get(), profile->unknown8c.Get(), profile->startRound.Get()));
+    }
+  }
+  {
+    std::vector<CBaseTower *> towers = systems->towers->objects;
+    size_t n = towers.size();
+    for (size_t i = 0; i < n; ++i) {
+      CBaseTower *t = towers[i];
+      // Broken towers of the map come back in this round.
+      unsigned long unlock = t->roundToUnlock;
+      if (unlock && Rounds()->round.Get() >= (int)unlock) {
+        t->removed = true;
+        ShowSmoke(t);
+        systems->mode->AddPlaced(t->GetPosition());
+        CTowerSelectionScreen *selection;
+        if (GameSettings::Get()->unknown40 == 1) {
+          selection = static_cast<CTowerSelectionScreen *>(Find("TowerSelectionScreen"));
+        } else {
+          CGameHudScreen *hud = dynamic_cast<CGameHudScreen *>(screens->Find("GameHudScreen"));
+          hud->OpenTowerSelection();
+          selection = static_cast<CTowerSelectionScreen *>(Find("TowerSelectionScreen"));
+        }
+        selection->Place(0x200000, t->GetPosition(), "engineer_icon");
+      }
+    }
+  }
+  if (systems->rules->towersAutoUpgrade) {
+    std::vector<CBaseTower *> towers = systems->towers->objects;
+    size_t n = towers.size();
+    for (size_t i = 0; i < n; ++i) {
+      CBaseTower *t = towers[i];
+      if (t->noUpgrades) continue;
+      int levels[2] = {t->GetUpgrades(0), t->GetUpgrades(1)};
+      int path;
+      if (levels[0] != 4 && levels[1] != 4) path = levels[0] < levels[1];
+      else path = levels[0] > levels[1];
+      if (levels[path] < 4 && (levels[path] < 2 || levels[1 - path] < 3)) systems->towers->Upgrade(t, path, false);
+    }
+  }
+  profile->health.Set(profile->health.Get());
+  int health = profile->health.Get();
+  systems->towers->OnRoundEnded(event->round, Rounds()->spawnCount);
+  if (Rounds()->round.Get() < systems->rules->targetRound && rules->canEarnMoney)
+    profile->AddMoney(event->round + systems->rules->moneyPerRound + 99);
+  if (systems->towers->PaysInterest()) {
+    double cash = systems->rules->GetRoundEndCash(profile->money.Get());
+    if (cash > 0) profile->AddMoney(cash);
   }
 }

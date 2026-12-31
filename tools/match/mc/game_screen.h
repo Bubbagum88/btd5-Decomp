@@ -32,6 +32,7 @@ struct ScreenChange {
 class CBaseScreen {
 public:
   virtual ~CBaseScreen();
+  CBaseScreen *Find(const std::string &name);  // 0xb70f98
   void Close(CBaseScreen *screen);    // 0xb710b4
   void Open(CBaseScreen *screen, const IScreenData &data, const ScreenChange &change, float time);  // 0xb71388
 
@@ -39,11 +40,24 @@ public:
   char pad10[0x28];
   class CScreenManager *screens;      // +0x38
   char pad40[0x10];
-  class CParticles *particles;        // +0x50
+  class CTransitions *transitions;       // +0x50
   char pad58[8];
   class CUserService *user;           // +0x60
   char pad68[0xa8];
   unsigned flags;                     // +0x110
+  char pad114[0x44];
+};
+class CBloonsBaseScreen : public CBaseScreen {
+public:
+  virtual void Uninit();
+  BattleSystems *systems;             // +0x158
+};
+class CFastForwardUpdated : public IEvent {
+public:
+  CFastForwardUpdated(bool a, bool b, bool c) : on(a), wanted(b), allowed(c) {}
+  bool on;                                         // +0x8
+  bool wanted;                                     // +0x9, starts with the next round
+  bool allowed;                                    // +0xa, not in Apopalypse
 };
 class CBloonPoppedEvent;
 class CRoundStartedEvent;
@@ -54,13 +68,37 @@ public:
   void *unknownc8;
   bool shown;                         // +0xd0
 };
-class CGameScreen : public CBaseScreen {
+// Popups that wait for the end of the round, by importance.
+class CPopupQueue {
+public:
+  virtual ~CPopupQueue();
+  virtual void vf2();
+  virtual void vf3();
+  virtual bool IsBefore(unsigned a, unsigned b);  // slot 4
+  void Push(class CPopupEvent *event) {
+    items.push_back(std::make_pair(event, ++count));
+    unsigned i = items.size() - 1;
+    while (i) {
+      unsigned parent = (i - 1) / 2;
+      if (!IsBefore(i, parent)) break;
+      std::swap(items[i], items[parent]);
+      i = parent;
+    }
+  }
+  std::vector<std::pair<class CPopupEvent *, unsigned long> > items;  // +0x8
+  char pad20[0x20];
+  unsigned long count;                // +0x40
+};
+class CGameScreen : public CBloonsBaseScreen {
 public:
   virtual ~CGameScreen();
   virtual void HandleEvent(CBloonPoppedEvent *event, bool &stop);   // 0xae3968, its slot isn't traced
   virtual void HandleEvent(CRoundStartedEvent *event, bool &stop);  // 0xae34a4
   virtual void HandleEvent(CRoundEndedEvent *event, bool &stop);    // 0xae1c4c
 
+  virtual void Uninit();              // 0xad98d4
+  void ShowSmoke(CBaseTower *t);      // 0xae19f4
+  void SendSpeed(bool on) { systems->events->Send(new CFastForwardUpdated(on, wasFast, packet.gameMode != 1)); }
   void ResetGame();                   // 0xad80e4
   void LoadMap(std::string name, int unknown, bool resumed, bool reversed);  // 0xad8b54
   void SetupGameRules(const SGameScreenPacket &packet);  // 0xad8f08
@@ -72,8 +110,6 @@ public:
 
   RoundManager *Rounds() const { return reinterpret_cast<RoundManager *>(systems->rounds); }
 
-  char pad118[0x40];
-  BattleSystems *systems;             // +0x158
   char pad160[0x370];
   bool ready;                         // +0x4d0
   bool reversed;                      // +0x4d1
@@ -102,19 +138,22 @@ public:
   char pad6a8[8];
   CBloon *target;                     // +0x6b0
   CCompoundSprite *bossDeath;         // +0x6b8
-  char pad6c0[8];
+  CCompoundSprite *unknown6c0;
   CCompoundSprite *bossDeathSprite;   // +0x6c8
   char pad6d0[8];
   CTargetMark *targetMark;            // +0x6d8
   int pad6e0;
   unsigned bossType;                  // +0x6e4
-  char pad6e8[0x18];
+  std::vector<CBasePositionableObject *> unknown6e8;
   std::vector<CBasePositionableObject *> objects;  // +0x700
   std::vector<class CParticleEmitter *> emitters;  // +0x718
-  char pad730[0x28];
+  CBasePositionableObject *unknown730, *unknown738;
+  char pad740[0x18];
   int effect;                         // +0x758
-  unsigned popups;                    // +0x75c
+  unsigned unknown75c;                // +0x75c, flags
   CBaseTower *crateTower;             // +0x760, builds what the player gets from supply crates
+  CBasePositionableObject *unknown768;
+  CPopupQueue popups;                 // +0x770
 };
 class CGameHudScreen : public CBaseScreen {
 public:
@@ -175,12 +214,9 @@ public:
   virtual void vf25();
   virtual void vf26();
   virtual void vf27();
-  virtual void Place(int type, const std::string &icon, CVec2 at);  // slot 28
+  virtual void Place(int type, CVec2 at, const std::string &icon);  // slot 28
 };
-class CScreenManager {
-public:
-  CBaseScreen *Find(const std::string &name);      // 0xb70f98
-};
+class CScreenManager : public CBaseScreen {};
 struct GameSettings {
   static GameSettings *Get();                      // 0xbbfe2c
   int width, height;

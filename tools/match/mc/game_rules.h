@@ -95,6 +95,7 @@ public:
   float BloonHealthMultiplier(unsigned bloon, int round) const;
   void AddTowerCostModifier(TowerId id, float scale);
   void AddRoundEndCashBoost(float v);
+  double GetRoundEndCash(double money) const;                       // 0x859b98, parameter guessed
   void AddUpgradeCostModifier(TowerId id, CostModifier m);
 
   float PriceMultiplier(TowerId id) const {
@@ -126,7 +127,11 @@ public:
   float sellPriceScale;        // +0x10
   float speedBonusScale;       // +0x14
   float speedMultiplier;       // +0x18
-  char pad1c[0x14];
+  char pad1c[4];
+  int towerLifespan;           // +0x20, rounds, -1 = no limit
+  int consumeMostExpensiveTowerRounds;  // +0x24, -1 = never
+  int moneyPerRound;           // +0x28
+  bool towersAutoUpgrade;      // +0x2c
   int loseLivesGracePeriod, loseLivesTimer;  // +0x30
   char pad38[0x18];
   unsigned camoBloons;         // +0x50, these bloons are always camo

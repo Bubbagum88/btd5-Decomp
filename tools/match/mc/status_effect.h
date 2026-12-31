@@ -323,7 +323,7 @@ public:
   bool removed;                       // +0x16b
   bool firesAndGoes;                  // +0x16c, FireWeaponsAndDestroy
   int popsToGo;                       // +0x170, DestroyAfterPops, not above 0 = stays
-  int unknown174;
+  int roundsLived;                    //
   int upgrades[2];                    // +0x178, left and right path
   unsigned upgrading;                 // +0x180, path of the upgrade that is being bought
   ObfuscatedUInt worth;               // +0x184, what was paid

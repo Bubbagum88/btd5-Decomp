@@ -58,6 +58,7 @@ public:
   int counts110[20];               // +0x110
   std::vector<std::string> unknown160;
   bool paused;                     // +0x178
+  void AddPlaced(CVec2 at) { placed.push_back(at); }
   std::vector<CVec2> placed;        // +0x180, where the player puts towers that a tower makes
   bool unknown198, unknown199;
   CTowerPool pool;                 // +0x1a0

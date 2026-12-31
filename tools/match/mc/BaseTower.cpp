@@ -69,7 +69,7 @@ CBaseTower::CBaseTower()
       unknown126(false), unknown127(true), canSpot(true), spotter(0), unknown138(true), timer(0), sprite(0),
       colour(0xff, 0xff, 0xff, 0xff), rangeColour(0, 0, 0, 0x40), shownRange(35), playing(false),
       skipsFirstFrame(false), keepsFrame(false), animationSlot(-1), animatesParts(false), weaponsOnTop(false),
-      confirmsUpgrade(false), removed(false), firesAndGoes(false), popsToGo(-1), unknown174(0), upgrading(0), worth(0),
+      confirmsUpgrade(false), removed(false), firesAndGoes(false), popsToGo(-1), roundsLived(0), upgrading(0), worth(0),
       changed(false), inWater(false), ground(true, false), ignoredByOthers(false), canStack(false), roundToUnlock(0), eatenByBoss(false), eatRadius(0),
       isRound(true), radius(20), width(0), height(0), isPreview(false), turns(false),
       aim(CVec2(GetScreenSize().width * 0.5f, GetScreenSize().height * 0.5f)), trackPlace(-1, -1), firesFromTarget(false),

@@ -106,6 +106,11 @@ struct ContestedAttack {
   char pad3c[0x14];
 };
 // The tile of a contested territory.
+// What beating a round of a contested territory pays, once.
+struct ContestedMilestone {
+  int round, cash, bloonstones, bonusSpins, redHotSpikes, towerBoosts, crates;
+  int packs, ancientPacks, wildCardPacks;  // +0x1c, Monkey Knowledge packs, from city level 12
+};
 class CContestedTerritoriesManager {
 public:
   int GetRoundsToBeat() const;                        // 0x732bc0
@@ -116,6 +121,7 @@ public:
   void Save();                                        // 0x7350b4
   template <class A> void Serialize(A &a, A &);
   std::string GetTrack() const { return track; }
+  std::string GetEventName() const { return eventName; }
 
   GameSystems *systems;
   char pad8[0x10];
@@ -126,6 +132,9 @@ public:
   char pad6c[0x3c];
   std::vector<ContestedAttack> attacks;  // +0xa8
   int bestAttack;                   // +0xc0, -1 = none
-  char padc4[0x54];
+  char padc4[0x1c];
+  std::vector<ContestedMilestone> milestones;  // +0xe0
+  char padf8[8];
+  std::string eventName;            // +0x100
   json_spirit::mObject rounds;      // +0x118
 };
