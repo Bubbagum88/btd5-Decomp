@@ -14,5 +14,6 @@ public:
   static const CColour kWhite;                   // 0xb8521c
   static const CColour kReward;                  // 0xb8522c, 94 214 0
   static const CColour kGrey;                    // 0xb85230, 175 175 175
+  static const CColour kOff;                     // 0xb85234
   unsigned char r, g, b, a;
 };

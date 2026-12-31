@@ -26,7 +26,7 @@
 // MATCH 0x65b2e0 _ZN15CGameModeScreen10ShowAddonsEii
 // MATCH 0x65b438 _ZN15CGameModeScreen4vf18Ev
 // MATCH 0x65b43c _ZN15CGameModeScreen4vf10Ev
-// NEAR  0x65b494 _ZN15CGameModeScreen11BuildPacketEii
+// MATCH 0x65b494 _ZN15CGameModeScreen11BuildPacketEii
 // NEAR  0x65c440 _ZN15CGameModeScreen15GetExtremeMoneyEi
 // NEAR  0x65c670 _ZN15CGameModeScreen13OnChildClosedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
 // MATCH 0x65c7c8 _ZN26SGameModeAddonScreenPacketD0Ev
@@ -62,14 +62,6 @@ struct SGameModeScreenPacket : public IScreenData {
   int masteryLevel;                                // +0x24
   SMapEvent preferredMonkey, monkeyTeam;           // +0x28
 };
-// For the panel with the add-ons, which starts the game.
-struct SGameModeAddonScreenPacket : public IScreenData {
-  virtual ~SGameModeAddonScreenPacket() {}         // 0x65c7c8
-  SGameScreenPacket *packet;
-  bool extreme, coop, mastery;
-  int masteryLevel;
-};
-
 class CGameModeScreen : public CPopupScreenBase {
 public:
   enum EMode { NORMAL, APOPALYPSE, DEFLATION, SANDBOX };
@@ -90,11 +82,6 @@ public:
   CMainButton *CreateButtonForGameMode(std::string name, std::string sheet, std::string icon, std::string text, bool showMoney,
                                        uint32 money, uint32 reward, Vec2 at);  // 0x657040
   std::string GetMoneyText(int money, bool dollar);  // 0x657950
-  void AddIcon(CTextObject *text, Vec2 at, const std::string &sheet, const std::string &name) {
-    CSprite *icon = new CSprite(at, textures->GetSpriteInfoPtr(sheet, name), false);
-    icon->SetAnchor(2, 0);
-    icon->SetParent(text);
-  }
   void UpdateSandbox();                            // 0x657c70
   void PlayUnlock(CMainButton *button);            // 0x657dd4
   void UpdateRewards();                            // 0x659cc8
@@ -284,7 +271,7 @@ void CGameModeScreen::Init(IScreenData *data) {
     text->SetPosition(Vec2(0, 27));
     text->SetParent(extremeText);
     text->Layout();
-    AddIcon(text, RoundHalfUp(Vec2(-text->halfWidth, 0)), "map_select", "money_icon");
+    AddIcon(text, RoundHalfUp(Vec2(-text->halfWidth, 0)), "map_select", "money_icon", 2, 0);
     CTextObject *hint = new CTextObject(Vec2(0, 0), small, loc->GetText(0x1f0, 0));
     hint->SetColour(CColour::kBlue, 0);
     hint->SetPosition(Vec2(0, 41));
@@ -537,10 +524,10 @@ SGameScreenPacket *CGameModeScreen::BuildPacket(int difficulty, int mode) {
   packet->unknown8 = difficulty;
   packet->kind = mode;
   packet->track = track;
-  packet->unknowna1 = false;
-  packet->unknowna2 = false;
-  packet->unknowna4 = mastery;
-  packet->unknowna8 = masteryLevel;
+  packet->fastTrack = false;
+  packet->reverse = false;
+  packet->mastery = mastery;
+  packet->masteryLevel = masteryLevel;
 
   unsigned long now = CServerTime::Get()->Now();
   CSpecialEvents::SpecialEvent *running = CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kCollectible, now);
@@ -558,7 +545,7 @@ SGameScreenPacket *CGameModeScreen::BuildPacket(int difficulty, int mode) {
     std::string id = hunt->id;
     int day = systems->profile->huntCount;
     unsigned long next = systems->profile->nextHunt;
-    if (hunt->IsRewardAvailableForMap(track, day) && next < now) {
+    if ((next < now) & hunt->IsRewardAvailableForMap(track, day)) {
       packet->unknowne4 = systems->bloonFactory->names.Find(0, hunt->bloonType);
       int round = RandomBelow(hunt->roundMax, hunt->roundMin) + hunt->roundMin;
       packet->unknowne8 = round;

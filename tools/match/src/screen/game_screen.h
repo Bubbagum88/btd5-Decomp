@@ -858,8 +858,9 @@ public:
   char pad0[0x28];
   size_t rank;                                   // +0x28
   char pad30[0x19c - 0x30];
-  bool sandbox;                                  // +0x19c, bought
-  char pad19d[0x228 - 0x19d];
+  bool sandbox, fastTrack;                       // +0x19c, bought
+  bool fastTrackOn, reverseOn, classicOn;        // +0x19e, as they were chosen last
+  char pad1a1[0x228 - 0x1a1];
   unsigned long monkeyMoney;                     // +0x228
   char pad230[0x298 - 0x230];
   unsigned long unknown298;                      // +0x298, bits
@@ -1180,9 +1181,15 @@ public:
 class CBaseButton {
 public:
   virtual ~CBaseButton();
+#define V(n) virtual void button##n();
+  V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15)
+#undef V
+  virtual void SetDisabled(bool off);  // slot 16, name is a guess
   char pad8[0x80 - 0x8];
   std::string name;  // +0x80
-  char pad98[0x108 - 0x98];
+  char pad98[0xec - 0x98];
+  bool unknownec, unknowned;  // +0xec
+  char padee[0x108 - 0xee];
 };
 struct SButtonEvent {
   SButtonEvent();                              // 0x756be8
@@ -1227,8 +1234,8 @@ struct SGameScreenPacket : public IScreenData {
   std::string unknown28, unknown40, unknown58;
   std::vector<std::string> modes;       // +0x70, files in GameModeDefinitions
   std::string track;                    // +0x88
-  bool unknowna0, unknowna1, unknowna2, unknowna3, unknowna4;
-  int unknowna8, unknownac;
+  bool unknowna0, fastTrack, reverse, classic, mastery;
+  int masteryLevel, unknownac;
   std::string unknownb0, unknownc8;
   int unknowne0, unknowne4, unknowne8, unknownec;
   std::pair<float, float> drop;        // +0xf0, Monkey Money of the bloon hunt, least and most

@@ -23,7 +23,8 @@ public:
   virtual void SetPosition(Vec2 at);             // slot 11
   virtual void SetPosition(float x, float y);    // slot 12
   virtual void SetX(float x);                    // slot 13
-  V(14) V(15)
+  virtual void SetY(float y);                    // slot 14
+  V(15)
   virtual void DrawParts(int layer);             // slot 16, name is a guess
   V(17) V(18) V(19) V(20) V(21)
   virtual void SetScale(float x, float y);       // slot 22
@@ -31,7 +32,9 @@ public:
   V(24)
   virtual void SetAngle(float a);                // slot 25
   virtual void SetSize(Vec2 size);               // slot 26
-  V(27) V(28) V(29) V(30)
+  V(27) V(28)
+  virtual void SetLayer(int layer);              // slot 29, name is a guess
+  V(30)
   virtual void SetAnchor(int h, int v);          // slot 31
 #undef V
   void SetParent(CBasePositionableObject *o);    // 0x75c390
@@ -119,5 +122,6 @@ public:
   virtual void SetText(const std::string &s);
   virtual void Layout();                         // slot 63, measures it
 #undef V
+  void SetWrap(float w, bool unknown);           // 0x844c88, name is a guess
   char padc8[0x1a8 - 0xc8];
 };

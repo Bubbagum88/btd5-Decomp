@@ -9,6 +9,7 @@
 
 bool Problem(int level, const char *text, const char *file, const char *function, int line);  // 0x752920
 std::string FormatNumber(int n, const std::string &separator);  // 0x83d148
+std::string FormatNumber(const std::string &number, const std::string &separator);  // 0x83ceec
 float RoundHalfUp(const float &v);                 // 0x821dec
 inline Vec2 RoundHalfUp(const Vec2 &v) { return Vec2(RoundHalfUp(v.x), RoundHalfUp(v.y)); }
 extern const float kRepeatMoney, kRepeatXP;        // 0x24c5d0, 0.4 and 0.2, for what was won before
@@ -33,6 +34,7 @@ public:
   static CServerTime *instance;                    // 0xbf9e20
   char pad0[0x90];
 };
+void AfterTransition();                            // 0x6a5e30, empty
 class CMonkeyMoneyUpdated : public IEvent {
 public:
   CMonkeyMoneyUpdated(const unsigned long &m) : money(m) {}
@@ -50,6 +52,7 @@ public:
   CSprite *AddSprite(SSpriteInfo *info, int unknown2, int unknown3, Vec2 at);  // 0x4eabe0
   CTextObject *AddText(boost::shared_ptr<CFont> font, std::string text, Vec2 at, CColour colour);  // 0x4eac78
   void SetLocked(int unknown, bool locked);        // 0x4eadb4
+  void SetLockSprite(int kind, SSpriteInfo *info, Vec2 at);  // 0x4eaaf4, name is a guess, shown while that kind is locked
 };
 
 class CPopupScreenBase : public CBloonsBaseScreen, public IButtonDelegate {
@@ -81,7 +84,7 @@ public:
   virtual void popup27();
   virtual CMainButton *CreateButton(std::string name, std::string sheet, std::string icon, std::string text, Vec2 at);  // 0x6a1678
   virtual void popup29();
-  virtual void popup30();
+  virtual CMainButton *CreateModeButton(std::string name, std::string icon, std::string unknown3, std::string text, Vec2 at);  // 0x6a1b3c, name is a guess
   virtual void popup31();
   virtual void popup32();
   virtual void SetState(int state);                // 0x6a5ccc
@@ -91,8 +94,17 @@ public:
   void HideAllButtons(boost::function1<void, int> then);  // 0x6a4ca0
   void AddCloseButton(int kind, std::string name);  // 0x6a3394
   CTextObject *SetTitle(unsigned text);            // 0x6a2768
+  void SetTitle(std::string text);                 // 0x6a27d4
+  void AddOnTop(CTextObject *text, int unknown2, bool unknown3, bool unknown4);  // 0x6a2c28, name is a guess
   void AddRow(CBasePositionableObject *object, void *unknown);  // 0x6a1528, name is a guess
   void Layout();                                   // 0x6a43ac, name is a guess
+
+  CSprite *AddIcon(CTextObject *text, Vec2 at, const std::string &sheet, const std::string &name, int h, int v) {
+    CSprite *icon = new CSprite(at, textures->GetSpriteInfoPtr(sheet, name), false);
+    icon->SetAnchor(h, v);
+    icon->SetParent(text);
+    return icon;
+  }
 
   int unknown1f8;
   bool unknown1fc, unknown1fd;
@@ -128,3 +140,10 @@ struct SBuyPopupData : public IScreenData {
   std::string unknown88;
 };
 void ShowNotEnoughMoney(CBloonsBaseScreen *screen, CBaseScreen *on, IButtonDelegate *delegate, bool unknown);  // 0x59a094, name is a guess
+// For the panel with the add-ons, which starts the game.
+struct SGameModeAddonScreenPacket : public IScreenData {
+  virtual ~SGameModeAddonScreenPacket() {}         // 0x65c7c8
+  SGameScreenPacket *packet;
+  bool extreme, coop, mastery;
+  int masteryLevel;
+};

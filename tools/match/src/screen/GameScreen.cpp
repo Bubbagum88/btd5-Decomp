@@ -668,11 +668,11 @@ void CGameScreen::Init(IScreenData *packet) {
   if ((data->HasAgents() || profile->HasAgents()) && systems->data->unknown80 != 3) events->Dispatch(new CTipPopupEvent(0x80));
 
   std::string fastTrack = "No";
-  if (setup.unknowna1) fastTrack = "Yes";
+  if (setup.fastTrack) fastTrack = "Yes";
   std::string reverseTrack = "No";
-  if (setup.unknowna2) reverseTrack = "Yes";
+  if (setup.reverse) reverseTrack = "Yes";
   std::string classicMode = "No";
-  if (setup.unknowna3) classicMode = "Yes";
+  if (setup.classic) classicMode = "Yes";
   std::string coop = "No";
   if (setup.coop) {
     coop = "Yes";
@@ -687,8 +687,8 @@ void CGameScreen::Init(IScreenData *packet) {
   info.insert(std::pair<std::string, std::string>("ReverseTrackEnabled", reverseTrack));
   info.insert(std::pair<std::string, std::string>("ClassicModeEnabled", classicMode));
   info.insert(std::pair<std::string, std::string>("Playing Coop", coop));
-  info.insert(std::pair<std::string, std::string>("MasteryEnabled", StringHelper::Format("%s", setup.unknowna4 ? "Yes" : "No")));
-  info.insert(std::pair<std::string, std::string>("MasteryLevel", StringHelper::Format("%d", setup.unknowna8)));
+  info.insert(std::pair<std::string, std::string>("MasteryEnabled", StringHelper::Format("%s", setup.mastery ? "Yes" : "No")));
+  info.insert(std::pair<std::string, std::string>("MasteryLevel", StringHelper::Format("%d", setup.masteryLevel)));
   CTracking::Get()->Begin("Play", info);
   CTracking::Get()->Send(CTrackingEvent("starttrack")
                              .Add("Rank", StringHelper::Format("%d", systems->profile->rank))
@@ -699,8 +699,8 @@ void CGameScreen::Init(IScreenData *packet) {
                              .Add("ReverseTrackEnabled", reverseTrack)
                              .Add("ClassicModeEnabled", classicMode)
                              .Add("Playing Coop", coop)
-                             .Add("MasteryEnabled", StringHelper::Format("%s", setup.unknowna4 ? "Yes" : "No"))
-                             .Add("MasteryLevel", StringHelper::Format("%d", setup.unknowna8)),
+                             .Add("MasteryEnabled", StringHelper::Format("%s", setup.mastery ? "Yes" : "No"))
+                             .Add("MasteryLevel", StringHelper::Format("%d", setup.masteryLevel)),
                          true, false, 2);
   SPreferredMonkeyInfo preferred = systems->preferredMonkeys->GetInfo(setup.preferredMonkey.value, setup.preferredMonkey.name);
   if (preferred.IsActive()) {
@@ -1057,12 +1057,12 @@ void CGameScreen::Continue() {
   if (files->Exists(file, files->policy) && setup.mode != 4 && CanSave()) files->FileDelete(file, files->policy);
   systems->rounds->unknown34 = false;
   systems->Clear();
-  LoadMap(setup.track, 0, false, setup.unknowna2, setup.unknowna3);
+  LoadMap(setup.track, 0, false, setup.reverse, setup.classic);
   SetupGameRules(setup);
   SetupCoopProfile(setup);
   SetupGameSetup(setup, false);
   data->Setup(map->GetName(), setup.unknown28, setup.unknown58, setup.mode, setup.unknown8, setup.kind, gameSetup, profile->GetSpecialtyList(),
-              setup.unknowna2, setup.unknowna3, setup.unknowna4, setup.unknowna8, setup.unknown188, setup.unknown1a0, setup.unknown1a4,
+              setup.reverse, setup.classic, setup.mastery, setup.masteryLevel, setup.unknown188, setup.unknown1a0, setup.unknown1a4,
               setup.unknownc8, setup.unknowne4, setup.unknowne8, setup.unknowne0, setup.unknownec, setup.drop.first, setup.drop.second,
               setup.unknownf8, setup.unknown100, setup.extraRules, setup.allowedTowers ? *setup.allowedTowers : 0);
   hero = systems->towerFactory->CreateByName("GameDummy.tower", data->side);
@@ -1108,7 +1108,7 @@ void CGameScreen::Continue() {
   if (profile->HasPremium("btd5doublecashmode") || profile->HasPremium("btd5doublecash_sub")) data->AddCash(data->cash);
   systems->rounds->ResetBonuses(1);
   systems->rounds->SetRound(data->round > 0 ? data->round - 1 : 0);
-  if (setup.unknowna1)
+  if (setup.fastTrack)
     for (int i = 1; i < systems->rounds->round; i++) systems->rounds->GiveRoundBonuses(i);
   StartMusic();
   paused = false;
@@ -1145,12 +1145,12 @@ void CGameScreen::ResetRound() {
   CBaseScreen *hud = screens->Find("GameHudScreen");
   if (hud) hud->Remove(hud);
   systems->Clear();
-  LoadMap(setup.track, 0, true, setup.unknowna2, setup.unknowna3);
+  LoadMap(setup.track, 0, true, setup.reverse, setup.classic);
   SetupGameRules(setup);
   SetupCoopProfile(setup);
   SetupGameSetup(setup, true);
   data->Setup(map->GetName(), setup.unknown28, setup.unknown58, setup.mode, setup.unknown8, setup.kind, gameSetup, profile->GetSpecialtyList(),
-              setup.unknowna2, setup.unknowna3, setup.unknowna4, setup.unknowna8, setup.unknown188, setup.unknown1a0, setup.unknown1a4,
+              setup.reverse, setup.classic, setup.mastery, setup.masteryLevel, setup.unknown188, setup.unknown1a0, setup.unknown1a4,
               setup.unknownc8, setup.unknowne4, setup.unknowne8, setup.unknowne0, setup.unknownec, setup.drop.first, setup.drop.second,
               setup.unknownf8, setup.unknown100, setup.extraRules, setup.allowedTowers ? *setup.allowedTowers : 0);
   hero = systems->towerFactory->CreateByName("GameDummy.tower", data ? data->nextTowerId : 0);
@@ -1925,7 +1925,7 @@ void CGameScreen::GiveRewards(int *medal, unsigned long *monkeyMoney, unsigned l
   float moneyBase = rules->monkeyMoney;
   float rewardScale = rules->rewardScale;
   std::string track = data->track;
-  if (setup.unknowna4) track = ReverseTrackName(track);
+  if (setup.mastery) track = ReverseTrackName(track);
   else if (setup.coop) track = CoopTrackName(track);
   unsigned money = 0;
   unsigned points = xpMultiplier * modeXPMultiplier * xpBase;
@@ -2120,7 +2120,7 @@ std::string ShortAddress(const std::string &host) {
 void CGameScreen::ProcessPopUps() {
   if (!unknown800 && !screens->Find("LoadingScreen") && !screens->Find("TipsPopup") && !screens->Find("CoopWelcomePopup")) {
     unknown800 = true;
-    if (systems->data->unknown78 == 0 && setup.unknowna0 && !setup.unknowna4) {
+    if (systems->data->unknown78 == 0 && setup.unknowna0 && !setup.mastery) {
       std::string text;
       switch (systems->data->unknown80) {
         case 0:
@@ -2990,7 +2990,7 @@ void CGameScreen::SaveResult(int round, bool won) {
   std::string track = data->track;
   if (setup.coop) track = CoopTrackName(track);
   std::string unused = track;
-  if (setup.unknowna4) track = ReverseTrackName(track);
+  if (setup.mastery) track = ReverseTrackName(track);
   CPlayerProfile::Medals *old = profile->GetTrack(track);
   int difficulty = systems->data->difficulty;
   if (old) {
