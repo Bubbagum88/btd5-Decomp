@@ -37,8 +37,8 @@ AABoundingBox2D ctor x2, Set, GetScaled (dynamic_cast + assert path, SLP
 vectorised), Contains; Economy::AddCash, SpendCash (event dispatch, tail
 call); Math::ClampFloat, RoundHalfUp, DegreesFromDir; Collision::CircleCircle (fmadd).
 
-The compiler is the NDK r25b's own clang (`BTD5_NDK`, from dl.google.com), with its libc++, Boost 1.63.0 and
-json_spirit 4.06.
+The compiler is the NDK r25b's own clang (`BTD5_NDK`, from dl.google.com), with its libc++, Boost 1.63.0,
+json_spirit 4.06 and utf8cpp 2.3 (`BTD5_UTF8`, a folder with `utf8.h`; PyPI's libsass 0.13.7 source has it in `libsass/src`).
 
 ## File layout
 - .text is in link order. Each file is: destructors of its constant arrays, `_GLOBAL__sub_I_<file>`, then its
@@ -59,7 +59,7 @@ CRegenStatusEffect::Update 0x54cbfc (operands of one addition). Differences from
 ## Bloon manager, factories, rounds, paths, bosses
 Same folder, plus `src/ability/` for the boss abilities, their effects and the health bar, and `src/transition/` for animated
 values (`CTransitions`, 18 easing curves) and `src/spawner/` for the bloon spawner, `src/boss/` for the boss
-event and `src/event/` for the seasonal events `src/quest/` for the daily quests and `src/net/` for the co-op messages, matchmaking, message queue and sockets. 2,196 functions (742 KB) are exact in the whole of `src/`.
+event and `src/event/` for the seasonal events `src/quest/` for the daily quests and `src/net/` for the co-op messages, matchmaking, message queue and sockets. 2,428 functions (806 KB) are exact in the whole of `src/`.
 Not exact yet: those two, 0x400bf4 GetBloonsInRange, 0x5575e0, 0x5578e0 and 0x558044 of CPath,
 0x53c104 CStunTowersAbility::Shoot, 0x40b290 (two branches) and 0x40d3a0 of CBossManager. TakeDamage 0x449754 and 0x5578e0 are further off, so match.py doesn't list them.
 What the code does: `mechanics/bosses.md`, `mechanics/generated-rounds.md`, `mechanics/bloon-spawner.md`,

@@ -4,16 +4,19 @@
 #include <boost/format.hpp>
 
 struct StringHelper {
-  // printf style, with one value.
-  template <class T> static std::string Format(std::string format, T value) {
+  // printf style, with any number of values.
+  template <class... T> static std::string Format(std::string format, T... values) {
     static const std::string error = "Empty format string passed to StringHelper::Format()";
     if (format.length() == 0) return error;
     boost::format f;
     f.exceptions(boost::io::no_error_bits);
     f.parse(format);
-    return Fill(f, value).str();
+    return Fill(f, values...).str();
   }
 
 private:
   template <class T> static boost::format &Fill(boost::format &f, T value) { return f % value; }
+  template <class T, class... Rest> static boost::format &Fill(boost::format &f, T value, Rest... rest) {
+    return Fill(f % value, rest...);
+  }
 };

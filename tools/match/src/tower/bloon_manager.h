@@ -58,8 +58,9 @@ private:
 class C_GameSFXManager {
 public:
   static C_GameSFXManager *Get();                  // 0x768ab8
-  int Find(const std::string &name);               // 0x76991c
+  int Find(std::string name);                      // 0x4342a4
   void Play(int sound);                            // 0x768c74
+  static void PlayKnown(int id);                   // 0x433794, by place in its list of loaded sounds, -1 = none
 };
 struct ScreenSize {
   int width, height;
@@ -133,8 +134,9 @@ public:
   int moabPopSound;                   // +0x30ac
   CPath *path;                        // +0x30b0
   CPath *bossPath;                    // +0x30b8
-  CSpatialHashing *hashing;           // +0x30c0, not used
-  CBloonEffects *effects;             // +0x30c8
+  CPath *unknown30c0;                 // set by the map with the other paths
+  CSpatialHashing *hashing;           // +0x30c8, not used
+  CBloonEffects *effects;             // +0x30d0
   std::vector<CBloon *> gone;         // +0x30d0, deleted at the next update
 
   void PopWholes();                                // 0x70b7b8, every bloon with all that is in it

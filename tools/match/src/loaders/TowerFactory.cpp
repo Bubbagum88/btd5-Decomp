@@ -222,24 +222,6 @@ public:
   const std::vector<std::string> &GetLabUpgrades() const { return labUpgrades; }
   std::vector<std::string> labUpgrades;         // +0x300
 };
-// Name is ours.
-class CUnlockEvent : public IEvent {
-public:
-  CUnlockEvent(int k) : kind(k) {}
-  int kind;                                     // +0x8
-};
-class CTowerUnlockedEvent : public CUnlockEvent {
-public:
-  CTowerUnlockedEvent(unsigned long t, int p, int l) : CUnlockEvent(1), tower(t), path(p), level(l) {}
-  unsigned long tower;                          // +0x10
-  int path, level;                              // +0x18
-};
-class CTowerLeveledUpEvent : public CUnlockEvent {
-public:
-  CTowerLeveledUpEvent(unsigned long t, int p, int l) : CUnlockEvent(2), tower(t), path(p), level(l) {}
-  unsigned long tower;                          // +0x10
-  int path, level;                              // +0x18
-};
 static CSpecialtyFactory *Specialties(CGameSystemPointers *s) { return *(CSpecialtyFactory **)((char *)s + 0x168); }
 static CLabFactory *Labs(CGameSystemPointers *s) { return *(CLabFactory **)((char *)s + 0x170); }
 static BattleModeWithPartner *Mode(CGameSystemPointers *s) { return *(BattleModeWithPartner **)((char *)s + 0x188); }

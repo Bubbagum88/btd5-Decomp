@@ -190,8 +190,8 @@
 
 #define SOURCE "Networking/Legacy/Multiplayer/LegacyNetConnectionManagerImpl.cpp"
 #define LOG(line, ...) Logger::Get().Log(SOURCE, __PRETTY_FUNCTION__, line, __VA_ARGS__)
-bool AssertFailed(int a, const char *message, const char *file, const char *function, int line);  // 0x752920
-#define CHECK(condition, message, line) ((condition) || AssertFailed(0, message, SOURCE, __PRETTY_FUNCTION__, line))
+bool _NKAssert(bool condition, const char *message, const char *file, const char *function, int line);  // 0x752920
+#define CHECK(condition, message, line) ((condition) || _NKAssert(0, message, SOURCE, __PRETTY_FUNCTION__, line))
 #define SAFE_DELETE(object) if (object) { delete object; object = NULL; }
 using boost::asio::ip::tcp;
 
@@ -498,7 +498,7 @@ uint32_t CNetMgrImpl::CConnection::Receive() {
           CNetworkMessage message;
           while (NKMulti::V1::DecodeNextMessage(buffer, sizeof(buffer), buffered, message)) {
             message.time = GetTime() * 1000.0;
-            message.id = ++s_messageCount;
+            message.id = CNetworkMessage::NextId();
             if (delegate) {
               delegate->OnMessage(handle, message);
               ++messages;

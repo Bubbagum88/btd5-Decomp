@@ -15,7 +15,7 @@
 // MATCH 0x56bb44 _ZN16CCollectableTask4FireEP6CBloon4Vec2S2_
 // MATCH 0x56bd3c _ZN16CCollectableTask6UpdateERKf
 // NEAR  0x56bdfc _ZN16CCollectableTask7CollectEv
-// NEAR  0x56bfc8 _ZN16CCollectableTask8ShowGainEv
+// MATCH 0x56bfc8 _ZN16CCollectableTask8ShowGainEv
 // MATCH 0x56c5dc _ZN15CGiveLivesEventD0Ev
 // MATCH 0x56c5e0 _ZN21CGiveMonkeyMoneyEventD0Ev
 // MATCH 0x56c5e4 _ZN15CGiveAgentEventD0Ev
@@ -211,8 +211,8 @@ void CCollectableTask::ShowGain() {
     if (child->kind == kTextEffectTask) {
       CTextEffectTask *text = static_cast<CTextEffectTask *>(child);
       std::stringstream s;
-      float gain = money * moneyScale;
-      if (gain != 0) {
+      if (money * moneyScale != 0) {
+        float gain = money * moneyScale;
         s << "$" << (unsigned)(twice ? gain * 2 : gain);
         text->SetText(s.str());
       } else if (lives * livesScale != 0) {
@@ -223,7 +223,7 @@ void CCollectableTask::ShowGain() {
       } else if (monkeyMoney * monkeyMoneyScale != 0) {
         unsigned n = monkeyMoney * monkeyMoneyScale;
         float scale = CMultipliers::Get()->Find(101);
-        s << "$" << (int)(scale * n);
+        s << "$" << (unsigned)(int)(scale * n);
         text->SetText(s.str());
       } else if (givesAgent) {
         s << "+1";

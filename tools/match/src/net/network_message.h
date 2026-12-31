@@ -3,11 +3,16 @@
 #include <string>
 #include <vector>
 
-static unsigned long s_messageCount;
+typedef unsigned long tConnectionHandle;
 
 class CNetworkMessage {
 public:
-  CNetworkMessage() : id(0), written(0), read(0), time(0), failed(false), unknown39(false) { id = ++s_messageCount; }
+  CNetworkMessage() : id(0), written(0), read(0), time(0), failed(false), unknown39(false) { id = NextId(); }
+  unsigned GetSize() const { return data.size(); }
+  static unsigned long NextId() {
+    static unsigned long count = 0;                 // 0xb84258, one for the whole game
+    return ++count;
+  }
   virtual ~CNetworkMessage() {}
   // Takes the bytes of another message and reads them.
   virtual bool Decode(const CNetworkMessage &message) { return true; }
@@ -66,10 +71,18 @@ public:
   bool failed, unknown39;                           // +0x38
 };
 
-// The queue that sends them (legacy_queue.h has the whole class).
-#ifndef LEGACY_QUEUE_H
-class CLegacyNetworkQueue {
+namespace LegacyNet {
+// An event of the game.
+class CGameEventNetworkMessage : public CNetworkMessage {
 public:
-  void Send(const CNetworkMessage &message);        // 0x7cb2e8
+  CGameEventNetworkMessage(const std::string &p) {
+    CNetworkMessage::Write("GE", p);
+  }
+  virtual bool Decode(const CNetworkMessage &message) {
+    data = message.data;
+    std::string kind;
+    return Read(kind) && kind == "GE" && Read(payload);
+  }
+  std::string payload;                              // +0x40
 };
-#endif
+}

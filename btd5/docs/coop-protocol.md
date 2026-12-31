@@ -144,7 +144,7 @@ Fields are written and read in this order. The source of each field is from the 
 | 3 | +0x40 | int32 | user +8 |
 | 4, 5 | +0x44, +0x45 | bool | user +0xa2, +0xa3 |
 | 6 | +0x48 | 8 bytes | user +0x20 if user +0x18 is set, else -1 |
-| 7, 8 | +0x50, +0x54 | int32 | not set by this sender |
+| 7, 8 | +0x50, +0x54 | int32 | not set by this sender. +0x54 = what a quick match may be, see [coop-setup.md](coop-setup.md) |
 | 9 | +0x58 | 8 bytes | bit mask: bit n (n from 1) set when 0x48a834(profile, 1 << n) is true, a flag in the map at profile +0x140 |
 | 10 | +0x60 | bool | always 1 |
 | 11 | +0x68 | string list | `CGameProfile::GetSpecialtyList` |
@@ -187,9 +187,79 @@ game wait for the socket itself, for `network.custom_connect_timeout` seconds (d
   `BuildTime`, `Levels[0]`, `Levels[1]`, `BloonSetType`, `WaveID`, `IsCamo`, `IsRegen`.
 * The exact source is `tools/match/src/net/`.
 
+## Packets of the newer network code
+
+All three read from one ring buffer of 65,535 bytes per connection (`CRingBuffer`: last, first and next index, 0x10000 bytes, a
+recursive mutex). A packet that isn't complete yet puts the read position back and waits. Sources: `net/KIWI.cpp`, `net/NKMulti.cpp`.
+
+* `KIWI` (0x7b6350, 0x7b697c): `KIWI`, the data, `FN`. As in the old code the data isn't escaped.
+* `NKMulti::V1` (0x808320, 0x808c48): `NKMlt`, version byte 1, u16 length, the data, `Fn`. A wrong version, a length of 0 or above
+  0x8000, or a missing `Fn` drops everything in the buffer.
+* `NKMulti::V2` (0x8090e4): `NKMlt`, a flags byte, then by its low two bits:
+
+| Kind | Bits | After the flags byte | Packed by |
+|---|---|---|---|
+| Handshake | 0 | version byte 2, u16 length, session (at most 0x200 bytes), then sequence and acknowledged unless bit 0x10 is set (coming back after a lost connection) | 0x809980 |
+| Hang up | 1 | u32 sequence, u32 acknowledged | 0x809c2c |
+| Message | 2 | sequence and acknowledged unless bit 0x10 is set (unreliable), u16 length (1 to 0x8000), the data | 0x809e64, 0x809fbc |
+| Acknowledge | 3 | u32 acknowledged | 0x809d4c |
+
+Numbers are little endian. There is no end mark and no checksum in V2.
+
+## Connections of the newer network code (`CConnection` 0x76bb30-0x76d280, `CDeliveryQueue` 0x77a5e4-0x77bd10)
+
+Only V2 has a handshake. A KIWI or V1 connection sends as soon as something waits.
+
+| State | Name in the binary | Left when |
+|---|---|---|
+| 0 | Created | V2: at once, a server goes to 1, a client to 2 and sends its handshake |
+| 1 | WaitClientHandshake | handshake came: normal one to 3 and answer, one with bit 0x10 to 4 |
+| 2 | WaitServerHandshake | handshake came: 5. The handshake is sent again after 1 s |
+| 3 | WaitHandshakeAck | a message or an acknowledge came: 5. The handshake is sent again after 1 s |
+| 4 | WaitAdopt | the manager gives it the delivery queue of the lost connection (`Adopt` 0x76cf18): 3 and answer |
+| 5 | Active | |
+| 6 | WaitHangupAck | an acknowledge with the number of the hang-up came: 8. The hang-up is sent again after 1 s |
+| 7 | WaitSendHangupAck | |
+| 8 | HungUp | |
+| 9 | HungUpSaturated | set when the send ring (1024 packets) is full |
+
+* States 6 to 9 count as hung up. A client whose connection broke goes back to 2 with bit 0x10 set (`SendReconnectHandshake` 0x76c018),
+  only after a first handshake worked.
+* Numbers count bytes: a message's number is the number before it plus its length. The first one is `rand()`.
+* A sent message stays in the queue (1024 entries) until a number at or above its own is acknowledged. If nothing is acknowledged for
+  0.5 s (0x77b9bc), all of them are sent again.
+* A message whose number is not above the last one received is dropped and only acknowledged again. One that comes too early waits in a
+  second queue of 1024 until the ones before it are there (0x77b1f8).
+* Every message carries the last number received. An acknowledge of its own goes out only if nothing else waits (0x76c4a8).
+* A connection without numbers (unreliable) sends each message once and takes them in any order.
+* Received messages wait in a queue per connection until the game thread takes them (`CMessageQueue` 0x7db678-0x7dd494).
+* Close reasons that the manager counts (`CConnectionStats` 0x77bf70): 0 closed, 1 connecting failed, 2 accepted on a port nobody listens
+  to any more, 3 no delegate, 4 read error, 7 no answer.
+
+## Connection manager (`CConnectionManager` 0x764ff0-0x769c90)
+
+A thread of its own ("Network Transport", thread id 5) does everything. Three timers run on it:
+
+| Timer | Every | What |
+|---|---|---|
+| Garbage (0x767778) | 1 s | closes lost transports and listeners, deletes closed connections, counts the close reasons |
+| Delegates (0x767a80) | 12.5 ms | sends what waits (0x767d68), then hands received messages to the game (0x766ec8) |
+| Async (0x767b08) | 12.5 ms | opens the pending connections and listeners, runs timed tasks |
+
+* A connection sends only while no write is under way. If the number of sends without an answer passes a limit from the settings
+  (0x81c668), it is closed with reason 7.
+* A client that lost its V2 connection and comes back gets a new connection on the host. The host moves the queues of the old one over
+  (0x769068, state 4) and closes the old one. Without an old one it is closed with reason 3.
+* The host accepts V2 with numbers on a port that it doesn't know, then closes it at once with reason 2.
+* When tracking a connection to read, only the last entry of the list is compared (0x765d38), so entries can occur twice. Harmless.
+
+## Transport (`Transport::Context` 0x862ef0)
+
+One context for TCP and one for UDP, both through Boost.Asio and on one `io_service`. V2 packets go through UDP.
+
 ## Open
 
 * Type 41 (type only; the ally slider drops a pending entry) and the remaining field meanings.
-* `SSendingPlayerInfo` +0x50 and +0x54 (0 in the sender read here) and the names of the user fields behind +0x40..+0x48.
-* The newer connection code (`CConnectionManager`). Which of the two runs is a flag (0xbe87a1).
+* `SSendingPlayerInfo` +0x50 (0 in the senders read so far) and the names of the user fields behind +0x40..+0x48.
+* Which of the two managers runs is a flag (0xbe87a1). Who sets it is not known.
 * What happens on the receiving side for a build the host rejects (+0x18 false).
