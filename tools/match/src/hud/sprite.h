@@ -10,6 +10,7 @@ struct SCompoundSpriteDef;
 
 class CTextureManager {
 public:
+  CTexture *GetTexture(const std::string &texture);  // 0x84d848
   SSpriteInfo *GetSpriteInfoPtr(const std::string &texture, const std::string &sprite);
   // Loads a sprite made of parts from a JSON file.
   SCompoundSpriteDef *GetCompoundSprite(const std::string &folder, const std::string &file, bool keep);

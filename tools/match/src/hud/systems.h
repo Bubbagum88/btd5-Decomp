@@ -367,6 +367,7 @@ struct STrackProgress {
 class CPlayerProfile {
 public:
   int GetInputMode() const;                        // 0x4a7d88, 1 = two buttons confirm, 2 = mouse
+  int ToggleInputMode();                           // 0x4a7d24, the new one
   bool TakeFreeTower(unsigned long type);          // 0x4a5c1c
   int CountFreeTowers(const unsigned long &type);  // 0x4757d8
   const float &GetTowerXP(const unsigned long &type) const;  // 0x475828
@@ -389,7 +390,8 @@ public:
   unsigned long money, tokens;                     // +0x228
   char pad238[0x60];
   unsigned long unknown298;                        // goes to the other player of a co-op game
-  char pad2a0[8];
+  char pad2a0[7];
+  bool everyplayOn;                                // +0x2a7
   bool showsTips;                                  // +0x2a8, a guess
   char pad2a9[0x57];
   std::vector<std::string> labs;                   // +0x300, name is a guess
@@ -441,7 +443,9 @@ public:
 #define V(n) virtual void vf##n();
   V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7)
   virtual bool IsAvailable();                      // slot 8
-  V(9) V(10) V(11) V(12) V(13)
+  V(9)
+  virtual void SetAvailable(bool on);
+  V(11) V(12) V(13)
   virtual void Start(bool on);                     // slot 14
   virtual void Stop();
   virtual bool IsRecording();
@@ -516,7 +520,7 @@ public:
   char pad40[0x10];
   class CTransitions *transitions;  // +0x50
   class CStoreInterface *store;  // +0x58
-  char pad60[8];
+  class CAchievementScoreInterface *social;  // +0x60
   class CDebugXml *debug;      // +0x68
   void *unknown70;
   CConnection *connection;     // +0x78
@@ -542,6 +546,7 @@ public:
   CGameData *mode;             // +0x188
   CGameRules *rules;           // +0x190
   CMap *map;                   // +0x198
-  char pad1a0[0x38];
+  class CCloudSaveSystem *cloudSave;  // +0x1a0
+  char pad1a8[0x30];
   CBossManager *bosses;        // +0x1d8
 };

@@ -140,6 +140,7 @@ public:
   void SetParent(CBasePositionableObject *p, bool first);  // 0x75c1e8
   void AddChild(CBasePositionableObject *child);   // 0x75c304
   void SetParent(CBasePositionableObject *p);      // 0x75c390
+  Vec2 GetScreenPosition() const;                  // 0x4c96b0
   void SetParentFirst(CBasePositionableObject *p);  // 0x75c398
   void RemoveChildren();                           // 0x75c634
   // The sum of the positions from the root to this one.

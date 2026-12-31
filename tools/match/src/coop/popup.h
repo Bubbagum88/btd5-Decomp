@@ -19,12 +19,17 @@ public:
   V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15)
 #undef V
   virtual int GetConnection();                     // slot 16, 0 = none, names are a guess
+  std::string GetVersion() const { return version; }
+  char pad8[0x106 - 8];
+  bool isFullScreen;                               // +0x106, name is a guess
+  char pad107[0x120 - 0x107];
+  std::string version;                             // +0x120, name is a guess
 };
 void AfterTransition();                            // 0x6a5e30, empty
 inline Vec2 RoundToInteger(const Vec2 &v) { return Vec2(RoundToInteger(v.x), RoundToInteger(v.y)); }
 
 // Buttons with a sprite and text.
-class CMainButton : public CBaseButton, public CSprite {
+class CMainButton : public CSpriteButton {
 public:
   struct SStyle {
     SStyle();                                      // 0x4ea7d8
@@ -41,6 +46,7 @@ public:
   CTextObject *AddText(boost::shared_ptr<CFont> font, std::string text, Vec2 at, CColour colour);  // 0x4eac78
   void SetLocked(int unknown, bool locked);        // 0x4eadb4
   void SetLockSprite(int kind, SSpriteInfo *info, Vec2 at);  // 0x4eaaf4, name is a guess, shown while that kind is locked
+  void SetIcon(SSpriteInfo *info);                 // 0x4eae9c, name is a guess
   void SetLooksEnabled(bool on);                   // 0x4ead30, name is a guess
   char pad23d[0x2d8 - 0x23d];
   bool looksEnabled;                               // +0x2d8, name is a guess

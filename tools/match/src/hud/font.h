@@ -9,7 +9,7 @@
 #include "renderable.h"
 
 struct SFontTexture : public CTexture {
-  char pad30[0x3c];
+  char pad50[0x1c];
   int quality;                                     // +0x6c, 1 to 4
 };
 
