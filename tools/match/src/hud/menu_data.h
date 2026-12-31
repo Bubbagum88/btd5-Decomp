@@ -26,7 +26,7 @@ struct SBuyPopupData : public IScreenData {
   std::string price;                               // +0x18
   int unknown30;
   void *unknown38;
-  bool unknown40;
+  unsigned char unknown40;                         // compared with 1 in CBuyPopup::Init, so not a bool there
   std::string text;                                // +0x48
   void *unknown60;
   std::string unknown68;
