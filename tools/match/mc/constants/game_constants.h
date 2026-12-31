@@ -11,7 +11,7 @@ static const ObfuscatedUInt kRule2(5);
 static const ObfuscatedUInt kRule3(5);
 static const ObfuscatedUInt kRule4(5);
 static const ObfuscatedUInt kRule5(10);
-static const ObfuscatedUInt kRule6(100);
+static const ObfuscatedUInt kBloontoniumPerStorage(100);
 static const ObfuscatedFloat kRule7(0.5f);
 static const ObfuscatedUInt kRule8(200);
 static const ObfuscatedUInt kRule9(40);

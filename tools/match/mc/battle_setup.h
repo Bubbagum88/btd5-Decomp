@@ -3,29 +3,15 @@
 #pragma once
 #include <string>
 #include <vector>
+#include "attack_context.h"
 #include "buildings.h"
 #include "json_reader.h"
 #include "round_generator.h"
 #include "tile_grid.h"
+#include "special_missions.h"
 
-enum BattleSource { kTileBattle = 1, kBeaconBattle = 2, kCustomBattle = 3 };
 
 // The screen with the city map.
-struct TileReward {
-  ObfuscatedUInt cash;             // +0x0
-  ObfuscatedUInt xp;               // +0x10
-  ObfuscatedUInt bloonstones;      // +0x20
-  ObfuscatedUInt bloontonium;      // +0x30
-  ObfuscatedUInt honor;            // +0x40
-  char pad50[0x20];
-  unsigned item;                   // +0x70, one bit; 1 = a chest with city cash
-  ObfuscatedUInt honorLoss;        // +0x74
-  ObfuscatedUInt cashLoss;         // +0x84
-  ObfuscatedUInt damage;           // +0x94, for buildings
-};
-
-struct SAttackResults;
-
 struct CityScreen {
   GridPoint TappedTile() const { return GridPoint(tapX / (float)grid->tileSize, tapY / (float)grid->tileSize); }
 
@@ -93,17 +79,6 @@ struct CustomBattle {
   std::string track;                // +8
   int theme;                        // +0x20, 16 = pick one
   float difficulty;                 // +0x24
-};
-
-struct SpecialMission {
-  int id;
-  int difficulty;
-  int maxBloon;
-  int theme;
-  ObfuscatedInt cash;               // +0x10, negative = as usual
-  ObfuscatedInt extraCash;          // +0x20
-  std::string rules;                // +0x30, JSON members for Rules
-  SRoundMods mods;                  // +0x48
 };
 
 struct TowerCostModifier {

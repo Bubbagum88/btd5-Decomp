@@ -1,5 +1,5 @@
 // Rules for starting a tower upgrade's research. Names are ours.
-// MATCH 0x8e29cc _Z23CanResearchTowerUpgradeRK11GameSystemsPK13TowerUpgradesRK15UpgradeResearchPK8Buildingij
+// MATCH 0x8e29cc _Z23CanResearchTowerUpgradeRK11GameSystemsPK31CTowerBuildingUpgradeDefinitionRK20TowerUpgradeResearchPK8Buildingij
 #include "buildings.h"
 #include "profile.h"
 
@@ -10,26 +10,26 @@ enum ResearchBlocker {
 };
 
 // Zero = the research can start.
-unsigned short CanResearchTowerUpgrade(const GameSystems &systems, const TowerUpgrades *tower, const UpgradeResearch &upgrade,
+unsigned short CanResearchTowerUpgrade(const GameSystems &systems, const CTowerBuildingUpgradeDefinition *tower, const TowerUpgradeResearch &upgrade,
                                  const Building *building, int level, unsigned path) {
   unsigned short out = 0;
   if (!tower) return kNoTower;
   if (!building || !building->built) out |= kBuildingNotBuilt;
   CCity &city = systems.profile->CurrentCity();
-  if (city.IsTowerUpgradeOwned(tower->Id(), path, level)) out |= kOwned;
+  if (city.IsTowerUpgradeOwned(tower->TowerType(), path, level)) out |= kOwned;
   if (building && (building->researching || building->upgrading)) out |= kBuildingBusy;
-  if (level > 0 && !city.IsTowerUpgradeOwned(tower->Id(), path, level - 1)) out |= kNeedsPreviousLevel;
-  size_t n = upgrade.buildings.size();
+  if (level > 0 && !city.IsTowerUpgradeOwned(tower->TowerType(), path, level - 1)) out |= kNeedsPreviousLevel;
+  size_t n = upgrade.requiresBuilding.size();
   if (n > 0) {
     for (size_t i = 0; i < n; ++i) {
-      std::string name = upgrade.buildings[i];
+      std::string name = upgrade.requiresBuilding[i];
       unsigned id = HashBuildingId(name);
       if (systems.cityManager->CountBuiltBuildings(id) == 0) out |= kNeedsOtherBuilding;
     }
   }
-  if (upgrade.minLevel.Get() > (int)city.level.Get()) out |= kCityLevelTooLow;
-  if (city.cash.Get() < upgrade.cash.Get()) out |= kNotEnoughCash;
-  if (systems.profile->bloonstones.Get() < upgrade.bloonstones.Get()) out |= kNotEnoughBloonstones;
-  if ((out & kNotEnoughCash) && systems.cityManager->GetCashCapacity() < upgrade.cash.Get()) out |= kBankTooSmall;
+  if (upgrade.minTownLevel.Get() > (int)city.level.Get()) out |= kCityLevelTooLow;
+  if (city.cash.Get() < upgrade.cost.Get()) out |= kNotEnoughCash;
+  if (systems.profile->bloonstones.Get() < upgrade.bloonstoneCost.Get()) out |= kNotEnoughBloonstones;
+  if ((out & kNotEnoughCash) && systems.cityManager->GetCashCapacity() < upgrade.cost.Get()) out |= kBankTooSmall;
   return out;
 }

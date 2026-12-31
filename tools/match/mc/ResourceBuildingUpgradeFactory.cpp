@@ -13,33 +13,12 @@
 #include "json_wrapper.h"
 #define FILE_NAME "Utilities/JSON/JSON_PropertyReader/JSON_Read.h"
 #include "json_read.h"
-#include "definition_factory.h"
+#include "bloon.h"
+#include "resource_upgrades.h"
 
 typedef unsigned BuildingId;
 BuildingId HashBuildingId(const std::string &name);                         // 0x788180
 template <class T> std::string Format(const std::string &format, T value);  // 0x697650
-
-struct ResourceUpgradeTier {
-  ResourceUpgradeTier(int t, int c, int l, int v, int s, int x) : tier(t), cost(c), requiredLevel(l), value(v), seconds(s), xp(x) {}
-  ObfuscatedInt tier, cost, requiredLevel, value, seconds, xp;
-};
-
-// The class name is in the binary.
-class CResourceBuildingUpgradeDefinition {
-public:
-  CResourceBuildingUpgradeDefinition() : building(-1) {}
-  CResourceBuildingUpgradeDefinition(std::string i, BuildingId b, std::vector<ResourceUpgradeTier *> t) : id(i), building(b), tiers(t) {}  // 0x6da658
-  ~CResourceBuildingUpgradeDefinition() {}
-  std::string id;
-  BuildingId building;                        // +0x18
-  std::vector<ResourceUpgradeTier *> tiers;   // +0x20
-};
-
-class CResourceBuildingUpgradeDefinitionFactory : public CDefinitionFactory<unsigned, CResourceBuildingUpgradeDefinition> {
-public:
-  CResourceBuildingUpgradeDefinitionFactory(BattleSystems *systems);  // 0x6d9484
-  virtual void Load(const std::string &file);                         // 0x6d9518
-};
 
 CResourceBuildingUpgradeDefinitionFactory::CResourceBuildingUpgradeDefinitionFactory(BattleSystems *systems)
     : CDefinitionFactory<unsigned, CResourceBuildingUpgradeDefinition>(systems) {}

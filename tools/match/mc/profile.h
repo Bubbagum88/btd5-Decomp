@@ -28,6 +28,7 @@ public:
   void AddHonor(unsigned amount);
   bool IsTowerUpgradeOwned(const unsigned long &tower, unsigned path, int level) const;
   int CountUpgradesFrom(const unsigned long &tower, int level) const;
+  int HighestUpgrade(const unsigned long &tower) const;         // 0x7e9574, 1 = the first
   GameSystems *systems;
   Profile *profile;
   char pad10[0x20];

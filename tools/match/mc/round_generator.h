@@ -6,6 +6,7 @@
 #include "json_reader.h"
 #include "profile.h"
 #include "rndm.h"
+#include "round_mods.h"
 
 namespace ticpp { class Document; }
 class CFilePolicy;
@@ -33,18 +34,6 @@ struct SMonkeyCityRoundsData {
   bool contested;         // +0x14
   bool skipEven, skipEven2;   // even rounds are left out
   bool longGame;          // like contested: 200 more rounds
-};
-
-struct SRoundMods {
-  SRoundMods()
-      : start(0), rounds(0), budgetScale(1), unknownc(0), customWaves("[]"), customRounds("[]"), camo(1), regen(1) {}
-  int start, rounds;
-  float budgetScale;
-  int unknownc;
-  std::string customWaves;   // +0x10, JSON, "[]" for none: waves put on top of the made ones
-  std::string customRounds;  // +0x28, JSON, "[]" for none: used in place of made rounds
-  std::vector<int> list40;
-  int camo, regen;        // +0x58, 0 never, 1 as generated, 2 always
 };
 
 struct Wave {

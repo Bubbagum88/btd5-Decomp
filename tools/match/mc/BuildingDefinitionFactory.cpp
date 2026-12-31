@@ -35,18 +35,6 @@ std::map<std::string, BuildingId> g_buildingIds;               // 0x15804c0
 std::map<int, BuildingId> g_specialBuildings;                  // 0x15804d8
 std::vector<BuildingId> g_aircraftBuildings;                   // 0x15804f0
 
-enum {
-  kBananaFarm, kBloonInflationFactory, kBloonResearchLab, kWallPicketLarge, kMicroAgriculture, kMonkeyBank, kMonkeyTownHall,
-  kWatermill, kWindmill, kAceAirport, kMonkeyBlimp
-};
-
-class CBuildingDefinitionFactory : public CDefinitionFactory<unsigned, CBuildingDefinition> {
-public:
-  CBuildingDefinitionFactory(BattleSystems *systems);  // 0x6c4e20
-  virtual void Load(const std::string &file);          // 0x6c4ebc
-  std::vector<BuildingId> buyable;                     // +0x40
-};
-
 CBuildingDefinitionFactory::CBuildingDefinitionFactory(BattleSystems *systems)
     : CDefinitionFactory<unsigned, CBuildingDefinition>(systems) {}
 

@@ -124,7 +124,7 @@ void CMonkeyKnowledgeFactory::Load(const std::string &file) {
     shown.reserve(all.size());
     for (json_spirit::mObject::iterator i = all.begin(); i != all.end(); ++i) {
       reader.SetObject(i->second.get_obj());
-      eMonkeyKnowledgeType type = (eMonkeyKnowledgeType)Find(0, i->first);
+      eMonkeyKnowledgeType type = (eMonkeyKnowledgeType)CFlagStringConvertor::Find(0, i->first);
       SMonkeyKnowledgeInfo &info = infos[type];
       info.name = i->first;
       info.type = type;

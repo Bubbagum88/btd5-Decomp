@@ -21,6 +21,11 @@
 // MATCH 0x6822b8 _ZN12CITY_FORMULA15BloontoniumMadeERKdf
 // MATCH 0x6822dc _ZN12CITY_FORMULA18DifficultyForLevelERKmRKb
 // MATCH 0x681d10 _ZN12CITY_FORMULA4FourEv
+// MATCH 0x682194 _ZN12CITY_FORMULA8HonorWonEv
+// MATCH 0x68219c _ZN12CITY_FORMULA9HonorLostEv
+// MATCH 0x682248 _ZN12CITY_FORMULA21BloontoniumForDefenceEbjj
+// MATCH 0x6822ac _ZN12CITY_FORMULA16CashPerCityLevelEm
+// MATCH 0x6822d4 _ZN12CITY_FORMULA7HundredEv
 // MATCH 0x1e61a0 _GLOBAL__sub_I_BloonsMonkeyCityFixedFormulae.cpp
 #include <boost/system/error_code.hpp>
 #include "constants/log_channels.h"
@@ -153,4 +158,16 @@ int DifficultyForLevel(const unsigned long &level, const bool &extra) {
   float more = MIN(g_maxExtraDifficulty.Get(), level * 0.2f);
   return level + (extra ? (int)more : 0);
 }
+
+int HonorWon() { return 10; }
+int HonorLost() { return 2; }
+
+// 50 to 55, or the part of it for the rounds that were beaten.
+unsigned BloontoniumForDefence(bool won, unsigned rounds, unsigned allRounds) {
+  unsigned full = rand() % 6 + 50;
+  return won ? full : full * rounds / allRounds;
+}
+
+int CashPerCityLevel(unsigned long level) { return level * 75; }
+int Hundred() { return 100; }   // use not traced
 }

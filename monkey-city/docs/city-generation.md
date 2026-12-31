@@ -308,6 +308,10 @@ The owner object is `CSpecialItemManager` (RTTI name from `CSpecialItemManager::
 0x15bc500 whose index 0 is "Invalid", 1 CityCash, 2 MagicBananaBag … 25 GoldenEggScrambler; full list in
 BTD5-bot `monkey-city/sim/src/chest.rs`), `rarity` at +0x24, `minCityIndex` at +0x2c, `hideUntilOwned`
 at +0x30, `text_type` at +0x20.
+More keys: `mob_effectJSON` {`Type`, `Value`, `Building`} is the item's bonus in the city, `mob_gameSetupModJSON`,
+`mob_gameRulesModJSON` and `mob_towerModifierJSON` {`TowerModifiers`} change a battle. The last four are JSON texts inside JSON.
+An item with `minCityIndex` −1 is skipped. `SpecialItemName` (0x861de8), used for reports, starts its table of ids at 2 instead
+of 1, so the reported name is one item too low (id 2, MagicBananaBag, is reported as "Invalid").
 
 When a tile with a chest is captured, the city screen calls `PickRandomItem(manager, type)` (0x76bab8)
 with `type = (code >> 1) & 3` (`ubfx w1, w8, #1, #2` at 0xa63384 and 0xa69b10; Ghidra drops the
@@ -381,7 +385,10 @@ JSON; `Cities[].TerrainSeed`, `TerrainVersion`, `TerrainMods`) and `City_N.data`
   17→59, 18+→60.
 * `TerrainTowers.json`: per terrain, towers that are **disallowed** (e.g. Mountain: Monkey Ace, Heli,
   Banana Farm, Dartling) and **favoured** (cost ×0.85, e.g. Mountain: Ice Tower).
-* `TrackDifficulty.json`: 94 tracks with a difficulty multiplier and the terrain they belong to.
+* `TrackDifficulty.json`: 94 tracks with a difficulty multiplier and the terrain they belong to. Each terrain's list is sorted by
+  difficulty when it is read (0x85bcd4).
+* The five files are read by `CTerrainDefinitionManager` (0x85e0e0; matching source in `tools/match/mc/TerrainDefinitionManager.cpp`).
+  A terrain without `replayable` in the special file can't be played again; plain terrains always can.
 
 ## Next
 

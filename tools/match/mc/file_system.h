@@ -24,6 +24,7 @@ public:
 class CFileSystem {
 public:
   CFile *Open(const std::string &path, const CFilePolicy &policy, int mode);  // 0xb6ce90
+  bool Exists(const std::string &path, const CFilePolicy &policy) const;      // 0xb6d5fc
   char pad0[0x20];
   CFilePolicy policy;                       // +0x20
 };

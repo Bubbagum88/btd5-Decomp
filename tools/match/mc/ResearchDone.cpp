@@ -28,16 +28,16 @@ void CityState::RemoveTimer(const Building *b) {
 // Raises the level of the research building, and for a 4th upgrade that of the tower's own building.
 void CompleteTowerResearch(GameSystems &systems, Building *b) {
   unsigned long now = g_clock.Seconds();
-  const TowerUpgrades *tower = systems.cityManager->FindTower(b->def->GetTowerName(0));
+  const CTowerBuildingUpgradeDefinition *tower = systems.cityManager->FindTower(b->def->GetTowerName(0));
   if (!tower) return;
   int path = b->research.path, tier = b->research.tier;
-  const UpgradeResearch *upgrade = tower->upgrades[path][tier];
+  const TowerUpgradeResearch *upgrade = tower->tiers[path][tier];
   b->researching = 0;
   b->upgrading = 0;
-  systems.bus->Post(new CTowerUpgradeComplete(tower->id, path, tier, upgrade->xp.Get(), b, true));
+  systems.bus->Post(new CTowerUpgradeComplete(tower->tower, path, tier, upgrade->xpGiven.Get(), b, true));
   if (tier + 1 >= b->level) systems.cityManager->SetBuildingLevel(b->def->id, tier + 2);
   if (tier == 3) {
-    unsigned long type = tower->id;
+    unsigned long type = tower->tower;
     int count = systems.profile->CurrentCity().CountUpgradesFrom(type, 3);
     BuildingId id = systems.cityManager->BuildingsByTower()[type];
     const CBuildingDefinition *def = systems.cityManager->FindDefinition(id);

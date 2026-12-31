@@ -20,32 +20,32 @@ inline int BaseMoney(int level) { return level * 100 + 250; }
 void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested, const CustomBattle *custom) {
   CCityManager *m = screen->systems->cityManager;
   if (custom) {
-    m->battleSource = kCustomBattle;
-    m->trackDifficulty = custom->difficulty;
+    m->attack.source = kCustomBattle;
+    m->attack.trackDifficulty = custom->difficulty;
     if (custom->track != "") m->SetTrack(custom->track);
   }
   const CTile *tile;
-  if (m->battleSource == kBeaconBattle)
+  if (m->attack.source == kBeaconBattle)
     tile = 0;
   else if (custom)
     tile = screen->grid->GetTile(-1, -1);
   else
-    tile = screen->grid->GetTile(GridPoint(m->position));
+    tile = screen->grid->GetTile(GridPoint(m->attack.position));
 
-  const SpecialMission *mission = m->mission;
+  const SSpecialMissionDefinition *mission = m->attack.mission;
   if (mission)
-    m->mission = 0;
+    m->attack.mission = 0;
   else if (!contested && custom && custom->special != -1)
     mission = screen->systems->cityManager->FindMission(custom->special);
   else if (!contested && tile && tile->HasSpecial())
     mission = screen->systems->cityManager->FindMission(tile->Special());
 
-  out.captureTier = m->captureTier;
+  out.captureTier = m->attack.captureTier;
   out.modeFiles.push_back("Difficulty/Medium.mode");
   if (contested) {
     out.track = screen->systems->contested->GetTrack();
-    m->battleMode = 1;
-    m->endless = false;
+    m->attack.battleMode = 1;
+    m->attack.endless = false;
   } else {
     out.track = "level_" + m->GetTrack();
   }
@@ -55,7 +55,7 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
   SMonkeyCityRoundsData data;
   SRoundMods mods;
   int rounds = 0;
-  if (m->battleSource == kTileBattle && !contested) {
+  if (m->attack.source == kTileBattle && !contested) {
     MVMTile mvm;
     if (screen->systems->mvm->FindTile(GridPoint(tile->Position()), &mvm)) {
       out.modeFiles.push_back("Modes/Apopolypse.mode");
@@ -63,30 +63,30 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
       data.difficulty = CITY_FORMULA::DifficultyForLevel(screen->systems->profile->CurrentCity().level.Get(), mvm.used);
       rounds = screen->systems->generator->RoundCount(data.difficulty);
       data.seed = tile->RoundSeed();
-      data.c = m->battlePick;
+      data.c = m->attack.battlePick;
       data.maxBloon = mvm.kind;
       data.theme = (RoundThemeId)mvm.slots;
-      if (mvm.rank <= 3) mods.camo = 0;
-      if (mvm.rank < 3) mods.regen = 0;
+      if (mvm.rank <= 3) mods.camo = SRoundMods::kNever;
+      if (mvm.rank < 3) mods.regen = SRoundMods::kNever;
       out.theme = data.theme;
       out.contested = data.contested;
-      screen->systems->profile->CurrentCity().StartMVMBattle(m->position, 0, rounds);
-      m->battleMode = 1;
-      m->endless = false;
+      screen->systems->profile->CurrentCity().StartMVMBattle(m->attack.position, 0, rounds);
+      m->attack.battleMode = 1;
+      m->attack.endless = false;
       screen->systems->profile->Save(false);
     }
   } else if (m->IsBossBattle()) {
     out.modeFiles.push_back("Modes/Apopolypse.mode");
     out.gameMode = 1;
     out.boss = true;
-    float difficulty = m->trackDifficulty;
+    float difficulty = m->attack.trackDifficulty;
     const CSpecialEvents::SpecialEvent *event = SpecialEventManager::Get()->FindActive(kBossEvent, ServerClock::Get()->Now());
     data.difficulty = difficulty;
     data.seed = event ? event->seed : 0;
     rounds = screen->systems->generator->RoundCount(data.difficulty);
-    data.c = m->battlePick;
+    data.c = m->attack.battlePick;
     data.longGame = true;
-    mods.start = screen->systems->profile->bossRound.Get() - 1;
+    mods.startingRound = screen->systems->profile->bossRound.Get() - 1;
     data.maxBloon = 0x4000;
   } else {
     out.gameMode = 0;
@@ -95,15 +95,15 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
       data.difficulty = mission->difficulty;
     } else if (contested) {
       data.difficulty = screen->systems->generator->ContestedDifficulty(screen->systems->contested->level);
-      m->endless = false;
-      m->battleMode = 1;
+      m->attack.endless = false;
+      m->attack.battleMode = 1;
     } else {
-      data.difficulty = m->trackDifficulty;
+      data.difficulty = m->attack.trackDifficulty;
     }
     rounds = screen->systems->generator->RoundCount(data.difficulty);
     if (mission) {
-      if (mission->mods.rounds > 0) rounds = mission->mods.rounds;
-      data.maxBloon = mission->maxBloon;
+      if (mission->rounds.numberOfRounds > 0) rounds = mission->rounds.numberOfRounds;
+      data.maxBloon = mission->strongestBloon;
     } else {
       data.maxBloon = 2;
       if (!(data.difficulty < 2)) data.maxBloon = 4;
@@ -121,11 +121,11 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
       if (!(data.difficulty < 30)) data.maxBloon = 0x4000;
       if (contested) data.maxBloon = 0x8000;
     }
-    data.c = m->battlePick;
+    data.c = m->attack.battlePick;
     int isContested = contested;
     data.contested = contested;
-    data.skipEven = m->endless;
-    data.skipEven2 = m->endless2;
+    data.skipEven = m->attack.endless;
+    data.skipEven2 = m->attack.endless2;
     if (contested) {
       data.seed = screen->systems->contested->seed;
     } else {
@@ -137,8 +137,8 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
       else
         data.theme = (RoundThemeId)screen->systems->generator->PickTheme(data.difficulty, data.seed);
     }
-    if (m->battleSource == kBeaconBattle && !custom && !contested) {
-      data.theme = (RoundThemeId)m->beaconTheme;
+    if (m->attack.source == kBeaconBattle && !custom && !contested) {
+      data.theme = (RoundThemeId)m->attack.beaconTheme;
       out.theme = data.theme;
       out.contested = isContested;
       out.endless = data.skipEven;
@@ -150,7 +150,7 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
     }
     if (out.theme == 12 && data.maxBloon == 0x4000) data.maxBloon = 0x8000;
   }
-  if (mission) mods = mission->mods;
+  if (mission) mods = mission->rounds;
 
   json_spirit::mObject waves;
   if (contested && !screen->systems->contested->GetRounds().empty()) {
@@ -175,9 +175,9 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
   int money = BaseMoney(level);
   int crates = screen->systems->rounds->cratesUsed;
   if (mission) {
-    int extra = mission->extraCash.Get();
-    if (mission->cash.Get() >= 0)
-      money = mission->cash.Get();
+    int extra = mission->bonusCash.Get();
+    if (mission->cashOverride.Get() >= 0)
+      money = mission->cashOverride.Get();
     else
       money += extra;
   }
@@ -217,7 +217,7 @@ void SetupTileBattle(CityScreen *screen, SGameScreenPacket &out, bool contested,
       std::string name = screen->systems->contested->GetTrack().substr(6, screen->systems->contested->GetTrack().size() - 10) + "Terrain";
       int type = TerrainTypeFromString(name);
       terrain = screen->systems->terrains->Get(type);
-    } else if (m->battleSource == kBeaconBattle) {
+    } else if (m->attack.source == kBeaconBattle) {
       terrain = screen->systems->terrains->Get(screen->systems->terrains->beacon);
     } else {
       const CTile *tapped = screen->grid->GetTile(screen->TappedTile());

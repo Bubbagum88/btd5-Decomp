@@ -1,6 +1,7 @@
 // Event bus (0xbaf478 = post, takes ownership) and the systems block behind most
 // managers. Class names of the events come from their typeinfo, the rest is ours.
 #pragma once
+#include <string>
 #include "mc_min.h"
 
 class GameEvent {
@@ -14,12 +15,13 @@ public:
 };
 
 class CCityManager;
+class CBloonBeaconManager;
 class CMVMManager;
 class ContestedManager;
 class CRoundGeneratorV2;
 class RoundManager;
 struct BattleTerrains;
-struct CityModifiers;
+struct CSpecialItemManager;
 struct Profile;
 
 class SoundPlayer;
@@ -36,12 +38,24 @@ public:
 
 class CFileSystem;
 
-struct GameSystems {
-  char pad0[0x20];
+// The start of every definition factory, for the callers that only load one.
+struct DefinitionFile {
+  virtual ~DefinitionFile() {}
+  virtual void Load(const std::string &file) = 0;
+};
+
+// Two base classes: the asset classes get a pointer to the second one.
+struct SystemsHead { void *unknown0; };
+struct AssetSystems { class CTextureManager *textures; };  // +0x8
+struct GameSystems : SystemsHead, AssetSystems {
+  CTextureManager *Textures() const { return textures; }
+  CFileSystem *Files() const { return files; }
+  char pad10[0x10];
   OnlineStatus *online;     // +0x20
   char pad28[8];
   CFileSystem *files;       // +0x30
-  char pad38[0x18];
+  class CScreenManager *screens;  // +0x38
+  char pad40[0x10];
   SoundPlayer *sound;       // +0x50
   char pad58[0x70];
   EventBus *bus;            // +0xc8
@@ -49,14 +63,20 @@ struct GameSystems {
   RoundManager *rounds;         // +0xf8
   char pad100[0x18];
   CCityManager *cityManager;    // +0x118
-  char pad120[0x18];
+  char pad120[0x10];
+  struct { char pad0[0x38]; bool offline; } *online130;  // +0x130, what the flag means isn't traced
   BattleTerrains *terrains;     // +0x138
   CMVMManager *mvm;             // +0x140
   ContestedManager *contested;  // +0x148
-  char pad150[0x48];
-  CityModifiers *modifiers;     // +0x198
+  char pad150[0x30];
+  DefinitionFile *knowledge;    // +0x180
+  DefinitionFile *bounties;     // +0x188
+  char pad190[8];
+  CSpecialItemManager *modifiers;     // +0x198
   CRoundGeneratorV2 *generator; // +0x1a0
   Profile *profile;             // +0x1a8
+  char pad1b0[0x60];
+  CBloonBeaconManager *beacons; // +0x210
 };
 
 class CCityCashUpdated : public GameEvent {
@@ -123,6 +143,11 @@ class CRoundStartedEvent : public CRoundEvent {
 public:
   CRoundStartedEvent(int r, const float &d) : CRoundEvent(r, d) {}
   virtual ~CRoundStartedEvent() {}
+};
+class CPowerUpdated : public GameEvent {
+public:
+  CPowerUpdated() {}
+  virtual ~CPowerUpdated() {}
 };
 struct Building;
 class CHonorUpdated : public GameEvent {

@@ -17,46 +17,13 @@
 #define FILE_NAME "Utilities/JSON/JSON_PropertyReader/JSON_Read.h"
 #include "json_read.h"
 #include "json_reader.h"
-#include "definition_factory.h"
+#include "bloon.h"
+#include "special_missions.h"
 
-enum eSpecialTerrainType { kNoSpecialTerrain = -1 };
 eSpecialTerrainType SpecialTerrainFromName(const std::string &name);  // 0x861ac4
 int ThemeFromName(const std::string &name);                           // 0x846e84
 
-// The class name is in the binary.
-struct SSpecialMissionDefinition {
-  enum Override { kNone, kDefault, kAll };
-  struct RoundMods {
-    RoundMods() : startingRound(0), numberOfRounds(0), budgetMultiplier(1), bloonTypeUpgrade(0), customWaves("[]"), customRounds("[]"),
-                  camo(kDefault), regen(kDefault) {}
-    ~RoundMods() {}
-    int startingRound, numberOfRounds;
-    float budgetMultiplier;             // +0x8
-    int bloonTypeUpgrade;               // +0xc
-    std::string customWaves;            // +0x10, JSON text
-    std::string customRounds;           // +0x28
-    std::vector<unsigned> bannedBloons;  // +0x40
-    Override camo, regen;               // +0x58
-  };
-  SSpecialMissionDefinition();
-  ~SSpecialMissionDefinition() {}
-
-  eSpecialTerrainType type;
-  int difficulty;                       // +0x4
-  unsigned strongestBloon;              // +0x8
-  int theme;                            // +0xc, 0: that of the terrain
-  ObfuscatedInt cashOverride, bonusCash;  // +0x10
-  std::string rules;                    // +0x30
-  RoundMods rounds;                     // +0x48
-};
-
 SSpecialMissionDefinition::SSpecialMissionDefinition() : theme(0) {}  // 0x6df0c8
-
-class CSpecialMissionDefinitionFactory : public CDefinitionFactory<eSpecialTerrainType, SSpecialMissionDefinition> {
-public:
-  CSpecialMissionDefinitionFactory(BattleSystems *systems);  // 0x6dd884
-  virtual void Load(const std::string &file);                // 0x6dd8b0
-};
 
 CSpecialMissionDefinitionFactory::CSpecialMissionDefinitionFactory(BattleSystems *systems)
     : CDefinitionFactory<eSpecialTerrainType, SSpecialMissionDefinition>(systems) {}
@@ -82,7 +49,7 @@ void CSpecialMissionDefinitionFactory::Load(const std::string &file) {
       int cash = -1;
       int bonus = 0;
       std::string rules;
-      SSpecialMissionDefinition::RoundMods mods;
+      SRoundMods mods;
       reader.Read(id, "_ID");
       type = SpecialTerrainFromName(id);
       if (type != kNoSpecialTerrain) {
@@ -121,12 +88,12 @@ void CSpecialMissionDefinitionFactory::Load(const std::string &file) {
           reader.TryRead(mods.startingRound, "StartingRound");
           reader.TryRead(mods.numberOfRounds, "NumberOfRounds");
           reader.TryRead(mods.budgetMultiplier, "BudgetMultiplier");
-          if (camo == "ALL") mods.camo = SSpecialMissionDefinition::kAll;
-          else if (camo == "NONE") mods.camo = SSpecialMissionDefinition::kNone;
-          else mods.camo = SSpecialMissionDefinition::kDefault;
-          if (regen == "ALL") mods.regen = SSpecialMissionDefinition::kAll;
-          else if (regen == "NONE") mods.regen = SSpecialMissionDefinition::kNone;
-          else mods.regen = SSpecialMissionDefinition::kDefault;
+          if (camo == "ALL") mods.camo = SRoundMods::kAlways;
+          else if (camo == "NONE") mods.camo = SRoundMods::kNever;
+          else mods.camo = SRoundMods::kDefault;
+          if (regen == "ALL") mods.regen = SRoundMods::kAlways;
+          else if (regen == "NONE") mods.regen = SRoundMods::kNever;
+          else mods.regen = SRoundMods::kDefault;
           json_spirit::mArray waves;
           reader.TryRead(waves, "CustomWaves");
           mods.customWaves = json_spirit::write_string(waves);

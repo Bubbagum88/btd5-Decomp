@@ -1,5 +1,6 @@
 // What the city can research for its attacks and defences. The class names are in the binary.
 #pragma once
+#include "definition_factory.h"
 #include "mc_min.h"
 
 typedef unsigned BuildingId;
@@ -26,4 +27,10 @@ public:
   eBloonResearchType type;
   ObfuscatedInt cash, bloonstones, requiredLevel, mustHaveBy, time, xp;  // +0x4
   BuildingId building;                                                // +0x64
+};
+
+class CBloonResearchDataFactory : public CDefinitionFactory<eBloonResearchType, CBloonResearchData> {
+public:
+  CBloonResearchDataFactory(BattleSystems *systems);  // 0x6c3b88
+  virtual void Load(const std::string &file);         // 0x6c3bb4
 };

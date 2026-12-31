@@ -16,14 +16,10 @@ struct TerrainStatics {
 };
 extern TerrainStatics g_terrainStatics;
 
-struct SpecialMissions {
-  char pad0[0x10];
-  boost::unordered_map<MissionId, SpecialMission> map;  // +0x10
-};
-
-const SpecialMission *CCityManager::FindMission(int special) const {
-  boost::unordered_map<MissionId, SpecialMission>::const_iterator it = missions->map.find((MissionId)special);
-  if (it == missions->map.end()) return 0;
+const SSpecialMissionDefinition *CCityManager::FindMission(int special) const {
+  boost::unordered_map<eSpecialTerrainType, SSpecialMissionDefinition>::const_iterator it =
+      missions->infos.find((eSpecialTerrainType)special);
+  if (it == missions->infos.end()) return 0;
   return &it->second;
 }
 

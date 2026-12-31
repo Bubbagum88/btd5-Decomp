@@ -8,11 +8,6 @@
 #include "buildings.h"
 #include "profile.h"
 
-class CPowerUpdated : public GameEvent {
-public:
-  CPowerUpdated() {}
-  virtual ~CPowerUpdated() {}
-};
 class CBuildingBuildComplete : public GameEvent {
 public:
   CBuildingBuildComplete(BuildingId i, Building *b) : id(i), building(b) {}
