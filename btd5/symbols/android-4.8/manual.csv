@@ -1165,6 +1165,17 @@ addr,name,level
 0x5923ac,CReturnToSenderMovement::CReturnToSenderMovement,documented
 0x592534,CReturnToSenderMovement::Clone,named
 0x5925d0,CReturnToSenderMovement::OnBloonPopped,documented
+0x79ab50,__cxx_global_array_dtor,documented
+0x79ac74,__cxx_global_array_dtor.23,documented
+0x79b088,CExplodedTextObject::~CExplodedTextObject,documented
+0x79b120,CExplodedTextObject::~CExplodedTextObject,documented
+0x79b1a8,CExplodedTextObject::DeleteChildren,documented
+0x79b1e8,CExplodedTextObject::SetAlpha,documented
+0x79b24c,CExplodedTextObject::SetColour,documented
+0x79b2a8,CExplodedTextObject::SetColour,documented
+0x79b2ac,CExplodedTextObject::SetGradient,documented
+0x79b318,CExplodedTextObject::Draw,documented
+0x79b398,CExplodedTextObject::RefreshVertices,documented
 0x76efc4,__cxx_global_array_dtor,documented
 0x76f0e8,__cxx_global_array_dtor.23,documented
 0x76fb40,CEvent_HackDetected::~CEvent_HackDetected,documented

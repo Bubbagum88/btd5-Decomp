@@ -59,7 +59,7 @@ public:
   void SetWrapping(float width, bool wrapping);                                              // 0x844c88
   void FitWidth(float width, float smallest);                                                // 0x844d14
 
-private:
+protected:
   void SplitAnywhere(const boost::shared_ptr<CFont> &font, const std::string &text, int tabSize, Vec2 spacing, float textScale, unsigned width,
                      std::vector<STextLine> &lines);                                         // 0x842b14
   std::string ErrorAndFixIfInvalidText(std::string text);                             // 0x840a3c
@@ -68,15 +68,15 @@ private:
   boost::shared_ptr<CFont> font;     // +0x110
 public:
   CColour top, bottom;               // +0x120
-private:
+public:
   float gradientTop, gradientBottom;  // +0x128
 public:
   bool outlined;                     // +0x130
-private:
+public:
   float outlineWidth;                // +0x134
 public:
   CColour outlineColour;             // +0x138
-private:
+public:
   bool shadowed;                     // +0x13c
   Vec2 shadowOffset;                 // +0x140
   CColour shadowColour;              // +0x148
