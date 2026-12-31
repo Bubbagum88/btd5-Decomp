@@ -1,11 +1,16 @@
 // The way of the bloons over the track. Source file name from its log message.
 // MATCH 0x556c10 _GLOBAL__sub_I_Path.cpp
+// MATCH 0x557154 _ZN13CPathPositionC2Ev
 // MATCH 0x557178 _ZN5CPathC2EP12CSparseGraph
 // MATCH 0x557214 _ZNSt6__ndk16vectorINS0_IfNS_9allocatorIfEEEENS1_IS3_EEED2Ev
 // MATCH 0x557290 _ZN5CPathD2Ev
+// MATCH 0x557328 _ZNK5CPath11FindClosestERK4Vec2RfS3_RS0_b
+// NEAR  0x5575e0 _ZNK5CPath11FindClosestERK4Vec2ffRS0_S3_
 // MATCH 0x557860 _ZNK5CPath6LengthEv
-// NEAR  0x557880 _ZNK5CPath16GetStartPositionEv
-// NEAR  0x5583c4 _ZN5CPath8SetNodesERKNSt6__ndk16vectorIiNS0_9allocatorIiEEEE
+// MATCH 0x557880 _ZNK5CPath16GetStartPositionEv
+// MATCH 0x557cb8 _ZNK5CPath11GetPositionERKfRK13CPathPosition
+// NEAR  0x558044 _ZNK5CPath4FindERKfRK13CPathPositionR9PathIndexS6_S6_
+// MATCH 0x5583c4 _ZN5CPath8SetNodesERKNSt6__ndk16vectorIiNS0_9allocatorIiEEEE
 // MATCH 0x5586c0 _ZNSt6__ndk16vectorINS0_IfNS_9allocatorIfEEEENS1_IS3_EEE21__push_back_slow_pathIS3_EEvOT_
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
@@ -23,9 +28,9 @@ public:
   char pad8[0x108];
 };
 
-const unsigned kTunnel = 4, kUnderBridge = 8;
+const unsigned kTunnel = 4, kUnderBridge = 8, kOwnSpeed = 0x10;
 
-CPathPosition::CPathPosition() : flags(0), t(0), kind(0), distance(0) {}
+CPathPosition::CPathPosition() : flags(0), t(0), kind(0), distance(0), speed(1) {}
 
 CPath::CPath(CSparseGraph *g) : graph(g) {
   lines = new CDebugLines(Vec2(), -1);
@@ -43,15 +48,15 @@ void CPath::FindClosest(const Vec2 &to, float &away, float &distance, Vec2 &step
   float best = 3.4028235e+38f;
   for (unsigned long i = 0; i < nodes.size(); ++i) {
     const SGraphNode *node = graph->GetNode(nodes[i]);
-    if (notHidden && node->flags & kTunnel) continue;
-    for (unsigned long j = 0; j < node->points.size(); ++j) {
-      if (j == node->points.size() - 1 && i == nodes.size() - 1) continue;
-      unsigned long next = j == node->points.size() - 1 ? i + 1 : i;
+    if (notHidden && node->flags & (kTunnel | kUnderBridge)) continue;
+    for (unsigned long j = 0; node->points.size() > j; ++j) {
+      if (node->points.size() - 1 == j && nodes.size() - 1 == i) continue;
+      unsigned next = node->points.size() - 1 == j ? i + 1 : i;
       Vec2 from = node->points[j];
-      unsigned long nextPoint = next == i ? j + 1 : 0;
-      if (j == node->points.size() - 1 && notHidden && i < nodes.size() - 1) {
-        unsigned flags = graph->GetNodeLinkTo(nodes[i], nodes[i + 1]).flags;
-        if ((flags | graph->GetNode(nodes[i + 1])->flags) & kTunnel) continue;
+      unsigned nextPoint = next == i ? j + 1 : 0;
+      if (node->points.size() - 1 == j && notHidden && nodes.size() - 1 > i) {
+        bool a = graph->GetNodeLinkTo(nodes[i], nodes[i + 1]).flags & kTunnel;
+        if (graph->GetNode(nodes[i + 1])->flags & (kTunnel | kUnderBridge) || a) continue;
       }
       graph->GetNode(nodes[next]);
       Vec2 end = graph->GetNode(nodes[next])->points[nextPoint];
@@ -77,13 +82,13 @@ void CPath::FindClosest(const Vec2 &to, float angle, float spread, Vec2 &positio
   position = first->points[0];
   float best = (position - to).LengthSquared();
   direction = first->points[1] - first->points[0];
-  for (int i = 0; i < (int)nodes.size(); ++i) {
+  for (size_t i = 0; i < nodes.size(); ++i) {
     const SGraphNode *node = graph->GetNode(nodes[i]);
-    for (int j = 0; j < (int)node->points.size(); ++j) {
+    for (size_t j = 0; node->points.size() > j; ++j) {
       float d = (node->points[j] - to).LengthSquared();
       if (d <= best) {
-        bool last = j == (int)node->points.size() - 1;
-        int after = last ? j : j + 1;
+        bool last = node->points.size() - 1 == j;
+        size_t after = last ? j : j + 1;
         int before = last ? j - 1 : j;
         Vec2 along = node->points[after] - node->points[before];
         along.Normalise();
@@ -101,9 +106,10 @@ void CPath::FindClosest(const Vec2 &to, float angle, float spread, Vec2 &positio
 }
 
 void CPath::Find(const float &distance, PathIndex &before, PathIndex &after, PathIndex &link) const {
-  for (unsigned i = 0; i < lengths.size(); ++i) {
+  unsigned count = lengths.size();
+  for (unsigned i = 0; i < count; ++i) {
     const std::vector<float> &node = lengths[i];
-    unsigned long n = node.size();
+    unsigned n = node.size();
     if (distance > node[n - 1]) {
       before = PathIndex(i, n - 1);
       continue;
@@ -133,7 +139,7 @@ float CPath::Length() const {
 
 const Vec2 CPath::GetStartPosition() const {
   if (nodes.empty()) {
-    Logger::Get().Log("Game/Objects/Maps/Paths/Path.cpp", "const CVec2 CPath::GetStartPosition() const", 0xeb,
+    Logger::Get().Log("Game/Objects/Maps/Paths/Path.cpp", "const CVec2 CPath::GetStartPosition() const", 0xed,
                       "No nodes in path");
     return Vec2(1, 1) * -1;
   }
@@ -155,8 +161,7 @@ CPathPosition CPath::GetPosition(const float &distance) const {
   if (before == after) {
     p.t = 0;
     p.position = graph->GetNode(nodes[before.a])->points[before.b];
-    if (graph->GetNode(nodes[before.a])->flags & kTunnel) p.flags |= 0x400;
-    if (graph->GetNode(nodes[before.a])->flags & kUnderBridge) p.flags |= 0x800;
+    if (graph->GetNode(nodes[before.a])->flags & kTunnel) p.flags |= 8;
   } else {
     float t = (distance - lengths[before.a][before.b]) / (lengths[after.a][after.b] - lengths[before.a][before.b]);
     Vec2 a = graph->GetNode(nodes[before.a])->points[before.b];
@@ -166,16 +171,16 @@ CPathPosition CPath::GetPosition(const float &distance) const {
     Vec2 at = a + step * t;
     p.step = step;
     p.position = at;
-    if (graph->GetNode(nodes[after.a])->flags & kTunnel) p.flags |= 0x400;
-    if (graph->GetNode(nodes[after.a])->flags & kUnderBridge) p.flags |= 0x800;
+    if (graph->GetNode(nodes[after.a])->flags & kTunnel) p.flags |= 8;
+    if (graph->GetNode(nodes[after.a])->flags & (kTunnel | kUnderBridge)) p.flags |= 0x10;
   }
   if (distance >= Length()) {
     if (graph->HasLinkTo(after.a, after.a))
       p.distance -= lengths[after.a].back() - lengths[after.a].front();
     else
-      p.flags |= 0x100;
+      p.flags |= 1;
   }
-  if (before.a != after.a) p.flags |= 0x200;
+  if (before.a != after.a) p.flags |= 4;
   return p;
 }
 
@@ -193,8 +198,9 @@ CPathPosition CPath::GetPosition(const float &distance, const CPathPosition &las
   if (p.before == p.after) {
     p.t = 0;
     p.position = graph->GetNode(nodes[p.before.a])->points[p.before.b];
-    if (graph->GetNode(nodes[p.before.a])->flags & kTunnel) p.flags |= 0x400;
-    if (graph->GetNode(nodes[p.before.a])->flags & kUnderBridge) p.flags |= 0x800;
+    p.step = last.step;
+    if (graph->GetNode(nodes[p.before.a])->flags & kTunnel) p.flags |= 8;
+    if (graph->GetNode(nodes[p.before.a])->flags & (kTunnel | kUnderBridge)) p.flags |= 0x10;
   } else {
     float from = lengths[p.before.a][p.before.b];
     float t = (distance - from) / (lengths[p.after.a][p.after.b] - from);
@@ -205,8 +211,12 @@ CPathPosition CPath::GetPosition(const float &distance, const CPathPosition &las
     Vec2 at = a + step * t;
     p.step = step;
     p.position = at;
-    if (graph->GetNode(nodes[p.after.a])->flags & kTunnel) p.flags |= 0x400;
-    if (graph->GetNode(nodes[p.after.a])->flags & kUnderBridge) p.flags |= 0x800;
+    if (graph->GetNode(nodes[p.after.a])->flags & kTunnel) p.flags |= 8;
+    if (graph->GetNode(nodes[p.after.a])->flags & (kTunnel | kUnderBridge)) p.flags |= 0x10;
+    if (graph->GetNode(nodes[p.after.a])->flags & kOwnSpeed) {
+      p.flags |= 0x20;
+      p.speed = graph->GetNode(nodes[p.after.a])->speed;
+    }
   }
   if (distance >= Length()) {
     if (graph->HasLinkTo(p.after.a, p.after.a))
@@ -214,9 +224,9 @@ CPathPosition CPath::GetPosition(const float &distance, const CPathPosition &las
       float d = p.distance - (lengths[p.after.a].back() - lengths[p.after.a].front());
       p = GetPosition(d, p);
     } else
-      p.flags |= 0x100;
+      p.flags |= 1;
   }
-  if (p.before.a != p.after.a) p.flags |= 0x200;
+  if (p.before.a != p.after.a) p.flags |= 4;
   return p;
 }
 
@@ -230,36 +240,37 @@ void CPath::Find(const float &distance, const CPathPosition &last, PathIndex &be
   before = last.before;
   after = last.after;
   link = last.link;
+  unsigned count = lengths.size();
   if (back) {
-    int end = (int)lengths.size() - 1;
+    unsigned end = count - 1;
     for (int i = last.after.a; i >= 0; --i) {
       const std::vector<float> &node = lengths[i];
       if (node[0] > distance) {
         after = PathIndex(i, 0);
         continue;
       }
-      int n = node.size();
-      for (int j = n - 1; j >= 0; --j) {
+      unsigned m = node.size() - 1;
+      for (int j = m; j >= 0; --j) {
         if (node[j] <= distance) {
-          if (i < end && j == n - 1) {
+          if (m == j && end > i) {
             link.a = nodes[i];
             link.b = nodes[i + 1];
           } else if (i > 0) {
             link.a = nodes[i - 1];
             link.b = nodes[i];
-            if (i == end && j == n - 1) after = PathIndex(end, n - 1);
+            if (m == j && end == i) after = PathIndex(end, m);
           }
           before = PathIndex(i, j);
-          goto done;
+          return;
         }
         after = PathIndex(i, j);
       }
     }
     before = after;
   } else {
-    for (int i = last.before.a; i < (int)lengths.size(); ++i) {
+    for (unsigned i = last.before.a; i < count; ++i) {
       const std::vector<float> &node = lengths[i];
-      unsigned long n = node.size();
+      unsigned n = node.size();
       if (distance > node[n - 1]) {
         before = PathIndex(i, n - 1);
         continue;
@@ -267,9 +278,10 @@ void CPath::Find(const float &distance, const CPathPosition &last, PathIndex &be
       if (i > 0) {
         link.a = nodes[i - 1];
         link.b = nodes[i];
-      } else
+      } else {
         link.Clear();
-      for (unsigned j = i == last.before.a ? last.before.b : 0; j < n; ++j) {
+      }
+      for (unsigned j = last.before.a == i ? last.before.b : 0; j < n; ++j) {
         if (distance <= node[j]) {
           after = PathIndex(i, j);
           if (i == 0 && j == 0) before = after;
@@ -280,7 +292,6 @@ void CPath::Find(const float &distance, const CPathPosition &last, PathIndex &be
     }
     after = before;
   }
-done:;
 }
 
 void CPath::SetNodes(const std::vector<int> &n) {
@@ -288,12 +299,12 @@ void CPath::SetNodes(const std::vector<int> &n) {
   lengths.clear();
   if (n.empty()) return;
   float length = 0;
-  for (unsigned long i = 0; i < n.size(); ++i) {
+  for (unsigned long i = 0; n.size() > i; ++i) {
     const SGraphNode *node = graph->GetNode(n[i]);
     lengths.push_back(std::vector<float>());
-    for (unsigned long j = 0; j < node->points.size(); ++j) lengths[i].push_back(length + node->lengths[j]);
+    for (unsigned long j = 0; node->points.size() > j; ++j) lengths[i].push_back(length + node->lengths[j]);
     length += node->lengths.back();
-    if (i < n.size() - 1) {
+    if (n.size() - 1 > i) {
       const SGraphLink &link = graph->GetNodeLinkTo(n[i], n[i + 1]);
       float more = length + link.length;
       length = link.flags & 4 ? length : more;

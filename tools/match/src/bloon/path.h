@@ -14,11 +14,10 @@ struct SGraphLink {
 };
 
 struct SGraphNode {
-  SGraphNode() {}
-  SGraphNode(const SGraphNode &o);  // 0xa43c50
   std::vector<Vec2> points;
   std::vector<float> lengths;  // +0x18, up to each point
-  unsigned flags;              // +0x30, 4 = tunnel, 8 = under a bridge
+  unsigned flags;              // +0x30, 4 = tunnel, 8 = under a bridge, 0x10 = with a speed of its own
+  float speed;                 // +0x34, scale for the bloons on it
 };
 
 class CSparseGraph {
@@ -41,13 +40,12 @@ public:
 
   std::vector<SGraphNode> nodes;
   std::vector<std::vector<SGraphLink> > links;  // +0x18, by the node they start from
-  SGraphLink none;             // +0x30
 };
 
 // A point on a path: which of its nodes and which point of that node. Or a link: from, to.
 struct PathIndex {
   PathIndex() : a(-1), b(-1) {}
-  void Clear() { memset(this, -1, sizeof(*this)); }
+  void Clear() { a = b = -1; }
   PathIndex(int a_, int b_) : a(a_), b(b_) {}
   PathIndex &operator=(const PathIndex &o) {
     a = o.a;
@@ -62,8 +60,8 @@ struct CPathPosition {
   CPathPosition();             // 0x90a59c
   Vec2 step;                   // between the points before and after
   Vec2 position;               // +0x8
-  // +0x10, of the link, and 0x100 = at the end, 0x200 = between two points, 0x400 = in a tunnel,
-  // 0x800 = under a bridge
+  // +0x10, of the link, and 1 = at the end, 4 = between two nodes, 8 = in a tunnel, 0x10 = in a tunnel or under a bridge,
+  // 0x20 = speed is set
   unsigned flags;
   float t;                     // +0x14, between the two points
   unsigned kind;               // +0x18, of the link, becomes the bloon's move state

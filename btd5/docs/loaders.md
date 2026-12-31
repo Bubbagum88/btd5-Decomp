@@ -48,6 +48,54 @@ d1, d2 are two discounts for tower types (rules +0x158 and +0x168); who sets the
 - Upgrades are kept by name as JSON (`TowerUpgrade`, `WeaponUpgrade`, `WeaponUpgrades`) and applied later. This loader
   has no `try`: a missing `Name` throws out of it.
 
+## Towers: `CTowerFactory` 0x3d2e30-0x3e7fc8 (source `tools/match/src/loaders/TowerFactory.cpp`)
+- `Create` 0x3d4a9c reads a tower file into a prototype, `Instantiate` 0x3d9b40 makes a tower on the map from it. Both are
+  exact, so the key names, defaults and order in the source are the game's.
+- The prototype gets tiers I and X of every specialty building, and each tower copies the prototype's modifiers
+  (`mechanics/modifiers.md`). In co-op the other player's specialties, premium upgrades and labs come from the battle mode.
+- The only premium upgrade that changes a tower here is `btd5biggerbeacons`: Monkey Village (type 0x2000) gets +104 range.
+- `ReadModifier` 0x3dbe94 reads a `TowerModifier` of labs and specialties: 18 numbers as (scale, add), camo, popping all types,
+  `PlacementRect`, `EnabledSubtasks`, sprites and `ActiveWeapon`, and a `TargetingFilter` with `Include` and `Exclude`.
+- `UpgradeTower` 0x3e08c0: a weapon that an upgrade puts into a slot first gets all upgrades that the tower already has.
+- A thread named `Weapon Caching` (0x3dd7c8, 0x3ddd68) builds every tower with every allowed pair of upgrades once and throws it
+  away, so the changed weapon tasks are ready when a player buys the upgrade.
+- `AnnounceUnlocks` 0x3e2820 sends the pop-ups for towers and upgrades that a new rank, pops or tower XP unlock.
+- Skins (`SetSkin` 0x3e2f24, `RemoveSkins` 0x3e38c0) swap the sprites of the loaded towers per player and keep the old ones.
+- NEAR: `LoadSprites` 0x3d8880 and `UpgradeTower` 0x3e08c0 (clean-up code only), `GetActiveTiers` 0x3dbbd0 (one load reads a
+  signed instead of an unsigned byte), `CacheWeapons` 0x3ddd68 (one extra null check).
+
+## Lists and skins: `CBaseDataList` 0x39a9a4-0x39c2cc and 0x38d7d4, `CProjectileSkinDataList` 0x3c8014-0x3ca69c (all exact)
+- A list is a JSON array. Each entry is made by `Create` and kept under the value of its name key (`ID` for skins) and in
+  order. A name that comes twice is reported, and the later entry wins; both stay in the ordered list.
+- `RebuildCache` 0x39b0d8 writes the array back to text and takes its MD5. With the same sum as last time nothing is read,
+  unless it is forced.
+- `BuildFromFolderData` 0x38d7d4 adds the files that the folder's `CacheList.json` names (`Files`). A file is skipped when the
+  part of its name before the first dot is in the list already.
+- A skin has `ID`, `DisplayIcon`, `SmallIcon`, `Type`, `Group`, `RequiresSkin`, `RequiresTower`, `MedallionCost`, `Cost`,
+  `Tags`, and two maps `ProjectileMap` and `TowerMap` from a sprite's name to `Prefix`, `Name` and `Location` of the new one.
+  All keys are optional.
+- `BuildCombinedSkinData` 0x3c8014 puts skins together. For a sprite that two skins replace, the later skin only gives `Name`:
+  `Prefix` and `Location` stay those of the first.
+- Skins only change sprites. Nothing in them changes what a tower does.
+
+## Rewards: `CGameRewardData` 0x4ac070-0x4b075c (source `tools/match/src/loaders/GameRewards.cpp`, all exact)
+What a quest, special mission or chest gives. `ReadFromJSON` 0x4ac09c reads (missing = 0 unless said):
+
+| Key | Meaning |
+|---|---|
+| `MonkeyMoney` | whole number; doubled when the caller asks for it and the settings' normal-rewards flag is off |
+| `Tokens` | whole number |
+| `MultiplyMonkeyMoney_Hours`, `_Multiplier` | a monkey money boost; the multiplier (default 1) is read only when hours > 0 |
+| `SpecialItem` | `BloonScrambler` = 0, missing = -1 |
+| `Agents`, `Towers` | lists of tower names; a repeated name counts up. An unknown name is logged and skipped |
+
+* `Give` 0x4aca20 adds money, tokens, the special item, agents and towers, then starts the boost.
+* An agent is given as its Pro version when that tower's XP reached the XP of its first level (or multiplier 0x70,
+  a special event, is above 0.5) and a Pro version exists (0x4acc40). Entries of `Towers` are given as they are.
+* `Add` 0x4ae4e0 sums two rewards: hours add up, the higher multiplier wins.
+* The money shown on the icon (0x4ae984) includes the player's boost, times 1.5 with the
+  `btd5monkeymoneybooster_sub` subscription; the text (0x4acde4) shows the plain amount.
+
 ## Weapons: `CWeaponFactory` 0x3ec284-0x3fb0d4 (source `tools/match/src/loaders/WeaponFactory.cpp`)
 - `Create` 0x3ec284 reads the weapon, `ReadTasks` 0x3ed89c its task tree and `ReadTask` 0x3ef814 one task of any of the 35
   types (`Type`). All three are exact, so key names, defaults, units and order in the source are the game's.
@@ -63,6 +111,9 @@ d1, d2 are two discounts for tower types (rules +0x158 and +0x168); who sets the
 - Skins: `SetSkin` 0x3f9704 swaps the sprites of every weapon that is loaded and remembers the old ones, `RemoveSkin`
   0x3f9a80 puts them back. `Clone` 0x3fa4d0 makes a copy with its own weapons, probably for the second player and their skin.
 - NEAR: `ReadMovement` 0x3f7328 (registers only). `Speed` and the scale rule above are from it.
+
+- The tree of tasks itself (`WeaponTaskNode` 0x3fb6ac-0x3fbbc4): a task is found by its path of child numbers (`Find`) or by its
+  type (`FindKind`, depth first).
 
 ## Specialty buildings: `CSpecialtyFactory::Create` 0x3cec7c (NEAR: registers around `RelatedTower`)
 - Tiers I to IV and X, each with `TowerModifiers` and `InventoryBonuses` (`GameStart` or `EveryNthRound`).

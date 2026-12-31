@@ -11,6 +11,7 @@ class CWeaponSlot;
 class CCompoundSprite;
 
 struct StatChange {
+  StatChange() {}
   StatChange(float s, float a) : scale(s), add(a) {}
   StatChange &operator=(const StatChange &o) {
     scale = o.scale;
@@ -22,10 +23,12 @@ struct StatChange {
 };
 struct PlacementChange {
   PlacementChange(float s, float a) : width(s, a), height(s, a) {}
+  PlacementChange(float ws, float wa, float hs, float ha) : width(ws, wa), height(hs, ha) {}
   StatChange width, height;
 };
 struct OptionalBool {
   OptionalBool() : present(false), value(false) {}
+  OptionalBool(bool p, bool v) : present(p), value(v) {}
   OptionalBool &operator=(const OptionalBool &o) {
     present = o.present;
     value = o.value;
@@ -54,10 +57,7 @@ struct SubtaskChange {
   int slot;
   SubtaskPath path;                   // +0x8
 };
-struct SlotChange {
-  int slot;
-  bool on;
-};
+typedef std::pair<int, bool> SlotChange;
 
 // What a modifier and a list of modifiers have in common.
 class IStatModifier {

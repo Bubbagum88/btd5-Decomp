@@ -19,6 +19,7 @@ public:
   virtual CBloon *Instantiate(SBloonInfo *info, int id);
 
   const SBloonInfo *GetByType(unsigned type);  // by flag
+  bool IsBoss(unsigned type);
   void AddAbilities(CBloon *bloon);
   void CreateChildren(const CBloon *bloon, std::vector<CBloon *> &out);
 };

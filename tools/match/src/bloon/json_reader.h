@@ -66,6 +66,12 @@ public:
 
   // Names from a table in place of the numbers: one, or a list whose flags are combined. With adjustments, what is in `out` stays.
   void Read(unsigned long &out, std::string name, const CFlagStringConvertor &names, unsigned category);  // 0x3ba95c
+  void Read(unsigned &out, std::string name, const CFlagStringConvertor &names, unsigned category) {
+    unsigned long v = out;
+    Read(v, name, names, category);
+    out = v;
+  }
+  bool TryRead(unsigned &out, std::string name, const CFlagStringConvertor &names, unsigned category);  // 0x7b3a84
   bool TryRead(unsigned long &out, const std::string &name, const CFlagStringConvertor &names, unsigned category);  // 0xbd3e30
   static json_spirit::Value_type TypeIn(const json_spirit::mObject *in, const std::string &name) {
     if (in) {
