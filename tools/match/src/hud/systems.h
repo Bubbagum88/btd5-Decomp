@@ -392,7 +392,9 @@ public:
   bool showsTips;                                  // +0x2a8, a guess
   char pad2a9[0x57];
   std::vector<std::string> labs;                   // +0x300, name is a guess
-  char pad318[0x3e0];
+  char pad318[0xe8];
+  int losses;                                      // +0x400, name is a guess
+  char pad404[0x2f4];
   bool usesLevels;                                 // +0x6f8, the shop and the upgrades need levels and cash, a guess
   bool freeTowers;                                 // +0x6f9, everything costs nothing
 };
@@ -457,7 +459,9 @@ public:
 class CRoundManager {
 public:
   bool IsOver() const;                             // 0x4312b4, all bloons of the round came
-  char pad0[0x34];
+  char pad0[0x28];
+  int round;                                       // +0x28
+  char pad2c[8];
   bool running;                                    // +0x34
 };
 class CBossManager {

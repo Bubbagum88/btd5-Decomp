@@ -122,12 +122,14 @@ public:
   int popupState;                                  // +0x2a8, 2 = open
   char pad2ac[0x2be - 0x2ac];
   bool closing;                                    // +0x2be, name is a guess
-  char pad2bf[0x2d8 - 0x2bf];
+  char pad2bf[0x2c8 - 0x2bf];
+  boost::shared_ptr<CFont> smallFont;              // +0x2c8, name is a guess
   boost::shared_ptr<CFont> bigFont;                // +0x2d8, name is a guess
   boost::shared_ptr<CFont> cardFont;               // +0x2e8, name is a guess
   char pad2f8[0x340 - 0x2f8];
   CMainButton *closeButton;                        // +0x340
-  char pad348[0x364 - 0x348];
+  CColour titleColour;                             // +0x348, name is a guess
+  char pad34c[0x364 - 0x34c];
   SLayout layout;                                  // +0x364
   CMainButton::SStyle style;                       // +0x378
   boost::function1<void, int> onHidden;            // +0x3e0, name is a guess

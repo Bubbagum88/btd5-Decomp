@@ -60,6 +60,7 @@ public:
 class IScreenData {
 public:
   virtual ~IScreenData() {}
+  void Delete() { delete this; }                   // name is a guess, the callers don't check for 0
 };
 
 enum EScreenFlags {
