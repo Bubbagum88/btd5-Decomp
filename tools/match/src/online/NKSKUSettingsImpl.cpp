@@ -97,7 +97,7 @@ void NKSKUSettingsImpl::LoadBuildMap(bool first, uint32_t n) {
   std::string url = NKEndpoints::StaticDocuments(NKManager::Get()->GetSettings()->GetEnvironment()) + "/appdocs/%d/appdocs/skuBranch";
   std::string path = StringHelper::Format(url, appID);
   if (!fileClient.Download(path, boost::bind(&NKSKUSettingsImpl::BuildMapDownloadCallback, this, _1, _2, _3, _4, first, n), SHttpTimeoutOptions(), false, true)) {
-    NKError error(1, "Failed to send http request for SKU map");
+    NKError error(kNKError_Internal, "Failed to send http request for SKU map");
     BuildMapDownloadCallback(false, "", "", &error, first, n);
   }
 }
@@ -145,7 +145,7 @@ void NKSKUSettingsImpl::LoadSettings(bool first, uint32_t n) {
   loading = true;
   if (!fileClient.Download("nkapi", "skusettings", file + ".json", true, false, kPublicFile,
                            boost::bind(&NKSKUSettingsImpl::FileDownloadCallback, this, _1, _2, _3, _4, first, n), true)) {
-    NKError error(1, "Failed to send http request for SKU settings");
+    NKError error(kNKError_Internal, "Failed to send http request for SKU settings");
     FileDownloadCallback(false, "", "", &error, first, n);
   }
 }

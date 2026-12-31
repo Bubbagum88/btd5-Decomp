@@ -24,10 +24,28 @@ struct NKModules {
     return utility;
   }
 
+  NKModulePush *GetPush() {
+    if (push == NULL) push = new NKModulePush;
+    return push;
+  }
+
+  NKModuleStorage *GetStorage() {
+    if (storage == NULL) storage = new NKModuleStorage;
+    return storage;
+  }
+
+  NKModuleUser *GetUser() {
+    if (user == NULL) user = new NKModuleUser;
+    return user;
+  }
+
   void *unknown0;
   NKModuleUtility *utility;  // +0x8
-  void *unknown10[8];
-  void *unknown50;
+  NKModuleStorage *storage;  // +0x10
+  NKModuleUser *user;        // +0x18
+  void *unknown20[3];
+  NKModulePush *push;        // +0x38
+  void *unknown40[3];
 };
 
 struct SNKManagerBlackboard : SNKErrorBlackboard {

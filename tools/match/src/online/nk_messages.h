@@ -157,7 +157,7 @@ struct NKMessageResponseFile {
 
 struct NKRequestPushRegister {
   std::string accessToken;                 // +0x0
-  std::map<std::string, uint64_t> cohort;  // +0x18
+  std::map<std::string, int64_t> cohort;  // +0x18
   std::string identifier;                  // +0x30
 };
 struct NKResponsePushRegister { bool success; };

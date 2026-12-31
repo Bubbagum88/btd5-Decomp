@@ -168,7 +168,7 @@ const bool NKFileClientImpl::Download(const std::string &url, NKFileClientCallba
   blackboard->busy = false;
   tasks[path] = SFileTask(tree, blackboard, kFileDownload);
   Run(tree, blackboard.get());
-  return blackboard->error.type == 0;
+  return blackboard->error.type == kNKError_None;
 }
 
 // 0x7e4320
@@ -237,7 +237,7 @@ const bool NKFileClientImpl::Download(const std::string &group, const std::strin
   blackboard->busy = false;
   tasks[path] = SFileTask(tree, blackboard, kFileDownload);
   Run(tree, blackboard.get());
-  return blackboard->error.type == 0;
+  return blackboard->error.type == kNKError_None;
 }
 
 // 0x7e54b0
@@ -381,5 +381,5 @@ const bool NKFileClientImpl::Upload(const std::string &file, const std::vector<c
   blackboard->busy = false;
   tasks[path] = SFileTask(tree, blackboard, kFileUpload);
   Run(tree, blackboard.get());
-  return blackboard->error.type == 0;
+  return blackboard->error.type == kNKError_None;
 }

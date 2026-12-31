@@ -42,7 +42,7 @@ class CEnabledSubtaskFilter : public CTargetingFilter {
 public:
   virtual unsigned long Get(const void *target, int property) const;
   // Only these subtasks.
-  void Require(const std::vector<int> &ids) {
+  void Require(const std::vector<unsigned> &ids) {
     size_t n = ids.size();
     unsigned long mask = 0;
     for (size_t i = 0; i < n; ++i) mask |= 1 << ids[i];

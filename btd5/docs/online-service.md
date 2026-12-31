@@ -82,3 +82,15 @@ The page is a web view (`CLinkLogin`, 0x814e8c to 0x8167dc). Its links tell the 
 
 Services: cache, email, gamecenter, facebook, googleplay, steam, apple (0x811eb0). No class in this build makes the page: the pointer 0xbfcec0 is never set
 by the matched code.
+
+## Saves in the cloud (Android)
+`CLinkCloud` (0x7cf814 to 0x7d16e0) keeps one file per player under the name `gp_` + the player's Google account id.
+- Upload (0x7cfd14): zlib, then base 64, then the storage message. Refused while another upload runs or while the player is unknown.
+- Download (0x7cfb60, answer 0x7d01b8): the reverse; the result is also written to the local copy of the cloud file.
+- After a Google sign-in (0x7d04b8) the server gets the Google id and token, so the LiNK account knows them.
+
+`CPlayServicesInterface` (0x822ce8) is the Google account. Only sign-in, player name, achievements and the achievement page do something on
+Android; scores, medals, challenges and invitations are empty. The friend list has a receiver (0x823688) that Java is never told about.
+
+## Notifications
+`CNotificationManager` (0x81cc30 to 0x81d8e4) sends the phone's push token to the server and hands received notifications to the game.
