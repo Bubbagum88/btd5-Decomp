@@ -134,6 +134,7 @@ public:
 
   void RemoveChild(CBasePositionableObject *child);  // 0x75be90
   const Matrix &GetMatrix() const;                 // 0x75bfcc
+  Children &GetChildren() { return children; }
   // Recomputes this object's matrix and its children's before the next use.
   void MarkMoved();                                // 0x75bfd4
   Vec3 GetWorldPosition();                         // 0x75c1ac
