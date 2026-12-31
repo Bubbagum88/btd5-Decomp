@@ -34,7 +34,7 @@ public:
   virtual void OnKeyDown(unsigned key) = 0;
   virtual void OnKeyUp(unsigned key) = 0;
   virtual void OnReset() = 0;
-  virtual void OnIdle(float dt) = 0;
+  virtual void OnWheel(float by) = 0;
 };
 
 class IGameController {
@@ -58,7 +58,7 @@ public:
   virtual void KeyUp(unsigned key);                                  // 0x7af9f0
   virtual void SpecialKeyDown(unsigned key);                         // 0x7af980
   virtual void SpecialKeyUp(unsigned key);                           // 0x7afa60
-  virtual void Idle(float dt);                                       // 0x7afac4
+  virtual void Wheel(float by);                                       // 0x7afac4
   virtual void Unknown11() {}
   virtual void Unknown12() {}
   virtual void Unknown13() {}
@@ -96,5 +96,5 @@ public:
   SKey keys[KEYS];               // +0x218
   IGameController *controller;   // +0xab0
   Listeners listeners;           // +0xab8
-  float idleTime;                // +0xad0
+  float wheel;                   // +0xad0
 };

@@ -27,7 +27,7 @@ public:
   void *unknown30;
   CScreenManager *screens;                         // +0x38
   void *unknown40, *unknown48;
-  class CSequencer *sequencer;                     // +0x50
+  class CTransitions *transitions;                    // +0x50
   void *unknown58, *unknown60, *unknown68, *unknown70;
   class CConnection *connection;                   // +0x78
   void *unknown80;

@@ -93,7 +93,9 @@ public:
   std::vector<CWeaponSlot *> weapons;              // +0x1e0
   bool isPreview;
   int targetMode;                                  // +0x1fc
-  char pad200[0xe8];
+  char pad200[0x1c];
+  Vec2 aim;                                        // +0x21c, of a mortar
+  char pad224[0xc4];
   boost::random::minstd_rand random;               // +0x2e8
   bool aimChanged, highlighted;
   bool onPlinth;                                   // +0x2ee, of The Crucible, guessed from its use

@@ -20,7 +20,7 @@ public:
   virtual ~CTowerSelectionButtons();               // 0x524cec
   virtual void Draw(bool withChildren);            // 0x5250f4
   virtual void Update(const float &dt);            // 0x524e74
-  virtual void UpdateTouch(void *unknown, const Vec2 &at);  // 0x525274
+  virtual void UpdateTouch(const float &dt, const Vec2 &at);  // 0x525274
 
   void DrawTexts();                                // 0x5251d8
   void SetHidden(bool hidden);                     // 0x52521c, the tower pops up when it is shown again

@@ -7,7 +7,7 @@
 // MATCH 0x5250f4 _ZN22CTowerSelectionButtons4DrawEb
 // MATCH 0x5251d8 _ZN22CTowerSelectionButtons9DrawTextsEv
 // MATCH 0x52521c _ZN22CTowerSelectionButtons9SetHiddenEb
-// MATCH 0x525274 _ZN22CTowerSelectionButtons11UpdateTouchEPvRK4Vec2
+// MATCH 0x525274 _ZN22CTowerSelectionButtons11UpdateTouchERKfRK4Vec2
 // MATCH 0x525444 _ZNK22CTowerSelectionButtons11IsPreferredEv
 // MATCH 0x525464 _ZN22CTowerSelectionButtons14StartPreferredEv
 // MATCH 0x5254b8 _ZN22CTowerSelectionButtons13ShowPreferredEv
@@ -174,7 +174,7 @@ void CTowerSelectionButtons::SetHidden(bool hidden) {
   if (icon) icon->visible = !hidden;
 }
 
-void CTowerSelectionButtons::UpdateTouch(void *unknown, const Vec2 &at) {
+void CTowerSelectionButtons::UpdateTouch(const float &dt, const Vec2 &at) {
   if (!systems) return;
   Vec2 middle = GetMatrix() * Vec2(0, 0);
   if (IsBetween(at.x, middle.x - halfSize.x, middle.x + halfSize.x) &&

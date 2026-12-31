@@ -3,7 +3,7 @@
 // MATCH 0x75fd04 _ZN17CBaseScrollerItemC2Ev
 // MATCH 0x75fd44 _ZN17CBaseScrollerItemD2Ev
 // MATCH 0x75fd48 _ZN17CBaseScrollerItemD0Ev
-// MATCH 0x75fd60 _ZN17CBaseScrollerItem11UpdateTouchEPvRK4Vec2
+// MATCH 0x75fd60 _ZN17CBaseScrollerItem11UpdateTouchERKfRK4Vec2
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/empty_string.h"
@@ -12,12 +12,12 @@
 #include "scroller_item.h"
 
 CBaseScrollerItem::CBaseScrollerItem()
-    : unknowncc(0), unknownd0(0), unknownd4(-1), unknownd8(0), unknowne0(true), isTouched(false), shrinks(false),
+    : pixels(0), offset(0), index(-1), scroller(0), isShown(true), isTouched(false), shrinks(false),
       isShrunk(false), shrunkScale(0.95f) {}
 
 CBaseScrollerItem::~CBaseScrollerItem() {}
 
-void CBaseScrollerItem::UpdateTouch(void *unknown, const Vec2 &at) {
+void CBaseScrollerItem::UpdateTouch(const float &dt, const Vec2 &at) {
   Vec2 middle = GetMatrix() * Vec2(0, 0);
   float width = halfSize.x * scale.x;
   float height = halfSize.y * scale.y;

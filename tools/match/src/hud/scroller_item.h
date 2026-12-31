@@ -3,21 +3,25 @@
 #include "positionable.h"
 
 struct IKeyboardInput {
-  IKeyboardInput() : unknown0(false), unknown1(false) {}
-  bool unknown0, unknown1;
+  IKeyboardInput() : key(0), hasKey(false) {}
+  char key;                                        // that picks it, in either case
+  bool hasKey;
 };
 
 class CBaseScrollerItem : public CBasePositionableObject, public IKeyboardInput {
 public:
   CBaseScrollerItem();                             // 0x75fd04
   virtual ~CBaseScrollerItem();                    // 0x75fd44
-  virtual void UpdateTouch(void *unknown, const Vec2 &at);  // 0x75fd60
+  virtual void UpdateTouch(const float &dt, const Vec2 &at);  // 0x75fd60
 
 protected:
-  int unknowncc, unknownd0, unknownd4;             // +0xcc
-  void *unknownd8;
+  friend class CDynamicScroller;
+  float pixels;                                    // +0xcc, from the middle of the list
+  float offset;                                    // +0xd0, the same in entries
+  int index;                                       // +0xd4
+  class CDynamicScroller *scroller;                // +0xd8
 public:
-  bool unknowne0;
+  bool isShown;                                    // +0xe0, in the part of the list that is seen
   bool isTouched;                                  // +0xe1
   bool shrinks;                                    // +0xe2, while it is touched
   bool isShrunk;                                   // +0xe3

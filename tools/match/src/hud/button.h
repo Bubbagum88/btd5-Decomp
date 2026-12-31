@@ -90,7 +90,7 @@ public:
   virtual void OnKeyDown(unsigned key) {}
   virtual void OnKeyUp(unsigned key) {}
   virtual void OnReset();                          // 0x757da4, forgets the touches
-  virtual void OnIdle(float dt) {}
+  virtual void OnWheel(float by) {}
   virtual void UpdateTouches(const float &dt);     // 0x756fc4
   virtual void AddDelegate(const SButtonDelegate &d);  // 0x756f38
   virtual void OnClick() {}
