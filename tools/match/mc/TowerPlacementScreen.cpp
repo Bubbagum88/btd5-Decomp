@@ -95,17 +95,17 @@ bool CTowerPlacementScreen::Take(CBaseTower *t) {
 
 void CTowerPlacementScreen::Uninit() {
   CBaseScreen::Uninit();
-  trash->vf9();
+  trash->DeleteChildren();
   if (trash) {
     delete trash;
     trash = 0;
   }
-  confirm->vf9();
+  confirm->DeleteChildren();
   if (confirm) {
     delete confirm;
     confirm = 0;
   }
-  cancel->vf9();
+  cancel->DeleteChildren();
   if (cancel) {
     delete cancel;
     cancel = 0;
