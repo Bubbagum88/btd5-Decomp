@@ -24,6 +24,25 @@ struct SProfileVersion {
   int major, minor, patch;
 };
 
+struct SQuestMedals {                         // what was won in a special mission, 0x28 bytes
+  SQuestMedals() : flag1(false), flag2(false), flag3(false), flag4(false), flag5(false), flag6(false), count1(0), count2(0) {}
+  std::string id;
+  bool flag1, flag2, flag3, flag4, flag5, flag6;  // +0x18
+  int count1, count2;                         // +0x20
+};
+
+struct SQuestState {                          // a daily quest, 0x28 bytes
+  SQuestState() : id(""), done(false), step(-1), progress(0) {}
+  std::string id;
+  bool done;                                  // +0x18
+  int step, progress;                         // +0x1c
+};
+
+struct SAchievementProgress {
+  std::string id;
+  float value;                                // +0x18
+};
+
 struct TimedReward {                         // a boost of the money earned
   int multiplier;
   uint64_t end;
@@ -82,6 +101,31 @@ public:
   // In the binary.
   const bool InternalLoad(class CBaseFileIO *const files, std::string file, bool full);  // 0x47dbf0
 
+  void SetQuestMedal(const std::string &id, int medal);                    // 0x48929c, a bit
+  void SetQuestCounts(const std::string &id, int count1, int count2);      // 0x489558
+  bool SetQuestState(const std::string &id, bool done, int step, int progress);  // 0x4897c0, true if something changed
+  void UnlockLevelUp(const uint64 &tower, unsigned path, unsigned level);  // 0x489bd0
+  void SetLevelSeen(const uint64 &tower, unsigned path, int level);        // 0x489d38
+  uint64 GetTowerByName(const std::string &name);                          // 0x489e54
+  std::string GetSku(std::string id);                                      // 0x48a028
+  bool AddPremiumUpgrade(const std::string &id);                           // 0x48a1fc, false if it is there already
+  void SetAchievement(const SAchievementProgress &a);                      // 0x48a3ec
+  void AddTimedReward(TimedReward *reward);                                // 0x48a4d0
+  void FillLevelSeen();                                                    // 0x48a5cc
+  bool HasTower(const uint64 &tower) const;                                // 0x48a834
+  bool HasLevelUp(const uint64 &tower, unsigned path, unsigned level);     // 0x48a8c4
+  bool SaveIfChanged(CBaseFileIO *files);                                  // 0x48ab20
+  void Save(CBaseFileIO *files, bool backup, bool unknown);                // 0x48ab5c
+  void LoadFromCloud(bool replace);                                        // 0x4a521c
+  void SaveToCloud();                                                      // 0x4a5350
+  const bool ReadCloudFileDateTime(time_t &time) const;                    // 0x4a53d0
+  bool ShouldAskToSave(uint64 minRank, unsigned short days, const std::string &help);  // 0x4a5698
+  void AddMonkeyMoney(unsigned amount, bool announce);                     // 0x4a5898
+  void AddTokens(unsigned amount);                                         // 0x4a5910
+  bool SpendMonkeyMoney(unsigned amount, const std::string &description, const std::string &map);  // 0x4a5930
+  bool SpendTokens(unsigned amount);                                       // 0x4a5bbc
+  bool UseTower(uint64 tower);                                             // 0x4a5c1c
+
   float GetRequiredXP(uint64 r) const { return r < rankXP.size() ? (float)rankXP[r] : 1e37f; }
 
   CGameSystemPointers *systems;
@@ -108,7 +152,9 @@ public:
   bool sandboxUnlocked, fastTrackUnlocked, fastTrackActive;
   bool unknown19f, unknown1a0;
   uint64 unknown1a8;
-  std::vector<int> quests1, quests2, quests3;          // +0x1b0
+  std::vector<SQuestMedals *> quests1;                 // +0x1b0
+  std::vector<SQuestState *> quests2;                  // +0x1c8
+  std::vector<int> quests3;                            // +0x1e0
   std::vector<std::string> special;                    // +0x1f8
   std::vector<std::string> odysseysCompleted;          // +0x210
   uint64 monkeyMoney;                                  // +0x228
@@ -192,7 +238,7 @@ public:
   int preferredMonkeyCycle;                            // +0x688
   std::string monkeyTeamPopup, monkeyTeamCompleted;    // +0x690
   int monkeyTeamCycle;                                 // +0x6c0
-  std::map<uint64, TimedReward *> timedRewards; // +0x6c8, owned
+  std::map<int, TimedReward *> timedRewards;    // +0x6c8, owned
   bool seenServerTime, unknown6e1;                     // +0x6e0
   uint64 firstServerTime, offlineTimer;                // +0x6e8
   bool canEarnXP, unknown6f9;                          // +0x6f8

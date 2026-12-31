@@ -1920,3 +1920,26 @@ addr,name,level
 0x4891c0,CPlayerProfileV1::ClearMixNMatchEvent,documented
 0x489200,CPlayerProfileV1::ClearBloonvasionEvent,documented
 0x4a71d8,JSON_PropertyReader::Read<unsigned long>,documented
+0x48929c,CPlayerProfileV1::SetQuestMedal,documented
+0x489558,CPlayerProfileV1::SetQuestCounts,documented
+0x4897c0,CPlayerProfileV1::SetQuestState,documented
+0x489bd0,CPlayerProfileV1::UnlockLevelUp,documented
+0x489d38,CPlayerProfileV1::SetLevelSeen,documented
+0x489e54,CPlayerProfileV1::GetTowerByName,documented
+0x48a028,CPlayerProfileV1::GetSku,documented
+0x48a1fc,CPlayerProfileV1::AddPremiumUpgrade,documented
+0x48a3ec,CPlayerProfileV1::SetAchievement,documented
+0x48a4d0,CPlayerProfileV1::AddTimedReward,documented
+0x48a5cc,CPlayerProfileV1::FillLevelSeen,documented
+0x48a834,CPlayerProfileV1::HasTower,documented
+0x48a8c4,CPlayerProfileV1::HasLevelUp,documented
+0x48ab20,CPlayerProfileV1::SaveIfChanged,documented
+0x4a521c,CPlayerProfileV1::LoadFromCloud,documented
+0x4a5350,CPlayerProfileV1::SaveToCloud,documented
+0x4a53d0,CPlayerProfileV1::ReadCloudFileDateTime,documented
+0x4a5698,CPlayerProfileV1::ShouldAskToSave,documented
+0x4a5898,CPlayerProfileV1::AddMonkeyMoney,documented
+0x4a5910,CPlayerProfileV1::AddTokens,documented
+0x4a5930,CPlayerProfileV1::SpendMonkeyMoney,documented
+0x4a5bbc,CPlayerProfileV1::SpendTokens,documented
+0x4a5c1c,CPlayerProfileV1::UseTower,documented

@@ -38,19 +38,87 @@ class CScreenManager {
 public:
   CBaseScreen *FindScreen(const std::string &name);  // 0x75db58, itself or one inside (Find 0x75d7c8 looks only inside)
 };
+class CFactoryBase {
+public:
+  virtual ~CFactoryBase();
+  char pad8[0x78];
+};
 struct STowerInfo;
-class CTowerFactory {
+class CTowerFactory : public CFactoryBase, public CFlagStringConvertor {
 public:
   STowerInfo *GetInfoByType(unsigned long type);  // 0x390d24
+  std::string GetNameKey(unsigned long type);     // 0x3de878
+  bool IsPro(unsigned long type) const;           // 0x3dee10
+  unsigned long GetNonProVersion(unsigned long type);  // 0x3df518
 };
-
+// Multipliers of the running events by number.
+class CMultipliers {
+public:
+  static CMultipliers *Get();                // 0x435530
+  float Find(int kind) const;                // 0x43594c
+};
+class CMonkeyMoneyEarned : public IEvent {
+public:
+  CMonkeyMoneyEarned(const unsigned long &n) : amount(n) {}
+  unsigned long amount;                      // +0x8
+};
+class CTokensUpdated : public IEvent {
+public:
+  CTokensUpdated(const unsigned long &n) : amount(n) {}
+  unsigned long amount;                      // +0x8
+};
+// The game's clock object; the pointer comes from the GOT.
+struct GameClock {
+  char pad0[0x28];
+  unsigned long nowMs;                       // +0x28
+  unsigned long Seconds() const { return nowMs / 1000; }
+};
+extern GameClock g_clock __attribute__((visibility("default")));
+struct SSavePath;                            // where to look for a file
+class CBaseFileIO {
+public:
+  virtual ~CBaseFileIO();
+  bool Exists(const std::string &file, const SSavePath &path);  // 0x7598e8
+  bool Exists(const std::string &file) { return Exists(file, (const SSavePath &)savePath); }
+  char pad8[0x50];
+  char savePath[8];                          // +0x58
+};
+class CCloudSave {
+public:
+  virtual ~CCloudSave();
+  virtual std::string GetFile();
+  bool IsOn() const { return enabled && signedIn; }
+  bool IsReady() const { return IsOn() && synced; }
+  void Upload(std::string file);             // 0x760894
+  bool enabled, signedIn;                    // +0x8
+  char padA[0x1e];
+  bool synced;                               // +0x28
+};
+class CDailyQuestManager {
+public:
+  void Clear();                              // 0x410d08
+};
+class COdysseyManager {
+public:
+  void Restore();                            // 0x423070
+};
 class CGameSystemPointers {
 public:
   char pad0[0x30];
   class CBaseFileIO *files;                  // +0x30
   CScreenManager *screens;                   // +0x38
-  char pad40[0xf8];
+  char pad40[0x88];
+  CEventManager *events;                     // +0xc8
+  char padD0[0x48];
+  COdysseyManager *odyssey;                  // +0x118
+  char pad120[8];
+  CDailyQuestManager *quests;                // +0x128
+  char pad130[8];
   CTowerFactory *towerFactory;               // +0x138
-  char pad140[0xd8];
+  char pad140[0x40];
+  class CPlayerProfileV1 *profile;           // +0x180
+  char pad188[0x18];
+  CCloudSave *cloud;                         // +0x1a0
+  char pad1a8[0x70];
   CPremiumUpgradeList *premiumUpgrades;      // +0x218
 };
