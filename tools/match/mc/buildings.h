@@ -170,35 +170,53 @@ void SaveBuildingTimer(GameSystems &systems, Building *b, CityState *city, int w
 
 // What a special item does to some of the towers.
 struct ItemModifier {
+  ItemModifier(const TowerModifier &m, const CTowerTargetingFilter &f) : modifier(m), filter(f) {}
   TowerModifier modifier;
   CTowerTargetingFilter filter;                        // +0x1b0
 };
+// What it does to the city.
+struct ItemEffect {
+  ItemEffect() : amount(0), detail("") {}              // 0x76bfa0
+  std::string bonus;                                   // what it changes
+  ObfuscatedFloat amount;                              // +0x18
+  std::string detail;                                  // +0x28, a building, or empty
+};
 // A special item. One bit per item in CCity::items.
 struct SpecialItem {
+  SpecialItem() : textType(0), start(0) {}
   unsigned bit;
-  char pad4[0x20];
+  std::string name;                                    // +0x8
+  int textType;                                        // +0x20
   int weight;                                          // +0x24, chance to be in a chest, -1 = never
   int start;                                           // +0x28, sum of the weights before it
   int lastCity;                                        // +0x2c, not in later cities
-  char pad30[8];
-  std::string bonus;                                   // +0x38, what it changes
-  ObfuscatedFloat amount;                              // +0x50
-  std::string detail;                                  // +0x60
+  bool hideUntilOwned;                                 // +0x30
+  ItemEffect effect;                                   // +0x38
   std::string rules;                                   // +0x78, JSON members for Rules
   std::string setup;                                   // +0x90, and for Setup
   std::vector<ItemModifier> towers;                    // +0xa8
 };
+unsigned SpecialItemFromName(const std::string &name);  // 0x861cd4, 0 = unknown
+
 struct SpecialMission;
 
-struct CityModifiers {
+struct CSpecialItemManager {
   std::vector<SpecialItem *> GetItems() const { return items; }
   SpecialItem *Find(unsigned bit) const {
     for (size_t i = 0; i < items.size(); ++i)
       if (items[i]->bit == bit) return items[i];
     return 0;
   }
-  SpecialItem *PickRandomItem(int chest);
-  char pad0[0x18];
+  SpecialItem *PickRandomItem(int chest);              // 0x76bab8
+  CSpecialItemManager(GameSystems *systems);           // 0x76a05c
+  ~CSpecialItemManager();                              // 0x76a44c
+  SpecialItem *GetItem(unsigned bit) const;            // 0x76ba74
+  void LoadDefinitionData();                           // 0x76a4d0
+  struct ChestItem {
+    ChestItem(int i, int n) : item(i), count(n) {}
+    int item, count;
+  };
+  std::vector<ChestItem> chestItems;                    // item and a count, use not traced
   std::vector<SpecialItem *> items;                    // +0x18
   GameSystems *systems;                                // +0x30
   float Get(const std::string &name, const std::string &detail) const;  // 0x76bd94

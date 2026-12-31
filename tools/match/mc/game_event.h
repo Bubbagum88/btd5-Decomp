@@ -19,7 +19,7 @@ class ContestedManager;
 class CRoundGeneratorV2;
 class RoundManager;
 struct BattleTerrains;
-struct CityModifiers;
+struct CSpecialItemManager;
 struct Profile;
 
 class SoundPlayer;
@@ -54,7 +54,7 @@ struct GameSystems {
   CMVMManager *mvm;             // +0x140
   ContestedManager *contested;  // +0x148
   char pad150[0x48];
-  CityModifiers *modifiers;     // +0x198
+  CSpecialItemManager *modifiers;     // +0x198
   CRoundGeneratorV2 *generator; // +0x1a0
   Profile *profile;             // +0x1a8
 };

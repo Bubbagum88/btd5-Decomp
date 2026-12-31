@@ -139,7 +139,7 @@ struct BattleSystems {
   struct Knowledge *knowledge; // +0x180
   char pad188[8];
   CBloonAbilityFactory *abilityTypes;  // +0x190
-  struct CityModifiers *items; // +0x198
+  struct CSpecialItemManager *items; // +0x198
   char pad1a0[8];
   struct Profile *profile;    // +0x1a8
   struct BattleMode *mode;     // +0x1b0
