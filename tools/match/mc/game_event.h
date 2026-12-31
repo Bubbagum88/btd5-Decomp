@@ -57,7 +57,9 @@ struct GameSystems : SystemsHead, AssetSystems {
   class CScreenManager *screens;  // +0x38
   char pad40[0x10];
   SoundPlayer *sound;       // +0x50
-  char pad58[0x70];
+  char pad58[0x60];
+  class CLoc *texts;        // +0xb8
+  char padc0[8];
   EventBus *bus;            // +0xc8
   char padd0[0x28];
   RoundManager *rounds;         // +0xf8
@@ -143,6 +145,10 @@ class CRoundStartedEvent : public CRoundEvent {
 public:
   CRoundStartedEvent(int r, const float &d) : CRoundEvent(r, d) {}
   virtual ~CRoundStartedEvent() {}
+};
+class CActiveWallTypeUpdated : public GameEvent {
+public:
+  virtual ~CActiveWallTypeUpdated() {}
 };
 class CPowerUpdated : public GameEvent {
 public:

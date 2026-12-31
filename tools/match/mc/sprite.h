@@ -72,7 +72,7 @@ public:
   virtual void sprite59();
   virtual void sprite60();
   virtual void sprite61();
-  virtual void sprite62();
+  virtual void SetOpacity(float alpha, int channel);   // slot 62; how it differs from SetAlpha isn't known
   virtual void SetAlpha(float alpha, int channel);
   virtual void sprite64();
   virtual void sprite65();

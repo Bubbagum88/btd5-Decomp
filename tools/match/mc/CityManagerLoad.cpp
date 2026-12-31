@@ -101,16 +101,6 @@ public:
   void *unknown30;
   std::map<std::string, NKUserEntry> found, cached;  // +0x38
 };
-class CBuildingGraphicStore {
-public:
-  typedef boost::shared_ptr<CBuildingDefinitionFactory> Buildings;
-  typedef boost::shared_ptr<CResourceBuildingUpgradeDefinitionFactory> Resources;
-  typedef boost::shared_ptr<CTowerBuildingUpgradeDefinitionFactory> Towers;
-  CBuildingGraphicStore(GameSystems *systems, Buildings buildings, Resources resources, Towers towers);
-  virtual ~CBuildingGraphicStore();
-  void Reload(Buildings buildings, Resources resources, Towers towers);  // 0x78a6d4
-  char pad8[0x108];
-};
 
 // The factories know the same object under another type here.
 static BattleSystems *AsBattle(GameSystems *systems) { return reinterpret_cast<BattleSystems *>(systems); }

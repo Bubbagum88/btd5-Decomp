@@ -8,6 +8,7 @@
 struct GridPoint {
   GridPoint(int x_, int y_) : x(x_), y(y_) {}
   GridPoint operator+(const GridPoint &o) const { return GridPoint(x + o.x, y + o.y); }
+  GridPoint operator*(float f) const { return GridPoint(x * f, y * f); }
   bool operator==(const GridPoint &o) const { return x == o.x && y == o.y; }
   int x, y;
 };
@@ -31,7 +32,10 @@ struct TileDefinition {
 };
 
 // Two definition types: GetCaptureXP only matches when the pointers need an upcast.
-struct TerrainDefinition : TileDefinition {};
+struct TerrainDefinition : TileDefinition {
+  char padc8[4];
+  int ground;                // +0xcc
+};
 struct SpecialDefinition : TileDefinition {};
 
 // The generator's record of a tile (TerrainTile in terrain_grid.h), as the city map uses it.

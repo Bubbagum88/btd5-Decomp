@@ -142,6 +142,26 @@ Nothing is paid when the battle wasn't played.
 
 `operator+=` (0x67ffec) adds rewards field by field and keeps the first item.
 
+## What a player battle is worth (`0x6821a4`)
+Arguments: city level, whether it is a part result, rounds survived.
+
+| Result | Cash | Honor | Bloontonium |
+|---|---|---|---|
+| full | level × 150 | 15 | protected value at 0x1573fc0 |
+| part, 6 rounds or more | level × 100 | 10 | protected value at 0x1573fd0 |
+| part, 2 to 5 rounds | level × 75 | 5 | 0 |
+| part, fewer | 0 | 2 | 0 |
+
+That the first argument pair means "full" and "part" is our reading; the numbers are from the code.
+
+## Prizes of events (`CalculateEventReward` 0x682350, `GiveEventReward` 0x682850)
+An event has a list of city levels and a list of prizes. The prize is the first whose level is **above** the city's level, or
+the last one. `cash` pays **city level × amount**. `bloonstones`, `RedHotSpikes`, `TowerBoost`, `crates`, `BonusSpin` and
+Monkey Knowledge packs add the amount. Other kinds (`pack`, `decoration`) are only returned to the caller here.
+
+**Monkey Teams** (0x682cf8) pays its prize when a tile is won with the event's towers only. Road Spikes, Exploding Pineapples,
+Red Hot Spikes and Banana Farmers don't count against it. The city needs the event's lowest level, and events must be on.
+
 ## Not traced
 
 * What sets bit 0 of 0xa5b3d0's flags (replay assumed).

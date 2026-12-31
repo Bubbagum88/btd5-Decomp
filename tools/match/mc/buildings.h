@@ -90,12 +90,39 @@ enum BuildBlocker {
 BuildingId HashBuildingId(const std::string &name);   // 0x788180
 const std::string &BuildingNameFromId(const BuildingId &id);      // 0x788234
 
+// Points packed in a building. The compiler's code needs fields like these; the types are ours.
+struct ShortPoint { short x, y; };
+struct BytePoint { unsigned short x : 8, y : 8; };
+struct BitPoint { unsigned x : 16, y : 16; };
+struct WidePoint {
+  WidePoint() {}
+  WidePoint(int x_, int y_) : x(x_), y(y_) {}
+  bool operator==(const GridPoint &o) const { return x == o.x && y == o.y; }
+  operator const GridPoint &() const { return reinterpret_cast<const GridPoint &>(*this); }
+  long x : 32, y : 32;
+};
+inline WidePoint Unpack(const ShortPoint &p) {
+  const BitPoint &bits = reinterpret_cast<const BitPoint &>(p);
+  WidePoint v;
+  v.x = (short)bits.x;
+  v.y = (short)bits.y;
+  return v;
+}
+inline WidePoint Unpack(const BytePoint &p) {
+  WidePoint v;
+  v.x = (signed char)p.x;
+  v.y = (signed char)p.y;
+  return v;
+}
+
 struct Building {
   CBuildingDefinition *def;
   unsigned long lastCollected;   // +0x8, seconds
   unsigned long start, end;       // +0x10, seconds
   BuildingId id;                 // +0x20
-  char pad24[7];
+  ShortPoint cell;               // +0x24
+  BytePoint turn;                // +0x28, one of g_turns
+  signed char configuration;     // +0x2a, how a path joins its neighbours
   signed char level;             // +0x2b
   struct { unsigned char path : 4, tier : 4; } research;  // +0x2c
   unsigned char built : 1, damaged : 1, improving : 1, researching : 1, upgrading : 1,
@@ -123,18 +150,70 @@ struct TimerEntry {
 class CFogOfWar {
 public:
   int Visibility(const int &x, const int &y) const;    // 0x85ac84, 0 = hidden
+  void Set(const int &x, const int &y, const int &visibility);   // 0x85ab24
+  void UpdateTexture();                                // 0x85ac48
 };
 
 enum BuildingFilter {   // our names, for CityState::FindBuilding
   kNotBuilt, kDamaged, kWorking, kImproving, kWorking2, kBuilt
 };
 
-// Which object stands on each cell of the map. The name is ours.
+// Something that stands on a cell of the map. Name and members ours.
+enum CityObjectType { kObjectProp = 1, kObjectBuilding = 2, kObjectOther = 4 };
+struct CityObject {
+  Vec2 offset;
+  char pad8[8];
+  class CSprite *sprite;         // +0x10
+  char pad18[8];
+  unsigned short flags;          // +0x20, 4 = solid
+  unsigned char type;            // +0x22
+  char pad23[5];
+  Building *building;            // +0x28
+  char pad30[0x24];
+  int state;                     // +0x54, for props: 3 = a decoration
+};
+
+// Which objects stand on each cell of the map, four cells to a tile. The name is ours.
 class CObjectCells {
 public:
-  class CBasePositionableObject *Find(const GridPoint &cell, const GridPoint &size, bool solid, bool unknown) const;   // 0x8f460c
-  std::vector<class CBasePositionableObject *> cells;
-  unsigned short width;                                // +0x18
+  // The first object in the area with one of the flags of any (0 = no test) and none of the flags of none.
+  CityObject *Find(const GridPoint &cell, const GridPoint &size, unsigned any, unsigned none) const;   // 0x8f460c
+  bool FindSolidBuilding(const GridPoint &cell, const GridPoint &size, Building **found) const;       // 0x8f4d74
+  bool HasFence(const GridPoint &cell, const GridPoint &size, const GridPoint &turn) const;           // 0x8f4e44
+  bool HasFenceInside(const GridPoint &cell, const GridPoint &size) const;                            // 0x8f4f80
+  std::vector<std::vector<CityObject *> > cells;
+  unsigned short width, height;                        // +0x18, cells
+  unsigned short cellSize;                             // +0x1c, pixels
+};
+CityObject *FindObjectOf(const std::vector<CityObject *> &objects, const Building *b);   // 0x8f488c
+std::vector<Building *> BuildingsOf(const std::vector<CityObject *> &objects);           // 0x8f4c3c
+unsigned short PathConfiguration(const GridPoint &cell, const CObjectCells &cells);      // 0x8f5330
+void RejoinPaths(const GridPoint &cell, class CCityManager *manager, struct CityState *city);   // 0x8f511c
+int TurnToIndex(const GridPoint &turn);                                                  // 0x8f3e18
+const GridPoint TurnFromIndex(unsigned index);                                           // 0x8f3eb8
+
+struct Vec2FromPoint : Vec2 {
+  Vec2FromPoint(const WidePoint &p);   // 0xca6230
+};
+
+struct PointFromVec2 : GridPoint {
+  PointFromVec2(const Vec2 &v);        // 0xca6214, cuts the fractions off
+};
+
+struct ViewBounds { float left, right, top, bottom; };
+
+// Turns positions on the map into positions on the screen and back. The name is ours.
+class CCityCamera {
+public:
+  ViewBounds Bounds() const;                           // 0x8740d0
+  Vec2 ToScreen(const Vec2 &world) const;              // 0x874c00
+  Vec2 ToWorld(const Vec2 &screen) const;              // 0x874c8c
+  float Zoom() const { return zoom + extraZoom; }
+
+  char pad0[4];
+  Vec2 center;                                         // +0x4
+  char padc[0x10];
+  float zoom, extraZoom;                               // +0x1c
 };
 
 struct CityState : CTileGrid {
@@ -147,14 +226,34 @@ struct CityState : CTileGrid {
   boost::shared_ptr<class CCollectionTimer> FindCollectionTimer(const Building *b) const;   // 0x77f074
   void UpdateGraphic(class CCityManager *manager, Building *b);                             // 0x8f5458
   void RemoveBuilding(const Building *b);              // 0x71b6d8
+  void RemoveCollectionTimer(const Building *b);       // 0x77ee44
+  // Both show the tiles up to four away: the ones next to it and those with a chest or a special terrain fully (2),
+  // the others dimmed (1).
+  void RevealAround(const std::vector<int> &ids);      // 0x8f3974
+  void RevealAround(const CTile *tile);                // 0x8f3c3c
+  CTile *TileInView() const;                           // 0x8f3304
+  CTile *MiddleTile() const;                           // 0x8f33c0
+  CTile *TileOnScreen(Vec2 screen) const;              // 0x8f33fc
+  Vec2 ScreenPosition(const CTile *tile) const;        // 0x8f3480
+  Vec2 ScreenPosition(const GridPoint &cell, const CBuildingDefinition *def) const;   // 0x8f34ec
+  void FadeBuildings(float alpha);                     // 0x8f36cc
+  void FadeResources(float alpha);                     // 0x8f3820
   CObjectCells objects;                                // +0x90
-  char padb0[0x60];
+  char padb0[0x18];
+  std::vector<boost::shared_ptr<struct ActorObject> > actors;   // +0xc8, what the Monkeys and aircraft of the buildings do
+  std::vector<Building *> particles;                   // +0xe0, buildings with an effect
+  std::vector<Building *> priorityParticles;           // +0xf8
   std::vector<boost::shared_ptr<Building> > buildings; // +0x110
   std::vector<boost::shared_ptr<Building> > resources; // +0x128
   std::vector<boost::shared_ptr<class CCollectionTimer> > collections;  // +0x140
-  char pad158[0x60];
+  std::vector<boost::shared_ptr<CityObject> > buildingObjects;   // +0x158
+  std::vector<boost::shared_ptr<CityObject> > resourceObjects;   // +0x170
+  std::vector<boost::shared_ptr<CityObject> > stackedObjects;    // +0x188, walls
+  char pad1a0[0x18];
   std::vector<TimerEntry> timers;                      // +0x1b8
-  char pad1d0[0x68];
+  char pad1d0[0x38];
+  class CCityCamera *camera;                           // +0x208
+  char pad210[0x28];
   class CTileSprites *sprites;                         // +0x238
   char pad240[8];
   CFogOfWar *fog;                                      // +0x248
@@ -250,6 +349,19 @@ struct CSpecialItemManager {
 };
 
 
+// The pictures of the buildings. The class name is in the binary.
+class CBuildingGraphicStore {
+public:
+  typedef boost::shared_ptr<CBuildingDefinitionFactory> Buildings;
+  typedef boost::shared_ptr<class CResourceBuildingUpgradeDefinitionFactory> Resources;
+  typedef boost::shared_ptr<class CTowerBuildingUpgradeDefinitionFactory> Towers;
+  CBuildingGraphicStore(GameSystems *systems, Buildings buildings, Resources resources, Towers towers);
+  virtual ~CBuildingGraphicStore();
+  void Reload(Buildings buildings, Resources resources, Towers towers);  // 0x78a6d4
+  static int IndexOf(unsigned joined);                 // 0x78e5f4, -1 for a combination without a picture
+  char pad8[0x108];
+};
+
 class CCityManager {
 public:
   CCityManager();                                       // 0x7141ec
@@ -331,6 +443,7 @@ public:
   void CreateBuildingGraphics();                       // 0x7178a4
   void ReloadBuildingGraphics();                       // 0x717dcc
 
+  boost::shared_ptr<CBuildingGraphicStore> Graphics() const { return graphics; }
   GameSystems *systems;
   CAttackContext attack;                               // +0x8
   boost::weak_ptr<CityState> state;                    // +0x160

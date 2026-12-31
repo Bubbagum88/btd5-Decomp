@@ -390,6 +390,10 @@ JSON; `Cities[].TerrainSeed`, `TerrainVersion`, `TerrainMods`) and `City_N.data`
 * The five files are read by `CTerrainDefinitionManager` (0x85e0e0; matching source in `tools/match/mc/TerrainDefinitionManager.cpp`).
   A terrain without `replayable` in the special file can't be played again; plain terrains always can.
 
+## Fog (`CityView.cpp`)
+Tiles up to four away from an owned tile are looked at. Neighbours, and tiles with a chest or a special terrain, are fully
+visible (2); the others are dimmed (1). This is only a picture, no rule depends on it here.
+
 ## Next
 
 Port the remaining steps exactly (they are 45–572 lines of decompiled C each), the Perlin permutation shuffle and
