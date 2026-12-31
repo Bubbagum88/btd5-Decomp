@@ -137,7 +137,8 @@ struct SRect {
 class CStatsPanel {
 public:
   virtual ~CStatsPanel();
-  void SetCounts(bool unknown);                    // 0x51b910, names are guesses
+  struct SPercents { int packs[5]; };
+  void SetPercents(const SPercents &p);            // 0x51b910, names are guesses
   void SetMastery(bool on);                        // 0x51b93c
   void SetOpen(bool on);                           // 0x51e238
   void Draw();                                     // 0x51e2d4
@@ -174,7 +175,7 @@ public:
   void SetTitle(CSprite *bar);                     // 0x4ef190
   void HideMedals();                               // 0x4ef624
   virtual ~CMapSelectItem();
-  void SetMastery(int on);                         // 0x4edbc8, names are guesses
+  void SetMastery(int on);                        // 0x4edbc8, names are guesses
   void CreateCollectible();                        // 0x4edd54
   void SetLocked(CGameSystemPointers *systems, bool locked, bool hides);  // 0x4eedbc, not traced
   void Rock(float by);                             // 0x4ef3f0

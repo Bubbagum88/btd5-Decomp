@@ -43,8 +43,11 @@
 // MATCH 0x6f27c8 _ZN21CTrackSelectionScreen10SetMasteryEb
 // MATCH 0x6f2888 _ZN18ScriptedScreenDataD2Ev
 // MATCH 0x6f28a8 _ZThn400_N21CTrackSelectionScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// NEAR  0x6f28b0 _ZN21CTrackSelectionScreen12RefreshItemsEb
 // MATCH 0x6f3008 _ZN21CTrackSelectionScreen10IsPlayableE10STrackInfob
+// MATCH 0x6f3140 _ZN21CTrackSelectionScreen18GetTrackUnlockTextEiiib
 // MATCH 0x6f3518 _ZN21CTrackSelectionScreen4vf10Ev
+// MATCH 0x6f36a0 _ZN21CTrackSelectionScreen10IsUnlockedENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEiiiRKNS0_6vectorIS6_NS4_IS6_EEEERKj
 // MATCH 0x6f3800 _ZN21CTrackSelectionScreen8ShowPackERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEi4Vec3
 // MATCH 0x6f3e00 _ZThn392_N21CTrackSelectionScreen8OnMiddleEP16CDynamicScrolleri
 // MATCH 0x6f42c8 _ZN21SGameModeScreenPacketD2Ev
@@ -178,7 +181,6 @@ public:
   bool IsUnlocked(STrackInfo info) { return IsUnlocked(info.track, info.pack, info.index, info.requirement, info.towers, info.rank); }
   void ShowCollectibleInfo();                      // 0x6f4f8c
   bool IsCoop() const { return coop; }
-  CMapSelectItem *GetItem(int i) const { return dynamic_cast<CMapSelectItem *>(scroller->GetItem(i)); }
 
   CBossManager *bosses;                            // +0x240
   CBloonvasionManager *bloonvasion;
@@ -216,6 +218,10 @@ public:
   struct SCounts {
     int maps;
     int mapsInPack[5], played[5], unknown1c[5], unknown1d[5], impoppable[5], hard[5], medium[5], easy[5];
+    int GetPercent(int pack) const {
+      int medals = impoppable[pack] + hard[pack] + medium[pack] + easy[pack] + unknown1c[pack];
+      return medals ? medals / (float)(mapsInPack[pack] * 5) * 100 : 0;
+    }
   } counts;                                        // +0x3f0
   std::vector<int> ranks[5];                       // +0x498, that unlock the maps of a pack
   CStatsPanel *stats;                              // +0x510
@@ -1893,7 +1899,7 @@ void CTrackSelectionScreen::SetMastery(bool on) {
 }
 
 void CTrackSelectionScreen::RefreshItems(bool mastery) {
-  counts = SCounts();
+  memset(&counts, 0, sizeof(counts));
   for (unsigned i = 0; i < items.size(); i++) {
     CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(i));
     item->SetMastery(mastery);
@@ -1906,23 +1912,29 @@ void CTrackSelectionScreen::RefreshItems(bool mastery) {
       track = GetCoopTrackName(track);
     else if (systems->profile->masteryOn)
       track = GetMasteryTrackName(track);
-    if (item->isCollectible) item->SetCollectible(!coop && !systems->profile->masteryOn);
-    if (item->isHunt) item->SetHunt(!coop && !systems->profile->masteryOn && !unknown31c);
+    bool showsCollectible = !coop && !systems->profile->masteryOn;
+    if (item->isCollectible) item->SetCollectible(showsCollectible);
+    bool showsHunt = !coop && !systems->profile->masteryOn;
+    if (item->isHunt) item->SetHunt(showsHunt && !unknown31c);
     CPlayerProfile::Medals *medals = profile->GetTrack(track);
     bool playable = isBloonvasion || isCrucible || isMixNMatch || IsPlayable(item->GetInfo(), mastery);
+    bool impoppable = medals && medals->impoppable;
+    bool hard = medals && medals->hard;
+    int unknown1c = medals && medals->unknown1c;
+    bool medium = medals && medals->medium;
+    bool easy = medals && medals->easy;
+    int unknown1d = medals && medals->unknown1d;
     counts.maps++;
-    if ((unsigned)item->GetPack() < 5) {
-      int pack = item->GetPack();
+    unsigned pack = item->GetPack();
+    if (pack < 5) {
       counts.mapsInPack[pack]++;
-      if (medals) {
-        counts.played[pack] += medals->impoppable || medals->hard || medals->medium || medals->easy;
-        counts.impoppable[pack] += medals->impoppable;
-        counts.hard[pack] += medals->hard;
-        counts.medium[pack] += medals->medium;
-        counts.easy[pack] += medals->easy;
-        counts.unknown1c[pack] += medals->unknown1c;
-        counts.unknown1d[pack] += medals->unknown1d;
-      }
+      counts.played[pack] += impoppable || hard || medium || easy;
+      counts.impoppable[pack] += impoppable;
+      counts.hard[pack] += hard;
+      counts.medium[pack] += medium;
+      counts.easy[pack] += easy;
+      counts.unknown1c[pack] += unknown1c;
+      counts.unknown1d[pack] += unknown1d;
     }
     if (medals) {
       if (medals->impoppable) item->AddMedal(32);
@@ -1932,10 +1944,16 @@ void CTrackSelectionScreen::RefreshItems(bool mastery) {
       if (medals->unknown1c) item->AddMedal(16);
       if (medals->unknown1d) item->AddMedal(64);
     }
-    item->SetLocked(systems, !playable, item->info.isLocked);
-    item->SetUnlockText(GetTrackUnlockText(item->info.pack, item->info.index, item->info.requirement, item->info.isLocked));
+    item->SetLocked(systems, !playable, item->GetInfoRef().isLocked);
+    if (!playable) {
+      std::string text = GetTrackUnlockText(item->GetInfoRef().pack, item->GetInfoRef().index, item->GetInfoRef().requirement,
+                                            item->GetInfoRef().isLocked);
+      item->SetUnlockText(text);
+    }
   }
-  stats->SetCounts(false);
+  CStatsPanel::SPercents percents;
+  for (int i = 0; i < 5; i++) percents.packs[i] = counts.GetPercent(i);
+  stats->SetPercents(percents);
   stats->SetMastery(mastery);
   RefreshHunt(false);
 }
@@ -1950,33 +1968,39 @@ bool CTrackSelectionScreen::IsPlayable(STrackInfo info, bool mastery) {
 }
 
 std::string CTrackSelectionScreen::GetTrackUnlockText(int32 pack, int32 index, int32 requirement, bool unlocked) {
-  if (!unlocked) {
-    if (!coop && pack >= 0 && index >= 0 && systems->profile->masteryOn)
-      return systems->loc->GetText(StringHelper::Format("LOC_TRACK_UNLOCKMASTERY_%d", pack + 1), 0);
-    switch (pack) {
-    case 1: {
-      int left = requirement - counts.played[0];
-      std::string text = left < 2 ? systems->loc->GetText(0x4db, 0) : systems->loc->GetText(0x4dc, 0);
-      return StringHelper::Format(text, left);
-    }
-    case 2: {
-      int left = requirement - counts.played[1];
-      std::string text = left < 2 ? systems->loc->GetText(0x4dd, 0) : systems->loc->GetText(0x4de, 0);
-      return StringHelper::Format(text, left);
-    }
-    case 3: {
-      std::string text = systems->loc->GetText(0x4df, 0);
-      return StringHelper::Format(text, ranks[3][index]);
-    }
-    case 4: {
-      std::string text = systems->loc->GetText(0x4e0, 0);
-      return StringHelper::Format(text, ranks[4][index]);
-    }
-    default:
-      NKAssertReporter::Instance()->Report(MENU_FILE, __PRETTY_FUNCTION__, 0xcd0, "Found no unlock text for pack: %d, index: %d", pack,
-                                          index);
-    }
+  std::string text;
+  if (unlocked) return "";
+  if (!coop && systems->profile->masteryOn && pack >= 0 && index >= 0) {
+    std::string key = StringHelper::Format("LOC_TRACK_UNLOCKMASTERY_%d", pack + 1);
+    return systems->loc->GetText(key, 0);
   }
+  switch (pack) {
+  case 1: {
+    int left = requirement - counts.played[0];
+    if (left > 1) {
+      text = systems->loc->GetText(1244, 0);
+    } else {
+      text = systems->loc->GetText(1243, 0);
+    }
+    return StringHelper::Format(text, left);
+  }
+  case 2: {
+    int left = requirement - counts.played[1];
+    if (left > 1) {
+      text = systems->loc->GetText(1246, 0);
+    } else {
+      text = systems->loc->GetText(1245, 0);
+    }
+    return StringHelper::Format(text, left);
+  }
+  case 3:
+    text = systems->loc->GetText(1247, 0);
+    return StringHelper::Format(text, ranks[3][index]);
+  case 4:
+    text = systems->loc->GetText(1248, 0);
+    return StringHelper::Format(text, ranks[4][index]);
+  }
+  NKAssertReporter::Instance()->Report(MENU_FILE, __PRETTY_FUNCTION__, 3280, "Found no unlock text for pack: %d, index: %d", pack, index);
   return "";
 }
 
@@ -1999,15 +2023,24 @@ bool CTrackSelectionScreen::IsUnlocked(std::string track, int pack, int index, i
                                        const unsigned &rank) {
   if (!coop && systems->profile->masteryOn) return pack < profile->masteryPacks;
   for (unsigned i = 0; i < towers.size(); i++) {
-    if (!profile->HasSeenTower(systems->towerFactory->names.Find(0, towers[i]))) return false;
+    unsigned long tower = systems->towerFactory->names.Find(0, towers[i]);
+    if (!profile->HasSeenTower(tower)) return false;
   }
   switch (pack) {
-  case 1: return counts.played[0] >= requirement;
-  case 2: return counts.played[1] >= requirement;
   case 3:
-  case 4: return profile->rank >= rank;
-  default: return true;
+    if ((unsigned)profile->rank < rank) return false;
+    break;
+  case 4:
+    if ((unsigned)profile->rank < rank) return false;
+    break;
+  case 1:
+    if (counts.played[0] < requirement) return false;
+    break;
+  case 2:
+    if (counts.played[1] < requirement) return false;
+    break;
   }
+  return true;
 }
 
 // Numbers of texts.

@@ -2126,3 +2126,5 @@ addr,name,level
 0x6e74dc,CTrackSelectionScreen::AddCrucible,documented
 0x6e8248,CTrackSelectionScreen::AddMixNMatch,documented
 0x6e910c,CTrackSelectionScreen::AddBloonvasion,documented
+0x6f3140,CTrackSelectionScreen::GetTrackUnlockText,documented
+0x6f36a0,CTrackSelectionScreen::IsUnlocked,documented
