@@ -2,6 +2,7 @@
 // NEAR 0x605fb4 _ZN18CBloonvasionScreen3vf2Ev
 // NEAR 0x608478 _ZN18CBloonvasionScreen13UpdateButtonsEv
 // NEAR 0x6093d4 _ZN18CBloonvasionScreen4PlayEv
+// NEAR 0x607458 _ZN18CBloonvasionScreen11FillRewardsEP23CBasePositionableObject
 // Init (0x6061ac), AddRewardIcons (0x608680) and the functions that fill the screen aren't written yet.
 // NEAR  0x605cd0 _ZN18CBloonvasionScreenC2EP19CGameSystemPointers
 // MATCH 0x605e6c _ZN18CBloonvasionScreenD2Ev
@@ -42,6 +43,7 @@
 // MATCH 0x60a1b8 _ZN9CObserverI27CBloonvasionDayChangedEventED2Ev
 // MATCH 0x60a1f4 _ZN9CObserverI27CBloonvasionDayChangedEventED0Ev
 // MATCH 0x60a230 _ZN9CObserverI27CBloonvasionDayChangedEventE2OnEPS0_Pb
+// MATCH 0x60a23c _ZNSt6__ndk16__treeINS_12__value_typeImNS_12basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEEENS_19__map_value_compareImS8_NS_4lessImEELb1EEENS5_IS8_EEE7destroyEPNS_11__tree_nodeIS8_PvEE
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 #include "analytics.h"
 #include "track_selection.h"
@@ -79,6 +81,7 @@ struct SBloonvasionProgress {
 // Names of the fonts the screen loads.
 extern __attribute__((visibility("hidden"))) const std::string kBloonvasionFont1, kBloonvasionFont2, kBloonvasionFont3;  // 0xbc2360, 0xbc2378, 0xbc2390
 extern __attribute__((visibility("hidden"))) const std::string kBloonvasionFont4, kBloonvasionFont5, kBloonvasionFont6;  // 0xbc23b0, 0xbc23d0, 0xbc23f0
+extern __attribute__((visibility("hidden"))) const std::string kBloonvasionFont0;  // 0xbc2020
 
 CBloonvasionScreen::CBloonvasionScreen(CGameSystemPointers *s)
     : CPopupScreenBase("CBloonvasionScreen", s), manager(s->bloonvasion), profile(s->profile), day(NULL), rewards(NULL),
@@ -328,4 +331,67 @@ CRewardItem *CBloonvasionScreen::MakeItem(std::string sheet, std::string name, f
   float x = picture->scale.x * scale, y = picture->scale.y * scale;
   picture->SetScale(x, y);
   return item;
+}
+
+void CBloonvasionScreen::FillRewards(CBasePositionableObject *on) {
+  on->DeleteChildren();
+  CBasePositionableObject *panel = new CBasePositionableObject;
+  panel->SetY(-63);
+  panel->SetParent(on);
+  boost::shared_ptr<CFont> font = fonts->Get(kBloonvasionFont5);
+  boost::shared_ptr<CFont> countFont = fonts->Get(kBloonvasionFont0);
+  CTextObject *header = new CTextObject(Vec2(0, -27), font, std::string());
+  header->SetAnchor(0, 0);
+  header->SetParent(panel);
+  if (loc->current == loc->GetLanguage("en", true))
+    header->SetText(loc->GetText(2998, 0));
+  else
+    header->SetText(loc->GetText(228, 0));
+  header->FitWidth(60, 0);
+
+  std::vector<std::string> towers;
+  boost::optional<std::vector<std::string> > allowed = manager->GetAllowedTowersForCurrentEvent(-1);
+  if (allowed) towers = *allowed;
+  std::map<unsigned long, std::string> byType;
+  for (const std::string &name : towers) {
+    unsigned long type = systems->towerFactory->names.Find(0, name);
+    if (type) byType[type] = name;
+  }
+
+  for (unsigned i = 0; i < 12; ++i) {
+    CSprite *box = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "tower_thumbs_box"), false);
+    box->SetPosition(Vec2((float(i % 2) - 0.5f) * 30, float(i / 2) * 30));
+    box->SetParent(panel);
+    if (i >= towers.size()) continue;
+    std::map<unsigned long, std::string>::iterator it = byType.begin();
+    std::advance(it, i);
+    if (it == byType.end()) continue;
+    std::string name = it->second;
+    unsigned long type = systems->towerFactory->names.Find(0, name);
+    if (!type) continue;
+    std::string icon = StringHelper::Format("daily_quests_%s", ToLower(name).c_str());
+    CSprite *picture = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("quest_icons", icon), false);
+    picture->SetParent(box);
+    if (systems->profile->HasSeenTower(type)) {
+      int count = systems->profile->GetTowerCount(type);
+      if (count > 0) {
+        std::string more;
+        if (count >= 1000) {
+          more = "+";
+          count = 999;
+        }
+        Vec2 at(box->half.x * box->scale.x, box->half.y * box->scale.y);
+        at.x += -2;
+        at.y += -1;
+        CTextObject *number = new CTextObject(at, countFont, StringHelper::Format("%d", count) + more);
+        number->SetParent(box);
+        number->SetAnchor(2, 4);
+      }
+    } else {
+      CSprite *lock = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "tower_locked"), false);
+      lock->SetParent(box);
+      lock->SetScale(0.8f, 0.8f);
+      lock->SetY(2);
+    }
+  }
 }
