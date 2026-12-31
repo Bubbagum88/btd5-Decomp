@@ -1,14 +1,14 @@
-// The spawner of the round in play: all its waves. Names are ours.
+// A round of a battle: all its waves. CRound is in the binary, the other names are ours.
 #pragma once
 #include <string>
 #include <vector>
 #include "bloon_wave.h"
 #include "mc_min.h"
 
-class CRoundSpawner {
+class CRound {
 public:
-  CRoundSpawner();
-  ~CRoundSpawner();
+  CRound();
+  ~CRound();
   float GetDuration() const;
   bool IsDone() const;
   void Add(CBloonWave *wave, int bloons);

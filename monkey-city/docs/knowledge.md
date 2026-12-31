@@ -12,8 +12,23 @@ Port: BTD5-bot `monkey-city/sim/src/battle/knowledge.rs`.
 
 A level's `RulesMod` becomes a 0x58-byte struct. `Load` zeroes it, then stores the 16 bytes at
 0xf6b240, which are `{1.0, 1.0, 0, 0}`, at +0x40. The struct is stored in the tree's level slot at
-node+0x3c0 + 8·i. The fold reads it at info+0x3d0 + 8·i, which is assumed to be the same slot behind a
-0x10-byte hash-node header. The level's tower modifier goes to node+0x78 + 8·i.
+info+0x3b8 + 8·i (info is at node+0x18). A missing key or wrong type drops this level's `RulesMod` only.
+
+`Load` in [`KnowledgeFactory.cpp`](../../tools/match/mc/KnowledgeFactory.cpp) has the same instructions as the game, with
+other registers (247 of 1,687 words). What a tree holds (`SMonkeyKnowledgeInfo`, 0x430 bytes):
+
+| Offset | What |
+|---|---|
+| +0x00, +0x18 | name, `icon` |
+| +0x30, +0x34 | `displayOrder` (-1: not shown), type |
+| +0x38 | `TargetingFilter` of the tree |
+| +0x70 | 15 pointers: `TargetingFilter` of a level |
+| +0xe8 | 15 lists of tower modifiers: `TowerModifiers`, or the one `TowerModifier` |
+| +0x250 | 15 × {modifier, n}: a modifier with `Period` n goes here instead |
+| +0x340 | 15 pointers: `InventoryBonus` {`TowerType`, `TowerCount`} |
+| +0x3b8 | 15 pointers: `RulesMod` |
+
+Levels past 15 are ignored.
 
 | Offset | Key | Reader / note |
 |---|---|---|
@@ -61,7 +76,7 @@ For example, levels 1–3 give 0.95 health (1 − 0.02 − 0.03) and 0.95 speed.
 
 ## Tower modifier parse (`CTowerStatModifier::FromJSON`, 0x6e9448)
 
-Source: a key-by-key read of the Ghidra C of 0x6e9448, not yet re-checked against the disassembly. The
+Source: [`TowerModifierReader.cpp`](../../tools/match/mc/TowerModifierReader.cpp), which compiles to the game's bytes. The
 offsets of the stats that tower-changes.md lists (range, ceramic, MOAB, max targets, damage, fire count,
 `CanPopAllBloons`, the slot and upgrade masks) agree with the helpers that read them.
 
@@ -72,7 +87,7 @@ The helpers apply it as `v = v * a + b` (fmul, then fadd), so `a` is the multipl
 | Offset (a / b) | Key |
 |---|---|
 | +0x04 | `Cost` |
-| +0x0c | `TargetRange` (assumed key name: the field is the next-target range; helper 0x87e6a8 uses it as range) |
+| +0x0c | `TargetRange` (helper 0x87e6a8 uses it as range) |
 | +0x14 | `FireDelay` |
 | +0x1c | `Cooldown` |
 | +0x24 | `BaseWeaponCooldown` |
@@ -140,11 +155,15 @@ reading follows from the two formulas; it is not checked against the shipped `Mo
 
 ### Open (tower modifiers)
 
-* `WeaponSlot`, `WeaponSlots`, `Period` and `InventoryBonus` sit outside `Modifier`; `Load` (0x6d57b4) reads
-  them into the level's node+0x78 slot. Their layout is not traced.
 * How the knowledge entries are copied onto a tower's task lists (+0x168) in battle, and which helpers read the
   fields not in tower-changes.md (cost, cooldowns, cash per pop, projectile and status stats).
-* Confirm the `TargetRange` key string and the float conversions in the disassembly.
+
+Seen in the matching source:
+
+* After `PlacementRect` the reader goes back to the outer object, not to `Modifier`. An `EnabledSubtasks` in the same `Modifier`
+  would then be looked for in the wrong object. This is the game's own bug.
+* `CeramicDamageScale` `[a, b]` puts `a` in one stat and `b` in another.
+* `EnabledSubtasks` entries are `[slot, [places], on]`, `ActiveWeapon` entries `[slot, on]`.
 
 ## Open
 
