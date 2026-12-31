@@ -27,6 +27,9 @@ public:
   bool Has(const std::string &id);               // 0x444260
   std::vector<STrack> GetTracks();               // 0x444660
   void Load(CFileSystem *files, const std::string &name);  // 0x4447e4
+  const std::vector<CColour> &GetDifficultyColours() const { return difficultyColours; }
+  float GetWidth() const { return width; }
+  float GetHeight() const { return height; }
 
 private:
   std::vector<STrack> ReadFile(std::string name, CFileSystem *files);  // 0x444b14

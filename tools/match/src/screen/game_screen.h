@@ -611,6 +611,7 @@ public:
   CMonkeyTeamManager *monkeyTeams;    // +0x200
   char pad208[0x218 - 0x208];
   CProjectileSkinDataList *skins;     // +0x218
+  class CTrackList *tracks, *coopTracks;  // +0x220
 };
 
 inline void CRoundManager::SetRound(int r) {
@@ -715,6 +716,8 @@ class CTheCrucibleManager {
 public:
   void ApplyPlinthBoost(CBaseTower *tower, CBaseTower *hero);  // 0x43cf48
   SCrucibleInfo GetInfo(int index, std::string id);         // 0x43b1f0
+  char pad0[0x41];
+  bool isRunning;                                           // +0x41, name is a guess
   SCrucibleInfo GetRunning(uint64_t time, std::string id);  // 0x43b3a4, name is a guess
   SGameScreenPacket *BuildGamePacket(int cycle);            // 0x43cb2c
   void Update(const float &dt);                             // 0x43a744
@@ -722,7 +725,10 @@ public:
 };
 class CMixNMatchManager {
 public:
+  int GetCycle();                                           // 0x41be14, name is a guess
   SMixNMatchInfo GetInfo(int index, std::string id);        // 0x41b504
+  char pad0[0x41];
+  bool isRunning;                                           // +0x41, name is a guess
   SMixNMatchInfo GetRunning(uint64_t time, std::string id);  // 0x41b6bc, name is a guess
   void Update(const float &dt);                             // 0x41a628
   void *FindRunning(std::string id);                        // 0x41b19c, name is a guess
@@ -732,6 +738,9 @@ public:
 class CBloonvasionManager {
 public:
   void OnPlayed();                                          // 0x40971c, name is a guess
+  int GetDay(int round);                                    // 0x4092c8, name is a guess
+  char pad0[0x58];
+  bool isRunning;                                           // +0x58, name is a guess
   void Update(const float &dt);                             // 0x405f54
   std::string GetRunningId() const;                         // 0x406cd8, name is a guess
 };
@@ -1022,11 +1031,14 @@ public:
   bool IsAlive();                                // 0x7cb290
   void Close(bool unknown);                      // 0x7cb2ac
 };
+enum eTextureType { kTextureTypePng = 2 };  // the name of the value is a guess
 class CTextureManager {
 public:
   void Begin();  // 0x85144c
   void End();    // 0x851458
   void *GetGroup(const std::string &name);       // 0x84d848
+  STextureSheet *GetTexture(const std::string &name);  // the same one
+  STextureSheet *AddTexture(const std::string &folder, const std::string &name, const eTextureType &type, bool unknown);  // 0x84aac8
   SSpriteInfo *GetSpriteInfoPtr(const std::string &texture, const std::string &sprite);  // 0x84f148
   SCompoundSpriteDef *GetCompoundSprite(const std::string &folder, const std::string &file, bool keep);  // 0x84ffd4
 };

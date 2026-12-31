@@ -12,6 +12,25 @@ It runs every 60 s, or every 1 s once any shown time is under an hour. "Now" is 
 - **Preferred Monkey, Monkey Team**: once the current map is done, the button shows the time to the next map, or goes away when the
   current one ends with the event.
 
+## Which maps are in the list (`LoadJsonTrackList`, 0x6e5f38)
+- The list comes from the systems' `CTrackList` +0x220 (`tracklist.json`), or +0x228 (`coop_tracklist.json`) for co-op.
+- A map with the optional flag at `STrack` +0x42 is left out until `IsUnlocked` (0x6f36a0) says yes. Every other map gets an entry,
+  with a lock when it isn't unlocked.
+- Its number inside its pack counts the entries made so far, so a hidden map doesn't use one. `IsUnlocked` gets that number.
+- Results are kept under `<track>`, `<track>_coop` in co-op or `<track>_mastery` in mastery mode. A map marked new shows its mark
+  until it has a best round.
+- `<track>_fade` in the seen pop-ups says whether the unlock animation of a hidden map was played.
+
+The running event's own map goes to the front of the list, one entry each:
+- **Crucible** (0x6e74dc): only when both the event and the running cycle use `the_crucible`.
+- **Mix N Match** (0x6e8248): when the current cycle's map is in `tracklist.json`. The Halloween flag of the event (`SMixNMatchInfo`
+  +0x18) and the Christmas flag (+0x19) only change its frame, bar, icon, colour and texts.
+- **Bloonvasion** (0x6e910c): when the event's map is `bloonvasion`.
+- These entries have pack -2 and index -1, and `button` holds the name of the event's button.
+
+For the debug app: unusual co-op maps only need `LoadJsonTrackList` to read +0x220 with the co-op flag set on the screen, plus
+an `IsUnlocked` that says yes.
+
 ## Pop-ups on entry (`ShowPopups`, 0x6ef2b0)
 One at a time, none while another screen is on top: mastery mode unlocked (not in co-op), then a new collectibles event (its id is
 kept in profile +0x518 and the collected count is reset), then event maps that were unlocked (`pack > 0`, not in co-op).

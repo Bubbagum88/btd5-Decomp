@@ -5,6 +5,13 @@ public:
   CColour(int r, int g, int b, int a);           // 0x879afc
   CColour(const CColour &o);                     // 0x879b24
   ~CColour();                                    // 0x879b7c
+  CColour &operator=(const CColour &o) {
+    r = o.r;
+    g = o.g;
+    b = o.b;
+    a = o.a;
+    return *this;
+  }
   // From 0xb851e8; the names are ours, the values are what the start-up code sets.
   static const CColour kText;                    // 0xb851e8, not traced
   static const CColour kMoney;                   // 0xb851f0, 94 214 0

@@ -6,15 +6,22 @@
 #include <vector>
 #include "colour.h"
 
+struct STextureSheet;
 struct SSpriteInfo {
-  char pad0[0x28];
+  char pad0[8];
+  STextureSheet *texture;                        // +0x8
+  char pad10[0x28 - 0x10];
   float width, height;                           // +0x28
+  char pad30[0xe0 - 0x30];
 };
+// For a picture that isn't in a sheet.
+SSpriteInfo MakeSpriteInfo(unsigned width, unsigned height, Vec2 at, Vec2 size, Vec2 scale, Vec2 offset, Vec2 unknown);  // 0x837870
 struct SCompoundSpriteDef;
 // A texture that is loaded while something uses it. Names are ours.
 struct STextureSheet {
   static void Load(const std::string &name);     // 0x829728
   static void Unload(const std::string &name);   // 0x8298d4
+  void AddUser() { users = users == 0x7fffffff ? 1 : users + 1; }
   void Release() {
     users = users == 0x7fffffff ? users : users > 0 ? users - 1 : 0;
   }

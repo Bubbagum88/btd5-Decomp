@@ -2122,3 +2122,7 @@ addr,name,level
 0x6ef2b0,CTrackSelectionScreen::ShowPopups,documented
 0x6f0f48,CTrackSelectionScreen::OnButton,documented
 0x6f4f8c,CTrackSelectionScreen::ShowCollectibleInfo,documented
+0x6e5f38,CTrackSelectionScreen::LoadJsonTrackList,documented
+0x6e74dc,CTrackSelectionScreen::AddCrucible,documented
+0x6e8248,CTrackSelectionScreen::AddMixNMatch,documented
+0x6e910c,CTrackSelectionScreen::AddBloonvasion,documented

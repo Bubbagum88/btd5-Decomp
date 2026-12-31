@@ -8,6 +8,7 @@ struct Vec3 {
   float x, y, z;
 };
 class CDynamicScroller;
+float Sqrtf(const float &v);                       // 0x821d80, Math::Sqrtf
 float Lerp(const float &from, const float &to, const float &t);  // 0x821f4c
 
 class CBaseScrollerItem : public CBasePositionableObject {
@@ -60,7 +61,14 @@ public:
 
   char padc8[0xf8 - 0xc8];
   std::vector<CBaseScrollerItem *> items;          // +0xf8
-  char pad110[0x13c - 0x110];
+  char pad110[0x124 - 0x110];
+  void SetSpacing(Vec2 v) {
+    spacing = v;
+    distance = Sqrtf(v.x * v.x + v.y * v.y);
+  }
+  Vec2 spacing;                                    // +0x124, from one item to the next
+  float distance;                                  // +0x12c
+  char pad130[0x13c - 0x130];
   float pixels, offset;                            // +0x13c
   char pad144[0x158 - 0x144];
   bool touched, dragging, snaps;                   // +0x158
@@ -68,6 +76,8 @@ public:
   bool animating;                                  // +0x175
   char pad176[0x188 - 0x176];
   int middle, middleBefore;                        // +0x188
+  char pad190[0x1f8 - 0x190];
+  bool unknown1f8;                                 // +0x1f8
 };
 
 class CSpriteButton : public CBaseButton, public CSprite {
@@ -141,7 +151,7 @@ public:
 // A map or an event in the list.
 struct STrackInfo {
   STrackInfo(const std::string &thumb, const std::string &preview, const std::string &track, const std::string &button,
-             const std::string &name, Vec3 colour, int pack, int index, int rank, int difficulty);  // 0x6da86c
+             const std::string &name, const Vec3 &colour, int pack, int index, int rank, int difficulty);  // 0x6da86c
   STrackInfo(const STrackInfo &o);                 // 0x4ed994
   ~STrackInfo();                                   // 0x4ee6dc
   std::string thumb, preview, track;
@@ -152,20 +162,26 @@ struct STrackInfo {
   Vec3 colour;                                     // +0x98
   int pack, index;                                 // +0xa4
   int requirement;                                 // +0xac
-  int unknownb0;
+  bool isLocked;                                   // +0xb0, can stay hidden until its rank; name is a guess
   std::vector<std::string> towers;                 // +0xb8, that have to be unlocked
   int rank;                                        // +0xd0
 };
 class CMapSelectItem : public CBaseScrollerItem {
 public:
-  CMapSelectItem(CGameSystemPointers *systems, STrackInfo info);  // 0x4eb8d8
+  CMapSelectItem(CGameSystemPointers *systems, SSpriteInfo *preview, SSpriteInfo *picture, STrackInfo info, bool coop, SSpriteInfo *icon,
+                 std::string huntJson, bool unknown, const std::string &border);  // 0x4eb8d8
+  void SetGlow(CCompoundSprite *g);                // 0x4ef918, names are guesses
+  void SetTitle(CSprite *bar);                     // 0x4ef190
+  void HideMedals();                               // 0x4ef624
   virtual ~CMapSelectItem();
   void SetMastery(int on);                         // 0x4edbc8, names are guesses
   void CreateCollectible();                        // 0x4edd54
-  void SetLocked(CGameSystemPointers *systems, bool locked, int requirement);  // 0x4eedbc, not traced
+  void SetLocked(CGameSystemPointers *systems, bool locked, bool hides);  // 0x4eedbc, not traced
   void Rock(float by);                             // 0x4ef3f0
   void StartUnlock();                              // 0x4ef39c
   void SetUnlockText(std::string text);            // 0x4ef180
+  void ShowFade();                                 // 0x4ef16c
+  void SetMedal(int medal);                        // 0x4ef1a4
   void AddMedal(int medal);                        // 0x4ef688
   void UpdateMarks();                              // 0x4ef85c
   bool IsUnlocking();                              // 0x4ef878
@@ -191,6 +207,7 @@ public:
   std::string GetBloonvasionId() const { return bloonvasionId; }
   std::string GetCrucibleId() const { return crucibleId; }
   std::string GetMixNMatchId() const { return mixNMatchId; }
+  void SetMixNMatchCycle(const int &c) { mixNMatchCycle = c; }
 
   float darkness;                                  // +0xe8
   char padec[0x240 - 0xec];
@@ -209,7 +226,8 @@ public:
   bool touched;                                    // +0x44f
   bool isCollectible, isHunt;                      // +0x450
   std::string bloonvasionId, crucibleId, mixNMatchId;  // +0x458
-  char pad4a0[0x4b8 - 0x4a0];
+  int mixNMatchCycle;                              // +0x4a0
+  char pad4a4[0x4b8 - 0x4a4];
 };
 
 struct SBuildingInfo {

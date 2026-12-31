@@ -16,6 +16,11 @@
 // MATCH 0x6dda0c _ZN21CTrackSelectionScreen12CreateButtonERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEES8_S8_S8_4Vec2
 // MATCH 0x6de288 _ZN21CTrackSelectionScreen4vf19Ev
 // MATCH 0x6de45c _ZN21CTrackSelectionScreen11DrawButtonsEv
+// MATCH 0x6e5f38 _ZN21CTrackSelectionScreen17LoadJsonTrackListERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEERNS0_6vectorI4Vec3NS4_ISA_EEEEb
+// MATCH 0x6e74dc _ZN21CTrackSelectionScreen11AddCrucibleEPN18CBTD5SpecialEvents16TheCrucibleEventE
+// MATCH 0x6e8248 _ZN21CTrackSelectionScreen12AddMixNMatchEPN18CBTD5SpecialEvents14MixNMatchEventE
+// MATCH 0x6e910c _ZN21CTrackSelectionScreen14AddBloonvasionEPN18CBTD5SpecialEvents16BloonvasionEventE
+// NEAR  0x6e9db8 _ZN21CTrackSelectionScreen14CreateScrollerEv
 // MATCH 0x6ea41c _ZN21CTrackSelectionScreen17PlaceEventButtonsEv
 // MATCH 0x6ea79c _ZN21CTrackSelectionScreen12UpdateTimersEv
 // NEAR  0x6ebc04 _ZN21CTrackSelectionScreen19RefreshCollectiblesEb
@@ -56,6 +61,7 @@
 // MATCH 0x6f4a58 _ZN21CTrackSelectionScreen3vf9Ev
 // MATCH 0x6f4a5c _ZN21CTrackSelectionScreen4vf11Ev
 // MATCH 0x6f4ba0 _ZN21CTrackSelectionScreen13OnChildClosedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
+// MATCH 0x6f4c60 _ZNSt6__ndk16vectorIP14CMapSelectItemNS_9allocatorIS2_EEE6insertENS_11__wrap_iterIPKS2_EERS7_
 // MATCH 0x6f4f8c _ZN21CTrackSelectionScreen19ShowCollectibleInfoEv
 // MATCH 0x6f53a0 _ZN9CObserverI17CBossUpdatedEventE7ReceiveEP6IEventPb
 // MATCH 0x6f53e0 _ZN9CObserverI17CBossUpdatedEventE11ManagerGoneEv
@@ -85,6 +91,7 @@
 #include "../constants/link_names.h"
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 #include "track_selection.h"
+#include "track_list.h"
 
 #define MENU_FILE "Game/Screens/Generic/Menu/TrackSelectionScreen.cpp"
 typedef int int32;
@@ -142,7 +149,7 @@ public:
 
   CMainButton *CreateButton(const std::string &name, const std::string &sprite, const std::string &icon, const std::string &text, Vec2 at);  // 0x6dda0c
   void DrawButtons();                              // 0x6de45c
-  void LoadJsonTrackList(const std::string &file);  // 0x6e5f38
+  void LoadJsonTrackList(const std::string &file, std::vector<Vec3> &colours, bool coopList);  // 0x6e5f38
   void AddCrucible(CBTD5SpecialEvents::TheCrucibleEvent *event);  // 0x6e74dc
   void AddMixNMatch(CBTD5SpecialEvents::MixNMatchEvent *event);   // 0x6e8248
   void AddBloonvasion(CBTD5SpecialEvents::BloonvasionEvent *event);  // 0x6e910c
@@ -224,7 +231,7 @@ public:
   CTextObject *collectibleTimer;                   // +0x5c8
   CSprite *collectible5d0, *collectible5d8, *collectible5e0;  // +0x5d0, the reward that flies there
   int transition5e8, transition5ec, transition5f0;
-  CPoppingObject *iconHolder;                      // +0x5f8
+  CBasePositionableObject *iconHolder;                   // +0x5f8
   CPoppingObject *leftHolder, *rightHolder;        // +0x600
   CSprite *leftIcon, *rightIcon;                   // +0x610
   CSpriteButton *bossButton;                       // +0x620
@@ -391,6 +398,341 @@ void CTrackSelectionScreen::PlaceEventButtons() {
   }
   if (teamButton)
     teamButton->SetPosition(Vec2(GetEventButtonX(), y));
+}
+
+void CTrackSelectionScreen::LoadJsonTrackList(const std::string &file, std::vector<Vec3> &colours, bool coopList) {
+  CTrackList *list = coopList ? systems->coopTracks : systems->tracks;
+  std::vector<CColour> packColours = list->GetDifficultyColours();
+  for (size_t i = 0; i < packColours.size(); i++) colours.push_back(Vec3(packColours[i].r, packColours[i].g, packColours[i].b));
+  const std::string folder = "Assets/Textures/";
+  memset(&counts, 0, sizeof(counts));
+  int inPack[5] = {0};
+  CPlayerProfile *profile = this->profile;
+  SSpriteInfo *eventIcon = 0;
+  if (eventTexture != "" && mapIcon != "") eventIcon = textures->GetSpriteInfoPtr(eventTexture, mapIcon);
+  std::vector<STrack> tracks = list->GetTracks();
+  for (size_t i = 0; tracks.size() > i; i++) {
+    const STrack &track = tracks[i];
+    int index = inPack[track.difficulty];
+    std::string name = systems->loc->GetText(track.name, 0);
+    bool isNew = track.isNew;
+    std::string thumb = "track_thumbs/" + track.id + "_thumb";
+    std::string preview = "preview_" + track.id + "_thumb";
+    SSpriteInfo *picture = 0, *previewInfo = 0;
+    STextureSheet *texture = textures->GetTexture(thumb);
+    if (!texture) texture = textures->AddTexture(folder, thumb, kTextureTypePng, false);
+    if (texture) {
+      SSpriteInfo *whole = new SSpriteInfo(MakeSpriteInfo(list->GetWidth(), list->GetHeight(), Vec2(0, 0),
+                                                          Vec2(list->GetWidth(), list->GetHeight()), Vec2(1, 1), Vec2(0, 0), Vec2(0, 0)));
+      whole->texture = texture;
+      picture = whole;
+      previewInfo = textures->GetSpriteInfoPtr("map_preview_thumbs", preview);
+    } else {
+      Problem(0, "No thumb texture?", MENU_FILE,
+              "void CTrackSelectionScreen::LoadJsonTrackList(const std::string &, std::vector<CVec3> &, bool)", 2761);
+    }
+    STrackInfo info(track.id + "_thumb", track.id + "_thumb", track.id, "", name, colours[track.difficulty], track.difficulty, index,
+                    track.unlockRequirement, -1);
+    info.isLocked = track.unknown42;
+    info.towers = track.unknown48;
+    info.rank = track.rankRequirement;
+    std::string saved = track.id;
+    if (coop) {
+      saved = GetCoopTrackName(saved);
+    } else if (systems->profile->masteryOn) {
+      saved = GetMasteryTrackName(saved);
+    }
+    CPlayerProfile::Medals *medals = profile->GetTrack(saved);
+    bool unlockedNow = IsUnlocked(track.id, track.difficulty, index, track.unlockRequirement, track.unknown48, track.rankRequirement);
+    if (unlockedNow || !track.unknown42) {
+      ranks[track.difficulty].push_back(track.rankRequirement);
+      CMapSelectItem *item =
+          new CMapSelectItem(systems, previewInfo, picture, info, coop, eventIcon, huntJson, unknown7c0, "map_border_compound.json");
+      items.push_back(item);
+      item->unknown250->visible = track.difficulty == 4;
+      item->SetLocked(systems, !unlockedNow, track.unknown42);
+      if (unlockedNow) {
+        if (track.unknown42 && !this->profile->HasSeen(saved + "_fade")) item->ShowFade();
+        if (startTrack == track.id) {
+          for (size_t j = 0; j < unlocked.size(); j++) item->SetMedal(unlocked[j]);
+        }
+      }
+      if (isNew && (!medals || medals->round == 0)) item->unlocking = true;
+      if (unlockedNow || !track.unknown42) {
+        CSprite *bar = new CSprite(Vec2(0, list->GetHeight() * -0.5f) + Vec2(0, 18), textures->GetSpriteInfoPtr("map_select", "difficulty_bar"), false);
+        item->SetGlow(glow);
+        item->SetTitle(bar);
+        boost::shared_ptr<CFont> font = fonts->Get("oetztype_36");
+        std::string text;
+        if (!item->GetInfoRef().isLocked || IsUnlocked(item->GetInfo())) {
+          text = item->unlockText;
+        } else {
+          text = loc->GetText(1242, 0);
+        }
+        CTextObject *title = new CTextObject(Vec2(0, -3), font, text);
+        bar->AddChild(title);
+        float width = bar->GetScaledWidth() - 20;
+        title->Layout();
+        if (title->GetScaledWidth() > width) {
+          float scale = width / title->GetScaledWidth();
+          title->SetScale(scale, scale);
+        }
+        title->SetColour(CColour(item->colour.x, item->colour.y, item->colour.z, 255), 0);
+      }
+      inPack[track.difficulty]++;
+    }
+  }
+}
+
+void CTrackSelectionScreen::AddCrucible(CBTD5SpecialEvents::TheCrucibleEvent *event) {
+  SCrucibleInfo info = crucible->GetRunning(0, "");
+  if (event->map == "the_crucible" && info.track == "the_crucible") {
+    hasTimers = true;
+    if (info.IsActive()) {
+      crucibleId = info.id;
+      crucibleIndex = info.index;
+    }
+    const std::string button = "TheCrucibleEvent";
+    iconHolder = new CBasePositionableObject;
+    iconHolder->SetPosition(packName->GetScreenPosition());
+    leftHolder = new CPoppingObject(systems, 0, 6, 1, 0.2f);
+    iconHolder->AddChild(leftHolder);
+    rightHolder = new CPoppingObject(systems, 0, 6, 1, 0.2f);
+    iconHolder->AddChild(rightHolder);
+    CSprite *left = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "icon_crucible"), false);
+    left->SetParent(leftHolder);
+    CSprite *right = new CSprite(Vec2(0, 0), left->GetSpriteInfo(), false);
+    right->SetParent(rightHolder);
+    leftIcon = left;
+    rightIcon = right;
+    SSpriteInfo *eventIcon = 0;
+    if (eventTexture != "" && mapIcon != "") eventIcon = textures->GetSpriteInfoPtr(eventTexture, mapIcon);
+    std::string thumb = "track_thumbs/" + event->map + "_thumb";
+    std::string preview = "preview_" + event->map + "_thumb";
+    SSpriteInfo *picture = 0, *previewInfo = 0;
+    STextureSheet *texture = textures->GetTexture(thumb);
+    if (!texture) texture = textures->AddTexture("Assets/Textures/", thumb, kTextureTypePng, false);
+    if (texture) {
+      SSpriteInfo *whole = new SSpriteInfo(MakeSpriteInfo(250, 180, Vec2(0, 0), Vec2(250, 180), Vec2(1, 1), Vec2(0, 0), Vec2(0, 0)));
+      whole->texture = texture;
+      picture = whole;
+      previewInfo = textures->GetSpriteInfoPtr("map_preview_thumbs", preview);
+    }
+    STrackInfo track(event->map + "_thumb", event->map + "_thumb", event->map, button, loc->GetText(0xc9c, 0),
+                     Vec3(255, 179, 1), -2, -1, -1, -1);
+    track.packName = loc->GetText(0xc9d, 0);
+    track.icon = right->GetSpriteInfo();
+    CMapSelectItem *item =
+        new CMapSelectItem(systems, previewInfo, picture, track, coop, eventIcon, huntJson, unknown7c0, "map_border_compound_grey.json");
+    item->crucibleId = event->id;
+    CSprite *bar = new CSprite(Vec2(0, -73), textures->GetSpriteInfoPtr("newshared", "stone_title_bar"), false);
+    item->SetGlow(glow);
+    item->SetTitle(bar);
+    item->HideMedals();
+    CTextObject *title = new CTextObject(Vec2(0, -3), fonts->Get("oetztype_36"), item->unlockText);
+    bar->AddChild(title);
+    float width = bar->GetScaledWidth() * 0.7;
+    title->Layout();
+    if (title->GetScaledWidth() > width) {
+      float scale = width / title->GetScaledWidth();
+      title->SetScale(scale, scale);
+    }
+    title->SetColour(CColour::kGold, 0);
+    items.insert(items.begin(), item);
+  }
+}
+
+void CTrackSelectionScreen::AddMixNMatch(CBTD5SpecialEvents::MixNMatchEvent *event) {
+  SMixNMatchInfo info = mixNMatch->GetRunning(0, "");
+  if (!systems->tracks->Has(info.track)) return;
+  hasTimers = true;
+  std::string border = "map_border_compound_red.json";
+  std::string titleBar = "mix_n_match_title_bar";
+  std::string icon = "mix_n_match_icon";
+  CColour colour = CColour::kGold;
+  int packId = 3239, nameId = 3238;
+  float titleY = -8, titleWidth = 0.7f;
+  if (info.IsActive()) {
+    mixNMatchId = info.id;
+    mixNMatchIndex = info.index;
+    if (info.unknown18) {
+      border = "map_border_compound_green.json";
+      titleBar = "trick_or_treat_title_bar";
+      icon = "icon_trick_or_treat";
+      colour = CColour(205, 245, 0, 255);
+      packId = 3245;
+      nameId = 3244;
+      titleY = -2;
+      titleWidth = 0.55f;
+    } else if (info.unknown19) {
+      border = "map_border_compound_striped.json";
+      titleBar = "stocking_fillers_title_bar";
+      icon = "stocking_fillers_icon";
+      colour = CColour(255, 255, 255, 255);
+      packId = 3251;
+      nameId = 3250;
+      titleY = -2;
+      titleWidth = 0.55f;
+    }
+  }
+  const std::string button = "MixNMatchEvent";
+  iconHolder = new CBasePositionableObject;
+  iconHolder->SetPosition(packName->GetScreenPosition());
+  leftHolder = new CPoppingObject(systems, 0, 6, 1, 0.2f);
+  iconHolder->AddChild(leftHolder);
+  rightHolder = new CPoppingObject(systems, 0, 6, 1, 0.2f);
+  iconHolder->AddChild(rightHolder);
+  CSprite *left = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", icon), false);
+  left->SetParent(leftHolder);
+  CSprite *right = new CSprite(Vec2(0, 0), left->GetSpriteInfo(), false);
+  right->SetParent(rightHolder);
+  leftIcon = left;
+  rightIcon = right;
+  SSpriteInfo *eventIcon = 0;
+  if (eventTexture != "" && mapIcon != "") eventIcon = textures->GetSpriteInfoPtr(eventTexture, mapIcon);
+  std::string thumb = "track_thumbs/" + info.track + "_thumb";
+  std::string preview = "preview_" + info.track + "_thumb";
+  SSpriteInfo *picture = 0, *previewInfo = 0;
+  STextureSheet *texture = textures->GetTexture(thumb);
+  if (!texture) texture = textures->AddTexture("Assets/Textures/", thumb, kTextureTypePng, false);
+  if (texture) {
+    SSpriteInfo *whole = new SSpriteInfo(MakeSpriteInfo(250, 180, Vec2(0, 0), Vec2(250, 180), Vec2(1, 1), Vec2(0, 0), Vec2(0, 0)));
+    whole->texture = texture;
+    picture = whole;
+    previewInfo = textures->GetSpriteInfoPtr("map_preview_thumbs", preview);
+    texture->AddUser();
+  }
+  STrackInfo track(info.track + "_thumb", info.track + "_thumb", info.track, button, loc->GetText(nameId, 0),
+                   Vec3(255, 179, 1), -2, -1, -1, -1);
+  track.packName = loc->GetText(packId, 0);
+  track.icon = right->GetSpriteInfo();
+  CMapSelectItem *item =
+      new CMapSelectItem(systems, previewInfo, picture, track, coop, eventIcon, huntJson, unknown7c0, border);
+  item->mixNMatchId = event->id;
+  item->SetMixNMatchCycle(mixNMatch->GetCycle());
+  CSprite *bar = new CSprite(Vec2(0, -73), textures->GetSpriteInfoPtr("newshared", titleBar), false);
+  item->SetGlow(glow);
+  item->SetTitle(bar);
+  item->HideMedals();
+  CTextObject *title = new CTextObject(Vec2(0, titleY), fonts->Get("oetztype_36"), item->unlockText);
+  bar->AddChild(title);
+  float width = bar->GetScaledWidth() * titleWidth;
+  title->Layout();
+  if (title->GetScaledWidth() > width) {
+    float scale = width / title->GetScaledWidth();
+    title->SetScale(scale, scale);
+  }
+  title->SetColour(colour, 0);
+  items.insert(items.begin(), item);
+}
+
+void CTrackSelectionScreen::AddBloonvasion(CBTD5SpecialEvents::BloonvasionEvent *event) {
+  if (event->track == "bloonvasion") {
+    hasTimers = true;
+    const std::string button = "BloonvasionEvent";
+    CColour colour(80, 24, 0, 255);
+    iconHolder = new CBasePositionableObject;
+    iconHolder->SetPosition(packName->GetScreenPosition());
+    leftHolder = new CPoppingObject(systems, 0, 6, 1, 0.2f);
+    iconHolder->AddChild(leftHolder);
+    rightHolder = new CPoppingObject(systems, 0, 6, 1, 0.2f);
+    iconHolder->AddChild(rightHolder);
+    CSprite *left = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "bloonvasion_icon"), false);
+    left->SetParent(leftHolder);
+    CSprite *right = new CSprite(Vec2(0, 0), left->GetSpriteInfo(), false);
+    right->SetParent(rightHolder);
+    leftIcon = left;
+    rightIcon = right;
+    SSpriteInfo *eventIcon = 0;
+    if (eventTexture != "" && mapIcon != "") eventIcon = textures->GetSpriteInfoPtr(eventTexture, mapIcon);
+    std::string thumb = "track_thumbs/" + event->track + "_thumb";
+    std::string preview = "preview_" + event->track + "_thumb";
+    SSpriteInfo *picture = 0, *previewInfo = 0;
+    STextureSheet *texture = textures->GetTexture(thumb);
+    if (!texture) texture = textures->AddTexture("Assets/Textures/", thumb, kTextureTypePng, false);
+    if (texture) {
+      SSpriteInfo *whole = new SSpriteInfo(MakeSpriteInfo(250, 180, Vec2(0, 0), Vec2(250, 180), Vec2(1, 1), Vec2(0, 0), Vec2(0, 0)));
+      whole->texture = texture;
+      picture = whole;
+      previewInfo = textures->GetSpriteInfoPtr("map_preview_thumbs", preview);
+    }
+    STrackInfo track(event->track + "_thumb", event->track + "_thumb", event->track, button, loc->GetText(2992, 0),
+                     Vec3(255, 179, 1), -2, -1, -1, -1);
+    track.packName = loc->GetText(2995, 0);
+    track.icon = right->GetSpriteInfo();
+    CMapSelectItem *item =
+        new CMapSelectItem(systems, previewInfo, picture, track, coop, eventIcon, huntJson, unknown7c0, "map_border_compound_gold.json");
+    item->bloonvasionId = event->id;
+    CCompoundSprite *bar = new CCompoundSprite(
+        Vec2(0, -73), textures->GetCompoundSprite("Assets/JSON/UILayout/Bloonvasion/", "bloonvasion_title_bar.json", true), 0);
+    bar->timeline->Loop(false);
+    item->SetGlow(glow);
+    item->SetTitle(bar);
+    item->HideMedals();
+    CTextObject *title = new CTextObject(Vec2(0, -3), fonts->Get("oetztype_36"), item->unlockText);
+    bar->AddChild(title);
+    float width = bar->GetScaledWidth() - 20;
+    title->Layout();
+    if (title->GetScaledWidth() > width) {
+      float scale = width / title->GetScaledWidth();
+      title->SetScale(scale, scale);
+    }
+    title->SetColour(colour, 0);
+    items.insert(items.begin(), item);
+  }
+}
+
+void CTrackSelectionScreen::CreateScroller() {
+  scroller = new CDynamicScroller((CGameSystemPointers *)&textures,
+                                  Vec2(CScreen::Instance()->GetWidth() / 2, CScreen::Instance()->GetHeight() / 2),
+                                  Vec2(CScreen::Instance()->GetWidth(), CScreen::Instance()->GetHeight() / 2));
+  scroller->SetLimit(1, Vec2(0.5f, 0));
+  scroller->snaps = true;
+  scroller->AddDelegate(this);
+  scroller->SetSpacing(Vec2(240, 0));
+  scroller->unknown1f8 = true;
+  CCenterDistScrollSorter *order = new CCenterDistScrollSorter;
+  scroller->SetOrder(order);
+  unsigned count = items.size();
+  for (unsigned i = 0; i < count; i++) scroller->Add(items[i]);
+  if (startTrack != "") {
+    for (unsigned i = 0; i < count; i++) {
+      if (startTrack == dynamic_cast<CMapSelectItem *>(scroller->GetItem(i))->GetTrack()) {
+        scroller->ScrollTo(-(int)i);
+        break;
+      }
+    }
+  } else {
+    unsigned first = 0;  // the event's own entry stands before it
+    if (crucible->isRunning) {
+      if (!unknown320) {
+        SCrucibleInfo info = crucible->GetInfo(crucibleIndex, crucibleId);
+        if (profile->IsCrucibleDone(info.id, info.index) && scroller->GetCount() != 0) {
+          CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(0));
+          if (!item->GetCrucibleId().empty()) first = 1;
+        }
+      }
+    } else if (mixNMatch->isRunning) {
+      if (!unknown321) {
+        SMixNMatchInfo info = mixNMatch->GetInfo(mixNMatchIndex, mixNMatchId);
+        if (profile->IsMixNMatchDone(info.id, info.index) && scroller->GetCount() != 0) {
+          CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(0));
+          if (!item->GetMixNMatchId().empty()) first = 1;
+        }
+      }
+    } else if (bloonvasion->isRunning) {
+      if (bloonvasion->GetDay(profile->bloonvasionRound) >= 6 && scroller->GetCount() != 0) {
+        CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(0));
+        if (!item->GetBloonvasionId().empty()) first = 1;
+      }
+    }
+    scroller->ScrollTo(-(float)first);
+  }
+  scroller->Update(STimeStep().seconds);
+  lastPixels = scroller->pixels;
+  CMapSelectItem *item = dynamic_cast<CMapSelectItem *>(scroller->GetItem(0));
+  glow->SetPosition(item->glowPoint->GetScreenPosition());
+  RefreshItems(!coop && systems->profile->masteryOn);
 }
 
 void CTrackSelectionScreen::UpdateTimers() {
@@ -1590,8 +1932,8 @@ void CTrackSelectionScreen::RefreshItems(bool mastery) {
       if (medals->unknown1c) item->AddMedal(16);
       if (medals->unknown1d) item->AddMedal(64);
     }
-    item->SetLocked(systems, !playable, item->info.unknownb0);
-    item->SetUnlockText(GetTrackUnlockText(item->info.pack, item->info.index, item->info.requirement, item->info.unknownb0));
+    item->SetLocked(systems, !playable, item->info.isLocked);
+    item->SetUnlockText(GetTrackUnlockText(item->info.pack, item->info.index, item->info.requirement, item->info.isLocked));
   }
   stats->SetCounts(false);
   stats->SetMastery(mastery);
