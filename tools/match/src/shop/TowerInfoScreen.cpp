@@ -80,9 +80,12 @@ void PlayGameSound(int sound);                     // 0x433794
 void ShowMessageBox(std::string title, std::string text);  // 0x77cea0, of the system
 
 // Only what the almanac calls, the class is in src/screen/ on another branch.
-class CMainMenuScreen : public CPopupScreenBase {
+class CMainMenuScreen : public CBloonsBaseScreen {
 public:
-  char pad400[0x7dc - 0x400];
+  virtual void menu25();
+  virtual void menu26();
+  virtual void menu27();
+  char pad188[0x7dc - 0x188];
   bool showsAlmanac;                               // +0x7dc, name is a guess
 };
 
@@ -326,7 +329,7 @@ void CTowerInfoScreen::ShowUnlocked() {
 void CTowerInfoScreen::Show() {
   CPopupScreenBase::Show();
   if (options.menu) options.menu->showsAlmanac = true;
-  if (options.fromMenu) static_cast<CMainMenuScreen *>(screens->FindFromSelf("MainMenuScreen"))->popup26();
+  if (options.fromMenu) static_cast<CMainMenuScreen *>(screens->FindFromSelf("MainMenuScreen"))->menu26();
 }
 
 void CTowerInfoScreen::Uninit() {
@@ -342,7 +345,7 @@ void CTowerInfoScreen::OnButton(CBaseButton *button, const SButtonEvent &event) 
   if (towers && isTowerDeck) towers->OnArrow(button, event);
   if (upgrades) upgrades->OnArrow(button, event);
   if (button == closeButton) {
-    if (options.fromMenu) static_cast<CMainMenuScreen *>(screens->FindFromSelf("MainMenuScreen"))->popup27();
+    if (options.fromMenu) static_cast<CMainMenuScreen *>(screens->FindFromSelf("MainMenuScreen"))->menu27();
     systems->profile->Save(files, true, true);
     ClosePopup();
     input->Reset();

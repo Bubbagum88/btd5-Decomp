@@ -67,7 +67,8 @@ public:
   virtual void Draw();                             // 0x6a5bf4
   virtual void popup25();
   virtual void popup26();
-  virtual void popup27();
+  virtual CMainButton *CreateButtonIn(CBasePositionableObject *parent, std::string name, std::string sheet, std::string icon,
+                                      std::string text, Vec2 at);  // slot 27, name is a guess
   virtual CMainButton *CreateButton(std::string name, std::string sheet, std::string icon, std::string text, Vec2 at);  // 0x6a1678
   virtual void popup29();
   virtual CMainButton *CreateModeButton(std::string name, std::string icon, std::string unknown3, std::string text, Vec2 at);  // 0x6a1b3c, name is a guess
@@ -87,9 +88,9 @@ public:
   void AddOnTop(CBasePositionableObject *object, void *unknown2, bool unknown3, bool unknown4);  // 0x6a2c28, name is a guess
   void AddCorner(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
                  unsigned flips);                  // 0x6a2d84, name is a guess
-  void AddCornerBehind(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
-                       unsigned flips);            // 0x6a3084, name is a guess, the difference to AddCorner isn't traced
-  CSpriteButton *AddHelpButton(IButtonDelegate *delegate, const std::string &name);  // 0x6a37c8, name is a guess
+  CSprite *AddCornerBehind(std::string sheet, std::string sprite, unsigned corner, unsigned scaleX, unsigned scaleY,
+                           unsigned flips);        // 0x6a3084, name is a guess, the difference to AddCorner isn't traced
+  CSpriteButton *AddHelpButton(IButtonDelegate *delegate, std::string name);  // 0x6a37c8, name is a guess
   void AddRow(CBasePositionableObject *object, void *unknown);  // 0x6a1528, name is a guess
   void SetRow(int row, int unknown2, int unknown3, float unknown4);  // 0x6a3f20, name is a guess
   void Layout();                                   // 0x6a43ac, name is a guess

@@ -30,7 +30,8 @@ public:
   void *unknown40, *unknown48;
   class CTransitions *transitions;                    // +0x50
   class CStoreInterface *store;                    // +0x58
-  void *unknown60, *unknown68, *unknown70;
+  class CAchievementScoreInterface *social;        // +0x60, member name is ours
+  void *unknown68, *unknown70;
   union {
     class CConnection *connection;                 // +0x78
     class CLegacyNetworkQueue *queue;              // its real class

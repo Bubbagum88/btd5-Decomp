@@ -407,6 +407,7 @@ public:
   void Save(class CFileSystem *files, bool unknown1, bool unknown2);  // 0x48ab5c
   bool HasSeenHelp(const std::string &screen) const;  // 0x475d20, these four are guesses
   void SetSeenHelp(const std::string &screen, bool seen);  // 0x476f9c
+  float GetAchievementProgress(std::string id) const;  // 0x4a7b78, percent, name is a guess
   bool HasSeenUnlock(const std::string &tower) const;  // 0x475c28
   void SetSeenUnlock(const std::string &tower, bool seen);  // 0x476d8c
   struct STrackProgress *GetTrack(std::string track);  // 0x4a6598, or 0, name is a guess
@@ -548,14 +549,14 @@ public:
   CTextureManager *textures;   // +0x8
   void *unknown10;
   class CInput *input;         // +0x18
-  void *unknown20;
+  class CDeviceInfo *deviceInfo;
   class CFontManager *fonts;   // +0x28
   void *unknown30;
   class CScreenManager *screens;  // +0x38
   char pad40[0x10];
   class CTransitions *transitions;  // +0x50
   class CStoreInterface *store;  // +0x58
-  char pad60[8];
+  class CAchievementScoreInterface *social;  // +0x60
   class CDebugXml *debug;      // +0x68
   void *unknown70;
   CConnection *connection;     // +0x78

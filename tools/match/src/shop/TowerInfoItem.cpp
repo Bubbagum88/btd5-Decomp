@@ -44,7 +44,7 @@ CTowerInfoItem::CTowerInfoItem(CSprite *avatar_, CBasePositionableObject *glow_,
                                boost::shared_ptr<CFont> font, CBasePositionableObject *background_, CGameSystemPointers *systems_,
                                IButtonDelegate *delegate_, CTransitions *transitions_)
     : CCard(background_, systems_), delegate(delegate_), type(type_), avatar(avatar_), skinIcon(0), info(info_), glow(glow_),
-      unknown1c8(unknown), infoButton(0), padlock(0), unlocking(0), isUnlocking(false), hasNew(false), isPlaying(false),
+      unknown1c8((SUnusedTexture *)unknown), infoButton(0), padlock(0), unlocking(0), isUnlocking(false), hasNew(false), isPlaying(false),
       transitions(transitions_), wobble(-1) {
   if (glow) glow->SetParent(this);
   if (avatar) avatar->SetParent(this);

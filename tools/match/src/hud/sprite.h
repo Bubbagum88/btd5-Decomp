@@ -14,6 +14,7 @@ public:
   SSpriteInfo *GetSpriteInfoPtr(const std::string &texture, const std::string &sprite);
   // Loads a sprite made of parts from a JSON file.
   SCompoundSpriteDef *GetCompoundSprite(const std::string &folder, const std::string &file, bool keep);
+  SCompoundSpriteDef *GetCompoundPtr(const std::string &path, bool unknown);  // 0x84fb38, or 0
 };
 
 // Corners of a sprite, for its colours.
