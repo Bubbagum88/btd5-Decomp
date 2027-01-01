@@ -7,6 +7,8 @@
 class IButtonDelegate;
 struct SConfirmationScreenData : public IScreenData {
   SConfirmationScreenData() : delegate(0), unknown40(0), offset(0, 0), unknown4c(0, 0) {}
+  SConfirmationScreenData(IButtonDelegate *d, const std::string &text, const std::string &title)
+      : delegate(d), title(title), text(text), unknown40(0), offset(0, 0), unknown4c(0, 0) {}
   virtual ~SConfirmationScreenData() {}            // 0x59a314
   IButtonDelegate *delegate;
   std::string title, text;                         // +0x10

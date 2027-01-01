@@ -408,6 +408,7 @@ public:
   void UnlockLevel4(const unsigned long &tower);   // 0x4a6064
   int ToggleInputMode();                           // 0x4a7d24, the new one
   bool TakeFreeTower(unsigned long type);          // 0x4a5c1c
+  bool SpendMonkeyMoney(unsigned amount, const std::string &description, const std::string &map);  // 0x4a5930
   int CountFreeTowers(const unsigned long &type);  // 0x4757d8
   const float &GetTowerXP(const unsigned long &type) const;  // 0x475828
   bool IsTowerUnlocked(const unsigned long &type) const;     // 0x48a834
@@ -441,9 +442,11 @@ public:
   char pad238[0x48];
   std::map<std::string, long> subscriptions;       // +0x280, when each ends
   unsigned long unknown298;                        // goes to the other player of a co-op game
-  char pad2a0[7];
+  char pad2a0[4];
+  bool showsHints;                                 // +0x2a4, a guess
+  char pad2a5[2];
   bool everyplayOn;                                // +0x2a7
-  bool showsTips;                                  // +0x2a8, a guess
+  bool showsTips;                                  // +0x2a8, a guess; the pause screen calls it AutoRound
   char pad2a9[0x57];
   std::vector<std::string> labs;                   // +0x300, name is a guess
   long nextDailyReward;                            // +0x318, in seconds of the server's clock, name is a guess
