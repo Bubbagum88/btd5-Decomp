@@ -16,6 +16,9 @@ Third-party code (std, boost, json_spirit, libc++abi, ..., and every function in
 optional library.csv) is out of scope, shown grey.
 
 Usage: python3 -I tools/progress.py btd5/symbols/android-4.8 btd5/docs/progress
+
+Byte matching (what tools/match has proven, README charts): see tools/progress_matched.py
+       python3 -I tools/progress.py matched | backfill | record LOG...
 """
 import glob
 import bisect, csv, json, os, re, sys
@@ -179,6 +182,10 @@ def badge(label, value, col):
 
 
 def main():
+    if sys.argv[1:2] and sys.argv[1] in ('matched', 'backfill', 'record'):
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # python3 -I leaves it out
+        import progress_matched
+        return progress_matched.main(sys.argv[1], sys.argv[2:])
     build_dir, out = sys.argv[1], sys.argv[2]
     os.makedirs(out, exist_ok=True)
     funcs = load(build_dir)
