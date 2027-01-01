@@ -183,6 +183,7 @@ public:
   void SetMastery(int on);                        // 0x4edbc8, names are guesses
   void CreateCollectible();                        // 0x4edd54
   void UpdateCollectibleTime();                    // 0x4ee9f8, name is a guess
+  void ShakeLock(const float &dt);                 // 0x4f03e0, name is a guess
   void SetLocked(CGameSystemPointers *systems, bool locked, bool hides);  // 0x4eedbc, not traced
   void Rock(float by);                             // 0x4ef3f0
   void StartUnlock();                              // 0x4ef39c

@@ -379,3 +379,6 @@ addr,name,level
 0x4ee9f8,CMapSelectItem::UpdateCollectibleTime,documented
 0x4eedbc,CMapSelectItem::SetLocked,documented
 0x4ed994,STrackInfo::STrackInfo,documented
+0x4edbc8,CMapSelectItem::SetMastery,named
+0x4f03e0,CMapSelectItem::ShakeLock,documented
+0x4ee6dc,STrackInfo::~STrackInfo,documented
