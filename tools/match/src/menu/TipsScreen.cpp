@@ -2,6 +2,7 @@
 // NEAR 0x5e6f78 _ZN11CTipsScreenC2EP19CGameSystemPointers
 // NEAR 0x5e86c0 _ZN11CTipsScreen9ChooseTipEj
 // MATCH 0x5e90dc _ZN11CTipsScreen11CreateArrowE4Vec2S0_
+// MATCH 0x5e9470 _ZN11CTipsScreen6UpdateERKf
 // MATCH 0x5e939c _ZN11CTipsScreen7DismissEv
 // MATCH 0x5e9268 _ZN11CTipsScreen6UninitEv
 // MATCH 0x5e9354 _ZN11CTipsScreen11UpdateInputERKf
@@ -13,7 +14,7 @@
 // MATCH 0x5ea07c __cxx_global_array_dtor.45
 // MATCH 0x5ea308 __cxx_global_array_dtor.86
 // The pop-up that explains something the first time it comes up. Names are ours except the classes'.
-// Init and Update are not written yet.
+// Init is not written yet.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
@@ -25,6 +26,11 @@
 #include "../constants/link_names.h"
 #include "../coop/popup.h"
 #include "menu_systems.h"
+#include "../hud/building_name.h"
+#include "../hud/font.h"
+#include "../hud/coloured_quad.h"
+#include "../hud/events.h"
+#include "../event/analytics.h"
 #include "../hud/animation_system.h"
 #include "../transition/transitions.h"
 
@@ -61,7 +67,7 @@ public:
   CCompoundSprite *opening;         // +0x440
   CSprite *firstUpgrade, *secondUpgrade;  // +0x448
   CBasePositionableObject *tower;   // +0x458
-  void *shade;                      // +0x460, a CColouredQuad
+  CColouredQuad *shade;             // +0x460
   CTextObject *caption;             // +0x468
   int fadeIn, showFirst, showSecond, showTower, showCaption;  // +0x470
   unsigned long towerType;          // +0x488
@@ -129,6 +135,101 @@ void CTipsScreen::Uninit() {
   transitions->DeleteTransition(showTower);
   CBaseScreen *game = screens->Find("GameScreen");
   if (game) static_cast<CGameScreen *>(game)->Resume();
+}
+
+static inline float Between(float from, float to, float v) { return Lerp(from, to, Clamp((double)v, 0.0, 1.0)); }
+static inline Vec2 Both(float s) { return Vec2(s, s); }
+
+void CTipsScreen::Update(const float &dt) {
+  CPopupScreenBase::Update(dt);
+  if (animation) animation->Update(dt);
+  if (arrow) arrow->MoveTo(arrowAt + arrowDirection * -20.0f * systems->transitions->GetValue(arrowTransition));
+  if (parcel) parcel->UpdateAll(dt);
+  if (closeButton && text && fadeIn != -1 && (popupState != 2 || text->visible)) {
+    closeButton->SetDisabled(true);
+    closeButton->visible = false;
+  }
+  if (popupState != 2 || fadeIn == -1) return;
+  CBuildingName *name;
+  if (transitions->IsPaused(fadeIn)) {
+    if (transitions->IsPaused(showTower)) {
+      if (opening && opening->timeline->time >= 1.199999f && opening->visible) {
+        transitions->Resume(fadeIn);
+        static_cast<CBuildingName *>(unknown250)->SetFont(fonts->GetFont("oetztype_36"));
+        name = static_cast<CBuildingName *>(unknown250);
+        name->SetY(name->GetY() + 10);
+        static_cast<CBuildingName *>(unknown250)->SetName(systems->towerFactory->GetFile(towerType));
+        static_cast<CBuildingName *>(unknown250)->SetColour(kColourPlayer, 0);
+        static_cast<CBuildingName *>(unknown250)->Reset();
+        text->visible = false;
+        systems->profile->UnlockTower(towerType);
+        systems->events->Send(new CTowerUnlockedEvent(towerType));
+        systems->profile->Save(files, true, true);
+        CTracking::Get()->Send(
+            CTrackingEvent("OpenParcel").Add("Tower", systems->towerFactory->Name(0, towerType)), true, 0, 2);
+      } else {
+        if (tip == 16 && animation && animation->timeline->state == 0 && animation->visible && opening) {
+          animation->visible = false;
+          opening->GetParent()->visible = true;
+          opening->visible = true;
+          opening->timeline->PlayToEnd(false);
+          for (unsigned i = 0; i < opening->parts.size(); ++i)
+            if (opening->parts[i]->spriteKind == 2)
+              static_cast<CCompoundSprite *>(opening->parts[i])->timeline->PlayToEnd(false);
+        }
+        if (tower && tower->visible && unknown250 && static_cast<CBuildingName *>(unknown250)->IsShown() &&
+            static_cast<CBuildingName *>(unknown250)->IsWaiting()) {
+          static_cast<CBuildingName *>(unknown250)->Pop();
+          transitions->Resume(showCaption);
+        }
+      }
+    } else {
+      {
+        float value = transitions->GetValue(showFirst);
+        firstUpgrade->visible = true;
+        firstUpgrade->SetScale(Both(Lerp(0.0f, 1.0f, value)));
+      }
+      {
+        float value = transitions->GetValue(showSecond);
+        secondUpgrade->visible = true;
+        secondUpgrade->SetScale(Both(Lerp(0.0f, 1.0f, value)));
+      }
+      {
+        float value = transitions->GetValue(showTower);
+        tower->visible = true;
+        tower->SetScale(Both(Lerp(0.0f, 1.0f, value)));
+      }
+      if (transitions->IsOver(showTower)) {
+        transitions->Pause(showFirst);
+        transitions->Pause(showSecond);
+        transitions->Pause(showTower);
+        static_cast<CBuildingName *>(unknown250)->Open();
+      }
+    }
+  } else {
+    float v = transitions->GetValue(fadeIn);
+    shade->visible = true;
+    shade->SetAlpha(Between(1.0f, 0.0f, v), 4);
+    opening->visible = false;
+    closeButton->SetDisabled(false);
+    closeButton->visible = true;
+    if (transitions->IsOver(fadeIn)) {
+      shade->visible = false;
+      opening->visible = false;
+      transitions->Pause(fadeIn);
+      transitions->Resume(showFirst);
+      transitions->Resume(showSecond);
+      transitions->Resume(showTower);
+    }
+  }
+  if (transitions->IsPaused(showCaption)) return;
+  float v = transitions->GetValue(showCaption);
+  caption->SetScale(Both(Lerp(0.0f, 1.0f, v)));
+  caption->visible = true;
+  if (transitions->IsOver(showCaption)) {
+    transitions->Pause(showCaption);
+    unwrapping = false;
+  }
 }
 
 void CTipsScreen::Dismiss() {
