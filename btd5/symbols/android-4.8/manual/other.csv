@@ -46,3 +46,5 @@ addr,name,level
 0x4c338c,CAgentItem::SetProgress,named
 0x4c36e0,CAgentItem::SetCompleted,named
 0x36d108,JSON_PropertyReader::GetProperty,named
+0xaead60,__aarch64_ldadd4_relax,named
+0xaead90,__aarch64_ldadd4_acq_rel,named
