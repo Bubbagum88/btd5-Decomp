@@ -536,3 +536,5 @@ addr,name,level
 0x7006e8,CObserver<CFakeSubPurchasedEvent>::~CObserver,documented
 0x700724,CObserver<CFakeSubPurchasedEvent>::~CObserver,documented
 0x700760,CObserver<CFakeSubPurchasedEvent>::On,documented
+0x6f83a0,CUpgradeShopScreen::CUpgradeShopScreen,documented
+0x6f8928,CUpgradeShopScreen::LoadAssets,documented

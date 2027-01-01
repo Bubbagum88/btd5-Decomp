@@ -1,10 +1,9 @@
 // CUpgradeShopScreen: the shop that sells tower upgrades for real money. The class name is in the binary, member names
 // are ours. Init (0x6f8af8), CreateItems (0x6f95f0), Update (0x6fe824), OnButton (0x6fdba0), ProductPurchased (0x6ff324)
-// and the turning of a card (0x7000dc) aren't written. OnTap (0x70008c) is NEAR: one extra epilogue.
+// and the turning of a card (0x7000dc) aren't written. OnTap (0x70008c, one extra epilogue) and the ctor (a stack slot 8 bytes lower) are NEAR.
 // MATCH 0x6f7818 _GLOBAL__sub_I_UpgradeShopScreen.cpp
+// NEAR  0x6f83a0 _ZN18CUpgradeShopScreenC2EP19CGameSystemPointers
 // MATCH 0x6f85b0 _ZN18CUpgradeShopScreenD2Ev
-// MATCH 0x6ff214 _ZN18CUpgradeShopScreen15PurchaseStartedEv
-// NEAR  0x70008c _ZN18CUpgradeShopScreen5OnTapEP16CDynamicScrolleri
 // MATCH 0x6f8814 _ZThn32_N18CUpgradeShopScreenD1Ev
 // MATCH 0x6f881c _ZThn424_N18CUpgradeShopScreenD1Ev
 // MATCH 0x6f8824 _ZThn1064_N18CUpgradeShopScreenD1Ev
@@ -20,6 +19,8 @@
 // MATCH 0x6f88d4 _ZThn1080_N18CUpgradeShopScreenD0Ev
 // MATCH 0x6f88f0 _ZThn1096_N18CUpgradeShopScreenD0Ev
 // MATCH 0x6f890c _ZThn1112_N18CUpgradeShopScreenD0Ev
+// MATCH 0x6f8928 _ZN18CUpgradeShopScreen10LoadAssetsEv
+// MATCH 0x6f8af0 _ZThn32_N18CUpgradeShopScreen10LoadAssetsEv
 // MATCH 0x6fd83c _ZN18CUpgradeShopScreen6UninitEv
 // MATCH 0x6fd938 _ZThn32_N18CUpgradeShopScreen6UninitEv
 // MATCH 0x6fd940 _ZN18CUpgradeShopScreen4DrawEv
@@ -156,11 +157,12 @@ public:
   CDeck *deck;                                     // +0x488
   boost::shared_ptr<void> unknown490, unknown4a0;  // +0x490
   CBasePositionableObject *unknown4b0, *unknown4b8;  // +0x4b0
-  void *unknown4c0;
+  int unknown4c0, unknown4c4;
   CSpriteButton *button;                           // +0x4c8
   CPlayerCurrencyButton *otherMoney;               // +0x4d0, name is a guess
   CPlayerCurrencyButton *money;                    // +0x4d8
-  void *unknown4e0, *unknown4e8;
+  int unknown4e0;
+  void *unknown4e8;
   bool unknown4f0;                                 // +0x4f0
   bool storeIdle;                                  // +0x4f1, no purchase is running
   bool unknown4f2;
@@ -168,6 +170,21 @@ public:
   bool ignoreTap;                                  // +0x4f4
   boost::mutex lock;                               // +0x4f8, what it guards isn't traced
 };
+
+CUpgradeShopScreen::CUpgradeShopScreen(CGameSystemPointers *systems)
+    : CPopupScreenBase("UpgradeShop", systems), deck(0), unknown4b0(0), unknown4c4(0), button(0), otherMoney(0),
+      money(0), unknown4f0(false), storeIdle(true), unknown4f2(false), noTaps(false),
+      ignoreTap(false) {
+  flags |= STOPS_INPUT;
+}
+
+void CUpgradeShopScreen::LoadAssets() {
+  StartUsingAsset(CAssetBag::TEXTURE, "shared_sheet");
+  StartUsingAsset(CAssetBag::TEXTURE, "premium_store_building");
+  StartUsingAsset(CAssetBag::FONT, "oetztype_24");
+  StartUsingAsset(CAssetBag::FONT, "oetztype_36");
+  StartUsingAsset(CAssetBag::FONT, "oetztype_44");
+}
 
 void CUpgradeShopScreen::Uninit() {
   if (deck) {
