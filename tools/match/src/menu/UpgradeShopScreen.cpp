@@ -1,6 +1,6 @@
 // CUpgradeShopScreen: the shop that sells tower upgrades for real money. The class name is in the binary, member names
-// are ours. Init (0x6f8af8), CreateItems (0x6f95f0), Update (0x6fe824), OnButton (0x6fdba0), ProductPurchased (0x6ff324)
-// and the turning of a card (0x7000dc) aren't written. OnTap (0x70008c, one extra epilogue) and the ctor (a stack slot 8 bytes lower) are NEAR.
+// are ours. Init (0x6f8af8), CreateItems (0x6f95f0), Update (0x6fe824), OnButton (0x6fdba0) and ProductPurchased
+// (0x6ff324) aren't written. OnTap (0x70008c, one extra epilogue) and the ctor (a stack slot 8 bytes lower) are NEAR.
 // MATCH 0x6f7818 _GLOBAL__sub_I_UpgradeShopScreen.cpp
 // NEAR  0x6f83a0 _ZN18CUpgradeShopScreenC2EP19CGameSystemPointers
 // MATCH 0x6f85b0 _ZN18CUpgradeShopScreenD2Ev
@@ -21,6 +21,7 @@
 // MATCH 0x6f890c _ZThn1112_N18CUpgradeShopScreenD0Ev
 // MATCH 0x6f8928 _ZN18CUpgradeShopScreen10LoadAssetsEv
 // MATCH 0x6f8af0 _ZThn32_N18CUpgradeShopScreen10LoadAssetsEv
+// NEAR  0x6fd834 _ZN5boost2io6detail13call_put_lastIcNSt6__ndk111char_traitsIcEEiEEvRNS3_13basic_ostreamIT_T0_EEPKv
 // MATCH 0x6fd83c _ZN18CUpgradeShopScreen6UninitEv
 // MATCH 0x6fd938 _ZThn32_N18CUpgradeShopScreen6UninitEv
 // MATCH 0x6fd940 _ZN18CUpgradeShopScreen4DrawEv
@@ -43,6 +44,7 @@
 // MATCH 0x6ffe24 _ZThn32_N18CUpgradeShopScreen6OnBackEv
 // MATCH 0x6fffb4 _ZN18CUpgradeShopScreen8OnMiddleEP16CDynamicScrolleri
 // MATCH 0x700020 _ZThn1056_N18CUpgradeShopScreen8OnMiddleEP16CDynamicScrolleri
+// MATCH 0x7000dc _ZN18CUpgradeShopScreen10TurnMiddleEv
 // MATCH 0x700260 _ZN18CUpgradeShopScreen7OnTouchEP16CDynamicScrolleri
 // MATCH 0x700274 _ZThn1056_N18CUpgradeShopScreen7OnTouchEP16CDynamicScrolleri
 // MATCH 0x700288 _ZN18CUpgradeShopScreen7IsReadyEv
@@ -74,6 +76,7 @@
 #include "../constants/social_urls.h"
 #include "../constants/sound_names.h"
 #include "../coop/popup.h"
+#include "../event/analytics.h"
 #include "../bloon/flag_string_convertor.h"
 #include "../hud/card.h"
 #include "../hud/currency_button.h"
@@ -247,6 +250,16 @@ void CUpgradeShopScreen::OnMiddle(CDynamicScroller *scroller, int item) {
     static_cast<CDeck *>(scroller)->DisableButtons(true);
     if (scroller->visible && !static_cast<CDeck *>(scroller)->IsBusy())
       static_cast<CCard *>(scroller->GetItem(item))->DisableButtons(false);
+  }
+}
+
+void CUpgradeShopScreen::TurnMiddle() {
+  CCard *card = static_cast<CCard *>(deck->GetItem(deck->middle));
+  if (card && !card->IsBusy()) {
+    static_cast<CCardUpgrades *>(card)->Turn();
+    CTracking::Get()->Send(CTrackingEvent("shopCardInfo")
+                               .Add("itemId", *reinterpret_cast<std::string *>(reinterpret_cast<char *>(card) + 0x2e0)),
+                           true, 0, 2);
   }
 }
 
