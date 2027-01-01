@@ -58,6 +58,7 @@ public:
   virtual void SetAnchors(int x, int y);           // 0x841510
   virtual void SetAlpha(float alpha);              // 0x841524
   virtual void SetColour(const CColour &c, int first);  // 0x841584, from this letter on
+  void SetWrapping(float width, bool center);      // 0x844c88
   virtual void SetTint(const SFloatColour &c);     // 0x842a14
   virtual void SetColourOf(const CColour &c, const std::string &part);  // 0x841704, everywhere it is in the text
   // Colours what is between `open` and `close` and takes both out.

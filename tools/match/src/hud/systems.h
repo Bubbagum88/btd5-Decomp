@@ -435,6 +435,7 @@ public:
   bool HasUpgrade(const std::string &id) const;    // 0x476008
   void SetUpgrade(const std::string &id, bool on);  // 0x476120
   long GetFakeSubscription(int kind) const;         // 0x4a9438
+  bool HasViewedScreenHelp(const std::string &id) const;  // 0x475d20
   void SetSpecialtyLevel(const std::string &name, int level);  // 0x4a75f8
   void AddSpecialty(const std::string &name);      // 0x4a786c
   void SetViewedAgent(unsigned long agent, bool on);  // 0x4767e4
