@@ -15,8 +15,13 @@ struct ScreenChange {
   int kind;
   float unknown4;
 };
+class CAssetBag {
+public:
+  enum eAssetType { kSheet = 0, kFont = 1 };  // names guessed
+};
 class CBaseScreen {
 public:
+  void StartUsingAsset(const CAssetBag::eAssetType &type, const std::string &name);  // 0xb72530
   CBaseScreen(const std::string &name);            // 0xb707dc
   virtual ~CBaseScreen();                          // 0xb70978
   virtual void vf2();
