@@ -471,7 +471,11 @@ public:
   unsigned long bloonsPopped;                      // +0x348
   char pad350[0xb0];
   int coopGames;                                   // +0x400, won and lost, name is a guess
-  char pad404[0x2f4];
+  char pad404[0x1b0];
+  int bloonvasionPrize;                            // +0x5b4, name is a guess
+  int pad5b8;
+  int bloonvasionRound;                            // +0x5bc, name is a guess
+  char pad5c0[0x138];
   bool usesLevels;                                 // +0x6f8, the shop and the upgrades need levels and cash, a guess
   bool freeTowers;                                 // +0x6f9, everything costs nothing
 };
@@ -640,7 +644,8 @@ public:
   class C_AdManager *ads;      // +0x1a8
   char pad1b0[0x28];
   CBossManager *bosses;        // +0x1d8
-  char pad1e0[0x28];
+  class CBloonvasionManager *bloonvasion;  // +0x1e0
+  char pad1e8[0x20];
   class CFakeSubscriptions *subscriptions;  // +0x208
   char pad210[8];
   CProjectileSkinDataList *skins;  // +0x218
