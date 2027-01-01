@@ -1,4 +1,6 @@
 // BTD5
+// MATCH 0x4ee9f8 _ZN14CMapSelectItem21UpdateCollectibleTimeEv
+// MATCH 0x4eedbc _ZN14CMapSelectItem9SetLockedEP19CGameSystemPointersbb
 // MATCH 0x4ef16c _ZN14CMapSelectItem8ShowFadeEv
 // MATCH 0x4ef180 _ZN14CMapSelectItem13SetUnlockTextENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x4ef190 _ZN14CMapSelectItem8SetTitleEP7CSprite
@@ -64,13 +66,22 @@ struct SHuntButton {
   bool enabled;  // +0xd0
 };
 
+class CPlayerProfileV1 {
+public:
+  bool HasViewedScreenHelp(const std::string &id) const;  // 0x475d20
+  char pad0[0x508];
+  long collectibleStart, collectibleEnd;                  // +0x508, seconds, names are guesses
+};
+
 // What the cards need of the systems.
 struct SItemSystems {
   char pad0[0x28];
   class CFontManager *fonts;                       // +0x28
   char pad30[0xb8 - 0x30];
   class CLoc *loc;                                 // +0xb8
-  char padc0[0x1e8 - 0xc0];
+  char padc0[0x180 - 0xc0];
+  CPlayerProfileV1 *profile;                       // +0x180
+  char pad188[0x1e8 - 0x188];
   CTheCrucibleManager *crucible;                   // +0x1e8
   CMixNMatchManager *mixNMatch;                    // +0x1f0
 };
@@ -100,7 +111,8 @@ struct SMapItemParts : public CBaseScrollerItem {
   char pad260[8];
   CMarkEffect *firstEffect, *secondEffect;         // +0x268
   CSprite *firstMark, *secondMark;                 // +0x278
-  char pad288[0x298 - 0x288];
+  CTextObject *collectibleLabel;                   // +0x288
+  char pad290[0x298 - 0x290];
   int collectibleTransition;                       // +0x298
   char pad29c[0x2b8 - 0x29c];
   CMarkEffect *huntEffect;                         // +0x2b8
@@ -116,14 +128,23 @@ struct SMapItemParts : public CBaseScrollerItem {
   CSprite *mark;                                   // +0x328
   CTextObject *unlockLabel;                        // +0x330
   int newTransition;                               // +0x338
-  char pad33c[0x348 - 0x33c];
+  char pad33c[0x340 - 0x33c];
+  CBasePositionableObject *lockPicture;            // +0x340, name is a guess
   CSprite *title;                                  // +0x348
-  char pad350[0x453 - 0x350];
+  char pad350[0x380 - 0x350];
+  std::string trackName;                           // +0x380, name is a guess
+  char pad398[0x44c - 0x398];
+  bool locked;                                     // +0x44c
+  char pad44d[5];
+  bool timedCollectible;                           // +0x452, name is a guess
   bool hasTeam, hasPreferred;                      // +0x453, names are guesses
   char pad455[0x4b0 - 0x455];
   int medalSet;                                    // +0x4b0
 
   virtual void Draw(bool withChildren);
+  // Takes a colour and does nothing with it here.
+  static void NoColour(CColour) {}
+  void TintSprite(CColour colour) { unknown250->SetAllColours(colour, 4); }
   static float Less(float v, float by) { return v - by; }
   float HalfWidth() const { return lockSprite->half.x * lockSprite->scale.x; }
   float HalfHeight() const { return lockSprite->half.y * lockSprite->scale.y; }
@@ -152,6 +173,77 @@ struct SMapItemParts : public CBaseScrollerItem {
 };
 
 #define PARTS() static_cast<SMapItemParts *>(static_cast<CBaseScrollerItem *>(this))
+
+void CMapSelectItem::UpdateCollectibleTime() {
+  CTextObject *label = PARTS()->collectibleLabel;
+  if (!label || !PARTS()->timedCollectible) return;
+  CPlayerProfileV1 *profile = PARTS()->systems->profile;
+  long now = serverClock.time / 1000;
+  if (profile->collectibleStart > now) {
+    int left = profile->collectibleStart - now;
+    std::string text = StringHelper::Format(
+        PARTS()->systems->loc->GetText(0xbae, 0), PARTS()->systems->loc->GetClockText(left).c_str());
+    PARTS()->collectibleLabel->SetText(text);
+    PARTS()->collectibleLabel->visible = true;
+    PARTS()->secondEffect->Start();
+    PARTS()->secondMark->SetAlpha(0.1f, 4);
+    PARTS()->firstMark->SetAlpha(0.5f, 4);
+    if (PARTS()->transitions->IsMoving(PARTS()->collectibleTransition)) {
+      PARTS()->transitions->Restart(PARTS()->collectibleTransition);
+      PARTS()->transitions->Pause(PARTS()->collectibleTransition);
+    }
+  } else {
+    long end = profile->collectibleEnd;
+    PARTS()->secondMark->SetAlpha(1.0f, 4);
+    PARTS()->firstMark->SetAlpha(1.0f, 4);
+    if (!PARTS()->transitions->IsMoving(PARTS()->collectibleTransition)) {
+      PARTS()->transitions->Restart(PARTS()->collectibleTransition);
+      PARTS()->transitions->Resume(PARTS()->collectibleTransition);
+    }
+    if (end) {
+      int left = end - now;
+      std::string text = StringHelper::Format(
+          PARTS()->systems->loc->GetText(0xbad, 0),
+          PARTS()->systems->loc->GetClockText(left > 0 ? (unsigned)left : 0).c_str());
+      PARTS()->collectibleLabel->SetText(text);
+      PARTS()->collectibleLabel->visible = true;
+      PARTS()->secondEffect->Start();
+    } else {
+      PARTS()->collectibleLabel->visible = false;
+      PARTS()->secondEffect->Stop();
+    }
+  }
+}
+
+void CMapSelectItem::SetLocked(CGameSystemPointers *systems, bool locked, bool hides) {
+  PARTS()->locked = locked;
+  PARTS()->unlockLabel->visible = locked;
+  PARTS()->lockPicture->visible = locked;
+  if (locked) {
+    if (PARTS()->lockSprite) PARTS()->lockSprite->SetRGBA(175, 175, 175, 255, 4);
+    PARTS()->animation->SetRGB(175, 175, 175, 4);
+    PARTS()->TintSprite(CColour(175, 175, 175, 255));
+    SMapItemParts::NoColour(CColour(175, 175, 175, 255));
+    if (hides && PARTS()->fade) PARTS()->fade->visible = true;
+  } else {
+    if (PARTS()->lockSprite) PARTS()->lockSprite->SetRGBA(255, 255, 255, 255, 4);
+    if (PARTS()->animation) PARTS()->animation->SetRGB(255, 255, 255, 4);
+    PARTS()->TintSprite(CColour(255, 255, 255, 255));
+    SMapItemParts::NoColour(CColour(255, 255, 255, 255));
+    if (hides) {
+      bool seen = reinterpret_cast<SItemSystems *>(systems)->profile->HasViewedScreenHelp(PARTS()->trackName + "_fade");
+      if (!seen && PARTS()->fade) PARTS()->fade->visible = true;
+    }
+  }
+#define BANNER(banner, top)                                                                \
+  if (PARTS()->banner) PARTS()->banner->visible = !PARTS()->locked && !PARTS()->medalSet;  \
+  if (PARTS()->top) PARTS()->top->visible = !PARTS()->banner->visible;
+  BANNER(preferred, preferredTop)
+  BANNER(crucibleBanner, crucibleTop)
+  BANNER(mixBanner, mixTop)
+  BANNER(teamBanner, teamTop)
+#undef BANNER
+}
 
 void CMapSelectItem::ShowFade() {
   if (PARTS()->fade) PARTS()->fade->visible = true;
