@@ -1,4 +1,6 @@
 // BTD5
+// MATCH 0x4ee7ec _ZN14CMapSelectItemD2Ev
+// MATCH 0x4ed994 _ZN10STrackInfoC2ERKS_
 // MATCH 0x4ee9f8 _ZN14CMapSelectItem21UpdateCollectibleTimeEv
 // MATCH 0x4eedbc _ZN14CMapSelectItem9SetLockedEP19CGameSystemPointersbb
 // MATCH 0x4ef16c _ZN14CMapSelectItem8ShowFadeEv
@@ -173,6 +175,28 @@ struct SMapItemParts : public CBaseScrollerItem {
 };
 
 #define PARTS() static_cast<SMapItemParts *>(static_cast<CBaseScrollerItem *>(this))
+
+STrackInfo::STrackInfo(const STrackInfo &o) = default;
+
+CMapSelectItem::~CMapSelectItem() {
+  transitions->DeleteTransition(collectibleTransition);
+  transitions->DeleteTransition(unlockTransition);
+  transitions->DeleteTransition(newTransition);
+#define REMOVE(p) \
+  if (p) {        \
+    delete p;     \
+    p = 0;        \
+  }
+  REMOVE(huntButton)
+  REMOVE(glowPoint)
+  REMOVE(animation)
+  REMOVE(unknown128)
+  REMOVE(unknown250)
+  REMOVE(medalBar)
+  REMOVE(firstMark)
+  REMOVE(secondMark)
+#undef REMOVE
+}
 
 void CMapSelectItem::UpdateCollectibleTime() {
   CTextObject *label = PARTS()->collectibleLabel;

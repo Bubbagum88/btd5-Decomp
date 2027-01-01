@@ -1,10 +1,14 @@
 // MATCH 0x418c30 _ZN15CMasteryManager15IsLevelCompleteEi
 // MATCH 0x418e00 _ZN15CMasteryManager6UpdateEv
+// NEAR 0x418eac _ZN15CMasteryManager20ResetLabItemActivityEv
 // MATCH 0x41930c _ZN15CMasteryManager8GetMedalEib
 // Mastery mode's levels. CMasteryManager is in the binary; the names of the members are ours.
 #include <string>
 #include <vector>
 #include "track_list.h"
+#include "json_wrapper.h"
+#define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
+#include "json_read.h"
 
 struct SSpriteInfo;
 class CTextureManager {
@@ -17,8 +21,18 @@ struct STrackProgress {
   bool wonReverse, wonClassic;                     // +0x1c
 };
 class CBaseFileIO;
-class CPlayerProfileV1 {
+struct NKAssertReporter {
+  static NKAssertReporter *Instance();             // 0x7d90b8
+  void Report(const char *file, const char *function, int line, const char *message);  // 0x7d9204
+};
+class CGameProfile {
 public:
+  const float &GetLabValue(const std::string &name);  // 0x4756a4
+};
+class CPlayerProfileV1 : public CGameProfile {
+public:
+  bool HasLabItem(const std::string &id) const;    // 0x4775b4
+  void SetLabItem(const std::string &id, bool on);  // 0x4776b0
   STrackProgress *GetTrack(std::string track);     // 0x4a6598
   void SetMasteryLevel(int level);                 // 0x4a8590
   bool Save(CBaseFileIO *files, bool updateTime, bool updateQuests);  // 0x48ab5c
@@ -83,6 +97,32 @@ bool CMasteryManager::Update() {
     return true;
   }
   return false;
+}
+
+// Switches on the lab items that have a level and haven't been switched on yet.
+// NEAR: one landing pad is placed differently (1116 against 1120 bytes).
+void CMasteryManager::ResetLabItemActivity() {
+  try {
+    CJSONWrapper json(reinterpret_cast<CFileSystem *>(systems->files));
+    json_spirit::mObject shop = json.ReadObject("Assets/JSON/ScreenDefinitions/MainMenu/LabShop.json");
+    JSON_PropertyReader reader;
+    reader.SetObject(shop);
+    json_spirit::mArray items;
+    reader.Read(items, "LabItems");
+    for (unsigned i = 0; i < items.size();) {
+      reader.SetArray(items);
+      json_spirit::mObject object;
+      reader.ReadElement(object, i++);
+      reader.SetObject(object);
+      std::string type;
+      reader.Read(type, "Type");
+      if (systems->profile->GetLabValue(type) > 0 && !systems->profile->HasLabItem(type))
+        systems->profile->SetLabItem(type, true);
+    }
+  } catch (const std::exception &e) {
+    NKAssertReporter::Instance()->Report("Game/Managers/MasteryManager.cpp", "void CMasteryManager::ResetLabItemActivity()", 0xb3,
+                                         e.what());
+  }
 }
 
 SSpriteInfo *CMasteryManager::GetMedal(int level, bool small) {

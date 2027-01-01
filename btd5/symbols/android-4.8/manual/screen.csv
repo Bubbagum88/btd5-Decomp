@@ -378,3 +378,4 @@ addr,name,level
 0x4f1c9c,CMapSelectItem::SetMixNMatch,documented
 0x4ee9f8,CMapSelectItem::UpdateCollectibleTime,documented
 0x4eedbc,CMapSelectItem::SetLocked,documented
+0x4ed994,STrackInfo::STrackInfo,documented
