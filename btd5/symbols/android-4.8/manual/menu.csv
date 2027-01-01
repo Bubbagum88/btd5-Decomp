@@ -578,3 +578,4 @@ addr,name,level
 0x4c3a18,CAgentItem::Update,documented
 0x619a24,CChallengeSelectionScreen::LoadNewPictures,documented
 0x61a328,CChallengeSelectionScreen::OnTap,documented
+0x6fed68,CUpgradeShopScreen::ShowFeatured,documented
