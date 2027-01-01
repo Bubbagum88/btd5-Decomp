@@ -1,3 +1,4 @@
+// MATCH 0x5157bc _ZN22CSpecialtyBuildingItemC2EP23CBasePositionableObjectRKN5boost10shared_ptrI5CFontEERKNSt6__ndk112basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEEP14SSpecialtyInfoS7_S1_P19CGameSystemPointersP15IButtonDelegate
 // MATCH 0x5177dc __cxx_global_array_dtor
 // MATCH 0x517900 __cxx_global_array_dtor.20
 // MATCH 0x517a24 __cxx_global_array_dtor.42
@@ -34,6 +35,24 @@
 #include "../transition/transitions.h"
 
 extern const CColour kColourLocked;                // 0xb85200, name is a guess
+extern const CColour kColourTitle;                 // 0xb851f4, name is a guess
+extern const CColour kColourSparkle;               // 0xb85210, name is a guess
+std::string FormatNumber(int number, const std::string &separator);  // 0x83d148
+
+struct SSpecialtyInfo {
+  char pad0[0x18];
+  std::string name;                                // +0x18, number of its text
+  char pad30[0x80 - 0x30];
+  std::vector<unsigned> prices;                    // +0x80, in Monkey Money, one for each tier
+};
+
+static inline float Sub(float a, float b) { return a - b; }
+// Where light i is on the bar, from the bar's middle.
+static inline float Along(float half, float gap, CSprite *light, int i) {
+  return gap + ((gap + light->GetScaledWidth()) * i - (half + -2.0f));
+}
+static inline Vec2 Shift(const Vec2 &at, const Vec2 &by) { return Vec2(by.x + at.x, at.y + by.y); }
+static inline Vec2 Flat(const Vec3 &v) { return Vec2(v.x, v.y); }
 
 #define SAFE_DELETE(p) \
   if (p) {             \
@@ -45,6 +64,9 @@ static inline void SetShown(CSpriteButton *button, bool on) { button->visible = 
 
 class CSpecialtyBuildingItem : public CCard, public IButtonDelegate {
 public:
+  CSpecialtyBuildingItem(CBasePositionableObject *art, const boost::shared_ptr<CFont> &unused, const std::string &name,
+                         SSpecialtyInfo *info, const boost::shared_ptr<CFont> &font, CBasePositionableObject *background,
+                         CGameSystemPointers *systems, IButtonDelegate *delegate);  // 0x5157bc
   virtual ~CSpecialtyBuildingItem();               // 0x516af8
   virtual void Draw(bool withChildren);            // 0x516d10
   virtual void Update(const float &dt);            // 0x517050
@@ -57,8 +79,9 @@ public:
 
   CBasePositionableObject *art;                    // +0x198
   std::string name;                                // +0x1a0
-  void *unknown1b8;
-  CBasePositionableObject *unknown1c0, *label;     // +0x1c0
+  SSpecialtyInfo *info;                            // +0x1b8
+  CTextObject *title;                              // +0x1c0
+  CCompoundSprite *label;                          // +0x1c8
   CSprite *icons[4];                               // +0x1d0
   CSpriteButton *infoButton, *upgradeButton;       // +0x1f0
   CSprite *upgraded;                               // +0x200
@@ -66,14 +89,108 @@ public:
   CTextObject *cost;                               // +0x210
   CSpriteButton *buildButton;                      // +0x218
   CGameSystemPointers *pointers;                   // +0x220
-  void *unknown228;
+  IButtonDelegate *owner;                          // +0x228
   bool unknown230, flipping;                       // +0x230
   CParticleEmitter *sparks, *burst;                // +0x238
-  CBasePositionableObject *unknown248;             // +0x248
+  PARTICLES::CFadeWithGrav *fade;                  // +0x248
   std::vector<TRANS_ID> flips;                     // +0x250
   std::vector<CSprite *> flipped;                  // +0x268
   CTransitions *transitions;                       // +0x280
 };
+
+CSpecialtyBuildingItem::CSpecialtyBuildingItem(
+    CBasePositionableObject *art, const boost::shared_ptr<CFont> &unused, const std::string &name, SSpecialtyInfo *info,
+    const boost::shared_ptr<CFont> &font, CBasePositionableObject *background, CGameSystemPointers *systems,
+    IButtonDelegate *delegate)
+    : CCard(background, systems), art(art), name(name), info(info), pointers(systems), owner(delegate),
+      unknown230(false), flipping(false), sparks(0), burst(0), fade(0), transitions(systems->transitions) {
+  if (this->art) this->art->SetParent(this);
+  title = new CTextObject(Vec2(0, 0), font, pointers->loc->GetText(this->info->name, 0));
+  title->SetAnchors(0, 4);
+  title->SetWrapping(this->background->GetScaledWidth() - 48.0f, true);
+  title->SetParent(this);
+  title->MoveTo(Vec2(0, 20.0f));
+  title->SetColour(kColourTitle, 0);
+
+  label = new CCompoundSprite(
+      Vec2(0, 0), pointers->textures->GetCompoundSprite("Assets/JSON/UILayout/", "card_upgrade_bar.json", true), 0);
+  label->SetY(50.0f);
+  label->SetParent(this);
+
+  SSpriteInfo *bar = pointers->textures->GetSpriteInfoPtr("newshared", "newshared_xp_full");
+  float gap = (label->GetScaledWidth() - 4.0f - bar->width * 4.0f) / 5.0f;
+  for (int i = 0; i < 4; ++i) {
+    icons[i] = new CSprite(0, 0, bar, false);
+    icons[i]->SetAnchor(1);
+    icons[i]->MoveTo(Shift(label->GetPosition(), Vec2(Along(label->halfSize.x, gap, icons[i], i), 0)));
+    icons[i]->SetParent(this);
+  }
+
+  upgradeButton = new CSpriteButton(pointers->input, "State",  Vec2(0, 0),
+                                    pointers->textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), true);
+  upgradeButton->AddDelegate(SButtonDelegate(0xf, SButtonEvent::CLICKED, owner));
+  upgradeButton->AddDelegate(SButtonDelegate(0xf, SButtonEvent::PRESSED, this));
+  upgradeButton->SetParent(this);
+  upgradeButton->MoveTo(Vec2(0, this->background->halfSize.y + -27.0f));
+
+  upgradeText = new CTextObject(Vec2(-7.0f, 0), font, pointers->loc->GetText(0x11a, 0));
+  upgradeText->SetWrapping(this->background->GetScaledWidth() - 10.0f, true);
+  upgradeText->SetParent(upgradeButton);
+  upgradeText->SetColour(kColourGreen, 0);
+
+  CSprite *off = new CSprite(0, 0, pointers->textures->GetSpriteInfoPtr("newshared", "newshared_lightOFF"), false);
+  off->MoveTo(Vec2(upgradeButton->halfSize.x - off->GetScaledWidth() + 10.0f, 0));
+  off->SetParent(upgradeButton);
+
+  upgraded = new CSprite(off->GetPosition(),
+                         pointers->textures->GetSpriteInfoPtr("newshared", "newshared_lightON"), false);
+  upgraded->SetParent(upgradeButton);
+  upgraded->visible = false;
+
+  infoButton = new CSpriteButton(pointers->input, "Info", Vec2(0, 0),
+                                 pointers->textures->GetSpriteInfoPtr("newshared", "newshared_info"), true);
+  infoButton->scalesPressed = true;
+  infoButton->scalesHovered = true;
+  infoButton->MoveTo(Vec2(this->background->halfSize.x - infoButton->GetScaledHalfWidth(),
+                          -this->background->halfSize.y + infoButton->halfSize.y));
+  infoButton->SetParent(this);
+  infoButton->SetScale(Vec2(0.7f, 0.7f));
+
+  buildButton = new CSpriteButton(pointers->input, "BuyFront", Vec2(0, 0),
+                                  pointers->textures->GetSpriteInfoPtr("newshared", "newshared_button_wide"), true);
+  buildButton->AddDelegate(SButtonDelegate(0xf, SButtonEvent::CLICKED, owner));
+  buildButton->AddDelegate(SButtonDelegate(0xf, SButtonEvent::PRESSED, this));
+  buildButton->SetParent(this);
+  buildButton->MoveTo(Vec2(0, this->background->halfSize.y + -27.0f));
+
+  CSprite *coin = new CSprite(0, 0, pointers->textures->GetSpriteInfoPtr("shared_sheet", "monkey_money_icon_shared"),
+                              false);
+  coin->MoveTo(Vec2(buildButton->halfSize.x - coin->GetScaledWidth() + 43.0f, 0));
+  coin->SetScale(0.8f, 0.8f);
+  coin->SetParent(buildButton);
+
+  std::string price = StringHelper::Format(pointers->loc->GetText(0x153, 0), "$",
+                                           FormatNumber(info->prices[0], pointers->loc->GetText(2, 0)).c_str());
+  cost = new CTextObject(Vec2(-7.0f, 0), font, price);
+  cost->SetParent(buildButton);
+  cost->SetColour(kColourGreen, 0);
+
+  SSpriteInfo *sparkle = pointers->textures->GetSpriteInfoPtr("shared_sheet", "sparkle_shared");
+  if (sparkle) {
+    fade = new PARTICLES::CFadeWithGrav;
+    burst = new CParticleEmitter(Flat(GetTotalPosition()), sparkle, 0);
+    burst->SetParent(label);
+    burst->SetColour(kColourSparkle);
+    burst->SetPosition(Vec2(icons[0]->GetScaledWidth() * 0.5f, 0));
+    burst->SetCount(10);
+    burst->SetAngle(-90.0f, 360.0f);
+    burst->SetLife(0.5f, 0.1f);
+    burst->SetUnknown78(100.0f, 15.0f);
+    burst->Add(fade);
+    burst->SetOn(false);
+  }
+  vf49();
+}
 
 CSpecialtyBuildingItem::~CSpecialtyBuildingItem() {
   SAFE_DELETE(infoButton);
@@ -87,7 +204,7 @@ CSpecialtyBuildingItem::~CSpecialtyBuildingItem() {
   SAFE_DELETE(icons[3]);
   SAFE_DELETE(sparks);
   SAFE_DELETE(burst);
-  SAFE_DELETE(unknown248);
+  SAFE_DELETE(fade);
 }
 
 void CSpecialtyBuildingItem::OnDeleteChildren() {
@@ -108,7 +225,7 @@ void CSpecialtyBuildingItem::Draw(bool withChildren) {
   if (!visible || !isShown) return;
   DrawCard();
   if (art) art->Draw(withChildren);
-  if (unknown1c0) unknown1c0->Draw(true);
+  if (title) title->Draw(true);
   if (label) label->Draw(true);
   if (upgradeButton) upgradeButton->Draw(true);
   if (buildButton) buildButton->Draw(true);
