@@ -655,6 +655,11 @@ addr,name,level
 0x39fbe4,CGameSystemPointers::Clear,documented
 0x39fc50,CGameSystemPointers::Connect,documented
 0x39fac0,CTrackList::~CTrackList,documented
+0x6fda64,CUpgradeShopScreen::BuyCard,ported
+0x6fdba0,CUpgradeShopScreen::OnButton,ported
+0x6fe724,CUpgradeShopScreen::ShowNotEnough,ported
+0x6ff324,CUpgradeShopScreen::ProductPurchased,documented
+0x6ffa88,CUpgradeShopScreen::UpdateOwned,documented
 0x5b4ff4,CGameOverScreen::Update,documented
 0x5b5268,CGameOverScreen::ScrollToHint,documented
 0x5b5348,CGameOverScreen::Uninit,documented

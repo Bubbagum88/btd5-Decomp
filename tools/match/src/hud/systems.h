@@ -432,6 +432,9 @@ public:
   bool HasSpecialty(const std::string &name) const;  // 0x4a7840
   void ClearSpecialtyUpgrades();                   // 0x4a78e0
   bool SpendMonkeyMoney(unsigned amount, const std::string &what, const std::string &where);  // 0x4a5930
+  bool HasUpgrade(const std::string &id) const;    // 0x476008
+  void SetUpgrade(const std::string &id, bool on);  // 0x476120
+  long GetFakeSubscription(int kind) const;         // 0x4a9438
   void SetSpecialtyLevel(const std::string &name, int level);  // 0x4a75f8
   void AddSpecialty(const std::string &name);      // 0x4a786c
   void SetViewedAgent(unsigned long agent, bool on);  // 0x4767e4

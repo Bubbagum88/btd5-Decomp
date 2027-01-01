@@ -1,6 +1,7 @@
 // CUpgradeShopScreen: the shop that sells tower upgrades for real money. The class name is in the binary, member names
-// are ours. Init (0x6f8af8), CreateItems (0x6f95f0), OnButton (0x6fdba0) and ProductPurchased
-// (0x6ff324) aren't written. ShowFeatured (0x6fed68) is NEAR: the registers that hold the deck and the found flag differ.
+// are ours. Init (0x6f8af8) and CreateItems (0x6f95f0) aren't written. ShowFeatured (0x6fed68) is NEAR: the registers
+// that hold the deck and the found flag differ. ProductPurchased (0x6ff324) is NEAR: 4 bytes short (the loop of the
+// sku compare) and one stack slot. UpdateOwned (0x6ffa88) is NEAR: same size, blocks in another order.
 // OnTap (0x70008c, one extra epilogue) and the ctor (a stack slot 8 bytes lower) are NEAR.
 // MATCH 0x6f7818 _GLOBAL__sub_I_UpgradeShopScreen.cpp
 // NEAR  0x6f83a0 _ZN18CUpgradeShopScreenC2EP19CGameSystemPointers
@@ -27,6 +28,11 @@
 // MATCH 0x6fd940 _ZN18CUpgradeShopScreen4DrawEv
 // MATCH 0x6fd9dc _ZThn32_N18CUpgradeShopScreen4DrawEv
 // NEAR  0x6fed68 _ZN18CUpgradeShopScreen12ShowFeaturedEv
+// MATCH 0x6fda64 _ZN18CUpgradeShopScreen7BuyCardEP13CShopItemCard
+// MATCH 0x6fdba0 _ZN18CUpgradeShopScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// NEAR  0x6ff324 _ZN18CUpgradeShopScreen16ProductPurchasedENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// NEAR  0x6ffa88 _ZN18CUpgradeShopScreen11UpdateOwnedEv
+// MATCH 0x6fe724 _ZN18CUpgradeShopScreen13ShowNotEnoughEi
 // MATCH 0x6fe4d4 _ZN18CUpgradeShopScreen8ShowHelpEi
 // MATCH 0x6fe740 _ZN18CUpgradeShopScreen11UpdateInputERKf
 // MATCH 0x6fe7b4 _ZThn32_N18CUpgradeShopScreen11UpdateInputERKf
@@ -72,6 +78,7 @@
 // MATCH 0x700724 _ZN9CObserverI22CFakeSubPurchasedEventED0Ev
 // MATCH 0x700760 _ZN9CObserverI22CFakeSubPurchasedEventE2OnEPS0_Pb
 #include <boost/system/error_code.hpp>
+#include <boost/bind.hpp>
 #include <functional>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
@@ -92,14 +99,24 @@
 #include <boost/thread/mutex.hpp>
 #include "../hud/store.h"
 #include "menu_systems.h"
+#include "../bloon/string_helper.h"
+#include "../hud/assert_reporter.h"
+#include "../shop/shop_item_card.h"
 struct SStoreItem;
 const SStoreItem *FindStoreItem(const std::string &id);  // 0x4766ec, by name or by the id of a store
 
 class CMonkeyMoneyUpdated : public IEvent {
 public:
+  CMonkeyMoneyUpdated(const unsigned long &m) : money(m) {}
   unsigned long money;
 };
 class CFakeSubPurchasedEvent : public IEvent {};
+class CRankUpdated : public IEvent {};
+class CTokensUpdated : public IEvent {
+public:
+  CTokensUpdated(const unsigned long &t) : tokens(t) {}
+  unsigned long tokens;
+};
 class ITransitionLoader {
 public:
   virtual ~ITransitionLoader() {}
@@ -124,6 +141,7 @@ struct STransitionScreenData : public IScreenData {
 struct SUpgradeShopScreenPacket : public IScreenData {
   std::string product;                             // +0x8, name is a guess
 };
+void ShowMessageBox(std::string title, std::string text);  // 0x77cea0
 std::string FormatNumber(int number, const std::string &separator);  // 0x83d148
 std::string Replace(const std::string &text, const std::string &from, const std::string &to);  // 0x83c254
 
@@ -142,14 +160,12 @@ struct SStoreItem {
   unsigned type;
   const char *name;                                // +0x8
 };
-// What a card of the shop knows of its product; names are ours.
-struct SShopCard {
-  char pad0[0xd4];
-  int index;                                       // +0xd4
-  char padd8[0x243 - 0xd8];
-  bool unknown243;
-  char pad244[0x2e0 - 0x244];
-  std::string product, sku;                        // +0x2e0
+// The price in Monkey Money behind "BuyYes", at these places of the card in the middle; names are ours.
+struct SConfirmCard {
+  char pad0[0x150];
+  std::string item, product;                       // +0x150
+  char pad180[0x1b0 - 0x180];
+  int price;                                       // +0x1b0, -1 = none
 };
 
 class CUpgradeShopScreen : public CFlagStringConvertor,
@@ -189,7 +205,9 @@ public:
   virtual bool IsReady() { return storeIdle; }     // 0x700288
   virtual void vf6() {}                            // 0x700298
 
-  void BuyCard(SShopCard *card);                   // 0x6fda64, name is a guess
+  void UpdateOwned();                              // 0x6ffa88, name is a guess
+  void ShowNotEnough(int unused);                  // 0x6fe724, name is a guess
+  void BuyCard(CShopItemCard *card);                   // 0x6fda64, name is a guess
   void ShowHelp(int unused);                       // 0x6fe4d4, name is a guess
   void ShowFeatured();                             // 0x6fed68, name is a guess
   void CreateItems();                              // 0x6f95f0, in the binary
@@ -304,17 +322,17 @@ void CUpgradeShopScreen::Update(const float &dt) {
     ShowFeatured();
 }
 
-static SShopCard *FindCard(CDeck *&deck, const SStoreItem *item) {
+static CShopItemCard *FindCard(CDeck *&deck, const SStoreItem *item) {
   for (unsigned i = 0; i < static_cast<unsigned>(deck->GetCount()); i++) {
-    SShopCard *card = reinterpret_cast<SShopCard *>(deck->GetItem(i));
-    if (card && (card->sku == item->name || card->product == item->name)) return card;
+    CShopItemCard *card = static_cast<CShopItemCard *>(deck->GetItem(i));
+    if (card && (card->product == item->name || card->sku == item->name)) return card;
   }
   return 0;
 }
-static SShopCard *FindCard(CDeck *&deck, const std::string &name) {
+static CShopItemCard *FindCard(CDeck *&deck, const std::string &name) {
   for (unsigned i = 0; i < static_cast<unsigned>(deck->GetCount()); i++) {
-    SShopCard *card = reinterpret_cast<SShopCard *>(deck->GetItem(i));
-    if (card && card->product == name) return card;
+    CShopItemCard *card = static_cast<CShopItemCard *>(deck->GetItem(i));
+    if (card && card->sku == name) return card;
   }
   return 0;
 }
@@ -324,7 +342,7 @@ void CUpgradeShopScreen::ShowFeatured() {
   if (!reinterpret_cast<SBoughtProducts *>(store)->waiting.empty()) {
     std::string id = SProductDefinition(reinterpret_cast<SBoughtProducts *>(store)->waiting.front()).id;
     const SStoreItem *item = FindStoreItem(id);
-    SShopCard *card = FindCard(deck, item);
+    CShopItemCard *card = FindCard(deck, item);
     bool asked = true;
     if (!card) {
       std::string name = Replace(item->name, "_sale", "");
@@ -332,8 +350,8 @@ void CUpgradeShopScreen::ShowFeatured() {
       asked = false;
     }
     if (card) {
-      bool owned = systems->profile->HasPremiumUpgrade(card->sku);
-      bool buys = (asked && !owned) & !card->unknown243;
+      bool owned = systems->profile->HasPremiumUpgrade(card->product);
+      bool buys = (asked && !owned) & !reinterpret_cast<char *>(card)[0x243];
       if (deck->middle == card->index) {
         if (buys) BuyCard(card);
       } else {
@@ -342,6 +360,152 @@ void CUpgradeShopScreen::ShowFeatured() {
       }
     }
     reinterpret_cast<SBoughtProducts *>(store)->waiting.clear();
+  }
+}
+
+void CUpgradeShopScreen::BuyCard(CShopItemCard *card) {
+  if (systems->store->GetState() == CStoreInterface::READY) {
+    systems->store->BuyProduct(card->sku, CBaseScreen::name, loc->GetText(card->titleText, 0));
+  } else {
+    ShowMessageBox(loc->GetText(3143, 0), loc->GetText(store->GetState() == CStoreInterface::NOT_ALLOWED ? 3145 : 468, 0));
+  }
+}
+
+void CUpgradeShopScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
+  if (deck) deck->OnArrow(button, event);
+  if (button == closeButton) {
+    ClosePopup();
+  } else if (button->name == "Help") {
+    HideAllButtons(boost::bind(&CUpgradeShopScreen::ShowHelp, this, _1));
+  } else if (button->name == "CardButton") {
+    if (noTaps || closing) return;
+    ignoreTap = true;
+    CShopItemCard *card = static_cast<CShopItemCard *>(deck->GetItem(deck->middle));
+    if (!card) return;
+    if (card->sku == "Restore") {
+      unknown4f2 = true;
+      systems->store->RestorePurchases();
+    } else if (card->moneyPrice >= 0) {
+      if (systems->profile->SpendMonkeyMoney(card->moneyPrice, card->text, "in_frontend")) {
+        systems->store->OnProductPurchased(card->sku);
+        systems->events->Send(new CMonkeyMoneyUpdated(systems->profile->money));
+      } else
+        HideAllButtons(boost::bind(&CUpgradeShopScreen::ShowNotEnough, this, _1));
+    } else {
+      BuyCard(card);
+    }
+  } else if (button->name == "Buy") {
+    ignoreTap = true;
+    CShopItemCard *card = static_cast<CShopItemCard *>(deck->GetItem(deck->middle));
+    if (card && card->moneyPrice >= 0) {
+      if (systems->profile->SpendMonkeyMoney(card->moneyPrice, card->text, "in_frontend")) {
+        systems->store->OnProductPurchased(card->sku);
+        systems->events->Send(new CMonkeyMoneyUpdated(systems->profile->money));
+      } else
+        HideAllButtons(boost::bind(&CUpgradeShopScreen::ShowNotEnough, this, _1));
+    } else if (systems->store->GetState() == CStoreInterface::READY) {
+      if (card) systems->store->BuyProduct(card->sku, CBaseScreen::name, loc->GetText(card->titleText, 0));
+    } else {
+      ShowMessageBox(loc->GetText(3143, 0), loc->GetText(store->GetState() == CStoreInterface::NOT_ALLOWED ? 3145 : 468, 0));
+    }
+  } else if (button->name == "ConfirmYes") {
+    if (systems->store->GetState() == CStoreInterface::READY) {
+      CShopItemCard *card = static_cast<CShopItemCard *>(deck->GetItem(deck->middle));
+      if (!card) return;
+      systems->store->BuyProduct(card->sku, CBaseScreen::name, loc->GetText(card->titleText, 0));
+    } else {
+      ShowMessageBox(loc->GetText(3143, 0), loc->GetText(store->GetState() == CStoreInterface::NOT_ALLOWED ? 3145 : 468, 0));
+    }
+  } else if (button->name == "BuyYes") {
+    SConfirmCard *card = reinterpret_cast<SConfirmCard *>(deck->GetItem(deck->middle));
+    if (card && card->price >= 0) {
+      if (systems->profile->SpendMonkeyMoney(card->price, card->item, "in_frontend")) {
+        systems->store->OnProductPurchased(card->product);
+        systems->events->Send(new CMonkeyMoneyUpdated(systems->profile->money));
+      } else
+        HideAllButtons(boost::bind(&CUpgradeShopScreen::ShowNotEnough, this, _1));
+    }
+  } else if (button->name == "BuyNo" || button->name == "BuyPopUpOk") {
+    noTaps = false;
+  } else if (button->name == "Toggle") {
+    ignoreTap = true;
+    CShopItemCard *card = static_cast<CShopItemCard *>(deck->GetItem(deck->middle));
+    if (card && card->owned) {
+      bool on = !systems->profile->HasUpgrade(card->product);
+      systems->profile->SetUpgrade(card->product, on);
+      systems->profile->Save(files, true, true);
+      reinterpret_cast<char *>(systems->towerFactory)[282] = 1;
+      card->SetToggle(on);
+    }
+  } else if (button->name == "ConfirmNo") {
+  } else if (button->name == "MonkeyMoney") {
+    HideAllButtons(boost::bind(&CUpgradeShopScreen::ShowNotEnough, this, _1));
+  } else if (button->name == "Tokens") {
+    ShowNotEnoughTokens(this, 0);
+  }
+}
+
+void CUpgradeShopScreen::ShowNotEnough(int unused) { ShowNotEnoughMoney(this, 0, true); }
+
+void CUpgradeShopScreen::ProductPurchased(std::string id) {
+  boost::unique_lock<boost::mutex> guard(lock);
+  bool play = true;
+  if (id == "btd5rankup") {
+    systems->events->Send(new CRankUpdated);
+  } else if (id == "btd5monkeymoney" || id == "btd5stashomonkeymoney" || id == "btd5pileomonkeymoney" ||
+             id == "btd5pileomonkeymoney_sale" || id == "btd5vaultomonkeymoney" || id == "btd5vaultomonkeymoney_sale" ||
+             id == "btd5mountainomonkeymoney" || id == "btd5handfulotokens" || id == "btd5stashotokens" ||
+             id == "btd5pileotokens" || id == "btd5vaultotokens" || id == "btd5monkeymoneysaver") {
+  } else if (id == "btd5doublecashmode") {
+    CShopItemCard *card = static_cast<CShopItemCard *>(deck->GetItem(deck->middle));
+    if (card) card->SetToggle(true);
+  } else if (id == "btd5healthybananas") {
+    CShopItemCard *card = static_cast<CShopItemCard *>(deck->GetItem(deck->middle));
+    if (card) card->SetToggle(true);
+  } else if (id == "btd5biggerbeacons") {
+    CShopItemCard *card = static_cast<CShopItemCard *>(deck->GetItem(deck->middle));
+    if (card) card->SetToggle(true);
+  } else if (id == "btd5supercombopack" || id == "btd5doublecash_sub" || id == "btd5monkeymoneybooster_sub") {
+  } else {
+    NKAssertReporter::Instance().Report("Game/Screens/Generic/Menu/UpgradesShop.cpp", __PRETTY_FUNCTION__, 817,
+                                        "Product %s purchased without corrosponding ID in app.", id.c_str());
+    play = false;
+  }
+  if (play) C_GameSFXManager::PlayKnown(15);
+  for (unsigned i = 0; i < static_cast<unsigned>(deck->GetCount()); i++) {
+    CShopItemCard *card = static_cast<CShopItemCard *>(deck->GetItem(i));
+    if (card && card->sku == id) {
+      if (card->kind == "PlayerRank") {
+        card->SetBackText(card->unknown2b0 + StringHelper::Format<unsigned long>(systems->loc->GetText(340, 0), systems->profile->level),
+                          Vec2(0, 0));
+        card->SetPrice(StringHelper::Format<unsigned long>(systems->loc->GetText(340, 0), systems->profile->level));
+      }
+      card->SetOwned(true, true);
+    }
+  }
+  if (!unknown4f2) storeIdle = true;
+  UpdateOwned();
+  systems->events->Send(new CMonkeyMoneyUpdated(systems->profile->money));
+  systems->events->Send(new CTokensUpdated(systems->profile->tokens));
+}
+
+void CUpgradeShopScreen::UpdateOwned() {
+  if (deck) {
+    for (unsigned i = 0; i < static_cast<unsigned>(deck->GetCount()); i++) {
+      CShopItemCard *card = static_cast<CShopItemCard *>(deck->GetItem(i));
+      if (!card) continue;
+      bool owned = false;
+      if (card->sku != "btd5monkeymoneysaver")
+        owned = systems->profile->HasPremiumUpgrade(card->sku) || systems->profile->HasPremiumUpgrade(card->product);
+      else
+        owned = systems->profile->GetFakeSubscription(1) != 0;
+      card->SetOwned(owned, false);
+      if (owned) {
+        card->SetSale(false, "");
+        if (reinterpret_cast<bool *>(card)[0x240])
+          card->SetToggle(systems->profile->HasUpgrade(card->sku) || systems->profile->HasUpgrade(card->product));
+      }
+    }
   }
 }
 

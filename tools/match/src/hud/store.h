@@ -24,6 +24,8 @@ public:
   void BuyProduct(const std::string &id, const std::string &screen, const std::string &item);  // 0x83abc0, in the binary
   void AddDelegate(CStoreInterfaceDelegate *d);                  // 0x83b8a4
   void RemoveDelegate(CStoreInterfaceDelegate *d);               // 0x83ba1c
+  void OnProductPurchased(const std::string &platformId);        // 0x83b768
+  void RestorePurchases();                                       // 0x83b898
 
   char pad0[0x2c];
   bool isAvailable;                                              // +0x2c, a guess
