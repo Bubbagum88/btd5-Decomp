@@ -1,5 +1,8 @@
 // BTD5
 // MATCH 0x4ee7ec _ZN14CMapSelectItemD2Ev
+// NEAR 0x4edbc8 _ZN14CMapSelectItem10SetMasteryEi
+// MATCH 0x4f03e0 _ZN14CMapSelectItem9ShakeLockERKf
+// MATCH 0x4ee6dc _ZN10STrackInfoD2Ev
 // MATCH 0x4ed994 _ZN10STrackInfoC2ERKS_
 // MATCH 0x4ee9f8 _ZN14CMapSelectItem21UpdateCollectibleTimeEv
 // MATCH 0x4eedbc _ZN14CMapSelectItem9SetLockedEP19CGameSystemPointersbb
@@ -95,8 +98,9 @@ struct SMapItemParts : public CBaseScrollerItem {
   CMarkParticles *particles;                       // +0xf0
   char padf8[0x100 - 0xf8];
   SItemSystems *systems;                           // +0x100
-  int unknown108;
-  char pad10c[0x11d - 0x10c];
+  float shakeTime, shakeLength;                    // +0x108, of the lock's picture after a tap; names are guesses
+  float shakeSpeed, shakeMax, shakeMin;            // +0x110
+  bool shakeRising;                                // +0x11c
   bool unlockPending;                              // +0x11d
   CTransitions *transitions;                       // +0x120
   char pad128[8];
@@ -141,9 +145,13 @@ struct SMapItemParts : public CBaseScrollerItem {
   bool timedCollectible;                           // +0x452, name is a guess
   bool hasTeam, hasPreferred;                      // +0x453, names are guesses
   char pad455[0x4b0 - 0x455];
-  int medalSet;                                    // +0x4b0
+  int medalSet, shownMedalSet;                     // +0x4b0
 
   virtual void Draw(bool withChildren);
+  static void Turn(CSprite *s, float by) {
+    *(float *)((char *)s + 0xbc) += by;
+    s->MarkMoved();
+  }
   // Takes a colour and does nothing with it here.
   static void NoColour(CColour) {}
   void TintSprite(CColour colour) { unknown250->SetAllColours(colour, 4); }
@@ -156,6 +164,10 @@ struct SMapItemParts : public CBaseScrollerItem {
     if (v < low) return low;
     if (v > high) return high;
     return v;
+  }
+  void Remember(const int &set) { shownMedalSet = set; }
+  void HideOne(int i) {
+    if (medals[shownMedalSet][i]) medals[shownMedalSet][i]->visible = false;
   }
   void RockOne(int i, float by) {
     if (medals[medalSet][i] && medals[medalSet][i]->visible) ribbons[i]->SetAngle(Clamp(GetAngle(ribbons[i]) + by, -45, 45));
@@ -177,6 +189,7 @@ struct SMapItemParts : public CBaseScrollerItem {
 #define PARTS() static_cast<SMapItemParts *>(static_cast<CBaseScrollerItem *>(this))
 
 STrackInfo::STrackInfo(const STrackInfo &o) = default;
+STrackInfo::~STrackInfo() = default;
 
 CMapSelectItem::~CMapSelectItem() {
   transitions->DeleteTransition(collectibleTransition);
@@ -196,6 +209,54 @@ CMapSelectItem::~CMapSelectItem() {
   REMOVE(firstMark)
   REMOVE(secondMark)
 #undef REMOVE
+}
+
+void CMapSelectItem::SetMastery(int on) {
+  PARTS()->medalSet = on;
+  if (PARTS()->shownMedalSet != -1 && PARTS()->shownMedalSet != on) {
+    PARTS()->HideOne(0);
+    PARTS()->HideOne(1);
+    PARTS()->HideOne(2);
+    PARTS()->HideOne(3);
+    PARTS()->HideOne(4);
+    PARTS()->HideOne(5);
+  }
+  PARTS()->Remember(PARTS()->medalSet);
+#define BANNER(banner, top)                                                                \
+  if (PARTS()->banner) PARTS()->banner->visible = !PARTS()->locked && !PARTS()->medalSet;  \
+  if (PARTS()->top) PARTS()->top->visible = !PARTS()->banner->visible;
+  BANNER(preferred, preferredTop)
+  BANNER(crucibleBanner, crucibleTop)
+  BANNER(mixBanner, mixTop)
+  BANNER(teamBanner, teamTop)
+#undef BANNER
+}
+
+void CMapSelectItem::ShakeLock(const float &dt) {
+  CSprite *lock = static_cast<CSprite *>(PARTS()->lockPicture);
+  if (!lock) return;
+  PARTS()->shakeTime += dt;
+  if (PARTS()->shakeTime < PARTS()->shakeLength) {
+    if (!PARTS()->shakeRising) {
+      if (SMapItemParts::GetAngle(lock) <= PARTS()->shakeMin) {
+        PARTS()->shakeRising = true;
+      } else {
+        SMapItemParts::Turn(lock, -(PARTS()->shakeSpeed * dt));
+      }
+    } else if (SMapItemParts::GetAngle(lock) >= PARTS()->shakeMax) {
+      PARTS()->shakeRising = false;
+    } else {
+      SMapItemParts::Turn(lock, PARTS()->shakeSpeed * dt);
+    }
+  } else if (SMapItemParts::GetAngle(lock) > 0) {
+    SMapItemParts::Turn(lock, -(PARTS()->shakeSpeed * dt));
+    if (SMapItemParts::GetAngle(static_cast<CSprite *>(PARTS()->lockPicture)) < 0)
+      static_cast<CSprite *>(PARTS()->lockPicture)->SetAngle(0);
+  } else if (SMapItemParts::GetAngle(lock) < 0) {
+    SMapItemParts::Turn(lock, PARTS()->shakeSpeed * dt);
+    if (SMapItemParts::GetAngle(static_cast<CSprite *>(PARTS()->lockPicture)) > 0)
+      static_cast<CSprite *>(PARTS()->lockPicture)->SetAngle(0);
+  }
 }
 
 void CMapSelectItem::UpdateCollectibleTime() {
@@ -338,7 +399,7 @@ bool CMapSelectItem::IsUnlocking() {
 
 void CMapSelectItem::SetGlow(CCompoundSprite *g) { PARTS()->glow = g; }
 
-void CMapSelectItem::OnLockedTap() { PARTS()->unknown108 = 0; }
+void CMapSelectItem::OnLockedTap() { PARTS()->shakeTime = 0; }
 
 bool CMapSelectItem::IsNew() { return PARTS()->fade && PARTS()->fade->visible; }
 
