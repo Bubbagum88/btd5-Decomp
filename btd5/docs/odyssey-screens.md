@@ -55,3 +55,12 @@ Addresses are image offsets. Sources: `tools/match/src/screen/`. The event data 
 - Filling (0x500730): the title is text LOC_ODYSSEY_PATH_n. Before a run it shows the lives (text 305) with a
   odyssey_lives picture either side, and "x of n maps" (texts 307 and 306). The list sits at -width/2, moved left by
   one spacing for each map reached beyond the first. Manager: lives +0x40, maps reached per way +0x44, ways +0xe8.
+
+## Results panel (CreateDisplay 0x506180)
+- The manager holds what was earned at +0x50 (money, tokens, trophies, agents, towers; the field names are
+  guesses) and one reward per difficulty at +0x190 (agent and tower counts at +0x20 and +0x38 of each).
+- One prize is counted for money, one for tokens, and one per agent and tower type.
+- Trophies make the title: the number with the thousands separator (text 2) and text 3160, at half the screen
+  height + 26, scale 1.4, shown after 0.3 s.
+- Prizes are added in this order: agents (avatar pictures, "x%d", through the pro agent when unlocked), towers
+  ("<name>_avatar" in basic_avatars), tokens ("%d"), money ("$%d", times reward multiplier 101).
