@@ -6,16 +6,16 @@
     "bytes": 5635316
    },
    "matched": {
-    "functions": 11505,
-    "bytes": 3495476
+    "functions": 11509,
+    "bytes": 3495680
    },
    "startup": {
     "functions": 1598,
     "bytes": 1077732
    },
    "near": {
-    "functions": 204,
-    "bytes": 513320
+    "functions": 205,
+    "bytes": 513416
    },
    "third_party_total": {
     "functions": 7912,
@@ -30,8 +30,8 @@
    "Game and map screens": {
     "functions": 1897,
     "bytes": 855404,
-    "matched_functions": 1633,
-    "matched_bytes": 577996
+    "matched_functions": 1637,
+    "matched_bytes": 578200
    },
    "Projectiles, engine, app": {
     "functions": 3212,
