@@ -5592,3 +5592,4 @@ addr,name,level
 0xa972bc,CCityHud::PlaceButtons,decompiled
 0xa991c4,CCityHud::ShowQuest,decompiled
 0xa8e590,CCityHud::vf2,decompiled
+0xa966e4,CCityHud::OnBackPressed,decompiled

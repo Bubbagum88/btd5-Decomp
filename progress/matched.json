@@ -156,8 +156,8 @@
     "bytes": 11508184
    },
    "matched": {
-    "functions": 6207,
-    "bytes": 1605784
+    "functions": 6208,
+    "bytes": 1607272
    },
    "startup": {
     "functions": 3583,
@@ -186,8 +186,8 @@
    "UI & screens": {
     "functions": 3643,
     "bytes": 1616908,
-    "matched_functions": 62,
-    "matched_bytes": 18600
+    "matched_functions": 63,
+    "matched_bytes": 20088
    },
    "Class not known yet": {
     "functions": 1106,

@@ -10,8 +10,8 @@
 <rect x="0.5" y="0.5" width="859" height="340" rx="8" class="bg"/>
 <text x="20" y="30" class="h" text-anchor="start">Bloons Monkey City (Android 1.13)</text>
 <text x="840" y="34" class="big" text-anchor="end">45.9%</text>
-<g><title></title><rect x="20" y="46" width="820" height="20" rx="3" class="track"/><rect x="20.0" y="46" width="112.4" height="20" rx="2" class="m"/><rect x="134.4" y="46" width="260.0" height="20" rx="2" class="s"/><rect x="396.4" y="46" width="11.4" height="20" rx="2" class="r"/></g>
-<text x="20" y="85" class="n" text-anchor="start">9,790 of 23,204 functions and 5.28 MB of 11.51 MB match byte for byte</text>
+<g><title></title><rect x="20" y="46" width="820" height="20" rx="3" class="track"/><rect x="20.0" y="46" width="112.5" height="20" rx="2" class="m"/><rect x="134.5" y="46" width="260.0" height="20" rx="2" class="s"/><rect x="396.5" y="46" width="11.4" height="20" rx="2" class="r"/></g>
+<text x="20" y="85" class="n" text-anchor="start">9,791 of 23,204 functions and 5.28 MB of 11.51 MB match byte for byte</text>
 <rect x="20" y="97" width="10" height="10" rx="2" class="m"/>
 <text x="35" y="106" class="" text-anchor="start">Matched 14.0%</text>
 <rect x="135.6" y="97" width="10" height="10" rx="2" class="s"/>
@@ -27,9 +27,9 @@
 <text x="702" y="153" class="n" text-anchor="end">27.1%</text>
 <text x="840" y="153" class="" text-anchor="end">2,476 / 6,039</text>
 <text x="20" y="174" class="n" text-anchor="start">UI &amp; screens</text>
-<g><title>UI &amp; screens: 19 KB of 1.62 MB</title><rect x="205" y="164" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="164" width="3.1" height="12" rx="2" class="m"/></g>
+<g><title>UI &amp; screens: 20 KB of 1.62 MB</title><rect x="205" y="164" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="164" width="3.5" height="12" rx="2" class="m"/></g>
 <text x="702" y="174" class="n" text-anchor="end">1.2%</text>
-<text x="840" y="174" class="" text-anchor="end">62 / 3,643</text>
+<text x="840" y="174" class="" text-anchor="end">63 / 3,643</text>
 <text x="20" y="195" class="n" text-anchor="start">Class not known yet</text>
 <g><title>Class not known yet: 0 KB of 1.07 MB</title><rect x="205" y="185" width="440" height="12" rx="3" class="track"/></g>
 <text x="702" y="195" class="n" text-anchor="end">0.0%</text>

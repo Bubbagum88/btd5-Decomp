@@ -30,6 +30,7 @@
 // SYM 0x165cc58 g_hudHidden
 // MATCH 0xa8e590 _ZN8CCityHud3vf2Ev
 // NEAR 0xa953f0 _ZN8CCityHud5InputERKf
+// MATCH 0xa966e4 _ZN8CCityHud13OnBackPressedEv
 // MATCH 0xaa1c5c _ZNSt6__ndk15dequeIiNS_9allocatorIiEEE19__add_back_capacityEv
 // MATCH 0xaa20d4 _ZNSt6__ndk114__split_bufferIPiNS_9allocatorIS1_EEE9push_backEOS1_
 // MATCH 0xaa2264 _ZNSt6__ndk114__split_bufferIPiNS_9allocatorIS1_EEE10push_frontEOS1_
@@ -302,4 +303,37 @@ void CCityHud::Input(const float &dt) {
   for (std::vector<CHudCounter *>::iterator i = panels.begin(); i != panels.end(); ++i)
     if ((*i)->IsOpen() && !(*i)->IsOpening()) (*i)->Input(dt);
   if (At<CHudCrate *>(0x570) && !SIDE_MENU->IsOpen()) At<CHudCrate *>(0x570)->Input(dt);
+}
+
+void CCityHud::OnBackPressed() {
+  CBaseScreen::vf10();
+  if ((*reinterpret_cast<char **>(reinterpret_cast<char *>(systems) + 0x130))[0x38]) return;
+  if (AnyPanelOpen()) {
+    if (!AnyPanelOpening()) At<CHudCounter **>(0x5d8)[At<unsigned>(0x5d0)]->Close();
+    return;
+  }
+  if (screens->Find("CityTutorialPopup")) return;
+  if (screens->Find("TileBuildingOverlay")) {
+    systems->events->Send(new CCloseScreensEvent);
+    return;
+  }
+  if (screens->Find("ContestedTerritory")) return;
+  if (screens->Find("FriendCity")) {
+    systems->events->Send(new CCloseFriendCityEvent);
+    return;
+  }
+  if (SIDE_MENU->IsOpen() && !AnyPanelOpen() && !AnyPanelOpening() &&
+      At<std::vector<std::pair<long, long> > >(0x5f8).empty()) {
+    events->Send(new CSideMenuShowEvent(true, 2));
+    return;
+  }
+  if (At<CMiniEventDisplay *>(0x490)->open) {
+    At<CMiniEventDisplay *>(0x490)->SetShown(0, true);
+    return;
+  }
+  if (AnyPanelOpen() || AnyPanelOpening() || !At<std::vector<std::pair<long, long> > >(0x5f8).empty()) return;
+  CCityScreen *city = dynamic_cast<CCityScreen *>(
+      (*reinterpret_cast<CScreenManager **>(reinterpret_cast<char *>(systems) + 0x38))->Find("CityScreen"));
+  if (city && city->state == CBaseScreen::kOpen && !city->unknown8d4)
+    events->Send(new CPanelInitEvent(0, MakeMenuPanelData(systems)));
 }
