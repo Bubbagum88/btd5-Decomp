@@ -19,3 +19,10 @@ original's), `Init` 0x5e25f0 (same size but 4 bytes: where the lock condition of
 - `ChooseTip` (`0x5e86c0`) returns the lowest tip asked for that hasn't been shown. Tips 11, 16 and 18 come up every time.
 - `Dismiss` (`0x5e939c`) marks the tip as shown, except tip 17. Tip 16 first plays the rest of its animation.
 - Not written yet: `Init` (`0x5e7088`) and `Update` (`0x5e9470`). NEAR: the constructor and `ChooseTip`.
+
+## Game over screen (`tools/match/src/menu/GameOverScreen.cpp`)
+
+- A `CPopupScreenBase` that is also a transition loader. The list of hints at +0x478 moves on to the next hint (+0x484) when it is swiped, and wraps round.
+- `OnBack` presses the close button, unless a child screen is open or the pop-up is closing.
+- `0x5b7174` (name is ours) hides the screen, and the buy pop-up inside it, when the mode at +0x410 is 2.
+- Not written yet: `Init` (`0x5b1d98`), `Update` (`0x5b4ff4`), `Uninit` (`0x5b5348`) and the functions after `0x5b5674`.
