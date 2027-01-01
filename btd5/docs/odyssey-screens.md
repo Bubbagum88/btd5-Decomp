@@ -52,3 +52,6 @@ Addresses are image offsets. Sources: `tools/match/src/screen/`. The event data 
 - The panel's pictures (0x4ff294), from Assets/JSON/UILayout/Odyssey Mode: odyssey_sea at (190, -0.13 H),
   odyssey_header at the top, two mirrored odyssey_sundail halves top right, odyssey_border at 0.3 H,
   odyssey_ship_icon at (100 - W/2, 0.4 H) and the difficulty's end island at (W/2 - 100, 0.4 H).
+- Filling (0x500730): the title is text LOC_ODYSSEY_PATH_n. Before a run it shows the lives (text 305) with a
+  odyssey_lives picture either side, and "x of n maps" (texts 307 and 306). The list sits at -width/2, moved left by
+  one spacing for each map reached beyond the first. Manager: lives +0x40, maps reached per way +0x44, ways +0xe8.
