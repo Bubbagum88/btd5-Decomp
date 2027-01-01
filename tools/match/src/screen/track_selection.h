@@ -113,6 +113,7 @@ public:
   void HideLetters();                              // 0x4cd9ec, scales them to 0; name is a guess
   void Show();                                     // 0x4ce044
   void SetName(const std::string &name);           // 0x4ce2ac
+  void SetDelay(float seconds);                    // 0x4ce574, name is a guess
   bool IsHidden();                                 // 0x4cd8f0, names are guesses from here on
   bool IsShown();                                  // 0x4cd92c
   void Stop();                                     // 0x4cda90
