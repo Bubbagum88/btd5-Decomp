@@ -602,3 +602,8 @@ addr,name,level
 0x597ae0,ui_get_agent_avatar_icon,documented
 0x597c18,ui_get_tower_avatar_icon,documented
 0x597cf4,window_has_borders,documented
+0x5e6f78,CTipsScreen::CTipsScreen,documented
+0x5e86c0,CTipsScreen::ChooseTip,documented
+0x5e90dc,CTipsScreen::CreateArrow,documented
+0x5e939c,CTipsScreen::Dismiss,documented
+0x5e9e00,CTipsScreen::HasTips,documented

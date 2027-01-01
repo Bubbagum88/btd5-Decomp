@@ -383,7 +383,9 @@ public:
   int lives;                                       // +0x90
   double cash;                                     // +0x98
   int round;                                       // +0xa0
-  char pada4[0xe4];
+  char pada4[0x50];
+  bool hidesTips;                                  // +0xf4, name is a guess
+  char padf5[0x93];
   bool noPreferred;                                // +0x188, guessed from its use
   char pad189[0x1f];
   int side;                                        // +0x1a8, of a co-op game
@@ -443,7 +445,9 @@ public:
 
   char pad0[0x28];
   unsigned long level;                             // +0x28
-  char pad30[0x178];
+  char pad30[0x168];
+  unsigned shownTips;                              // +0x198, a bit for each tip
+  char pad19c[0xc];
   unsigned long unlocking;                         // +0x1a8, the tower whose upgrades the player is buying
   char pad1b0[0x78];
   unsigned long money, tokens;                     // +0x228
