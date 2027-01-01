@@ -3,7 +3,7 @@
 // (0x5fd980) and the reward's picture and text (0x5fe874, 0x5ff028) are not written yet.
 // MATCH 0x5f8634 _GLOBAL__sub_I_WinScreen.cpp
 // NEAR  0x5f91bc _ZN10CWinScreenC2EP19CGameSystemPointers
-// NEAR  0x5fd2a4 _ZN10CWinScreen11UpdateInputERKf
+// MATCH 0x5fd2a4 _ZN10CWinScreen11UpdateInputERKf
 // NEAR  0x5fd358 _ZN10CWinScreen6UpdateERKf
 // MATCH 0x5f9328 _ZN10CWinScreenD2Ev
 // MATCH 0x5f93bc _ZThn392_N10CWinScreenD1Ev
@@ -165,15 +165,8 @@ void CWinScreen::UpdateInput(const float &dt) {
   CPopupScreenBase::UpdateInput(dt);
   if (left) left->UpdateInput(dt);
   if (right) right->UpdateInput(dt);
-  if (input->IsTouch(0, 1) || input->IsAnyKey(8)) {
-    if (!buttonsIn) {
-      BringIn(replay);
-      BringIn(quit);
-      BringIn(closeButton);
-      BringIn(next);
-      buttonsIn = true;
-    }
-  }
+  if (input->IsTouch(0, 1)) BringButtonsIn();
+  else if (input->IsAnyKey(8)) BringButtonsIn();
 }
 
 void CWinScreen::Update(const float &dt) {
@@ -182,7 +175,7 @@ void CWinScreen::Update(const float &dt) {
   if (left) left->Update(dt);
   if (right) right->Update(dt);
   if (popupState == 2) {
-    int done = 0, count = 0;
+    int count = 0, done = 0;
     for (size_t i = 0; i < ITEMS; i++) {
       if (items[i]) {
         count++;

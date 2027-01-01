@@ -467,7 +467,7 @@ addr,name,level
 0x5f9450,CWinScreen::~CWinScreen,documented
 0x5f9588,CWinScreen::Draw,documented
 0x5f958c,CWinScreen::SetState,documented
-0x5fd2a4,CWinScreen::UpdateInput,documented
+0x5fd2a4,CWinScreen::UpdateInput,ported
 0x5fd358,CWinScreen::Update,documented
 0x5fd580,CWinScreen::UpdateButtonsIn,documented
 0x5fd6f8,CWinScreen::BringIn,documented
