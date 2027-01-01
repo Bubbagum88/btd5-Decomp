@@ -1,6 +1,7 @@
 // CUpgradeShopScreen: the shop that sells tower upgrades for real money. The class name is in the binary, member names
 // are ours. Init (0x6f8af8), CreateItems (0x6f95f0), OnButton (0x6fdba0) and ProductPurchased
-// (0x6ff324) aren't written. OnTap (0x70008c, one extra epilogue) and the ctor (a stack slot 8 bytes lower) are NEAR.
+// (0x6ff324) aren't written. ShowFeatured (0x6fed68) is NEAR: the registers that hold the deck and the found flag differ.
+// OnTap (0x70008c, one extra epilogue) and the ctor (a stack slot 8 bytes lower) are NEAR.
 // MATCH 0x6f7818 _GLOBAL__sub_I_UpgradeShopScreen.cpp
 // NEAR  0x6f83a0 _ZN18CUpgradeShopScreenC2EP19CGameSystemPointers
 // MATCH 0x6f85b0 _ZN18CUpgradeShopScreenD2Ev
@@ -25,6 +26,7 @@
 // MATCH 0x6fd938 _ZThn32_N18CUpgradeShopScreen6UninitEv
 // MATCH 0x6fd940 _ZN18CUpgradeShopScreen4DrawEv
 // MATCH 0x6fd9dc _ZThn32_N18CUpgradeShopScreen4DrawEv
+// NEAR  0x6fed68 _ZN18CUpgradeShopScreen12ShowFeaturedEv
 // MATCH 0x6fe4d4 _ZN18CUpgradeShopScreen8ShowHelpEi
 // MATCH 0x6fe740 _ZN18CUpgradeShopScreen11UpdateInputERKf
 // MATCH 0x6fe7b4 _ZThn32_N18CUpgradeShopScreen11UpdateInputERKf
@@ -90,6 +92,8 @@
 #include <boost/thread/mutex.hpp>
 #include "../hud/store.h"
 #include "menu_systems.h"
+struct SStoreItem;
+const SStoreItem *FindStoreItem(const std::string &id);  // 0x4766ec, by name or by the id of a store
 
 class CMonkeyMoneyUpdated : public IEvent {
 public:
@@ -121,6 +125,32 @@ struct SUpgradeShopScreenPacket : public IScreenData {
   std::string product;                             // +0x8, name is a guess
 };
 std::string FormatNumber(int number, const std::string &separator);  // 0x83d148
+std::string Replace(const std::string &text, const std::string &from, const std::string &to);  // 0x83c254
+
+// A product of the store, as far as the list of the bought ones needs it.
+struct SProductDefinition {
+  std::string id, unknown18, unknown30, price, unknown60, unknown78, fullPrice;
+  int kind;                                        // +0xa8
+  std::string sku;                                 // +0xb0
+  bool consumable, subscription, unknownca;        // +0xc8
+};
+struct SBoughtProducts {                           // in CStoreInterface
+  char pad0[0x78];
+  std::vector<SProductDefinition> waiting;         // +0x78, bought and not shown yet
+};
+struct SStoreItem {
+  unsigned type;
+  const char *name;                                // +0x8
+};
+// What a card of the shop knows of its product; names are ours.
+struct SShopCard {
+  char pad0[0xd4];
+  int index;                                       // +0xd4
+  char padd8[0x243 - 0xd8];
+  bool unknown243;
+  char pad244[0x2e0 - 0x244];
+  std::string product, sku;                        // +0x2e0
+};
 
 class CUpgradeShopScreen : public CFlagStringConvertor,
                            public CPopupScreenBase,
@@ -159,6 +189,7 @@ public:
   virtual bool IsReady() { return storeIdle; }     // 0x700288
   virtual void vf6() {}                            // 0x700298
 
+  void BuyCard(SShopCard *card);                   // 0x6fda64, name is a guess
   void ShowHelp(int unused);                       // 0x6fe4d4, name is a guess
   void ShowFeatured();                             // 0x6fed68, name is a guess
   void CreateItems();                              // 0x6f95f0, in the binary
@@ -271,6 +302,47 @@ void CUpgradeShopScreen::Update(const float &dt) {
       !screens->Find("FakeSubscriptionAwardScreen") && !screens->Find(std::string("ShopPopUp")) &&
       !screens->Find(std::string("ConfirmationScreen")) && !screens->Find(std::string("TransitionScreen")))
     ShowFeatured();
+}
+
+static SShopCard *FindCard(CDeck *&deck, const SStoreItem *item) {
+  for (unsigned i = 0; i < static_cast<unsigned>(deck->GetCount()); i++) {
+    SShopCard *card = reinterpret_cast<SShopCard *>(deck->GetItem(i));
+    if (card && (card->sku == item->name || card->product == item->name)) return card;
+  }
+  return 0;
+}
+static SShopCard *FindCard(CDeck *&deck, const std::string &name) {
+  for (unsigned i = 0; i < static_cast<unsigned>(deck->GetCount()); i++) {
+    SShopCard *card = reinterpret_cast<SShopCard *>(deck->GetItem(i));
+    if (card && card->product == name) return card;
+  }
+  return 0;
+}
+
+// The card of a product that was bought is brought to the middle and shown as bought.
+void CUpgradeShopScreen::ShowFeatured() {
+  if (!reinterpret_cast<SBoughtProducts *>(store)->waiting.empty()) {
+    std::string id = SProductDefinition(reinterpret_cast<SBoughtProducts *>(store)->waiting.front()).id;
+    const SStoreItem *item = FindStoreItem(id);
+    SShopCard *card = FindCard(deck, item);
+    bool asked = true;
+    if (!card) {
+      std::string name = Replace(item->name, "_sale", "");
+      card = FindCard(deck, name);
+      asked = false;
+    }
+    if (card) {
+      bool owned = systems->profile->HasPremiumUpgrade(card->sku);
+      bool buys = (asked && !owned) & !card->unknown243;
+      if (deck->middle == card->index) {
+        if (buys) BuyCard(card);
+      } else {
+        deck->GoTo(card->index);
+        if (buys) return;
+      }
+    }
+    reinterpret_cast<SBoughtProducts *>(store)->waiting.clear();
+  }
 }
 
 void CUpgradeShopScreen::ShowHelp(int unused) {
