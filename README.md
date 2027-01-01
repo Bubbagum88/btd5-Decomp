@@ -18,7 +18,7 @@ Code that compiles to the same bytes as the original game. Written by `python3 -
 | Game | Bytes matched | Functions matched | Without start-up code | Close, not exact | Third-party code rebuilt |
 |---|---|---|---|---|---|
 | Bloons TD 5 (Android 4.8) | **81.1%** (4.57 MB of 5.64 MB) | 13,102 of 14,339 | 76.6% | 204 | 98.1% |
-| Bloons Monkey City (Android 1.13) | **45.9%** (5.28 MB of 11.51 MB) | 9,796 of 23,204 | 20.5% | 95 | 50.4% |
+| Bloons Monkey City (Android 1.13) | **45.9%** (5.29 MB of 11.51 MB) | 9,797 of 23,204 | 20.5% | 96 | 50.4% |
 
 ![Bloons TD 5 (Android 4.8) progress by area](progress/btd5.svg)
 

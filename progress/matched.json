@@ -156,16 +156,16 @@
     "bytes": 11508184
    },
    "matched": {
-    "functions": 6213,
-    "bytes": 1608416
+    "functions": 6214,
+    "bytes": 1608756
    },
    "startup": {
     "functions": 3583,
     "bytes": 3676504
    },
    "near": {
-    "functions": 95,
-    "bytes": 188356
+    "functions": 96,
+    "bytes": 189244
    },
    "third_party_total": {
     "functions": 8135,
@@ -204,8 +204,8 @@
    "Game core": {
     "functions": 1862,
     "bytes": 896996,
-    "matched_functions": 566,
-    "matched_bytes": 222192
+    "matched_functions": 567,
+    "matched_bytes": 222532
    },
    "Boost and std templates": {
     "functions": 3268,
