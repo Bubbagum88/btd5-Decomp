@@ -4,11 +4,13 @@
 // NEAR 0x501184 _ZN17COdysseyInfoPanel10UpdateTimeEv
 // NEAR 0x4ffe6c _ZN17COdysseyInfoPanel10BuildTextsEv
 // NEAR 0x4ff294 _ZN17COdysseyInfoPanelC1EP19CGameSystemPointersPvS2_N5boost10shared_ptrI5CFontEES6_S6_b
+// NEAR 0x500730 _ZN17COdysseyInfoPanel4FillEv
 // Only the small methods are written; the constructor (0x4ff294), Build (0x4ffe6c), Fill (0x500730) and others aren't.
 // MATCH 0x4ffd7c _ZN17COdysseyInfoPanel5ClearEv
 // NEAR  0x5005e4 _ZN17COdysseyInfoPanel11RebuildListEv
 // MATCH 0x501034 _ZN17COdysseyInfoPanelD2Ev
 // MATCH 0x50116c _ZN17COdysseyInfoPanelD0Ev
+// MATCH 0x50150c _ZN12SOdysseyPathD2Ev
 // MATCH 0x501f9c _ZNK17COdysseyInfoPanel6IsBusyEv
 // MATCH 0x501fb4 _ZN17COdysseyInfoPanel4ShowEv
 // MATCH 0x50236c _ZN17COdysseyInfoPanel6ReplayEv
@@ -18,6 +20,8 @@
 // MATCH 0x502634 _ZN17COdysseyInfoPanel11DrawOverlayEv
 // MATCH 0x502648 _ZN17COdysseyInfoPanel9SetLockedEb
 // MATCH 0x5026e0 _ZN17COdysseyInfoPanel10PlaceSignsEv
+// MATCH 0x502798 _ZNSt6__ndk16vectorI11SOdysseyMapNS_9allocatorIS1_EEED2Ev
+// MATCH 0x502814 _ZNSt6__ndk113__vector_baseI11SOdysseyMapNS_9allocatorIS1_EEED2Ev
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 #include "game_screen.h"
 #include "menu.h"
@@ -29,13 +33,35 @@ public:
   int GetWidth() const;                            // 0x504f88, name is a guess
   void Appear();                                   // 0x505098, name is a guess
   void Enter();                                    // 0x505284, name is a guess
-  char padc8[0x1b0 - 0xc8];
+  void SetProgress(int reached, bool unknown);     // 0x504ef0, name is a guess
+  struct Scroller {
+    char pad0[0x12c];
+    float spacing;                                 // +0x12c
+  };
+  char padc8[0x140 - 0xc8];
+  Scroller *scroller;                              // +0x140
+  char pad148[0x1b0 - 0x148];
   bool IsStopped() const;                          // 0x505470, name is a guess
   void SetDimmed(bool on);                         // 0x504fac, name is a guess
   void RefreshEnd();                               // 0x505074, name is a guess
   void UpdateTouches(const float &dt);             // 0x504e38, name is a guess
 };
 
+struct SOdysseyMap {
+  std::string name;
+  int value;
+};
+// A JSON object whose copy constructor is a function of its own in the game (0x37f310).
+struct SOdysseyRules {
+  SOdysseyRules(const SOdysseyRules &other);
+  json_spirit::mObject object;
+};
+// One of the ways through an odyssey; only what the panel reads.
+struct SOdysseyPath {
+  long unknown0;
+  std::vector<SOdysseyMap> maps;                   // +0x8
+  SOdysseyRules rules;                             // +0x20, the name is a guess
+};
 // The odyssey's manager, only what the panel calls.
 class COdysseyManager {
 public:
@@ -44,6 +70,10 @@ public:
   int state;                                       // +0x4, above 0 = an odyssey is under way
   char pad8[0x38 - 0x8];
   int difficulty;                                  // +0x38, name is a guess
+  char pad3c[0x40 - 0x3c];
+  int lives;                                       // +0x40, name is a guess
+  int reached[(0xe8 - 0x44) / 4];                  // +0x44, how far each way has got
+  SOdysseyPath paths[3];                           // +0xe8
 };
 
 class COdysseyInfoPanel : public CBasePositionableObject {
@@ -58,6 +88,15 @@ public:
   void Replay();                                   // 0x50236c, name is a guess
   void BuildTexts();                               // 0x4ffe6c, name is a guess
   void Fill();                                     // 0x500730, name is a guess
+  void AddItems();                                 // 0x501594, name is a guess
+  void Slide(float by) {
+    Vec2 to(list->GetOwnPosition().x + by, list->GetOwnPosition().y);
+    float high = sliding ? -150 : 0;
+    float low = (sliding ? 0 : 150) - listHeight;
+    to.x = std::max(std::min(to.x, high), low);
+    if (to.x < -300) scrolled = true;
+    list->SetX(to.x);
+  }
   void Show();                                     // 0x501fb4, name is a guess
   bool IsBusy() const;                             // 0x501f9c
   void SetShown(bool on);                          // 0x5025e4
@@ -83,7 +122,8 @@ public:
   CTextObject *bottomSign;                         // +0x178
   void *unknown180;
   void *button;                                    // +0x188
-  void *unknown190;
+  int shownDifficulty;                             // +0x190
+  int unknown194;
   COdysseyPathDisplay *path;                       // +0x198
   Vec2 margin;                                     // +0x1a0, names are guesses
   void *owner;                                     // +0x1a8, what it is isn't traced
@@ -295,12 +335,7 @@ void COdysseyInfoPanel::UpdateTouches(const float &dt) {
     held = false;
     Vec2 at = systems->touch->GetPosition(0, 1);
     if (!systems->touch->IsTouched(0, 1)) {
-      Vec2 to(list->GetOwnPosition().x + (at.x - lastTouch.x), list->GetOwnPosition().y);
-      float high = sliding ? -150 : 0;
-      float low = (sliding ? 0 : 150) - listHeight;
-      to.x = std::max(std::min(to.x, high), low);
-      if (to.x < -300) scrolled = true;
-      list->SetX(to.x);
+      Slide(at.x - lastTouch.x);
     }
     lastTouch = at;
   } else if (systems->touch->IsTouched(0, 8)) {
@@ -316,7 +351,7 @@ void COdysseyInfoPanel::UpdateTime() {
   bottomSign->SetText(StringHelper::Format(systems->loc->GetText(302, NULL), left.c_str()));
   if (ends) {
     std::string format = systems->loc->GetText(310, NULL).c_str();
-    std::string text = StringHelper::Format(format, left.c_str());
+    std::string text = StringHelper::Format(systems->loc->GetText(305, NULL).c_str(), left.c_str());
     locked->SetWrap(CScreen::Instance()->width - 20, true);
     locked->SetText(text);
   }
@@ -437,4 +472,58 @@ void COdysseyInfoPanel::BuildTexts() {
   bottomSign->SetPosition(right - 10, 20 - bottom);
   bottomSign->SetParent(overlay);
   bottomSign->SetScale(0.8f, 0.8f);
+}
+
+void COdysseyInfoPanel::Fill() {
+  int difficulty = odyssey->difficulty;
+  bool show = false;
+  if (difficulty != -1 && odyssey->state <= 2) {
+    if (odyssey->state != 2) {
+      line2->SetText(systems->loc->GetText(304, NULL));
+      line2->SetVisible(true);
+    }
+    show = true;
+  }
+  std::string name = systems->loc->GetText(StringHelper::Format("LOC_ODYSSEY_PATH_%d", odyssey->difficulty + 1), NULL);
+  title->SetText(name);
+  if (odyssey->state <= 1) {
+    line3->SetVisible(show);
+    life1->SetVisible(show);
+    life2->SetVisible(show);
+    if (odyssey->state > 0 ? odyssey->state == 1 : odyssey->difficulty != -1) {
+      line3->SetText(StringHelper::Format(systems->loc->GetText(305, NULL).c_str(), odyssey->lives));
+      line3->Layout();
+      int half = line3->GetScaledWidth() * 0.5f;
+      life1->SetX(-20 - half);
+      life2->SetX(half + 20);
+
+      int way = odyssey->difficulty;
+      SOdysseyPath chosen = odyssey->paths[way];
+      int count = chosen.maps.size();
+      std::string text;
+      if (odyssey->state >= 1) {
+        int reached = odyssey->reached[way];
+        text = StringHelper::Format(systems->loc->GetText(307, NULL).c_str(), reached, count);
+      } else {
+        text = StringHelper::Format(systems->loc->GetText(306, NULL).c_str(), count);
+      }
+      line1->SetText(text);
+    }
+  }
+  shownDifficulty = odyssey->difficulty;
+  if (shade) shade->SetVisible(false);
+  if (odyssey->difficulty != -1) path->SetProgress(odyssey->reached[odyssey->difficulty], unknown201);
+  listHeight = path->GetWidth();
+  int x = -width / 2;
+  if (odyssey->difficulty != -1) {
+    int reached = odyssey->reached[odyssey->difficulty];
+    if (reached >= 2) {
+      int step = path->scroller->spacing;
+      x += step - reached * step;
+    }
+    if (odyssey->state > 1) x = -listHeight;
+  }
+  list->SetPosition(x, 0);
+  Slide(0);
+  AddItems();
 }

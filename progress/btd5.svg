@@ -10,22 +10,22 @@
 <rect x="0.5" y="0.5" width="859" height="571" rx="8" class="bg"/>
 <text x="20" y="30" class="h" text-anchor="start">Bloons TD 5 (Android 4.8)</text>
 <text x="840" y="34" class="big" text-anchor="end">81.2%</text>
-<g><title></title><rect x="20" y="46" width="820" height="20" rx="3" class="track"/><rect x="20.0" y="46" width="506.9" height="20" rx="2" class="m"/><rect x="528.9" y="46" width="154.8" height="20" rx="2" class="s"/><rect x="685.7" y="46" width="73.2" height="20" rx="2" class="r"/></g>
-<text x="20" y="85" class="n" text-anchor="start">13,110 of 14,339 functions and 4.57 MB of 5.64 MB match byte for byte</text>
+<g><title></title><rect x="20" y="46" width="820" height="20" rx="3" class="track"/><rect x="20.0" y="46" width="506.9" height="20" rx="2" class="m"/><rect x="528.9" y="46" width="154.8" height="20" rx="2" class="s"/><rect x="685.7" y="46" width="73.5" height="20" rx="2" class="r"/></g>
+<text x="20" y="85" class="n" text-anchor="start">13,113 of 14,339 functions and 4.58 MB of 5.64 MB match byte for byte</text>
 <rect x="20" y="97" width="10" height="10" rx="2" class="m"/>
 <text x="35" y="106" class="" text-anchor="start">Matched 62.1%</text>
 <rect x="135.6" y="97" width="10" height="10" rx="2" class="s"/>
 <text x="150.6" y="106" class="" text-anchor="start">Start-up code (mostly name lists) 19.1%</text>
 <rect x="412.4" y="97" width="10" height="10" rx="2" class="r"/>
-<text x="427.4" y="106" class="" text-anchor="start">Close, not exact: 205 functions, 9.2%</text>
+<text x="427.4" y="106" class="" text-anchor="start">Close, not exact: 206 functions, 9.2%</text>
 <rect x="676.8" y="97" width="10" height="10" rx="2" class="track"/>
 <text x="691.8" y="106" class="" text-anchor="start">Left</text>
 <text x="20" y="132" class="" text-anchor="start">By area (start-up code not included)</text>
 <text x="840" y="132" class="" text-anchor="end">matched functions</text>
 <text x="20" y="153" class="n" text-anchor="start">Game and map screens</text>
-<g><title>Game and map screens: 578 KB of 855 KB</title><rect x="205" y="143" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="143" width="295.4" height="12" rx="2" class="m"/></g>
+<g><title>Game and map screens: 579 KB of 855 KB</title><rect x="205" y="143" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="143" width="295.6" height="12" rx="2" class="m"/></g>
 <text x="702" y="153" class="n" text-anchor="end">67.6%</text>
-<text x="840" y="153" class="" text-anchor="end">1,637 / 1,897</text>
+<text x="840" y="153" class="" text-anchor="end">1,640 / 1,897</text>
 <text x="20" y="174" class="n" text-anchor="start">Projectiles, engine, app</text>
 <g><title>Projectiles, engine, app: 749 KB of 815 KB</title><rect x="205" y="164" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="164" width="402.7" height="12" rx="2" class="m"/></g>
 <text x="702" y="174" class="n" text-anchor="end">92.0%</text>
