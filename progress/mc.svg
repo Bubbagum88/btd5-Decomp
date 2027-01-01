@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="341" viewBox="0 0 860 341" role="img">
+<style>
+ text{font-family:system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#52514e;font-size:12px}
+ .bg{fill:#fcfcfb;stroke:#e4e3df}.h{fill:#0b0b0b;font-size:15px;font-weight:600}.big{fill:#0b0b0b;font-size:26px;font-weight:700}
+ .n{fill:#0b0b0b}.track{fill:#e9e8e4}.grid{stroke:#e4e3df;stroke-width:1}
+ .m{fill:#2a78d6}.s{fill:#1baf7a}.r{fill:#eda100}.l1{stroke:#2a78d6}.l2{stroke:#1baf7a}
+ @media (prefers-color-scheme:dark){text{fill:#c3c2b7}.bg{fill:#1a1a19;stroke:#33332f}.h,.big,.n{fill:#fff}
+  .track{fill:#33332f}.grid{stroke:#33332f}.m{fill:#3987e5}.s{fill:#199e70}.r{fill:#c98500}.l1{stroke:#3987e5}.l2{stroke:#199e70}}
+</style>
+<rect x="0.5" y="0.5" width="859" height="340" rx="8" class="bg"/>
+<text x="20" y="30" class="h" text-anchor="start">Bloons Monkey City (Android 1.13)</text>
+<text x="840" y="34" class="big" text-anchor="end">45.9%</text>
+<g><title></title><rect x="20" y="46" width="820" height="20" rx="3" class="track"/><rect x="20.0" y="46" width="112.2" height="20" rx="2" class="m"/><rect x="134.2" y="46" width="260.0" height="20" rx="2" class="s"/><rect x="396.2" y="46" width="11.3" height="20" rx="2" class="r"/></g>
+<text x="20" y="85" class="n" text-anchor="start">9,786 of 23,204 functions and 5.28 MB of 11.51 MB match byte for byte</text>
+<rect x="20" y="97" width="10" height="10" rx="2" class="m"/>
+<text x="35" y="106" class="" text-anchor="start">Matched 13.9%</text>
+<rect x="135.6" y="97" width="10" height="10" rx="2" class="s"/>
+<text x="150.6" y="106" class="" text-anchor="start">Start-up code (mostly name lists) 31.9%</text>
+<rect x="412.4" y="97" width="10" height="10" rx="2" class="r"/>
+<text x="427.4" y="106" class="" text-anchor="start">Close, not exact: 93 functions, 1.6%</text>
+<rect x="670.6" y="97" width="10" height="10" rx="2" class="track"/>
+<text x="685.6" y="106" class="" text-anchor="start">Left</text>
+<text x="20" y="132" class="" text-anchor="start">By area (start-up code not included)</text>
+<text x="840" y="132" class="" text-anchor="end">matched functions</text>
+<text x="20" y="153" class="n" text-anchor="start">Engine (NewFramework)</text>
+<g><title>Engine (NewFramework): 463 KB of 1.71 MB</title><rect x="205" y="143" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="143" width="117.3" height="12" rx="2" class="m"/></g>
+<text x="702" y="153" class="n" text-anchor="end">27.1%</text>
+<text x="840" y="153" class="" text-anchor="end">2,476 / 6,039</text>
+<text x="20" y="174" class="n" text-anchor="start">UI &amp; screens</text>
+<g><title>UI &amp; screens: 16 KB of 1.62 MB</title><rect x="205" y="164" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="164" width="2.4" height="12" rx="2" class="m"/></g>
+<text x="702" y="174" class="n" text-anchor="end">1.0%</text>
+<text x="840" y="174" class="" text-anchor="end">58 / 3,643</text>
+<text x="20" y="195" class="n" text-anchor="start">Class not known yet</text>
+<g><title>Class not known yet: 0 KB of 1.07 MB</title><rect x="205" y="185" width="440" height="12" rx="3" class="track"/></g>
+<text x="702" y="195" class="n" text-anchor="end">0.0%</text>
+<text x="840" y="195" class="" text-anchor="end">0 / 1,106</text>
+<text x="20" y="216" class="n" text-anchor="start">Towers &amp; weapons</text>
+<g><title>Towers &amp; weapons: 290 KB of 959 KB</title><rect x="205" y="206" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="206" width="131.0" height="12" rx="2" class="m"/></g>
+<text x="702" y="216" class="n" text-anchor="end">30.2%</text>
+<text x="840" y="216" class="" text-anchor="end">859 / 2,223</text>
+<text x="20" y="237" class="n" text-anchor="start">Game core</text>
+<g><title>Game core: 222 KB of 897 KB</title><rect x="205" y="227" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="227" width="107.0" height="12" rx="2" class="m"/></g>
+<text x="702" y="237" class="n" text-anchor="end">24.8%</text>
+<text x="840" y="237" class="" text-anchor="end">566 / 1,862</text>
+<text x="20" y="258" class="n" text-anchor="start">Boost and std templates</text>
+<g><title>Boost and std templates: 400 KB of 857 KB</title><rect x="205" y="248" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="248" width="203.6" height="12" rx="2" class="m"/></g>
+<text x="702" y="258" class="n" text-anchor="end">46.7%</text>
+<text x="840" y="258" class="" text-anchor="end">1,756 / 3,268</text>
+<text x="20" y="279" class="n" text-anchor="start">Profile, events &amp; economy</text>
+<g><title>Profile, events &amp; economy: 129 KB of 360 KB</title><rect x="205" y="269" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="269" width="155.4" height="12" rx="2" class="m"/></g>
+<text x="702" y="279" class="n" text-anchor="end">35.8%</text>
+<text x="840" y="279" class="" text-anchor="end">151 / 618</text>
+<text x="20" y="300" class="n" text-anchor="start">Bloons &amp; rounds</text>
+<g><title>Bloons &amp; rounds: 80 KB of 295 KB</title><rect x="205" y="290" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="290" width="116.9" height="12" rx="2" class="m"/></g>
+<text x="702" y="300" class="n" text-anchor="end">27.0%</text>
+<text x="840" y="300" class="" text-anchor="end">327 / 686</text>
+<text x="20" y="321" class="n" text-anchor="start">Co-op &amp; network</text>
+<g><title>Co-op &amp; network: 3 KB of 72 KB</title><rect x="205" y="311" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="311" width="17.4" height="12" rx="2" class="m"/></g>
+<text x="702" y="321" class="n" text-anchor="end">4.4%</text>
+<text x="840" y="321" class="" text-anchor="end">10 / 176</text>
+</svg>

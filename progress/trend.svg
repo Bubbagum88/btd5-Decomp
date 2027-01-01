@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="260" viewBox="0 0 860 260" role="img">
+<style>
+ text{font-family:system-ui,-apple-system,Segoe UI,Helvetica,Arial,sans-serif;fill:#52514e;font-size:12px}
+ .bg{fill:#fcfcfb;stroke:#e4e3df}.h{fill:#0b0b0b;font-size:15px;font-weight:600}.big{fill:#0b0b0b;font-size:26px;font-weight:700}
+ .n{fill:#0b0b0b}.track{fill:#e9e8e4}.grid{stroke:#e4e3df;stroke-width:1}
+ .m{fill:#2a78d6}.s{fill:#1baf7a}.r{fill:#eda100}.l1{stroke:#2a78d6}.l2{stroke:#1baf7a}
+ @media (prefers-color-scheme:dark){text{fill:#c3c2b7}.bg{fill:#1a1a19;stroke:#33332f}.h,.big,.n{fill:#fff}
+  .track{fill:#33332f}.grid{stroke:#33332f}.m{fill:#3987e5}.s{fill:#199e70}.r{fill:#c98500}.l1{stroke:#3987e5}.l2{stroke:#199e70}}
+</style>
+<rect x="0.5" y="0.5" width="859" height="259" rx="8" class="bg"/>
+<text x="20" y="28" class="h" text-anchor="start">Code bytes matched over time (start-up code included)</text>
+<line x1="52" x2="730" y1="230.0" y2="230.0" class="grid"/>
+<text x="46" y="234" class="" text-anchor="end">0%</text>
+<line x1="52" x2="730" y1="184.0" y2="184.0" class="grid"/>
+<text x="46" y="188" class="" text-anchor="end">25%</text>
+<line x1="52" x2="730" y1="138.0" y2="138.0" class="grid"/>
+<text x="46" y="142" class="" text-anchor="end">50%</text>
+<line x1="52" x2="730" y1="92.0" y2="92.0" class="grid"/>
+<text x="46" y="96" class="" text-anchor="end">75%</text>
+<line x1="52" x2="730" y1="46.0" y2="46.0" class="grid"/>
+<text x="46" y="50" class="" text-anchor="end">100%</text>
+<polyline points="52.0,225.7 712.7,166.0 712.9,115.9 716.1,100.5 721.0,93.7 723.3,88.4 724.8,83.9 725.4,83.4 727.7,82.6 728.0,82.3 729.9,81.8 730.0,81.8 730.0,81.8" fill="none" stroke-width="2" stroke-linejoin="round" class="l1"/>
+<polyline points="624.4,225.6 712.7,156.0 712.9,146.5 721.0,146.4 723.3,145.8 724.8,145.7 729.9,145.6 730.0,145.6" fill="none" stroke-width="2" stroke-linejoin="round" class="l2"/>
+<text x="738" y="85.7654" class="n" text-anchor="start">BTD5 80.6%</text>
+<text x="738" y="149.583" class="n" text-anchor="start">Monkey City 45.9%</text>
+<text x="52" y="250" class="" text-anchor="start">2026-12-13 07:19 UTC</text>
+<text x="730" y="250" class="" text-anchor="end">2027-01-01 03:29 UTC</text>
+</svg>

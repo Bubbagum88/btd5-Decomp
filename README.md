@@ -10,6 +10,24 @@ is a 1:1 (byte-matching) decomp.
 | Bloons TD 5 (Android 4.8) | [`btd5/`](btd5/README.md) | ![total](btd5/docs/progress/badge-total.svg) ![named code](btd5/docs/progress/badge-named.svg) ![documented](btd5/docs/progress/badge-documented.svg) |
 | Bloons Monkey City (Android 1.13) | [`monkey-city/`](monkey-city/README.md) | ![total](monkey-city/docs/progress/badge-total.svg) ![named code](monkey-city/docs/progress/badge-named.svg) |
 
+<!-- matched:start -->
+## Byte-matching progress
+
+Code that compiles to the same bytes as the original game. Written by `python3 -I tools/progress.py matched` (last change 2027-01-01); history in [`progress/history.csv`](progress/history.csv).
+
+| Game | Bytes matched | Functions matched | Without start-up code | Close, not exact | Third-party code rebuilt |
+|---|---|---|---|---|---|
+| Bloons TD 5 (Android 4.8) | **80.6%** (4.54 MB of 5.64 MB) | 13,080 of 14,339 | 76.0% | 202 | 98.1% |
+| Bloons Monkey City (Android 1.13) | **45.9%** (5.28 MB of 11.51 MB) | 9,786 of 23,204 | 20.5% | 93 | 50.4% |
+
+![Bloons TD 5 (Android 4.8) progress by area](progress/btd5.svg)
+
+![Bloons Monkey City (Android 1.13) progress by area](progress/mc.svg)
+
+![Matched code over time](progress/trend.svg)
+
+<!-- matched:end -->
+
 ## Layout
 
 | Folder | Purpose |
