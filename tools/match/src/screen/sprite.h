@@ -112,11 +112,14 @@ public:
 #define V(n) virtual void sprite##n();
   V(48) V(49) V(50) V(51) V(52) V(53) V(54) V(55)
   virtual void SetAllColours(const CColour &c, int channels);  // slot 56, name is a guess
-  V(57) V(58)
+  V(57)
+  virtual void SetRGBA(int r, int g, int b, int a, int channels);  // slot 58, name is a guess
 #undef V
   virtual void SetColour(const CColour &c, int channels);  // slot 59, what the number means isn't traced
 #define V(n) virtual void sprite##n();
-  V(60) V(61) V(62)
+  V(60)
+  virtual void SetRGB(int r, int g, int b, int channels);  // slot 61, name is a guess
+  V(62)
   virtual void SetAlpha(float alpha, int channels);  // slot 63
   virtual void SetAlpha(unsigned char alpha, int channels);  // slot 64
   V(65) V(66)

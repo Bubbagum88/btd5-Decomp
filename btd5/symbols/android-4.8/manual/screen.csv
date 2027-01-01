@@ -376,3 +376,5 @@ addr,name,level
 0x39f39c,CGameSystemPointers::Setup,documented
 0x4f1644,CMapSelectItem::SetCrucible,documented
 0x4f1c9c,CMapSelectItem::SetMixNMatch,documented
+0x4ee9f8,CMapSelectItem::UpdateCollectibleTime,documented
+0x4eedbc,CMapSelectItem::SetLocked,documented
