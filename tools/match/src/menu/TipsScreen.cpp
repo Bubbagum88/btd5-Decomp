@@ -1,6 +1,10 @@
 // BTD5
 // NEAR 0x5e6f78 _ZN11CTipsScreenC2EP19CGameSystemPointers
 // NEAR 0x5e86c0 _ZN11CTipsScreen9ChooseTipEj
+// MATCH 0x5e7048 _ZN11CTipsScreenD2Ev
+// MATCH 0x5e704c _ZThn392_N11CTipsScreenD1Ev
+// MATCH 0x5e7054 _ZN11CTipsScreenD0Ev
+// MATCH 0x5e706c _ZThn392_N11CTipsScreenD0Ev
 // MATCH 0x5e90dc _ZN11CTipsScreen11CreateArrowE4Vec2S0_
 // MATCH 0x5e9470 _ZN11CTipsScreen6UpdateERKf
 // MATCH 0x5e939c _ZN11CTipsScreen7DismissEv
@@ -44,6 +48,8 @@ public:
 class CTipsScreen : public CPopupScreenBase {
 public:
   CTipsScreen(CGameSystemPointers *s);  // 0x5e6f78
+  virtual ~CTipsScreen();
+  virtual void OnButton(CBaseButton *button, const SButtonEvent &event);  // only so that the class is not abstract
   virtual void Init(IScreenData *data);
   virtual void Uninit();
   virtual void OnBack();
@@ -120,6 +126,8 @@ void CTipsScreen::CreateArrow(Vec2 at, Vec2 direction) {
   arrow->SetAnchors(2, 0);
   arrow->SetAngle(ToAngle(arrowDirection));
 }
+
+CTipsScreen::~CTipsScreen() {}
 
 void CTipsScreen::Uninit() {
   CPopupScreenBase::Uninit();
