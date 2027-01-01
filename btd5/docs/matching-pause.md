@@ -27,7 +27,9 @@ original's), `Init` 0x5e25f0 (same size but 4 bytes: where the lock condition of
 - `0x5b7174` (name is ours) hides the screen, and the buy pop-up inside it, when the mode at +0x410 is 2.
 - `Update` (`0x5b4ff4`) pulses the four glows with `(sin(2t) + 1) / 2`. The next hint comes after 3.5 s. It scrolls there by itself (`0x5b5268`), at 5 times the remaining distance per second.
 - `Uninit` (`0x5b5348`) goes on by the mode: 1 opens the special agent screen, 2 continues the game after a loss, 3 and above go back with a transition over the game screen. Mode 0 does nothing.
-- Not written yet: `Init` (`0x5b1d98`), `OnButton` (`0x5b5674`) and what follows it up to `0x5b7018`.
+- `OnButton` (`0x5b5674`): closing deletes the saved game (not in modes 5 and 6 of the map field at +0x78) and saves the profile. "Continue" costs 500 Monkey Money, an "Extreme Map Retry" costs 50. Without enough money the buy pop-up offers to get more. "Advert" deletes the save and sets the screen's mode to 1.
+- Leaving a Bloonvasion game (mode 6) opens the track selection. It is told whether the prize for the reached round is above the profile's value at +0x5b4.
+- Not written yet: `Init` (`0x5b1d98`).
 
 ## Map select item (`tools/match/src/screen/MapSelectItem.cpp`)
 

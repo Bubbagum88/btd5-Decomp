@@ -666,3 +666,9 @@ addr,name,level
 0x5b7238,CGameOverScreen::OnChildScreen,documented
 0x6c3018,CSpecialAgentScreen::Init,documented
 0x6cb51c,CSpecialtiesScreen::Init,documented
+0x5b5674,CGameOverScreen::OnButton,documented
+0x5b6238,CGameOverScreen::ShowTrackSelect,documented
+0x5b6478,CGameOverScreen::ShowMainMenu,documented
+0x5b6574,CGameOverScreen::ShowContinuePopup,documented
+0x5b6bd4,CGameOverScreen::ShowRetryPopup,documented
+0x5b6e34,CGameOverScreen::ShowNoMoney,documented
