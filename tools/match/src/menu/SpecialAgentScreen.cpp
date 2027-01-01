@@ -1,6 +1,6 @@
 // CSpecialAgentScreen: the special agents' hut, a deck of cards that agents are hired from. The class name is in the
-// binary, member names are ours. Init (0x6c3018) and CreateAgents (0x6c38d4)
-// aren't written. OnTap (0x6c509c) is NEAR: the same instructions in another order.
+// binary, member names are ours. CreateAgents (0x6c38d4)
+// isn't written. Init is NEAR: 4 bytes short, and the stack slots differ. OnTap (0x6c509c) is NEAR: the same instructions in another order.
 // MATCH 0x6c11e8 _GLOBAL__sub_I_SpecialAgentScreen.cpp
 // MATCH 0x6c1ea4 _ZN19CSpecialAgentScreenD2Ev
 // MATCH 0x6c1ff4 _ZThn392_N19CSpecialAgentScreenD1Ev
@@ -16,6 +16,7 @@
 // MATCH 0x6c26c8 _ZN19CSpecialAgentScreen10TurnMiddleEv
 // MATCH 0x6c26e0 _ZN19CSpecialAgentScreen3BuyEv
 // MATCH 0x6c2ae4 _ZN19CSpecialAgentScreen12RefreshMoneyEv
+// NEAR  0x6c3018 _ZN19CSpecialAgentScreen4InitEP11IScreenData
 // MATCH 0x6c2d48 _ZN19CSpecialAgentScreen4DrawEv
 // MATCH 0x6c2db0 _ZN19CSpecialAgentScreen10LoadAssetsEv
 // MATCH 0x6c4bb4 _ZN19CSpecialAgentScreen11UpdateInputERKf
@@ -60,6 +61,9 @@ class CMonkeyMoneyUpdated : public IEvent {
 public:
   CMonkeyMoneyUpdated(const unsigned long &m) : money(m) {}
   unsigned long money;
+};
+struct SSpecialAgentScreenData : public IScreenData {
+  bool unknown8;
 };
 class CGameScreen : public CBaseScreen {
 public:
@@ -114,8 +118,10 @@ public:
   }
   void NotEnoughMoney(int unused) { ShowNotEnoughMoney(this, 0, true); }  // 0x6c241c
   void TurnMiddle();                               // 0x6c26c8, name is a guess
+  void CreateAgents();                             // 0x6c38d4
 
-  void *unknown428, *unknown430;
+  void *unknown428;
+  bool noHelpRow;                                  // +0x430, from the data, name is a guess
   CBasePositionableObject board;                   // +0x438, name is a guess
   CBasePositionableObject *unknown500;             // +0x500
   CDeck *agents;                                   // +0x508
@@ -127,13 +133,49 @@ public:
   CSpriteButton *helpButton;                       // +0x548
   void *unknown550;
   int pending;                                     // +0x558, 1 = nothing to do, 2 = hire
-  CSprite *mark;                                   // +0x560, name is a guess
+  CCompoundSprite *mark;                           // +0x560, the glow behind an agent, name is a guess
   CPlayerCurrencyButton *money;                    // +0x568
   bool ignoreTap;                                  // +0x570
   bool hired;                                      // +0x571
 };
 
 CSpecialAgentScreen::~CSpecialAgentScreen() {}
+
+void CSpecialAgentScreen::Init(IScreenData *data) {
+  CPopupScreenBase::Init(data);
+  priceFont = fonts->GetFont("oetztype_24");
+  textFont = fonts->GetFont("oetztype_24_black_stroke");
+  CObserver<CMonkeyMoneyUpdated>::Observe(systems->events);
+  CObserver<CTowerPurchaseAgentEvent>::Observe(systems->events);
+  CGameScreen *game = static_cast<CGameScreen *>(screens->Find("GameScreen"));
+  if (game) reinterpret_cast<bool *>(game)[0x7dc] = true;
+  if (!systems->profile->HasViewedScreenHelp(name)) waitsForHelp = true;
+  unknown1fc = true;
+  unknown1fd = true;
+  AddCornerBehind("newshared", "newshared_vines", 0, 1, 1, 0);
+  AddCornerBehind("newshared", "newshared_vines", 1, 1, 1, 1);
+  AddCornerBehind("special_agent_hut", "front_desk", 2, 1, 1, 0);
+  AddCornerBehind("special_agent_hut", "front_desk", 3, 1, 1, 1);
+  unknown500 = new CBasePositionableObject;
+  unknown500->MoveTo(Vec2(0, 0));
+  AddOnTop(unknown500, 0, true, 1);
+  SetTitle(62);
+  AddCloseButton(0, "");
+  std::string folder = "Assets/JSON/ScreenDefinitions/MapSelectScreen/";
+  mark = new CCompoundSprite(Vec2(), textures->GetCompoundSprite(folder, "unlock_rotating_glow_compoundsprite.json", true), 0);
+  mark->timeline->Loop(false);
+  mark->visible = true;
+  if (data) {
+    noHelpRow = static_cast<SSpecialAgentScreenData *>(data)->unknown8;
+    if (noHelpRow) flags |= 0xc;
+  }
+  bool canBuy = reinterpret_cast<const bool *>(systems->store)[0x2c];
+  money = AddMoneyButton(this, canBuy, "MonkeyMoney", true);
+  CreateAgents();
+  helpButton = AddHelpButton(this, "Info");
+  helpButton->visible = true;
+  helpButton->SetDisabled(false);
+}
 
 void CSpecialAgentScreen::ShowHelp(int unused) {
   if (money) money->ShowPlus(false);
