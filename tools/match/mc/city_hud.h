@@ -163,6 +163,17 @@ class CCloseScreensEvent : public IEvent {
 public:
   virtual ~CCloseScreensEvent() {}
 };
+class CCloseFriendCityEvent : public IEvent {
+public:
+  virtual ~CCloseFriendCityEvent() {}
+};
+class __attribute__((visibility("default"))) CCityScreen : public CBaseScreen {
+public:
+  virtual void vf2();  // not here, so the type info is imported
+  char pad[0x8d4 - sizeof(CBaseScreen)];
+  bool unknown8d4;  // +0x8d4
+};
+boost::shared_ptr<SPanelData> MakeMenuPanelData(BattleSystems *systems);  // 0x9da1e0, name guessed
 extern __attribute__((visibility("hidden"))) bool g_hudHidden;  // 0x165cc58, name guessed
 struct SMonkeyKnowledgeTutorialPanelData : SPanelData {
   SMonkeyKnowledgeTutorialPanelData() {}
@@ -322,6 +333,8 @@ public:
   void Input(const float &dt);  // 0x8c12f8
   char pad0[0x138];
   bool pressed;  // +0x138
+  char pad139[0xcb];
+  bool open;     // +0x204
   void SetShown(int unknown, bool shown);  // 0x8c06a4
 };
 class CCityTutorialButton {  // +0x470, name guessed
@@ -471,7 +484,7 @@ public:
   virtual void vf45(); virtual void vf46(); virtual void vf47(); virtual void vf48(); virtual void vf49();
   virtual void Input(const float &dt);  // slot 50
   virtual void SetValue(int value);  // slot 51
-  virtual void vf52();
+  virtual void Close();  // slot 52
   virtual bool IsOpen();     // slot 53
   virtual bool IsOpening();  // slot 54
   virtual void vf55();
@@ -512,6 +525,7 @@ class CCityHud : public CBloonsBaseScreen {
 public:
   virtual void vf2();
   virtual void Input(const float &dt);
+  virtual void OnBackPressed();  // slot 10, name guessed
   virtual void Uninit();
   virtual void Draw();
   void SetCounter(const SHudValueEvent *e);     // 0xa9728c
