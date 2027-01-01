@@ -6,6 +6,9 @@
 #include "game_event.h"
 #include <boost/make_shared.hpp>
 #include <deque>
+#include <boost/function.hpp>
+#include <vector>
+#include "bloon_manager.h"
 
 struct SideMenuController {};
 #define SIDE_MENU_CONTROLLER(Name, size, ...)    \
@@ -119,6 +122,40 @@ struct SHudListEvent {
   int value;  // +0xc
 };
 
+struct SSpriteInfo;
+struct SNotificationPopupData : IScreenData {  // as CGameScreen makes it
+  std::string title, text;      // +0x8
+  SSpriteInfo *icon;            // +0x38
+  float scale;                  // +0x40
+  boost::function<void()> done;  // +0x48
+};
+struct SNotificationEvent {
+  char pad0[8];
+  SNotificationPopupData data;  // +8
+};
+struct SNameEvent {
+  char pad0[8];
+  std::string name;  // +8
+  std::string Name() const { return name; }
+};
+
+struct SPanelData {
+  virtual ~SPanelData() {}
+};
+struct SMonkeyKnowledgeTutorialPanelData : SPanelData {
+  SMonkeyKnowledgeTutorialPanelData() {}
+  char body[8];
+};
+class CPanelInitEvent : public IEvent {
+public:
+  CPanelInitEvent(int p, boost::shared_ptr<SPanelData> d)
+      : panel(p), data(d), unknown20(false), unknown21(false) {}
+  virtual ~CPanelInitEvent() {}
+  int panel;  // +8
+  boost::shared_ptr<SPanelData> data;
+  bool unknown20, unknown21;
+};
+
 class CHudPart {  // a widget tree, torn down through slot 9
 public:
   virtual ~CHudPart();
@@ -206,10 +243,10 @@ struct SSideMenuKindEvent {
   int kind;     // +8
   bool sticky;  // +0xc
 };
-class CCloseMenusEvent : public IEvent {  // name is ours
+class CMonkeyAdvisorDisplayEvent : public IEvent {
 public:
-  CCloseMenusEvent(bool unknown, int kind) : unknown(unknown), kind(kind) {}
-  virtual ~CCloseMenusEvent() {}
+  CMonkeyAdvisorDisplayEvent(bool unknown, int kind) : unknown(unknown), kind(kind) {}
+  virtual ~CMonkeyAdvisorDisplayEvent() {}
   bool unknown;  // +8
   int kind;      // +0xc
 };
@@ -244,5 +281,8 @@ public:
   void ShowClosedMenu();                                // 0xa996f0
   void ToggleSideMenu(const SSideMenuKindEvent *e);     // 0xa96cb4
   void ChangeList(const SHudListEvent *e);              // 0xa99894
+  void ShowNotification(SNotificationEvent *e);         // 0xa9c304
+  void SetName(const SNameEvent *e);                    // 0xa9eb84
+  void ShowKnowledgeTutorial();                         // 0xa9c48c
   template <class T> T &At(unsigned at) { return *reinterpret_cast<T *>(reinterpret_cast<char *>(this) + at); }
 };

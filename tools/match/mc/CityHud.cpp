@@ -7,6 +7,9 @@
 // MATCH 0xa996f0 _ZN8CCityHud14ShowClosedMenuEv
 // MATCH 0xa99894 _ZN8CCityHud10ChangeListEPK13SHudListEvent
 // MATCH 0xa96cb4 _ZN8CCityHud14ToggleSideMenuEPK18SSideMenuKindEvent
+// MATCH 0xa9c304 _ZN8CCityHud16ShowNotificationEP18SNotificationEvent
+// MATCH 0xa9eb84 _ZN8CCityHud7SetNameEPK10SNameEvent
+// MATCH 0xa9c48c _ZN8CCityHud21ShowKnowledgeTutorialEv
 // MATCH 0xa913a0 _ZN8CCityHud6UninitEv
 // MATCH 0xa91438 _ZN8CCityHud4DrawEv
 // MATCH 0xa9728c _ZN8CCityHud10SetCounterEPK14SHudValueEvent
@@ -25,6 +28,8 @@
 // MATCH 0xaa2264 _ZNSt6__ndk114__split_bufferIPiNS_9allocatorIS1_EEE10push_frontEOS1_
 // MATCH 0xaa23f4 _ZNSt6__ndk114__split_bufferIPiRNS_9allocatorIS1_EEE9push_backEOS1_
 // MATCH 0xaa2584 _ZNSt6__ndk114__split_bufferIPiRNS_9allocatorIS1_EEE10push_frontERKS1_
+// MATCH 0xa9fb8c _ZN22SNotificationPopupDataC2ERKS_
+// MATCH 0xaa2b4c _ZNSt6__ndk16vectorI22SNotificationPopupDataNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
 #include "city_hud.h"
 
 #define SIDE_MENU At<CSideMenu *>(0x480)
@@ -174,6 +179,24 @@ void CCityHud::ToggleSideMenu(const SSideMenuKindEvent *e) {
     bool sticky = e->sticky;
     for (int i = 0; i != 54; ++i)
       if (At<CHudCounter **>(0x5d8)[i]->IsOpen()) events->Send(new CPanelShowEvent(i, 2));
-    if (sticky) systems->events->Send(new CCloseMenusEvent(false, 2));
+    if (sticky) systems->events->Send(new CMonkeyAdvisorDisplayEvent(false, 2));
   }
+}
+
+void CCityHud::ShowNotification(SNotificationEvent *e) {
+  std::vector<SNotificationPopupData> &waiting = At<std::vector<SNotificationPopupData> >(0x578);
+  SNotificationPopupData *data = &e->data;
+  if (!waiting.empty() || Find("NotificationPopup"))
+    waiting.push_back(*data);
+  else
+    Open(CreateScreen("NotificationPopup", GetScreenSize().device, systems), data, ScreenChange(0), -3);
+}
+
+void CCityHud::SetName(const SNameEvent *e) {
+  std::string name = e->Name();
+  At<std::string>(0x558) = name;
+}
+
+void CCityHud::ShowKnowledgeTutorial() {
+  events->Send(new CPanelInitEvent(49, boost::make_shared<SMonkeyKnowledgeTutorialPanelData>()));
 }
