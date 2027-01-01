@@ -1,4 +1,5 @@
 // BTD5
+// NEAR 0x4edd54 _ZN14CMapSelectItem17CreateCollectibleEv
 // MATCH 0x4ee7ec _ZN14CMapSelectItemD2Ev
 // NEAR 0x4edbc8 _ZN14CMapSelectItem10SetMasteryEi
 // MATCH 0x4f03e0 _ZN14CMapSelectItem9ShakeLockERKf
@@ -40,6 +41,7 @@
 #include "../constants/link_names.h"
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 #include "track_selection.h"
+#include "particles.h"
 
 // A thing that can be started and stopped. The class isn't traced.
 class CMarkEffect {
@@ -73,6 +75,8 @@ struct SHuntButton {
 
 class CPlayerProfileV1 {
 public:
+  bool GivesCollectibles(const std::string &track);   // 0x4a8928, name is a guess
+  bool HasHunt(const std::string &track);             // 0x4a9194, name is a guess
   bool HasViewedScreenHelp(const std::string &id) const;  // 0x475d20
   char pad0[0x508];
   long collectibleStart, collectibleEnd;                  // +0x508, seconds, names are guesses
@@ -114,13 +118,13 @@ struct SMapItemParts : public CBaseScrollerItem {
   CSprite *lockSprite;                             // +0x248
   CSprite *unknown250;
   CSprite *medalBar;                               // +0x258
-  char pad260[8];
+  CBasePositionableObject *markParent;              // +0x260
   CMarkEffect *firstEffect, *secondEffect;         // +0x268
   CSprite *firstMark, *secondMark;                 // +0x278
   CTextObject *collectibleLabel;                   // +0x288
-  char pad290[0x298 - 0x290];
+  SSpriteInfo *collectibleIcon;                    // +0x290
   int collectibleTransition;                       // +0x298
-  char pad29c[0x2b8 - 0x29c];
+  std::string huntName;                            // +0x2a0, the file of the hunt's picture, name is a guess
   CMarkEffect *huntEffect;                         // +0x2b8
   CSprite *huntSprite;                             // +0x2c0
   SHuntButton *huntButton;                         // +0x2c8
@@ -141,7 +145,8 @@ struct SMapItemParts : public CBaseScrollerItem {
   std::string trackName;                           // +0x380, name is a guess
   char pad398[0x44c - 0x398];
   bool locked;                                     // +0x44c
-  char pad44d[5];
+  char pad44d[3];
+  bool hasCollectible, hasHunt;                    // +0x450, names are guesses
   bool timedCollectible;                           // +0x452, name is a guess
   bool hasTeam, hasPreferred;                      // +0x453, names are guesses
   char pad455[0x4b0 - 0x455];
@@ -165,6 +170,7 @@ struct SMapItemParts : public CBaseScrollerItem {
     if (v > high) return high;
     return v;
   }
+  CGameSystemPointers *systems2() const { return reinterpret_cast<CGameSystemPointers *>(systems); }
   void Remember(const int &set) { shownMedalSet = set; }
   void HideOne(int i) {
     if (medals[shownMedalSet][i]) medals[shownMedalSet][i]->visible = false;
@@ -511,5 +517,86 @@ void CMapSelectItem::SetMixNMatch(const SMixNMatchInfo *info, bool done) {
   } else {
     text->SetText(StringHelper::Format(PARTS()->systems->loc->GetText(0xca1, 0),
                                        PARTS()->systems->mixNMatch->GetTimeText("cycle").c_str()));
+  }
+}
+
+static inline float Half(float v) { return v * 0.5f; }
+static inline float From(float by, float of) { return of - by; }
+static inline float Add(float a, float b) { return a + b; }
+static inline Vec2 Place(float w, float sw, float h, float sh) {
+  float a = w * 0.5f, b = sw / -3.0f, c = h * -0.5f, d = sh / 3.0f;
+  return Vec2(Add(a, b), Add(d, c));
+}
+
+void CMapSelectItem::CreateCollectible() {
+  CTextureManager *textures = PARTS()->systems2()->textures;
+  bool gives = PARTS()->systems->profile->GivesCollectibles(PARTS()->trackName);
+  if (gives && !PARTS()->hasCollectible) {
+    CPoppingObject *first = new CPoppingObject(PARTS()->systems2(), 0, 6, 1, 0.2f);
+    PARTS()->firstEffect = (CMarkEffect *)first;
+    first->SetParent(PARTS()->markParent);
+    PARTS()->secondMark = new CCompoundSprite(
+        Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/UILayout/", "spinning_flare.json", true), 0);
+    static_cast<CCompoundSprite *>(PARTS()->secondMark)->timeline->Loop(false);
+    PARTS()->secondMark->SetParent((CBasePositionableObject *)PARTS()->firstEffect);
+    PARTS()->secondMark->visible = false;
+    PARTS()->secondMark->SetScale(0.65f, 0.65f);
+    CSprite *icon = new CSprite(Vec2(0, 0), PARTS()->collectibleIcon, false);
+    PARTS()->firstMark = icon;
+    icon->SetParent((CBasePositionableObject *)PARTS()->firstEffect);
+    PARTS()->firstMark->visible = false;
+    float x = Half(PARTS()->animation->GetScaledWidth()) - PARTS()->firstMark->GetScaledWidth() / 3.0f;
+    float y = From(Half(PARTS()->animation->GetScaledHeight()), PARTS()->firstMark->GetScaledHeight() / 3.0f);
+    ((CBasePositionableObject *)PARTS()->firstEffect)->SetPosition(Vec2(x, y));
+    CPoppingObject *second = new CPoppingObject(PARTS()->systems2(), 0, 6, 1, 0.2f);
+    PARTS()->secondEffect = (CMarkEffect *)second;
+    second->SetParent(PARTS()->markParent);
+    ((CBasePositionableObject *)PARTS()->secondEffect)->SetPosition(Vec2(0, y + 20.0f));
+    boost::shared_ptr<CFont> font = PARTS()->systems2()->fonts->Get("oetztype_20_black_stroke");
+    PARTS()->collectibleLabel = new CTextObject(Vec2(0, 0), font, "");
+    PARTS()->collectibleLabel->SetParent((CBasePositionableObject *)PARTS()->secondEffect);
+    PARTS()->collectibleTransition = PARTS()->transitions->Create(0, true);
+    PARTS()->transitions->AddStep(PARTS()->collectibleTransition, 1.0f, 1.4f, 1, 0.1f, 3);
+    PARTS()->transitions->AddStep(PARTS()->collectibleTransition, 1.4f, 1.0f, 1, 0.1f, 3);
+    PARTS()->transitions->AddStep(PARTS()->collectibleTransition, 1.0f, 1.0f, 1, 0.05f, 3);
+    PARTS()->transitions->AddStep(PARTS()->collectibleTransition, 1.0f, 1.2f, 1, 0.05f, 3);
+    PARTS()->transitions->AddStep(PARTS()->collectibleTransition, 1.2f, 1.0f, 1, 0.05f, 3);
+    PARTS()->transitions->AddStep(PARTS()->collectibleTransition, 1.0f, 1.0f, 1, 1.5f, 0);
+    PARTS()->transitions->Restart(PARTS()->collectibleTransition);
+    PARTS()->transitions->Pause(PARTS()->collectibleTransition);
+  }
+  PARTS()->hasCollectible = gives;
+  if (PARTS()->huntName != "") {
+    bool hunt = PARTS()->systems->profile->HasHunt(PARTS()->trackName);
+    if (hunt && !PARTS()->hasHunt) {
+      CPoppingObject *popping = new CPoppingObject(PARTS()->systems2(), 0, 6, 1, 0.2f);
+      PARTS()->huntEffect = (CMarkEffect *)popping;
+      popping->SetParent(PARTS()->markParent);
+      CBossTrailEmitter *sparks =
+          new CBossTrailEmitter(PARTS()->systems2(), 0.1f, 12.0f, 22.0f, 0.4f, 1.0f, 1.0f);
+      PARTS()->huntButton = (SHuntButton *)sparks;
+      sparks->AddSprite(PARTS()->systems2()->textures->GetSpriteInfoPtr("bloonhunt_sheet", "golden_bloon_glow"));
+      ((CBossTrailEmitter *)PARTS()->huntButton)
+          ->AddSprite(PARTS()->systems2()->textures->GetSpriteInfoPtr("bloonhunt_sheet", "golden_bloon_sparkle"));
+      ((CBossTrailEmitter *)PARTS()->huntButton)->SetPosition(-5.0f, 30.0f);
+      ((CBossTrailEmitter *)PARTS()->huntButton)->SetParent((CBasePositionableObject *)PARTS()->huntEffect);
+      std::string folder = "Assets/JSON/UILayout/";
+      CCompoundSprite *picture =
+          new CCompoundSprite(Vec2(0, 0), textures->GetCompoundSprite(folder, PARTS()->huntName, true), 0);
+      PARTS()->huntSprite = picture;
+      picture->LoopFrom(0);
+      PARTS()->huntSprite->SetParent((CBasePositionableObject *)PARTS()->huntEffect);
+      PARTS()->huntSprite->visible = false;
+      ((CBossTrailEmitter *)PARTS()->huntButton)->visible = false;
+      Vec2 at = Place(PARTS()->animation->GetScaledWidth(), PARTS()->huntSprite->GetScaledWidth(),
+                      PARTS()->animation->GetScaledHeight(), PARTS()->huntSprite->GetScaledHeight());
+      ((CBasePositionableObject *)PARTS()->huntEffect)->SetPosition(at);
+    }
+    PARTS()->hasHunt = hunt;
+  }
+  if (PARTS()->hasCollectible && PARTS()->hasHunt) {
+    float x = -(Half(PARTS()->animation->GetScaledWidth()) - PARTS()->huntSprite->GetScaledWidth() / 3.0f);
+    float y = From(Half(PARTS()->animation->GetScaledHeight()), PARTS()->huntSprite->GetScaledHeight() / 3.0f);
+    ((CBasePositionableObject *)PARTS()->huntEffect)->SetPosition(Vec2(x, y));
   }
 }
