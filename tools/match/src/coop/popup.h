@@ -89,7 +89,8 @@ public:
   virtual CMainButton *CreateModeButton(std::string name, std::string icon, std::string unknown3, std::string text, Vec2 at);  // 0x6a1b3c, name is a guess
   virtual CToggleButton *CreateToggle(CBasePositionableObject *row, std::string name, std::string sprite, std::string icon, std::string onIcon,
                                       std::string text, bool on, Vec2 at, Vec2 unknown);  // 0x6a1cdc, name is a guess
-  virtual void popup32();
+  virtual CToggleButton *CreateIconToggle(std::string name, std::string sheet, std::string icon, std::string onIcon,
+                                          std::string text, bool on, Vec2 at, Vec2 offset);  // slot 32, name is a guess
   virtual void SetState(int state);                // 0x6a5ccc
 
   void ClosePopup();                               // 0x6a4850, this and the next three are in the binary
