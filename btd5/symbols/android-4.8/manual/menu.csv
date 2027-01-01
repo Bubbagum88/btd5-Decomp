@@ -549,3 +549,9 @@ addr,name,level
 0x4c3c50,CAgentItem::Draw,documented
 0x6fe4d4,CUpgradeShopScreen::ShowHelp,documented
 0x6fe824,CUpgradeShopScreen::Update,documented
+0x6cef50,FilterText,documented
+0x6d0b10,CTextInputScreen::Append,named
+0x6d0f38,CTextInputScreen::UpdateCaret,documented
+0x6d1374,CTextInputScreen::Erase,documented
+0x6d1a0c,CTextInputScreen::MoveUp,documented
+0x6d1ab8,CTextInputScreen::OnKey,documented
