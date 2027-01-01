@@ -156,8 +156,8 @@
     "bytes": 11508184
    },
    "matched": {
-    "functions": 6208,
-    "bytes": 1607272
+    "functions": 6213,
+    "bytes": 1608416
    },
    "startup": {
     "functions": 3583,
@@ -180,14 +180,14 @@
    "Engine (NewFramework)": {
     "functions": 6039,
     "bytes": 1709028,
-    "matched_functions": 2476,
-    "matched_bytes": 463304
+    "matched_functions": 2477,
+    "matched_bytes": 464432
    },
    "UI & screens": {
     "functions": 3643,
     "bytes": 1616908,
-    "matched_functions": 63,
-    "matched_bytes": 20088
+    "matched_functions": 65,
+    "matched_bytes": 20096
    },
    "Class not known yet": {
     "functions": 1106,
@@ -198,8 +198,8 @@
    "Towers & weapons": {
     "functions": 2223,
     "bytes": 958704,
-    "matched_functions": 859,
-    "matched_bytes": 289880
+    "matched_functions": 861,
+    "matched_bytes": 289888
    },
    "Game core": {
     "functions": 1862,

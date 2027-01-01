@@ -38,6 +38,10 @@
 // MATCH 0xaa2584 _ZNSt6__ndk114__split_bufferIPiRNS_9allocatorIS1_EEE10push_frontERKS1_
 // MATCH 0xa9fb8c _ZN22SNotificationPopupDataC2ERKS_
 // MATCH 0xaa2b4c _ZNSt6__ndk16vectorI22SNotificationPopupDataNS_9allocatorIS1_EEE21__push_back_slow_pathIRKS1_EEvOT_
+// MATCH 0x925a44 _ZN18CSideMenuShowEventD0Ev
+// MATCH 0xa2b3f8 _ZN15CPanelShowEventD0Ev
+// MATCH 0xa9fec8 _ZN26CMonkeyAdvisorDisplayEventD0Ev
+// MATCH 0xaa2e98 _ZN33SMonkeyKnowledgeTutorialPanelDataD0Ev
 #include "city_hud.h"
 
 #define SIDE_MENU At<CSideMenu *>(0x480)
