@@ -242,3 +242,5 @@ Sells tower upgrades for real money. Source: `tools/match/src/menu/UpgradeShopSc
 - On CTowerUnlockedEvent: if the event's tier is not 0, the profile unlocks the tower's level 4, else the tower.
 - On CFakeSubPurchasedEvent: the shop closes and FakeSubscriptionAwardScreen opens.
 - The back button presses the close button, unless a child screen or the loading screen is up.
+- Loads the textures `shared_sheet` and `premium_store_building` and the fonts `oetztype_24`, `oetztype_36` and
+  `oetztype_44`. The pop-up stops input to the screens under it.
