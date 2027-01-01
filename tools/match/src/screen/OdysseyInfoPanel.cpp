@@ -2,6 +2,7 @@
 // NEAR 0x501a64 _ZN17COdysseyInfoPanel6UpdateERKf
 // NEAR 0x501d68 _ZN17COdysseyInfoPanel13UpdateTouchesERKf
 // NEAR 0x501184 _ZN17COdysseyInfoPanel10UpdateTimeEv
+// NEAR 0x4ffe6c _ZN17COdysseyInfoPanel10BuildTextsEv
 // Only the small methods are written; the constructor (0x4ff294), Build (0x4ffe6c), Fill (0x500730) and others aren't.
 // MATCH 0x4ffd7c _ZN17COdysseyInfoPanel5ClearEv
 // NEAR  0x5005e4 _ZN17COdysseyInfoPanel11RebuildListEv
@@ -38,7 +39,9 @@ public:
 class COdysseyManager {
 public:
   std::string GetTimeLeftText() const;             // 0x429fd4, name is a guess
-  char pad0[0x38];
+  int unknown0;
+  int state;                                       // +0x4, above 0 = an odyssey is under way
+  char pad8[0x38 - 0x8];
   int difficulty;                                  // +0x38, name is a guess
 };
 
@@ -50,6 +53,7 @@ public:
   void UpdateTime();                               // 0x501184, name is a guess
   void RebuildList();                              // 0x5005e4, name is a guess
   void Replay();                                   // 0x50236c, name is a guess
+  void BuildTexts();                               // 0x4ffe6c, name is a guess
   void Show();                                     // 0x501fb4, name is a guess
   bool IsBusy() const;                             // 0x501f9c
   void SetShown(bool on);                          // 0x5025e4
@@ -76,9 +80,10 @@ public:
   COdysseyPathDisplay *path;                       // +0x198
   char pad1a0[0x1a8 - 0x1a0];
   void *owner;                                     // +0x1a8, what it is isn't traced
-  char pad1b0[0x1b8 - 0x1b0];
+  CTextObject *title;                              // +0x1b0
   CTextObject *locked;                             // +0x1b8
-  char pad1c0[0x1e8 - 0x1c0];
+  CTextObject *line1, *line2, *line3;              // +0x1c0
+  CSprite *life1, *life2;                          // +0x1d8
   std::vector<CBasePositionableObject *> items;    // +0x1e8
   char pad200[0x210 - 0x200];
   int listHeight;                                  // +0x210, name is a guess
@@ -298,4 +303,58 @@ void COdysseyInfoPanel::Show() {
   move = systems->sequencer->Create(0, 1, 0.15f, 6, 0, true);
   systems->sequencer->SetDelay(move, delay, 1);
   path->Enter();
+}
+
+void COdysseyInfoPanel::BuildTexts() {
+  int height = CScreen::Instance()->height;
+  int width = CScreen::Instance()->width;
+  (void)width;
+  float y = height * 0.3;
+  title = new CTextObject(Vec2(0, 0), font, "");
+  title->SetPosition(0, y);
+  title->SetParent(overlay);
+  if (odyssey->state > 1) {
+    line1 = new CTextObject(Vec2(0, 0), font, systems->loc->GetText(308, NULL));
+    y += 20;
+    line1->SetPosition(0, y);
+    line1->SetParent(overlay);
+    std::string text = "";
+    if (odyssey->state >= 3)
+      ends = true;
+    else
+      text = systems->loc->GetText(309, NULL).c_str();
+    locked = new CTextObject(Vec2(0, 0), font, text);
+    locked->SetWrap(CScreen::Instance()->width - 140, true);
+    locked->SetPosition(0, y + -60);
+    locked->SetParent(overlay);
+    locked->SetVisible(false);
+  } else {
+    line1 = new CTextObject(Vec2(0, 0), smallFont, "");
+    y += -20;
+    line1->SetPosition(0, y);
+    line1->SetParent(overlay);
+    line2 = new CTextObject(Vec2(0, 0), smallFont, "");
+    y += 40;
+    line2->SetPosition(0, y);
+    line2->SetParent(overlay);
+    int screenHeight = CScreen::Instance()->height;
+    line3 = new CTextObject(Vec2(0, 0), smallFont, "");
+    y = 36 - screenHeight / 2;
+    line3->SetPosition(0, y);
+    line3->SetParent(overlay);
+    life1 = new CSprite(Vec2(0, 0), systems->textures->GetSpriteInfoPtr("odyssey_assets", "odyssey_lives"), false);
+    life1->SetPosition(-90, y);
+    life1->SetParent(overlay);
+    life2 = new CSprite(Vec2(0, 0), systems->textures->GetSpriteInfoPtr("odyssey_assets", "odyssey_lives"), false);
+    life2->SetPosition(90, y);
+    life2->SetParent(overlay);
+  }
+  int right = CScreen::Instance()->width / 2;
+  int bottom = CScreen::Instance()->height / 2;
+  bottomSign = new CTextObject(Vec2(0, 0), smallFont,
+                               StringHelper::Format(systems->loc->GetText(302, NULL), odyssey->GetTimeLeftText().c_str()));
+  bottomSign->SetAnchor(2, 0);
+  bottomSign->SetPosition(right - 10, 20 - bottom);
+  bottomSign->SetParent(overlay);
+  bottomSign->SetScale(0.8f, 0.8f);
 }
