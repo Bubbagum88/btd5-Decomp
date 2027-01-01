@@ -1,4 +1,4 @@
-// MATCH 0x5157bc _ZN22CSpecialtyBuildingItemC2EP23CBasePositionableObjectRKN5boost10shared_ptrI5CFontEERKNSt6__ndk112basic_stringIcNS8_11char_traitsIcEENS8_9allocatorIcEEEEP14SSpecialtyInfoS7_S1_P19CGameSystemPointersP15IButtonDelegate
+// MATCH 0x5157bc _ZN22CSpecialtyBuildingItemC2EP23CBasePositionableObjectPvRKNSt6__ndk112basic_stringIcNS3_11char_traitsIcEENS3_9allocatorIcEEEEP14SSpecialtyInfoN5boost10shared_ptrI5CFontEES1_P19CGameSystemPointersP15IButtonDelegate
 // MATCH 0x5177dc __cxx_global_array_dtor
 // MATCH 0x517900 __cxx_global_array_dtor.20
 // MATCH 0x517a24 __cxx_global_array_dtor.42
@@ -64,8 +64,8 @@ static inline void SetShown(CSpriteButton *button, bool on) { button->visible = 
 
 class CSpecialtyBuildingItem : public CCard, public IButtonDelegate {
 public:
-  CSpecialtyBuildingItem(CBasePositionableObject *art, const boost::shared_ptr<CFont> &unused, const std::string &name,
-                         SSpecialtyInfo *info, const boost::shared_ptr<CFont> &font, CBasePositionableObject *background,
+  CSpecialtyBuildingItem(CBasePositionableObject *art, void *unused, const std::string &name,
+                         SSpecialtyInfo *info, boost::shared_ptr<CFont> font, CBasePositionableObject *background,
                          CGameSystemPointers *systems, IButtonDelegate *delegate);  // 0x5157bc
   virtual ~CSpecialtyBuildingItem();               // 0x516af8
   virtual void Draw(bool withChildren);            // 0x516d10
@@ -99,8 +99,8 @@ public:
 };
 
 CSpecialtyBuildingItem::CSpecialtyBuildingItem(
-    CBasePositionableObject *art, const boost::shared_ptr<CFont> &unused, const std::string &name, SSpecialtyInfo *info,
-    const boost::shared_ptr<CFont> &font, CBasePositionableObject *background, CGameSystemPointers *systems,
+    CBasePositionableObject *art, void *unused, const std::string &name, SSpecialtyInfo *info,
+    boost::shared_ptr<CFont> font, CBasePositionableObject *background, CGameSystemPointers *systems,
     IButtonDelegate *delegate)
     : CCard(background, systems), art(art), name(name), info(info), pointers(systems), owner(delegate),
       unknown230(false), flipping(false), sparks(0), burst(0), fade(0), transitions(systems->transitions) {

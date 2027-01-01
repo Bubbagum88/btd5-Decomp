@@ -9,7 +9,7 @@
 // MATCH 0x519238 _ZN29CSpecialtyBuildingUpgradeItem4vf49Ev
 // MATCH 0x5199a8 _ZN29CSpecialtyBuildingUpgradeItem8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x5199c8 _ZThn296_N29CSpecialtyBuildingUpgradeItem8OnButtonEP11CBaseButtonRK12SButtonEvent
-// MATCH 0x5181f4 _ZN29CSpecialtyBuildingUpgradeItemC2EP23CBasePositionableObjectP19CGameSystemPointersRKN5boost10shared_ptrI5CFontEES9_S9_P15IButtonDelegate
+// MATCH 0x5181f4 _ZN29CSpecialtyBuildingUpgradeItemC2EP23CBasePositionableObjectP19CGameSystemPointersN5boost10shared_ptrI5CFontEES7_S7_P15IButtonDelegate
 // MATCH 0x5199e8 __cxx_global_array_dtor
 // MATCH 0x519428 _ZN29CSpecialtyBuildingUpgradeItem7SetTierENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEP14SSpecialtyInfoi
 // An upgrade's card in the specialty building screen. Member names are ours.
@@ -49,8 +49,8 @@ static inline bool Both(bool a, bool b) { return a & b; }
 class CSpecialtyBuildingUpgradeItem : public CCard, public IButtonDelegate {
 public:
   CSpecialtyBuildingUpgradeItem(CBasePositionableObject *background, CGameSystemPointers *systems,
-                                const boost::shared_ptr<CFont> &titleFont, const boost::shared_ptr<CFont> &textFont,
-                                const boost::shared_ptr<CFont> &priceFont, IButtonDelegate *delegate);  // 0x5181f4
+                                boost::shared_ptr<CFont> titleFont, boost::shared_ptr<CFont> textFont,
+                                boost::shared_ptr<CFont> priceFont, IButtonDelegate *delegate);  // 0x5181f4
   virtual ~CSpecialtyBuildingUpgradeItem();        // 0x518ee4
   virtual void Draw(bool withChildren);            // 0x519030
   virtual void Update(const float &dt);            // 0x519128
@@ -80,8 +80,8 @@ public:
   }
 
 CSpecialtyBuildingUpgradeItem::CSpecialtyBuildingUpgradeItem(
-    CBasePositionableObject *background, CGameSystemPointers *systems, const boost::shared_ptr<CFont> &titleFont,
-    const boost::shared_ptr<CFont> &textFont, const boost::shared_ptr<CFont> &priceFont, IButtonDelegate *delegate)
+    CBasePositionableObject *background, CGameSystemPointers *systems, boost::shared_ptr<CFont> titleFont,
+    boost::shared_ptr<CFont> textFont, boost::shared_ptr<CFont> priceFont, IButtonDelegate *delegate)
     : CCard(background, systems), owner(delegate), badgeBack(0) {
   banner = new CTextObject(Vec2(0, 0), titleFont, "");
   banner->SetAnchors(0, 3);
