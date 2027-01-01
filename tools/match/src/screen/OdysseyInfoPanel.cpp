@@ -3,6 +3,7 @@
 // NEAR 0x501d68 _ZN17COdysseyInfoPanel13UpdateTouchesERKf
 // NEAR 0x501184 _ZN17COdysseyInfoPanel10UpdateTimeEv
 // NEAR 0x4ffe6c _ZN17COdysseyInfoPanel10BuildTextsEv
+// NEAR 0x4ff294 _ZN17COdysseyInfoPanelC1EP19CGameSystemPointersPvS2_N5boost10shared_ptrI5CFontEES6_S6_b
 // Only the small methods are written; the constructor (0x4ff294), Build (0x4ffe6c), Fill (0x500730) and others aren't.
 // MATCH 0x4ffd7c _ZN17COdysseyInfoPanel5ClearEv
 // NEAR  0x5005e4 _ZN17COdysseyInfoPanel11RebuildListEv
@@ -47,6 +48,8 @@ public:
 
 class COdysseyInfoPanel : public CBasePositionableObject {
 public:
+  COdysseyInfoPanel(CGameSystemPointers *systems, void *owner, void *button, boost::shared_ptr<CFont> font,
+                    boost::shared_ptr<CFont> smallFont, boost::shared_ptr<CFont> unused, bool unknown);  // 0x4ff294
   virtual ~COdysseyInfoPanel();                    // 0x501034
   virtual void Update(const float &dt);            // 0x501a64
   void Clear();                                    // 0x4ffd7c
@@ -54,6 +57,7 @@ public:
   void RebuildList();                              // 0x5005e4, name is a guess
   void Replay();                                   // 0x50236c, name is a guess
   void BuildTexts();                               // 0x4ffe6c, name is a guess
+  void Fill();                                     // 0x500730, name is a guess
   void Show();                                     // 0x501fb4, name is a guess
   bool IsBusy() const;                             // 0x501f9c
   void SetShown(bool on);                          // 0x5025e4
@@ -66,38 +70,44 @@ public:
 
   CGameSystemPointers *systems;                    // +0xc8
   COdysseyManager *odyssey;                        // +0xd0
-  char padd8[0xe8 - 0xd8];
+  CFontManager *fonts;                             // +0xd8
+  CTextureManager *textures;                       // +0xe0
   boost::shared_ptr<CFont> font, smallFont;        // +0xe8
-  CBasePositionableObject *back, *list;            // +0x108
-  CBasePositionableObject *overlay, *unknown120;   // +0x118
-  CBasePositionableObject *reward, *rewardText;    // +0x128
-  CBasePositionableObject *topSign;                // +0x138
-  CBasePositionableObject *unknown140, *glow, *unknown150;  // +0x140
+  CBasePositionableObject *holder, *list;          // +0x108
+  CBasePositionableObject *overlay, *borderHolder; // +0x118
+  CCompoundSprite *sea;                            // +0x128
+  CBasePositionableObject *rewardText;             // +0x130
+  CCompoundSprite *sundial, *header, *border, *ship;  // +0x138
   CBasePositionableObject *pulse;                  // +0x158
   CBasePositionableObject *ribbon, *stamp, *shade;  // +0x160
   CTextObject *bottomSign;                         // +0x178
-  char pad180[0x198 - 0x180];
+  void *unknown180;
+  void *button;                                    // +0x188
+  void *unknown190;
   COdysseyPathDisplay *path;                       // +0x198
-  char pad1a0[0x1a8 - 0x1a0];
+  Vec2 margin;                                     // +0x1a0, names are guesses
   void *owner;                                     // +0x1a8, what it is isn't traced
   CTextObject *title;                              // +0x1b0
   CTextObject *locked;                             // +0x1b8
   CTextObject *line1, *line2, *line3;              // +0x1c0
   CSprite *life1, *life2;                          // +0x1d8
   std::vector<CBasePositionableObject *> items;    // +0x1e8
-  char pad200[0x210 - 0x200];
+  bool hasButton, unknown201;                      // +0x200
+  int listLeft;                                    // +0x204
+  int width, height;                               // +0x208
   int listHeight;                                  // +0x210, name is a guess
-  char pad214[0x21c - 0x214];
+  Vec2 spacing;                                    // +0x214
   bool held, sliding;                              // +0x21c
   bool unknown21e, ends;                           // +0x21f, set when the odyssey has an end time (a guess)
   Vec2 lastTouch;                                  // +0x220
   int state;                                       // +0x228
-  char pad22c[0x230 - 0x22c];
   std::vector<int> itemMoves;                      // +0x230
   int move;                                        // +0x248
   int lockedFade;                                  // +0x24c
   bool scrolled;                                   // +0x250
 };
+
+extern const std::string kOdysseyEndLayouts[];      // one per difficulty, name is a guess
 
 // Over, or nothing left to run.
 static inline bool IsOver(CTransitions *t, int id) {
@@ -105,6 +115,77 @@ static inline bool IsOver(CTransitions *t, int id) {
   CTransitions::Sequence *s = t->sequences[id];
   if (s->current < 0 || s->current >= (int)s->steps.size()) return true;
   return (s->steps[s->current]->state & ~1) == 2;
+}
+
+COdysseyInfoPanel::COdysseyInfoPanel(CGameSystemPointers *systems, void *owner, void *button, boost::shared_ptr<CFont> font,
+                                     boost::shared_ptr<CFont> smallFont, boost::shared_ptr<CFont> unused, bool unknown)
+    : systems(systems), odyssey(reinterpret_cast<COdysseyManager *>(systems->hunt)), fonts(systems->fonts),
+      textures(systems->textures), font(font), smallFont(smallFont), sea(NULL), rewardText(NULL), sundial(NULL),
+      header(NULL), border(NULL), ship(NULL), pulse(NULL), ribbon(NULL), stamp(NULL), shade(NULL), bottomSign(NULL),
+      button(button), path(NULL), margin(20, 10), owner(owner), title(NULL), locked(NULL), line1(NULL), line2(NULL),
+      line3(NULL), life1(NULL), life2(NULL), hasButton(button != NULL), unknown201(unknown), sliding(true), unknown21e(false), ends(false), lastTouch(0, 0), state(0), lockedFade(-1),
+      scrolled(false) {
+  listLeft = CScreen::Instance()->width * 0.2f + -CScreen::Instance()->width / 2;
+  width = 200;
+  height = -80;
+  spacing = Vec2(10, 20);
+  holder = new CBasePositionableObject;
+  holder->SetPosition(0, 0);
+  AddChild(holder);
+  list = new CBasePositionableObject;
+  list->SetPosition(0, 0);
+  AddChild(list);
+  overlay = new CBasePositionableObject;
+  overlay->SetPosition(CScreen::Instance()->width / 2, CScreen::Instance()->height / 2);
+
+  int h = CScreen::Instance()->height;
+  sea = new CCompoundSprite(Vec2(0, 0), this->systems->textures->GetCompoundSprite("Assets/JSON/UILayout/Odyssey Mode/", "odyssey_sea.json", true), 0);
+  sea->SetParent(list);
+  sea->RecalculateExtents(false);
+  sea->timeline->Loop(true);
+  sea->SetPosition(190, (int)(h * -0.13));
+
+  header = new CCompoundSprite(Vec2(0, 0), this->systems->textures->GetCompoundSprite("Assets/JSON/UILayout/Odyssey Mode/", "odyssey_header.json", true), 0);
+  header->SetParent(overlay);
+  header->SetPosition(0, -CScreen::Instance()->height / 2);
+  header->timeline->Loop(true);
+
+  sundial = new CCompoundSprite(Vec2(0, 0), this->systems->textures->GetCompoundSprite("Assets/JSON/UILayout/Odyssey Mode/", "odyssey_sundail.json", true), 0);
+  sundial->SetParent(overlay);
+  sundial->SetPosition(CScreen::Instance()->width / 2 - 50, 20 - CScreen::Instance()->height / 2);
+  sundial->timeline->Loop(true);
+
+  CCompoundSprite *half = new CCompoundSprite(Vec2(sundial->GetScaledWidth(), 0), this->systems->textures->GetCompoundSprite("Assets/JSON/UILayout/Odyssey Mode/", "odyssey_sundail.json", true), 0);
+  half->SetScaleX(-1);
+  half->SetParent(sundial);
+
+  int borderHeight = CScreen::Instance()->height;
+  int shipHeight = CScreen::Instance()->height;
+  border = new CCompoundSprite(Vec2(0, 0), this->systems->textures->GetCompoundSprite("Assets/JSON/UILayout/Odyssey Mode/", "odyssey_border.json", true), 0);
+  border->SetParent(overlay);
+  border->SetPosition(0, (int)(borderHeight * 0.3));
+  border->timeline->Loop(true);
+
+  borderHolder = new CBasePositionableObject;
+  borderHolder->SetPosition(0, -2);
+  borderHolder->SetParent(border);
+
+  ship = new CCompoundSprite(Vec2(0, 0), this->systems->textures->GetCompoundSprite("Assets/JSON/UILayout/Odyssey Mode/", "odyssey_ship_icon.json", true), 0);
+  ship->SetParent(overlay);
+  float y = (int)(shipHeight * 0.4);
+  ship->SetPosition(100 - CScreen::Instance()->width / 2, y);
+  ship->timeline->Loop(true);
+
+  int difficulty = odyssey->difficulty;
+  pulse = new CCompoundSprite(
+      Vec2(0, 0), this->systems->textures->GetCompoundSprite("Assets/JSON/UILayout/Odyssey Mode/", kOdysseyEndLayouts[difficulty], true), 0);
+  pulse->SetParent(overlay);
+  pulse->SetPosition(CScreen::Instance()->width / 2 - 100, y);
+
+  Clear();
+  BuildTexts();
+  RebuildList();
+  Fill();
 }
 
 COdysseyInfoPanel::~COdysseyInfoPanel() {
@@ -159,9 +240,9 @@ void COdysseyInfoPanel::Update(const float &dt) {
     locked->SetAlpha(systems->sequencer->Value(lockedFade));
   }
   if (shade) shade->Update(dt);
-  if (reward) reward->Update(dt);
+  if (sea) sea->Update(dt);
   if (rewardText) rewardText->Update(dt);
-  if (glow) glow->UpdateAll(dt);
+  if (border) border->UpdateAll(dt);
   if (overlay) overlay->UpdateAll(dt);
   path->Update(dt);
   UpdateTime();
@@ -193,7 +274,7 @@ void COdysseyInfoPanel::SetLocked(bool delayed) {
 }
 
 void COdysseyInfoPanel::PlaceSigns() {
-  topSign->SetPosition(CScreen::Instance()->width / 2 - 50, 20 - CScreen::Instance()->height / 2);
+  sundial->SetPosition(CScreen::Instance()->width / 2 - 50, 20 - CScreen::Instance()->height / 2);
   bottomSign->SetPosition(CScreen::Instance()->width / 2 - 10, 20 - CScreen::Instance()->height / 2);
 }
 
@@ -276,7 +357,6 @@ void COdysseyInfoPanel::Replay() {
   path->Appear();
 }
 
-extern const std::string kOdysseyEndLayouts[];      // one per difficulty, name is a guess
 
 void COdysseyInfoPanel::Show() {
   state = 1;
