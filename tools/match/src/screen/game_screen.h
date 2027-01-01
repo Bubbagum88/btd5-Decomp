@@ -748,6 +748,8 @@ struct SMixNMatchInfo {
 class SGameScreenPacket;
 class CTheCrucibleManager {
 public:
+  std::string GetTimeText(std::string which) const;  // 0x43b0e0, "total" or "cycle"
+  void SetupRewards(float width, float height, CBasePositionableObject *on);  // 0x43c110
   void ApplyPlinthBoost(CBaseTower *tower, CBaseTower *hero);  // 0x43cf48
   SCrucibleInfo GetInfo(int index, std::string id);         // 0x43b1f0
   char pad0[0x41];
@@ -760,6 +762,8 @@ public:
 };
 class CMixNMatchManager {
 public:
+  std::string GetTimeText(std::string which) const;  // 0x41b3f4, "total" or "cycle"
+  void SetupRewards(float width, float height, CBasePositionableObject *on);  // 0x41d034
   int GetCycle();                                           // 0x41be14, name is a guess
   SMixNMatchInfo GetInfo(int index, std::string id);        // 0x41b504
   char pad0[0x41];

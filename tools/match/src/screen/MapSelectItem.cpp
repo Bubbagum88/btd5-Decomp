@@ -16,6 +16,8 @@
 // MATCH 0x4f052c _ZN14CMapSelectItem10PlayUnlockEv
 // MATCH 0x4f05b8 _ZN14CMapSelectItem14SetCollectibleEb
 // MATCH 0x4f0660 _ZN14CMapSelectItem7SetHuntEb
+// MATCH 0x4f1644 _ZN14CMapSelectItem11SetCrucibleEPK13SCrucibleInfob
+// MATCH 0x4f1c9c _ZN14CMapSelectItem12SetMixNMatchEPK14SMixNMatchInfob
 // MATCH 0x4f2f00 __cxx_global_array_dtor
 // MATCH 0x4f3024 __cxx_global_array_dtor.23
 // MATCH 0x4f3148 __cxx_global_array_dtor.45
@@ -62,12 +64,24 @@ struct SHuntButton {
   bool enabled;  // +0xd0
 };
 
+// What the cards need of the systems.
+struct SItemSystems {
+  char pad0[0x28];
+  class CFontManager *fonts;                       // +0x28
+  char pad30[0xb8 - 0x30];
+  class CLoc *loc;                                 // +0xb8
+  char padc0[0x1e8 - 0xc0];
+  CTheCrucibleManager *crucible;                   // +0x1e8
+  CMixNMatchManager *mixNMatch;                    // +0x1f0
+};
+
 // The members that the shared header keeps as padding.
 struct SMapItemParts : public CBaseScrollerItem {
   float darkness;                                  // +0xe8
   char padec[4];
   CMarkParticles *particles;                       // +0xf0
-  char padf8[0x108 - 0xf8];
+  char padf8[0x100 - 0xf8];
+  SItemSystems *systems;                           // +0x100
   int unknown108;
   char pad10c[0x11d - 0x10c];
   bool unlockPending;                              // +0x11d
@@ -92,7 +106,10 @@ struct SMapItemParts : public CBaseScrollerItem {
   CMarkEffect *huntEffect;                         // +0x2b8
   CSprite *huntSprite;                             // +0x2c0
   SHuntButton *huntButton;                         // +0x2c8
-  char pad2d0[0x310 - 0x2d0];
+  CBasePositionableObject *preferred, *preferredTop;  // +0x2d0, the banners of today's events, names are guesses
+  CBasePositionableObject *crucibleBanner, *crucibleTop;  // +0x2e0
+  CBasePositionableObject *mixBanner, *mixTop;        // +0x2f0
+  CBasePositionableObject *teamBanner, *teamTop;      // +0x300
   CSprite *fade;                                   // +0x310
   CSprite *glow;                                   // +0x318
   CSprite *glowTop;                                // +0x320
@@ -101,10 +118,15 @@ struct SMapItemParts : public CBaseScrollerItem {
   int newTransition;                               // +0x338
   char pad33c[0x348 - 0x33c];
   CSprite *title;                                  // +0x348
-  char pad350[0x4b0 - 0x350];
+  char pad350[0x453 - 0x350];
+  bool hasTeam, hasPreferred;                      // +0x453, names are guesses
+  char pad455[0x4b0 - 0x455];
   int medalSet;                                    // +0x4b0
 
   virtual void Draw(bool withChildren);
+  static float Less(float v, float by) { return v - by; }
+  float HalfWidth() const { return lockSprite->half.x * lockSprite->scale.x; }
+  float HalfHeight() const { return lockSprite->half.y * lockSprite->scale.y; }
   static float GetAngle(const CSprite *s) { return *(const float *)((const char *)s + 0xbc); }
 
   static float Clamp(float v, float low, float high) {
@@ -242,5 +264,75 @@ void CMapSelectItem::SetHunt(bool on) {
   if (PARTS()->huntButton) {
     PARTS()->huntButton->enabled = on & 1;
     PARTS()->huntButton->visible = on & 1;
+  }
+}
+
+void CMapSelectItem::SetCrucible(const SCrucibleInfo *info, bool done) {
+  PARTS()->crucibleBanner->DeleteChildren();
+  PARTS()->crucibleTop->DeleteChildren();
+  if (!info) return;
+  PARTS()->teamBanner->DeleteChildren();
+  PARTS()->teamTop->DeleteChildren();
+  PARTS()->hasPreferred = false;
+  PARTS()->preferred->DeleteChildren();
+  PARTS()->preferredTop->DeleteChildren();
+  PARTS()->hasTeam = false;
+  PARTS()->mixBanner->DeleteChildren();
+  PARTS()->mixTop->DeleteChildren();
+  boost::shared_ptr<CFont> font = PARTS()->systems->fonts->Get("oetztype_22_black_stroke");
+  CColouredQuad *quad = new CColouredQuad(Vec2(0, PARTS()->HalfHeight() * -0.5f),
+                                          Vec2(PARTS()->HalfWidth() * 2 - 10, PARTS()->HalfHeight() * 0.25f));
+  quad->SetColour(CColour(0, 0, 0, 50), 4);
+  quad->SetParent(PARTS()->crucibleBanner);
+  CTextObject *text = new CTextObject(Vec2(0, 0), font, "");
+  text->SetParent(quad);
+  if (!done) {
+    text->SetText(StringHelper::Format(PARTS()->systems->loc->GetText(0xc9e, 0),
+                                       PARTS()->systems->crucible->GetTimeText("cycle").c_str()));
+    CColouredQuad *below = new CColouredQuad(Vec2(0, PARTS()->HalfHeight() * 3 * 0.25f),
+                                             Vec2(PARTS()->HalfWidth() * 2 - 10, SMapItemParts::Less(PARTS()->HalfHeight() * 0.5f, 10)));
+    below->SetColour(CColour(0, 0, 0, 50), 4);
+    below->SetParent(PARTS()->crucibleBanner);
+    PARTS()->systems->crucible->SetupRewards(
+        PARTS()->HalfWidth(), PARTS()->HalfHeight(),
+        PARTS()->crucibleBanner);
+  } else {
+    text->SetText(StringHelper::Format(PARTS()->systems->loc->GetText(0xca1, 0),
+                                       PARTS()->systems->crucible->GetTimeText("cycle").c_str()));
+  }
+}
+
+void CMapSelectItem::SetMixNMatch(const SMixNMatchInfo *info, bool done) {
+  PARTS()->mixBanner->DeleteChildren();
+  PARTS()->mixTop->DeleteChildren();
+  if (!info) return;
+  PARTS()->teamBanner->DeleteChildren();
+  PARTS()->teamTop->DeleteChildren();
+  PARTS()->hasPreferred = false;
+  PARTS()->preferred->DeleteChildren();
+  PARTS()->preferredTop->DeleteChildren();
+  PARTS()->hasTeam = false;
+  PARTS()->crucibleBanner->DeleteChildren();
+  PARTS()->crucibleTop->DeleteChildren();
+  boost::shared_ptr<CFont> font = PARTS()->systems->fonts->Get("oetztype_22_black_stroke");
+  CColouredQuad *quad = new CColouredQuad(Vec2(0, PARTS()->HalfHeight() * -0.5f),
+                                          Vec2(PARTS()->HalfWidth() * 2 - 10, PARTS()->HalfHeight() * 0.25f));
+  quad->SetColour(CColour(0, 0, 0, 50), 4);
+  quad->SetParent(PARTS()->mixBanner);
+  CTextObject *text = new CTextObject(Vec2(0, 0), font, "");
+  text->SetParent(quad);
+  if (!done) {
+    text->SetText(StringHelper::Format(PARTS()->systems->loc->GetText(0xc9e, 0),
+                                       PARTS()->systems->mixNMatch->GetTimeText("cycle").c_str()));
+    CColouredQuad *below = new CColouredQuad(Vec2(0, PARTS()->HalfHeight() * 3 * 0.25f),
+                                             Vec2(PARTS()->HalfWidth() * 2 - 10, SMapItemParts::Less(PARTS()->HalfHeight() * 0.5f, 10)));
+    below->SetColour(CColour(0, 0, 0, 50), 4);
+    below->SetParent(PARTS()->mixBanner);
+    PARTS()->systems->mixNMatch->SetupRewards(
+        PARTS()->HalfWidth(), PARTS()->HalfHeight(),
+        PARTS()->mixBanner);
+  } else {
+    text->SetText(StringHelper::Format(PARTS()->systems->loc->GetText(0xca1, 0),
+                                       PARTS()->systems->mixNMatch->GetTimeText("cycle").c_str()));
   }
 }
