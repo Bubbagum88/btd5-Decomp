@@ -187,7 +187,11 @@ and closes; "no" and the close button only close.
 
 ## Specialty buildings pop-up (CSpecialtiesScreen, 0x488 bytes)
 
-Source: `tools/match/src/menu/SpecialtiesScreen.cpp`. Init 0x6cb51c and CreateItems 0x6cbe50 aren't written.
+Source: `tools/match/src/menu/SpecialtiesScreen.cpp`. CreateItems 0x6cbe50 isn't written; Init 0x6cb51c is NEAR.
+
+- Init loads the fonts `oetztype_20`, `oetztype_24_black_stroke` and `oetztype_36`, puts `newshared_vines` and two
+  `corner_dirt` pictures in the corners, adds title text 281 and the Monkey Money button, then CreateItems. A red
+  warning text and `warning_icon` sit below the cards, hidden.
 
 - Two decks of cards: one card per building (+0x420) and the tier cards of the chosen one (+0x428). The Monkey Money button
   is at +0x478.
@@ -233,6 +237,10 @@ Source: `tools/match/src/menu/TextInputScreen.cpp`. Init 0x6cf9bc isn't written.
 ## Special agents' hut (CSpecialAgentScreen, object size 0x578)
 
 A deck of cards, one per agent (CAgentItem). Source: `tools/match/src/menu/SpecialAgentScreen.cpp`.
+
+- Init (0x6c3018, NEAR) adds the vines and front desk corners, title text 62, the glow from
+  `unlock_rotating_glow_compoundsprite.json`, the Monkey Money button, the cards (CreateAgents) and the Info button.
+  If its data says so, the screen's flags get 0xc. An open GameScreen is paused (byte +0x7dc).
 
 - Loads the textures `shared_sheet`, `newshared`, `special_agent_hut`, `special_agent_hut_avatars_icons` and
   `map_select`, and the fonts `oetztype_24` and `oetztype_24_black_stroke`.

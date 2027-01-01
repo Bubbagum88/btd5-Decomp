@@ -664,3 +664,5 @@ addr,name,level
 0x5b5268,CGameOverScreen::ScrollToHint,documented
 0x5b5348,CGameOverScreen::Uninit,documented
 0x5b7238,CGameOverScreen::OnChildScreen,documented
+0x6c3018,CSpecialAgentScreen::Init,documented
+0x6cb51c,CSpecialtiesScreen::Init,documented

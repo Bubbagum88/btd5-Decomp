@@ -1,6 +1,6 @@
 // CSpecialtiesScreen: the specialty buildings, as two rows of cards that are bought with Monkey Money.
-// The class name is in the binary, member names are ours. Init (0x6cb51c) and CreateItems (0x6cbe50)
-// aren't written.
+// The class name is in the binary, member names are ours. Init (0x6cb51c) is NEAR (16 bytes short, one stack slot). CreateItems (0x6cbe50)
+// isn't written.
 // MATCH 0x6cb0ac _ZN18CSpecialtiesScreenD2Ev
 // MATCH 0x6cb214 _ZThn392_N18CSpecialtiesScreenD1Ev
 // MATCH 0x6cb21c _ZThn1032_N18CSpecialtiesScreenD1Ev
@@ -9,6 +9,7 @@
 // MATCH 0x6cb258 _ZThn1032_N18CSpecialtiesScreenD0Ev
 // MATCH 0x6cb274 _ZN18CSpecialtiesScreen6OnBackEv
 // MATCH 0x6cb2d4 _ZN18CSpecialtiesScreen4DrawEv
+// NEAR  0x6cb51c _ZN18CSpecialtiesScreen4InitEP11IScreenData
 // MATCH 0x6cb348 _ZN18CSpecialtiesScreen10LoadAssetsEv
 // MATCH 0x6ccc74 _ZN18CSpecialtiesScreen11UpdateInputERKf
 // MATCH 0x6cccf8 _ZN18CSpecialtiesScreen6UpdateERKf
@@ -123,6 +124,7 @@ public:
   virtual void OnTouch(CDynamicScroller *scroller, int item);   // 0x6cdf2c
   virtual void On(CMonkeyMoneyUpdated *event, bool *stop);      // 0x6ce3c0
 
+  void CreateItems();                              // 0x6cbe50
   void ShowHelp();                                 // 0x6cce44, name is a guess
   void NotEnoughMoney() { ShowNotEnoughMoney(this, 0, true); }  // 0x6cd6b0
   void Buy();                                      // 0x6cd6c0
@@ -270,6 +272,39 @@ void CSpecialtiesScreen::LoadAssets() {
   StartUsingAsset(CAssetBag::FONT, "oetztype_44");
   StartUsingAsset(CAssetBag::FONT, "oetztype_24_black_stroke");
   StartUsingAsset(CAssetBag::FONT, "oetztype_36");
+}
+
+void CSpecialtiesScreen::Init(IScreenData *data) {
+  CPopupScreenBase::Init(data);
+  itemFont = fonts->GetFont("oetztype_20");
+  priceFont = fonts->GetFont("oetztype_24_black_stroke");
+  textFont = fonts->GetFont("oetztype_36");
+  unknown1fc = true;
+  unknown1fd = true;
+  CObserver<CMonkeyMoneyUpdated>::Observe(systems->events);
+  if (!systems->profile->HasViewedScreenHelp(name)) waitsForHelp = true;
+  AddCornerBehind("newshared", "newshared_vines", 0, 1, 1, 0);
+  AddCornerBehind("speciality_popup", "corner_dirt", 2, 1, 1, 0);
+  AddCornerBehind("speciality_popup", "corner_dirt", 3, 1, 1, 1);
+  cards = new CBasePositionableObject;
+  cards->MoveTo(Vec2(0, 0));
+  AddOnTop(cards, 0, true, 1);
+  SetTitle(281);
+  AddCloseButton(0, "");
+  bool canBuy = reinterpret_cast<const bool *>(systems->store)[0x2c];
+  money = AddMoneyButton(this, canBuy, "MonkeyMoney", true);
+  CreateItems();
+  Vec2 at(0, fronts->halfSize.y + 20);
+  description = new CTextObject(at, priceFont, "NegativeText");
+  description->SetWrapping(CScreen::Instance()->width / 2.5, true);
+  description->SetParent(content);
+  description->SetColour(kColourRed, 0);
+  description->visible = false;
+  icon = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("newshared", "warning_icon"), false);
+  icon->MoveTo(Vec2(-(CScreen::Instance()->width / 4), fronts->halfSize.y + 20));
+  icon->SetParent(content);
+  icon->visible = false;
+  helpButton = AddHelpButton(this, "Help");
 }
 
 void CSpecialtiesScreen::UpdateInput(const float &dt) {
