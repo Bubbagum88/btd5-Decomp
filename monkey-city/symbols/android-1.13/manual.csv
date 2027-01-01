@@ -5593,3 +5593,4 @@ addr,name,level
 0xa991c4,CCityHud::ShowQuest,decompiled
 0xa8e590,CCityHud::vf2,decompiled
 0xa966e4,CCityHud::OnBackPressed,decompiled
+0x731bc8,CContestedTerritoriesManager::CreateMatchCallback,decompiled

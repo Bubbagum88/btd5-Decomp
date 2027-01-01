@@ -10,14 +10,14 @@
 <rect x="0.5" y="0.5" width="859" height="340" rx="8" class="bg"/>
 <text x="20" y="30" class="h" text-anchor="start">Bloons Monkey City (Android 1.13)</text>
 <text x="840" y="34" class="big" text-anchor="end">45.9%</text>
-<g><title></title><rect x="20" y="46" width="820" height="20" rx="3" class="track"/><rect x="20.0" y="46" width="112.6" height="20" rx="2" class="m"/><rect x="134.6" y="46" width="260.0" height="20" rx="2" class="s"/><rect x="396.6" y="46" width="11.4" height="20" rx="2" class="r"/></g>
-<text x="20" y="85" class="n" text-anchor="start">9,796 of 23,204 functions and 5.28 MB of 11.51 MB match byte for byte</text>
+<g><title></title><rect x="20" y="46" width="820" height="20" rx="3" class="track"/><rect x="20.0" y="46" width="112.6" height="20" rx="2" class="m"/><rect x="134.6" y="46" width="260.0" height="20" rx="2" class="s"/><rect x="396.6" y="46" width="11.5" height="20" rx="2" class="r"/></g>
+<text x="20" y="85" class="n" text-anchor="start">9,797 of 23,204 functions and 5.29 MB of 11.51 MB match byte for byte</text>
 <rect x="20" y="97" width="10" height="10" rx="2" class="m"/>
 <text x="35" y="106" class="" text-anchor="start">Matched 14.0%</text>
 <rect x="135.6" y="97" width="10" height="10" rx="2" class="s"/>
 <text x="150.6" y="106" class="" text-anchor="start">Start-up code (mostly name lists) 31.9%</text>
 <rect x="412.4" y="97" width="10" height="10" rx="2" class="r"/>
-<text x="427.4" y="106" class="" text-anchor="start">Close, not exact: 95 functions, 1.6%</text>
+<text x="427.4" y="106" class="" text-anchor="start">Close, not exact: 96 functions, 1.6%</text>
 <rect x="670.6" y="97" width="10" height="10" rx="2" class="track"/>
 <text x="685.6" y="106" class="" text-anchor="start">Left</text>
 <text x="20" y="132" class="" text-anchor="start">By area (start-up code not included)</text>
@@ -39,9 +39,9 @@
 <text x="702" y="216" class="n" text-anchor="end">30.2%</text>
 <text x="840" y="216" class="" text-anchor="end">861 / 2,223</text>
 <text x="20" y="237" class="n" text-anchor="start">Game core</text>
-<g><title>Game core: 222 KB of 897 KB</title><rect x="205" y="227" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="227" width="107.0" height="12" rx="2" class="m"/></g>
+<g><title>Game core: 223 KB of 897 KB</title><rect x="205" y="227" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="227" width="107.2" height="12" rx="2" class="m"/></g>
 <text x="702" y="237" class="n" text-anchor="end">24.8%</text>
-<text x="840" y="237" class="" text-anchor="end">566 / 1,862</text>
+<text x="840" y="237" class="" text-anchor="end">567 / 1,862</text>
 <text x="20" y="258" class="n" text-anchor="start">Boost and std templates</text>
 <g><title>Boost and std templates: 400 KB of 857 KB</title><rect x="205" y="248" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="248" width="203.6" height="12" rx="2" class="m"/></g>
 <text x="702" y="258" class="n" text-anchor="end">46.7%</text>

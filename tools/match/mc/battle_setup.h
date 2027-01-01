@@ -1,6 +1,7 @@
 // What a tile battle is started with. SGameScreenPacket, SMonkeyCityRoundsData and SRoundMods
 // are in the binary, the rest is ours.
 #pragma once
+#include <stdint.h>
 #include <string>
 #include <vector>
 #include "attack_context.h"
@@ -111,6 +112,19 @@ struct ContestedMilestone {
   int round, cash, bloonstones, bonusSpins, redHotSpikes, towerBoosts, crates;
   int packs, ancientPacks, wildCardPacks;  // +0x1c, Monkey Knowledge packs, from city level 12
 };
+struct NKError;
+struct NKMatch {  // only the first member is used here
+  std::string id;
+  NKMatch(const NKMatch &);
+};
+struct NKResponsePubsubUserReadChannelMessage {
+  uint64_t time;             // +0, milliseconds
+  char pad8[0x18];
+  std::string name;          // +0x20, names guessed
+  std::string text;          // +0x38
+  char pad50[0x18];
+  uint64_t type;             // +0x68
+};
 class CContestedTerritoriesManager {
 public:
   int GetRoundsToBeat() const;                        // 0x732bc0
@@ -120,13 +134,21 @@ public:
   bool Load();                                        // 0x734dd0
   void Save();                                        // 0x7350b4
   template <class A> void Serialize(A &a, A &);
+  void CreateMatchCallback(const NKError *error, NKMatch match);  // 0x731bc8
+  void ProcessPubSubMessage(const NKResponsePubsubUserReadChannelMessage &message, const bool unknown);  // 0x733654
+  void ReadHelloMessage(std::string name, std::string text, const bool unknown);   // 0x731fb8
+  void ReadScoreMessage(std::string name, int score, uint64_t time, const bool unknown);  // 0x732600
+  void JoinMatch();                                   // 0x731d1c, name guessed
   std::string GetTrack() const { return track; }
   std::string GetEventName() const { return eventName; }
 
   GameSystems *systems;
-  char pad8[0x10];
+  char pad8;
+  bool creatingMatch;               // +0x9
+  char pada[0xe];
   int level;                        // +0x18
-  char pad1c[0x34];
+  char pad1c[0x1c];
+  std::string matchId;              // +0x38
   std::string track;                // +0x50
   unsigned seed;                    // +0x68
   char pad6c[0x3c];

@@ -8,6 +8,7 @@
 struct NKError {
   NKError();                                  // 0xbfedd8
   NKError(const NKError &other);              // 0x6b4614
+  std::string Description() const;            // 0x721d80, name guessed
   int code;
   std::string domain, message, details;       // +0x8
   int status;                                 // +0x50
