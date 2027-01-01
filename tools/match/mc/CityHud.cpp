@@ -23,6 +23,13 @@
 // MATCH 0xa9e728 _ZN8CCityHud15GreyBuildButtonEPK9SHudEvent
 // MATCH 0xa9e878 _ZN8CCityHud15GreyQuestButtonEPK9SHudEvent
 // MATCH 0xa9e9c8 _ZN8CCityHud14GreyMenuButtonEPK9SHudEvent
+// MATCH 0xa9ad58 _ZN8CCityHud14CloseAllPanelsEv
+// MATCH 0xa972bc _ZN8CCityHud12PlaceButtonsEv
+// MATCH 0xa991c4 _ZN8CCityHud9ShowQuestEPK10SNameEvent
+// NEAR 0xa96e54 _ZN8CCityHud10QueuePanelEPK15CPanelInitEvent
+// SYM 0x165cc58 g_hudHidden
+// MATCH 0xa8e590 _ZN8CCityHud3vf2Ev
+// NEAR 0xa953f0 _ZN8CCityHud5InputERKf
 // MATCH 0xaa1c5c _ZNSt6__ndk15dequeIiNS_9allocatorIiEEE19__add_back_capacityEv
 // MATCH 0xaa20d4 _ZNSt6__ndk114__split_bufferIPiNS_9allocatorIS1_EEE9push_backEOS1_
 // MATCH 0xaa2264 _ZNSt6__ndk114__split_bufferIPiNS_9allocatorIS1_EEE10push_frontEOS1_
@@ -33,6 +40,16 @@
 #include "city_hud.h"
 
 #define SIDE_MENU At<CSideMenu *>(0x480)
+
+void CCityHud::vf2() {
+  StartUsingAsset(CAssetBag::kFont, "small_hud_font");
+  StartUsingAsset(CAssetBag::kFont, "oetztype_20_black_stroke");
+  StartUsingAsset(CAssetBag::kFont, "oetztype_20");
+  StartUsingAsset(CAssetBag::kSheet, "city_ui");
+  StartUsingAsset(CAssetBag::kSheet, "monkey_knowledge_gifting");
+  StartUsingAsset(CAssetBag::kSheet, "mini_events");
+  StartUsingAsset(CAssetBag::kSheet, "ufo_sheet");
+}
 
 void CCityHud::Uninit() {
   CBaseScreen::Uninit();
@@ -199,4 +216,90 @@ void CCityHud::SetName(const SNameEvent *e) {
 
 void CCityHud::ShowKnowledgeTutorial() {
   events->Send(new CPanelInitEvent(49, boost::make_shared<SMonkeyKnowledgeTutorialPanelData>()));
+}
+
+void CCityHud::CloseAllPanels() {
+  for (unsigned long i = 0; i < 54; ++i)
+    if (At<CHudCounter **>(0x5d8)[i]->IsOpen()) events->Send(new CPanelShowEvent(i, 2));
+  systems->events->Send(new CMonkeyAdvisorDisplayEvent(false, 2));
+  while ((int)At<std::vector<std::pair<long, long> > >(0x5f8).size() > 0) delete At<PanelQueue>(0x5f0).remove(0);
+}
+
+void CCityHud::PlaceButtons() {
+  if (At<CHudButton *>(0x4b8))
+    At<CHudButton *>(0x4b8)->SetFaceX(ScreenLeft() + At<CHudButton *>(0x4b8)->HalfWidth() + 3.0f);
+  if (At<CHudPart *>(0x6f8)) At<CHudPart *>(0x6f8)->SetX(ScreenLeft() + 35.0f);
+  if (At<CHudButton *>(0x4d8))
+    At<CHudButton *>(0x4d8)->SetFaceX(ScreenRight() - At<CHudButton *>(0x4d8)->HalfWidth() + -5.0f);
+  if (At<CHudButton *>(0x4d0))
+    At<CHudButton *>(0x4d0)->SetFaceX(At<CHudButton *>(0x4d8)->FaceX() - At<CHudButton *>(0x4d8)->FaceWidth() + -5.0f);
+  if (At<CHudPart *>(0x570)) At<CHudPart *>(0x570)->SetX(ScreenRight() + -27.0f);
+  if (At<CHudPart *>(0x440)) At<CHudPart *>(0x440)->SetX(ScreenRight());
+}
+
+void CCityHud::ShowQuest(const SNameEvent *e) {
+  boost::shared_ptr<SQuestPanelData> data = boost::make_shared<SQuestPanelData>();
+  data->quest = (*reinterpret_cast<CPlayerTaskManager **>(reinterpret_cast<char *>(systems) + 0x120))->FindQuest(e->name);
+  data->flag19 = false;
+  data->flag1a = true;
+  systems->events->Send(new CPanelInitEvent(26, data));
+}
+
+void CCityHud::QueuePanel(const CPanelInitEvent *e) {
+  if (CanShowNow(e)) {
+    if (AnyPanelOpen()) {
+      At<int>(0x71c) = At<int>(0x5d0);
+    } else {
+      if (SIDE_MENU->IsOpen()) SIDE_MENU->Toggle(1);
+      systems->events->Send(new CCloseScreensEvent);
+    }
+  }
+  At<CMiniEventDisplay *>(0x490)->SetShown(0, true);
+  At<std::string>(0x558) = "";
+  CPanelInitEvent *copy = new CPanelInitEvent(*e);
+  reinterpret_cast<SHudQueueView *>(this)->queue.PanelQueue::push(copy);
+  if (g_hudHidden) {
+    g_hudHidden = false;
+    flags &= ~0xa0;
+  }
+}
+
+void CCityHud::Input(const float &dt) {
+  At<bool>(0x590) = false;
+  At<CCityTutorialButton *>(0x470)->SetActive(false);
+  At<CBottomMenu *>(0x478)->SetActive(false);
+  SIDE_MENU->SetActive(false);
+  std::vector<CHudCounter *> &panels = At<std::vector<CHudCounter *> >(0x5d8);
+  for (std::vector<CHudCounter *>::iterator i = panels.begin(); i != panels.end(); ++i) (*i)->SetActive(false);
+  if (At<bool>(0x591)) return;
+  if (SIDE_MENU && !SIDE_MENU->IsOpening() && !AnyPanelOpening()) SIDE_MENU->Input(dt);
+  if (!SIDE_MENU->IsBusy() && !At<bool>(0x592)) {
+    if (At<bool>(0x594)) {
+      At<CHudPart *>(0x4b8)->Input(dt);
+      if (At<CHudPart *>(0x4d8)) At<CHudPart *>(0x4d8)->Input(dt);
+      if (At<CHudPart *>(0x4d0)) At<CHudPart *>(0x4d0)->Input(dt);
+      if (At<CHudPart *>(0x4e0)) At<CHudPart *>(0x4e0)->Input(dt);
+      return;
+    }
+    if (SIDE_MENU->IsOpening() || AnyPanelOpening() || At<CHudModal *>(0x488)->IsBlocking()) {
+      touch->Reset();
+      return;
+    }
+    if (!AnyPanelOpen()) {
+      if (At<CBottomMenu *>(0x478)) At<CBottomMenu *>(0x478)->Input(dt);
+      if (At<CMiniEventDisplay *>(0x490)) {
+        At<CMiniEventDisplay *>(0x490)->Input(dt);
+        if (At<CMiniEventDisplay *>(0x490)->pressed) At<bool>(0x590) = true;
+      }
+    }
+    if (At<CHudPart *>(0x4a8)) At<CHudPart *>(0x4a8)->Input(dt);
+    if (At<CHudPart *>(0x4b0)) At<CHudPart *>(0x4b0)->Input(dt);
+    if (At<CCityTutorialButton *>(0x470) && At<CBottomMenu *>(0x478) && At<CBottomMenu *>(0x478)->opening() == 11) {
+      if (TutorialAllowed())
+        At<CCityTutorialButton *>(0x470)->Input(dt);
+    }
+  }
+  for (std::vector<CHudCounter *>::iterator i = panels.begin(); i != panels.end(); ++i)
+    if ((*i)->IsOpen() && !(*i)->IsOpening()) (*i)->Input(dt);
+  if (At<CHudCrate *>(0x570) && !SIDE_MENU->IsOpen()) At<CHudCrate *>(0x570)->Input(dt);
 }
