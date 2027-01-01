@@ -277,3 +277,6 @@ Source: `tools/match/src/menu/AgentItem.cpp`.
 - When idle (open, deck still, and no TransitionScreen, InfoBoxPopUp, FakeSubscriptionAwardScreen, ShopPopUp or
   ConfirmationScreen up), it calls 0x6fed68 (not traced).
 - A failed restore makes the next update end the restore, rebuild the deck and show the buttons again.
+- Bought products wait in a list in the store (+0x78). While the shop is free of pop-ups, the card of the first one is
+  found by either of its two ids (or its id without `_sale`) and brought to the middle; a card reached by its own id, not
+  yet owned and not flagged at +0x243, is then shown as bought (`0x6fed68`, `0x6fda64`). The list is then cleared.
