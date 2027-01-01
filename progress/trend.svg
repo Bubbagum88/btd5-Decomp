@@ -19,10 +19,10 @@
 <text x="46" y="96" class="" text-anchor="end">75%</text>
 <line x1="52" x2="730" y1="46.0" y2="46.0" class="grid"/>
 <text x="46" y="50" class="" text-anchor="end">100%</text>
-<polyline points="52.0,225.7 709.0,166.0 709.3,115.9 712.4,100.5 717.3,93.7 719.6,88.4 721.1,83.9 721.6,83.4 723.9,82.6 724.2,82.3 726.2,81.8 726.3,81.8 726.5,81.7 726.6,81.7 726.6,81.7 729.7,81.3 729.9,81.1 729.8,80.9 730.0,80.8 730.0,80.8" fill="none" stroke-width="2" stroke-linejoin="round" class="l1"/>
-<polyline points="621.3,225.6 709.0,156.0 709.3,146.5 717.3,146.4 719.6,145.8 721.1,145.7 726.2,145.6 729.8,145.5 729.9,145.5 730.0,145.5" fill="none" stroke-width="2" stroke-linejoin="round" class="l2"/>
+<polyline points="52.0,225.7 709.0,166.0 709.2,115.9 712.3,100.5 717.3,93.7 719.5,88.4 721.0,83.9 721.6,83.4 723.9,82.6 724.2,82.3 726.1,81.8 726.2,81.8 726.4,81.7 726.5,81.7 726.6,81.7 729.6,81.3 729.8,81.1 729.7,80.9 729.9,80.8 730.0,80.8 730.0,80.8" fill="none" stroke-width="2" stroke-linejoin="round" class="l1"/>
+<polyline points="621.2,225.6 709.0,156.0 709.2,146.5 717.3,146.4 719.5,145.8 721.0,145.7 726.1,145.6 729.7,145.5 729.8,145.5 730.0,145.5" fill="none" stroke-width="2" stroke-linejoin="round" class="l2"/>
 <text x="738" y="84.7973" class="n" text-anchor="start">BTD5 81.1%</text>
 <text x="738" y="149.52" class="n" text-anchor="start">Monkey City 45.9%</text>
 <text x="52" y="250" class="" text-anchor="start">2026-12-13 07:19 UTC</text>
-<text x="730" y="250" class="" text-anchor="end">2027-01-01 05:59 UTC</text>
+<text x="730" y="250" class="" text-anchor="end">2027-01-01 06:02 UTC</text>
 </svg>
