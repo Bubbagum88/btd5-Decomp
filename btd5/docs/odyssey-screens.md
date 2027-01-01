@@ -30,3 +30,20 @@ Addresses are image offsets. Sources: `tools/match/src/screen/`. The event data 
   y = at.y + screen height / 3 (0x5070b8).
 - Prizes pop up one after another: the next starts when the one before has counted up. A tap after that sends them all
   away (0x5076a8).
+
+## Starting and carrying on a run (path screen)
+- Carry on (0x69dd84): adds one to the manager's counter at +0x2c0 unless the screen was told not to, then opens
+  GameScreen with the manager's game packet (0x427db8), mode 4.
+- New run (0x69e2c8): tracks "OdysseyStart" and "OdysseySelection" (path changes, whether the list was scrolled), calls
+  the manager's 0x427cf8, saves the profile, then opens GameScreen the same way.
+- Start (0x69ded8) asks first, with the OdysseyConfirmationScreen pop-up (texts 311 and 312).
+- Reset (0x69e12c): tracks "OdysseyReset", resets (0x42859c) and starts (0x42641c) the odyssey, then reopens the screen.
+
+## The info panel (COdysseyInfoPanel)
+- While its items appear, each takes its scale from its own transition, then the last part (+0x158) from the fade at
+  +0x248; the panel is busy until both are over (`Update` 0x501a64).
+- The "locked" text fades in over 0.5 s, 1 s late when asked to (0x502648).
+- Dragging (0x501d68): once the list may slide and nothing else is moving, a drag of 10 or more moves it sideways,
+  kept between (0 or 150) minus its height at +0x210 and (0 or -150); past -300 counts as scrolled.
+- The time left (0x501184) is text 302 with the manager's time string (0x429fd4); a flag at +0x21f also writes text 310 across the panel.
+- Show (0x501fb4) grows the maps in one after another (0.15 s each, 0.1 s apart), then the end island from UILayout/Odyssey Mode (one layout per difficulty) at (W/2 - 100, 0.4 H). Replay (0x50236c) shrinks them away.

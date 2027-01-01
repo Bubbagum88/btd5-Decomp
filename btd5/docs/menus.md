@@ -170,3 +170,96 @@ and closes; "no" and the close button only close.
 - Pictures of cards that are seen are marked as used each frame (`0x619958`). Closing releases the other loaded textures
   when the screen was opened with its flag set (`0x6182b4`).
 - Filling the list (`0x61858c`), a tap on a card (`0x61a328`) and the loading of pictures (`0x619a24`) are not matched yet.
+
+## Win screen (`CWinScreen`, `src/menu/WinScreen.cpp`)
+- The buttons stay hidden while the rewards fly in. They come in when every reward has landed, or at once on a touch or a
+  key (`0x5fd2a4`, `0x5fd358`).
+- A button comes in by scaling from 0 to 0 for 0.25 s, then from 0 to 1 for 0.2 s (curve 6), and takes touches when
+  that ends (`0x5fd6f8`, `0x5fd580`).
+- Rewards start one after another, each when the one before it is done (`0x5fd358`).
+- `Init` (`0x5f95f0`), the functions that add the rewards (`0x5face8`, `0x5fc348`, `0x5ff440`, `0x6001a0`), the button
+  handler (`0x5fd980`) and the reward's picture and text (`0x5fe874`, `0x5ff028`) are not matched yet.
+
+## Specialty buildings pop-up (CSpecialtiesScreen, 0x488 bytes)
+
+Source: `tools/match/src/menu/SpecialtiesScreen.cpp`. Init 0x6cb51c and CreateItems 0x6cbe50 aren't written.
+
+- Two decks of cards: one card per building (+0x420) and the tier cards of the chosen one (+0x428). The Monkey Money button
+  is at +0x478.
+- Opening it pauses the main menu (MainMenuScreen slot 26); closing resumes it (slot 27).
+- A tap on the middle building card (0x6cdf54): nothing for the card named "SpecialtyLand.json" or a busy card. Else the card
+  is turned away, tier cards 0 to 3 are filled from the building's data (0x519428) and spread, and the text under them is the
+  last entry of the building's list of texts.
+- A tap on a tier card goes back to the buildings.
+- A drag that ends while the deck still moves sets a flag that eats the next tap (+0x481).
+- The help box (texts 90 and 91, picture "specialty_pop_up_icon") is shown once, when the screen first reaches state 6, and
+  the profile is saved as having seen it (0x6cce44).
+
+Buying (0x6cd0f8, 0x6cd6c0):
+
+- "BuyFront" buys the first tier of the middle building (only while it is at level 0), "BuyBack" the next one from the middle
+  tier card (only a tier at or above the level). Levels stop at 4. The price is in the building's list, one for each level.
+- Without "SpecialtyLand.json" owned, only the land itself can be bought. Too little Monkey Money opens the usual pop-up.
+- The money is spent as "<name>:Tier <level + 1>" in "in_frontend". A first purchase of a building other than the land also
+  turns its premium upgrade on when no other one is on.
+- Then the profile is saved, the main menu refreshes (slot 25), the money event and SSpecialityBuildingPurchasedEvent
+  (building id, new level) are sent and sound 15 plays.
+- "State" turns the premium upgrade of the chosen building on or off; only one can be on.
+
+## Text input box (CTextInputScreen, 0x2f0 bytes)
+
+Source: `tools/match/src/menu/TextInputScreen.cpp`. Init 0x6cf9bc and the key handler 0x6d1ab8 aren't written.
+
+- Send does nothing but shake the text red while it is shorter than the smallest length (+0x2bc). Else the keyboard closes,
+  the delegate gets the text (slot 1) and the box closes.
+- The close button, a button at +0x228 and the back key close without sending. "Input" opens the keyboard again.
+- Paste is only offered where text can be copied (Android). Pasted text goes through the same filter as typed text.
+- Backspaces are counted as they come (+0x2e8) and applied once in the next update.
+
+## Special agents' hut (CSpecialAgentScreen, object size 0x578)
+
+A deck of cards, one per agent (CAgentItem). Source: `tools/match/src/menu/SpecialAgentScreen.cpp`.
+
+- Loads the textures `shared_sheet`, `newshared`, `special_agent_hut`, `special_agent_hut_avatars_icons` and
+  `map_select`, and the fonts `oetztype_24` and `oetztype_24_black_stroke`.
+- Hiring (`CardButton`, `ConfirmYes` or `BuyYes`): if Monkey Money >= the card's price, action 2 is queued for the
+  next update. Otherwise the not-enough-money pop-up opens. `ConfirmNo`, `BuyNo` and the close button are handled
+  as action 1 or a close.
+- The purchase adds the agent to the profile, spends the price (recorded with the agent's English name and
+  `in_frontend`), saves, refreshes the money label (sending CMonkeyMoneyUpdated), updates the card's count, plays
+  sound 0xf, sends CTowerPurchaseAgentEvent and the tracking event `Purchase Agent` (`Agent` = English name).
+- The first time the screen is fully open, it marks its help as seen, saves and shows the help pop-up.
+- The mark on the middle card fades with the card's distance from the middle: alpha = 1 - min(distance / 60, 1).
+- A tap on the middle card turns it. A tap right after a button press or a scroll touch is ignored once.
+- A card coming to the middle that is new gets its mark and is recorded as viewed in the profile.
+- The help pop-up shows `Assets/JSON/UILayout/special_agent_lineup.json` at (0, 130), scale 0.95, with texts 0x55
+  (title) and 0x56.
+- On closing: the game screen, if open, resumes. If an agent was hired, tip popup 128 is sent.
+
+## Upgrade shop (CUpgradeShopScreen, object size 0x520)
+
+Sells tower upgrades for real money. Source: `tools/match/src/menu/UpgradeShopScreen.cpp`.
+
+- Bases: CFlagStringConvertor, CPopupScreenBase, CDynamicScrollerDelegate, ITransitionLoader,
+  CStoreInterfaceDelegate, and observers of CTowerUnlockedEvent, CMonkeyMoneyUpdated and CFakeSubPurchasedEvent.
+- When a purchase starts, a TransitionScreen covers the shop (time 25 in the field at +0x30 of its data) until the
+  store says the purchase ended, failed or was cancelled. Then `IsReady` is true.
+- On CTowerUnlockedEvent: if the event's tier is not 0, the profile unlocks the tower's level 4, else the tower.
+- On CFakeSubPurchasedEvent: the shop closes and FakeSubscriptionAwardScreen opens.
+- The back button presses the close button, unless a child screen or the loading screen is up.
+- Loads the textures `shared_sheet` and `premium_store_building` and the fonts `oetztype_24`, `oetztype_36` and
+  `oetztype_44`. The pop-up stops input to the screens under it.
+- Turning the middle card sends the tracking event `shopCardInfo` with the card's name as `itemId`.
+
+### Agent card (CAgentItem)
+
+Source: `tools/match/src/menu/AgentItem.cpp`.
+
+- The number owned shows as `x<n>`. After a purchase the label pulses from scale 1 to 0.8 over 0.2 s, then to 1.8
+  over 0.2 s, and takes the new number at the top of the pulse.
+- The mark of a new agent sits at the icon's position, on the front of the card.
+- Each update clamps the step: a time step over 0.5 s counts as 0. The first time the screen is fully open it shows
+  its help pop-up (picture `premium_everything_pack`, texts 0x4d and 0x4e).
+- When idle (open, deck still, and no TransitionScreen, InfoBoxPopUp, FakeSubscriptionAwardScreen, ShopPopUp or
+  ConfirmationScreen up), it calls 0x6fed68 (not traced).
+- A failed restore makes the next update end the restore, rebuild the deck and show the buttons again.

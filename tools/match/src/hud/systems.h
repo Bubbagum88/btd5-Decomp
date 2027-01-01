@@ -408,7 +408,6 @@ public:
   void UnlockLevel4(const unsigned long &tower);   // 0x4a6064
   int ToggleInputMode();                           // 0x4a7d24, the new one
   bool TakeFreeTower(unsigned long type);          // 0x4a5c1c
-  bool SpendMonkeyMoney(unsigned amount, const std::string &description, const std::string &map);  // 0x4a5930
   int CountFreeTowers(const unsigned long &type);  // 0x4757d8
   const float &GetTowerXP(const unsigned long &type) const;  // 0x475828
   bool IsTowerUnlocked(const unsigned long &type) const;     // 0x48a834
@@ -426,6 +425,15 @@ public:
   struct STrackProgress *GetTrack(std::string track);  // 0x4a6598, or 0, name is a guess
   std::vector<std::string> &GetSpecialtyList();    // 0x4a7864
   int GetSpecialtyLevel(const std::string &name);  // 0x4a762c
+  bool HasSpecialtyUpgrade(const std::string &name) const;  // 0x4a74fc
+  void SetSpecialtyUpgrade(const std::string &name, bool on);  // 0x4a7660
+  bool HasSpecialty(const std::string &name) const;  // 0x4a7840
+  void ClearSpecialtyUpgrades();                   // 0x4a78e0
+  bool SpendMonkeyMoney(unsigned amount, const std::string &what, const std::string &where);  // 0x4a5930
+  void SetSpecialtyLevel(const std::string &name, int level);  // 0x4a75f8
+  void AddSpecialty(const std::string &name);      // 0x4a786c
+  void SetViewedAgent(unsigned long agent, bool on);  // 0x4767e4
+  void AddAgent(unsigned long agent);              // 0x4778ac
   bool HasPremiumUpgrade(std::string sku) const;   // 0x4a641c
   long GetSubscriptionEnd(const std::string &sku) const;  // 0x4a6548, or 0, name is a guess
   bool HasSubscription(const std::string &sku) { return subscriptions.find(sku) != subscriptions.end(); }

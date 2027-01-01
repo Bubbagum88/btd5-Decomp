@@ -22,6 +22,7 @@ public:
   template <class T> CTrackingEvent &Add(const std::string &key, T value);  // 0x38eda0 for int
   // First a name, then its value.
   CTrackingEvent &operator<<(const std::string &text);  // 0x38e1b8
+  CTrackingEvent &operator<<(int value);                // 0x427884, a value written as "%d"
 
   std::string GetName() const { return name; }
   SPrice GetPrice() const { return price; }

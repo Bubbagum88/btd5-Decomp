@@ -7,6 +7,16 @@
 
 // The window and what EGL made for it, shared with the thread of the activity.
 struct SGraphicsContext {
+  SGraphicsContext() {
+    width = 0;
+    height = 0;
+    viewWidth = 0;
+    viewHeight = 0;
+    viewX = 0;
+    viewY = 0;
+    originX = 0;
+    originY = 0;
+  }
   bool CanDraw() const { return surface != EGL_NO_SURFACE && context != EGL_NO_CONTEXT; }
 
   int width, height;               // of the window

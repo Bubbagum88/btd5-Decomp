@@ -776,6 +776,9 @@ public:
   int GetDay(int round);                                    // 0x4092c8, name is a guess
   char pad0[0x58];
   bool isRunning;                                           // +0x58, name is a guess
+  char pad59[0x90 - 0x59];
+  int dayIndex;                                             // +0x90, name is a guess
+  boost::optional<std::vector<std::string> > GetAllowedTowersForCurrentEvent(int day);  // 0x407e14
   void Update(const float &dt);                             // 0x405f54
   std::string GetRunningId() const;                         // 0x406cd8, name is a guess
   long GetSecondsToNextTry() const;                         // 0x4088e4
@@ -785,6 +788,7 @@ public:
   std::string GetTimeLeftTodayText() const;                 // 0x408eb4
   std::string GetTimeToNextTryText() const;                 // 0x4090cc
   void CacheCurrentPrizes();                                // 0x4092f8
+  std::vector<class CGameRewardData> GetRewardDataForCurrentEvent(int day);  // 0x407ba0
 };
 class CBossManager {
 public:
@@ -910,6 +914,7 @@ struct Progress {
 class CPlayerProfile {
 public:
   bool HasSeenTower(const unsigned long &type);  // 0x48a834, name is a guess
+  int GetTowerCount(const unsigned long &type);  // 0x4757d8, name is a guess
   void SetTowerSeen(const unsigned long &type);  // 0x4a5f68, name is a guess
   void SetAchievementProgress(SAchievementProgress a);  // 0x48a3ec, name is a guess
   bool HasTower(unsigned long type);             // 0x4759b0, name is a guess
@@ -1162,6 +1167,7 @@ public:
   float Value(int id);                           // 0x8622d8
   void Set(int id, int curve, int unknown3, int unknown4, float from, float to, float seconds, bool unknown5);  // 0x862a00
   void Restart(int id);                          // 0x86239c
+  void SetDelay(int id, float delay, int mode);  // 0x8623f0
   void Pause(int id);                            // 0x862300
   void SetRepeat(int id, bool on);               // 0x8623c8, name is a guess
   void Resume(int id);                           // 0x862348
@@ -1222,6 +1228,8 @@ public:
   const std::string *Find(const std::string &key, const SLanguage *language) const;  // 0x7d532c, name is a guess
   std::string GetClockText(long seconds) const;  // 0x7d5ecc, its two biggest units; name is a guess
   const SLanguage *GetLanguage(std::string code, bool unknown);  // 0x7d3b1c, name is a guess
+  char pad0[0x28];
+  const SLanguage *current;                      // +0x28, name is a guess
 };
 Vec2 Lerp(const Vec2 &a, const Vec2 &b, float t);  // 0x879b80
 

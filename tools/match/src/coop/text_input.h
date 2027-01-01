@@ -5,6 +5,7 @@
 #include <string>
 #include <vector>
 #include "../hud/base_screen.h"
+#include "../hud/button.h"
 
 class IKeyboardListener {
 public:
@@ -45,10 +46,50 @@ struct STextInputScreenData : public IScreenData {
   std::vector<unsigned> unknown70;
   int unknown88, unknown8c;
 };
-class CTextInputScreen : public CBaseScreen {
+// The box that a text is typed in (src/menu/TextInputScreen.cpp). Member names are ours.
+class CTextInputScreen : public CBaseScreen, public IKeyboardListener, public IButtonDelegate {
 public:
   CTextInputScreen();                              // 0x6cf6f4
-  char pad158[0x2f0 - 0x158];
+  virtual ~CTextInputScreen();                     // 0x6cf870
+  virtual void Init(IScreenData *data);            // 0x6cf9bc
+  virtual void Uninit();                           // 0x6d101c
+  virtual void OnBack();                           // 0x6d1764
+  virtual void Update(const float &dt);            // 0x6d1118
+  virtual void UpdateInput(const float &dt);       // 0x6d1084
+  virtual void Draw();                             // 0x6d1050
+  virtual void OnKey(const std::string &key, const std::map<unsigned, bool> &keys);  // 0x6d1ab8
+  virtual void OnBackspace();                      // 0x6d2108
+  virtual void OnPaste(const char *pasted);        // 0x6d2128
+  virtual void OnButton(CBaseButton *button, const SButtonEvent &event);  // 0x6d1794
+
+  void PasteString(std::string s) { OnPaste(s.c_str()); }  // name is a guess
+  void UpdateCaret();                              // 0x6d0f38, name is a guess
+  void Erase(int count);                           // 0x6d1374, name is a guess
+  void Append(const std::string &s);               // 0x6d0b10, name is a guess
+
+  class CBasePositionableObject *back, *front;     // +0x1d0, front is what moves up with the keyboard
+  class CSpriteButton *sendButton, *unknown1e8, *closeButton, *unknown1f8;  // +0x1e0
+  class CTextObject *hintText, *text;              // +0x200, names are guesses
+  class CSpriteButton *pasteButton;                // +0x210
+  class CBaseButton *box;                          // +0x218
+  void *caret;                                     // +0x220
+  class CBaseButton *background;                   // +0x228
+  class CSpriteButton *unknown230;
+  IKeyboard *keyboard;                             // +0x238
+  int scroll, shake;                               // +0x240, transitions, -1 = none
+  float scrolled, scrollTarget;                    // +0x248
+  float unknown250;
+  int unknown254;
+  std::string accept, hint;                        // +0x258
+  float boxHeight;                                 // +0x288, name is a guess
+  std::string typed;                               // +0x290
+  ITextInputScreenDelegate *delegate;              // +0x2a8
+  float unknown2b0, unknown2b4;
+  int maxLength, minLength;                        // +0x2b8
+  bool wantsShake;                                 // +0x2c0
+  std::vector<unsigned> allowed;                   // +0x2c8, name is a guess
+  void *unknown2e0;
+  int backspaces;                                  // +0x2e8, since the last update
 };
 
 // As much of a text as fits.

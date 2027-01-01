@@ -474,3 +474,4 @@ addr,name,level
 0x4e9f38,CLeaderboardScrollerItem::Draw,documented
 0x6d7a74,STowerInfoScreenData::~STowerInfoScreenData,documented
 0x6bfc9c,CStoreInterfaceDelegate::PurchasesRestored,documented
+0x6c5434,CTipPopupEvent::~CTipPopupEvent,documented
