@@ -230,3 +230,15 @@ A deck of cards, one per agent (CAgentItem). Source: `tools/match/src/menu/Speci
 - The help pop-up shows `Assets/JSON/UILayout/special_agent_lineup.json` at (0, 130), scale 0.95, with texts 0x55
   (title) and 0x56.
 - On closing: the game screen, if open, resumes. If an agent was hired, tip popup 128 is sent.
+
+## Upgrade shop (CUpgradeShopScreen, object size 0x520)
+
+Sells tower upgrades for real money. Source: `tools/match/src/menu/UpgradeShopScreen.cpp`.
+
+- Bases: CFlagStringConvertor, CPopupScreenBase, CDynamicScrollerDelegate, ITransitionLoader,
+  CStoreInterfaceDelegate, and observers of CTowerUnlockedEvent, CMonkeyMoneyUpdated and CFakeSubPurchasedEvent.
+- When a purchase starts, a TransitionScreen covers the shop (time 25 in the field at +0x30 of its data) until the
+  store says the purchase ended, failed or was cancelled. Then `IsReady` is true.
+- On CTowerUnlockedEvent: if the event's tier is not 0, the profile unlocks the tower's level 4, else the tower.
+- On CFakeSubPurchasedEvent: the shop closes and FakeSubscriptionAwardScreen opens.
+- The back button presses the close button, unless a child screen or the loading screen is up.
