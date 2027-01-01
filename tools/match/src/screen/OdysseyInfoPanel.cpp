@@ -51,11 +51,16 @@ struct SOdysseyMap {
   std::string name;
   int value;
 };
+// A JSON object whose copy constructor is a function of its own in the game (0x37f310).
+struct SOdysseyRules {
+  SOdysseyRules(const SOdysseyRules &other);
+  json_spirit::mObject object;
+};
 // One of the ways through an odyssey; only what the panel reads.
 struct SOdysseyPath {
   long unknown0;
   std::vector<SOdysseyMap> maps;                   // +0x8
-  std::map<std::string, std::string> rules;        // +0x20, the types are a guess
+  SOdysseyRules rules;                             // +0x20, the name is a guess
 };
 // The odyssey's manager, only what the panel calls.
 class COdysseyManager {
@@ -346,7 +351,7 @@ void COdysseyInfoPanel::UpdateTime() {
   bottomSign->SetText(StringHelper::Format(systems->loc->GetText(302, NULL), left.c_str()));
   if (ends) {
     std::string format = systems->loc->GetText(310, NULL).c_str();
-    std::string text = StringHelper::Format(format, left.c_str());
+    std::string text = StringHelper::Format(systems->loc->GetText(305, NULL).c_str(), left.c_str());
     locked->SetWrap(CScreen::Instance()->width - 20, true);
     locked->SetText(text);
   }
@@ -486,8 +491,7 @@ void COdysseyInfoPanel::Fill() {
     life1->SetVisible(show);
     life2->SetVisible(show);
     if (odyssey->state > 0 ? odyssey->state == 1 : odyssey->difficulty != -1) {
-      std::string format = systems->loc->GetText(305, NULL).c_str();
-      line3->SetText(StringHelper::Format(format, odyssey->lives));
+      line3->SetText(StringHelper::Format(systems->loc->GetText(305, NULL).c_str(), odyssey->lives));
       line3->Layout();
       int half = line3->GetScaledWidth() * 0.5f;
       life1->SetX(-20 - half);
@@ -495,15 +499,13 @@ void COdysseyInfoPanel::Fill() {
 
       int way = odyssey->difficulty;
       SOdysseyPath chosen = odyssey->paths[way];
-      unsigned long count = chosen.maps.size();
+      int count = chosen.maps.size();
       std::string text;
       if (odyssey->state >= 1) {
         int reached = odyssey->reached[way];
-        std::string of = systems->loc->GetText(307, NULL).c_str();
-        text = StringHelper::Format(of, reached, count);
+        text = StringHelper::Format(systems->loc->GetText(307, NULL).c_str(), reached, count);
       } else {
-        std::string all = systems->loc->GetText(306, NULL).c_str();
-        text = StringHelper::Format(all, count);
+        text = StringHelper::Format(systems->loc->GetText(306, NULL).c_str(), count);
       }
       line1->SetText(text);
     }
