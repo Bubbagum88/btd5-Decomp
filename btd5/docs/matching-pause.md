@@ -26,3 +26,9 @@ original's), `Init` 0x5e25f0 (same size but 4 bytes: where the lock condition of
 - `OnBack` presses the close button, unless a child screen is open or the pop-up is closing.
 - `0x5b7174` (name is ours) hides the screen, and the buy pop-up inside it, when the mode at +0x410 is 2.
 - Not written yet: `Init` (`0x5b1d98`), `Update` (`0x5b4ff4`), `Uninit` (`0x5b5348`) and the functions after `0x5b5674`.
+
+## Map select item (`tools/match/src/screen/MapSelectItem.cpp`)
+
+- The medals are two sets of six sprites (+0x1e0, the set at +0x4b0). The medal number picks the slot: 16, 1, 4, 8, 32, 64.
+- `Rock` swings each shown medal's ribbon by the given angle, kept within -45 to 45 degrees.
+- Not written yet: the constructor, destructor and the larger `Set*` functions. NEAR: `Rock`.
