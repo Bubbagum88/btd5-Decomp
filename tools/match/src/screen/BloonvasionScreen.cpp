@@ -13,6 +13,7 @@
 // MATCH 0x605f60 _ZThn392_N18CBloonvasionScreenD0Ev
 // MATCH 0x605f7c _ZThn1024_N18CBloonvasionScreenD0Ev
 // MATCH 0x605f98 _ZThn1040_N18CBloonvasionScreenD0Ev
+// NEAR  0x6061ac _ZN18CBloonvasionScreen4InitEP11IScreenData
 // NEAR  0x606d08 _ZN18CBloonvasionScreen7FillDayEP23CBasePositionableObject
 // MATCH 0x60805c _ZN18CBloonvasionScreen11UpdateTimesEv
 // MATCH 0x608678 _ZN18CBloonvasionScreen6UninitEv
@@ -97,6 +98,63 @@ CBloonvasionScreen::~CBloonvasionScreen() {
     delete helper;
     helper = NULL;
   }
+}
+
+void CBloonvasionScreen::Init(IScreenData *data) {
+  CPopupScreenBase::Init(data);
+  CBasePositionableObject *panel = new CBasePositionableObject;
+  AddOnTop(panel, 0, true, true);
+  AddCloseButton(1, "");
+  CCompoundSprite *back = new CCompoundSprite(
+      Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/UILayout/", "panel_back_gold.json", true), 0);
+  back->SetParent(panel);
+
+  boost::shared_ptr<CFont> titleFont = fonts->Get(kBloonvasionFont1);
+  CTextObject *title = new CTextObject(Vec2(0, -135), titleFont, loc->GetText(2991, NULL));
+  title->SetScale(1.2f, 1.2f);
+  title->SetColour(CColour(255, 179, 1, 255), 0);
+  title->SetParent(panel);
+  CSprite *left = new CSprite(Vec2(-110, title->GetOwnY() - 5),
+                              textures->GetSpriteInfoPtr("newshared", "bloonvasion_icon"), false);
+  left->SetScale(0.9f, 0.9f);
+  left->SetAnchor(2, 0);
+  left->SetParent(panel);
+  CSprite *right = new CSprite(Vec2(110, title->GetOwnY() - 5),
+                               textures->GetSpriteInfoPtr("newshared", "bloonvasion_icon"), false);
+  right->SetScale(0.9f, 0.9f);
+  right->SetAnchor(1, 0);
+  right->SetParent(panel);
+
+  boost::shared_ptr<CFont> smallFont = fonts->Get(kBloonvasionFont4);
+  labelLeft = new CTextObject(Vec2(0, -120), smallFont, "");
+  labelLeft->SetParent(panel);
+  clock = reinterpret_cast<SBloonvasionClock *>(new CCompoundSprite(
+      Vec2(-37, 0),
+      textures->GetCompoundSprite("Assets/JSON/UILayout/Bloonvasion/", "bloonvasion_progress.json", true), 0));
+  reinterpret_cast<CCompoundSprite *>(clock)->SetParent(panel);
+  labelToday = new CTextObject(Vec2(reinterpret_cast<CCompoundSprite *>(clock)->GetOwnPosition().x, 98), smallFont, "");
+  labelToday->SetParent(panel);
+
+  CSpriteButton *play = new CSpriteButton(touch, "play", Vec2(0, 135),
+                                          textures->GetSpriteInfoPtr("map_select", "gold_title_bar"), true);
+  play->AddAction(SButtonAction(15, 8, this));
+  AddOnTop(play, 0, true, true);
+
+  boost::shared_ptr<CFont> playFont = fonts->Get(kBloonvasionFont2);
+  labelPlay = new CTextObject(Vec2(0, -3), playFont, "");
+  labelPlay->SetColour(CColour::kText, 0);
+  labelPlay->SetParent(play);
+
+  day = new CBasePositionableObject;
+  day->SetX(-37);
+  day->SetParent(panel);
+  rewards = new CBasePositionableObject;
+  rewards->SetX(145);
+  rewards->SetParent(panel);
+  Refresh();
+
+  CObserver<CBloonvasionEventChangedEvent>::Observe(systems->events);
+  CObserver<CBloonvasionDayChangedEvent>::Observe(systems->events);
 }
 
 class CMultipliers {
