@@ -264,6 +264,13 @@ Sells tower upgrades for real money. Source: `tools/match/src/menu/UpgradeShopSc
 - Loads the textures `shared_sheet` and `premium_store_building` and the fonts `oetztype_24`, `oetztype_36` and
   `oetztype_44`. The pop-up stops input to the screens under it.
 - Turning the middle card sends the tracking event `shopCardInfo` with the card's name as `itemId`.
+- Buttons (OnButton 0x6fdba0) include Help, CardButton (on the card "Restore" it restores purchases), Buy,
+  ConfirmYes, BuyYes, BuyNo, BuyPopUpOk, Toggle, ConfirmNo, MonkeyMoney and Tokens. Toggle turns a bought upgrade
+  on or off in the profile.
+- After a purchase (ProductPurchased 0x6ff324) the sound 15 plays for every known product. An unknown product is
+  reported as an error and plays no sound. The double cash, healthy bananas and bigger beacons cards switch their
+  toggle on. Then each card is marked owned if the profile has its product or its sku (UpdateOwned 0x6ffa88);
+  `btd5monkeymoneysaver` asks for the fake subscription 1 instead. Money and token changes are sent as events.
 
 ### Agent card (CAgentItem)
 
