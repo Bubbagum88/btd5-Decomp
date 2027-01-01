@@ -678,3 +678,4 @@ addr,name,level
 0x4ce2ac,CBuildingName::SetName,named
 0x4cd9ec,CBuildingName::Reset,named
 0x4ce57c,CBuildingName::Pop,named
+0x4edd54,CMapSelectItem::CreateCollectible,documented
