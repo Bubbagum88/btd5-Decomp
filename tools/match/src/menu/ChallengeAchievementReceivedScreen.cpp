@@ -5,8 +5,7 @@
 // MATCH 0x614eb8 _ZThn392_N35CChallengeAchievementReceivedScreenD1Ev
 // MATCH 0x614ec0 _ZN35CChallengeAchievementReceivedScreenD0Ev
 // MATCH 0x614ed8 _ZThn392_N35CChallengeAchievementReceivedScreenD0Ev
-// Init is NEAR: 8 bytes short, in the landing pads.
-// NEAR  0x614ef4 _ZN35CChallengeAchievementReceivedScreen4InitEP11IScreenData
+// MATCH 0x614ef4 _ZN35CChallengeAchievementReceivedScreen4InitEP11IScreenData
 // MATCH 0x615a0c _ZN35CChallengeAchievementReceivedScreen4DrawEv
 // MATCH 0x615aa4 _ZN35CChallengeAchievementReceivedScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x615acc _ZThn392_N35CChallengeAchievementReceivedScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
@@ -74,7 +73,7 @@ void CChallengeAchievementReceivedScreen::Init(IScreenData *data) {
   StartUsingAsset(CAssetBag::TEXTURE, "icloud_popup");
   StartUsingAsset(CAssetBag::FONT, "oetztype_30_black_stroke");
   StartUsingAsset(CAssetBag::FONT, "oetztype_22_black_stroke");
-  panel = new CSprite(CScreen::Instance()->width / 2, CScreen::Instance()->height / 2,
+  panel = new CSprite(Vec2(CScreen::Instance()->width / 2, CScreen::Instance()->height / 2),
                       textures->GetSpriteInfoPtr("icloud_popup", "planks"), false);
   accept = new CSpriteButton(input, "AcceptChallenge",
                              Vec2(panel->GetScaledWidth() * 0.25f, panel->GetScaledHeight() * 0.25f),
