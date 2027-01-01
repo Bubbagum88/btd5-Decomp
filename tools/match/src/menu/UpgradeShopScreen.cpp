@@ -3,7 +3,7 @@
 // and the turning of a card (0x7000dc) aren't written. OnTap (0x70008c) is NEAR: one extra epilogue.
 // MATCH 0x6f7818 _GLOBAL__sub_I_UpgradeShopScreen.cpp
 // MATCH 0x6f85b0 _ZN18CUpgradeShopScreenD2Ev
-// NEAR  0x6ff214 _ZN18CUpgradeShopScreen15PurchaseStartedEv
+// MATCH 0x6ff214 _ZN18CUpgradeShopScreen15PurchaseStartedEv
 // NEAR  0x70008c _ZN18CUpgradeShopScreen5OnTapEP16CDynamicScrolleri
 // MATCH 0x6f8814 _ZThn32_N18CUpgradeShopScreenD1Ev
 // MATCH 0x6f881c _ZThn424_N18CUpgradeShopScreenD1Ev
