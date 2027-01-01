@@ -2098,3 +2098,4 @@ addr,name,level
 0x4339fc,C_GameSFXManager::SetGroup,ported
 0x434104,C_GameSFXManager::MapEffects,ported
 0x4342a4,C_GameSFXManager::Find,ported
+0x75c390,CBasePositionableObject::SetParentDefault,documented
