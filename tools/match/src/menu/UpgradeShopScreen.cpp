@@ -1,0 +1,306 @@
+// CUpgradeShopScreen: the shop that sells tower upgrades for real money. The class name is in the binary, member names
+// are ours. Init (0x6f8af8), CreateItems (0x6f95f0), Update (0x6fe824), OnButton (0x6fdba0), ProductPurchased (0x6ff324)
+// and the turning of a card (0x7000dc) aren't written. OnTap (0x70008c) is NEAR: one extra epilogue.
+// MATCH 0x6f7818 _GLOBAL__sub_I_UpgradeShopScreen.cpp
+// MATCH 0x6f85b0 _ZN18CUpgradeShopScreenD2Ev
+// NEAR  0x6ff214 _ZN18CUpgradeShopScreen15PurchaseStartedEv
+// NEAR  0x70008c _ZN18CUpgradeShopScreen5OnTapEP16CDynamicScrolleri
+// MATCH 0x6f8814 _ZThn32_N18CUpgradeShopScreenD1Ev
+// MATCH 0x6f881c _ZThn424_N18CUpgradeShopScreenD1Ev
+// MATCH 0x6f8824 _ZThn1064_N18CUpgradeShopScreenD1Ev
+// MATCH 0x6f882c _ZThn1072_N18CUpgradeShopScreenD1Ev
+// MATCH 0x6f8834 _ZThn1080_N18CUpgradeShopScreenD1Ev
+// MATCH 0x6f883c _ZThn1096_N18CUpgradeShopScreenD1Ev
+// MATCH 0x6f8844 _ZThn1112_N18CUpgradeShopScreenD1Ev
+// MATCH 0x6f884c _ZN18CUpgradeShopScreenD0Ev
+// MATCH 0x6f8864 _ZThn32_N18CUpgradeShopScreenD0Ev
+// MATCH 0x6f8880 _ZThn424_N18CUpgradeShopScreenD0Ev
+// MATCH 0x6f889c _ZThn1064_N18CUpgradeShopScreenD0Ev
+// MATCH 0x6f88b8 _ZThn1072_N18CUpgradeShopScreenD0Ev
+// MATCH 0x6f88d4 _ZThn1080_N18CUpgradeShopScreenD0Ev
+// MATCH 0x6f88f0 _ZThn1096_N18CUpgradeShopScreenD0Ev
+// MATCH 0x6f890c _ZThn1112_N18CUpgradeShopScreenD0Ev
+// MATCH 0x6fd83c _ZN18CUpgradeShopScreen6UninitEv
+// MATCH 0x6fd938 _ZThn32_N18CUpgradeShopScreen6UninitEv
+// MATCH 0x6fd940 _ZN18CUpgradeShopScreen4DrawEv
+// MATCH 0x6fd9dc _ZThn32_N18CUpgradeShopScreen4DrawEv
+// MATCH 0x6fe740 _ZN18CUpgradeShopScreen11UpdateInputERKf
+// MATCH 0x6fe7b4 _ZThn32_N18CUpgradeShopScreen11UpdateInputERKf
+// MATCH 0x6ff214 _ZN18CUpgradeShopScreen15PurchaseStartedEv
+// MATCH 0x6ff2e4 _ZThn1072_N18CUpgradeShopScreen15PurchaseStartedEv
+// MATCH 0x6ff2ec _ZN18CUpgradeShopScreen13PurchaseEndedEv
+// MATCH 0x6ff2fc _ZThn1072_N18CUpgradeShopScreen13PurchaseEndedEv
+// MATCH 0x6ff308 _ZN18CUpgradeShopScreen14PurchaseFailedERK12SProductInfo
+// MATCH 0x6ff318 _ZThn1072_N18CUpgradeShopScreen14PurchaseFailedERK12SProductInfo
+// MATCH 0x6ffcfc _ZN18CUpgradeShopScreen12RestoreEndedEv
+// MATCH 0x6ffd0c _ZThn1072_N18CUpgradeShopScreen12RestoreEndedEv
+// MATCH 0x6ffd18 _ZN18CUpgradeShopScreen13RestoreFailedEv
+// MATCH 0x6ffd24 _ZThn1072_N18CUpgradeShopScreen13RestoreFailedEv
+// MATCH 0x6ffd30 _ZN18CUpgradeShopScreen17PurchaseCancelledENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x6ffd40 _ZThn1072_N18CUpgradeShopScreen17PurchaseCancelledENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x6ffd4c _ZN18CUpgradeShopScreen6OnBackEv
+// MATCH 0x6ffe24 _ZThn32_N18CUpgradeShopScreen6OnBackEv
+// MATCH 0x6fffb4 _ZN18CUpgradeShopScreen8OnMiddleEP16CDynamicScrolleri
+// MATCH 0x700020 _ZThn1056_N18CUpgradeShopScreen8OnMiddleEP16CDynamicScrolleri
+// MATCH 0x700260 _ZN18CUpgradeShopScreen7OnTouchEP16CDynamicScrolleri
+// MATCH 0x700274 _ZThn1056_N18CUpgradeShopScreen7OnTouchEP16CDynamicScrolleri
+// MATCH 0x700288 _ZN18CUpgradeShopScreen7IsReadyEv
+// MATCH 0x700290 _ZThn1064_N18CUpgradeShopScreen7IsReadyEv
+// MATCH 0x700298 _ZN18CUpgradeShopScreen3vf6Ev
+// MATCH 0x70029c _ZThn1064_N18CUpgradeShopScreen3vf6Ev
+// MATCH 0x7002a0 _ZN18CUpgradeShopScreen2OnEP19CTowerUnlockedEventPb
+// MATCH 0x7002e4 _ZThn1080_N18CUpgradeShopScreen2OnEP19CTowerUnlockedEventPb
+// MATCH 0x70032c _ZN18CUpgradeShopScreen2OnEP19CMonkeyMoneyUpdatedPb
+// MATCH 0x70055c _ZThn1096_N18CUpgradeShopScreen2OnEP19CMonkeyMoneyUpdatedPb
+// MATCH 0x700564 _ZN18CUpgradeShopScreen2OnEP22CFakeSubPurchasedEventPb
+// MATCH 0x700628 _ZThn1112_N18CUpgradeShopScreen2OnEP22CFakeSubPurchasedEventPb
+// MATCH 0x700630 _ZN18CUpgradeShopScreen13OnChildScreenERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
+// MATCH 0x700640 _ZThn32_N18CUpgradeShopScreen13OnChildScreenERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
+// MATCH 0x70064c _ZN18CUpgradeShopScreen9OnRefreshEv
+// MATCH 0x700674 _ZThn32_N18CUpgradeShopScreen9OnRefreshEv
+// MATCH 0x70069c _ZN9CObserverI22CFakeSubPurchasedEventE7ReceiveEP6IEventPb
+// MATCH 0x7006dc _ZN9CObserverI22CFakeSubPurchasedEventE11ManagerGoneEv
+// MATCH 0x7006e4 _ZN9CObserverI22CFakeSubPurchasedEventE2OnEPS0_
+// MATCH 0x7006e8 _ZN9CObserverI22CFakeSubPurchasedEventED2Ev
+// MATCH 0x700724 _ZN9CObserverI22CFakeSubPurchasedEventED0Ev
+// MATCH 0x700760 _ZN9CObserverI22CFakeSubPurchasedEventE2OnEPS0_Pb
+#include <boost/system/error_code.hpp>
+#include <functional>
+#include "../constants/log_channels.h"
+#include "../constants/pixel_formats.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
+#include "../constants/social_urls.h"
+#include "../constants/sound_names.h"
+#include "../coop/popup.h"
+#include "../bloon/flag_string_convertor.h"
+#include "../hud/card.h"
+#include "../hud/currency_button.h"
+#include "../hud/dynamic_scroller.h"
+#include "../hud/events.h"
+#include <boost/thread/mutex.hpp>
+#include "../hud/store.h"
+#include "menu_systems.h"
+
+class CMonkeyMoneyUpdated : public IEvent {
+public:
+  unsigned long money;
+};
+class CFakeSubPurchasedEvent : public IEvent {};
+class ITransitionLoader {
+public:
+  virtual ~ITransitionLoader() {}
+  virtual bool IsReady() = 0;                      // name is a guess, the transition waits for it
+  virtual bool vf3() { return true; }              // 0x5b7418
+  virtual void vf4() {}                            // 0x5b7420
+  virtual void vf5() {}                            // 0x5b7424
+  virtual void vf6() = 0;
+};
+struct STransitionScreenData : public IScreenData {
+  STransitionScreenData() : screen(0), data(0), time(6.0f), loader(0), unknown2c(false), unknown30(-1.0f), unknown34(true), unknown38(0) {}
+  CBaseScreen *screen;                             // +0x8
+  IScreenData *data;                               // +0x10
+  float time;                                      // +0x18
+  ITransitionLoader *loader;                       // +0x20
+  int unknown28;
+  bool unknown2c;
+  float unknown30;
+  bool unknown34;
+  int unknown38;
+};
+struct SUpgradeShopScreenPacket : public IScreenData {
+  std::string product;                             // +0x8, name is a guess
+};
+std::string FormatNumber(int number, const std::string &separator);  // 0x83d148
+
+class CUpgradeShopScreen : public CFlagStringConvertor,
+                           public CPopupScreenBase,
+                           public CDynamicScrollerDelegate,
+                           public ITransitionLoader,
+                           public CStoreInterfaceDelegate,
+                           public CObserver<CTowerUnlockedEvent>,
+                           public CObserver<CMonkeyMoneyUpdated>,
+                           public CObserver<CFakeSubPurchasedEvent> {
+public:
+  CUpgradeShopScreen(CGameSystemPointers *systems);  // 0x6f83a0
+  virtual ~CUpgradeShopScreen();                   // 0x6f85b0
+  virtual void LoadAssets();                       // 0x6f8928
+  virtual void Draw();                             // 0x6fd940
+  virtual void Init(IScreenData *data);            // 0x6f8af8
+  virtual void Uninit();                           // 0x6fd83c
+  virtual void UpdateInput(const float &dt);       // 0x6fe740
+  virtual void Update(const float &dt);            // 0x6fe824
+  virtual void OnButton(CBaseButton *button, const SButtonEvent &event);  // 0x6fdba0
+  virtual void OnRefresh();                        // 0x70064c
+  virtual void PurchaseStarted();                  // 0x6ff214
+  virtual void PurchaseEnded();                    // 0x6ff2ec
+  virtual void PurchaseFailed(const SProductInfo &product);  // 0x6ff308
+  virtual void PurchaseCancelled(std::string id);  // 0x6ffd30
+  virtual void RestoreEnded();                     // 0x6ffcfc
+  virtual void RestoreFailed();                    // 0x6ffd18
+  virtual void ProductPurchased(std::string id);   // 0x6ff324
+  virtual void OnBack();                           // 0x6ffd4c
+  virtual void OnMiddle(CDynamicScroller *scroller, int item);  // 0x6fffb4
+  virtual void OnTap(CDynamicScroller *scroller, int item);     // 0x70008c
+  virtual void OnTouch(CDynamicScroller *scroller, int item);   // 0x700260
+  virtual void On(CTowerUnlockedEvent *event, bool *stop);      // 0x7002a0
+  virtual void On(CMonkeyMoneyUpdated *event, bool *stop);      // 0x70032c
+  virtual void On(CFakeSubPurchasedEvent *event, bool *stop);   // 0x700564
+  virtual void OnChildScreen(const std::string &name, bool opens);  // 0x700630
+  virtual bool IsReady() { return storeIdle; }     // 0x700288
+  virtual void vf6() {}                            // 0x700298
+
+  void TurnMiddle();                               // 0x7000dc, name is a guess
+
+  SUpgradeShopScreenPacket packet;                 // +0x468
+  CDeck *deck;                                     // +0x488
+  boost::shared_ptr<void> unknown490, unknown4a0;  // +0x490
+  CBasePositionableObject *unknown4b0, *unknown4b8;  // +0x4b0
+  void *unknown4c0;
+  CSpriteButton *button;                           // +0x4c8
+  CPlayerCurrencyButton *otherMoney;               // +0x4d0, name is a guess
+  CPlayerCurrencyButton *money;                    // +0x4d8
+  void *unknown4e0, *unknown4e8;
+  bool unknown4f0;                                 // +0x4f0
+  bool storeIdle;                                  // +0x4f1, no purchase is running
+  bool unknown4f2;
+  bool noTaps;                                     // +0x4f3, name is a guess
+  bool ignoreTap;                                  // +0x4f4
+  boost::mutex lock;                               // +0x4f8, what it guards isn't traced
+};
+
+void CUpgradeShopScreen::Uninit() {
+  if (deck) {
+    RemoveObject(deck);
+    for (unsigned i = 0; i < static_cast<unsigned>(deck->GetCount()); i++) deck->GetItem(i)->DeleteChildren();
+    delete deck;
+    deck = 0;
+  }
+  if (unknown4b0) {
+    delete unknown4b0;
+    unknown4b0 = 0;
+  }
+  if (unknown4b8) {
+    delete unknown4b8;
+    unknown4b8 = 0;
+  }
+  if (button) {
+    delete button;
+    button = 0;
+  }
+  if (otherMoney) {
+    delete otherMoney;
+    otherMoney = 0;
+  }
+  if (money) {
+    delete money;
+    money = 0;
+  }
+  CPopupScreenBase::Uninit();
+}
+
+void CUpgradeShopScreen::Draw() {
+  CPopupScreenBase::Draw();
+  if (unknown4b0) unknown4b0->Draw(true);
+  if (unknown4b8) unknown4b8->Draw(true);
+  popup25();
+  if (money) money->Draw(true);
+  if (otherMoney) otherMoney->Draw(true);
+}
+
+void CUpgradeShopScreen::UpdateInput(const float &dt) {
+  CPopupScreenBase::UpdateInput(dt);
+  if (money) money->Update(dt);
+  if (otherMoney) otherMoney->Update(dt);
+  if (button) button->UpdateTouches(dt);
+}
+
+void CUpgradeShopScreen::OnBack() {
+  CBaseScreen::OnBack();
+  if (!children.empty()) return;
+  if (screens->FindAny("LoadingScreen")) return;
+  if (popupState == 2 && !closing) {
+    SButtonEvent event;
+    OnButton(closeButton, event);
+  }
+}
+
+void CUpgradeShopScreen::OnMiddle(CDynamicScroller *scroller, int item) {
+  if (item >= 0 && deck) {
+    static_cast<CDeck *>(scroller)->DisableButtons(true);
+    if (scroller->visible && !static_cast<CDeck *>(scroller)->IsBusy())
+      static_cast<CCard *>(scroller->GetItem(item))->DisableButtons(false);
+  }
+}
+
+void CUpgradeShopScreen::OnTap(CDynamicScroller *scroller, int item) {
+  if (item >= 0 && !deck->IsDragged() && deck->middle == item && !noTaps) {
+    if (ignoreTap) {
+      ignoreTap = false;
+    } else {
+      deck->StopAnimation();
+      TurnMiddle();
+    }
+  }
+}
+
+void CUpgradeShopScreen::OnTouch(CDynamicScroller *scroller, int item) {
+  if (scroller->animating) ignoreTap = true;
+}
+
+void CUpgradeShopScreen::OnRefresh() {
+  deck->Refresh();
+  if (money) money->PlaceInCorner();
+  CPopupScreenBase::OnRefresh();
+}
+
+void CUpgradeShopScreen::PurchaseStarted() {
+  storeIdle = false;
+  STransitionScreenData data;
+  data.unknown2c = true;
+  data.loader = this;
+  data.unknown30 = 25.0f;
+  Add(CreateScreen("TransitionScreen", CScreen::Instance()->device, systems), &data, -2, SAddFlags(0));
+}
+
+void CUpgradeShopScreen::PurchaseEnded() {
+  storeIdle = true;
+  unknown4f2 = false;
+}
+void CUpgradeShopScreen::PurchaseFailed(const SProductInfo &product) {
+  storeIdle = true;
+  unknown4f2 = false;
+}
+void CUpgradeShopScreen::PurchaseCancelled(std::string id) {
+  storeIdle = true;
+  unknown4f2 = false;
+}
+void CUpgradeShopScreen::RestoreEnded() {
+  storeIdle = true;
+  unknown4f2 = false;
+}
+void CUpgradeShopScreen::RestoreFailed() { unknown4f0 = true; }
+
+void CUpgradeShopScreen::On(CTowerUnlockedEvent *event, bool *stop) {
+  if (event->tier)
+    systems->profile->UnlockLevel4(static_cast<unsigned long>(event->type));
+  else
+    systems->profile->UnlockTower(static_cast<unsigned long>(event->type));
+}
+
+void CUpgradeShopScreen::On(CMonkeyMoneyUpdated *event, bool *stop) {
+  if (boost::shared_ptr<CFont>(font) && money)
+    money->SetText("$" + FormatNumber(systems->profile->money, loc->GetText(2, 0)));
+}
+
+void CUpgradeShopScreen::On(CFakeSubPurchasedEvent *event, bool *stop) {
+  ClosePopup();
+  systems->screens->Add(CreateScreen("FakeSubscriptionAwardScreen", CScreen::Instance()->device, systems), 0, -1,
+                        SAddFlags(0));
+}
+
+void CUpgradeShopScreen::OnChildScreen(const std::string &name, bool opens) {
+  if (!opens) ShowAllButtons();
+}
+
+CUpgradeShopScreen::~CUpgradeShopScreen() { systems->store->RemoveDelegate(this); }
