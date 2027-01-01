@@ -35,7 +35,8 @@ original's), `Init` 0x5e25f0 (same size but 4 bytes: where the lock condition of
 
 - The medals are two sets of six sprites (+0x1e0, the set at +0x4b0). The medal number picks the slot: 16, 1, 4, 8, 32, 64.
 - `Rock` swings each shown medal's ribbon by the given angle, kept within -45 to 45 degrees.
-- Not written yet: the constructor, destructor and the larger `Set*` functions. NEAR: `Rock`.
+- `SetCrucible` (`0x4f1644`) and `SetMixNMatch` (`0x4f1c9c`) put the event's banner on the card and clear the other events' banners. A finished event shows text 3233, a running one text 3230 with the cycle's time left and the rewards below.
+- Not written yet: the constructor, destructor, `SetPreferredMonkey` and `SetMonkeyTeam`. NEAR: `Rock`.
 
 ## Specialty building cards (`tools/match/src/menu/SpecialtyBuildingItem.cpp`, `SpecialtyBuildingUpgradeItem.cpp`)
 
