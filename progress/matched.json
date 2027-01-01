@@ -1,0 +1,236 @@
+{
+ "btd5": {
+  "totals": {
+   "total": {
+    "functions": 14339,
+    "bytes": 5635316
+   },
+   "matched": {
+    "functions": 11482,
+    "bytes": 3462208
+   },
+   "startup": {
+    "functions": 1598,
+    "bytes": 1077732
+   },
+   "near": {
+    "functions": 202,
+    "bytes": 508852
+   },
+   "third_party_total": {
+    "functions": 7912,
+    "bytes": 1882972
+   },
+   "third_party_matched": {
+    "functions": 7237,
+    "bytes": 1846528
+   }
+  },
+  "areas": {
+   "Game and map screens": {
+    "functions": 1897,
+    "bytes": 855404,
+    "matched_functions": 1631,
+    "matched_bytes": 577456
+   },
+   "Projectiles, engine, app": {
+    "functions": 3212,
+    "bytes": 814532,
+    "matched_functions": 3021,
+    "matched_bytes": 749148
+   },
+   "Menus and pop-ups": {
+    "functions": 1022,
+    "bytes": 414576,
+    "matched_functions": 858,
+    "matched_bytes": 194752
+   },
+   "Online services": {
+    "functions": 1106,
+    "bytes": 377820,
+    "matched_functions": 1048,
+    "matched_bytes": 334432
+   },
+   "Loaders and economy": {
+    "functions": 502,
+    "bytes": 350984,
+    "matched_functions": 485,
+    "matched_bytes": 240088
+   },
+   "In-battle interface": {
+    "functions": 816,
+    "bytes": 309008,
+    "matched_functions": 650,
+    "matched_bytes": 217920
+   },
+   "Co-op networking": {
+    "functions": 1064,
+    "bytes": 277888,
+    "matched_functions": 1042,
+    "matched_bytes": 263136
+   },
+   "Player profile": {
+    "functions": 199,
+    "bytes": 230356,
+    "matched_functions": 191,
+    "matched_bytes": 118616
+   },
+   "Shop and tower info": {
+    "functions": 303,
+    "bytes": 145720,
+    "matched_functions": 292,
+    "matched_bytes": 106480
+   },
+   "Bloons, rounds, paths": {
+    "functions": 552,
+    "bytes": 135876,
+    "matched_functions": 546,
+    "matched_bytes": 130800
+   },
+   "Towers and weapons": {
+    "functions": 607,
+    "bytes": 123596,
+    "matched_functions": 588,
+    "matched_bytes": 112624
+   },
+   "Seasonal events, Odyssey": {
+    "functions": 221,
+    "bytes": 118408,
+    "matched_functions": 215,
+    "matched_bytes": 111216
+   },
+   "Co-op screens": {
+    "functions": 327,
+    "bytes": 111524,
+    "matched_functions": 297,
+    "matched_bytes": 96992
+   },
+   "Not assigned to an area": {
+    "functions": 358,
+    "bytes": 110180,
+    "matched_functions": 88,
+    "matched_bytes": 40000
+   },
+   "Daily quests": {
+    "functions": 183,
+    "bytes": 59016,
+    "matched_functions": 180,
+    "matched_bytes": 52188
+   },
+   "Boss abilities": {
+    "functions": 176,
+    "bytes": 53416,
+    "matched_functions": 175,
+    "matched_bytes": 52820
+   },
+   "Boss events": {
+    "functions": 68,
+    "bytes": 30384,
+    "matched_functions": 51,
+    "matched_bytes": 24936
+   },
+   "Bloon spawner": {
+    "functions": 46,
+    "bytes": 17100,
+    "matched_functions": 46,
+    "matched_bytes": 17100
+   },
+   "Maps": {
+    "functions": 51,
+    "bytes": 16744,
+    "matched_functions": 48,
+    "matched_bytes": 16504
+   },
+   "Animation curves": {
+    "functions": 31,
+    "bytes": 5052,
+    "matched_functions": 30,
+    "matched_bytes": 5000
+   }
+  }
+ },
+ "mc": {
+  "totals": {
+   "total": {
+    "functions": 23204,
+    "bytes": 11508184
+   },
+   "matched": {
+    "functions": 6203,
+    "bytes": 1603292
+   },
+   "startup": {
+    "functions": 3583,
+    "bytes": 3676504
+   },
+   "near": {
+    "functions": 93,
+    "bytes": 186304
+   },
+   "third_party_total": {
+    "functions": 8135,
+    "bytes": 2281292
+   },
+   "third_party_matched": {
+    "functions": 5322,
+    "bytes": 1150412
+   }
+  },
+  "areas": {
+   "Engine (NewFramework)": {
+    "functions": 6039,
+    "bytes": 1709028,
+    "matched_functions": 2476,
+    "matched_bytes": 463304
+   },
+   "UI & screens": {
+    "functions": 3643,
+    "bytes": 1616908,
+    "matched_functions": 58,
+    "matched_bytes": 16108
+   },
+   "Class not known yet": {
+    "functions": 1106,
+    "bytes": 1066396,
+    "matched_functions": 0,
+    "matched_bytes": 0
+   },
+   "Towers & weapons": {
+    "functions": 2223,
+    "bytes": 958704,
+    "matched_functions": 859,
+    "matched_bytes": 289880
+   },
+   "Game core": {
+    "functions": 1862,
+    "bytes": 896996,
+    "matched_functions": 566,
+    "matched_bytes": 222192
+   },
+   "Boost and std templates": {
+    "functions": 3268,
+    "bytes": 856512,
+    "matched_functions": 1756,
+    "matched_bytes": 400252
+   },
+   "Profile, events & economy": {
+    "functions": 618,
+    "bytes": 359512,
+    "matched_functions": 151,
+    "matched_bytes": 128584
+   },
+   "Bloons & rounds": {
+    "functions": 686,
+    "bytes": 295232,
+    "matched_functions": 327,
+    "matched_bytes": 79780
+   },
+   "Co-op & network": {
+    "functions": 176,
+    "bytes": 72392,
+    "matched_functions": 10,
+    "matched_bytes": 3192
+   }
+  }
+ }
+}
