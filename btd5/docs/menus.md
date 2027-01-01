@@ -169,7 +169,12 @@ and closes; "no" and the close button only close.
 - A move by arrow or swipe steps the list each frame by `offset * -5 * dt`, held within the card's distance (`0x61a0e4`).
 - Pictures of cards that are seen are marked as used each frame (`0x619958`). Closing releases the other loaded textures
   when the screen was opened with its flag set (`0x6182b4`).
-- Filling the list (`0x61858c`), a tap on a card (`0x61a328`) and the loading of pictures (`0x619a24`) are not matched yet.
+- A tap on a card (`0x61a328`), only when the pop-up is fully open: a card with the flag at +0x98 of its challenge
+  opens the hall of fame on that achievement (its first string); else it opens the friends' leaderboards. A screen that
+  is already open underneath is reused; else the transition screen loads it (delay 5 for the hall of fame).
+- After the marked pictures (`0x619a24`): a card's picture with a count above 0 is loaded if needed and the count is
+  cleared; one with 0 is unloaded, unless it is `shared_sheet` or the player's own (DJB2 of the player's id).
+- Filling the list (`0x61858c`) is not matched yet.
 
 ## Win screen (`CWinScreen`, `src/menu/WinScreen.cpp`)
 - The buttons stay hidden while the rewards fly in. They come in when every reward has landed, or at once on a touch or a

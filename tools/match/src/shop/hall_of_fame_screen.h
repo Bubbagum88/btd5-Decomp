@@ -6,6 +6,8 @@
 #include "../menu/friend_selection_screen.h"
 
 struct SHallOfFameScreenData : public IScreenData {
+  SHallOfFameScreenData() {}
+  SHallOfFameScreenData(std::string a) { achievement = a; }
   std::string achievement;                         // +0x8, to begin with
 };
 

@@ -8,6 +8,8 @@
 #include "../menu/friend_selection_screen.h"
 
 struct SHallOfFameLeaderboardScreenData : public IScreenData {
+  SHallOfFameLeaderboardScreenData() {}
+  SHallOfFameLeaderboardScreenData(bool f) : friendsOnly(f) {}
   bool friendsOnly;                                // +0x8, name is a guess
 };
 
