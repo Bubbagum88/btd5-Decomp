@@ -6,8 +6,8 @@
     "bytes": 5635316
    },
    "matched": {
-    "functions": 11511,
-    "bytes": 3496924
+    "functions": 11512,
+    "bytes": 3497056
    },
    "startup": {
     "functions": 1598,
@@ -42,8 +42,8 @@
    "Menus and pop-ups": {
     "functions": 1022,
     "bytes": 414576,
-    "matched_functions": 881,
-    "matched_bytes": 228724
+    "matched_functions": 882,
+    "matched_bytes": 228856
    },
    "Online services": {
     "functions": 1106,
