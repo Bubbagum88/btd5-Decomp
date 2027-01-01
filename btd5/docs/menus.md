@@ -215,3 +215,18 @@ Source: `tools/match/src/menu/TextInputScreen.cpp`. Init 0x6cf9bc and the key ha
 - The close button, a button at +0x228 and the back key close without sending. "Input" opens the keyboard again.
 - Paste is only offered where text can be copied (Android). Pasted text goes through the same filter as typed text.
 - Backspaces are counted as they come (+0x2e8) and applied once in the next update.
+
+## Special agents' hut (CSpecialAgentScreen, object size 0x578)
+
+A deck of cards, one per agent (CAgentItem). Source: `tools/match/src/menu/SpecialAgentScreen.cpp`.
+
+- Loads the textures `shared_sheet`, `newshared`, `special_agent_hut`, `special_agent_hut_avatars_icons` and
+  `map_select`, and the fonts `oetztype_24` and `oetztype_24_black_stroke`.
+- Hiring (`CardButton`, `ConfirmYes` or `BuyYes`): if Monkey Money >= the card's price, action 2 is queued for the
+  next update. Otherwise the not-enough-money pop-up opens. `ConfirmNo`, `BuyNo` and the close button are handled
+  as action 1 or a close.
+- A tap on the middle card turns it. A tap right after a button press or a scroll touch is ignored once.
+- A card coming to the middle that is new gets its mark and is recorded as viewed in the profile.
+- The help pop-up shows `Assets/JSON/UILayout/special_agent_lineup.json` at (0, 130), scale 0.95, with texts 0x55
+  (title) and 0x56.
+- On closing: the game screen, if open, resumes. If an agent was hired, tip popup 128 is sent.
