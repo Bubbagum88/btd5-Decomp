@@ -9,15 +9,15 @@
 </style>
 <rect x="0.5" y="0.5" width="859" height="571" rx="8" class="bg"/>
 <text x="20" y="30" class="h" text-anchor="start">Bloons TD 5 (Android 4.8)</text>
-<text x="840" y="34" class="big" text-anchor="end">80.6%</text>
-<g><title></title><rect x="20" y="46" width="820" height="20" rx="3" class="track"/><rect x="20.0" y="46" width="502.3" height="20" rx="2" class="m"/><rect x="524.3" y="46" width="154.8" height="20" rx="2" class="s"/><rect x="681.1" y="46" width="72.1" height="20" rx="2" class="r"/></g>
-<text x="20" y="85" class="n" text-anchor="start">13,093 of 14,339 functions and 4.54 MB of 5.64 MB match byte for byte</text>
+<text x="840" y="34" class="big" text-anchor="end">80.8%</text>
+<g><title></title><rect x="20" y="46" width="820" height="20" rx="3" class="track"/><rect x="20.0" y="46" width="503.7" height="20" rx="2" class="m"/><rect x="525.7" y="46" width="154.8" height="20" rx="2" class="s"/><rect x="682.5" y="46" width="71.3" height="20" rx="2" class="r"/></g>
+<text x="20" y="85" class="n" text-anchor="start">13,097 of 14,339 functions and 4.55 MB of 5.64 MB match byte for byte</text>
 <rect x="20" y="97" width="10" height="10" rx="2" class="m"/>
-<text x="35" y="106" class="" text-anchor="start">Matched 61.5%</text>
+<text x="35" y="106" class="" text-anchor="start">Matched 61.7%</text>
 <rect x="135.6" y="97" width="10" height="10" rx="2" class="s"/>
 <text x="150.6" y="106" class="" text-anchor="start">Start-up code (mostly name lists) 19.1%</text>
 <rect x="412.4" y="97" width="10" height="10" rx="2" class="r"/>
-<text x="427.4" y="106" class="" text-anchor="start">Close, not exact: 203 functions, 9.0%</text>
+<text x="427.4" y="106" class="" text-anchor="start">Close, not exact: 201 functions, 8.9%</text>
 <rect x="676.8" y="97" width="10" height="10" rx="2" class="track"/>
 <text x="691.8" y="106" class="" text-anchor="start">Left</text>
 <text x="20" y="132" class="" text-anchor="start">By area (start-up code not included)</text>
@@ -31,9 +31,9 @@
 <text x="702" y="174" class="n" text-anchor="end">92.0%</text>
 <text x="840" y="174" class="" text-anchor="end">3,021 / 3,212</text>
 <text x="20" y="195" class="n" text-anchor="start">Menus and pop-ups</text>
-<g><title>Menus and pop-ups: 198 KB of 415 KB</title><rect x="205" y="185" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="185" width="207.6" height="12" rx="2" class="m"/></g>
-<text x="702" y="195" class="n" text-anchor="end">47.6%</text>
-<text x="840" y="195" class="" text-anchor="end">869 / 1,022</text>
+<g><title>Menus and pop-ups: 208 KB of 415 KB</title><rect x="205" y="185" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="185" width="218.3" height="12" rx="2" class="m"/></g>
+<text x="702" y="195" class="n" text-anchor="end">50.1%</text>
+<text x="840" y="195" class="" text-anchor="end">873 / 1,022</text>
 <text x="20" y="216" class="n" text-anchor="start">Online services</text>
 <g><title>Online services: 334 KB of 378 KB</title><rect x="205" y="206" width="440" height="12" rx="3" class="track"/><rect x="205.0" y="206" width="387.5" height="12" rx="2" class="m"/></g>
 <text x="702" y="216" class="n" text-anchor="end">88.5%</text>
