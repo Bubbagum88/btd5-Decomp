@@ -6,6 +6,7 @@
 // MATCH 0x5e2490 _ZN12CPauseScreenD0Ev
 // MATCH 0x5e24a8 _ZThn392_N12CPauseScreenD0Ev
 // MATCH 0x5e24c4 _ZN12CPauseScreen10LoadAssetsEv
+// NEAR  0x5e25f0 _ZN12CPauseScreen4InitEP11IScreenData
 // MATCH 0x5e4250 _ZN12CPauseScreen11UpdateInputERKf
 // MATCH 0x5e4290 _ZN12CPauseScreen6UpdateERKf
 // NEAR  0x5e42f4 _ZN12CPauseScreen6UninitEv
@@ -33,6 +34,7 @@
 #include "../coop/popup.h"
 #include "menu_systems.h"
 #include "../coop/transition_screen.h"
+#include "../hud/font.h"
 #include "../hud/info_box_pop_up.h"
 #include "../hud/logger.h"
 #include "../hud/menu_data.h"
@@ -92,6 +94,10 @@ public:
 inline CBloonvasionManager *GetBloonvasion(CGameSystemPointers *systems) {
   return *reinterpret_cast<CBloonvasionManager **>(reinterpret_cast<char *>(systems) + 0x1e0);
 }
+class CLevelProgress {
+public:
+  float GetProgress();                             // 0x4730fc, of the next level
+};
 class CInGameDebug : public CBaseScreen {
 public:
   virtual ~CInGameDebug();
@@ -154,7 +160,7 @@ public:
   CMainButton *resumeButton, *restartButton, *cashButton, *videoButton;  // +0x408
   CMainButton *quitButton;                         // +0x428
   CToggleButton *musicToggle, *soundToggle, *hintsToggle, *autoRoundToggle;  // +0x430
-  CTextObject *unknown450;
+  CSpriteButton *controlsButton;                   // +0x450
   CTextObject *controlsText;                       // +0x458
   CDebugButton *debugButton;                       // +0x460
   CEveryplayPopup *everyplay;                      // +0x468
@@ -162,7 +168,7 @@ public:
 
 CPauseScreen::CPauseScreen(CGameSystemPointers *systems)
     : CPopupScreenBase("PauseScreen", systems), choice(kResume), resumeButton(0), restartButton(0), cashButton(0),
-      videoButton(0), quitButton(0), musicToggle(0), soundToggle(0), hintsToggle(0), autoRoundToggle(0), unknown450(0),
+      videoButton(0), quitButton(0), musicToggle(0), soundToggle(0), hintsToggle(0), autoRoundToggle(0), controlsButton(0),
       controlsText(0), debugButton(0), everyplay(0) {
   flags |= STOPS_INPUT;
 }
@@ -194,6 +200,90 @@ void CPauseScreen::Update(const float &dt) {
 void CPauseScreen::UpdateInput(const float &dt) {
   CPopupScreenBase::UpdateInput(dt);
   if (debugButton) debugButton->UpdateTouches(dt);
+}
+
+void CPauseScreen::Init(IScreenData *data) {
+  CPopupScreenBase::Init(data);
+  boost::shared_ptr<CFont> font = fonts->GetFont("oetztype_30_black_stroke");
+  unknown1fc = true;
+  unknown1fd = true;
+  float y = RoundToInteger(Vec2(0, CScreen::Instance()->height / 3)).y;
+  layout.columns = 4;
+  layout.cell = Vec2(80, 70);
+  layout.at = Vec2(0, -20);
+  style.sheet = "newshared";
+  style.iconSheet = "shared_sheet";
+  CGameScreen *game = dynamic_cast<CGameScreen *>(screens->Find("GameScreen"));
+  if (!game->isSandbox) SetTitle(loc->GetText(0xb6, 0).c_str());
+  resumeButton = CreateButton("Resume", "newshared_button", "resume", "", Vec2(0, 0));
+  restartButton = CreateButton("Reset", "newshared_button", "paused_restart_icon", "", Vec2(0, 0));
+  if (game->isSandbox || !(systems->mode->map != 4 && *(reinterpret_cast<bool *>(systems->rules) + 0x89))) {
+    restartButton->SetLockSprite(2, systems->textures->GetSpriteInfoPtr("newshared", "newshared_large_cross"), Vec2(0, 0));
+    restartButton->SetLocked(2, true);
+  }
+  if (systems->recorder->IsAvailable()) {
+    videoButton = CreateButton("Resume", "newshared_button", "camera_icon", "", Vec2(0, 0));
+    videoButton->SetLooksEnabled(systems->recorder->HasRecording());
+  }
+  cashButton = CreateButton("MoreCash", "newshared_button", "paused_lives_cash_icon", "", Vec2(0, 0));
+  cashButton->AddSprite(textures->GetSpriteInfoPtr("shared_sheet", "paused_add_icon"), 0, 0, Vec2(15, -15));
+  if (!systems->rules->canEarnMoney) {
+    cashButton->AddSprite(textures->GetSpriteInfoPtr("shared_sheet", "stroke"), 0, 0, Vec2(0, 0));
+    cashButton->SetDisabled(true);
+  }
+  musicToggle = CreateIconToggle("Sound", "newshared_button", "music", "stroke", "", true, Vec2(0, 0), Vec2(-2, 0));
+  musicToggle->SetOn(C_GameMusicManager::Instance()->IsOn());
+  soundToggle = CreateIconToggle("SFX", "newshared_button", "sound", "stroke", "", true, Vec2(0, 0), Vec2(-2, 0));
+  soundToggle->SetOn(C_GameSFXManager::Instance()->IsOn());
+  if (!systems->rules->disableHints) {
+    hintsToggle = CreateIconToggle("Hints", "newshared_button", "info", "stroke", "", true, Vec2(0, 0), Vec2(-2, 0));
+    hintsToggle->SetOn(systems->profile->showsHints);
+  }
+  if (!game->isSandbox && systems->mode->unknown80 != 1 && systems->mode->unknown80 != 3) {
+    autoRoundToggle =
+        CreateIconToggle("AutoRound", "newshared_button", "auto_start_icon", "stroke", "", true, Vec2(0, 0), Vec2(-2, 0));
+    autoRoundToggle->SetOn(systems->profile->showsTips);
+    layout.columns = 5;
+  }
+  quitButton = CreateButton("Quit", "newshared_button", "home", "", Vec2(0, 0));
+  controlsButton = new CSpriteButton(input, "Controls", Vec2(0, 0),
+                                     textures->GetSpriteInfoPtr("newshared", "newshared_button_wider"), true);
+  controlsButton->MoveTo(RoundToInteger(Vec2(controlsButton->halfSize.x - 20, y - controlsButton->halfSize.y - 7)));
+  controlsButton->AddDelegate(SButtonDelegate(15, 8, this));
+  AddOnTop(controlsButton, 0, true, 1);
+  CTextObject *label = new CTextObject(Vec2(0, 0), font, loc->GetText(0xb7, 0));
+  label->RefreshVertices();
+  label->SetColour(kColourPlayer, 0);
+  label->MoveTo(controlsButton->GetPosition() + RoundToInteger(Vec2(-controlsButton->halfSize.x - label->halfSize.x - 5, 0)));
+  AddOnTop(label, 0, true, 1);
+  int mode = systems->profile->GetInputMode();
+  int id = mode == 1 ? 0xb9 : mode == 2 ? 0xc65 : 0xb8;
+  controlsText = new CTextObject(Vec2(0, 0), font, loc->GetText(id, 0));
+  controlsText->SetParent(controlsButton);
+  CSprite *wood = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("shared_sheet", "probar_bg_wood"), false);
+  wood->SetParent(content);
+  wood->MoveTo(RoundToInteger(Vec2(0, y + wood->halfSize.y + 1)));
+  CSprite *bar = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("shared_sheet", "probar_bg"), false);
+  bar->SetParent(content);
+  bar->MoveTo(RoundToInteger(Vec2(0, y + wood->halfSize.y + 1)));
+  CSprite *fill = new CSprite(Vec2(1 - bar->halfSize.x, 0), textures->GetSpriteInfoPtr("shared_sheet", "probar_fill"), false);
+  fill->SetAnchors(1, 0);
+  fill->SetParent(bar);
+  fill->MoveTo(RoundToInteger(Vec2(-bar->halfSize.x, 0)));
+  fill->SetColour(kColourPlayer, 4);
+  float progress = reinterpret_cast<CLevelProgress *>(reinterpret_cast<char *>(systems->profile) + 0x30)->GetProgress();
+  float width = bar->GetScaledWidth() - 2;
+  float imageWidth = textures->GetSpriteInfoPtr("shared_sheet", "probar_fill")->width;
+  fill->SetScaleX(progress * width / imageWidth);
+  unsigned long level = systems->profile->level;
+  CTextObject *levelText =
+      new CTextObject(Vec2(0, 0), font, StringHelper::Format(loc->GetText(0x1a0, 0), level));
+  levelText->SetColour(kColourPlayer, 0);
+  levelText->MoveTo(RoundToInteger(Vec2(0, wood->halfSize.y + levelText->halfSize.y)));
+  levelText->SetParent(bar);
+  AddOnTop(wood, 0, true, 1);
+  AddOnTop(bar, 0, true, 1);
+  Layout();
 }
 
 void CPauseScreen::Uninit() {
