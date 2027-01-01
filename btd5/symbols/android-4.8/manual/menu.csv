@@ -680,3 +680,4 @@ addr,name,level
 0x4ce57c,CBuildingName::Pop,named
 0x4edd54,CMapSelectItem::CreateCollectible,documented
 0x4f22f4,CMapSelectItem::SetMonkeyTeam,documented
+0x4ef920,CMapSelectItem::Update,documented

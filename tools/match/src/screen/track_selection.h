@@ -180,6 +180,7 @@ public:
   void SetTitle(CSprite *bar);                     // 0x4ef190
   void HideMedals();                               // 0x4ef624
   virtual ~CMapSelectItem();
+  virtual void Update(const float &dt);            // 0x4ef920
   void SetMastery(int on);                        // 0x4edbc8, names are guesses
   void CreateCollectible();                        // 0x4edd54
   void UpdateCollectibleTime();                    // 0x4ee9f8, name is a guess

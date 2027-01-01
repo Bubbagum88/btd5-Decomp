@@ -1,5 +1,6 @@
 // BTD5
 // NEAR 0x4edd54 _ZN14CMapSelectItem17CreateCollectibleEv
+// NEAR 0x4ef920 _ZN14CMapSelectItem6UpdateERKf
 // NEAR 0x4f06c8 _ZN14CMapSelectItem18SetPreferredMonkeyEPK20SPreferredMonkeyInfo
 // NEAR 0x4f22f4 _ZN14CMapSelectItem13SetMonkeyTeamEPK15SMonkeyTeamInfo
 // MATCH 0x4ee7ec _ZN14CMapSelectItemD2Ev
@@ -99,6 +100,42 @@ public:
   virtual SItemBuilding *Find(std::string id);     // slot 3, name is a guess
 };
 
+// One of the three events that can lock a map, as far as this file goes.
+class CItemEvent {
+public:
+  std::string GetRunningId() const;                // 0x406cd8, 0x43b8f8, 0x41bda4
+};
+// The sparks of a medal, as far as Update goes.
+struct SItemSparks {
+  void Update(const double &dt);                   // 0x81ff28
+  char pad0[0x10];
+  bool emitting;                                   // +0x10, names are guesses
+  int count;                                       // +0x14
+  char pad18[4];
+  float x, y;                                      // +0x1c
+};
+// A picture's alpha, the slot before the one with a name.
+class CFadeSprite {
+public:
+#define V(n) virtual void vf##n();
+  V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15)
+  V(16) V(17) V(18) V(19) V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31)
+  V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39) V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47)
+  V(48) V(49) V(50) V(51) V(52) V(53) V(54) V(55) V(56) V(57) V(58) V(59) V(60) V(61)
+#undef V
+  virtual void SetFade(float alpha, int channels);  // slot 62, name is a guess
+};
+
+static inline float EaseBack(float t) {
+  if (t * 0.5f < 1.0f) return t * t * (t * 3.5949095f + -2.5949095f);
+  t += -2.0f;
+  return t * t * (t * 3.5949095f + 2.5949095f) + 2.0f;
+}
+
+static inline bool IsRunning(const char *event, const std::string &id) {
+  return reinterpret_cast<const CItemEvent *>(event)->GetRunningId() == id;
+}
+
 struct SItemSystems {
   char pad0[0x28];
   class CFontManager *fonts;                       // +0x28
@@ -113,6 +150,7 @@ struct SItemSystems {
   char pad188[0x1e8 - 0x188];
   CTheCrucibleManager *crucible;                   // +0x1e8
   CMixNMatchManager *mixNMatch;                    // +0x1f0
+  char *Event(int at) const { return *(char *const *)((const char *)this + at); }
 };
 
 // The members that the shared header keeps as padding.
@@ -802,4 +840,93 @@ void CMapSelectItem::SetPreferredMonkey(const SPreferredMonkeyInfo *info) {
     bonus->SetParent(bonusHolder);
     bonus->SetWrap(58 / bonus->scale.x, true);
   }
+}
+
+void CMapSelectItem::Update(const float &dt) {
+  CTransitions *t = PARTS()->transitions;
+  if (t->IsMoving(unlockTransition)) {
+    float size = PARTS()->transitions->Value(unlockTransition) * 0.75f;
+    for (size_t i = 0; i < shown.size(); ++i)
+      if (shown[i]) shown[i]->SetScale(size, size);
+  } else if (PARTS()->transitions->IsDone(unlockTransition)) {
+    if (PARTS()->unlockPending) {
+      shown.clear();
+    } else if (PARTS()->transitions->Value(unlockTransition) == 1.5f) {
+      reinterpret_cast<SMapTransitions *>(PARTS()->transitions)->SetStep(unlockTransition, 1.5f, 1.0f, 0.1f, 3, 0, true);
+      PARTS()->unlockPending = true;
+      for (size_t i = 0; i < shown.size(); ++i) {
+        if (shown[i]) {
+          SItemSparks *sparks = reinterpret_cast<SItemSparks *>(PARTS()->particles);
+          Vec3 at = shown[i]->GetTotalPosition();
+          sparks->x = at.x;
+          sparks->y = at.y;
+          SItemSparks *on = reinterpret_cast<SItemSparks *>(PARTS()->particles);
+          const double step = 0.4f;
+          on->emitting = true;
+          on->count = 0;
+          reinterpret_cast<SItemSparks *>(PARTS()->particles)->Update(step);
+          SItemSparks *off = reinterpret_cast<SItemSparks *>(PARTS()->particles);
+          off->emitting = false;
+          off->count = 0;
+        }
+      }
+    }
+  }
+  if (PARTS()->fade && !PARTS()->transitions->IsPaused(PARTS()->newTransition)) {
+    reinterpret_cast<CFadeSprite *>(PARTS()->fade)
+        ->SetFade(Lerp(1.0f, 0.0f, PARTS()->transitions->Value(PARTS()->newTransition)), 4);
+    if (PARTS()->transitions->IsOver(PARTS()->newTransition)) {
+      PARTS()->transitions->Pause(PARTS()->newTransition);
+      PARTS()->fade->visible = false;
+    }
+  }
+  reinterpret_cast<SItemSparks *>(PARTS()->particles)->Update(dt);
+  CBasePositionableObject *extra = *reinterpret_cast<CBasePositionableObject **>(reinterpret_cast<char *>(this) + 0x4a8);
+  if (extra) extra->Update(dt);
+  for (int i = 0; i < 6; ++i) PARTS()->ribbons[i]->SetAngle(SMapItemParts::GetAngle(PARTS()->ribbons[i]) * 0.65f);
+  float dx = scroller->GetTotalPosition().x - GetTotalPosition().x;
+  float grow = EaseBack(PARTS()->darkness) * 0.05f + 1.0f;
+  float scale = grow * Lerp(1.0f, 0.5f, (float)(Abs((double)dx) / (double)*(int *)CScreen::Instance()));
+  SetScale(scale, scale);
+  if (PARTS()->title) {
+    PARTS()->title->Update(dt);
+    PARTS()->title->SetAlpha(1.0f - PARTS()->darkness, 4);
+    CSprite *title = PARTS()->title;
+    for (CBasePositionableObject::Children::iterator it = title->children.begin(); it != title->children.end(); ++it) {
+      CTextObject *label = dynamic_cast<CTextObject *>(&*it);
+      if (label) label->SetAlpha(1.0f - PARTS()->darkness);
+    }
+  }
+  if (PARTS()->markParent) PARTS()->markParent->UpdateAll(dt);
+  if (PARTS()->hasCollectible && PARTS()->firstMark->visible) {
+    float mark = PARTS()->transitions->Value(PARTS()->collectibleTransition);
+    PARTS()->firstMark->SetScale(mark, mark);
+    if (PARTS()->transitions->IsOver(PARTS()->collectibleTransition)) {
+      PARTS()->transitions->Restart(PARTS()->collectibleTransition);
+      PARTS()->transitions->Resume(PARTS()->collectibleTransition);
+    }
+    UpdateCollectibleTime();
+  }
+  if (!bloonvasionId.empty() && !PARTS()->lockPicture->visible && !PARTS()->systems->Event(0x1e0)[0x58]) {
+    if (IsRunning(PARTS()->systems->Event(0x1e0), bloonvasionId)) {
+      SetLocked(PARTS()->systems2(), true, false);
+      std::string text = PARTS()->systems->loc->GetText(0x146, 0);
+      PARTS()->unlockLabel->SetText(text);
+    }
+  }
+  if (!crucibleId.empty() && !PARTS()->lockPicture->visible && !PARTS()->systems->Event(0x1e8)[0x41]) {
+    if (IsRunning(PARTS()->systems->Event(0x1e8), crucibleId)) {
+      SetLocked(PARTS()->systems2(), true, false);
+      std::string text = PARTS()->systems->loc->GetText(0x146, 0);
+      PARTS()->unlockLabel->SetText(text);
+    }
+  }
+  if (!mixNMatchId.empty() && !PARTS()->lockPicture->visible && !PARTS()->systems->Event(0x1f0)[0x41]) {
+    if (IsRunning(PARTS()->systems->Event(0x1f0), mixNMatchId)) {
+      SetLocked(PARTS()->systems2(), true, false);
+      std::string text = PARTS()->systems->loc->GetText(0x146, 0);
+      PARTS()->unlockLabel->SetText(text);
+    }
+  }
+  ShakeLock(dt);
 }
