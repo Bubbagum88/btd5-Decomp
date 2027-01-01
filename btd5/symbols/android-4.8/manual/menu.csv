@@ -542,3 +542,8 @@ addr,name,level
 0x6c26e0,CSpecialAgentScreen::Buy,documented
 0x6c2ae4,CSpecialAgentScreen::RefreshMoney,documented
 0x6c4c0c,CSpecialAgentScreen::Update,documented
+0x4c30bc,CAgentItem::~CAgentItem,documented
+0x4c319c,CAgentItem::~CAgentItem,documented
+0x4c31d0,CAgentItem::SetMark,documented
+0x4c3238,CAgentItem::SetCount,documented
+0x4c3c50,CAgentItem::Draw,documented
