@@ -1,5 +1,5 @@
 // CDailyQuestsPopup: the three daily quests. CDailyQuestsPopup and On(CDailyQuestsUpdated) are in the binary, the other names
-// are ours. Init (0x642968) is not written yet.
+// are ours.
 // NEAR 0x6423e8 _ZN17CDailyQuestsPopupC2EP19CGameSystemPointers (the original keeps the observer part in a register)
 // NEAR 0x642578 _ZThn392_N17CDailyQuestsPopupD1Ev
 // NEAR 0x6426e0 _ZThn392_N17CDailyQuestsPopupD0Ev (both: another register for the object)
@@ -11,6 +11,7 @@
 // NEAR  0x6426e0 _ZThn392_N17CDailyQuestsPopupD0Ev
 // MATCH 0x642760 _ZThn1024_N17CDailyQuestsPopupD0Ev
 // MATCH 0x6427e4 _ZN17CDailyQuestsPopup10LoadAssetsEv
+// MATCH 0x642968 _ZN17CDailyQuestsPopup4InitEP11IScreenData
 // MATCH 0x643454 _ZN17CDailyQuestsPopup6UninitEv
 // MATCH 0x6434f4 _ZN17CDailyQuestsPopup6UpdateERKf
 // MATCH 0x64356c _ZN17CDailyQuestsPopup11UpdateInputERKf
@@ -38,10 +39,16 @@
 #include "../coop/popup.h"
 #include "../hud/events.h"
 #include "../hud/logger.h"
+#include "../hud/positionable.h"
+#include "../hud/font.h"
 #include "menu_systems.h"
 
 class CDailyQuestsUpdated : public IEvent {};
-class CDailyQuest;
+class CDailyQuest {
+public:
+  char pad0[0xa4];
+  bool active;                                     // +0xa4
+};
 
 // As in src/quest/daily_quest_manager.h.
 class CDailyQuestManager {
@@ -50,14 +57,18 @@ public:
   char pad0[0x58];
   bool updated;                                    // +0x58
   bool changed;                                    // +0x59
+  void Refresh(bool unknown);                      // 0x4100c0
 };
 // One quest's part of the pop-up.
-class CDailyQuestInfoPanel {
+class CDailyQuestInfoPanel : public CBasePositionableObject {
 public:
+  CDailyQuestInfoPanel(CTransitions *transitions, CDailyQuest *quest, boost::shared_ptr<CFont> big,
+                       boost::shared_ptr<CFont> small, IButtonDelegate *delegate, CGameSystemPointers *systems);  // 0x4d99ac
   void SetQuest(CDailyQuest *quest);               // 0x4de568
   std::string GetButtonName();                     // 0x4de5c4
   void OnPressed();                                // 0x4de5fc
   void UpdateTime();                               // 0x4dd2b4
+  char pad[0x1e8 - sizeof(CBasePositionableObject)];
 };
 class CPlayerProfileV1 {
 public:
@@ -92,13 +103,13 @@ public:
   virtual void OnButton(CBaseButton *button, const SButtonEvent &event);  // 0x6435f8
   virtual void On(CDailyQuestsUpdated *event, bool *stop);  // 0x643834
 
-  void *unknown410;
+  CBasePositionableObject *list;                  // +0x410, name is a guess
   std::vector<CDailyQuestInfoPanel *> panels;      // +0x418
   float timer;                                     // +0x430
 };
 
 CDailyQuestsPopup::CDailyQuestsPopup(CGameSystemPointers *systems)
-    : CPopupScreenBase("DailyQuests", systems), unknown410(0), timer(0) {
+    : CPopupScreenBase("DailyQuests", systems), list(0), timer(0) {
   flags |= STOPS_INPUT;
   Observe(systems->events);
   systems->quests->updated = false;
@@ -112,6 +123,51 @@ void CDailyQuestsPopup::LoadAssets() {
   StartUsingAsset(CAssetBag::eAssetType(1), "main_menu_font");
   StartUsingAsset(CAssetBag::eAssetType(0), "daily_quests");
   StartUsingAsset(CAssetBag::eAssetType(0), "quest_icons");
+}
+
+void CDailyQuestsPopup::Init(IScreenData *data) {
+  CPopupScreenBase::Init(data);
+  systems->quests->Refresh(false);
+  boost::shared_ptr<CFont> text = fonts->GetFont("oetztype_24_black_stroke");
+  boost::shared_ptr<CFont> main = fonts->GetFont("main_menu_font");
+  boost::shared_ptr<CFont> big = fonts->GetFont("oetztype_30_black_stroke");
+  boost::shared_ptr<CFont> small = fonts->GetFont("oetztype_24");
+  layout.at = Vec2(0, 0);
+  unknown1fc = true;
+  unknown1fd = true;
+  layout.columns = 1;
+  layout.cell = Vec2(120, 105);
+  style.textAt = Vec2(0, 48);
+  style.unknown14 = Vec2(0, 0);
+  style.sheet = "newshared";
+  style.iconSheet = "shared_sheet";
+  SetRow(1, 0, 0, -1.0f);
+  SetTitle(systems->loc->GetText(0xb97, 0).c_str());
+  AddCloseButton(0, "");
+  CBasePositionableObject *box = new CBasePositionableObject();
+  list = box;
+  list->SetParent(content);
+  list->MoveTo(0, 0);
+  int top = CScreen::Instance()->height / -4;
+  for (int count = 0, i = 0; i < 3; i++) {
+    CDailyQuest *quest = systems->quests->GetActiveQuest(i);
+    if (!quest) {
+      Logger::Get().Log("Game/Screens/Generic/Menu/DailyQuestsPopup.cpp",
+                        "virtual void CDailyQuestsPopup::Init(IScreenData *)", 112, "Quest not found!!");
+    } else if (quest->active) {
+      CDailyQuestInfoPanel *panel = new CDailyQuestInfoPanel(transitions, quest, big, small, this, systems);
+      panel->SetParent(list);
+      panel->MoveTo(0, count * 90 + top);
+      panels.push_back(panel);
+      count++;
+    }
+  }
+  for (int i = panels.size() - 1; i >= 0; i--) AddOnTop(panels[i], content, true, 0);
+  AddCorner("newshared", "newshared_vines", 0, 1, 1, 0);
+  AddCorner("newshared", "newshared_vines", 1, 1, 1, 1);
+  AddCorner("daily_quests", "daily_quests_envelopes", 2, 1, 1, 0);
+  AddCorner("daily_quests", "daily_quests_envelopes", 3, 1, 1, 1);
+  Layout();
 }
 
 void CDailyQuestsPopup::Uninit() {
