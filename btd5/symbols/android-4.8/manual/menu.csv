@@ -607,3 +607,8 @@ addr,name,level
 0x5e90dc,CTipsScreen::CreateArrow,documented
 0x5e939c,CTipsScreen::Dismiss,documented
 0x5e9e00,CTipsScreen::HasTips,documented
+0x5b1938,CGameOverScreen::CGameOverScreen,documented
+0x5b1ae4,CGameOverScreen::LoadAssets,documented
+0x5b4f04,CGameOverScreen::UpdateInput,documented
+0x5b561c,CGameOverScreen::OnBack,documented
+0x5b7174,CGameOverScreen::HideForBuy,documented
