@@ -160,7 +160,7 @@ void CTipsScreen::Update(const float &dt) {
         name->SetY(name->GetY() + 10);
         static_cast<CBuildingName *>(unknown250)->SetName(systems->towerFactory->GetFile(towerType));
         static_cast<CBuildingName *>(unknown250)->SetColour(kColourPlayer, 0);
-        static_cast<CBuildingName *>(unknown250)->Hide();
+        static_cast<CBuildingName *>(unknown250)->Reset();
         text->visible = false;
         systems->profile->UnlockTower(towerType);
         systems->events->Send(new CTowerUnlockedEvent(towerType));
