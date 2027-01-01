@@ -135,6 +135,11 @@ and closes; "no" and the close button only close.
 ## A friend's challenge (`CChallengeScoreReceivedScreen`, `CChallengeAchievementReceivedScreen`)
 - Both are a panel, two buttons and four texts. Pressing either button closes the pop-up (`0x617584`, `0x615aa4`).
 - Their `Init` functions (`0x616950`, `0x614ef4`) are not matched yet.
+- Init (0x614ef4 and 0x616950, both NEAR) loads `icloud_popup` and the fonts `oetztype_30_black_stroke` and
+  `oetztype_22_black_stroke`, puts the `planks` panel in the middle of the screen, the accept button
+  (`AcceptChallenge`) at a quarter of the panel right and down and the `Later` button a quarter left and down, and
+  four white text lines at -1/3, -1/4, 0 and 1/6 of the panel's height, wrapped to its width. The score pop-up
+  writes its number as the second line.
 
 ## Daily quests pop-up (`CDailyQuestsPopup`, `src/menu/DailyQuestsPopup.cpp`)
 - Three panels, one for each active quest (`CDailyQuestManager::GetActiveQuest(0..2)`). The panels' times are updated once
