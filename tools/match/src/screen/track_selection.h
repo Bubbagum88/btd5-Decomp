@@ -217,12 +217,26 @@ public:
   void SetMixNMatchCycle(const int &c) { mixNMatchCycle = c; }
 
   float darkness;                                  // +0xe8
-  char padec[0x240 - 0xec];
+  char padec[0x120 - 0xec];
+  CTransitions *transitions;                       // +0x120
+  CSprite *unknown128;                             // +0x128
+  int unlockTransition;                            // +0x130
+  std::vector<CSprite *> shown;                    // +0x138
+  char pad150[0x240 - 0x150];
   CCompoundSprite *animation;                      // +0x240
   char pad248[0x250 - 0x248];
   CSprite *unknown250;                             // +0x250
   CSprite *medalBar;                               // +0x258, name is a guess
-  char pad260[0x348 - 0x260];
+  char pad260[0x278 - 0x260];
+  CSprite *firstMark, *secondMark;                 // +0x278
+  char pad288[0x298 - 0x288];
+  int collectibleTransition;                       // +0x298
+  std::string unknown2a0;                          // +0x2a0
+  char pad2b8[0x2c8 - 0x2b8];
+  CSprite *huntButton;                             // +0x2c8
+  char pad2d0[0x338 - 0x2d0];
+  int newTransition;                               // +0x338
+  char pad33c[0x348 - 0x33c];
   CBasePositionable *glowPoint;                    // +0x348, name is a guess
   STrackInfo info;                                 // +0x350
   std::string unlockText;                          // +0x428
