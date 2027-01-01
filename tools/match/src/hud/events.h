@@ -110,7 +110,13 @@ class CTowerRemovedManualWeaponEvent : public CBaseTowerEvent {
 public:
   CWeapon *weapon;             // +0x10
 };
-class CTowerPurchaseAgentEvent : public IEvent {};
+class CTowerPurchaseAgentEvent : public IEvent {
+public:
+  CTowerPurchaseAgentEvent(unsigned long a) : unknown8(0), agent(a), arrived(false) {}
+  void *unknown8;              // +0x8
+  unsigned long agent;         // +0x10
+  bool arrived;                // +0x18, the screens' name for it is a guess
+};
 class CTowerLeveledUpEvent : public IEvent {
 public:
   int level;                   // +0x8
