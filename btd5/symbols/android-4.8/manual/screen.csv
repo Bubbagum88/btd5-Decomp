@@ -384,3 +384,4 @@ addr,name,level
 0x4ee6dc,STrackInfo::~STrackInfo,documented
 0x4ffe6c,COdysseyInfoPanel::BuildTexts,named
 0x4ff294,COdysseyInfoPanel::COdysseyInfoPanel,named
+0x500730,COdysseyInfoPanel::Fill,named
