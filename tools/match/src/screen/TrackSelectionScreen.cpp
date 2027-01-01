@@ -66,7 +66,7 @@
 // MATCH 0x6f4a5c _ZN21CTrackSelectionScreen4vf11Ev
 // MATCH 0x6f4ba0 _ZN21CTrackSelectionScreen13OnChildClosedERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
 // MATCH 0x6f4c60 _ZNSt6__ndk16vectorIP14CMapSelectItemNS_9allocatorIS2_EEE6insertENS_11__wrap_iterIPKS2_EERS7_
-// MATCH 0x6f4f8c _ZN21CTrackSelectionScreen19ShowCollectibleInfoEv
+// MATCH 0x6f4f8c _ZN21CTrackSelectionScreen19ShowCollectibleInfoEi
 // MATCH 0x6f53a0 _ZN9CObserverI17CBossUpdatedEventE7ReceiveEP6IEventPb
 // MATCH 0x6f53e0 _ZN9CObserverI17CBossUpdatedEventE11ManagerGoneEv
 // MATCH 0x6f53e8 _ZN9CObserverI17CBossUpdatedEventE2OnEPS0_
@@ -189,7 +189,7 @@ public:
   void ShowPack(const std::string &name, int pack, Vec3 colour);  // 0x6f3800
   void ScrollToPack(int pack);                     // 0x6f43c8
   bool IsUnlocked(STrackInfo info) { return IsUnlocked(info.track, info.pack, info.index, info.requirement, info.towers, info.rank); }
-  void ShowCollectibleInfo();                      // 0x6f4f8c
+  void ShowCollectibleInfo(int button);            // 0x6f4f8c
   bool IsCoop() const { return coop; }
 
   CBossManager *bosses;                            // +0x240
@@ -2813,7 +2813,7 @@ void CTrackSelectionScreen::OnChildClosed(const std::string &name, bool unknown)
     bloonvasionOpen = false;
 }
 
-void CTrackSelectionScreen::ShowCollectibleInfo() {
+void CTrackSelectionScreen::ShowCollectibleInfo(int button) {
   CBTD5SpecialEvents::CollectibleEvent *event = dynamic_cast<CBTD5SpecialEvents::CollectibleEvent *>(
       CSpecialEvents::Get()->FindRunning(CBTD5SpecialEvents::kCollectible, CServerTime::Get()->Now()));
   SInfoBoxPopUpData data;
