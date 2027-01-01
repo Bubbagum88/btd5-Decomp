@@ -118,7 +118,9 @@ public:
   bool unknown1fc, unknown1fd;
   bool unknown1fe;
   bool waitsForHelp;                               // +0x1ff, a guess
-  char pad200[0x210 - 0x200];
+  char pad200[8];
+  bool unknown208;                                 // +0x208, cleared before a pop-up hides another
+  char pad209[0x210 - 0x209];
   CBasePositionableObject *content;                // +0x210, name is a guess
   void *unknown218;
   CBasePositionableObject *bottom;                 // +0x220, name is a guess

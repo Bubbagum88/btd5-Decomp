@@ -555,3 +555,6 @@ addr,name,level
 0x6d1374,CTextInputScreen::Erase,documented
 0x6d1a0c,CTextInputScreen::MoveUp,documented
 0x6d1ab8,CTextInputScreen::OnKey,documented
+0x4c3a18,CAgentItem::Update,documented
+0x619a24,CChallengeSelectionScreen::LoadNewPictures,documented
+0x61a328,CChallengeSelectionScreen::OnTap,documented
