@@ -655,3 +655,7 @@ addr,name,level
 0x39fbe4,CGameSystemPointers::Clear,documented
 0x39fc50,CGameSystemPointers::Connect,documented
 0x39fac0,CTrackList::~CTrackList,documented
+0x5b4ff4,CGameOverScreen::Update,documented
+0x5b5268,CGameOverScreen::ScrollToHint,documented
+0x5b5348,CGameOverScreen::Uninit,documented
+0x5b7238,CGameOverScreen::OnChildScreen,documented
