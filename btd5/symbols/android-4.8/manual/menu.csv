@@ -538,3 +538,4 @@ addr,name,level
 0x700760,CObserver<CFakeSubPurchasedEvent>::On,documented
 0x6f83a0,CUpgradeShopScreen::CUpgradeShopScreen,documented
 0x6f8928,CUpgradeShopScreen::LoadAssets,documented
+0x7000dc,CUpgradeShopScreen::TurnMiddle,documented
