@@ -25,7 +25,9 @@ original's), `Init` 0x5e25f0 (same size but 4 bytes: where the lock condition of
 - A `CPopupScreenBase` that is also a transition loader. The list of hints at +0x478 moves on to the next hint (+0x484) when it is swiped, and wraps round.
 - `OnBack` presses the close button, unless a child screen is open or the pop-up is closing.
 - `0x5b7174` (name is ours) hides the screen, and the buy pop-up inside it, when the mode at +0x410 is 2.
-- Not written yet: `Init` (`0x5b1d98`), `Update` (`0x5b4ff4`), `Uninit` (`0x5b5348`) and the functions after `0x5b5674`.
+- `Update` (`0x5b4ff4`) pulses the four glows with `(sin(2t) + 1) / 2`. The next hint comes after 3.5 s. It scrolls there by itself (`0x5b5268`), at 5 times the remaining distance per second.
+- `Uninit` (`0x5b5348`) goes on by the mode: 1 opens the special agent screen, 2 continues the game after a loss, 3 and above go back with a transition over the game screen. Mode 0 does nothing.
+- Not written yet: `Init` (`0x5b1d98`), `OnButton` (`0x5b5674`) and what follows it up to `0x5b7018`.
 
 ## Map select item (`tools/match/src/screen/MapSelectItem.cpp`)
 
