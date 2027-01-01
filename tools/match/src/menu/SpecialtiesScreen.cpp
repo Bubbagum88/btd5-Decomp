@@ -1,7 +1,7 @@
 // CSpecialtiesScreen: the specialty buildings, as two rows of cards that are bought with Monkey Money.
 // The class name is in the binary, member names are ours. Init matches with the money button made through an inline helper that takes the name by value.
-// CreateItems (0x6cbe50)
-// isn't written.
+// CreateItems matches with its body in a try block.
+// MATCH 0x6cbe50 _ZN18CSpecialtiesScreen11CreateItemsEv
 // MATCH 0x6cb0ac _ZN18CSpecialtiesScreenD2Ev
 // MATCH 0x6cb214 _ZThn392_N18CSpecialtiesScreenD1Ev
 // MATCH 0x6cb21c _ZThn1032_N18CSpecialtiesScreenD1Ev
@@ -46,11 +46,13 @@
 #include "../constants/social_urls.h"
 #include "../constants/sound_names.h"
 #include "../coop/popup.h"
+#include "../hud/assert_reporter.h"
 #include "../hud/card.h"
 #include "../hud/currency_button.h"
 #include "../hud/dynamic_scroller.h"
 #include "../hud/events.h"
 #include "../hud/info_box_pop_up.h"
+#include "../bloon/json_wrapper.h"
 #include "menu_systems.h"
 
 class CMonkeyMoneyUpdated : public IEvent {
@@ -63,8 +65,9 @@ public:
 struct SSpecialtyInfo {
   char pad0[0x18];
   std::string name;                                // +0x18, number of its text
-  char pad30[0x60 - 0x30];
-  long id;                                         // +0x60, name is a guess
+  std::string picture;                             // +0x30, name is a guess
+  char pad48[0x60 - 0x48];
+  unsigned long id;                                // +0x60, the tower it unlocks; name is a guess
   char pad68[0x80 - 0x68];
   std::vector<unsigned> prices;                    // +0x80, in Monkey Money, one for each tier
   std::vector<std::string *> tiers;                  // +0x98, names are a guess
@@ -90,6 +93,32 @@ public:
   CSprite *picture;                                // +0x198, name is a guess
   std::string building;                            // +0x1a0
   SSpecialtyInfo *info;                            // +0x1b8
+};
+
+// The specialty buildings' factory (CGameSystemPointers::buildings); the slot's name is ours.
+class CSpecialtyInfoFactory {
+public:
+  virtual ~CSpecialtyInfoFactory();
+  virtual void vf2();
+  virtual SSpecialtyInfo *GetInfo(std::string name);
+};
+
+// The two kinds of card, as far as they are made here.
+class CSpecialtyBuildingItem : public CCard, public IButtonDelegate {
+public:
+  CSpecialtyBuildingItem(CBasePositionableObject *art, void *unused, const std::string &name, SSpecialtyInfo *info,
+                         boost::shared_ptr<CFont> font, CBasePositionableObject *background, CGameSystemPointers *systems,
+                         IButtonDelegate *delegate);  // 0x5157bc
+  virtual void OnButton(CBaseButton *button, const SButtonEvent &event);
+  char pad[0x288 - sizeof(CCard) - sizeof(IButtonDelegate)];
+};
+class CSpecialtyBuildingUpgradeItem : public CCard, public IButtonDelegate {
+public:
+  CSpecialtyBuildingUpgradeItem(CBasePositionableObject *background, CGameSystemPointers *systems,
+                                boost::shared_ptr<CFont> titleFont, boost::shared_ptr<CFont> textFont,
+                                boost::shared_ptr<CFont> priceFont, IButtonDelegate *delegate);  // 0x5181f4
+  virtual void OnButton(CBaseButton *button, const SButtonEvent &event);
+  char pad[0x218 - sizeof(CCard) - sizeof(IButtonDelegate)];
 };
 
 std::string FormatNumber(int number, const std::string &separator);  // 0x83d148
@@ -278,6 +307,78 @@ void CSpecialtiesScreen::LoadAssets() {
 
 inline void CSpecialtiesScreen::AddMoney(bool canBuy, std::string currency) {
   money = AddMoneyButton(this, canBuy, currency, true);
+}
+
+void CSpecialtiesScreen::CreateItems() {
+  float height =
+      CCompoundSprite(Vec2(0, 0),
+                      textures->GetCompoundSprite("Assets/JSON/UILayout/", "wooden_card_w_large_parch.json", true), 0)
+          .GetScaledHeight();
+  fronts = new CDeck(this, Vec2(0, 0), Vec2(CScreen::Instance()->unknown44[0], (int)height));
+  AddOnTop(fronts, 0, true, 1);
+  fronts->AddArrows(this);
+
+  unsigned selected = 0;
+  try {
+    CJSONWrapper json(files);
+    json_spirit::mObject all = json.ReadObject("Assets/JSON/ScreenDefinitions/MainMenu/SpecialtyShop.json");
+    JSON_PropertyReader reader;
+    reader.SetObject(all);
+    json_spirit::mArray items;
+    reader.Read(items, "SpecialtyItems");
+
+    for (unsigned count = 0, i = 0; i < items.size(); i++) {
+      reader.SetArray(items);
+      json_spirit::mObject item;
+      reader.ReadElement(item, i);
+      reader.SetObject(item);
+      std::string type;
+      reader.Read(type, "Type");
+      if (type == "SpecialtyLand.json" && systems->profile->HasSpecialty(type)) continue;
+      std::vector<double> offset;
+      reader.TryRead(offset, "Offset");
+      SSpecialtyInfo *info = reinterpret_cast<CSpecialtyInfoFactory *>(systems->buildings)->GetInfo(type);
+      if (info->id) {
+        STowerInfo *tower = systems->towerFactory->GetInfoByType(info->id);
+        if (tower && tower->needsUnlock && !systems->profile->IsTowerUnlocked(info->id)) continue;
+      }
+      CCompoundSprite *background = new CCompoundSprite(
+          Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/UILayout/", "wooden_card_w_large_parch.json", true), 0);
+      CSprite *art = new CSprite(0, -5, textures->GetSpriteInfoPtr("speciality_buildings_images", info->picture), false);
+      art->SetAnchors(0, 4);
+      CSpecialtyBuildingItem *building =
+          new CSpecialtyBuildingItem(art, 0, type, info, priceFont, background, systems, this);
+      fronts->Add(building);
+      if (!systems->profile->GetSpecialtyList().empty() && systems->profile->GetSpecialtyList()[0] == type)
+        selected = count;
+      count++;
+    }
+  } catch (std::exception &e) {
+    NKAssertReporter::Instance().Report("Game/Screens/Generic/Menu/SpecialtiesScreen.cpp", __PRETTY_FUNCTION__, 497,
+                                        e.what());
+  }
+
+  fronts->AddDelegate(this);
+  fronts->ScrollTo(-(float)selected);
+  fronts->GoTo(fronts->middle);
+  fronts->before = fronts->middle;
+  OnMiddle(fronts, fronts->middle);
+
+  backs = new CDeck(this, Vec2(0, 0), Vec2(CScreen::Instance()->unknown44[0], (int)height));
+  backs->SetParent(cards);
+  backs->AddArrows(this);
+  for (int i = 0; i < 4; i++) {
+    CCompoundSprite *background = new CCompoundSprite(
+        Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/UILayout/", "wooden_card_w_large_parch.json", true), 0);
+    CSpecialtyBuildingUpgradeItem *upgrade =
+        new CSpecialtyBuildingUpgradeItem(background, systems, textFont, itemFont, priceFont, this);
+    backs->Add(upgrade);
+  }
+  backs->AddDelegate(this);
+  backs->ScrollTo(0);
+  backs->GoTo(backs->middle);
+  backs->before = backs->middle;
+  backs->visible = false;
 }
 
 void CSpecialtiesScreen::Init(IScreenData *data) {
