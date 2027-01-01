@@ -32,3 +32,10 @@ original's), `Init` 0x5e25f0 (same size but 4 bytes: where the lock condition of
 - The medals are two sets of six sprites (+0x1e0, the set at +0x4b0). The medal number picks the slot: 16, 1, 4, 8, 32, 64.
 - `Rock` swings each shown medal's ribbon by the given angle, kept within -45 to 45 degrees.
 - Not written yet: the constructor, destructor and the larger `Set*` functions. NEAR: `Rock`.
+
+## Specialty building cards (`tools/match/src/menu/SpecialtyBuildingItem.cpp`, `SpecialtyBuildingUpgradeItem.cpp`)
+
+- A building card shows up to four level marks. A mark that has just been earned flips in: 0.35 s apart, 0.25 s each, then a burst of sparks.
+- `SpecialtyLand.json` is the land itself. It only has a buy button, shown while its level is 0. The other buildings are greyed out until it is owned.
+- An upgrade card of level n can be bought when the building's level is n (and the land is owned). Below that it is locked, above it is marked as owned.
+- NEAR: the building card's refresh (`vf49`, two registers swapped). Not written: both constructors.
