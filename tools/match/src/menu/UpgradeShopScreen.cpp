@@ -1,5 +1,5 @@
 // CUpgradeShopScreen: the shop that sells tower upgrades for real money. The class name is in the binary, member names
-// are ours. Init (0x6f8af8) and CreateItems (0x6f95f0) aren't written. ShowFeatured (0x6fed68) is NEAR: the registers
+// are ours. CreateItems (0x6f95f0) isn't written. ShowFeatured (0x6fed68) is NEAR: the registers
 // that hold the deck and the found flag differ. ProductPurchased (0x6ff324) is NEAR: 4 bytes short (the loop of the
 // sku compare) and one stack slot. UpdateOwned (0x6ffa88) is NEAR: same size, blocks in another order.
 // OnTap (0x70008c, one extra epilogue) and the ctor (a stack slot 8 bytes lower) are NEAR.
@@ -27,6 +27,7 @@
 // MATCH 0x6fd938 _ZThn32_N18CUpgradeShopScreen6UninitEv
 // MATCH 0x6fd940 _ZN18CUpgradeShopScreen4DrawEv
 // MATCH 0x6fd9dc _ZThn32_N18CUpgradeShopScreen4DrawEv
+// MATCH 0x6f8af8 _ZN18CUpgradeShopScreen4InitEP11IScreenData
 // NEAR  0x6fed68 _ZN18CUpgradeShopScreen12ShowFeaturedEv
 // MATCH 0x6fda64 _ZN18CUpgradeShopScreen7BuyCardEP13CShopItemCard
 // MATCH 0x6fdba0 _ZN18CUpgradeShopScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
@@ -103,7 +104,7 @@
 #include "../hud/assert_reporter.h"
 #include "../shop/shop_item_card.h"
 struct SStoreItem;
-const SStoreItem *FindStoreItem(const std::string &id);  // 0x4766ec, by name or by the id of a store
+const SStoreItem *FindStoreItem(const std::string &id) noexcept;  // 0x4766ec, by name or by the id of a store
 
 class CMonkeyMoneyUpdated : public IEvent {
 public:
@@ -215,8 +216,8 @@ public:
 
   SUpgradeShopScreenPacket packet;                 // +0x468
   CDeck *deck;                                     // +0x488
-  boost::shared_ptr<void> unknown490, unknown4a0;  // +0x490
-  CBasePositionableObject *unknown4b0, *unknown4b8;  // +0x4b0
+  boost::shared_ptr<CFont> unknown490, unknown4a0;  // +0x490
+  CTextObject *unknown4b0, *unknown4b8;  // +0x4b0
   int unknown4c0, unknown4c4;
   CSpriteButton *button;                           // +0x4c8
   CPlayerCurrencyButton *otherMoney;               // +0x4d0, name is a guess
@@ -335,6 +336,60 @@ static CShopItemCard *FindCard(CDeck *&deck, const std::string &name) {
     if (card && card->sku == name) return card;
   }
   return 0;
+}
+
+// Name is ours; inlined, the currency's name gets a stack slot of its own.
+static inline CPlayerCurrencyButton *MoneyButton(CBloonsBaseScreen *s, IButtonDelegate *d, std::string currency) {
+  return s->AddMoneyButton(d, false, currency, true);
+}
+
+void CUpgradeShopScreen::Init(IScreenData *data) {
+  CPopupScreenBase::Init(data);
+  unknown1fc = true;
+  unknown1fd = true;
+  CObserver<CTowerUnlockedEvent>::Observe(systems->events);
+  CObserver<CMonkeyMoneyUpdated>::Observe(systems->events);
+  CObserver<CFakeSubPurchasedEvent>::Observe(systems->events);
+  if (!systems->profile->HasSeenHelp(name)) waitsForHelp = true;
+  if (data) packet.product.operator=(static_cast<SUpgradeShopScreenPacket &>(*data).product);
+  store->AddDelegate(this);
+  AddCornerBehind("newshared", "newshared_vines", 0, 1, 1, 0);
+  AddCornerBehind("newshared", "newshared_vines", 1, 1, 1, 1);
+  AddCornerBehind("premium_store_building", "store_front", 2, 1, 1, 0);
+  AddCornerBehind("premium_store_building", "store_front", 3, 1, 1, 1);
+  SetTitle(203);
+  AddCloseButton(0, "");
+  button = AddHelpButton(this, "Help");
+  boost::shared_ptr<CFont> big = fonts->GetFont("oetztype_24");
+  boost::shared_ptr<CFont> small = fonts->GetFont("oetztype_36");
+  boost::shared_ptr<CFont> large = fonts->GetFont("oetztype_44");
+  unknown490 = big;
+  unknown4a0 = small;
+  unknown4b0 = new CTextObject(Vec2(0, 0), unknown4a0, "");
+  unknown4b0->MoveTo(Vec2(CScreen::Instance()->width * 0.5f, CScreen::Instance()->height * 0.5f) + Vec2(-151, -91));
+  unknown4b0->SetAngle(8);
+  unknown4b8 = new CTextObject(Vec2(0, 0), unknown4a0, "");
+  unknown4b8->MoveTo(Vec2(CScreen::Instance()->width * 0.5f, CScreen::Instance()->height * 0.5f) + Vec2(-151, -82));
+  unknown4b8->SetAngle(8);
+  if (!store->isAvailable) money = MoneyButton(this, this, "MonkeyMoney");
+  CreateItems();
+  if (button) {
+    button->visible = true;
+    button->SetDisabled(false);
+  }
+  isDirty = false;
+  if (!packet.product.empty()) {
+    const SStoreItem *item = FindStoreItem(packet.product);
+    if (item) {
+      for (unsigned i = 0; i < static_cast<unsigned>(deck->GetCount()); i++) {
+        CShopItemCard *card = static_cast<CShopItemCard *>(deck->GetItem(i));
+        if (card && (card->product == item->name || card->sku == item->name)) {
+          deck->ScrollTo(-static_cast<float>(card->index));
+          break;
+        }
+      }
+    }
+  }
 }
 
 // The card of a product that was bought is brought to the middle and shown as bought.
