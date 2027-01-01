@@ -681,3 +681,8 @@ addr,name,level
 0x4edd54,CMapSelectItem::CreateCollectible,documented
 0x4f22f4,CMapSelectItem::SetMonkeyTeam,documented
 0x4ef920,CMapSelectItem::Update,documented
+0x416b44,CTipManager::Instance,documented
+0x416ba4,CTipManager::Setup,documented
+0x417cc4,CTipManager::Text,documented
+0x417d04,CTipManager::Title,documented
+0x417d44,CTipManager::Image,documented
