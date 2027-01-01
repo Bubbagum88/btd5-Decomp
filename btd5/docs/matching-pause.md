@@ -12,3 +12,10 @@ original's), `Init` 0x5e25f0 (same size but 4 bytes: where the lock condition of
 - Quit opens `ConfirmationScreen`. "ConfirmYes" goes to `MainMenuScreen`; in a running Bloonvasion it first ends the event and
   sends `BloonvasionEnd` to analytics.
 - The video button opens Everyplay behind the transition screen.
+
+## Tips pop-up (`tools/match/src/menu/TipsScreen.cpp`)
+
+- The profile keeps one bit for each tip already shown at +0x198. `HasTips` (`0x5e9e00`) looks at the first 20 bits and is false when the game data's flag at +0xf4 is set.
+- `ChooseTip` (`0x5e86c0`) returns the lowest tip asked for that hasn't been shown. Tips 11, 16 and 18 come up every time.
+- `Dismiss` (`0x5e939c`) marks the tip as shown, except tip 17. Tip 16 first plays the rest of its animation.
+- Not written yet: `Init` (`0x5e7088`) and `Update` (`0x5e9470`). NEAR: the constructor and `ChooseTip`.
