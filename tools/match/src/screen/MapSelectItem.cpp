@@ -1,5 +1,7 @@
 // BTD5
 // NEAR 0x4edd54 _ZN14CMapSelectItem17CreateCollectibleEv
+// NEAR 0x4f06c8 _ZN14CMapSelectItem18SetPreferredMonkeyEPK20SPreferredMonkeyInfo
+// NEAR 0x4f22f4 _ZN14CMapSelectItem13SetMonkeyTeamEPK15SMonkeyTeamInfo
 // MATCH 0x4ee7ec _ZN14CMapSelectItemD2Ev
 // NEAR 0x4edbc8 _ZN14CMapSelectItem10SetMasteryEi
 // MATCH 0x4f03e0 _ZN14CMapSelectItem9ShakeLockERKf
@@ -42,6 +44,7 @@
 #define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
 #include "track_selection.h"
 #include "particles.h"
+#include "flag_string_convertor.h"
 
 // A thing that can be started and stopped. The class isn't traced.
 class CMarkEffect {
@@ -83,12 +86,29 @@ public:
 };
 
 // What the cards need of the systems.
+// The specialty buildings, as far as this file goes.
+struct SItemBuilding {
+  char pad0[0x48];
+  std::string name;                                // +0x48, of its picture's file; name is a guess
+};
+class CSpecialtyBuildings {
+public:
+  virtual void vf0();
+  virtual void vf1();
+  virtual void vf2();
+  virtual SItemBuilding *Find(std::string id);     // slot 3, name is a guess
+};
+
 struct SItemSystems {
   char pad0[0x28];
   class CFontManager *fonts;                       // +0x28
   char pad30[0xb8 - 0x30];
   class CLoc *loc;                                 // +0xb8
-  char padc0[0x180 - 0xc0];
+  char padc0[0x138 - 0xc0];
+  CTowerFactory *towerFactory;                     // +0x138
+  char pad140[0x168 - 0x140];
+  CSpecialtyBuildings *buildings;                  // +0x168
+  char pad170[0x180 - 0x170];
   CPlayerProfileV1 *profile;                       // +0x180
   char pad188[0x1e8 - 0x188];
   CTheCrucibleManager *crucible;                   // +0x1e8
@@ -598,5 +618,188 @@ void CMapSelectItem::CreateCollectible() {
     float x = -(Half(PARTS()->animation->GetScaledWidth()) - PARTS()->huntSprite->GetScaledWidth() / 3.0f);
     float y = From(Half(PARTS()->animation->GetScaledHeight()), PARTS()->huntSprite->GetScaledHeight() / 3.0f);
     ((CBasePositionableObject *)PARTS()->huntEffect)->SetPosition(Vec2(x, y));
+  }
+}
+
+void CMapSelectItem::SetMonkeyTeam(const SMonkeyTeamInfo *info) {
+  PARTS()->teamBanner->DeleteChildren();
+  PARTS()->teamTop->DeleteChildren();
+  PARTS()->hasPreferred = false;
+  if (!info) return;
+  PARTS()->preferred->DeleteChildren();
+  PARTS()->preferredTop->DeleteChildren();
+  PARTS()->hasTeam = false;
+  CTextureManager *textures = PARTS()->systems2()->textures;
+  CSprite *box = new CSprite(Vec2(116, -74), textures->GetSpriteInfoPtr("newshared", "challenge_monkey_icon"), false);
+  box->SetParent(PARTS()->teamTop);
+  boost::shared_ptr<CFont> font = PARTS()->systems->fonts->Get("oetztype_22_black_stroke");
+  CLoc *loc = PARTS()->systems->loc;
+  CBasePositionableObject *holder = new CBasePositionableObject();
+  std::string file = "challenge_monkey_banner_small.json";
+  float bannerX, nameX, holderX;
+  if (info->towers.size() >= 4) {
+    file = "challenge_monkey_banner_large.json";
+    bannerX = -78;
+    nameX = 28;
+    holderX = 106;
+  } else {
+    bannerX = -62;
+    nameX = 32;
+    holderX = 90;
+  }
+  CCompoundSprite *banner = new CCompoundSprite(
+      Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/UILayout/Challenge Monkey/", file, true), 0);
+  banner->SetX(bannerX);
+  banner->SetParent(PARTS()->teamBanner);
+  CTextObject *text = new CTextObject(Vec2(0, -34), font, loc->GetText(0xbdd, 0));
+  text->SetColour(CColour::kGold, 0);
+  text->SetScale(1, 1);
+  text->SetAnchor(0, 4);
+  text->SetParent(PARTS()->teamBanner);
+  holder->SetPosition(Vec2(holderX, -9));
+  holder->SetParent(banner);
+  CTextObject *second = new CTextObject(Vec2(0, 21), font, loc->GetText(0xbdf, 0));
+  second->SetScale(0.75f, 0.75f);
+  second->SetAnchor(0, 4);
+  second->SetParent(holder);
+  CTextObject *third = new CTextObject(Vec2(0, 22), font,
+                                       StringHelper::Format(loc->GetText(0xbdb, 0), (int)roundf(info->unknown5c)));
+  third->SetColour(CColour::kGold, 0);
+  third->SetScale(0.75f, 0.75f);
+  third->SetAnchor(0, 3);
+  third->SetParent(holder);
+  float last = (unsigned)(info->towers.size() - 1);
+  unsigned i = 0;
+  for (std::vector<std::string>::const_iterator it = info->towers.begin(); it != info->towers.end(); ++it, ++i) {
+    CSprite *back = new CSprite(Vec2(nameX * (i + last * -0.5f), 0),
+                                textures->GetSpriteInfoPtr("newshared", "preferred_monkey_box"), false);
+    back->SetParent(holder);
+    SSpriteInfo *sprite = 0;
+    if (textures->HasSprite("basic_avatars", *it + "_avatar")) {
+      sprite = textures->GetSpriteInfoPtr("basic_avatars", *it + "_avatar");
+    } else {
+      unsigned long type = reinterpret_cast<CFlagStringConvertor *>(
+                               reinterpret_cast<char *>(PARTS()->systems->towerFactory) + 0x80)
+                               ->Find(0, *it);
+      CTowerFactory::Info *tower = PARTS()->systems->towerFactory->GetInfoByType(type);
+      if (tower) {
+        std::string icon = tower->avatar;
+        if (icon != "") sprite = textures->GetSpriteInfoPtr("special_agent_hut_avatars_icons", icon);
+      }
+    }
+    CSprite *avatar = new CSprite(Vec2(0, 0), sprite, false);
+    avatar->SetParent(back);
+    Vec2 room = back->GetScaledSize();
+    Vec2 got = avatar->GetScaledSize();
+    float x = (room.x + 2) / got.x, y = (room.y + 2) / got.y;
+    float scale = x < y ? x : y;
+    avatar->SetScale(scale, scale);
+  }
+}
+
+static inline Vec2 Past(Vec2 v, float by) { return Vec2(v.x + by, v.y + by); }
+
+void CMapSelectItem::SetPreferredMonkey(const SPreferredMonkeyInfo *info) {
+  PARTS()->preferred->DeleteChildren();
+  PARTS()->preferredTop->DeleteChildren();
+  PARTS()->hasTeam = false;
+  if (!info) return;
+  PARTS()->teamBanner->DeleteChildren();
+  PARTS()->teamTop->DeleteChildren();
+  PARTS()->hasPreferred = false;
+  CTextureManager *textures = PARTS()->systems2()->textures;
+  CSprite *box = new CSprite(Vec2(116, -74), textures->GetSpriteInfoPtr("newshared", "preferred_monkey_icon"), false);
+  box->SetParent(PARTS()->preferredTop);
+  boost::shared_ptr<CFont> font = PARTS()->systems->fonts->Get("oetztype_22_black_stroke");
+  CLoc *loc = PARTS()->systems->loc;
+  CBasePositionableObject *holder = new CBasePositionableObject();
+  CBasePositionableObject *bonusHolder = new CBasePositionableObject();
+  std::string file;
+  SItemBuilding *building = 0;
+  if (!info->building.empty()) building = PARTS()->systems->buildings->Find(info->building);
+  float bannerX, holderX, bonusX;
+  if (building) {
+    if (info->towers.size() >= 3) {
+      file = "preferred_monkey_banner_large_bonus.json";
+      bannerX = -85;
+      holderX = 81;
+      bonusX = 168;
+    } else {
+      file = "preferred_monkey_banner_small_bonus.json";
+      bannerX = -68;
+      holderX = 65;
+      bonusX = 135;
+    }
+  } else {
+    bonusX = 0;
+    if (info->towers.size() >= 3) {
+      file = "preferred_monkey_banner_large.json";
+      bannerX = -72;
+      holderX = 85;
+    } else {
+      file = "preferred_monkey_banner_small.json";
+      bannerX = -42;
+      holderX = 68;
+    }
+  }
+  CCompoundSprite *banner = new CCompoundSprite(
+      Vec2(0, 0), textures->GetCompoundSprite("Assets/JSON/UILayout/Preferred Monkey/", file, true), 0);
+  banner->SetX(bannerX);
+  banner->SetParent(PARTS()->preferred);
+  CTextObject *text = new CTextObject(Vec2(0, -34), font, loc->GetText(0xbd6, 0));
+  text->SetColour(CColour::kGold, 0);
+  text->SetScale(1, 1);
+  text->SetAnchor(0, 4);
+  text->SetParent(PARTS()->preferred);
+  holder->SetPosition(Vec2(holderX, -5));
+  bonusHolder->SetPosition(Vec2(bonusX, 10));
+  holder->SetParent(banner);
+  bonusHolder->SetParent(banner);
+  CTextObject *second = new CTextObject(Vec2(0, 15), font,
+                                        StringHelper::Format(loc->GetText(0xbdb, 0), (int)roundf(info->unknown78)));
+  second->SetColour(CColour::kGold, 0);
+  second->SetScale(0.75f, 0.75f);
+  second->SetAnchor(0, 3);
+  second->SetParent(holder);
+  float last = (unsigned)(info->towers.size() - 1);
+  unsigned i = 0;
+  for (std::map<std::string, int>::const_iterator it = info->towers.begin(); it != info->towers.end(); ++it, ++i) {
+    CSprite *back = new CSprite(Vec2((i + last * -0.5f) * 29, 0),
+                                textures->GetSpriteInfoPtr("newshared", "preferred_monkey_box"), false);
+    back->SetParent(holder);
+    CSprite *avatar = new CSprite(Vec2(0, 0), textures->GetSpriteInfoPtr("basic_avatars", it->first + "_avatar"), false);
+    avatar->SetParent(back);
+    Vec2 room = back->GetScaledSize();
+    Vec2 got = avatar->GetScaledSize();
+    float x = (room.x + 2) / got.x, y = (room.y + 2) / got.y;
+    float scale = x < y ? x : y;
+    avatar->SetScale(scale, scale);
+    if ((unsigned)it->second >= 2) {
+      CTextObject *count = new CTextObject(Past(Vec2(back->half.x * back->scale.x, back->half.y * back->scale.y), 2),
+                                           font, StringHelper::Format("x%d", (unsigned)it->second));
+      count->SetScale(0.85f, 0.85f);
+      count->SetAnchor(2, 4);
+      count->SetParent(back);
+    }
+  }
+  if (building) {
+    CCompoundSprite *spin = new CCompoundSprite(
+        Vec2(0, -10), textures->GetCompoundSprite("Assets/JSON/UILayout/", "spinning_flare.json", true), 0);
+    spin->timeline->Loop(false);
+    spin->SetParent(bonusHolder);
+    spin->visible = true;
+    spin->SetScale(0.45f, 0.45f);
+    CCompoundSprite *picture = new CCompoundSprite(
+        Vec2(0, 0),
+        textures->GetCompoundSprite("Assets/JSON/UILayout/Specialty Buildings/", building->name + ".json", true), 0);
+    picture->SetParent(bonusHolder);
+    picture->SetScale(0.25f, 0.25f);
+    CTextObject *bonus = new CTextObject(
+        Vec2(0, 6), font, StringHelper::Format(loc->GetText(0xbdc, 0), (int)roundf(info->unknown7c * 100)));
+    bonus->SetColour(CColour::kGold, 0);
+    bonus->SetScale(0.65f, 0.65f);
+    bonus->SetAnchor(0, 3);
+    bonus->SetParent(bonusHolder);
+    bonus->SetWrap(58 / bonus->scale.x, true);
   }
 }

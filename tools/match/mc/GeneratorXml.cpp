@@ -32,6 +32,7 @@
 // MATCH 0x84e484 _ZNK5ticpp7NodeImpI13TiXmlDocumentE15GetTiXmlPointerEv
 // MATCH 0x84e4a8 _ZN5ticpp7NodeImpI13TiXmlDocumentEaSERKS2_
 // MATCH 0x84e7cc _ZNK5ticpp4Base15ValidatePointerEv
+// MATCH 0x84e01c _ZNK5ticpp4Node12IterateFirstERKNSt6__ndk112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEEPPNS_9AttributeE
 // SYM 0x14fa898 g_themeNames
 #include <algorithm>
 #include <ticpp.h>

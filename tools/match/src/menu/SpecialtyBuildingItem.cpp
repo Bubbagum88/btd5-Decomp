@@ -35,7 +35,7 @@
 #include "../transition/transitions.h"
 
 extern const CColour kColourLocked;                // 0xb85200, name is a guess
-extern const CColour kColourTitle;                 // 0xb851f4, name is a guess
+extern const CColour kColourCardTitle;                 // 0xb851f4, name is a guess
 extern const CColour kColourSparkle;               // 0xb85210, name is a guess
 std::string FormatNumber(int number, const std::string &separator);  // 0x83d148
 
@@ -110,7 +110,7 @@ CSpecialtyBuildingItem::CSpecialtyBuildingItem(
   title->SetWrapping(this->background->GetScaledWidth() - 48.0f, true);
   title->SetParent(this);
   title->MoveTo(Vec2(0, 20.0f));
-  title->SetColour(kColourTitle, 0);
+  title->SetColour(kColourCardTitle, 0);
 
   label = new CCompoundSprite(
       Vec2(0, 0), pointers->textures->GetCompoundSprite("Assets/JSON/UILayout/", "card_upgrade_bar.json", true), 0);
