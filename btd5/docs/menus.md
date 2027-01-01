@@ -208,13 +208,22 @@ Buying (0x6cd0f8, 0x6cd6c0):
 
 ## Text input box (CTextInputScreen, 0x2f0 bytes)
 
-Source: `tools/match/src/menu/TextInputScreen.cpp`. Init 0x6cf9bc and the key handler 0x6d1ab8 aren't written.
+Source: `tools/match/src/menu/TextInputScreen.cpp`. Init 0x6cf9bc isn't written.
 
 - Send does nothing but shake the text red while it is shorter than the smallest length (+0x2bc). Else the keyboard closes,
   the delegate gets the text (slot 1) and the box closes.
 - The close button, a button at +0x228 and the back key close without sending. "Input" opens the keyboard again.
 - Paste is only offered where text can be copied (Android). Pasted text goes through the same filter as typed text.
-- Backspaces are counted as they come (+0x2e8) and applied once in the next update.
+- Backspaces are counted as they come (+0x2e8) and applied once in the next update. They remove whole UTF-8 characters.
+- Keys (0x6d1ab8): with key 259 or 260 held (the modifier keys), "v", "V" or "^V" paste and every other key is ignored.
+  Newline closes the box if the text is still the hint; else it sends like Send. With no forced case, exactly one of
+  keys 256 and 257 upper-cases the key and both together lower-case it.
+- Filter (0x6cef50): a character is kept if the font has it and it is not in the list at +0x2c8.
+- Append (0x6d0b10): an empty or blank text shows the hint and disables Send. Else +0x2e0 forces the case (1 upper,
+  2 lower), +0x2e4 keeps only letters (1), digits (2) or both (3) (ASCII), and the text is cut to the width (+0x2b4)
+  and the greatest length (+0x2b8); a cut shakes the text. The delegate hears every change (slot 0).
+- Keyboard (0x6d0f38, 0x6d1a0c): the box moves up by the drawn keyboard's height over 0.25 s, unless the height is more
+  than the screen's. When the drawn keyboard closes, the box closes.
 
 ## Special agents' hut (CSpecialAgentScreen, object size 0x578)
 

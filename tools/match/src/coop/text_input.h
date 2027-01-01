@@ -15,12 +15,12 @@ public:
 };
 class IKeyboard {
 public:
-  virtual ~IKeyboard();
-  virtual void Open();                             // slot 2, names are guesses
-  virtual void Close();                            // slot 3
-  virtual void vf4();
-  virtual void AddListener(IKeyboardListener *listener);  // slot 5
-  virtual bool CanOpen();                          // slot 6
+  virtual ~IKeyboard() {}
+  virtual void Open() = 0;                         // slot 2, names are guesses
+  virtual void Close() = 0;                        // slot 3
+  virtual void vf4() = 0;
+  virtual void AddListener(IKeyboardListener *listener) = 0;  // slot 5
+  virtual bool CanOpen() = 0;                      // slot 6
 };
 IKeyboard *GetKeyboard(CInput *input);             // 0x785250
 
@@ -63,7 +63,8 @@ public:
   virtual void OnButton(CBaseButton *button, const SButtonEvent &event);  // 0x6d1794
 
   void PasteString(std::string s) { OnPaste(s.c_str()); }  // name is a guess
-  void UpdateCaret();                              // 0x6d0f38, name is a guess
+  void UpdateCaret();                              // 0x6d0f38, name is a guess; follows the keyboard
+  void MoveUp(float height);                       // 0x6d1a0c, name is a guess
   void Erase(int count);                           // 0x6d1374, name is a guess
   void Append(const std::string &s);               // 0x6d0b10, name is a guess
 
@@ -84,11 +85,11 @@ public:
   float boxHeight;                                 // +0x288, name is a guess
   std::string typed;                               // +0x290
   ITextInputScreenDelegate *delegate;              // +0x2a8
-  float unknown2b0, unknown2b4;
+  float unknown2b0, fitWidth;                      // +0x2ac, fitWidth +0x2b4, -1 = no limit
   int maxLength, minLength;                        // +0x2b8
   bool wantsShake;                                 // +0x2c0
   std::vector<unsigned> allowed;                   // +0x2c8, name is a guess
-  void *unknown2e0;
+  int caseMode, charFilter;                        // +0x2e0, 1 upper / 2 lower; 1 letters / 2 digits / 3 both
   int backspaces;                                  // +0x2e8, since the last update
 };
 
