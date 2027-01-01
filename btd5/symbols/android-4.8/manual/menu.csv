@@ -647,3 +647,11 @@ addr,name,level
 0x519190,CSpecialtyBuildingUpgradeItem::DisableButtons,documented
 0x519238,CSpecialtyBuildingUpgradeItem::vf49,documented
 0x5199a8,CSpecialtyBuildingUpgradeItem::OnButton,documented
+0x418c30,CMasteryManager::IsLevelComplete,documented
+0x418e00,CMasteryManager::Update,documented
+0x41930c,CMasteryManager::GetMedal,documented
+0x39f5e4,CGameSystemPointers::~CGameSystemPointers,documented
+0x39fbcc,CGameSystemPointers::~CGameSystemPointers,documented
+0x39fbe4,CGameSystemPointers::Clear,documented
+0x39fc50,CGameSystemPointers::Connect,documented
+0x39fac0,CTrackList::~CTrackList,documented

@@ -39,3 +39,15 @@ original's), `Init` 0x5e25f0 (same size but 4 bytes: where the lock condition of
 - `SpecialtyLand.json` is the land itself. It only has a buy button, shown while its level is 0. The other buildings are greyed out until it is owned.
 - An upgrade card of level n can be bought when the building's level is n (and the land is owned). Below that it is locked, above it is marked as owned.
 - NEAR: the building card's refresh (`vf49`, two registers swapped). Not written: both constructors.
+
+## Mastery levels (`tools/match/src/screen/MasteryManager.cpp`)
+
+- Level n (1 to 5) is tested only if n is at most one above the level already reached. At least 56 maps must have a record of any kind.
+- It also needs a goal: over the maps of difficulty n - 1 that have all four single player medals, the count of co-op reverse medals must be at least 17, 13, 14, 9 or 3 for level 1 to 5.
+- A new level resets the lab's per item activity and saves the profile.
+- Flag names in the map records are guesses, so which medal is which is not confirmed.
+
+## Game system pointers (`tools/match/src/screen/GameSystemPointers.cpp`)
+
+- The destructor, `Clear`, `Connect` and `Update`. A frame updates bloons, weapon tasks, towers, rounds, aircraft and bloon abilities, in that order, then drops targets that are gone.
+- Not written: the constructor. NEAR: the track list's destructor.
