@@ -672,3 +672,5 @@ addr,name,level
 0x5b6574,CGameOverScreen::ShowContinuePopup,documented
 0x5b6bd4,CGameOverScreen::ShowRetryPopup,documented
 0x5b6e34,CGameOverScreen::ShowNoMoney,documented
+0x614ef4,CChallengeAchievementReceivedScreen::Init,documented
+0x616950,CChallengeScoreReceivedScreen::Init,documented
