@@ -539,3 +539,6 @@ addr,name,level
 0x6f83a0,CUpgradeShopScreen::CUpgradeShopScreen,documented
 0x6f8928,CUpgradeShopScreen::LoadAssets,documented
 0x7000dc,CUpgradeShopScreen::TurnMiddle,documented
+0x6c26e0,CSpecialAgentScreen::Buy,documented
+0x6c2ae4,CSpecialAgentScreen::RefreshMoney,documented
+0x6c4c0c,CSpecialAgentScreen::Update,documented

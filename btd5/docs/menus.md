@@ -225,6 +225,11 @@ A deck of cards, one per agent (CAgentItem). Source: `tools/match/src/menu/Speci
 - Hiring (`CardButton`, `ConfirmYes` or `BuyYes`): if Monkey Money >= the card's price, action 2 is queued for the
   next update. Otherwise the not-enough-money pop-up opens. `ConfirmNo`, `BuyNo` and the close button are handled
   as action 1 or a close.
+- The purchase adds the agent to the profile, spends the price (recorded with the agent's English name and
+  `in_frontend`), saves, refreshes the money label (sending CMonkeyMoneyUpdated), updates the card's count, plays
+  sound 0xf, sends CTowerPurchaseAgentEvent and the tracking event `Purchase Agent` (`Agent` = English name).
+- The first time the screen is fully open, it marks its help as seen, saves and shows the help pop-up.
+- The mark on the middle card fades with the card's distance from the middle: alpha = 1 - min(distance / 60, 1).
 - A tap on the middle card turns it. A tap right after a button press or a scroll touch is ignored once.
 - A card coming to the middle that is new gets its mark and is recorded as viewed in the profile.
 - The help pop-up shows `Assets/JSON/UILayout/special_agent_lineup.json` at (0, 130), scale 0.95, with texts 0x55

@@ -433,6 +433,7 @@ public:
   void SetSpecialtyLevel(const std::string &name, int level);  // 0x4a75f8
   void AddSpecialty(const std::string &name);      // 0x4a786c
   void SetViewedAgent(unsigned long agent, bool on);  // 0x4767e4
+  void AddAgent(unsigned long agent);              // 0x4778ac
   bool HasPremiumUpgrade(std::string sku) const;   // 0x4a641c
   long GetSubscriptionEnd(const std::string &sku) const;  // 0x4a6548, or 0, name is a guess
   bool HasSubscription(const std::string &sku) { return subscriptions.find(sku) != subscriptions.end(); }

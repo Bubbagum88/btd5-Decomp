@@ -26,6 +26,7 @@ public:
   void Setup(CGameSystemPointers *systems);        // 0x4336a0
   void SetOn(bool on);                             // 0x4336c4, also in the profile
   void Play(int sound);                            // 0x4337fc
+  static void PlayKnown(int id);                   // 0x433794, by place in its list of loaded sounds
   void SetGroup(int group, bool unknown);          // 0x4339fc
   int Find(std::string name);                      // 0x4342a4
   bool IsOn() const { return isOn; }

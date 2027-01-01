@@ -1,6 +1,6 @@
 // CSpecialAgentScreen: the special agents' hut, a deck of cards that agents are hired from. The class name is in the
-// binary, member names are ours. Init (0x6c3018), CreateAgents (0x6c38d4), Update (0x6c4c0c)
-// and the purchase (0x6c26e0) aren't written. OnTap (0x6c509c) is NEAR: the same instructions in another order.
+// binary, member names are ours. Init (0x6c3018) and CreateAgents (0x6c38d4)
+// aren't written. OnTap (0x6c509c) is NEAR: the same instructions in another order.
 // MATCH 0x6c11e8 _GLOBAL__sub_I_SpecialAgentScreen.cpp
 // MATCH 0x6c1ea4 _ZN19CSpecialAgentScreenD2Ev
 // MATCH 0x6c1ff4 _ZThn392_N19CSpecialAgentScreenD1Ev
@@ -14,9 +14,12 @@
 // MATCH 0x6c2448 _ZN19CSpecialAgentScreen8ShowHelpEi
 // MATCH 0x6c26c0 _ZThn392_N19CSpecialAgentScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
 // MATCH 0x6c26c8 _ZN19CSpecialAgentScreen10TurnMiddleEv
+// MATCH 0x6c26e0 _ZN19CSpecialAgentScreen3BuyEv
+// MATCH 0x6c2ae4 _ZN19CSpecialAgentScreen12RefreshMoneyEv
 // MATCH 0x6c2d48 _ZN19CSpecialAgentScreen4DrawEv
 // MATCH 0x6c2db0 _ZN19CSpecialAgentScreen10LoadAssetsEv
 // MATCH 0x6c4bb4 _ZN19CSpecialAgentScreen11UpdateInputERKf
+// MATCH 0x6c4c0c _ZN19CSpecialAgentScreen6UpdateERKf
 // MATCH 0x6c4de8 _ZN19CSpecialAgentScreen6UninitEv
 // MATCH 0x6c4ef0 _ZN19CSpecialAgentScreen6OnBackEv
 // MATCH 0x6c4fac _ZN19CSpecialAgentScreen8OnMiddleEP16CDynamicScrolleri
@@ -29,7 +32,7 @@
 // MATCH 0x6c53f4 _ZN19CSpecialAgentScreen2OnEP24CTowerPurchaseAgentEventPb
 // MATCH 0x6c5400 _ZThn1048_N19CSpecialAgentScreen2OnEP24CTowerPurchaseAgentEventPb
 // MATCH 0x6c540c _ZN19CSpecialAgentScreen9OnRefreshEv
-// MATCH 0x6c5434 _ZN14CTipPopupEventD0Ev
+// MATCH 0x6c5434 _ZN24CTowerPurchaseAgentEventD0Ev
 // MATCH 0x6c5438 _ZN5boost6detail8function15functor_managerINSt6__ndk19binder1stINS3_10mem_fun1_tIv19CSpecialAgentScreeniEEEEE6manageERKNS1_15function_bufferERSA_NS1_30functor_manager_operation_typeE
 // MATCH 0x6c54e8 _ZN5boost6detail8function26void_function_obj_invoker1INSt6__ndk19binder1stINS3_10mem_fun1_tIv19CSpecialAgentScreeniEEEEviE6invokeERNS1_15function_bufferEi
 #include <boost/system/error_code.hpp>
@@ -46,10 +49,16 @@
 #include "../hud/dynamic_scroller.h"
 #include "../hud/events.h"
 #include "../hud/info_box_pop_up.h"
+#include "../hud/text_object.h"
+#include "../event/analytics.h"
+#include "../hud/assert_reporter.h"
+#include "../hud/math_helper.h"
+#include "../hud/sprite_button.h"
 #include "menu_systems.h"
 
 class CMonkeyMoneyUpdated : public IEvent {
 public:
+  CMonkeyMoneyUpdated(const unsigned long &m) : money(m) {}
   unsigned long money;
 };
 class CGameScreen : public CBaseScreen {
@@ -64,6 +73,9 @@ public:
   void SetMark(CSprite *mark);                     // 0x4c31d0, name is a guess
   unsigned long GetAgent() const { return *reinterpret_cast<const unsigned long *>(reinterpret_cast<const char *>(this) + 0x258); }
   unsigned GetPrice() const { return *reinterpret_cast<const unsigned *>(reinterpret_cast<const char *>(this) + 0x260); }
+  void SetCount(int count, bool arrived);          // 0x4c3238
+  bool HasMark() const { return *reinterpret_cast<void *const *>(reinterpret_cast<const char *>(this) + 0x2d0) != 0; }
+  float GetDistance() { return scroller->GetTotalPosition().x - GetTotalPosition().x; }  // from the middle, across
   bool IsNew() const { return *reinterpret_cast<const bool *>(reinterpret_cast<const char *>(this) + 0x2a4); }
 };
 
@@ -92,6 +104,14 @@ public:
 
   void ShowHelp(int unused);                       // 0x6c2448, name is a guess
   void Buy();                                      // 0x6c26e0
+  void RefreshMoney();                             // 0x6c2ae4
+  bool CanAfford() {
+    if (agents) {
+      CAgentItem *item = static_cast<CAgentItem *>(agents->GetItem(agents->middle));
+      if (item && systems->profile->money >= item->GetPrice()) return true;
+    }
+    return false;
+  }
   void NotEnoughMoney(int unused) { ShowNotEnoughMoney(this, 0, true); }  // 0x6c241c
   void TurnMiddle();                               // 0x6c26c8, name is a guess
 
@@ -140,12 +160,9 @@ void CSpecialAgentScreen::OnButton(CBaseButton *button, const SButtonEvent &even
   if (button->name == "CardButton" || button->name == "ConfirmYes" || button->name == "BuyYes") {
     if (closing) return;
     ignoreTap = true;
-    if (agents) {
-      CAgentItem *item = static_cast<CAgentItem *>(agents->GetItem(agents->middle));
-      if (item && systems->profile->money >= item->GetPrice()) {
-        pending = 2;
-        return;
-      }
+    if (CanAfford()) {
+      pending = 2;
+      return;
     }
     HideAllButtons(std::bind1st(std::mem_fun(&CSpecialAgentScreen::NotEnoughMoney), this));
   } else if (button == helpButton) {
@@ -155,6 +172,60 @@ void CSpecialAgentScreen::OnButton(CBaseButton *button, const SButtonEvent &even
   } else if (button->name == "MonkeyMoney") {
     if (reinterpret_cast<const bool *>(systems->store)[0x2c])
       HideAllButtons(std::bind1st(std::mem_fun(&CSpecialAgentScreen::NotEnoughMoney), this));
+  }
+}
+
+void CSpecialAgentScreen::Buy() {
+  CAgentItem *item = static_cast<CAgentItem *>(agents->GetItem(agents->middle));
+  if (item && CanAfford()) {
+    systems->profile->AddAgent(item->GetAgent());
+    systems->profile->SpendMonkeyMoney(
+        item->GetPrice(), loc->GetText(systems->towerFactory->GetName(item->GetAgent()), loc->GetLanguage("en", true)),
+        "in_frontend");
+    systems->profile->Save(files, true, true);
+    RefreshMoney();
+    item->SetCount(systems->profile->CountFreeTowers(item->GetAgent()), false);
+    C_GameSFXManager::PlayKnown(0xf);
+    systems->events->Send(new CTowerPurchaseAgentEvent(item->GetAgent()));
+    std::string name = loc->GetText(systems->towerFactory->GetName(item->GetAgent()), loc->GetLanguage("en", true));
+    CTracking::Get()->Send(CTrackingEvent("Purchase Agent").Add("Agent", name), true, 0, 2);
+  }
+}
+
+void CSpecialAgentScreen::RefreshMoney() {
+  if (boost::shared_ptr<CFont>(font) && money) {
+    money->SetText("$" + FormatNumber(systems->profile->money, loc->GetText(2, 0)));
+    systems->events->Send(new CMonkeyMoneyUpdated(systems->profile->money));
+  }
+}
+
+void CSpecialAgentScreen::Update(const float &dt) {
+  CPopupScreenBase::Update(dt);
+  if (popupState == 6 && !systems->profile->HasSeenHelp(name)) {
+    systems->profile->SetSeenHelp(name, true);
+    systems->profile->Save(files, true, true);
+    ShowHelp(0);
+  }
+  if (unknown500) unknown500->Update(dt);
+  if (money) money->Update(dt);
+  if (helpButton) static_cast<CSprite *>(helpButton)->Update(dt);
+  switch (pending) {
+  case 0: break;
+  case 1: pending = 0; break;
+  case 2: Buy(); pending = 0; break;
+  default:
+    NKAssertReporter::Instance().Report("Game/Screens/Generic/Menu/SpecialAgentScreen.cpp",
+                                        "virtual void CSpecialAgentScreen::Process(const GameTime &)", 0x178,
+                                        "Unhandled close operation: %d.", pending);
+    pending = 0;
+    break;
+  }
+  CAgentItem *item = static_cast<CAgentItem *>(agents->GetItem(agents->middle));
+  if (item->HasMark()) {
+    mark->Update(dt);
+    double t = Abs(item->GetDistance()) / 60.0f;
+    float u = Clamp(static_cast<double>(t), 0.0, 1.0);
+    mark->SetAlpha(Lerp(1.0f, 0.0f, u), 4);
   }
 }
 
