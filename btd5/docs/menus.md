@@ -250,3 +250,11 @@ Sells tower upgrades for real money. Source: `tools/match/src/menu/UpgradeShopSc
 - Loads the textures `shared_sheet` and `premium_store_building` and the fonts `oetztype_24`, `oetztype_36` and
   `oetztype_44`. The pop-up stops input to the screens under it.
 - Turning the middle card sends the tracking event `shopCardInfo` with the card's name as `itemId`.
+
+### Agent card (CAgentItem)
+
+Source: `tools/match/src/menu/AgentItem.cpp`.
+
+- The number owned shows as `x<n>`. After a purchase the label pulses from scale 1 to 0.8 over 0.2 s, then to 1.8
+  over 0.2 s, and takes the new number at the top of the pulse.
+- The mark of a new agent sits at the icon's position, on the front of the card.
