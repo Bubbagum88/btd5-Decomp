@@ -1,5 +1,5 @@
 // CTextInputScreen: the box that a text is typed in, with the keyboard of the device. The class name is in the binary.
-// Init (0x6cf9bc) isn't written. Append (0x6d0b10) differs in 4 words: the order of the two tests of "letters or digits".
+// Init (0x6cf9bc) isn't written. Append: IsDigit is (unsigned)(c - '0') < 10 (one compare, as the ARM build has it).
 // MATCH 0x6cea04 _GLOBAL__sub_I_TextInputScreen.cpp
 // MATCH 0x6cf6f4 _ZN16CTextInputScreenC2Ev
 // MATCH 0x6cf870 _ZN16CTextInputScreenD2Ev
@@ -7,7 +7,7 @@
 // MATCH 0x6cf988 _ZN16CTextInputScreenD0Ev
 // MATCH 0x6cf9a0 _ZThn352_N16CTextInputScreenD0Ev
 // MATCH 0x6cef50 _Z10FilterTextNSt6__ndk112basic_stringIcNS_11char_traitsIcEENS_9allocatorIcEEEEN5boost10shared_ptrI5CFontEENS_6vectorIjNS3_IjEEEE
-// NEAR  0x6d0b10 _ZN16CTextInputScreen6AppendERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x6d0b10 _ZN16CTextInputScreen6AppendERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
 // MATCH 0x6d0f38 _ZN16CTextInputScreen11UpdateCaretEv
 // MATCH 0x6d1374 _ZN16CTextInputScreen5EraseEi
 // MATCH 0x6d1a0c _ZN16CTextInputScreen6MoveUpEf
@@ -56,7 +56,7 @@ public:
   virtual SKeyboardRect GetRect();
 };
 inline bool IsLetter(char c) { return (c & ~0x20) >= 'A' && (c & ~0x20) <= 'Z'; }
-inline bool IsDigit(char c) { return c >= '0' && c <= '9'; }
+inline bool IsDigit(char c) { return (unsigned)(c - '0') < 10; }
 static bool IsNeither(char c) { return !IsLetter(c) && !IsDigit(c); }
 static bool IsDown(const std::map<unsigned, bool> &keys, unsigned key) {
   std::map<unsigned, bool>::const_iterator i = keys.find(key);
