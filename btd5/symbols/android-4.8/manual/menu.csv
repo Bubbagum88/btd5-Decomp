@@ -686,3 +686,4 @@ addr,name,level
 0x417cc4,CTipManager::Text,documented
 0x417d04,CTipManager::Title,documented
 0x417d44,CTipManager::Image,documented
+0x60011c,RewardKindText,ported
