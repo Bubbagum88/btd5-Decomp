@@ -6,16 +6,16 @@
     "bytes": 5635316
    },
    "matched": {
-    "functions": 11501,
-    "bytes": 3483768
+    "functions": 11503,
+    "bytes": 3489048
    },
    "startup": {
     "functions": 1598,
     "bytes": 1077732
    },
    "near": {
-    "functions": 201,
-    "bytes": 503436
+    "functions": 200,
+    "bytes": 501080
    },
    "third_party_total": {
     "functions": 7912,
@@ -42,8 +42,8 @@
    "Menus and pop-ups": {
     "functions": 1022,
     "bytes": 414576,
-    "matched_functions": 875,
-    "matched_bytes": 215772
+    "matched_functions": 877,
+    "matched_bytes": 221052
    },
    "Online services": {
     "functions": 1106,
@@ -156,16 +156,16 @@
     "bytes": 11508184
    },
    "matched": {
-    "functions": 6203,
-    "bytes": 1603292
+    "functions": 6207,
+    "bytes": 1605784
    },
    "startup": {
     "functions": 3583,
     "bytes": 3676504
    },
    "near": {
-    "functions": 93,
-    "bytes": 186304
+    "functions": 95,
+    "bytes": 188356
    },
    "third_party_total": {
     "functions": 8135,
@@ -186,8 +186,8 @@
    "UI & screens": {
     "functions": 3643,
     "bytes": 1616908,
-    "matched_functions": 58,
-    "matched_bytes": 16108
+    "matched_functions": 62,
+    "matched_bytes": 18600
    },
    "Class not known yet": {
     "functions": 1106,

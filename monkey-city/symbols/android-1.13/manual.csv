@@ -5588,3 +5588,7 @@ addr,name,level
 0xa9c304,CCityHud::ShowNotification,named
 0xa9eb84,CCityHud::SetName,named
 0xa9c48c,CCityHud::ShowKnowledgeTutorial,named
+0xa9ad58,CCityHud::CloseAllPanels,decompiled
+0xa972bc,CCityHud::PlaceButtons,decompiled
+0xa991c4,CCityHud::ShowQuest,decompiled
+0xa8e590,CCityHud::vf2,decompiled

@@ -1,5 +1,5 @@
 // CSaveDataScreen: which of the two saved games to keep, the one in the cloud or the one on the device. The class name is in the
-// binary, member and helper names are ours. Init (0x6adcdc), Fill (0x6ae848) and UpdateButtons (0x6afcac) are not written yet.
+// binary, member and helper names are ours. Fill (0x6ae848) and UpdateButtons (0x6afcac) are not written yet.
 // NEAR 0x6ad9e4 _ZN15CSaveDataScreenC2EP19CGameSystemPointers (order of the stores)
 // NEAR 0x6aff7c _ZN15CSaveDataScreen11UpdateInputERKf
 // NEAR 0x6b02a8 _ZN15CSaveDataScreen6UpdateERKf (the original holds one value less in a register)
@@ -12,6 +12,7 @@
 // MATCH 0x6adb78 _ZThn1024_N15CSaveDataScreenD0Ev
 // MATCH 0x6adb94 _ZN15CSaveDataScreen4DrawEv
 // MATCH 0x6adb98 _ZN15CSaveDataScreen10LoadAssetsEv
+// MATCH 0x6adcdc _ZN15CSaveDataScreen4InitEP11IScreenData
 // MATCH 0x6b049c _ZN15CSaveDataScreen8TransferEii
 // NEAR  0x6b0600 _ZN17ITransitionLoader6DeleteEv
 // MATCH 0x6b0604 _ZN15CSaveDataScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
@@ -33,6 +34,7 @@
 #include "../constants/social_urls.h"
 #include <functional>
 #include "../coop/popup.h"
+#include "../bloon/string_helper.h"
 #include "../hud/events.h"
 #include "transition_screen.h"
 
@@ -51,6 +53,24 @@ public:
   char pada[0x1e];
   bool hasCloudFile;                               // +0x28
   int error;                                       // +0x2c
+};
+std::string FormatNumber(const std::string &number, const std::string &separator);  // 0x83ceec
+// The parts of CPlayServicesInterface used here (src/online/play_services.h).
+class CAchievementScoreInterface {
+public:
+  virtual ~CAchievementScoreInterface() {}
+#define V(n) virtual void score##n() = 0;
+  V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15) V(16) V(17) V(18) V(19) V(20) V(21) V(22)
+  V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31) V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39) V(40) V(41) V(42)
+  V(43) V(44) V(45) V(46) V(47) V(48) V(49) V(50) V(51) V(52) V(53) V(54)
+  virtual bool IsLoggedIn() = 0;                   // slot 55
+  V(56) V(57) V(58) V(59)
+#undef V
+  virtual std::string GetPlayerId() = 0;           // slot 60, name is a guess
+};
+class CPlayServicesInterface : public CAchievementScoreInterface {
+public:
+  virtual void play0();
 };
 class CDailyQuestManager {
 public:
@@ -85,6 +105,9 @@ struct SConfirmationScreenData : public IScreenData {
   int unknown40;
   Vec2 offset, unknown4c;
 };
+
+// Name is ours; inlined, the Vec2's lifetime ends inside it.
+static inline void Mirror(CSpriteButton *b) { static_cast<CSprite &>(*b).SetScale(Vec2(-1, 1)); }
 
 class CSaveDataScreen : public CPopupScreenBase, public ITransitionLoader {
 public:
@@ -122,7 +145,7 @@ public:
   CSpriteButton *buttons[2];                       // +0x438, upload and download, which is which is a guess
   CBasePositionableObject *targets[2];             // +0x448
   CBasePositionableObject *cards[2];               // +0x458, the two that can be dragged
-  void *unknown468;
+  CTextObject *player;                             // +0x468, the Google player's number
   SSide sides[2];                                  // +0x470
   CSpriteButton *restore[2];                       // +0x4c0
   int action;                                      // +0x4d0, a State that waits for yes
@@ -134,7 +157,7 @@ public:
 };
 
 CSaveDataScreen::CSaveDataScreen(CGameSystemPointers *systems)
-    : CPopupScreenBase("SaveDataScreen", systems), holder(0), panels(), buttons(), targets(), cards(), unknown468(0), restore(),
+    : CPopupScreenBase("SaveDataScreen", systems), holder(0), panels(), buttons(), targets(), cards(), player(0), restore(),
       action(0), restoreChoice(2), dragging(-1), timer(0), state(IDLE), done(false) {
   flags |= STOPS_INPUT;
   CCloudSaveSystem *cloud = systems->cloudSave;
@@ -153,6 +176,53 @@ void CSaveDataScreen::LoadAssets() {
 }
 
 void CSaveDataScreen::Draw() { CPopupScreenBase::Draw(); }
+
+void CSaveDataScreen::Init(IScreenData *data) {
+  CPopupScreenBase::Init(data);
+  unknown1fc = true;
+  unknown1fd = true;
+  unknown2a0 = textures->GetSpriteInfoPtr("newshared", "newshared_button");
+  SSpriteInfo *icon = textures->GetSpriteInfoPtr("shared_sheet", "back_icon_shared");
+  const std::string folder = "Assets/JSON/UILayout/";
+  panels[0] = new CCompoundSprite(Vec2(), textures->GetCompoundSprite(folder, "wooden_card_icloud.json", true), 0);
+  panels[0]->SetX(-120);
+  AddOnTop(panels[0], 0, true, 1);
+  panels[1] = new CCompoundSprite(Vec2(), textures->GetCompoundSprite(folder, "wooden_card_icloud.json", true), 0);
+  panels[1]->SetX(120);
+  AddOnTop(panels[1], 0, true, 1);
+  holder = new CBasePositionableObject();
+  holder->SetY(-10);
+  holder->SetParent(content);
+  buttons[1] = new CSpriteButton(input, "Upload", Vec2(0, 0), static_cast<SSpriteInfo *>(unknown2a0), true);
+  buttons[1]->AddDelegate(SButtonDelegate(15, 8, this));
+  buttons[1]->CSprite::AddChild(new CSprite(Vec2(0, 0), icon, false));
+  Mirror(buttons[1]);
+  static_cast<CSprite *>(buttons[1])->SetY(58);
+  static_cast<CSprite *>(buttons[1])->SetParent(holder);
+  buttons[0] = new CSpriteButton(input, "Upload", Vec2(0, 0), static_cast<SSpriteInfo *>(unknown2a0), true);
+  buttons[0]->AddDelegate(SButtonDelegate(15, 8, this));
+  buttons[0]->CSprite::AddChild(new CSprite(Vec2(0, 0), icon, false));
+  static_cast<CSprite *>(buttons[0])->SetParent(holder);
+  static_cast<CSprite *>(buttons[0])->SetY(-22);
+  static_cast<CSprite *>(buttons[0])->SetParent(holder);
+  AddOnTop(holder, 0, true, 1);
+  SetTitle(346);
+  AddCloseButton(0, "");
+  CPlayServicesInterface *play = dynamic_cast<CPlayServicesInterface *>(social);
+  if (play && play->IsLoggedIn()) {
+    boost::shared_ptr<CFont> font = fonts->GetFont("oetztype_22_grey_stroke");
+    std::string name = play->GetPlayerId();
+    std::string id = name.length() >= 10 ? name.substr(name.length() - 9) : std::string(name.c_str());
+    std::string number = FormatNumber(id.c_str(), "-");
+    player = new CTextObject(Vec2(0, CScreen::Instance()->height / 2 - 20), font,
+                             StringHelper::Format("(%s)", number.c_str()).c_str());
+    player->SetParent(holder);
+    player->SetColour(CColour(150, 150, 150, 255), 0);
+  }
+  Fill(0);
+  Fill(1);
+  UpdateButtons();
+}
 
 void CSaveDataScreen::UpdateInput(const float &dt) {
   CPopupScreenBase::UpdateInput(dt);
