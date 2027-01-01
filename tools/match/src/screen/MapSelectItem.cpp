@@ -1,0 +1,246 @@
+// BTD5
+// MATCH 0x4ef16c _ZN14CMapSelectItem8ShowFadeEv
+// MATCH 0x4ef180 _ZN14CMapSelectItem13SetUnlockTextENSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEE
+// MATCH 0x4ef190 _ZN14CMapSelectItem8SetTitleEP7CSprite
+// MATCH 0x4ef1a4 _ZN14CMapSelectItem8SetMedalEi
+// MATCH 0x4ef39c _ZN14CMapSelectItem11StartUnlockEv
+// NEAR 0x4ef3f0 _ZN14CMapSelectItem4RockEf
+// MATCH 0x4ef624 _ZN14CMapSelectItem10HideMedalsEv
+// MATCH 0x4ef688 _ZN14CMapSelectItem8AddMedalEi
+// MATCH 0x4ef764 _ZN13SMapItemParts4DrawEb
+// MATCH 0x4ef85c _ZN14CMapSelectItem11UpdateMarksEv
+// MATCH 0x4ef878 _ZN14CMapSelectItem11IsUnlockingEv
+// MATCH 0x4ef918 _ZN14CMapSelectItem7SetGlowEP15CCompoundSprite
+// MATCH 0x4f0504 _ZN14CMapSelectItem11OnLockedTapEv
+// MATCH 0x4f050c _ZN14CMapSelectItem5IsNewEv
+// MATCH 0x4f052c _ZN14CMapSelectItem10PlayUnlockEv
+// MATCH 0x4f05b8 _ZN14CMapSelectItem14SetCollectibleEb
+// MATCH 0x4f0660 _ZN14CMapSelectItem7SetHuntEb
+// MATCH 0x4f2f00 __cxx_global_array_dtor
+// MATCH 0x4f3024 __cxx_global_array_dtor.23
+// MATCH 0x4f3148 __cxx_global_array_dtor.45
+// The smaller functions of a map on the track selection screen. Names are ours except the class's.
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/pixel_formats.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
+#include "../constants/social_urls.h"
+#include "../constants/sound_names.h"
+#include "../constants/link_error.h"
+#include "../constants/link_names.h"
+#define FILE_NAME "$BUILD/JSON_Read.h"  // see BUILD in match.py
+#include "track_selection.h"
+
+// A thing that can be started and stopped. The class isn't traced.
+class CMarkEffect {
+public:
+#define V(n) virtual void vf##n();
+  V(0) V(1) V(2) V(3) V(4) V(5) V(6) V(7) V(8) V(9) V(10) V(11) V(12) V(13) V(14) V(15)
+  V(16) V(17) V(18) V(19) V(20) V(21) V(22) V(23) V(24) V(25) V(26) V(27) V(28) V(29) V(30) V(31)
+  V(32) V(33) V(34) V(35) V(36) V(37) V(38) V(39) V(40) V(41) V(42) V(43) V(44) V(45) V(46) V(47)
+  virtual void Start();
+  V(49)
+  virtual void Stop();
+#undef V
+};
+
+class CMarkParticles {
+public:
+  bool IsFinished();  // 0x8206cc
+  void Draw();        // 0x82074c
+};
+
+struct SMapTransitions {
+  void SetStep(int id, float from, float to, float seconds, int curve, int unknown, bool replaces);  // 0x8628f0
+};
+
+struct SHuntButton {
+  char pad0[0x18];
+  bool visible;
+  char pad19[0xd0 - 0x19];
+  bool enabled;  // +0xd0
+};
+
+// The members that the shared header keeps as padding.
+struct SMapItemParts : public CBaseScrollerItem {
+  float darkness;                                  // +0xe8
+  char padec[4];
+  CMarkParticles *particles;                       // +0xf0
+  char padf8[0x108 - 0xf8];
+  int unknown108;
+  char pad10c[0x11d - 0x10c];
+  bool unlockPending;                              // +0x11d
+  CTransitions *transitions;                       // +0x120
+  char pad128[8];
+  int unlockTransition;                            // +0x130
+  std::vector<CSprite *> shown;                    // +0x138
+  CSprite *ribbons[6];                             // +0x150
+  CSprite *more[6];                                // +0x180
+  char pad1b0[0x1e0 - 0x1b0];
+  CSprite *medals[2][6];                           // +0x1e0
+  CCompoundSprite *animation;                      // +0x240
+  CSprite *lockSprite;                             // +0x248
+  CSprite *unknown250;
+  CSprite *medalBar;                               // +0x258
+  char pad260[8];
+  CMarkEffect *firstEffect, *secondEffect;         // +0x268
+  CSprite *firstMark, *secondMark;                 // +0x278
+  char pad288[0x298 - 0x288];
+  int collectibleTransition;                       // +0x298
+  char pad29c[0x2b8 - 0x29c];
+  CMarkEffect *huntEffect;                         // +0x2b8
+  CSprite *huntSprite;                             // +0x2c0
+  SHuntButton *huntButton;                         // +0x2c8
+  char pad2d0[0x310 - 0x2d0];
+  CSprite *fade;                                   // +0x310
+  CSprite *glow;                                   // +0x318
+  CSprite *glowTop;                                // +0x320
+  CSprite *mark;                                   // +0x328
+  CTextObject *unlockLabel;                        // +0x330
+  int newTransition;                               // +0x338
+  char pad33c[0x348 - 0x33c];
+  CSprite *title;                                  // +0x348
+  char pad350[0x4b0 - 0x350];
+  int medalSet;                                    // +0x4b0
+
+  virtual void Draw(bool withChildren);
+  static float GetAngle(const CSprite *s) { return *(const float *)((const char *)s + 0xbc); }
+
+  static float Clamp(float v, float low, float high) {
+    if (v < low) return low;
+    if (v > high) return high;
+    return v;
+  }
+  void RockOne(int i, float by) {
+    if (medals[medalSet][i] && medals[medalSet][i]->visible) ribbons[i]->SetAngle(Clamp(GetAngle(ribbons[i]) + by, -45, 45));
+  }
+
+  CSprite *GetMedal(int medal) {
+    switch (medal) {
+    case 1: return medals[medalSet][1];
+    case 4: return medals[medalSet][2];
+    case 8: return medals[medalSet][3];
+    case 16: return medals[medalSet][0];
+    case 32: return medals[medalSet][4];
+    case 64: return medals[medalSet][5];
+    }
+    return 0;
+  }
+};
+
+#define PARTS() static_cast<SMapItemParts *>(static_cast<CBaseScrollerItem *>(this))
+
+void CMapSelectItem::ShowFade() {
+  if (PARTS()->fade) PARTS()->fade->visible = true;
+}
+
+void CMapSelectItem::SetUnlockText(std::string text) { PARTS()->unlockLabel->SetText(text); }
+
+void CMapSelectItem::SetTitle(CSprite *bar) {
+  PARTS()->title = bar;
+  bar->SetParent(this);
+}
+
+void CMapSelectItem::SetMedal(int medal) {
+  CSprite *sprite = PARTS()->GetMedal(medal);
+  if (sprite) sprite->SetScale(0.0f, 0.0f);
+  PARTS()->shown.push_back(sprite);
+}
+
+void CMapSelectItem::StartUnlock() {
+  reinterpret_cast<SMapTransitions *>(PARTS()->transitions)->SetStep(PARTS()->unlockTransition, 0, 0, 0.5f, 0, 0, true);
+  PARTS()->transitions->AddStep(PARTS()->unlockTransition, 0, 1.5f, 0.15f, 2);
+}
+
+void CMapSelectItem::Rock(float by) {
+  PARTS()->RockOne(0, by);
+  PARTS()->RockOne(1, by);
+  PARTS()->RockOne(2, by);
+  PARTS()->RockOne(3, by);
+  PARTS()->RockOne(4, by);
+  PARTS()->RockOne(5, by);
+}
+
+void CMapSelectItem::HideMedals() {
+  for (int i = 0; i < 6; ++i) PARTS()->ribbons[i]->visible = false;
+  for (int i = 0; i < 6; ++i) PARTS()->more[i]->visible = false;
+}
+
+void CMapSelectItem::AddMedal(int medal) {
+  CSprite *sprite = PARTS()->GetMedal(medal);
+  if (sprite) sprite->visible = true;
+}
+
+void SMapItemParts::Draw(bool withChildren) {
+  vf41(0);
+  if (isShown) {
+    if (animation && animation->sheet) animation->visible = animation->sheet->state == 3;
+    if (lockSprite && animation) lockSprite->visible = !animation->visible;
+    if (glowTop) glowTop->Draw(withChildren);
+    if (glow) glow->Draw(true);
+    if (title) title->Draw(true);
+    if (unlockLabel) unlockLabel->Draw(true);
+  }
+  particles->Draw();
+  if (mark) mark->Draw(true);
+}
+
+void CMapSelectItem::UpdateMarks() {
+  if (PARTS()->mark) PARTS()->mark->Draw(true);
+}
+
+bool CMapSelectItem::IsUnlocking() {
+  if (PARTS()->unlockPending && PARTS()->transitions->IsOver(PARTS()->unlockTransition) && !PARTS()->particles->IsFinished()) {
+    PARTS()->unlockPending = false;
+    return true;
+  }
+  return false;
+}
+
+void CMapSelectItem::SetGlow(CCompoundSprite *g) { PARTS()->glow = g; }
+
+void CMapSelectItem::OnLockedTap() { PARTS()->unknown108 = 0; }
+
+bool CMapSelectItem::IsNew() { return PARTS()->fade && PARTS()->fade->visible; }
+
+void CMapSelectItem::PlayUnlock() {
+  if (PARTS()->fade && PARTS()->fade->visible && PARTS()->transitions->IsPaused(PARTS()->newTransition))
+    PARTS()->transitions->Resume(PARTS()->newTransition);
+}
+
+void CMapSelectItem::SetCollectible(bool on) {
+  if (PARTS()->collectibleTransition != -1) {
+    PARTS()->transitions->Restart(PARTS()->collectibleTransition);
+    if (on)
+      PARTS()->transitions->Resume(PARTS()->collectibleTransition);
+    else
+      PARTS()->transitions->Pause(PARTS()->collectibleTransition);
+  }
+  if (PARTS()->firstEffect) {
+    if (on)
+      PARTS()->firstEffect->Start();
+    else {
+      PARTS()->firstEffect->Stop();
+      PARTS()->secondEffect->Stop();
+    }
+  }
+  if (PARTS()->firstMark) {
+    PARTS()->firstMark->visible = on;
+    PARTS()->secondMark->visible = on;
+  }
+}
+
+void CMapSelectItem::SetHunt(bool on) {
+  if (PARTS()->huntEffect) {
+    if (on)
+      PARTS()->huntEffect->Start();
+    else
+      PARTS()->huntEffect->Stop();
+  }
+  if (PARTS()->huntSprite) PARTS()->huntSprite->visible = on & 1;
+  if (PARTS()->huntButton) {
+    PARTS()->huntButton->enabled = on & 1;
+    PARTS()->huntButton->visible = on & 1;
+  }
+}
