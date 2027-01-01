@@ -7,13 +7,19 @@
 // MATCH 0x5b5348 _ZN15CGameOverScreen6UninitEv
 // MATCH 0x5b7238 _ZN15CGameOverScreen13OnChildScreenERKNSt6__ndk112basic_stringIcNS0_11char_traitsIcEENS0_9allocatorIcEEEEb
 // MATCH 0x5b561c _ZN15CGameOverScreen6OnBackEv
+// MATCH 0x5b5674 _ZN15CGameOverScreen8OnButtonEP11CBaseButtonRK12SButtonEvent
+// MATCH 0x5b6238 _ZN15CGameOverScreen15ShowTrackSelectEi
+// MATCH 0x5b6478 _ZN15CGameOverScreen12ShowMainMenuEi
+// MATCH 0x5b6574 _ZN15CGameOverScreen17ShowContinuePopupEi
+// MATCH 0x5b6bd4 _ZN15CGameOverScreen14ShowRetryPopupEi
+// MATCH 0x5b6e34 _ZN15CGameOverScreen11ShowNoMoneyEi
 // MATCH 0x5b7018 _ZN15CGameOverScreen4ShowEv
 // MATCH 0x5b7174 _ZN15CGameOverScreen10HideForBuyEv
 // MATCH 0x5b7574 __cxx_global_array_dtor
 // MATCH 0x5b7698 __cxx_global_array_dtor.23
 // MATCH 0x5b77bc __cxx_global_array_dtor.45
 // MATCH 0x5b7ab8 __cxx_global_array_dtor.86
-// The screen at the end of a game. Names are ours except the classes'. Init and OnButton are not written yet.
+// The screen at the end of a game. Names are ours except the classes'. Init is not written yet.
 #include <boost/system/error_code.hpp>
 #include "../constants/log_channels.h"
 #include "../constants/pixel_formats.h"
@@ -28,6 +34,9 @@
 #include "../hud/dynamic_scroller.h"
 #include "../hud/local_timer.h"
 #include "../hud/math_helper.h"
+#include "../hud/font.h"
+#include "../hud/menu_data.h"
+#include "../bloon/string_helper.h"
 #include "menu_systems.h"
 
 class IGameOverListener {
@@ -42,10 +51,49 @@ class CGameScreen : public SSharedGameScreenPart, public ITransitionLoader {  //
 public:
   void ContinueAfterLoss();                        // 0x5c3c8c
 };
-class CEveryplayPopup {
+class IEveryplayOverlay;
+class CEveryplayPopup : public ITransitionLoader {
 public:
-  virtual ~CEveryplayPopup();
+  CEveryplayPopup(IEveryplayOverlay *overlay, const char **textures, int count);  // 0x6475b8
+  virtual bool IsReady();
+  virtual void vf6();
   void Update(CGameSystemPointers *systems);       // 0x6475fc
+  char pad8[0x20];
+};
+static const char *kEveryplayTextures[] = {"InGame", "in_game_hud", "game_over_popup", "upgrades_popup", "shared_sheet"};
+
+enum EMedal { kNoMedal };
+class CTrackSelectData : public IScreenData {
+public:
+  CTrackSelectData(std::string track, std::vector<int> unknown2, bool unknown3, bool unknown4, bool unknown5, bool unknown6,
+                   bool unknown7, bool unknown8, bool unknown9);  // 0x5b702c
+  std::string track;
+  std::vector<EMedal> unlocked;
+  int unknown38;
+  bool unknown3c, unknown3d, unknown3e, unknown3f, unknown40, unknown41;
+};
+class CBloonvasionManager {
+public:
+  int GetPrizeForRound(int round) const;           // 0x4092c8
+};
+class COdysseyManager {
+public:
+  void Track(std::string name);                    // 0x42745c
+  void Reset();                                    // 0x42859c
+};
+struct SSavePath;
+class CFileSystem {
+public:
+  bool Exists(const std::string &file, const SSavePath &path);      // 0x7598e8
+  void FileDelete(const std::string &file, const SSavePath &path);  // 0x759ae0
+  const SSavePath &GetSavePath() const { return *(const SSavePath *)savePath; }
+  char pad0[0x58];
+  char savePath[8];                                // +0x58
+};
+std::string FormatNumber(int number, const std::string &separator);  // 0x83d148
+enum eGameType { kGameTypeNone };
+struct CGameProfile {
+  static std::string GetFileName(eGameType type);  // 0x45fc50
 };
 
 class CGameOverScreen : public CPopupScreenBase, public ITransitionLoader, public IGameOverListener {
@@ -64,6 +112,11 @@ public:
   virtual bool vf35() { return true; }
   virtual void HideForBuy();  // 0x5b7174
   void ScrollToHint(const float &dt);              // 0x5b5268, name is ours
+  void ShowTrackSelect(int unused);                // 0x5b6238, these five names are ours
+  void ShowMainMenu(int unused);                   // 0x5b6478
+  void ShowContinuePopup(int unused);              // 0x5b6574
+  void ShowRetryPopup(int unused);                 // 0x5b6bd4
+  void ShowNoMoney(int unused);                    // 0x5b6e34
 
   int mode;                          // +0x410
   void *unknown418[2];
@@ -214,6 +267,138 @@ void CGameOverScreen::OnChildScreen(const std::string &name, bool opens) {
   }
   screen->ShowAllButtons();
 }
+
+void CGameOverScreen::OnButton(CBaseButton *button, const SButtonEvent &event) {
+  if (popupState != 2) return;
+  if (button == closeButton || button == fourthButton) {
+    if (systems->mode->map == 4) {
+      systems->odyssey->Track("OdysseyLost");
+      systems->odyssey->Reset();
+    }
+    if (systems->mode->map != 5 && systems->mode->map != 6) {
+      std::string file = CGameProfile::GetFileName((eGameType)systems->mode->map);
+      if (files->Exists(file, files->GetSavePath())) files->FileDelete(file, files->GetSavePath());
+    }
+    systems->profile->Save(files, true, true);
+    if (systems->mode->map == 6)
+      HideAllButtons(std::bind1st(std::mem_fun(&CGameOverScreen::ShowTrackSelect), this));
+    else
+      HideAllButtons(std::bind1st(std::mem_fun(&CGameOverScreen::ShowMainMenu), this));
+  } else if (button->name == "Continue") {
+    HideAllButtons(std::bind1st(std::mem_fun(&CGameOverScreen::ShowContinuePopup), this));
+  } else if (button->name == "Retry") {
+    mode = 3;
+    if (systems->mode->unknown7c == 4) {
+      HideAllButtons(std::bind1st(std::mem_fun(&CGameOverScreen::ShowRetryPopup), this));
+    } else {
+      systems->profile->Save(files, true, true);
+      ClosePopup();
+    }
+  } else if (button->name == "Replay") {
+    if (!systems->recorder->HasRecording()) return;
+    if (everyplay) {
+      delete everyplay;
+      everyplay = 0;
+    }
+    everyplay = new CEveryplayPopup(reinterpret_cast<IEveryplayOverlay *>(systems->recorder), kEveryplayTextures, 5);
+    STransitionScreenData data;
+    data.screen = 0;
+    data.loader = everyplay;
+    screens->Add(new CTransitionScreen(systems), &data, -1, 0);
+  } else if (button->name == "Advert") {
+    if (systems->mode->map != 5 && systems->mode->map != 6) {
+      std::string file = CGameProfile::GetFileName((eGameType)systems->mode->map);
+      if (files->Exists(file, files->GetSavePath())) files->FileDelete(file, files->GetSavePath());
+    }
+    systems->profile->Save(files, true, true);
+    mode = 1;
+    ClosePopup();
+  } else if (button->name == "ConfirmYes" || (button->name == "BuyYes" && mode == 2)) {
+    if (systems->profile->SpendMonkeyMoney(500, "Continue", systems->mode->GetMapName())) {
+      if (systems->mode->map == 4) systems->odyssey->Track("OdysseyContinue");
+      systems->profile->Save(files, true, true);
+      mode = 2;
+      STransitionScreenData data;
+      data.screen = 0;
+      data.loader = this;
+      screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+    } else {
+      CPopupScreenBase *popup = dynamic_cast<CPopupScreenBase *>(Find("BuyPopup"));
+      popup->HideAllButtons(std::bind1st(std::mem_fun(&CGameOverScreen::ShowNoMoney), this));
+    }
+  } else if (button->name == "BuyYes" && mode == 3) {
+    if (systems->profile->SpendMonkeyMoney(50, "Extreme Map Retry", systems->mode->GetMapName())) {
+      systems->profile->Save(files, true, true);
+      HidePopup();
+      CPopupScreenBase *popup = dynamic_cast<CPopupScreenBase *>(Find("BuyPopup"));
+      if (popup) popup->ClosePopup();
+    } else {
+      CPopupScreenBase *popup = dynamic_cast<CPopupScreenBase *>(Find("BuyPopup"));
+      popup->HideAllButtons(std::bind1st(std::mem_fun(&CGameOverScreen::ShowNoMoney), this));
+    }
+  } else if (button->name == "ConfirmNo" || button->name == "BuyNo") {
+    CPopupScreenBase *popup = dynamic_cast<CPopupScreenBase *>(Find("ShopPopUp"));
+    if (popup) popup->HidePopup();
+    mode = 0;
+  } else if (button->name == "Prev") {
+    if (hints->middle != 0 && !hintMoved) {
+      hintMoved = true;
+      hint = hints->middle - 1;
+    }
+  } else if (button->name == "Next") {
+    if (hints->middle != hints->GetCount() - 1 && !hintMoved) {
+      hintMoved = true;
+      hint = hints->middle + 1;
+    }
+  }
+}
+
+void CGameOverScreen::ShowTrackSelect(int) {
+  std::string track = systems->mode->GetMapName();
+  bool won = false;
+  if (systems->mode->map == 6) {
+    int best = systems->profile->bloonvasionPrize;
+    won = systems->bloonvasion->GetPrizeForRound(systems->profile->bloonvasionRound) > best;
+  }
+  STransitionScreenData data;
+  data.screen = CreateScreen("TrackSelectionScreen", CScreen::Instance()->device, systems);
+  data.data = new CTrackSelectData(track, std::vector<int>(), false, false, won, false, false, false, false);
+  screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+}
+
+void CGameOverScreen::ShowMainMenu(int) {
+  STransitionScreenData data;
+  data.screen = CreateScreen("MainMenuScreen", CScreen::Instance()->device, systems);
+  screens->Add(new CTransitionScreen(systems), &data, 5, 0);
+}
+
+void CGameOverScreen::ShowContinuePopup(int) {
+  CSprite *icon = new CSprite(0, 0, textures->GetSpriteInfoPtr("shared_sheet", "monkey_money_icon_shared"), false);
+  icon->MoveTo(Vec2(115, -38));
+  icon->SetScale(Vec2(0.8f, 0.8f));
+  boost::shared_ptr<CFont> font = fonts->GetFont("oetztype_30");
+  std::string money = "$" + FormatNumber(systems->profile->money, loc->GetText(2, 0));
+  CTextObject *text = new CTextObject(Vec2(), font, money);
+  text->SetAnchors(2, 0);
+  text->SetParent(icon);
+  text->MoveTo(Vec2(icon->halfSize.x * -0.8f, 0));
+  text->SetColour(kColourGreen, 0);
+  std::string info;
+  if (systems->mode && systems->mode->difficulty == 3)
+    info = loc->GetText(0x9f, 0);
+  else
+    info = loc->GetText(0x9e, 0);
+  SBuyPopupData data(this, false, 0x9d, 2, StringHelper::Format("$%lu", 500), 0, info, false);
+  Add(CreateScreen("BuyPopup", CScreen::Instance()->device, systems), &data, -1, 0);
+  mode = 2;
+}
+
+void CGameOverScreen::ShowRetryPopup(int) {
+  SBuyPopupData data(this, false, 0xa0, 2, StringHelper::Format("$%lu", 50), 0, loc->GetText(0xa1, 0), false);
+  Add(CreateScreen("BuyPopup", CScreen::Instance()->device, systems), &data, -1, 0);
+}
+
+void CGameOverScreen::ShowNoMoney(int) { ShowNotEnoughMoney(this, this, false); }
 
 void CGameOverScreen::Show() { CPopupScreenBase::Show(); }
 
