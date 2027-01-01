@@ -674,3 +674,7 @@ addr,name,level
 0x5b6e34,CGameOverScreen::ShowNoMoney,documented
 0x614ef4,CChallengeAchievementReceivedScreen::Init,documented
 0x616950,CChallengeScoreReceivedScreen::Init,documented
+0x5e9470,CTipsScreen::Update,documented
+0x4ce2ac,CBuildingName::SetName,named
+0x4cd9ec,CBuildingName::Hide,named
+0x4ce57c,CBuildingName::Pop,named

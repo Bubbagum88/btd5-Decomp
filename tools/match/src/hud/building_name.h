@@ -12,4 +12,10 @@ public:
   bool IsShown() const;                            // 0x4cd92c
   void Close();                                    // 0x4cdb44, letter by letter
   void Open();                                     // 0x4ce044
+  void SetName(const std::string &name);           // 0x4ce2ac, these three names are guesses
+  void Hide();                                     // 0x4cd9ec
+  void Pop();                                      // 0x4ce57c
+  bool IsWaiting() const { return order.empty() || order[0] == -1; }
+  char pad1a8[0x1e8 - 0x1a8];
+  std::vector<int> order;                          // +0x1e8, name is a guess
 };
