@@ -14,8 +14,8 @@
     "bytes": 1077732
    },
    "near": {
-    "functions": 203,
-    "bytes": 512172
+    "functions": 204,
+    "bytes": 514084
    },
    "third_party_total": {
     "functions": 7912,
