@@ -2,6 +2,7 @@
 // Init (0x5f95f0), the functions that add the rewards (0x5face8, 0x5fc348, 0x5ff440, 0x6001a0), the button handler
 // (0x5fd980) and the reward's picture and text (0x5fe874, 0x5ff028) are not written yet.
 // MATCH 0x5f8634 _GLOBAL__sub_I_WinScreen.cpp
+// MATCH 0x60011c _Z14RewardKindTextP19CGameSystemPointersi
 // NEAR  0x5f91bc _ZN10CWinScreenC2EP19CGameSystemPointers
 // MATCH 0x5fd2a4 _ZN10CWinScreen11UpdateInputERKf
 // NEAR  0x5fd358 _ZN10CWinScreen6UpdateERKf
@@ -49,6 +50,24 @@ struct SWinScreenData : public IScreenData {
   unsigned long hunted;                            // +0x40
   float preferredScale, buildingScale, teamScale;  // +0x48, what Preferred Monkey, a building and Monkey Team add
 };
+
+// 0x60011c: the text for a reward kind, from the language file. Kinds without text give an empty string.
+std::string RewardKindText(CGameSystemPointers *systems, int kind) {
+  switch (kind) {
+  case 1:
+    return systems->loc->GetText(0x176, 0);
+  case 4:
+    return systems->loc->GetText(0x177, 0);
+  case 8:
+    return systems->loc->GetText(0x178, 0);
+  case 0x20:
+    return systems->loc->GetText(0x179, 0);
+  case 0x40:
+    return systems->loc->GetText(0x17a, 0);
+  default:
+    return std::string("");
+  }
+}
 
 // A reward that flies in.
 class CWinRewardItem : public CBasePositionableObject {
