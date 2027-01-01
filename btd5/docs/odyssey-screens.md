@@ -49,3 +49,6 @@ Addresses are image offsets. Sources: `tools/match/src/screen/`. The event data 
 - Show (0x501fb4) grows the maps in one after another (0.15 s each, 0.1 s apart), then the end island from UILayout/Odyssey Mode (one layout per difficulty) at (W/2 - 100, 0.4 H). Replay (0x50236c) shrinks them away.
 - Building (0x4ffe6c): under way (manager state +4 above 1) it writes text 308 and, below state 3, text 309 in the
   locked line; otherwise three empty lines and two odyssey_lives pictures 90 either side. The time left is bottom right.
+- The panel's pictures (0x4ff294), from Assets/JSON/UILayout/Odyssey Mode: odyssey_sea at (190, -0.13 H),
+  odyssey_header at the top, two mirrored odyssey_sundail halves top right, odyssey_border at 0.3 H,
+  odyssey_ship_icon at (100 - W/2, 0.4 H) and the difficulty's end island at (W/2 - 100, 0.4 H).
