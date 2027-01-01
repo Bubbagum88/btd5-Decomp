@@ -1,8 +1,20 @@
+// MATCH 0x4195a0 __cxx_global_array_dtor
+// MATCH 0x4196c4 __cxx_global_array_dtor.23
+// MATCH 0x4197e8 __cxx_global_array_dtor.45
 // MATCH 0x418c30 _ZN15CMasteryManager15IsLevelCompleteEi
 // MATCH 0x418e00 _ZN15CMasteryManager6UpdateEv
 // NEAR 0x418eac _ZN15CMasteryManager20ResetLabItemActivityEv
 // MATCH 0x41930c _ZN15CMasteryManager8GetMedalEib
 // Mastery mode's levels. CMasteryManager is in the binary; the names of the members are ours.
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/pixel_formats.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
+#include "../constants/social_urls.h"
+#include "../constants/sound_names.h"
+#include "../constants/link_error.h"
+#include "../constants/link_names.h"
 #include <string>
 #include <vector>
 #include "track_list.h"

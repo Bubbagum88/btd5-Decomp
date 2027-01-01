@@ -1,4 +1,10 @@
 // BTD5
+// MATCH 0x5b1a18 _ZN15CGameOverScreenD2Ev
+// MATCH 0x5b1a1c _ZThn392_N15CGameOverScreenD1Ev
+// MATCH 0x5b1a24 _ZThn1024_N15CGameOverScreenD1Ev
+// MATCH 0x5b1a80 _ZN15CGameOverScreen8SetStateEi
+// MATCH 0x5b74a8 _ZN5boost6detail8function15functor_managerINSt6__ndk19binder1stINS3_10mem_fun1_tIv15CGameOverScreeniEEEEE6manageERKNS1_15function_bufferERSA_NS1_30functor_manager_operation_typeE
+// MATCH 0x5b7558 _ZN5boost6detail8function26void_function_obj_invoker1INSt6__ndk19binder1stINS3_10mem_fun1_tIv15CGameOverScreeniEEEEviE6invokeERNS1_15function_bufferEi
 // MATCH 0x5b1938 _ZN15CGameOverScreenC2EP19CGameSystemPointers
 // MATCH 0x5b1ae4 _ZN15CGameOverScreen10LoadAssetsEv
 // MATCH 0x5b4f04 _ZN15CGameOverScreen11UpdateInputERKf
@@ -99,6 +105,8 @@ struct CGameProfile {
 class CGameOverScreen : public CPopupScreenBase, public ITransitionLoader, public IGameOverListener {
 public:
   CGameOverScreen(CGameSystemPointers *s);  // 0x5b1938
+  virtual ~CGameOverScreen();
+  virtual void SetState(int state);
   virtual void LoadAssets();
   virtual void Init(IScreenData *data);
   virtual void Uninit();
@@ -172,6 +180,16 @@ void CGameOverScreen::OnBack() {
   if (children.empty() && popupState == 2 && !closing) {
     SButtonEvent event;
     OnButton(closeButton, event);
+  }
+}
+
+CGameOverScreen::~CGameOverScreen() {}
+
+void CGameOverScreen::SetState(int state) {
+  CPopupScreenBase::SetState(state);
+  if (state == 2 && systems->recorder->IsRecording()) {
+    C_GameMusicManager::Instance()->Pop();
+    systems->recorder->Stop();
   }
 }
 

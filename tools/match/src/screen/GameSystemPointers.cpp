@@ -1,3 +1,6 @@
+// MATCH 0x3a0864 __cxx_global_array_dtor
+// MATCH 0x3a0988 __cxx_global_array_dtor.23
+// MATCH 0x3a0aac __cxx_global_array_dtor.45
 // MATCH 0x39f5e4 _ZN19CGameSystemPointersD2Ev
 // MATCH 0x39fbcc _ZN19CGameSystemPointersD0Ev
 // MATCH 0x39fbe4 _ZN19CGameSystemPointers5ClearEv
@@ -7,6 +10,15 @@
 // MATCH 0x39f39c _ZN19CGameSystemPointers5SetupEv
 // NEAR 0x39fac0 _ZN10CTrackListD2Ev
 // The game's managers in one place, which every screen gets. Member names are ours.
+#include <boost/system/error_code.hpp>
+#include "../constants/log_channels.h"
+#include "../constants/pixel_formats.h"
+#include "../constants/empty_string.h"
+#include "../constants/easing_names.h"
+#include "../constants/social_urls.h"
+#include "../constants/sound_names.h"
+#include "../constants/link_error.h"
+#include "../constants/link_names.h"
 #include <boost/shared_ptr.hpp>
 #include <memory>
 #include "track_list.h"
