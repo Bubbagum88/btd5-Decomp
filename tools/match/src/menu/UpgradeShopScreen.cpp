@@ -1,5 +1,5 @@
 // CUpgradeShopScreen: the shop that sells tower upgrades for real money. The class name is in the binary, member names
-// are ours. Init (0x6f8af8), CreateItems (0x6f95f0), Update (0x6fe824), OnButton (0x6fdba0) and ProductPurchased
+// are ours. Init (0x6f8af8), CreateItems (0x6f95f0), OnButton (0x6fdba0) and ProductPurchased
 // (0x6ff324) aren't written. OnTap (0x70008c, one extra epilogue) and the ctor (a stack slot 8 bytes lower) are NEAR.
 // MATCH 0x6f7818 _GLOBAL__sub_I_UpgradeShopScreen.cpp
 // NEAR  0x6f83a0 _ZN18CUpgradeShopScreenC2EP19CGameSystemPointers
@@ -21,13 +21,15 @@
 // MATCH 0x6f890c _ZThn1112_N18CUpgradeShopScreenD0Ev
 // MATCH 0x6f8928 _ZN18CUpgradeShopScreen10LoadAssetsEv
 // MATCH 0x6f8af0 _ZThn32_N18CUpgradeShopScreen10LoadAssetsEv
-// NEAR  0x6fd834 _ZN5boost2io6detail13call_put_lastIcNSt6__ndk111char_traitsIcEEiEEvRNS3_13basic_ostreamIT_T0_EEPKv
 // MATCH 0x6fd83c _ZN18CUpgradeShopScreen6UninitEv
 // MATCH 0x6fd938 _ZThn32_N18CUpgradeShopScreen6UninitEv
 // MATCH 0x6fd940 _ZN18CUpgradeShopScreen4DrawEv
 // MATCH 0x6fd9dc _ZThn32_N18CUpgradeShopScreen4DrawEv
+// MATCH 0x6fe4d4 _ZN18CUpgradeShopScreen8ShowHelpEi
 // MATCH 0x6fe740 _ZN18CUpgradeShopScreen11UpdateInputERKf
 // MATCH 0x6fe7b4 _ZThn32_N18CUpgradeShopScreen11UpdateInputERKf
+// MATCH 0x6fe824 _ZN18CUpgradeShopScreen6UpdateERKf
+// MATCH 0x6ff20c _ZThn32_N18CUpgradeShopScreen6UpdateERKf
 // MATCH 0x6ff214 _ZN18CUpgradeShopScreen15PurchaseStartedEv
 // MATCH 0x6ff2e4 _ZThn1072_N18CUpgradeShopScreen15PurchaseStartedEv
 // MATCH 0x6ff2ec _ZN18CUpgradeShopScreen13PurchaseEndedEv
@@ -76,6 +78,9 @@
 #include "../constants/social_urls.h"
 #include "../constants/sound_names.h"
 #include "../coop/popup.h"
+#include "../hud/info_box_pop_up.h"
+#include "../hud/sprite.h"
+#include "../hud/sprite_button.h"
 #include "../event/analytics.h"
 #include "../bloon/flag_string_convertor.h"
 #include "../hud/card.h"
@@ -154,6 +159,9 @@ public:
   virtual bool IsReady() { return storeIdle; }     // 0x700288
   virtual void vf6() {}                            // 0x700298
 
+  void ShowHelp(int unused);                       // 0x6fe4d4, name is a guess
+  void ShowFeatured();                             // 0x6fed68, name is a guess
+  void CreateItems();                              // 0x6f95f0, in the binary
   void TurnMiddle();                               // 0x7000dc, name is a guess
 
   SUpgradeShopScreenPacket packet;                 // +0x468
@@ -217,6 +225,65 @@ void CUpgradeShopScreen::Uninit() {
     money = 0;
   }
   CPopupScreenBase::Uninit();
+}
+
+struct SStoreVirtuals {                            // CStoreInterface by its virtual functions
+  virtual void vf0();
+  virtual void vf1();
+  virtual void vf2();
+  virtual void vf3();
+  virtual void EndRestore();                       // name is a guess
+};
+struct SGameTime {                                 // GameTime in the binary, 48 bytes
+  float delta;
+  float unknown4;
+  double rest[5];
+};
+
+void CUpgradeShopScreen::Update(const float &dt) {
+  if (unknown4f0) {
+    boost::unique_lock<boost::mutex> guard(lock);
+    unknown4f2 = false;
+    unknown4f0 = false;
+    storeIdle = true;
+    reinterpret_cast<SStoreVirtuals *>(systems->store)->EndRestore();
+    if (deck) {
+      RemoveObject(deck);
+      for (unsigned i = 0; i < static_cast<unsigned>(deck->GetCount()); i++) deck->GetItem(i)->DeleteChildren();
+      delete deck;
+      deck = 0;
+    }
+    CreateItems();
+    ShowAllButtons();
+  }
+  SGameTime time = reinterpret_cast<const SGameTime &>(dt);
+  if (time.delta > 0.5f) time.delta = 0;
+  CPopupScreenBase::Update(reinterpret_cast<const float &>(time));
+  if (popupState == 6 && !systems->profile->HasSeenHelp(name)) {
+    systems->profile->SetSeenHelp(name, true);
+    systems->profile->Save(files, true, true);
+    ShowHelp(0);
+  }
+  if (money) money->Update(time.delta);
+  if (otherMoney) otherMoney->Update(time.delta);
+  if (button) static_cast<CSprite *>(button)->Update(time.delta);
+  if (popupState == 2 && !deck->IsBusy() && !screens->Find("TransitionScreen") && !screens->Find("InfoBoxPopUp") &&
+      !screens->Find("FakeSubscriptionAwardScreen") && !screens->Find(std::string("ShopPopUp")) &&
+      !screens->Find(std::string("ConfirmationScreen")) && !screens->Find(std::string("TransitionScreen")))
+    ShowFeatured();
+}
+
+void CUpgradeShopScreen::ShowHelp(int unused) {
+  CSprite *sprite = new CSprite(0, 0, textures->GetSpriteInfoPtr("premium_store_building", "premium_everything_pack"), false);
+  sprite->MoveTo(Vec2(0, 130));
+  sprite->SetAnchors(0, 4);
+  sprite->SetScale(Vec2(0.44f, 0.44f));
+  SInfoBoxPopUpData data;
+  data.title = 0x4d;
+  data.text = 0x4e;
+  data.icon = sprite;
+  Add(CreateScreen("InfoBoxPopUp", CScreen::Instance()->device, systems), &data, -1, SAddFlags(0));
+  input->Reset();
 }
 
 void CUpgradeShopScreen::Draw() {

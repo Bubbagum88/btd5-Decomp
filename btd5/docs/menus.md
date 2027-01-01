@@ -258,3 +258,8 @@ Source: `tools/match/src/menu/AgentItem.cpp`.
 - The number owned shows as `x<n>`. After a purchase the label pulses from scale 1 to 0.8 over 0.2 s, then to 1.8
   over 0.2 s, and takes the new number at the top of the pulse.
 - The mark of a new agent sits at the icon's position, on the front of the card.
+- Each update clamps the step: a time step over 0.5 s counts as 0. The first time the screen is fully open it shows
+  its help pop-up (picture `premium_everything_pack`, texts 0x4d and 0x4e).
+- When idle (open, deck still, and no TransitionScreen, InfoBoxPopUp, FakeSubscriptionAwardScreen, ShopPopUp or
+  ConfirmationScreen up), it calls 0x6fed68 (not traced).
+- A failed restore makes the next update end the restore, rebuild the deck and show the buttons again.
