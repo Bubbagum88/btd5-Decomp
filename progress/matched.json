@@ -6,16 +6,16 @@
     "bytes": 5635316
    },
    "matched": {
-    "functions": 11495,
-    "bytes": 3465516
+    "functions": 11499,
+    "bytes": 3475532
    },
    "startup": {
     "functions": 1598,
     "bytes": 1077732
    },
    "near": {
-    "functions": 203,
-    "bytes": 509248
+    "functions": 201,
+    "bytes": 503436
    },
    "third_party_total": {
     "functions": 7912,
@@ -42,8 +42,8 @@
    "Menus and pop-ups": {
     "functions": 1022,
     "bytes": 414576,
-    "matched_functions": 869,
-    "matched_bytes": 197520
+    "matched_functions": 873,
+    "matched_bytes": 207536
    },
    "Online services": {
     "functions": 1106,
