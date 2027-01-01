@@ -1,4 +1,9 @@
 // BTD5
+// MATCH 0x5e6468 __cxx_global_array_dtor
+// MATCH 0x5e658c __cxx_global_array_dtor.23
+// MATCH 0x5e66b0 __cxx_global_array_dtor.45
+// MATCH 0x5e693c __cxx_global_array_dtor.50
+// MATCH 0x5e69ac _GLOBAL__sub_I_TipsScreen.cpp
 // NEAR 0x5e6f78 _ZN11CTipsScreenC2EP19CGameSystemPointers
 // NEAR 0x5e86c0 _ZN11CTipsScreen9ChooseTipEj
 // MATCH 0x5e7048 _ZN11CTipsScreenD2Ev
@@ -13,10 +18,6 @@
 // MATCH 0x5e9dbc _ZN11CTipsScreen4DrawEv
 // MATCH 0x5e9dec _ZN11CTipsScreen6OnBackEv
 // MATCH 0x5e9e00 _ZN11CTipsScreen7HasTipsEP19CGameSystemPointersj
-// MATCH 0x5e9e34 __cxx_global_array_dtor
-// MATCH 0x5e9f58 __cxx_global_array_dtor.23
-// MATCH 0x5ea07c __cxx_global_array_dtor.45
-// MATCH 0x5ea308 __cxx_global_array_dtor.86
 // The pop-up that explains something the first time it comes up. Names are ours except the classes'.
 // Init is not written yet.
 #include <boost/system/error_code.hpp>
@@ -24,10 +25,7 @@
 #include "../constants/pixel_formats.h"
 #include "../constants/empty_string.h"
 #include "../constants/easing_names.h"
-#include "../constants/social_urls.h"
-#include "../constants/sound_names.h"
-#include "../constants/link_error.h"
-#include "../constants/link_names.h"
+#include "../constants/effect_names.h"
 #include "../coop/popup.h"
 #include "menu_systems.h"
 #include "../hud/building_name.h"
