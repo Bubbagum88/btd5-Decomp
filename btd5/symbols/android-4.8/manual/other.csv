@@ -42,3 +42,7 @@ addr,name,level
 0x5af2ac,CBloonsBaseScreen::DoubleTapAbility,documented
 0x40d3a0,CBossManager::GetTimeText,documented
 0x6a21d8,CPopupScreenBase::MakeSection,named
+0x6a2c28,CPopupScreenBase::AddContent,named
+0x4c338c,CAgentItem::SetProgress,named
+0x4c36e0,CAgentItem::SetCompleted,named
+0x36d108,JSON_PropertyReader::GetProperty,named
